@@ -251,6 +251,24 @@ Verifikasi simulasi di produksi (CSS setara perubahan): Ticketing 768 px keluar 
 Reminder 1024 px luber 13→0; Reminder 1280 px luber 4→0; tumpuk 0 di semua titik.
 Belum: nama di Form Require 1024 px sedikit terpotong (`truncate` disengaja) — dibiarkan.
 
+**P4 — Tanggal "YYYY-MM-DD" dari `toISOString()` (UTC) di peramban WIB: DIPERBAIKI untuk KPI Team**
+Pola `d.toISOString().split('T')[0]` memberi tanggal UTC. Untuk `Date` tengah malam lokal (WIB = UTC+7)
+hasilnya SELALU mundur sehari; untuk `new Date()` mundur sehari bila dipanggil 00.00–07.00 WIB.
+- P1 nyata, diperbaiki: `kpi-team/_components/shared.ts` `fmt()` dipakai `getPeriodRange` → semua periode KPI
+  Team bergeser sehari ("Bulan Ini" November = 31 Okt–29 Nov; label periode ikut salah; hari terakhir periode
+  tidak dihitung, hari terakhir periode lalu ikut). Juga `monthStart()`/`getMonday()`/`todayStr()` &
+  "seminggu lagi" di Dashboard KPI (`DashboardKPI-bantu.tsx`, `useMuatKPI.ts`).
+  Helper baru `lib/tanggal-lokal.ts` (`tanggalLokal`, getter lokal). Uji `uji/tanggal-lokal-wib.ts`
+  (TZ Asia/Jakarta): kode lama 7/8 GAGAL, kode baru 8/8 lulus.
+- Sisa, ringan (hanya salah bila dipakai 00.00–07.00 WIB; belum diubah agar perubahan tetap kecil):
+  nilai bawaan tanggal form (Reminder Schedule `due_date`/BAST, Unit Movement, LED, Form Require `min`),
+  sorotan "hari ini" (Reminder `isDueToday`, MiniCalendar, StatsSection, Form Require), Analytics `today`,
+  dan nama berkas ekspor. Learning Center (`QuestionsPage`, `useBuatSoal`) sengaja tidak disentuh.
+  Pola yang sudah benar: `+ 7 * 3600_000` lalu slice (server/cron), `lib/isu` `timeZone: 'Asia/Jakarta'`,
+  `lib/checklist` `hariIni()`, dashboard `tanggalLokal`.
+- `dashboard/_components/kpi-bagian.tsx` punya salinan `todayStr/monthStart/getMonday` yang sama tapi tidak
+  diimpor di mana pun (kode mati) — dibiarkan.
+
 ## Lanjutkan dari sini
 
 Belum diperiksa malam ini (urutan berikutnya yang disarankan):
@@ -267,7 +285,8 @@ Belum diperiksa malam ini (urutan berikutnya yang disarankan):
 3. P3 UI Consistency: audit duplikat Button/Modal/Table/Badge - belum
    dimulai sama sekali malam ini.
 4. P4 Table standard: konsisten-kan currency/date format, empty/error
-   state - belum dimulai.
+   state - sebagian 2026-11-29: rupiah & tampilan tanggal `id-ID` sudah konsisten; bug tanggal UTC di
+   KPI Team diperbaiki (lihat "P4 — Tanggal"); sisa pola 00.00–07.00 WIB tercatat. Empty/error state belum.
 
 Jangan mulai P5+ sebelum P0-P4 di atas selesai diperiksa, sesuai urutan
 prioritas di brief.
