@@ -31,7 +31,7 @@ export function GambarVideowall({ kolom, baris, lebarPanelM, tinggiPanelM, bezel
   const celah = Math.max(1.5, bz * s), pw = lebarPanelM * s, ph = tinggiPanelM * s;
   const gambarPanel = kolom * baris <= 400;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label={`Tampak depan videowall ${kolom} × ${baris}`} fontFamily={HURUF}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label={`Tampak depan videowall ${kolom} × ${baris}`} data-gambar-av="videowall" fontFamily={HURUF}>
       <defs>
         <linearGradient id="vw-isi" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#0b1a4a" /><stop offset="0.5" stopColor="#1e40af" /><stop offset="1" stopColor="#0e7490" />

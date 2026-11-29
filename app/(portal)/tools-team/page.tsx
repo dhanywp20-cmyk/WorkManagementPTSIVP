@@ -11,6 +11,7 @@ import { catatPemakaian } from '@/lib/pemakaian';
 import { PenjagaAlat } from './_components/bersama/PenjagaAlat';
 import { KonteksLayarPenuh, useLayarPenuh } from './_components/bersama/layarPenuh';
 import { Expand, Minimize } from 'lucide-react';
+import { useBukaAlat } from './_components/bersama/antarAlat';
 
 const Memuat = () => <div className="h-[420px] grid place-items-center text-sm text-slate-500">Memuat...</div>;
 const Desain3D = dynamic(() => import('./_components/Desain3D'), { ssr: false, loading: Memuat });
@@ -63,6 +64,7 @@ function ToolsKerjaInner() {
   const pilihSub = (sub: SubLED) => {
     try { const url = new URL(window.location.href); url.searchParams.set('alat', 'led'); if (sub === 'led') url.searchParams.delete('sub'); else url.searchParams.set('sub', sub); window.history.replaceState(null, '', url); } catch {  }
   };
+  useBukaAlat(pilih);
 
   if (!siap) return <div className="min-h-screen grid place-items-center text-sm text-slate-500">Memuat...</div>;
 

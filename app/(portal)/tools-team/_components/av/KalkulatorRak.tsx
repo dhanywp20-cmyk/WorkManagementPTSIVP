@@ -7,6 +7,7 @@ import { hitungRak, type ItemRak } from '@/lib/av/audio-jaringan';
 import { angkaDari } from '@/lib/pustaka';
 import { PilihPustaka } from '../pustaka/PilihPustaka';
 import { ElevasiRak } from './gambar/ElevasiRak';
+import { seksiGambar } from './gambar/ekspor';
 
 const AWAL: ItemRak[] = [
   { nama: 'Switcher / matrix HDMI', u: 1, kg: 4, watt: 60, jumlah: 1 },
@@ -34,7 +35,8 @@ export function KalkulatorRak() {
       ['Berat isi', `±${f(h.beratKg, 0)} kg`], ['Daya / panas', `${f(h.watt, 0)} W · ±${f(h.btu, 0)} BTU/jam`, true]],
     CATATAN,
     [{ judul: 'Daftar perangkat', jenis: 'tabel', kepala: ['Perangkat', 'U', 'Jumlah', 'Berat', 'Daya'], rataKanan: [1, 2, 3, 4],
-      isi: item.map(x => [x.nama, `${x.u}U`, String(x.jumlah), `${f(x.kg * x.jumlah, 1)} kg`, `${f(x.watt * x.jumlah, 0)} W`]) }]);
+      isi: item.map(x => [x.nama, `${x.u}U`, String(x.jumlah), `${f(x.kg * x.jumlah, 1)} kg`, `${f(x.watt * x.jumlah, 0)} W`]) },
+    ...seksiGambar(`Elevasi rak${h.rakU ? ` ${h.rakU}U` : ''}`, 'rak', 320)]);
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] items-start">
       <Kartu judul="Perangkat di rak">

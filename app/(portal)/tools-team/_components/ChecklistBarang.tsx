@@ -4,13 +4,16 @@ import { CheckCheck, FileDown, FileSpreadsheet, Pencil, Plus, RotateCcw, Search,
 import { getSession } from '@/lib/auth/sesi';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
 import {
-  bacaDraf, dokBaru, type DokChecklist, type ItemBarang, itemBaru, MAKS_ITEM, MAKS_PENANDA, type Penanda, ringkas,
+  bacaDraf, dokBaru, type DokChecklist, type ItemBarang, itemBaru, MAKS_ITEM, MAKS_PENANDA, type Penanda, ringkas, selisihTerima,
 } from '@/lib/checklist/barang';
 import { Catatan, Kartu, kelasInput, Nilai, Segmen } from './bersama/ui';
 import { BarisBarang, GRID_CEK } from './cekbarang/BarisBarang';
 import { PadTtd } from './cekbarang/PadTtd';
 import { FormTambah } from './cekbarang/FormTambah';
-import { imporBerkas, unduhPdfChecklist, unduhTemplate } from './cekbarang/berkas';
+import { type Impor, PratinjauImpor } from './cekbarang/PratinjauImpor';
+import { useFotoCek } from './cekbarang/useFotoCek';
+import { useTitipan } from './bersama/antarAlat';
+import { imporBerkas, unduhExcelHasil, unduhPdfChecklist, unduhTemplate } from './cekbarang/berkas';
 import { isPimpinan } from '@/lib/pimpinan';
 import { adapterTim } from './bersama/berkas/tipe';
 import { useBerkas } from './bersama/berkas/useBerkas';
@@ -28,8 +31,7 @@ function muatDraf(): DokChecklist | null {
   try { return bacaDraf(JSON.parse(localStorage.getItem(KUNCI) ?? 'null')); } catch { return null; }
 }
 
-type Saring = 'semua' | 'belum' | 'ok' | 'tidak';
-interface Impor { nama: string; items: ItemBarang[]; buang: Set<string> }
+type Saring = 'semua' | 'belum' | 'ok' | 'tidak' | 'kurang';
 
 const adapterCek = adapterTim('cekbarang', 'checklist barang', x => {
   const d = x as DokChecklist;
@@ -58,7 +60,7 @@ export function ChecklistBarang() {
   const [cari, setCari] = useState('');
   const [saring, setSaring] = useState<Saring>('semua');
   const [impor, setImpor] = useState<Impor | null>(null);
-  const [sibuk, setSibuk] = useState<'' | 'baca' | 'pdf' | 'template'>('');
+  const [sibuk, setSibuk] = useState<'' | 'baca' | 'pdf' | 'template' | 'excel'>('');
   const [pesan, setPesan] = useState<{ t: string; galat?: boolean } | null>(null);
   const [seret, setSeret] = useState(false);
   const [konfirmasi, setKonfirmasi] = useState<ConfirmState | null>(null);
@@ -69,6 +71,19 @@ export function ChecklistBarang() {
     terapkan: x => { const v = bacaDraf(x); if (!v) return false; setD(v); setImpor(null); setUbah(false); return true; },
   });
 
+  const galatFoto = useCallback((t: string) => setPesan({ t, galat: true }), []);
+  const idItem = useMemo(() => d.items.map(it => it.id), [d.items]);
+  const foto = useFotoCek(idItem, galatFoto);
+  useTitipan('cekbarang', t => {
+    const items: ItemBarang[] = [];
+    let grup = '';
+    for (const b of t.barang) {
+      if (b.kategori && b.kategori !== grup) { grup = b.kategori; items.push(itemBaru({ nama: grup, grup: true })); }
+      items.push(itemBaru({ nama: b.nama.slice(0, 500), spek: (b.spek ?? '').slice(0, 500), qty: String(b.qty), satuan: b.satuan ?? '', ket: (b.ket ?? '').slice(0, 500) }));
+    }
+    setImpor({ nama: t.sumber, items: items.slice(0, MAKS_ITEM), buang: new Set(), project: t.project });
+    setUbah(false); setCari(''); setSaring('semua'); setPesan(null);
+  });
   const r = useMemo(() => ringkas(d.items), [d.items]);
   const nomor = useMemo(() => {
     const m = new Map<string, number>();
@@ -80,8 +95,8 @@ export function ChecklistBarang() {
     const q = cari.trim().toLowerCase();
     if (!q && saring === 'semua') return d.items;
     return d.items.filter(it => !it.grup
-      && (saring === 'semua' || (saring === 'belum' ? !it.status : it.status === saring))
-      && (!q || `${it.nama} ${it.spek} ${it.ket}`.toLowerCase().includes(q)));
+      && (saring === 'semua' || (saring === 'belum' ? !it.status : saring === 'kurang' ? (selisihTerima(it)?.kurang ?? 0) > 0 : it.status === saring))
+      && (!q || `${it.nama} ${it.spek} ${it.ket} ${it.sn ?? ''}`.toLowerCase().includes(q)));
   }, [d.items, cari, saring]);
 
   const ubahDok = (p: Partial<DokChecklist>) => setD(x => ({ ...x, ...p }));
@@ -108,7 +123,7 @@ export function ChecklistBarang() {
   const pakaiImpor = (cara: 'ganti' | 'tambah') => {
     if (!impor) return;
     const baru = impor.items.filter(it => !impor.buang.has(it.id));
-    setD(x => ({ ...x, items: (cara === 'ganti' ? baru : [...x.items, ...baru]).slice(0, MAKS_ITEM) }));
+    setD(x => ({ ...x, project: x.project || impor.project || '', items: (cara === 'ganti' ? baru : [...x.items, ...baru]).slice(0, MAKS_ITEM) }));
     setPesan({ t: `${baru.filter(it => !it.grup).length} barang dari ${impor.nama} ${cara === 'ganti' ? 'dipakai' : 'ditambahkan'}.` });
     setImpor(null); setUbah(false); setCari(''); setSaring('semua');
   };
@@ -119,7 +134,7 @@ export function ChecklistBarang() {
       const u = getSession<{ full_name?: string; username?: string }>();
       const oleh = u?.full_name || u?.username;
       const waktu = new Date().toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-      await unduhPdfChecklist(d, `Dicetak ${waktu}${oleh ? ` oleh ${oleh}` : ''}`);
+      await unduhPdfChecklist(d, `Dicetak ${waktu}${oleh ? ` oleh ${oleh}` : ''}`, foto.foto);
     } catch (e) {
       setPesan({ t: e instanceof Error ? e.message : 'PDF gagal dibuat.', galat: true });
     } finally { setSibuk(''); }
@@ -133,14 +148,17 @@ export function ChecklistBarang() {
     });
   };
   const kosongkanCek = () => setKonfirmasi({
-    message: 'Kosongkan semua hasil cek & keterangan?', description: 'Daftar barang tetap.', danger: true, confirmLabel: 'Kosongkan',
-    onConfirm: () => setD(x => ({ ...x, items: x.items.map(it => ({ ...it, status: '', ket: '' })), penanda: x.penanda.map(p => ({ ...p, ttd: '' })) })),
+    message: 'Kosongkan semua hasil cek?', description: 'Status cek, keterangan, qty diterima, serial number, foto bukti & tanda tangan dikosongkan. Daftar barang tetap.', danger: true, confirmLabel: 'Kosongkan',
+    onConfirm: () => {
+      setD(x => ({ ...x, items: x.items.map(it => ({ ...it, status: '', ket: '', diterima: undefined, sn: undefined })), penanda: x.penanda.map(p => ({ ...p, ttd: '' })) }));
+      foto.kosongkan();
+    },
   });
   const mulaiBaru = () => setKonfirmasi({
     message: 'Mulai checklist baru?', description: 'Daftar, hasil cek & tanda tangan saat ini dihapus dari perangkat ini.', danger: true, confirmLabel: 'Mulai baru',
     onConfirm: () => {
       setD(x => ({ ...dokBaru(hariIni()), penanda: x.penanda.map(p => ({ ...p, ttd: '' })) }));
-      setImpor(null); setUbah(false); setCari(''); setSaring('semua'); setPesan(null); berkas.pakaiFile(null);
+      setImpor(null); setUbah(false); setCari(''); setSaring('semua'); setPesan(null); berkas.pakaiFile(null); foto.kosongkan();
     },
   });
 
@@ -221,9 +239,10 @@ export function ChecklistBarang() {
                 <input value={cari} onChange={e => setCari(e.target.value)} placeholder="Cari barang…" aria-label="Cari barang" className={`${kelasInput} pl-9`} />
               </label>
               {!ubah && (
-                <div className="w-full sm:w-auto sm:min-w-88">
+                <div className={`w-full sm:w-auto ${r.kurang || saring === 'kurang' ? 'sm:min-w-[30rem]' : 'sm:min-w-88'}`}>
                   <Segmen<Saring> nilai={saring} onUbah={setSaring} opsi={[
                     { v: 'semua', l: 'Semua' }, { v: 'belum', l: `Belum ${r.belum}` }, { v: 'ok', l: `✓ ${r.ok}` }, { v: 'tidak', l: `✗ ${r.tidak}` },
+                    ...(r.kurang || saring === 'kurang' ? [{ v: 'kurang' as const, l: `Kurang ${r.kurang}` }] : []),
                   ]} />
                 </div>
               )}
@@ -242,7 +261,8 @@ export function ChecklistBarang() {
               {tampil.length ? (
                 <ul className="divide-y divide-slate-100">
                   {tampil.map(it => (
-                    <BarisBarang key={it.id} it={it} no={nomor.get(it.id) ?? 0} ubah={ubah} onUbah={ubahItem} onHapus={hapusItem} />
+                    <BarisBarang key={it.id} it={it} no={nomor.get(it.id) ?? 0} ubah={ubah} foto={foto.foto[it.id]}
+                      onUbah={ubahItem} onHapus={hapusItem} onFoto={foto.tambah} onHapusFoto={foto.hapus} />
                   ))}
                 </ul>
               ) : <p className="px-3 py-6 text-center text-[13px] text-slate-500">Tidak ada barang yang cocok.</p>}
@@ -301,57 +321,22 @@ export function ChecklistBarang() {
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm px-3 py-2.5 shadow-lg">
           <p className="text-[13px] text-slate-700 tabular-nums mr-auto">
             <b>{dicek}</b> / {r.total} dicek{r.tidak ? <span className="text-rose-700"> · {r.tidak} tidak sesuai</span> : null}
+            {r.kurang ? <span className="text-amber-700"> · {r.kurang} qty kurang</span> : null}
           </p>
           {d.items.length > 0 && (
             <button type="button" onClick={kosongkanCek} className={kelasTombol} title="Kosongkan hasil cek, daftar tetap"><RotateCcw size={15} /> <span className="hidden sm:inline">Ulang cek</span></button>
           )}
           <button type="button" onClick={mulaiBaru} className={kelasTombol}><Trash2 size={15} /> <span className="hidden sm:inline">Mulai baru</span></button>
+          <button type="button" disabled={!!sibuk || !d.items.length} className={kelasTombol} title="Unduh hasil cek (qty diterima, SN, status) sebagai Excel"
+            onClick={async () => { setSibuk('excel'); try { await unduhExcelHasil(d, foto.foto); } catch { setPesan({ t: 'Excel gagal dibuat - periksa koneksi.', galat: true }); } finally { setSibuk(''); } }}>
+            <FileSpreadsheet size={15} /> <span className="hidden sm:inline">{sibuk === 'excel' ? 'Membuat…' : 'Excel'}</span>
+          </button>
           <button type="button" onClick={() => void unduhPdf()} disabled={!!sibuk || !d.items.length}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-bold text-white disabled:opacity-60"
             style={{ background: 'linear-gradient(135deg, var(--merek-utama, #1d4ed8), var(--merek-utama-2, #1e40af))' }}>
             <FileDown size={15} /> {sibuk === 'pdf' ? 'Membuat PDF…' : 'Unduh PDF'}
           </button>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function PratinjauImpor({ impor, adaDaftar, onUbah, onPakai, onBatal }: {
-  impor: Impor; adaDaftar: boolean; onUbah: (x: Impor) => void; onPakai: (cara: 'ganti' | 'tambah') => void; onBatal: () => void;
-}) {
-  const dipakai = impor.items.filter(it => !impor.buang.has(it.id) && !it.grup).length;
-  const alih = (id: string) => {
-    const buang = new Set(impor.buang);
-    if (buang.has(id)) buang.delete(id); else buang.add(id);
-    onUbah({ ...impor, buang });
-  };
-  return (
-    <div className="space-y-3">
-      <p className="text-[13px] text-slate-700">
-        Terbaca <b>{impor.items.filter(it => !it.grup).length} barang</b> dari <b className="break-all">{impor.nama}</b>. Hilangkan centang baris yang bukan barang.
-      </p>
-      <ul className="max-h-88 overflow-y-auto rounded-xl border border-slate-200 divide-y divide-slate-100">
-        {impor.items.map(it => (
-          <li key={it.id}>
-            <label className={`flex items-start gap-3 px-3 py-2 cursor-pointer ${it.grup ? 'bg-slate-100' : ''} ${impor.buang.has(it.id) ? 'opacity-45' : ''}`}>
-              <input type="checkbox" checked={!impor.buang.has(it.id)} onChange={() => alih(it.id)} className="mt-0.5 w-4 h-4 accent-blue-700 shrink-0" />
-              <span className="flex-1 min-w-0">
-                <span className={`block text-[13px] wrap-break-word ${it.grup ? 'font-bold uppercase tracking-wide text-slate-700 text-[12px]' : 'font-semibold text-slate-900'}`}>{it.nama}</span>
-                {it.spek && <span className="block text-[11.5px] text-slate-500 wrap-break-word">{it.spek}</span>}
-              </span>
-              {!it.grup && <span className="shrink-0 text-[12.5px] tabular-nums text-slate-600">{[it.qty, it.satuan].filter(Boolean).join(' ') || '-'}</span>}
-            </label>
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => onPakai('ganti')} disabled={!dipakai}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-bold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60">
-          {adaDaftar ? `Ganti daftar dengan ${dipakai} barang` : `Pakai ${dipakai} barang`}
-        </button>
-        {adaDaftar && <button type="button" onClick={() => onPakai('tambah')} disabled={!dipakai} className={kelasTombol}>Tambahkan ke daftar</button>}
-        <button type="button" onClick={onBatal} className={kelasTombol}>Batal</button>
       </div>
     </div>
   );

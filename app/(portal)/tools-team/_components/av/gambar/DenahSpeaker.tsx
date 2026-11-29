@@ -14,7 +14,7 @@ export function DenahSpeaker({ panjangM, lebarM, kolom, baris, diameterM }: { pa
     : [];
   const id = 'denah-speaker';
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label={`Denah ${kolom * baris} speaker plafon`} fontFamily={HURUF}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label={`Denah ${kolom * baris} speaker plafon`} data-gambar-av="denah-speaker" fontFamily={HURUF}>
       <defs><clipPath id={id}><rect x={x0} y={y0} width={w} height={h} /></clipPath></defs>
       <text x={12} y={18} fontSize={10.5} fontWeight={700} fill="#64748b" letterSpacing={0.6}>DENAH PLAFON</text>
       <rect x={x0} y={y0} width={w} height={h} fill="#ffffff" stroke="#334155" strokeWidth={2} />

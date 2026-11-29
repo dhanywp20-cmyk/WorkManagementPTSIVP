@@ -25,7 +25,7 @@ export function ElevasiRak({ item, ventilasi, rakU }: { item: ItemRak[]; ventila
   const W = LEBAR + REL * 2 + 8, H = ATAS * 2 + U * TINGGI_U;
   const posisi = slot.reduce<number[]>((a, x, i) => [...a, i ? a[i - 1] + slot[i - 1].u : 0], []);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[300px]" role="img" aria-label={`Elevasi rak ${U}U`} fontFamily={HURUF}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[300px]" role="img" aria-label={`Elevasi rak ${U}U`} data-gambar-av="rak" fontFamily={HURUF}>
       <rect x={4} y={ATAS - 4} width={W - 8} height={U * TINGGI_U + 8} rx={4} fill="#0f172a" />
       <rect x={4 + REL} y={ATAS} width={LEBAR} height={U * TINGGI_U} fill="#f8fafc" />
       {Array.from({ length: U }, (_, i) => {

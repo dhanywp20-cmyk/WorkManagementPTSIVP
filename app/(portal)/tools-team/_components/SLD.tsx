@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import {
-  CopyPlus, Download, Expand, FileBox, FileDown, FileSpreadsheet, Eraser, Hand, PackagePlus, Paintbrush,
+  ClipboardCheck, CopyPlus, Download, Expand, FileBox, FileDown, FileSpreadsheet, Eraser, Hand, PackagePlus, Paintbrush,
   Image as IkonGambar, Minimize, MousePointer2, PanelRight, Redo2, RotateCw, Settings2, Spline, SquareDashed, Trash2, Type, Undo2,
   X, ZoomIn, ZoomOut,
 } from 'lucide-react';
@@ -29,6 +29,9 @@ import { PopupGeser } from './sld/PopupGeser';
 import { type Alat, useKeadaanSLD } from './sld/useKeadaanSLD';
 import { useKatalogTim } from './sld/useKatalogTim';
 import { DialogObjekTim } from './sld/KatalogTim';
+import { tambahDariAlat } from './sld/terimaAlat';
+import { kirimKeAlat, useTitipan } from './bersama/antarAlat';
+import { bagianBoq } from '@/lib/sld/boq';
 import { useLayarPenuhAlat } from './bersama/layarPenuh';
 
 const KUNCI_RINCI = 'tools-team-sld-rinci';
@@ -184,6 +187,15 @@ export function SLD() {
   const [panelBuka, setPanelBuka] = useState(false);
   const [ditutupUntuk, setDitutupUntuk] = useState<string | null>(null);
 
+  useTitipan('sld', t => {
+    const { masuk, lewat } = tambahDariAlat(a, t.barang);
+    if (t.project && !a.dok.blok.proyek.trim()) a.ubahBlok({ proyek: t.project });
+    setSheet(1);
+    setPesan(masuk
+      ? { t: `${masuk} perangkat dari ${t.sumber} ditambahkan ke diagram${lewat ? ` (${lewat} tidak muat, batas perangkat tercapai)` : ''}. Rapikan posisinya lalu hubungkan dengan alat Kabel.` }
+      : { t: 'Diagram sudah penuh - hapus atau pindah ke ruang lain dulu.', galat: true });
+  }, a.siap);
+
   if (!a.siap) return <div className="h-[420px] grid place-items-center text-sm text-slate-500">Memuat SLD...</div>;
 
   const kanan = sheet === 1 && (panelBuka || (!!a.pilih && ditutupUntuk !== a.pilih.id));
@@ -200,6 +212,17 @@ export function SLD() {
   };
   const hapusPilihan = () => { if (a.terpilih.length > 1) a.hapusTerpilih(); else if (a.pilih) a.hapus(a.pilih); };
   const ekspor = (k: string, f: () => Promise<void>) => () => void jalankan(k, f);
+  const keChecklist = () => {
+    const bagian = bagianBoq(a.proyek), banyak = bagian.length > 1;
+    const n = kirimKeAlat('cekbarang', {
+      sumber: 'BOQ Single Line Diagram', project: a.dok.blok.proyek,
+      barang: bagian.flatMap(b => b.baris.map(r => ({
+        nama: r.contoh.nama || r.model || r.merek, spek: [r.merek, r.model].filter(Boolean).join(' '), qty: r.qty, satuan: r.satuan,
+        ...(banyak ? { kategori: b.judul } : {}),
+      }))),
+    });
+    if (!n) setPesan({ t: 'BOQ masih kosong - tambahkan perangkat dulu.', galat: true });
+  };
   return (
     <div data-tanpa-miring className={penuh ? 'fixed inset-0 z-[900] bg-slate-100 p-2 flex flex-col gap-2' : 'space-y-3'}>
       <section aria-label="Toolbar SLD" className="relative z-30 rounded-2xl bg-white border border-slate-200 divide-y divide-slate-100">
@@ -292,6 +315,9 @@ export function SLD() {
               {(!opsi.sheet2 || simpleMode ? [1] as const : [1, 2] as const).map(n => (
                 <ItemMenu key={n} ikon={IkonGambar} label={`PNG Sheet ${n}`} onClick={ekspor(`png${n}`, () => unduhPng(a.dok, n, opsi))} />
               ))}
+              <GarisMenu />
+              <JudulMenu>Lanjutkan ke</JudulMenu>
+              <ItemMenu ikon={ClipboardCheck} label="Checklist Barang (dari BOQ)" onClick={keChecklist} />
             </Menu>
           </div>
         </div>

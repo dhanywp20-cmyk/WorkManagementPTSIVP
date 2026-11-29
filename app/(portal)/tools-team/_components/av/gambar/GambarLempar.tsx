@@ -22,7 +22,7 @@ export function GambarLempar({ tinggiM, bawahM, dekatM, jauhM, lensaRendahM, len
     </g>
   );
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="Tampak samping jarak lempar proyektor" fontFamily={HURUF}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="Tampak samping jarak lempar proyektor" data-gambar-av="lempar" fontFamily={HURUF}>
       <text x={12} y={18} fontSize={10.5} fontWeight={700} fill="#64748b" letterSpacing={0.6}>TAMPAK SAMPING</text>
       {plafon && <line x1={KIRI - 10} x2={W - KANAN} y1={Y(tinggiMaks - 0.05)} y2={Y(tinggiMaks - 0.05)} stroke="#cbd5e1" strokeWidth={1.5} strokeDasharray="6 4" />}
       <line x1={KIRI - 10} x2={W - KANAN} y1={Y(0)} y2={Y(0)} stroke="#94a3b8" strokeWidth={1.5} />

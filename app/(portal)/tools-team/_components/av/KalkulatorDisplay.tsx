@@ -4,6 +4,7 @@ import { useIsi } from '../bersama/berkas/isian';
 import { Angka, Catatan, f, Kartu, kelasInput, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/ui';
 import { bukaCetak, diagramSusunan, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
 import { isiLembarBom, TabelBom, teksBarisBom } from '../bersama/TabelBom';
+import { KirimAlat } from '../bersama/KirimAlat';
 import { usePustaka } from '../pustaka/usePustaka';
 import { PANEL_VIDEOWALL, videowallUntuk } from '@/lib/av/layar-proyektor';
 import { totalPenawaran, type JenisPandang, ukuranDariDiagonal } from '@/lib/av/hitung';
@@ -14,7 +15,9 @@ import {
 import { angkaDari, teksDari } from '@/lib/pustaka';
 import { GambarPandang } from './gambar/GambarPandang';
 import { GambarVideowall } from './gambar/GambarVideowall';
+import { seksiGambar } from './gambar/ekspor';
 
+const PERANGKAT_SLD = new Set(['panel', 'controller', 'player', 'ifp', 'kamera', 'mic', 'dongle']);
 const JENIS: { v: JenisPandang; l: string }[] = [
   { v: 'umum', l: 'Umum (video, presentasi)' },
   { v: 'analitis', l: 'Analitis (dokumen, spreadsheet)' },
@@ -124,7 +127,9 @@ export function KalkulatorDisplay() {
             satu('Kelengkapan', [ops && 'OPS PC', kamera && 'kamera', mic && 'speakerphone', dongle > 0 && `${dongle} dongle`].filter(Boolean).join(', ') || '—')],
           kanan: [satu('Penonton terjauh', `${f(jarak, 1)} m · ${JENIS.find(j => j.v === jenisPandang)!.l}`),
             satu('Diagonal minimum', `${f(saran.diagonalMin, 0)}"`, true), satu('Daya / ruang', `±${f(dI.totalW, 0)} W · ${f(dI.arusA, 1)} A`)] },
-      ...(jenis === 'videowall' ? [{ judul: 'Susunan panel', jenis: 'html' as const, html: diagramSusunan(kolom, baris, vw.lebarM, vw.tinggiM, 'panel') }] : []),
+      ...(jenis === 'videowall'
+        ? [seksiGambar('Tampak depan videowall', 'videowall')[0] ?? { judul: 'Susunan panel', jenis: 'html' as const, html: diagramSusunan(kolom, baris, vw.lebarM, vw.tinggiM, 'panel') }]
+        : seksiGambar('Tampak samping · jarak pandang IFP', 'pandang')),
       { judul: adaHarga ? 'Rincian penawaran' : 'Daftar material', jenis: 'tabel', ...isiLembarBom(barisBom, harga, ppn, nilai) },
     ],
     catatan: 'Jumlah bracket, kabel, stop kontak & jalur power adalah perkiraan lapangan dari AV Solution Tools. Pastikan panel mendukung jalur sinyal yang dipilih; verifikasi datasheet, stok & harga sebelum penawaran resmi.',
@@ -237,6 +242,11 @@ export function KalkulatorDisplay() {
           <Angka label="PPN" nilai={ppn} satuan="%" onUbah={v => v >= 0 && v <= 30 && setPpn(v)} />
         </div>
         <TabelBom baris={barisBom} harga={harga} setHarga={setHarga} ppn={ppn} nilai={nilai} />
+        <KirimAlat sumber={`BOM ${judulAlat}`} project={project}
+          checklist={() => barisBom.filter(b => b.qty > 0).map(b => ({ nama: b.item, qty: b.qty, satuan: b.satuan, ket: b.ket }))}
+          sld={() => barisBom.filter(b => b.qty > 0 && PERANGKAT_SLD.has(b.kunci)).map(b => (b.kunci === 'panel'
+            ? { nama: `Videowall ${kolom} × ${baris}`, spek: panel.nama, qty: Math.max(1, screen), satuan: 'unit', ket: `${kolom * baris} panel ${panel.diagonalInci}" · ${f(vw.lebarM)} × ${f(vw.tinggiM)} m` }
+            : { nama: b.item, qty: b.qty, satuan: b.satuan, ket: b.ket }))} />
         <Catatan>Isi harga satuan untuk membuat lembar penawaran. Simpan ke proyek menyimpan potret lembar ini di Project Progress.</Catatan>
       </Kartu>
         </div>

@@ -17,7 +17,7 @@ export function GambarPandang({ tinggiM, jarakM, bawahM = 0.9, mataM = 1.2 }: { 
   const lantai = Y(0), xPenonton = jarakM !== undefined ? X(jarakM) : null;
   const kepala = Math.max(5, 0.11 * s);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="Tampak samping jarak pandang" fontFamily={HURUF}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="Tampak samping jarak pandang" data-gambar-av="pandang" fontFamily={HURUF}>
       <text x={12} y={16} fontSize={10.5} fontWeight={700} fill="#64748b" letterSpacing={0.6}>TAMPAK SAMPING</text>
       {ZONA.map((z, i) => {
         const x0 = X(i ? ZONA[i - 1].k * t : 0), x1 = X(z.k * t);
