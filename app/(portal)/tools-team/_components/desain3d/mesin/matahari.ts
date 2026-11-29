@@ -3,7 +3,7 @@ import type { Ruang } from '../inti';
 import { batasDunia } from './kamera';
 import type { Mesin } from './tipe';
 
-const ARAH: [number, number, number] = [0, 10, 5];
+const ARAH: [number, number, number] = [0, 1, 0];
 
 export function pasMatahari(m: Mesin, ruang: Ruang) {
   const { THREE } = m;
@@ -12,12 +12,12 @@ export function pasMatahari(m: Mesin, ruang: Ruang) {
   const pusat = new THREE.Vector3(bt.x / 2, 0, bt.z / 2);
   const diag = Math.hypot(bt.x, bt.z, bt.t);
   m.jangkauan = diag;
-  const arah = new THREE.Vector3(...ARAH).normalize();
+  const arah = new THREE.Vector3(...ARAH).normalize(), atas = new THREE.Vector3(0, 0, -1);
   L.target.position.copy(pusat);
   L.position.copy(pusat).addScaledVector(arah, diag + 5);
   L.updateMatrixWorld(); L.target.updateMatrixWorld();
 
-  const lihat = new THREE.Matrix4().lookAt(L.position, pusat, new THREE.Vector3(0, 1, 0));
+  const lihat = new THREE.Matrix4().lookAt(L.position, pusat, atas);
   const keKamera = new THREE.Matrix4().makeTranslation(L.position.x, L.position.y, L.position.z).multiply(lihat).invert();
   let x = 0, y = 0, dekat = Infinity, jauh = 0;
   const v = new THREE.Vector3(), tepi = 0.6;
@@ -27,6 +27,7 @@ export function pasMatahari(m: Mesin, ruang: Ruang) {
     dekat = Math.min(dekat, -v.z); jauh = Math.max(jauh, -v.z);
   }
   const k = L.shadow.camera as T.OrthographicCamera;
+  k.up.copy(atas);
   k.left = -x; k.right = x; k.top = y; k.bottom = -y;
   k.near = Math.max(0.1, dekat - 1); k.far = jauh + 1;
   k.updateProjectionMatrix();

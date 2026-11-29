@@ -4,7 +4,7 @@ import { DISPLAY, labelLangkah, LANGKAH_SNAP, nirkabel, SUDUT_SNAP } from '../in
 import { GarisMenu, JudulMenu, Menu, Sakelar } from '../../bersama/MenuBilah';
 import type { AlatDesain } from './alat';
 
-interface Centang { v: boolean; s: (v: boolean) => void; l: string }
+interface Centang { v: boolean; s: (v: boolean) => void; l: string; j?: string }
 
 function Pilihan<T extends number>({ nilai, opsi, label, onPilih }: { nilai: T | null; opsi: readonly T[]; label: (v: T) => string; onPilih: (v: T) => void }) {
   return (
@@ -39,13 +39,17 @@ export function MenuTampilan({ a }: { a: AlatDesain }) {
   const { sinarNyata, setSinarNyata, sembunyiTeks, setSembunyiTeks, jarakDinding, setJarakDinding, teksSinar, setTeksSinar, adaProyektor, bayangan, benda, detailBlending, garisUkur,
     gridSinar, setGridSinar, jangkau, jumlahProyektor, kabel, kabelPower, kerucut, labelProduk, setBayangan, setDetailBlending, setGarisUkur, setJangkau, setKabelPower, setKerucut,
     setLabelProduk, setSinar, setTampilBlending, setTampilKabel, setUkur, sinar, tampilBlending, tampilKabel, tampilShare, setTampilShare, ukur } = a.K;
+  const ikutTulisan = (s: (v: boolean) => void) => (v: boolean) => { s(v); if (v && sembunyiTeks) setSembunyiTeks(false); };
+  const teks = (v: boolean, s: (v: boolean) => void, l: string): Centang => ({
+    v: v && !sembunyiTeks, s: ikutTulisan(s), l, j: sembunyiTeks ? 'Tulisan di kanvas sedang mati - menyalakan ini ikut menyalakannya' : undefined,
+  });
   const kelompok: { judul: string; isi: Centang[] }[] = ([
     { judul: 'Ukuran & label', isi: [
-      { v: ukur, s: setUkur, l: 'Ukuran' },
-      { v: jarakDinding, s: setJarakDinding, l: 'Jarak ke dinding' },
-      ...(benda.some(b => DISPLAY.includes(b.jenis)) ? [{ v: garisUkur, s: setGarisUkur, l: 'Garis ukuran (mm)' }] : []),
-      { v: labelProduk, s: setLabelProduk, l: 'Label produk' },
-      { v: !sembunyiTeks, s: (v: boolean) => setSembunyiTeks(!v), l: 'Tulisan di kanvas' },
+      { v: !sembunyiTeks, s: (v: boolean) => setSembunyiTeks(!v), l: 'Tulisan di kanvas', j: 'Semua tulisan di kanvas: label produk, angka ukuran, keterangan sinar & blending' },
+      { v: ukur, s: ikutTulisan(setUkur), l: 'Ukuran' },
+      { v: jarakDinding, s: ikutTulisan(setJarakDinding), l: 'Jarak ke dinding' },
+      ...(benda.some(b => DISPLAY.includes(b.jenis)) ? [{ v: garisUkur, s: ikutTulisan(setGarisUkur), l: 'Garis ukuran (mm)' }] : []),
+      teks(labelProduk, setLabelProduk, 'Label produk'),
     ] },
     { judul: 'Analisis', isi: [
       { v: kerucut, s: setKerucut, l: 'Sudut pandang' },
@@ -58,9 +62,9 @@ export function MenuTampilan({ a }: { a: AlatDesain }) {
       { v: sinar, s: setSinar, l: 'Sinar proyektor' },
       ...(sinar ? [{ v: sinarNyata, s: setSinarNyata, l: 'Sinar nyata' }] : []),
       ...(sinar ? [{ v: gridSinar, s: setGridSinar, l: 'Grid sinar' }] : []),
-      ...(sinar ? [{ v: teksSinar, s: setTeksSinar, l: 'Keterangan sinar' }] : []),
+      ...(sinar ? [teks(teksSinar, setTeksSinar, 'Keterangan sinar')] : []),
       ...(jumlahProyektor >= 2 ? [{ v: tampilBlending, s: setTampilBlending, l: 'Area blending' }] : []),
-      ...(jumlahProyektor >= 2 && tampilBlending ? [{ v: detailBlending, s: setDetailBlending, l: 'Keterangan blending' }] : []),
+      ...(jumlahProyektor >= 2 && tampilBlending ? [teks(detailBlending, setDetailBlending, 'Keterangan blending')] : []),
     ] : [] },
     { judul: 'Render', isi: [{ v: bayangan, s: setBayangan, l: 'Bayangan & cahaya' }] },
   ] as { judul: string; isi: Centang[] }[]).filter(k => k.isi.length);
@@ -72,7 +76,7 @@ export function MenuTampilan({ a }: { a: AlatDesain }) {
           {i > 0 && <GarisMenu />}
           <JudulMenu>{k.judul}</JudulMenu>
           <div className="space-y-2 px-2.5 pb-1.5 pt-0.5">
-            {k.isi.map(c => <Sakelar key={c.l} label={c.l} nilai={c.v} onUbah={c.s} />)}
+            {k.isi.map(c => <Sakelar key={c.l} label={c.l} nilai={c.v} onUbah={c.s} judul={c.j} />)}
           </div>
         </div>
       ))}
