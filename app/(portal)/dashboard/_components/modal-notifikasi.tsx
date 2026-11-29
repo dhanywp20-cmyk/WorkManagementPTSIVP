@@ -51,8 +51,6 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
     if (pushStatus === 'unsupported' || pushStatus === 'denied') return;
     setPushGalat(null);
     setPushProses(true);
-    // Batas waktu: requestPermission() / serviceWorker.ready bisa menggantung selamanya (prompt izin
-    // diabaikan, service worker gagal terpasang) dan membuat tombol ini terkunci sampai halaman dimuat ulang.
     let timer: ReturnType<typeof setTimeout> | undefined;
     const habisWaktu = new Promise<'habis'>(res => { timer = setTimeout(() => res('habis'), 15_000); });
     try {
@@ -75,7 +73,6 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
     }
   };
 
-  // Pesan galat push hilang sendiri, supaya tidak menutupi isi halaman terus-menerus.
   useEffect(() => {
     if (!pushGalat) return;
     const t = setTimeout(() => setPushGalat(null), 6000);

@@ -132,7 +132,6 @@ export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
         ).order('created_at', { ascending: false }).limit(30);
         let supRouted: BarisReq[] = [];
         try {
-          // routing_status bisa tertinggal "supervisor_assign" setelah request selesai.
           const { data } = await excludeDone(supabase.from('project_requests')
             .select('id, project_name, status, sales_name, assign_name, created_at, routing_status, assigned_supervisor_id')
             .eq('assigned_supervisor_id', currentUser.id).eq('routing_status', 'supervisor_assign'))
@@ -264,7 +263,6 @@ export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
             .neq('status', 'done').neq('status', 'cancelled')
             .eq('assigned_to', currentUser.username)
             .order('due_date', { ascending: true }).limit(20),
-          // routing_status bisa tertinggal "supervisor_assign" setelah jadwal selesai.
           supabase.from('reminders')
             .select('id, project_name, category, due_date, status, assigned_to, created_at')
             .eq('assigned_supervisor_id', currentUser.id).eq('routing_status', 'supervisor_assign')

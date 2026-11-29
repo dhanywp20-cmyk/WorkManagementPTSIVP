@@ -20,7 +20,6 @@ export interface KolomInfoTiketProps {
   set: (patch: Partial<NewTicketForm>) => void;
   setSelectedReminder: import("react").Dispatch<import("react").SetStateAction<ReminderRef | null>>;
   switchProjectType: (type: "new" | "existing") => void;
-  /** Edit ticket yang sudah ada: tanpa pilihan Tipe Project & pencarian project. */
   modeEdit?: boolean;
 }
 

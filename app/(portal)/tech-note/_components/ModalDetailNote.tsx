@@ -19,8 +19,6 @@ export interface ModalDetailNoteProps {
 }
 
 export function ModalDetailNote({ bolehEditNote, bukaEditNote, canManage, detailHistory, detailNote, hapusNote, setApprovalForm, setApproveModal, setDetailNote }: ModalDetailNoteProps) {
-  // Penulis (handler) yang catatannya diminta revisi / ditolak: tampilkan
-  // ajakan jelas untuk memperbarui link/file lalu mengajukan ulang.
   const perluPerbaikan = !!detailNote && !canManage && bolehEditNote(detailNote)
     && (detailNote.status === 'revision' || detailNote.status === 'rejected');
   return (

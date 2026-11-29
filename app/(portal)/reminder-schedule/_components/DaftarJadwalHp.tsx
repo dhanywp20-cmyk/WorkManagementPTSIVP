@@ -111,7 +111,11 @@ export function DaftarJadwalHp({
               )}
               {canApproveAssign && !r.assigned_to && r.notes?.includes('[REQUEST SALES]') && (r.routing_status !== 'internal_review' || bolehLewatiReview) && (
                 <>
-                  <ApproveIconBtn onClick={() => { setApproveTarget(r); setApproveBatchSiblings(group.filter(gr => gr.id !== r.id && gr.batch_id === r.batch_id && !gr.assigned_to)); setApproveAssignTo(''); setApproveDate(r.due_date); setApproveTime(r.due_time); }} title="Setujui & Tugaskan" pulse />
+                  <ApproveIconBtn onClick={() => {
+                    setApproveTarget(r);
+                    setApproveBatchSiblings(group.filter(gr => gr.id !== r.id && gr.batch_id === r.batch_id && !gr.assigned_to));
+                    setApproveAssignTo(''); setApproveDate(r.due_date); setApproveTime(r.due_time);
+                  }} title="Setujui & Tugaskan" pulse />
                   <button aria-label="Tolak" onClick={() => handleAdminReject(r)} title="Tolak"
                     className="w-8 h-8 shrink-0 bg-red-50 hover:bg-red-500 text-red-500 hover:text-white border border-red-200 rounded-lg flex items-center justify-center transition-all">
                     <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>

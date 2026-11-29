@@ -15,10 +15,6 @@ const LABEL = "block text-[11px] font-bold mb-1.5 tracking-widest uppercase";
 
 const teks = (v: unknown) => (v === null || v === undefined ? '' : String(v));
 
-/**
- * Edit Detail & Alihkan — memakai tata letak yang sama dengan "Buat Ticket Baru",
- * semua kolom terisi dari data ticket. "Tugaskan ke" kosong = handler tetap.
- */
 export function AdminEditModal({
   adminEditTicket, adminRerouteTo, setAdminRerouteTo, adminEditSaving,
   supervisorMembers, teamPTSMembers, adminEditForm, setAdminEditForm,

@@ -230,12 +230,10 @@ export function tulisWarnaKeCSS(m: Merek = merekSekarang): void {
   tulisGayaKeCSS(m);
 }
 
-/** Sama dengan KUNCI_GAYA_BAWAAN di components/shared/Tema.tsx (dibaca skrip tema awal sebelum merek termuat). */
 const KUNCI_GAYA_BAWAAN = 'wm-gaya-bawaan';
 
 const hexAtau = (nilai: string, bawaan: string) => (/^#[0-9a-f]{6}$/i.test(nilai ?? '') ? nilai : bawaan);
 
-/** Token Glass & Matte (tema-glass-merah.css / tema-aksen-biru.css) + gaya bawaan desktop untuk components/shared/Tema. */
 function tulisGayaKeCSS(m: Merek): void {
   const akar = document.documentElement;
   akar.style.setProperty('--merek-kartu-glass', hexAtau(m.warnaKartuGlass, MEREK_BAWAAN.warnaKartuGlass));

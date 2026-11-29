@@ -7,7 +7,6 @@ type Note = { id: string; title: string; product: string | null; cocok: string[]
 
 export function SolusiSerupa({ ticketId, teks }: { ticketId: string; teks: string }) {
   const [data, setData] = useState<{ tiket: Tiket[]; techNote: Note[] } | null>(null);
-  // Tertutup saat detail baru dibuka supaya tidak memenuhi layar.
   const [buka, setBuka] = useState(false);
 
   useEffect(() => {
