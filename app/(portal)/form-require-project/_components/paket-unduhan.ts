@@ -5,6 +5,7 @@ import { berkasPaketSld, htmlSeksiSld, isiSeksiSld, type TautanSld } from './sld
 import { berkasPaketScreen, htmlSeksiScreen, isiSeksiScreen } from './screen-connection-paket';
 import type { TautanScreen } from './screen-connection-request';
 import { pdfDariGambar } from '@/lib/pdf-gambar';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface ArgPaket {
   selectedRequest: ProjectRequest;
@@ -117,7 +118,7 @@ export async function unduhPaketRequest({ selectedRequest, attachments, ccLabel,
     notify('info', 'Menyiapkan paket download...');
   try {
     const enc = new TextEncoder();
-    const dateStr = new Date().toISOString().split('T')[0];
+    const dateStr = tanggalLokal();
     const projectSlug = selectedRequest.project_name.replace(/[^a-zA-Z0-9]/g, '_').substring(0, 30);
     const folderName = `FormRequire_${projectSlug}_${dateStr}`;
     const zipFiles: { name: string; data: Uint8Array }[] = [];

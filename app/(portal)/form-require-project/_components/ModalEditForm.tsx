@@ -6,6 +6,7 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { namaRuangan, type EditRoomFields } from './ruangan';
 import { CheckGroup, RadioGroup } from './InputPilihan';
 import { ProjectRequest, RoomDetail } from './shared';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface ModalEditFormProps {
   editCur: EditRoomFields;
@@ -78,7 +79,7 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                 <div>
                   <label htmlFor="f-form-require-project-page-5" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Target Selesai</label>
                   <input id="f-form-require-project-page-5" type="date" value={editDueDate} onChange={e => setEditDueDate(e.target.value)}
-                    min={new Date().toISOString().split('T')[0]}
+                    min={tanggalLokal()}
                     className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 focus:border-amber-400 transition-all text-sm bg-white outline-hidden cursor-pointer"
                     style={{ color: editDueDate ? '#374151' : '#9ca3af' }} />
                   {editDueDate && (

@@ -6,6 +6,7 @@ import { type Brand } from '@/lib/brand-routing';
 import { Ikon } from '@/components/shared/Ikon';
 import { RequestJadwalWaktu } from './RequestJadwalWaktu';
 import { RequestJadwalProyek } from './RequestJadwalProyek';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface JadwalRequest {
   project_name: string;
@@ -66,7 +67,7 @@ export function RequestJadwalModal({
     address: '',
     category: 'Demo Product',
     product_type: '',
-    due_date: new Date().toISOString().split('T')[0],
+    due_date: tanggalLokal(),
     progress_start_date: '',
     progress_target_date: '',
     extra_dates: [],

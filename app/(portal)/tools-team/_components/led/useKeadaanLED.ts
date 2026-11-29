@@ -16,6 +16,7 @@ import type { SubLED } from './panel/BarSub';
 import { useIsianLED } from './useIsianLED';
 import { useTurunanLED } from './useTurunanLED';
 import { gabungRef } from './refPakai';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export function useKeadaanLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; onSub?: (sub: SubLED) => void }) {
   const [tampilan, setTampilan] = useState<SubLED>(subAwal);
@@ -61,7 +62,7 @@ export function useKeadaanLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
       return true;
     },
     kosongkan: () => {
-      const v = { ...isianAwal, pembuat, tanggal: new Date().toISOString().slice(0, 10) };
+      const v = { ...isianAwal, pembuat, tanggal: tanggalLokal() };
       terapkan(v); riwayat.mulaiBaru(v);
     },
   });

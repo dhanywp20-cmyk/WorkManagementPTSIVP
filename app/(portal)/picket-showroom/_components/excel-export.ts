@@ -2,6 +2,7 @@ import { loadXLSX, type PustakaXlsx } from '@/lib/xlsx-loader';
 import { PiketRow, KegiatanEntry, bacaPicPiket } from './shared';
 import { labelKelompokPTS } from '@/lib/kelompok/inti';
 import { daftarPilihan, denganNilai, produkSpesifik } from '@/lib/daftar-pilihan';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export function exportToExcel(allRows:PiketRow[], kegiatanList:KegiatanEntry[], periodLabel?:string) {
   const runExport = (XLSX: PustakaXlsx) => {
@@ -379,7 +380,7 @@ export function exportToExcel(allRows:PiketRow[], kegiatanList:KegiatanEntry[], 
       XLSX.utils.book_append_sheet(wb,ws,'⚡ Beban Daya');
     }
 
-    const fileName=`Piket_Showroom_${periodLabel?periodLabel.replace(/[^\w]+/g,'_'):new Date().toISOString().slice(0,10)}.xlsx`;
+    const fileName=`Piket_Showroom_${periodLabel?periodLabel.replace(/[^\w]+/g,'_'):tanggalLokal()}.xlsx`;
     XLSX.writeFile(wb,fileName,{bookType:'xlsx',type:'binary',cellStyles:true});
   };
 

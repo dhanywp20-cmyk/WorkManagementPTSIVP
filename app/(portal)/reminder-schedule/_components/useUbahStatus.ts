@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { compressImage } from '@/lib/image-compress';
 import { efekPeramban } from '@/lib/efek-peramban';
 import { ubahStatusJadwal } from '@/lib/jadwal/status';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface UbahStatusKonteks {
   currentUser: TeamUser | null;
@@ -86,7 +87,7 @@ export function useUbahStatus(k: UbahStatusKonteks) {
       setInstallerName('');
       setInstallerUserId(null);
       setInstallerDaerah('');
-      setBastDate(new Date().toISOString().split('T')[0]);
+      setBastDate(tanggalLokal());
       setDisplayType(null);
       setRequiresMiddleware(false);
       setRequiresControllerAuto(false);

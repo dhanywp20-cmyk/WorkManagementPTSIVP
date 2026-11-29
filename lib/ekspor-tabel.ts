@@ -1,5 +1,6 @@
 import { loadXLSX } from './xlsx-loader';
 import { bukaCetak, type Lembar, namaBerkas, unduhLembarPNG } from './lembar-cetak';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 type Sel = string | number | null | undefined;
 export interface KolomEkspor<T> { judul: string; ambil: (r: T) => Sel; angka?: boolean; hanyaExcel?: boolean }
@@ -61,7 +62,7 @@ export function eksporExcel<T>(e: Ekspor<T>): Promise<void> {
         wl['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(0, l.kolom.length - 1) } }];
         XLSX.utils.book_append_sheet(wb, wl, namaSheet(l.nama));
       }
-      const hariIni = new Date().toISOString().slice(0, 10);
+      const hariIni = tanggalLokal();
       XLSX.writeFile(wb, `${namaBerkas(e.judul, e.judul.includes(hariIni) ? '' : hariIni)}.xlsx`);
       ok();
     } catch (x) { gagal(x); }

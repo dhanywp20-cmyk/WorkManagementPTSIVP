@@ -9,6 +9,7 @@ import { NAMA_VP_LAMA } from '@/lib/av/hitung';
 import { bacaRefPakai, type RefPakai } from './refPakai';
 import { bersihkanLayar, type LayarTambahan } from './layar';
 import { bersihkanRuang, RUANG_AWAL, type RuangLED } from './ruang';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export function useIsianLED() {
   const [modeHw, setModeHw] = useState<'otomatis' | 'manual'>('otomatis');
@@ -17,7 +18,7 @@ export function useIsianLED() {
   const [kartuPilih, setKartuPilih] = useState('');
   const [project, setProject] = useState('');
   const [customer, setCustomer] = useState('');
-  const [tanggal, setTanggal] = useState(() => new Date().toISOString().slice(0, 10));
+  const [tanggal, setTanggal] = useState(() => tanggalLokal());
   const [pembuat, setPembuat] = useState(() => getSession<{ full_name?: string }>()?.full_name ?? '');
 
   const [mode, setMode] = useState<'ukuran' | 'jumlah'>('ukuran');

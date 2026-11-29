@@ -4,6 +4,7 @@ import { unduhUrl } from '@/lib/lembar-cetak';
 import { bacaBerkasObjekSaya, berkasObjekSaya, type IsiObjekSaya, MAKS_BYTE_MODEL, periksaObjekSaya } from '@/lib/objek-saya';
 import { type Benda, bendaBaru, idBaru } from '../inti';
 import type { KeadaanDesain } from '../useKeadaanDesain';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 const API = '/api/tools-team/objek-saya';
 
@@ -133,7 +134,7 @@ export function useObjekSaya(K: KeadaanDesain) {
     setSibuk(null);
     const blob = new Blob([JSON.stringify(berkasObjekSaya(objek))], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const tgl = new Date().toISOString().slice(0, 10);
+    const tgl = tanggalLokal();
     unduhUrl(url, `objek-saya-${isi.length === 1 ? isi[0].nama.replace(/[^\w-]+/g, '-').slice(0, 40) : tgl}.json`);
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
     setPesan(`${objek.length} objek diekspor (${(blob.size / 1024).toFixed(0)} KB).`);

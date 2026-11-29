@@ -7,6 +7,7 @@ import { CATEGORIES, REVIEW_TRIGGER_CATEGORIES, INCENTIVE_TRIGGER_CATEGORIES, fo
 export { CATEGORIES, REVIEW_TRIGGER_CATEGORIES, INCENTIVE_TRIGGER_CATEGORIES, formatDate, newBatchId };
 import { PRODUCT_TYPES, DAILY_REPORT_CATEGORIES, CATEGORY_CONFIG, PIE_COLORS, formatDatetime, type Priority, type RepeatType, type TeamUser,
   type GuestUser } from '@/lib/jadwal/tampilan';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 export { PRODUCT_TYPES, DAILY_REPORT_CATEGORIES, CATEGORY_CONFIG, PIE_COLORS, formatDatetime };
 export type { Priority, RepeatType, TeamUser, GuestUser };
 
@@ -145,7 +146,7 @@ export async function fetchManagerTargets(): Promise<{ id: string; full_name: st
 }
 
 export function isDueToday(due_date: string) {
-  return due_date === new Date().toISOString().split('T')[0];
+  return due_date === tanggalLokal();
 }
 
 export async function sendFonnteWA(

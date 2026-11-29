@@ -3,6 +3,7 @@
 import { Status, Reminder, TeamUser } from './shared';
 import { supabase } from '@/lib/supabase';
 import { galatPelaksanaan, simpanDetailPelaksanaan, type IsianPelaksanaan } from '@/lib/jadwal/status';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface ModePenyelesaianKonteks {
   bastDate: string;
@@ -49,7 +50,7 @@ export function useModePenyelesaian(k: ModePenyelesaianKonteks) {
     setInstallerName(r.installer_name ?? '');
     setInstallerUserId(r.installer_user_id ?? null);
     setInstallerDaerah(r.installer_daerah ?? '');
-    setBastDate(r.bast_date ?? new Date().toISOString().split('T')[0]);
+    setBastDate(r.bast_date ?? tanggalLokal());
     setDisplayType(r.display_type ?? null);
     setRequiresMiddleware(r.requires_middleware === true);
     setRequiresControllerAuto(r.requires_controller_automation === true);
