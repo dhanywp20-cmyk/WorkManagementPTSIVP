@@ -6,6 +6,7 @@ import { isPimpinan } from '@/lib/pimpinan';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
 import { hasFullAccess } from '@/lib/constants';
 import type { User, Tab, Stats, AuditRow, TicketRow, ReminderRow, ProjectRow } from './AnalyticsPlatform';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface AnalyticsPlatformKonteks {
   injectedUser: User | undefined;
@@ -46,7 +47,7 @@ export function useAnalyticsPlatform(k: AnalyticsPlatformKonteks) {
     return startSessionWatcher();
   }, [injectedUser]);
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = tanggalLokal();
 
   const loadStats = useCallback(async () => {
     if (!user) return;

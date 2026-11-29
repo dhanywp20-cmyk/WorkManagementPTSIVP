@@ -12,7 +12,6 @@ export function tiketNotifikasiSaya(currentUser: User | null, teamMembers: TeamM
     const namesToCheck = [...new Set([assignedName, currentUser.full_name].filter(Boolean))]
       .map(n => n.toLowerCase().trim());
     return tickets.filter((t) => {
-      // routing_status bisa tertinggal "supervisor_assign" setelah ticket selesai; ticket selesai tidak perlu di-assign lagi.
       const routedToMe = t.routing_status === "supervisor_assign" && t.assigned_supervisor_id === currentUser.id
         && !TIKET_SELESAI.includes(t.status ?? "");
       if (routedToMe) return true;

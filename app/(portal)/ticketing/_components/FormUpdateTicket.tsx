@@ -27,7 +27,6 @@ export interface FormUpdateTicketProps {
   notesWajib: boolean;
   addActivity: () => void;
   uploading: boolean;
-  /** Pengisi bukan handler yang di-assign — hanya membantu update. */
   membantu?: boolean;
 }
 

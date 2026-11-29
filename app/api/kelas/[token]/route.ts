@@ -163,8 +163,14 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ token: str
         const { data: baru, error } = await db.from('lc_eks_hasil').insert({
           kelas_id: kelas.id, peserta_id: peserta.id, percobaan: (daftarHasil[0]?.percobaan ?? 0) + 1, urutan_soal: urutan,
         }).select('id,percobaan,urutan_soal,mulai_pada,selesai_pada,benar,jumlah,skor,lulus').single();
-        if (error || !baru) return galat('Gagal memulai. Coba lagi.', 500);
-        h = baru as Hasil;
+        if (error?.code === '23505') {
+          h = (await hasilPeserta(db, peserta.id)).find(x => !x.selesai_pada);
+          if (!h) return galat('Gagal memulai. Coba lagi.', 409);
+        } else if (error || !baru) {
+          return galat('Gagal memulai. Coba lagi.', 500);
+        } else {
+          h = baru as Hasil;
+        }
       }
       const { data: soal } = await db.from('lc_questions').select('id,question,option_a,option_b,option_c,option_d,gambar_url').in('id', h.urutan_soal);
       const peta = new Map(((soal ?? []) as { id: string; question: string; option_a: string; option_b: string; option_c: string; option_d: string; gambar_url: string | null }[]).map(s => [s.id, s]));

@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { logAudit } from '@/lib/audit';
 import { appLink } from '@/lib/app-url';
 import { loadXLSX, type PustakaXlsx } from '@/lib/xlsx-loader';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface AksiJadwalKonteks {
   currentUser: TeamUser | null;
@@ -172,7 +173,7 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
       ws['!rows'] = [{hpt:28},{hpt:16},{hpt:6},{hpt:26}];
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, '\uD83D\uDDD3\uFE0F Request Schedule');
-      XLSX.writeFile(wb, `ReminderSchedule_PTS_${new Date().toISOString().split('T')[0]}.xlsx`, { bookType:'xlsx', type:'binary', cellStyles:true });
+      XLSX.writeFile(wb, `ReminderSchedule_PTS_${tanggalLokal()}.xlsx`, { bookType:'xlsx', type:'binary', cellStyles:true });
       notify('success', 'Export Excel berhasil!');
     };
     loadXLSX(runExport, () => notify('error', 'Gagal memuat library Excel.'));

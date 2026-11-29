@@ -1,23 +1,13 @@
 'use client';
 import { useEffect, useSyncExternalStore } from 'react';
 
-/* Pilihan tampilan: Glass / Matte (kelas html.gaya-matte). Mode gelap sudah tidak dipakai.
-   - Glass = tampilan bingkai hangat beraksen merah; Matte = bingkai navy + kartu beraksen biru
-     (tema-aksen-biru.css).
-   - Desktop memilih lewat tombol di sidebar; HP lewat tombol di nav bawah. Pilihan disimpan di
-     localStorage (per perangkat).
-   - Belum memilih: HP = Matte; desktop mengikuti "Tampilan bawaan desktop" di Admin Panel.
-   - Bilah status (meta theme-color, dan bilah status APK lewat AndroidApp.warnaBilah) ikut warna
-     tampilan supaya menyatu dengan header. */
 export const KUNCI_TEMA = 'wm-tema';
 export const KUNCI_GAYA = 'wm-gaya';
-/** Gaya bawaan desktop dari Admin Panel > Dashboard Setting (ditulis lib/merek/inti.ts). */
 export const KUNCI_GAYA_BAWAAN = 'wm-gaya-bawaan';
 const KELAS = 'gelap';
 const KELAS_MATTE = 'gaya-matte';
 const LEBAR_HP = '(max-width: 767px)';
 
-/** Warna bilah status per tampilan: navy bingkai Matte, merah header Glass. */
 export const WARNA_BILAH = { matte: '#0f2559', glass: '#e11d48' } as const;
 
 export const SKRIP_TEMA_AWAL = `try{var d=document.documentElement,h=matchMedia('${LEBAR_HP}').matches,l=localStorage,g=l.getItem('${KUNCI_GAYA}');if(h?g!=='glass':(g||l.getItem('${KUNCI_GAYA_BAWAAN}'))==='matte')d.classList.add('${KELAS_MATTE}')}catch(e){}`;
@@ -35,7 +25,6 @@ function terapkan(gelap: boolean) {
 
 type JendelaApk = Window & { AndroidApp?: { warnaBilah?: (hex: string) => void } };
 
-/** Bilah status mengikuti tampilan: meta theme-color (browser HP) & bilah status APK 1.0.5+. */
 function setelBilah(matte: boolean) {
   const warna = matte ? WARNA_BILAH.matte : WARNA_BILAH.glass;
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', warna));
@@ -48,7 +37,6 @@ function terapkanGaya(matte: boolean) {
   window.dispatchEvent(new CustomEvent('wm-gaya', { detail: matte }));
 }
 
-/** Samakan kelas html dengan pilihan tersimpan & lebar layar (dipanggil saat awal, ganti lebar, atau tab lain mengubah). */
 function selaraskan() {
   if (sedangGelap()) terapkan(false);
   const pilihan = baca(KUNCI_GAYA);
@@ -84,7 +72,6 @@ const langgananGaya = (ubah: () => void) => {
   return () => window.removeEventListener('wm-gaya', ubah);
 };
 
-/** Gaya Glass / Matte (tombol di sidebar desktop & nav bawah HP). Mengembalikan [matte, tukar]. */
 export function useGaya(): [boolean, () => void] {
   const matte = useSyncExternalStore(langgananGaya, sedangMatte, () => false);
   const tukar = () => {
@@ -95,7 +82,6 @@ export function useGaya(): [boolean, () => void] {
   return [matte, tukar];
 }
 
-/** Ikon gaya: Matte = lingkaran setengah padat, Glass = panel kaca berkilau. */
 export function IkonGaya({ matte, className = 'w-4 h-4' }: { matte: boolean; className?: string }) {
   return matte ? (
     <svg aria-hidden="true" focusable="false" className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">

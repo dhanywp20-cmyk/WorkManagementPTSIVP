@@ -8,7 +8,8 @@ import { logAudit } from '@/lib/audit';
 import { hasFullAccess } from '@/lib/constants';
 import { lingkupSaya, muatKelompok, namaKelompokPTS } from '@/lib/kelompok/inti';
 import { hitungSkorKPI, KPIUser, KPIMember, KPISettings, DEFAULT_KPI_SETTINGS, KPIPeriodSnapshot, Scope, PeriodKey, SortKey, SortDir, MN, getPeriodRange } from './shared';
-import { useSumberKpi } from './useSumberKpi';
+import { pesanGagalKpi, useSumberKpi } from './useSumberKpi';
+import { pesanGalat } from '@/lib/galat/pesan';
 
 export function useKpiTeam() {
   const [currentUser, setCurrentUser] = useState<KPIUser | null>(null);
@@ -39,8 +40,10 @@ export function useKpiTeam() {
   const [kpiStartMonth, setKpiStartMonth] = useState(1);
 
   const [kpiSnapshots, setKpiSnapshots] = useState<KPIPeriodSnapshot[]>([]);
-  const [showStartKPI, setShowStartKPI] = useState(false);
+  const [showStartKPI, aturShowStartKPI] = useState(false);
   const [savingSnapshot, setSavingSnapshot] = useState(false);
+  const [galatSnapshot, setGalatSnapshot] = useState('');
+  const setShowStartKPI = useCallback((v: boolean) => { setGalatSnapshot(''); aturShowStartKPI(v); }, []);
   const [expandedSnapshot, setExpandedSnapshot] = useState<string | null>(null);
   const [selectedSnapMember, setSelectedSnapMember] = useState<string | null>(null);
 
@@ -144,6 +147,7 @@ export function useKpiTeam() {
   const saveKPISnapshot = useCallback(async () => {
     if (!currentUser) return;
     setSavingSnapshot(true);
+    setGalatSnapshot('');
     try {
       const _s = kpiSettings;
       const membersJson = kpiMembers.map(m => {
@@ -161,29 +165,33 @@ export function useKpiTeam() {
       });
       const endMonth = Math.min(kpiStartMonth + (kpiPeriodLen === '6m' ? 5 : 11), 12);
       const snapshotLabel = `${MN[kpiStartMonth - 1]}–${MN[endMonth - 1]} ${kpiYear}`;
-      const { data: snapInserted } = await supabase.from('kpi_period_snapshots').insert({
+      const { data: snapInserted, error: galatSimpan } = await supabase.from('kpi_period_snapshots').insert({
         period_label: snapshotLabel,
         year: kpiYear, period: kpiPeriodLen, start_month: kpiStartMonth, end_month: endMonth,
         team_type: scope.kind === 'pts_sup' ? scope.ptsTeamType ?? 'all' : 'all',
         created_by: currentUser.full_name, members_json: membersJson, settings_json: _s,
       }).select('id').single();
-      if (snapInserted?.id) {
-        const memberRows = membersJson.map(m => ({
-          snapshot_id: snapInserted.id,
-          member_id: m.id, name: m.name, jabatan: m.jabatan, team_type: m.team_type,
-          tickets_handled: m.ticketsHandled, tickets_solved: m.ticketsSolved, tickets_overdue: m.ticketsOverdue,
-          lc_attempts: m.lcAttempts, lc_avg_score: m.lcAvgScore, lc_passed: m.lcPassed,
-          form_review_total: m.formReviewTotal, form_review_low: m.formReviewLowRating,
-          tech_notes_approved: m.techNotesApproved,
-          tick_score: m.tickScore, bast_score: m.bastScore,
-          lc_score: m.lcScore, rnd_score: m.rndScore, final_kpi: m.finalKPI,
-        }));
-        void supabase.from('kpi_snapshot_members').insert(memberRows);
+      if (galatSimpan || !snapInserted?.id) {
+        setGalatSnapshot('Snapshot KPI gagal disimpan: ' + (galatSimpan ? pesanGagalKpi(galatSimpan) : 'tidak ada data yang tersimpan.'));
+        return;
       }
+      const memberRows = membersJson.map(m => ({
+        snapshot_id: snapInserted.id,
+        member_id: m.id, name: m.name, jabatan: m.jabatan, team_type: m.team_type,
+        tickets_handled: m.ticketsHandled, tickets_solved: m.ticketsSolved, tickets_overdue: m.ticketsOverdue,
+        lc_attempts: m.lcAttempts, lc_avg_score: m.lcAvgScore, lc_passed: m.lcPassed,
+        form_review_total: m.formReviewTotal, form_review_low: m.formReviewLowRating,
+        tech_notes_approved: m.techNotesApproved,
+        tick_score: m.tickScore, bast_score: m.bastScore,
+        lc_score: m.lcScore, rnd_score: m.rndScore, final_kpi: m.finalKPI,
+      }));
+      void supabase.from('kpi_snapshot_members').insert(memberRows);
       void logAudit({ user_id: currentUser.id, user_name: currentUser.full_name ?? '', action: 'create', module: 'kpi-team', notes: `Snapshot KPI ${snapshotLabel}` });
       await fetchKPISnapshots();
-      setShowStartKPI(false);
-    } catch {  }
+      aturShowStartKPI(false);
+    } catch (e) {
+      setGalatSnapshot('Snapshot KPI gagal disimpan: ' + pesanGalat(e));
+    }
     finally { setSavingSnapshot(false); }
   }, [currentUser, kpiSettings, kpiMembers, kpiStartMonth, kpiPeriodLen, kpiYear, scope, fetchKPISnapshots]);
 
@@ -283,7 +291,7 @@ export function useKpiTeam() {
     calcKPI, filterTeam, kpiFiltered, kpiPeriodLabel, kpiPeriodLen, kpiScoreColor, kpiScoreLabel, kpiStartMonth,
     setKpiPeriodLen, setKpiStartMonth, setKpiYear, setSelectedKPIMember, setPeriod, periodLabel, loading, allTeamTypes,
     setFilterTeam, SortIcon, handleSort, searchQ, setDrillMember, setSearchQ, expandedSnapshot, kpiSnapshots,
-    setExpandedSnapshot, setSelectedSnapMember, drillMember, selectedKPIMember, saveKPISnapshot, savingSnapshot, showStartKPI, selectedSnapMember,
+    setExpandedSnapshot, setSelectedSnapMember, drillMember, selectedKPIMember, saveKPISnapshot, savingSnapshot, galatSnapshot, showStartKPI, selectedSnapMember,
     saveKpiSettings, setKpiSettings, showSettings,
   };
 }

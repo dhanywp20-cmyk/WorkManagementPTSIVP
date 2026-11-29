@@ -18,8 +18,6 @@ export interface ModalUnggahNoteProps {
 }
 
 export function ModalUnggahNote({ canManage, closeUploadModal, editingNote, folders, saving, setUploadForm, showUploadModal, submitTechNote, uploadForm }: ModalUnggahNoteProps) {
-  // Sama dengan aturan `resubmit` di submitTechNote(): penulis (bukan pengelola)
-  // yang memperbaiki catatan berstatus revisi/ditolak -> diajukan ulang.
   const ajukanUlang = !!editingNote && !canManage
     && (editingNote.status === 'revision' || editingNote.status === 'rejected');
   const linkBerubah = !!editingNote

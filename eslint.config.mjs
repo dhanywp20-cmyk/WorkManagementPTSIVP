@@ -5,9 +5,10 @@ export default [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: ['.next/**', 'node_modules/**', 'android/**', 'public/**', 'hasil/**', 'arsip/**', 'scripts/**', 'uji/**', 'e2e/**', '.claude/**', '.playwright-cli/**', 'next-env.d.ts', 'next.config.js'],
+    ignores: ['.next/**', 'node_modules/**', 'android/**', 'public/**', 'hasil/**', 'arsip/**', 'scripts/**', 'uji/**', 'e2e/**', '.claude/**', '.playwright-cli/**', 'next-env.d.ts', 'next.config.js', 'postcss.config.js'],
   },
   {
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],

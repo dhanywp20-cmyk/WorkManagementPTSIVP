@@ -15,11 +15,8 @@ export interface Merek {
   gambarLatarDasbor: string;
   latarDasbor: string;
 
-  /** Tampilan desktop bila pengguna belum memilih sendiri: 'glass' | 'matte'. HP selalu Matte. */
   gayaBawaan: string;
-  /** Glass: warna garis & tint tipis di setiap kartu. Latar Glass = latarDasbor + gambarLatarDasbor. */
   warnaKartuGlass: string;
-  /** Matte: warna aksen (menu aktif, kartu, grafik), warna dasar bingkai gelap, dan latarnya sendiri. */
   warnaMatte: string;
   warnaBingkaiMatte: string;
   latarMatte: string;

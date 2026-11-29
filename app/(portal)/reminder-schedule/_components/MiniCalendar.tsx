@@ -2,6 +2,7 @@
 import { Reminder, formatDate } from './shared';
 import { CategoryBadge } from './Badges';
 import { Ikon } from '@/components/shared/Ikon';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export function MiniCalendar({ reminders, calendarMonth, setCalendarMonth, selectedCalDay, setSelectedCalDay }: {
   reminders: Reminder[];
@@ -13,7 +14,7 @@ export function MiniCalendar({ reminders, calendarMonth, setCalendarMonth, selec
   const y = calendarMonth.getFullYear(), m = calendarMonth.getMonth();
   const firstDay = new Date(y, m, 1).getDay();
   const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const today = new Date().toISOString().split('T')[0];
+  const today = tanggalLokal();
 
   const monthNames = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
 

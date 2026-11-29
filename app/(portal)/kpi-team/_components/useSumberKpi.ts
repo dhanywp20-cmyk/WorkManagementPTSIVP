@@ -3,9 +3,10 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { useEffect, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
+import { pesanGalat } from '@/lib/galat/pesan';
 import { notifyKPIAlert } from '@/lib/notifications';
 import { lingkupSaya } from '@/lib/kelompok/inti';
-import { KPIUser, KPIMember, KPISettings, Scope, PeriodKey, fmt, getPeriodRange } from './shared';
+import { KPIUser, KPIMember, KPISettings, Scope, PeriodKey, fmt, getPeriodRange, pesanBobotKpi } from './shared';
 import { bacaPicPiket } from '@/lib/piket/inti';
 import { ambilRekapLCTahunan, REKAP_LC_KOSONG } from '@/lib/kuis/kpi-lc-tahunan';
 import { ingat } from '@/lib/cache-singkat';
@@ -22,12 +23,28 @@ export interface SumberKpiKonteks {
   setPrevMembers: Dispatch<SetStateAction<KPIMember[]>>;
 }
 
+export function pesanGagalKpi(e: { code?: string; message: string }): string {
+  return e.code === '42501' || /row-level security/i.test(e.message)
+    ? 'Akun ini tidak diizinkan menyimpan perubahan ini. Pengaturan bobot KPI: hanya Admin / Full Access. Riwayat KPI: Admin / Full Access, atau Supervisor PTS untuk timnya sendiri.'
+    : e.message;
+}
+
+export async function simpanPengaturanKpi(s: KPISettings): Promise<string | null> {
+  const galatBobot = pesanBobotKpi(s);
+  if (galatBobot) return galatBobot;
+  try {
+    const { error } = await supabase.from('kpi_global_settings').upsert({ id: 1, settings: s, updated_at: new Date().toISOString() });
+    if (error) return 'Pengaturan KPI gagal disimpan: ' + pesanGagalKpi(error);
+  } catch (e) {
+    return 'Pengaturan KPI gagal disimpan: ' + pesanGalat(e);
+  }
+  try { localStorage.setItem('kpi_global_settings', JSON.stringify(s)); } catch {  }
+  return null;
+}
+
 export function useSumberKpi(k: SumberKpiKonteks) {
   const { scopeReady, scope, setLoading, currentUser, period, setMembers, setPrevMembers } = k;
-  const saveKpiSettings = useCallback(async (s: KPISettings) => {
-    try { localStorage.setItem('kpi_global_settings', JSON.stringify(s)); } catch {  }
-    try { await supabase.from('kpi_global_settings').upsert({ id: 1, settings: s, updated_at: new Date().toISOString() }); } catch {  }
-  }, []);
+  const saveKpiSettings = useCallback((s: KPISettings) => simpanPengaturanKpi(s), []);
 
   const ambilSumber = useCallback(async (membersData: any[], start: string, end: string): Promise<SumberKPI> => {
     const endFull   = end + 'T23:59:59';

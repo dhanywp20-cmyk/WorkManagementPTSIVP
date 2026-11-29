@@ -167,7 +167,7 @@ export function ProgressBar({ value, max, showPct = true, h = 6 }: { value: numb
         <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: color }} />
       </div>
       {showPct && (
-        <span className="text-[11px] font-bold w-7 text-right shrink-0" style={{ color }}>
+        <span className="text-[11px] font-bold min-w-7 text-right shrink-0" style={{ color }}>
           {Math.round(pct)}%
         </span>
       )}

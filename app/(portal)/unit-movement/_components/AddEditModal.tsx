@@ -7,6 +7,7 @@ import { MultiFileField } from './MultiFileField';
 import { UrlListField } from './UrlListField';
 import { ModalPortal } from '@/components/shared';
 import { IkonTeks } from '@/components/shared/Ikon';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }: {
   log?:MovementLog|null; currentUser:User; teamMembers:string[]; onClose:()=>void; onSave:()=>void;
@@ -14,7 +15,7 @@ export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }:
   const daftarEvent = useDaftarPilihan('unit-event');
   const isEdit = !!log;
   const [form, setForm] = useState({
-    tanggal:              log?.tanggal?.split('T')[0] ?? new Date().toISOString().split('T')[0],
+    tanggal:              log?.tanggal?.split('T')[0] ?? tanggalLokal(),
     status_barang:        (log?.status_barang ?? 'Keluar') as 'Masuk'|'Keluar',
     nama_pts:             log?.nama_pts      ?? '',
     nama_luar:            log?.nama_luar     ?? '',

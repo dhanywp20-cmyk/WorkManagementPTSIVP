@@ -10,6 +10,7 @@ import { formatRupiah } from './calc-format';
 import { UUID_RE, calculateIncentiveSplits, fetchOrgUsers, findUpline, generateTranches, resolveUserId, validateSplitTotal } from './calc-pembagian';
 import { fetchSupportFromTickets, idTiketLampiranTahap, jendelaSupportTahap } from './calc-support';
 import { IncentiveProjectRow, SplitResult } from './calc-tipe';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export async function insertTranches(sk: SkemaInsentif, projectId: string, bastDate: string, modePenyelesaian?: 'onsite' | 'remote' | null) {
   const tranches = generateTranches(sk, projectId, bastDate, modePenyelesaian);
@@ -111,7 +112,7 @@ export async function processYearlyBatch(processingYear: number, managerUserId: 
         namaInstaller: project.installer_name,
       }),
       anggota: orgUsers, kelompokPTS: namaKelompokPTS(),
-      tahunBayar: tranche.payment_year, hariIni: new Date().toISOString().slice(0, 10),
+      tahunBayar: tranche.payment_year, hariIni: tanggalLokal(),
     });
     for (const p of redistribusi.peringatan) errors.push(`Project "${project.project_name}" tahap ${tranche.tranche_number}: ${p}`);
     const trancheSplits: SplitResult[] = redistribusi.splits;

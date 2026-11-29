@@ -6,7 +6,6 @@ import { type NewTicketForm } from '../NewTicketModal';
 export interface KolomBarangKeluhanProps {
   form: NewTicketForm;
   set: (patch: Partial<NewTicketForm>) => void;
-  /** Edit ticket: tanggal ticket bisa diubah & issue lama >4 kata tetap bisa diperpendek. */
   modeEdit?: boolean;
 }
 

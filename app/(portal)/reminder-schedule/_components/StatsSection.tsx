@@ -2,6 +2,7 @@
 import { tukarPilihanTeks, uraiPilihan } from '@/lib/pilihan-ganda';
 import { StatCard, MiniPieChart } from '@/components/shared';
 import type { Status } from './shared';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 type PieDatum = { label?: string; name?: string; value: number; color: string };
 
@@ -49,8 +50,8 @@ export function StatsSection({
             onClick: () => setFilterStatus(filterStatus === 'done' ? 'all' : 'done'),
             active: filterStatus === 'done' },
           { label: 'Hari Ini', value: todayCount, sub: 'Jadwal hari ini', accent: '#0e7490',
-            onClick: () => setSelectedCalDay(selectedCalDay === new Date().toISOString().split('T')[0] ? null : new Date().toISOString().split('T')[0]),
-            active: selectedCalDay === new Date().toISOString().split('T')[0] },
+            onClick: () => setSelectedCalDay(selectedCalDay === tanggalLokal() ? null : tanggalLokal()),
+            active: selectedCalDay === tanggalLokal() },
         ].map((card, i) => <StatCard key={i} {...card} />)}
       </div>
 

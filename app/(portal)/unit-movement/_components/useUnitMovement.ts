@@ -13,6 +13,7 @@ import { User, MovementLog, COLORS, fmtDate } from './shared';
 import { logAudit } from '@/lib/audit';
 import { hasFullAccess } from '@/lib/constants';
 import { loadXLSX, type PustakaXlsx } from '@/lib/xlsx-loader';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export function useUnitMovement() {
   const daftarEvent = useDaftarPilihan('unit-event');
@@ -170,7 +171,7 @@ kondisi_barang,expected_return_date,return_confirmed,checkout_reference_id';
       ws['!rows'] = [{ hpt: 26 }, { hpt: 16 }, { hpt: 6 }, { hpt: 26 }];
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, '📦 Unit Movement');
-      XLSX.writeFile(wb, `UnitMovement_${new Date().toISOString().split('T')[0]}.xlsx`, { bookType: 'xlsx', type: 'binary', cellStyles: true });
+      XLSX.writeFile(wb, `UnitMovement_${tanggalLokal()}.xlsx`, { bookType: 'xlsx', type: 'binary', cellStyles: true });
     };
     loadXLSX(runExport, () => notify('error', 'Gagal memuat library Excel.'));
   };
@@ -192,7 +193,7 @@ kondisi_barang,expected_return_date,return_confirmed,checkout_reference_id';
     return Object.entries(c).map(([label,value],i)=>({label,value,color:COLORS[i%COLORS.length]})).sort((a,b)=>b.value-a.value);
   },[filteredLogs]);
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = tanggalLokal();
   const openLoans = useMemo(()=>logs.filter(l=>
     l.status_barang === 'Keluar'
     && !l.return_confirmed

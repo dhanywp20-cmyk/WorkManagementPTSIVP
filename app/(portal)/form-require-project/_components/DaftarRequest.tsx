@@ -5,6 +5,7 @@ import { statusConfig, hasDivergentRoomStatus } from './shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { type CSSProperties } from 'react';
 import { useKonteksRequest } from './konteks-request';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export function DaftarRequest() {
   const k = useKonteksRequest();
@@ -126,7 +127,7 @@ export function DaftarRequest() {
                 const sc = statusConfig[req.status] || statusConfig.pending;
                 const unread = unreadMsgMap[req.id] || 0;
                 const dueStatus = getDueStatus(req.due_date, req.status);
-                const isToday = req.due_date === new Date().toISOString().split('T')[0];
+                const isToday = req.due_date === tanggalLokal();
                 return (
                   <tr key={req.id}
                     className="stagger-item"

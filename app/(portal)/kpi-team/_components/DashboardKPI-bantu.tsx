@@ -1,5 +1,6 @@
 'use client';
 import { WARNA_STATUS_TICKET } from '@/lib/desain';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export const STATUS_COLORS: Record<string, string> = WARNA_STATUS_TICKET;
 
@@ -23,14 +24,14 @@ export const SEVERITY_STYLE = {
   critical: { bg: 'rgba(239,68,68,0.06)',   border: 'rgba(239,68,68,0.18)',   dot: '#ef4444', text: '#991b1b' },
 };
 
-export const todayStr   = () => new Date().toISOString().split('T')[0];
+export const todayStr   = () => tanggalLokal();
 
-export const monthStart = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().split('T')[0]; };
+export const monthStart = () => { const d = new Date(); return tanggalLokal(new Date(d.getFullYear(), d.getMonth(), 1)); };
 
 export function getMonday() {
   const d = new Date(); const day = d.getDay();
   d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
-  return d.toISOString().split('T')[0];
+  return tanggalLokal(d);
 }
 
 export type PiketPic = { pic_ivp_name: string|null; pic_ump_name: string|null; pic_mvi_name: string|null };

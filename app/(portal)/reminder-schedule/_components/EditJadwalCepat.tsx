@@ -4,6 +4,7 @@ import type { Dispatch, RefObject, SetStateAction } from 'react';
 import type { StatusJadwal } from '@/lib/jadwal/aturan';
 import { Reminder, Status, INCENTIVE_TRIGGER_CATEGORIES, STATUS_CONFIG } from './shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface EditJadwalCepatProps {
   bolehEditReminder: (r: Reminder) => boolean;
@@ -61,7 +62,7 @@ export function EditJadwalCepat({
                 else if ((INCENTIVE_TRIGGER_CATEGORIES as readonly string[]).includes(detailReminder.category)) {
                   setPendingPhotoUrl(undefined);
                   setModePenyelesaian(null); setInstallerName(''); setInstallerUserId(null); setInstallerDaerah('');
-                  setBastDate(new Date().toISOString().split('T')[0]);
+                  setBastDate(tanggalLokal());
                   setDisplayType(null); setRequiresMiddleware(false);
                   setRequiresControllerAuto(false); setControllerBrand(null);
                   setShowModeModal(true);

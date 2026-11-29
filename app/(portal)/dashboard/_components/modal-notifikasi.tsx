@@ -51,8 +51,6 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
     if (pushStatus === 'unsupported' || pushStatus === 'denied') return;
     setPushGalat(null);
     setPushProses(true);
-    // Batas waktu: requestPermission() / serviceWorker.ready bisa menggantung selamanya (prompt izin
-    // diabaikan, service worker gagal terpasang) dan membuat tombol ini terkunci sampai halaman dimuat ulang.
     let timer: ReturnType<typeof setTimeout> | undefined;
     const habisWaktu = new Promise<'habis'>(res => { timer = setTimeout(() => res('habis'), 15_000); });
     try {
@@ -75,7 +73,6 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
     }
   };
 
-  // Pesan galat push hilang sendiri, supaya tidak menutupi isi halaman terus-menerus.
   useEffect(() => {
     if (!pushGalat) return;
     const t = setTimeout(() => setPushGalat(null), 6000);
@@ -222,8 +219,8 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
           </div>
         )}
       </div>
-      <div className="hidden sm:block w-px h-5 shrink-0" style={{ background: 'rgba(0,0,0,0.09)' }} />
-      <div className="hidden sm:flex items-center gap-1">
+      <div className="hidden lg:block w-px h-5 shrink-0" style={{ background: 'rgba(0,0,0,0.09)' }} />
+      <div className="hidden lg:flex items-center gap-1">
         {bolehTiket && (
           <NotifBell icon={IconTicket} label="Ticket" count={ticketNotifs.length} color="#be123c" bgColor="rgba(254,205,211,0.6)" borderColor="#fda4af" dotColor="#e11d48" items={ticketNotifs} onItemClick={handleClick} />
         )}

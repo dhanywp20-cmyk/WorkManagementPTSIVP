@@ -16,7 +16,6 @@ export interface KolomPenugasanTiketProps {
   supervisorMembers: TeamMember[];
   teamPTSMembers: TeamMember[];
   users: User[];
-  /** Mode Edit & Re-route: "Tugaskan ke" kosong = biarkan handler sekarang. */
   edit?: {
     bolehReroute: boolean;
     handlerSekarang: string;

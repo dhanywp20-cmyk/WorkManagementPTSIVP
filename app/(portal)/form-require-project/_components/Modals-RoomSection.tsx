@@ -180,7 +180,8 @@ export function RoomSection({ room, rIdx, onUpdate, onRemove, brandPicMappings, 
           {YN({ label: "Wallplate Input", field: "wallplate_input", value: room.wallplate_input })}
           {room.wallplate_input==='Yes' && <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4">
             <label htmlFor="f-form-require-project-components-modals-10" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Wallplate</label>
-            <input id="f-form-require-project-components-modals-10" value={room.wallplate_jumlah} onChange={e=>onUpdate({wallplate_jumlah:e.target.value})} placeholder="e.g. 3 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/>
+            <input id="f-form-require-project-components-modals-10" value={room.wallplate_jumlah} onChange={e=>onUpdate({wallplate_jumlah:e.target.value})} placeholder="e.g. 3 unit"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/>
           </div>}
         </div>
         <div>

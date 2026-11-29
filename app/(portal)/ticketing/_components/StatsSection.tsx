@@ -19,7 +19,7 @@ export function StatsSection() {
     <>
       {currentUser?.role === "guest" && (
         <div className="mb-4 space-y-4">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 animate-slide-up anim-d80">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 animate-slide-up anim-d80">
             {[
               { label: "Total Tickets", value: stats.total, sub: "Seluruh tiket saya", accent: "#4f46e5" },
               { label: "Waiting Approval", value: tickets.filter((t) => t.status === "Waiting Approval").length, sub: "Menunggu persetujuan", accent: "#c2410c" },
@@ -67,7 +67,7 @@ export function StatsSection() {
 
       {(currentUser?.role === "admin" || currentUser?.role === "superadmin" || (currentUser?.role === "team" && currentUserTeamType === "Team PTS IVP" || currentUserTeamType === "Guest")) && (
         <div className="mb-4 space-y-4">
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-3 animate-slide-up anim-d80">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 animate-slide-up anim-d80">
             {[
               { label: "Total Tickets", value: stats.total, sub: "Seluruh tiket", accent: "#4f46e5", onClick: () => { setFilterStatus("All"); setHandlerFilter(null); }, active: filterStatus === "All" && !handlerFilter },
               { label: "Pending", value: stats.pending, sub: "Menunggu tindakan", accent: "#b45309", onClick: () => { setFilterStatus(filterStatus === "Pending" ? "All" : "Pending"); setHandlerFilter(null); ticketListRef.current?.scrollIntoView({ behavior: "smooth" }); }, active: filterStatus === "Pending" },

@@ -27,11 +27,6 @@ function rekapDariAttempt(baris: { user_id: string; score: number | null; passed
   return hasil;
 }
 
-/**
- * Rekap attempt LC per anggota untuk rentang tanggal KPI (UTC, sama seperti filter tabel lain).
- * Dihitung di server lewat RPC kpi_lc_periode supaya Supervisor melihat angka yang sama dengan
- * Manager/admin: RLS lc_quiz_attempts hanya membuka baris milik sendiri untuk role team.
- */
 export async function ambilLCPeriode(userIds: string[], start: string, end: string): Promise<Record<string, RekapLCPeriode>> {
   if (!userIds.length) return {};
   const mulai = `${start}T00:00:00Z`;
@@ -44,7 +39,6 @@ export async function ambilLCPeriode(userIds: string[], start: string, end: stri
     }
     return hasil;
   }
-  // RPC belum terpasang: pakai bacaan langsung (terbatas RLS) seperti sebelumnya.
   console.warn('[kpi-lc-periode] rpc:', error.message);
   const { data: baris } = await supabase.from('lc_quiz_attempts')
     .select('user_id,score,passed,grading_status')

@@ -5,6 +5,7 @@ import { IncentiveProjectRow, OrgUser, ambilSkema, type SkemaInsentif } from './
 import { siapkanDataSummary, type Peran, type Proyek } from './exportPengajuan-data';
 import { KOL, KOL_ORANG_AWAL, KOL_REKAP, NAVY_HDR, RUPIAH_FMT, SUB_HDR, TOTAL_FILL, aturLebarKolom, dataFont, fillWarna, hitungBarisTerbungkus, putih, selGabung, sumCell, thinBorder, tulisKepalaPerOrang } from './exportPengajuan-gaya';
 import { tulisTabelPengajuanTahunan } from './tulisTabelPengajuanTahunan';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface DataSummary {
   projects: IncentiveProjectRow[];
@@ -341,7 +342,7 @@ export async function exportSummaryIncentive(data: DataSummary) {
   const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const labelTahun = data.batchYearLabel != null ? `Batch${data.batchYearLabel}`
     : data.year != null ? String(data.year) : 'SemuaTahun';
-  saveAs(blob, `Summary_Incentive_PTS_IVP_${labelTahun}_${new Date().toISOString().split('T')[0]}.xlsx`);
+  saveAs(blob, `Summary_Incentive_PTS_IVP_${labelTahun}_${tanggalLokal()}.xlsx`);
 }
 
 export function getColLetter(colNum: number): string {
