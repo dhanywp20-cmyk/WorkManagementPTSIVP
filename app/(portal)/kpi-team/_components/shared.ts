@@ -3,6 +3,7 @@
 
 import type { RekapLCTahunan } from '@/lib/kuis/kpi-lc-tahunan';
 import { WARNA_STATUS_TICKET } from '@/lib/desain';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 
 export interface KPIUser {
   id: string; full_name: string; role: string;
@@ -128,7 +129,7 @@ export const MN     = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Ok
 
 export const KPI_COLOR = '#0369a1';
 
-export function fmt(d: Date): string { return d.toISOString().split('T')[0]; }
+export function fmt(d: Date): string { return tanggalLokal(d); }
 
 export function getPeriodRange(period: PeriodKey) {
   const now = new Date();

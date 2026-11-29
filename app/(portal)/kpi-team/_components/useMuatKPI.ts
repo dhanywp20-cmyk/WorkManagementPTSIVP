@@ -4,6 +4,7 @@ import React, { useCallback } from 'react';
 import { CATEGORY_COLORS, PiketPic, STATUS_COLORS, computeCascadedPiketToday, getMonday, monthStart, todayStr } from './DashboardKPI-bantu';
 import { lingkupSaya, namaKelompokPTS } from '@/lib/kelompok/inti';
 import { supabase } from '@/lib/supabase';
+import { tanggalLokal } from '@/lib/tanggal-lokal';
 import type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
 import { KPIData, Scope } from './DashboardKPI-tipe';
 
@@ -23,7 +24,7 @@ export function useMuatKPI(k: MuatKPIKonteks) {
     try {
       const today     = todayStr();
       const inOneWeek = new Date(); inOneWeek.setDate(inOneWeek.getDate()+7);
-      const oneWeekStr = inOneWeek.toISOString().split('T')[0];
+      const oneWeekStr = tanggalLokal(inOneWeek);
 
       let namaDikecualikan: string[] = [];
       if (scope.kind === 'admin') {
