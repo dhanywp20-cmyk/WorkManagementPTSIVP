@@ -222,8 +222,8 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
           </div>
         )}
       </div>
-      <div className="hidden sm:block w-px h-5 shrink-0" style={{ background: 'rgba(0,0,0,0.09)' }} />
-      <div className="hidden sm:flex items-center gap-1">
+      <div className="hidden lg:block w-px h-5 shrink-0" style={{ background: 'rgba(0,0,0,0.09)' }} />
+      <div className="hidden lg:flex items-center gap-1">
         {bolehTiket && (
           <NotifBell icon={IconTicket} label="Ticket" count={ticketNotifs.length} color="#be123c" bgColor="rgba(254,205,211,0.6)" borderColor="#fda4af" dotColor="#e11d48" items={ticketNotifs} onItemClick={handleClick} />
         )}

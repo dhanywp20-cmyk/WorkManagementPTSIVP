@@ -47,7 +47,7 @@ export function IsiJadwal() {
               setProductFilter={setProductFilter}
             />
 
-            <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-start">
+            <div className="flex flex-col xl:flex-row gap-4 items-stretch xl:items-start">
 
               <div className="flex-1 min-w-0 rounded-2xl overflow-hidden" style={{ background: 'rgba(255,255,255,0.97)', border: '1px solid rgba(200,200,200,0.6)', backdropFilter: 'blur(12px)' }}>
 
@@ -91,7 +91,7 @@ export function IsiJadwal() {
               </div>
 
               {!isGuest && (
-                <div className="hidden lg:block shrink-0">
+                <div className="hidden xl:block shrink-0">
                   <MiniCalendar
                     reminders={reminders}
                     calendarMonth={calendarMonth}

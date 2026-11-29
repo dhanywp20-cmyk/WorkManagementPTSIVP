@@ -22,7 +22,7 @@ export function KontenHalamanRequest() {
     <>
       <div className="flex-1 overflow-y-auto mx-auto w-full px-5 py-5 space-y-4">
 
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 sm:gap-3 animate-slide-up anim-d80">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 animate-slide-up anim-d80">
           {[
             { label: 'Total', value: stats.total, sub: 'Semua request', accent: '#4f46e5', onClick: () => setFilterStatus('all'), active: filterStatus === 'all' },
             {

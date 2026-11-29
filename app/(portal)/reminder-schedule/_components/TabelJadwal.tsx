@@ -57,7 +57,7 @@ export function TabelJadwal({
 }: TabelJadwalProps) {
   return (
     <div className="hidden md:block overflow-x-auto bg-slate-100/60 px-3 pb-2">
-      <table className="w-full tabel-kartu" style={{ tableLayout: 'fixed', background: 'transparent' }}>
+      <table className="w-full tabel-kartu" style={{ tableLayout: 'fixed', background: 'transparent', minWidth: '900px' }}>
         <colgroup>
           <col style={{ width: '4%'  }} />
           <col style={{ width: '16%' }} />

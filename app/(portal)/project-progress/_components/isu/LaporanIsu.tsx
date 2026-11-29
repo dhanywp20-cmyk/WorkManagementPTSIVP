@@ -142,7 +142,7 @@ export function RingkasanLaporan({ r, lokasi, status, onStatus, kota, onKota, ca
   return (
     <div className="space-y-3">
       {catatan && <p className="text-[11.5px] font-medium px-1" style={{ color: TEMA.samar }}>{catatan}</p>}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-2 sm:gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
         {([
         { label: 'Total isu', value: r.total, sub: `${r.baru7} baru dalam 7 hari`, accent: '#475569', onClick: () => onStatus('semua') },
         { label: 'Belum solved', value: r.terbuka, sub: `Open ${p.open} · Progress ${p.progress} · Pending ${p.pending}`, accent: STATUS_ISU.open.warna, active: status === 'aktif', onClick: () => onStatus(status === 'aktif' ? 'semua' : 'aktif') },

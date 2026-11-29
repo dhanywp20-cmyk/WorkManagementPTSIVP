@@ -78,10 +78,10 @@ export function TechNoteKPISummary({ technotes, currentUser, year }:
             { label:'Pending Review', value: totalPending,  color:'#b45309', bg:'#ffffff', border:'#fef3c7' },
             { label:'Total Submissions', value: technotes.length, color:'#7c3aed', bg:'#ffffff', border:'#ede9fe' },
           ].map(c => (
-            <div key={c.label} className="rounded-xl p-3 text-center border shadow-xs"
+            <div key={c.label} className="min-w-0 rounded-xl p-2 sm:p-3 text-center border shadow-xs"
               style={{ background: c.bg, borderColor: c.border }}>
               <div className="text-lg sm:text-2xl font-black" style={{ color: c.color }}>{c.value}</div>
-              <div className="text-[11px] text-slate-500 font-medium mt-0.5">{c.label}</div>
+              <div className="text-[11px] text-slate-500 font-medium mt-0.5 leading-tight wrap-anywhere">{c.label}</div>
             </div>
           ))}
         </div>

@@ -72,7 +72,7 @@ export function StatCardGrid({ items, cols = 4, className = '' }: {
   cols?: 3 | 4 | 5 | 6;
   className?: string;
 }) {
-  const kolom = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5', 6: 'md:grid-cols-6' }[cols];
+  const kolom = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-3 xl:grid-cols-5', 6: 'md:grid-cols-3 xl:grid-cols-6' }[cols];
   return (
     <div className={`grid grid-cols-2 ${kolom} gap-2 sm:gap-3 ${className}`}>
       {items.map((it, i) => <StatCard key={`${it.label}-${i}`} {...it} />)}
