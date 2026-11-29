@@ -13,6 +13,7 @@ import { LembarBoq } from './sld/LembarBoq';
 import { BilahRuang } from './sld/BilahRuang';
 import { semuaPerangkat } from '@/lib/sld/ruang';
 import { posisiAwal } from '@/lib/sld/pilih';
+import { terkunci } from '@/lib/sld/kelompok';
 import { PengaturanWatermark } from './sld/PengaturanWatermark';
 import { BilahSimpan } from './sld/BilahSimpan';
 import { useSimpanSLD } from './sld/useSimpanSLD';
@@ -31,6 +32,7 @@ import { DialogObjekTim } from './sld/KatalogTim';
 import { useLayarPenuhAlat } from './bersama/layarPenuh';
 
 const KUNCI_RINCI = 'tools-team-sld-rinci';
+const KUNCI_SHEET = 'tools-team-sld-ikut-sheet';
 const KUNCI_TAMPILAN = 'tools-team-sld-tampilan';
 const PENANDA_KLIP = '[SLD-AV]';
 const GERAK = 'transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none';
@@ -68,7 +70,12 @@ export function SLD() {
   const aRef = useRef(a); aRef.current = a;
   const [simpleMode, setSimpleState] = useState(() => { try { return typeof window !== 'undefined' && localStorage.getItem(KUNCI_RINCI) === 'simple'; } catch { return false; } });
   const setSimple = (v: boolean) => { setSimpleState(v); try { localStorage.setItem(KUNCI_RINCI, v ? 'simple' : 'lengkap'); } catch {  } };
-  const opsi = { logo: a.logo, simple: simpleMode };
+  const [ikutSheet, setIkutSheetState] = useState<{ s2: boolean; s3: boolean }>(() => {
+    try { const v = JSON.parse(localStorage.getItem(KUNCI_SHEET) ?? 'null') as { s2?: boolean; s3?: boolean } | null; return { s2: v?.s2 !== false, s3: v?.s3 !== false }; } catch { return { s2: true, s3: true }; }
+  });
+  const setIkutSheet = (v: { s2: boolean; s3: boolean }) => { setIkutSheetState(v); try { localStorage.setItem(KUNCI_SHEET, JSON.stringify(v)); } catch {  } };
+  const opsi = { logo: a.logo, simple: simpleMode, sheet2: ikutSheet.s2 && !tanpaKoneksi, sheet3: ikutSheet.s3 };
+  const isiEkspor = simpleMode ? 'Sheet 1' : ['Sheet 1', opsi.sheet2 && 'Sheet 2', opsi.sheet3 && 'Sheet 3 BOQ'].filter(Boolean).join(' + ');
   const [tampilan, setTampilanState] = useState<{ grid: boolean; jepret: boolean }>(() => {
     try { const v = JSON.parse(localStorage.getItem(KUNCI_TAMPILAN) ?? '{}'); return { grid: v.grid === true, jepret: v.jepret !== false }; } catch { return { grid: false, jepret: true }; }
   });
@@ -89,7 +96,9 @@ export function SLD() {
       if (ctrl && e.shiftKey && (k === 'f' || k === 'b')) { e.preventDefault(); x.urutkanTerpilih(k === 'f' ? 'depan' : 'belakang'); return; }
       if (ctrl && k === 'c') return;
       if (ctrl && k === 'a') { e.preventDefault(); x.pilihBanyak([...x.dok.perangkat, ...x.dok.teks, ...(x.dok.zona ?? [])].map(o => o.id)); return; }
-      if (ctrl && k === 'd') { e.preventDefault(); if (x.salin()) x.tempel(); return; }
+      if (ctrl && k === 'd') { e.preventDefault(); x.gandakan(); return; }
+      if (ctrl && k === 'g') { e.preventDefault(); x.kelompokkanTerpilih(!e.shiftKey); return; }
+      if (ctrl && e.shiftKey && k === 'l') { e.preventDefault(); x.kunciTerpilih(!x.terpilih.every(id => terkunci(x.dok, id))); return; }
       if (x.terpilih.length > 1) {
         if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); x.hapusTerpilih(); return; }
         if (e.key === 'Escape') { x.pilihBanyak([]); return; }
@@ -118,6 +127,7 @@ export function SLD() {
       e.preventDefault();
       const s = e.shiftKey ? 5 : 0.5;
       const per = x.dok.perangkat.find(q => q.id === p.id), t = x.dok.teks.find(q => q.id === p.id);
+      if (per?.kunci || t?.kunci) return;
       if (per) x.ubahPerangkat(per.id, { x: per.x + d[0] * s, y: per.y + d[1] * s });
       else if (t) x.ubahTeks(t.id, { x: t.x + d[0] * s, y: t.y + d[1] * s });
     };
@@ -191,7 +201,7 @@ export function SLD() {
   const hapusPilihan = () => { if (a.terpilih.length > 1) a.hapusTerpilih(); else if (a.pilih) a.hapus(a.pilih); };
   const ekspor = (k: string, f: () => Promise<void>) => () => void jalankan(k, f);
   return (
-    <div className={penuh ? 'fixed inset-0 z-[900] bg-slate-100 p-2 flex flex-col gap-2' : 'space-y-3'}>
+    <div data-tanpa-miring className={penuh ? 'fixed inset-0 z-[900] bg-slate-100 p-2 flex flex-col gap-2' : 'space-y-3'}>
       <section aria-label="Toolbar SLD" className="relative z-30 rounded-2xl bg-white border border-slate-200 divide-y divide-slate-100">
         <div className="flex flex-wrap items-center gap-0.5 px-1.5 py-1">
           <BilahSimpan a={a} s={simpan} onBaru={() => ganti('Mulai SLD baru?', () => { a.baru(); simpan.lepas(); })}
@@ -222,7 +232,7 @@ export function SLD() {
             })}
           </div>
           <Pemisah />
-          <TombolIkon ikon={CopyPlus} label="Duplikat (Ctrl+D)" onClick={() => { if (a.salin()) a.tempel(); }} disabled={!bisaSalin} />
+          <TombolIkon ikon={CopyPlus} label="Duplikat (Ctrl+D - tekan lagi mengulang geseran terakhir)" onClick={() => { a.gandakan(); }} disabled={!bisaSalin} />
           <TombolIkon ikon={RotateCw} label="Putar 90° (R)" onClick={() => putar(90)} disabled={!bisaPutar} />
           <TombolIkon ikon={Trash2} label="Hapus (Delete)" onClick={hapusPilihan} disabled={!kanvas || !a.terpilih.length} className="hover:!bg-rose-50 hover:!text-rose-700" />
           <MenuSusun a={a} kanvas={kanvas} onPesan={t => setPesan({ t })} />
@@ -267,11 +277,19 @@ export function SLD() {
                   opsi={[[false, 'Full Detail', 'Sheet 1 + Sheet 2 - untuk internal'], [true, 'Simple', 'Hanya Sheet 1 - aman untuk klien']] as const} />
                 <p className="pt-1 text-[11px] text-slate-500">{simpleMode ? 'Hanya diagram - aman dibagikan ke klien.' : 'Diagram + koneksi, perangkat & catatan - internal.'}</p>
               </div>
+              {!simpleMode && (
+                <div className="px-2.5 pb-1.5 space-y-1.5">
+                  <Sakelar label="Sertakan Sheet 2 (koneksi)" nilai={opsi.sheet2} onUbah={v => setIkutSheet({ ...ikutSheet, s2: v })}
+                    judul={tanpaKoneksi ? 'Sheet 2 dimatikan di Pengaturan' : 'Daftar koneksi, gambar & daftar perangkat, catatan pemasangan'} />
+                  <Sakelar label="Sertakan Sheet 3 (BOQ)" nilai={opsi.sheet3} onUbah={v => setIkutSheet({ ...ikutSheet, s3: v })} judul="Bill of Quantity di PDF & Excel" />
+                  <p className="text-[11px] font-semibold text-slate-600">Isi: {isiEkspor}</p>
+                </div>
+              )}
               <GarisMenu />
               <ItemMenu ikon={FileDown} label="PDF A3" onClick={ekspor('pdf', () => cetakPdf(a.proyek, opsi))} />
               <ItemMenu ikon={FileBox} label="Visio (.vsdx)" onClick={ekspor('vsdx', () => unduhVsdx(a.proyek, opsi))} />
-              <ItemMenu ikon={FileSpreadsheet} label={simpleMode ? 'Excel (diagram)' : 'Excel (diagram, koneksi, BOQ)'} onClick={ekspor('xlsx', () => unduhExcel(a.proyek, opsi))} />
-              {(simpleMode || tanpaKoneksi ? [1] as const : [1, 2] as const).map(n => (
+              <ItemMenu ikon={FileSpreadsheet} label={`Excel (${isiEkspor})`} onClick={ekspor('xlsx', () => unduhExcel(a.proyek, opsi))} />
+              {(!opsi.sheet2 || simpleMode ? [1] as const : [1, 2] as const).map(n => (
                 <ItemMenu key={n} ikon={IkonGambar} label={`PNG Sheet ${n}`} onClick={ekspor(`png${n}`, () => unduhPng(a.dok, n, opsi))} />
               ))}
             </Menu>

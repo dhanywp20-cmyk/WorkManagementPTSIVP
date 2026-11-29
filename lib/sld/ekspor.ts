@@ -12,7 +12,9 @@ import type { GambarExcel } from './excel';
 import type { DokSLD } from './tipe';
 import { buatVsdx, type GambarVsdx } from './vsdx';
 
-export interface OpsiEkspor { logo?: string | null; simple?: boolean }
+export interface OpsiEkspor { logo?: string | null; simple?: boolean; sheet2?: boolean; sheet3?: boolean }
+export const pakaiSheet2 = (o: OpsiEkspor) => !o.simple && o.sheet2 !== false;
+export const pakaiSheet3 = (o: OpsiEkspor) => !o.simple && o.sheet3 !== false;
 
 let bawaan: Promise<string> | null = null;
 
@@ -44,7 +46,7 @@ export async function lembarSvgProyek(d: DokSLD, o: OpsiEkspor = {}): Promise<st
 export async function lembarSvg(d: DokSLD, o: OpsiEkspor = {}): Promise<string[]> {
   const watermark = d.watermark ? await watermarkData(o.logo) : undefined;
   const opsi = { watermark, simple: o.simple };
-  return Promise.all([svgLembar1(d, opsi), ...(o.simple || d.tanpaKoneksi ? [] : svgLembar2Semua(d, opsi))].map(sematkanFoto));
+  return Promise.all([svgLembar1(d, opsi), ...(!pakaiSheet2(o) || d.tanpaKoneksi ? [] : svgLembar2Semua(d, opsi))].map(sematkanFoto));
 }
 
 function dariDataUrl(url: string): GambarVsdx {
@@ -93,7 +95,7 @@ export async function bytesVsdx(d: DokSLD, o: OpsiEkspor = {}): Promise<Uint8Arr
   }
   const watermark = d.watermark ? await kePng(await watermarkData(o.logo)) : undefined;
   const ruang = jumlahRuang(d) > 1 ? semuaRuang(d).map((r, i) => ({ dok: r, nama: namaRuangKe(d, i) })) : undefined;
-  return buatVsdx({ dok: d, gambar, kartu, watermark, judul: namaSLD(d), simple: o.simple, ruang });
+  return buatVsdx({ dok: d, gambar, kartu, watermark, judul: namaSLD(d), simple: o.simple, sheet2: pakaiSheet2(o), ruang });
 }
 
 export const ukuranSvgMm = (svg: string) => {
@@ -128,7 +130,7 @@ export async function bytesExcel(d: DokSLD, o: OpsiEkspor = {}): Promise<Uint8Ar
   const lembar1: GambarExcel[] = [];
   for (const r of semuaRuang(d)) lembar1.push(await gambarExcel(await keDataUrl(await pngDariSvg((await lembarSvg(r, o))[0], 3000))));
   const gambar = new Map<string, GambarExcel>();
-  if (!o.simple) {
+  if (pakaiSheet3(o)) {
     for (const b of bagianBoq(d).flatMap(x => x.baris)) {
       const p = b.contoh;
       try {
@@ -136,7 +138,7 @@ export async function bytesExcel(d: DokSLD, o: OpsiEkspor = {}): Promise<Uint8Ar
       } catch {  }
     }
   }
-  return bukuExcel({ dok: d, simple: o.simple, lembar1, gambar });
+  return bukuExcel({ dok: d, simple: o.simple, sheet2: pakaiSheet2(o), sheet3: pakaiSheet3(o), lembar1, gambar });
 }
 
 export async function berkasPaket(d: DokSLD, awalan: string): Promise<{ name: string; data: Uint8Array }[]> {

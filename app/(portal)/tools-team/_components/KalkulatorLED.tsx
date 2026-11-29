@@ -5,6 +5,7 @@ import { TampilanDaya } from './led/panel/TampilanDaya';
 import { TampilanKoneksi } from './led/panel/TampilanKoneksi';
 import { TampilanBanding } from './led/banding/TampilanBanding';
 import { TampilanKonten } from './led/konten/TampilanKonten';
+import { TampilanLapangan } from './led/lapangan/TampilanLapangan';
 import { PanelLangkah } from './led/panel/PanelLangkah';
 import { PanggungLED } from './led/panggung/PanggungLED';
 import { KartuHasil } from './led/panel/KartuHasil';
@@ -29,6 +30,7 @@ export function KalkulatorLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
   if (K.tampilan === 'koneksi') return <TampilanKoneksi a={a} />;
   if (K.tampilan === 'banding') return <TampilanBanding a={a} />;
   if (K.tampilan === 'konten') return <TampilanKonten a={a} />;
+  if (K.tampilan === 'lapangan') return <TampilanLapangan a={a} />;
 
   return (
     <div className="space-y-4">

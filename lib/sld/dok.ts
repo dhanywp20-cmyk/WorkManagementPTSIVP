@@ -3,6 +3,8 @@ import { cariTemplat } from './katalog';
 import { rasioDinding } from './dinding';
 import { URUTAN_JENIS } from './gaya';
 import { sudutSah } from './geometri';
+import { bersihkanGayaUjung } from './ujung-garis';
+import { bersihkanKelompok } from './kelompok';
 import { GAYA_ZONA, TEBAL_ZONA } from './zona';
 import {
   AREA, areaDok, type BlokJudul, type CatatanPasang, type DokSLD, halamanDok, HURUF_MAKS, HURUF_MIN, type JenisKabel, type Kabel, type Kertas, KERTAS,
@@ -100,7 +102,7 @@ function bersihkanPerangkat(v: unknown, area: Area = AREA): Perangkat | null {
     balikV: p.balikV === true || undefined,
     huruf: hurufSah(p.huruf),
     labelDi: POSISI_LABEL.includes(p.labelDi as PosisiLabel) && p.labelDi !== 'bawah' ? (p.labelDi as PosisiLabel) : undefined,
-    lebarLabel: lebarBungkusSah(p.lebarLabel),
+    lebarLabel: lebarBungkusSah(p.lebarLabel), ...bersihkanKelompok(p),
   };
 }
 
@@ -124,7 +126,7 @@ function bersihkanKabel(v: unknown, id: Set<string>): Kabel | null {
     cabang: Array.isArray(c.cabang) ? c.cabang.slice(0, MAKS_PERANGKAT).map(bersihkanUjung).filter(u => id.has(u.p)) : [],
     media: teks(c.media, 120), teksGaris: teks(c.teksGaris, 80), fungsi: teks(c.fungsi, 300), catatan: teks(c.catatan, 300),
     labelBalik: c.labelBalik === true, tengah: Number.isFinite(tengah) ? tengah : undefined, huruf: hurufSah(c.huruf),
-    ...(bersihkanJalur(c.jalur) ? { jalur: bersihkanJalur(c.jalur) } : {}),
+    ...(bersihkanJalur(c.jalur) ? { jalur: bersihkanJalur(c.jalur) } : {}), ...bersihkanGayaUjung(c),
   };
 }
 
@@ -137,7 +139,7 @@ function bersihkanTeks(v: unknown, area: Area): TeksBebas | null {
     id: t.id.slice(0, 40), isi: teks(t.isi, 500) || 'Teks', ukuran: angka(t.ukuran, 1, 20, 3), tebal: t.tebal === true,
     x: angka(t.x, area.x - 10, area.x + area.w, area.x), y: angka(t.y, area.y - 5, area.y + area.h, area.y),
     warna: WARNA_TEKS.includes(t.warna as WarnaTeks) ? (t.warna as WarnaTeks) : 'hitam', putar: sudutSah(t.putar) || undefined,
-    lebar: lebarBungkusSah(t.lebar),
+    lebar: lebarBungkusSah(t.lebar), ...bersihkanKelompok(t),
   };
 }
 
@@ -149,7 +151,7 @@ function bersihkanZona(v: unknown, area: Area): ZonaSLD | null {
   if (typeof z.id !== 'string' || !z.id) return null;
   const w = angka(z.w, 10, area.w + 20, 80), h = angka(z.h, 8, area.h + 20, 50);
   return { id: z.id.slice(0, 40), label: teks(z.label, 60), warna: WARNA_ZONA_SAH.includes(z.warna as WarnaZona) ? (z.warna as WarnaZona) : 'abu',
-    x: angka(z.x, area.x - 10, area.x + area.w, area.x), y: angka(z.y, area.y - 5, area.y + area.h, area.y), w, h,
+    x: angka(z.x, area.x - 10, area.x + area.w, area.x), y: angka(z.y, area.y - 5, area.y + area.h, area.y), w, h, ...bersihkanKelompok(z),
     ...(hurufSah(z.huruf) !== undefined ? { huruf: hurufSah(z.huruf) } : {}),
     ...(typeof z.tebal === 'number' && Number.isFinite(z.tebal) ? { tebal: angka(z.tebal, TEBAL_ZONA.min, TEBAL_ZONA.maks, GAYA_ZONA.tebal) } : {}) };
 }

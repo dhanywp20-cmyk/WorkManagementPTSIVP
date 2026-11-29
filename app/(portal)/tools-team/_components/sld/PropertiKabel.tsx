@@ -8,6 +8,7 @@ import { kodeKabel } from '@/lib/sld/geometri';
 import type { JenisKabel, Kabel, PilihSisi, Ujung } from '@/lib/sld/tipe';
 import { fungsiOtomatis } from '@/lib/sld/turunan';
 import { IsianHurufLabel } from './IsianHuruf';
+import { IsianUjungGaris } from './IsianUjungGaris';
 import { Area, Centang, Isian, kelasKecil, kelasTombol, Teks } from './isian';
 import type { KeadaanSLD } from './useKeadaanSLD';
 
@@ -103,8 +104,9 @@ export function PropertiKabel({ a, c }: { a: KeadaanSLD; c: Kabel }) {
       {grup === 'kabel' && (<>
         <div className="flex flex-wrap gap-x-4 gap-y-1.5">
           <Centang label="Catu daya (nomor P)" nilai={c.daya} onUbah={v => ubah({ daya: v })} />
-          <Centang label="Dua arah (tanpa panah)" nilai={c.duaArah} onUbah={v => ubah({ duaArah: v })} />
+          <Centang label="Dua arah (tanpa panah)" nilai={c.duaArah} onUbah={v => ubah({ duaArah: v, ujungAkhir: undefined })} />
         </div>
+        <IsianUjungGaris a={a} c={c} ubah={ubah} />
         <Teks label="Kabel / media (tabel)" nilai={c.media} onUbah={v => ubah({ media: v })} placeholder="Cat6 patch" />
         <Teks label="Fungsi" nilai={c.fungsi} onUbah={v => ubah({ fungsi: v })} placeholder={fungsiOtomatis(c) ? `otomatis: ${fungsiOtomatis(c)}` : undefined} />
         <Area label="Catatan" nilai={c.catatan} onUbah={v => ubah({ catatan: v })} baris={2} />

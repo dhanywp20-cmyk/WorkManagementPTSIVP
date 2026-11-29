@@ -1,16 +1,17 @@
 'use client';
-import { bukaCetak, diagramSusunan, esc, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
+import { bukaCetak, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
 import { f } from '../bersama/ui';
 import { ringkasanDaya, seksiCetakDaya } from './daya/teks';
 import { ringkasanKoneksiMulti, seksiCetakKoneksiMulti } from './koneksi/teks';
 import { KECERAHAN } from '@/lib/av/hitung';
 import { rupiah } from './data';
+import { seksiPanggung } from './panggung/seksiPanggung';
 import { isiLembarBom } from '../bersama/TabelBom';
 import type { KeadaanLED } from './useKeadaanLED';
 
 export function useEksporLED(K: KeadaanLED) {
   const { adaHarga, baris, barisBom, beratUnitEf, bit, bom, customer, dataDaya, dayaLED, dayaUnitEf, faktorDaya, faktorRata, h, hDaya, harga, hw, kolom, koneksi, labelLED, lewat4K, lingkungan, mode, modeHw, n, namaUnit, nilaiPenawaran, pembuat, project, px, refresh, satuan, selisihH, selisihW, tKon, tanggal, tegangan, teksHw, u,
-    hTotal, layarDaya, layarKoneksi, layarTurunan, modulCampur, multi, namaLayar, pisahKartu, sirkuitTotal } = K;
+    hTotal, layarDaya, layarKoneksi, layarTurunan, modulCampur, multi, namaLayar, pisahKartu, ruang, sirkuitTotal } = K;
   const daftarLayar = [{ nama: namaLayar || 'Screen 1', lbl: labelLED, nu: namaUnit, kolom, baris, h },
     ...layarTurunan.map(x => ({ nama: x.l.nama, lbl: x.labelLED, nu: x.namaUnit, kolom: x.kolom, baris: x.baris, h: x.h }))];
   const ledMulti = modulCampur ? daftarLayar.map(x => x.lbl).filter((v, i, arr) => arr.indexOf(v) === i).join(' + ') : labelLED;
@@ -35,6 +36,17 @@ export function useEksporLED(K: KeadaanLED) {
     (pembuat || tanggal) && `Dibuat: ${[pembuat, tanggal].filter(Boolean).join(', ')}`,
   ].filter(Boolean).join('\n');
 
+  const visualLayar = () => seksiPanggung({
+    layar: [{ nama: namaLayar || 'Screen 1', lebar: h.lebarM, tinggi: h.tinggiM, kolom, baris },
+      ...layarTurunan.map(x => ({ nama: x.l.nama, lebar: x.h.lebarM, tinggi: x.h.tinggiM, kolom: x.kolom, baris: x.baris }))],
+    ruang, h, kolom, baris, namaUnit, ukuranUnit: `${u.w}×${u.h} mm`, multi,
+  });
+  const t = tKon;
+  const infoKoneksi = (): Info[] => [
+    { label: 'Receiving card', nilai: multi ? `${t.hasil.sel.length} (${hTotal.screen} screen)` : `${t.hasil.sel.length} (${t.K} × ${t.B})`, sorot: true },
+    { label: 'Port LAN', nilai: `${t.portTerpakai} port${t.ppk > 0 ? ` · ${t.controller} controller × ${t.ppk} port` : ''}` },
+    { label: 'Kapasitas per port', nilai: `${t.pxPort.toLocaleString('id-ID')} px · batas ${koneksi.beban}% · ${refresh} Hz ${bit}-bit` },
+  ];
   const lembarLED = (): Lembar => {
     const satu = (judul: string, nilai: string, sorot = false): Info => ({ label: judul, nilai, sorot });
     const kali = (v: string) => (n > 1 ? `${v} / screen` : v);
@@ -64,15 +76,13 @@ export function useEksporLED(K: KeadaanLED) {
             satu(`Jumlah ${namaUnit}`, `${h.jumlahCab} / screen${n > 1 ? ` · ${n} screen identik = ${h.jumlahCab * n}` : ''}`),
             satu('Selisih dari target', mode === 'ukuran' ? `${selisihW >= 0 ? '+' : ''}${f(selisihW * 100, 0)} cm lebar, ${selisihH >= 0 ? '+' : ''}${f(selisihH * 100, 0)} cm tinggi` : 'Dihitung dari jumlah'),
           ] },
+        visualLayar(),
         ...(multi ? [{ judul: `Daftar screen · ${hTotal.screen} screen, 1 video processor`, jenis: 'tabel' as const,
           kepala: ['Screen', 'LED', 'Susunan', 'Ukuran', 'Resolusi', `Jumlah ${unitMulti}`, 'Port LAN', 'Daya maks'], rataKanan: [5, 6, 7],
           isi: [
             ...daftarLayar.map(x => [x.nama, x.lbl, `${x.kolom} × ${x.baris} ${x.nu}`, `${f(x.h.lebarM)} × ${f(x.h.tinggiM)} m`, `${x.h.resX} × ${x.h.resY} px`, String(x.h.jumlahCab), String(x.h.portLAN), `${f(x.h.dayaMaksW / 1000)} kW`]),
             ['Total', '', '', `${f(hTotal.luasM2)} m²`, `${f(hTotal.totalPx / 1e6, 2)} MP`, String(hTotal.jumlahCab), String(hTotal.portLAN), `${f(hTotal.dayaMaksW / 1000)} kW`],
           ] }] : []),
-        { judul: 'Susunan layar', jenis: 'html', html: multi
-          ? daftarLayar.map(x => `<p style="margin:8px 0 2px;font-size:11px;font-weight:700;color:#1e293b">${esc(x.nama)}</p>${diagramSusunan(x.kolom, x.baris, x.h.lebarM, x.h.tinggiM, x.nu)}`).join('')
-          : diagramSusunan(kolom, baris, h.lebarM, h.tinggiM, namaUnit) },
         { judul: multi ? `Hasil ${daftarLayar[0].nama}` : n > 1 ? 'Hasil per screen' : 'Hasil', jenis: 'info',
           kiri: [
             satu('Ukuran', `${f(h.lebarM)} × ${f(h.tinggiM)} m`, true),
@@ -101,6 +111,8 @@ export function useEksporLED(K: KeadaanLED) {
             satu('Kapasitas per port', `±${f(h.pxPerPort / 1000, 0)} rb px · ${refresh} Hz, ${bit}-bit`),
           ],
           kanan: hwBaris.length ? hwBaris : [satu('Hardware', '—')] },
+        { judul: 'Screen connection · ringkasan', jenis: 'info', kiri: infoKoneksi() },
+        ...seksiCetakKoneksiMulti(layarKoneksi, pisahKartu),
       ],
       catatan: 'Angka daya, berat, dan kapasitas port adalah nilai umum industri. Verifikasi dengan datasheet produk dan NovaLCT sebelum penawaran resmi.',
       tandaTangan: [{ label: 'Dibuat oleh', nama: pembuat }, { label: 'Diperiksa', nama: 'DWP' }],
@@ -156,7 +168,6 @@ export function useEksporLED(K: KeadaanLED) {
       ? [`*Power Connection LED ${ledMulti}* · ${layarDaya.length} screen · total ${sirkuitTotal} sirkuit`, ...layarDaya.map(x => `*${x.nama}* (${x.d.kolom}×${x.d.baris} ${x.d.satuan})\n${ringkasanDaya(x.d, dayaLED)}`)]
       : [`*Power Connection LED ${labelLED}* · ${kolom}×${baris} ${namaUnit} (${f(h.lebarM)}×${f(h.tinggiM)} m)`, ringkasanDaya(dataDaya, dayaLED)]),
   ].filter(Boolean).join('\n');
-  const t = tKon;
   const lembarKoneksi = (): Lembar => ({
     judul: 'Screen Connection LED',
     subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
@@ -171,11 +182,8 @@ export function useEksporLED(K: KeadaanLED) {
             : [{ label: 'LED', nilai: `${labelLED} · ${kolom} × ${baris} ${namaUnit} · ${f(h.lebarM)} × ${f(h.tinggiM)} m` },
               { label: 'Resolusi', nilai: `${t.resX} × ${t.resY} px`, sorot: true }]),
         ],
-        kanan: [
-          { label: 'Receiving card', nilai: multi ? `${t.hasil.sel.length} (${hTotal.screen} screen)` : `${t.hasil.sel.length} (${t.K} × ${t.B})`, sorot: true },
-          { label: 'Port LAN', nilai: `${t.portTerpakai} port${t.ppk > 0 ? ` · ${t.controller} controller × ${t.ppk} port` : ''}` },
-          { label: 'Kapasitas per port', nilai: `${t.pxPort.toLocaleString('id-ID')} px · batas ${koneksi.beban}% · ${refresh} Hz ${bit}-bit` },
-        ] },
+        kanan: infoKoneksi() },
+      visualLayar(),
       ...seksiCetakKoneksiMulti(layarKoneksi, pisahKartu),
     ],
     catatan: 'Diagram dari AV Solution Tools. Samakan dengan konfigurasi NovaLCT (Screen Configuration → Screen Connection) dan datasheet receiving card sebelum instalasi.',

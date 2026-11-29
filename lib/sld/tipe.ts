@@ -29,9 +29,13 @@ export interface Perangkat {
   huruf?: number;
   labelDi?: PosisiLabel;
   lebarLabel?: number;
+  grup?: string;
+  kunci?: boolean;
 }
 
 export interface Ujung { p: string; nama: string; port: string; sisi: PilihSisi }
+
+export type JenisUjung = 'tidak' | 'panah' | 'terbuka' | 'titik' | 'lingkaran' | 'berlian' | 'garis';
 
 export interface Kabel {
   id: string;
@@ -49,6 +53,10 @@ export interface Kabel {
   tengah?: number;
   jalur?: Titik[];
   huruf?: number;
+  ujungAwal?: JenisUjung;
+  ujungAkhir?: JenisUjung;
+  tebal?: number;
+  skalaUjung?: number;
 }
 
 export interface CatatanPasang { judul: string; isi: string }
@@ -74,10 +82,10 @@ export interface BlokJudul {
 export type Kertas = 'a3' | '169';
 export type WarnaTeks = 'hitam' | 'merah' | 'abu' | 'biru';
 
-export interface TeksBebas { id: string; x: number; y: number; isi: string; ukuran: number; warna: WarnaTeks; tebal: boolean; putar?: number; lebar?: number }
+export interface TeksBebas { id: string; x: number; y: number; isi: string; ukuran: number; warna: WarnaTeks; tebal: boolean; putar?: number; lebar?: number; grup?: string; kunci?: boolean }
 
 export type WarnaZona = 'abu' | 'biru' | 'merah' | 'hijau' | 'oranye';
-export interface ZonaSLD { id: string; x: number; y: number; w: number; h: number; label: string; warna: WarnaZona; huruf?: number; tebal?: number }
+export interface ZonaSLD { id: string; x: number; y: number; w: number; h: number; label: string; warna: WarnaZona; huruf?: number; tebal?: number; grup?: string; kunci?: boolean }
 
 export type IsiBoqItem = { kategori?: string; merek?: string; model?: string; spek?: string; fungsi?: string };
 

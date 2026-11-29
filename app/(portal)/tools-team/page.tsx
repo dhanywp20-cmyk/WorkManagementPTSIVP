@@ -38,7 +38,7 @@ function ToolsKerjaInner() {
   const [alat] = useState(() => ALAT.filter(x => x.k !== 'pustaka' || bolehLihatPustaka(getSession<Parameters<typeof bolehLihatPustaka>[0]>())));
   const [aktif, setAktif] = useState<string>(() => (sp.get('alat') === 'koneksi' ? 'led' : alat.some(a => a.k === sp.get('alat')) ? sp.get('alat')! : '3d'));
   const subQ = sp.get('sub');
-  const subAwal: SubLED = sp.get('alat') === 'koneksi' ? 'koneksi' : (['koneksi', 'daya', 'banding', 'konten'] as const).find(v => v === subQ) ?? 'led';
+  const subAwal: SubLED = sp.get('alat') === 'koneksi' ? 'koneksi' : (['koneksi', 'daya', 'banding', 'konten', 'lapangan'] as const).find(v => v === subQ) ?? 'led';
 
   useEffect(() => {
     const u = getSession();
@@ -85,7 +85,7 @@ function ToolsKerjaInner() {
         </button>
       </PageHeader>
       <div className="mx-auto px-3 sm:px-6 py-4 space-y-4">
-        <main className="min-w-0">
+        <main data-tanpa-miring className="min-w-0">
           {alat.filter(a => dibuka.includes(a.k)).map(a => {
             const layar = penuh && a.k === aktif && !PUNYA_LAYAR.has(a.k);
             return (

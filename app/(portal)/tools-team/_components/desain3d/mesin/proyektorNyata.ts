@@ -128,6 +128,7 @@ export interface MasukanLampu {
    mati?: boolean;
    silau?: number;
    pusat?: T.Vector3 | null; lebar?: number; tinggi?: number;
+   penghalang?: number;
 }
 
 const PETA_BAHAN = ['map', 'alphaMap', 'aoMap', 'bumpMap', 'normalMap', 'emissiveMap', 'lightMap', 'roughnessMap', 'metalnessMap',
@@ -260,6 +261,11 @@ export function aturLampuProyektor(m: Mesin, daftar: MasukanLampu[], kasar = fal
   }
   const sisaUnit = batasProyektorNyata(m);
   const denganBayangan = Math.max(0, Math.min(daftar.length, sisaUnit - daftar.length));
+  const urutBayang = daftar.map((x, i) => ({ i, nilai: (x.mati ? -1 : 0) + (x.penghalang ?? 0) }))
+    .sort((a, b) => b.nilai - a.nilai || a.i - b.i).slice(0, denganBayangan).map(x => x.i);
+  const pakaiBayang = new Set(urutBayang);
+  m.tanpaBayangan = new Set(daftar.filter((x, i) => !pakaiBayang.has(i) && !x.mati).map(x => x.p.id));
+  const resolusiBayang = Math.min(m.renderer.capabilities.maxTextureSize, denganBayangan <= 2 ? 2048 : 1024);
   const ukur: { light: T.SpotLight; cd: number; A: number; lux: number; luxGambar: number; silau: number; halo: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>; atas: T.Vector3; pusat: T.Vector3 | null; arah: T.Vector3; lebar: number; tinggi: number }[] = [];
 
   daftar.forEach((x, i) => {
@@ -281,7 +287,7 @@ export function aturLampuProyektor(m: Mesin, daftar: MasukanLampu[], kasar = fal
     light.angle = Math.min(Math.PI / 2 - 0.01, sudutPojok + 0.02);
     light.penumbra = 0;
     light.shadow.focus = Math.atan(TY) / light.angle;
-    const lebarBayang = 1024, tinggiBayang = Math.max(64, Math.round((lebarBayang * TY) / TX));
+    const lebarBayang = resolusiBayang, tinggiBayang = Math.min(resolusiBayang * 2, Math.max(64, Math.round((lebarBayang * TY) / TX)));
     if (light.shadow.mapSize.x !== lebarBayang || light.shadow.mapSize.y !== tinggiBayang) {
       light.shadow.mapSize.set(lebarBayang, tinggiBayang);
       light.shadow.map?.dispose(); (light.shadow as unknown as { map: unknown }).map = null;
@@ -289,13 +295,13 @@ export function aturLampuProyektor(m: Mesin, daftar: MasukanLampu[], kasar = fal
     const kam = light.shadow.camera as T.PerspectiveCamera;
     kam.up.set(...L.atas);
     kam.near = Math.max(0.05, koreksiJarakDari(p) + 0.06);
-    kam.far = 60;
+    kam.far = Math.max(60, (m.jangkauan ?? 0) * 1.5);
     const fw = TX * 2000, fh = TY * 2000;
     kam.setViewOffset(fw, fh, (x0 + TX) * 1000, (TY - y1) * 1000, (x1 - x0) * 1000, (y1 - y0) * 1000);
     light.position.set(...L.O);
     light.target.position.set(L.O[0] + L.D[0], L.O[1] + L.D[1], L.O[2] + L.D[2]);
     light.target.updateMatrixWorld();
-    light.castShadow = i < denganBayangan;
+    light.castShadow = pakaiBayang.has(i);
     light.shadow.bias = -0.0003; light.shadow.normalBias = 0.015; light.shadow.radius = 2;
 
     const kunciIsi = JSON.stringify([x.kunciKonten, L.w1, L.h1, L.gH, L.gV, L.putar]), kunciBlend = JSON.stringify(x.blend);

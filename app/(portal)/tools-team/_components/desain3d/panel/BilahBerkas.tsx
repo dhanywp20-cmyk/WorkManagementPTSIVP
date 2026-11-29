@@ -9,6 +9,9 @@ export const BANTUAN_KONTROL = [
   'Roda / pinch = zoom ke kursor · klik dua kali = pusatkan',
   'Panah gizmo = geser benda (hijau = naik/turun) · cincin = putar',
   'Ctrl+Z / Ctrl+Y = undo / redo · A = Tambah · M = penggaris · G = snap · L = daftar benda',
+  'Ctrl+C / X / V = salin / potong / tempel · Ctrl+Shift+V = tempel di tempat · Delete = hapus · Ctrl+A = pilih semua',
+  'Ctrl+D = duplikat; geser salinannya lalu Ctrl+D lagi = ulangi langkah yang sama (seperti Illustrator)',
+  'Susun → salin ke dinding lain, cermin kiri↔kanan / depan↔belakang, larik melingkar',
 ].join('\n');
 
 export function IdentitasBerkas({ a }: { a: AlatDesain }) {

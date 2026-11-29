@@ -29,6 +29,7 @@ export function usePengajuan() {
     peran, daftar, galat, muat,
     ambil: async (id: string): Promise<KartuBanding> => (await minta(`${API}?id=${encodeURIComponent(id)}`)).pengajuan.data as KartuBanding,
     ajukan: async (data: KartuBanding) => { await minta(API, { method: 'POST', body: JSON.stringify({ data }) }); await muat(); },
+    hapus: async (id: string) => { await minta(`${API}?id=${encodeURIComponent(id)}`, { method: 'DELETE' }); await muat(); },
     putuskan: async (id: string, aksi: 'setujui' | 'tolak', catatan: string, data?: KartuBanding) => {
       await minta(API, { method: 'PATCH', body: JSON.stringify({ id, aksi, catatan, ...(data ? { data } : {}) }) }); await muat();
     },

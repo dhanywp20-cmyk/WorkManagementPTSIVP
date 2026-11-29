@@ -4,12 +4,14 @@ import {
   geserRuas, geserSudut, hapusSudut, hurufPerangkat, jalurDari, kotakTampak, ortogonal, pecahRuas, ruasTegak, ruteManual, sudutSah,
 } from '@/lib/sld/geometri';
 import { jalurBulat, isiLembar1 } from '@/lib/sld/lembar1';
+import { adaGrup, perluasGrup } from '@/lib/sld/kelompok';
 import { type Format, formatDari, idDalamKotak, jepret, kotakDari, type Panduan, posisiAwal } from '@/lib/sld/pilih';
 import { labelZona, tebalZona } from '@/lib/sld/zona';
 import { WATERMARK_BAWAAN } from '@/lib/sld/lembar-umum';
 import { kotakTeks } from '@/lib/sld/teks-bebas';
-import { halamanDok, MAKS_TITIK_JALUR, type Perangkat, type TeksBebas, type Titik, UKURAN_MIN } from '@/lib/sld/tipe';
+import { halamanDok, MAKS_PERANGKAT, MAKS_TITIK_JALUR, type Perangkat, type TeksBebas, type Titik, UKURAN_MIN } from '@/lib/sld/tipe';
 import { EditorKabelBaru } from './EditorKabelBaru';
+import { PanahCepat } from './PanahCepat';
 import { areaLabel, BIRU, GridKanvas, HIJAU, PetunjukAlat, type Seret, snap, tepiMenghadap, useSpasi, useZoomRoda } from './KanvasBantu';
 import { kompresGambar } from './gambar';
 import type { KeadaanSLD } from './useKeadaanSLD';
@@ -66,12 +68,16 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
     if (efektif === 'hapus') { a.hapus({ jenis: jenisId(id), id }); return; }
     if (efektif === 'format') { pakaiFormat(id); return; }
     if (!bisaEdit) return;
-    if (e.shiftKey || e.ctrlKey || e.metaKey) { a.togglePilih(id); return; }
+    if (e.shiftKey) { a.togglePilih(id); return; }
     tangkap(e);
-    const ikut = a.terpilih.includes(id), ids = ikut ? a.terpilih : [id];
+    if (e.ctrlKey || e.metaKey || e.altKey) { e.preventDefault(); setSeret({ mode: 'tunda', id, mulai: titik(e), cx: e.clientX, cy: e.clientY }); return; }
+    const ikut = a.terpilih.includes(id), ids = ikut ? a.terpilih : perluasGrup(dok, [id]);
     if (!ikut) a.pilihBanyak([id]);
-    const p = dok.perangkat.find(x => x.id === id), s = new Set(ids);
-    setSeret({ mode: 'grup', mulai: titik(e), awal: posisiAwal(dok, ids), kotak: p ? kotakTampak(p) : undefined, lain: p ? dok.perangkat.filter(q => !s.has(q.id)).map(kotakTampak) : [] });
+    mulaiGrup(dok, ids, id, titik(e), ikut && ids.length > 1 && adaGrup(dok, [id]) ? id : undefined);
+  };
+  const mulaiGrup = (d: typeof dok, ids: string[], id: string, mulai: Titik, sub?: string) => {
+    const p = d.perangkat.find(x => x.id === id), s = new Set(ids);
+    setSeret({ mode: 'grup', mulai, sub, awal: posisiAwal(d, ids), kotak: p ? kotakTampak(p) : undefined, lain: p ? d.perangkat.filter(q => !s.has(q.id)).map(kotakTampak) : [] });
   };
   const gerak = (e: React.PointerEvent) => {
     if (!seret) return;
@@ -81,6 +87,15 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
       return;
     }
     const t = titik(e);
+    if (seret.mode === 'tunda') {
+      if (Math.hypot(e.clientX - seret.cx, e.clientY - seret.cy) < 4) return;
+      const ids = a.terpilih.includes(seret.id) ? a.terpilih : [seret.id];
+      const h = a.gandakan(ids, { x: 0, y: 0 });
+      if (!h) { setSeret(null); return; }
+      const utama = h.ids[[...dok.perangkat, ...dok.teks, ...(dok.zona ?? [])].filter(o => ids.includes(o.id)).findIndex(o => o.id === seret.id)] ?? h.ids[0];
+      mulaiGrup(h.dok, h.ids, utama, seret.mulai);
+      return;
+    }
     if (seret.mode === 'grup') {
       let dx = t.x - seret.mulai.x, dy = t.y - seret.mulai.y, garis: Panduan[] = [];
       if (seret.kotak && !e.shiftKey && pakaiJepret) {
@@ -107,6 +122,8 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
     }
   };
   const lepas = (e: React.PointerEvent) => {
+    if (seret?.mode === 'tunda') a.togglePilih(seret.id);
+    if (seret?.mode === 'grup' && seret.sub) { const t = titik(e); if (Math.hypot(t.x - seret.mulai.x, t.y - seret.mulai.y) < 0.3) a.pilihBanyak([seret.sub], true); }
     if (seret?.mode === 'sambung') {
       const tujuan = perangkatDi(titik(e));
       if (tujuan && tujuan.id !== seret.dari) a.hubungkan(seret.dari, tujuan.id);
@@ -133,7 +150,6 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
   const [kursor, setKursor] = useState<Titik | null>(null);
   const modeGambar = alat === 'garis';
   const gambarAktif = modeGambar && !spasi;
-  const setGambarKabel = a.setGambarKabel;
   const [modeLalu, setModeLalu] = useState(modeGambar);
   if (modeLalu !== modeGambar) { setModeLalu(modeGambar); setGambar({ dari: null, titik: [] }); setKursor(null); }
   useEffect(() => {
@@ -168,7 +184,11 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
     if (e.button === 2) { setGambar(g => (g.titik.length ? { ...g, titik: g.titik.slice(0, -1) } : { dari: null, titik: [] })); return; }
     const t = titik(e), p = perangkatDi(t);
     if (!gambar.dari) { if (p) setGambar({ dari: p.id, titik: [] }); return; }
-    if (p && p.id !== gambar.dari) { a.hubungkan(gambar.dari, p.id, gambar.titik.length ? gambar.titik : undefined); setGambarKabel(false); return; }
+    if (p && p.id !== gambar.dari) {
+      a.hubungkan(gambar.dari, p.id, gambar.titik.length ? gambar.titik : undefined, true);
+      setGambar({ dari: e.shiftKey ? gambar.dari : e.ctrlKey || e.metaKey ? p.id : null, titik: [] });
+      return;
+    }
     if (p && !gambar.titik.length) return;
     if (gambar.titik.length >= MAKS_TITIK_JALUR) return;
     setGambar(g => ({ ...g, titik: [...g.titik, titikGambar(t, e.shiftKey)] }));
@@ -286,7 +306,7 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
             ))}
           </g>
         )}
-        {pDipilih && bisaEdit && (() => {
+        {pDipilih && bisaEdit && !pDipilih.kunci && (() => {
           const b = area(pDipilih);
           return (
             <g>
@@ -313,6 +333,7 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
             </g>
           );
         })()}
+        {pDipilih && bisaEdit && !seret && a.terpilih.length <= 1 && dok.perangkat.length < MAKS_PERANGKAT && <PanahCepat p={pDipilih} area={area(pDipilih)} onTambah={arah => a.tambahCepat(pDipilih.id, arah)} />}
         {a.terpilih.length > 1 && a.terpilih.map(id => {
           const p = dok.perangkat.find(x => x.id === id), t = dok.teks.find(x => x.id === id), z = dok.zona?.find(x => x.id === id);
           const b = p ? area(p) : t ? kotakTeks(t) : z;
@@ -371,7 +392,8 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
       </div>
       {alat !== 'pilih' && (
         <PetunjukAlat alat={alat} onTutup={() => setAlat('pilih')} sumber={!!sumber}
-          garis={modeGambar ? (!gambar.dari ? 'asal' : gambar.titik.length) : undefined} />
+          garis={modeGambar ? (!gambar.dari ? 'asal' : gambar.titik.length) : undefined}
+          preset={modeGambar ? { nilai: a.presetTerakhir, onPilih: a.setPresetTerakhir } : undefined} />
       )}
     </div>
   );

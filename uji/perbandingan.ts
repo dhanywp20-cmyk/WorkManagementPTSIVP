@@ -148,6 +148,11 @@ async function main() {
   const halaman = readFileSync('app/(portal)/tools-team/page.tsx', 'utf8');
   cek('menu Tools Team lengkap & tiap alat punya cabang render', ['3d', 'led', 'av', 'banding', 'pustaka'].every(k => new RegExp(`k: '${k}'[^\\n]*C: \\w+`).test(halaman))
     && ["<a.C />", "a.k === 'led'"].every(t => halaman.includes(t)));
+  const ruteAju = readFileSync('app/api/tools-team/perbandingan/pengajuan/route.ts', 'utf8');
+  const hapusOtomatis = (ruteAju.match(/await db\.from\(TABEL\)\.delete\(\)[^;]*;/g) ?? []).filter(x => x.includes('.lt('));
+  cek('pembersihan otomatis hanya untuk yang ditolak (menunggu & disetujui tetap tersimpan), dihitung dari tanggal ditolak',
+    hapusOtomatis.length === 1 && hapusOtomatis[0].includes(".eq('status', 'ditolak')") && hapusOtomatis[0].includes(".lt('diverifikasi_at'"));
+  cek('hapus manual: yang sudah disetujui hanya oleh verifikator', /export async function DELETE/.test(ruteAju) && ruteAju.includes("!verifikator && (r.dibuat_oleh !== u.id || r.status === 'disetujui')"));
 
   console.log(`\n${lulus} lulus, ${gagal} gagal`);
   if (gagal) process.exit(1);

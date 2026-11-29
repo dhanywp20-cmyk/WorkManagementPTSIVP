@@ -6,7 +6,7 @@ import type { DokSLD } from './tipe';
 import { barisKoneksi, barisPerangkat } from './turunan';
 
 export interface GambarExcel { data: string; ext: 'png' | 'jpeg'; w: number; h: number }
-export interface MasukanExcel { dok: DokSLD; simple?: boolean; lembar1?: (GambarExcel | undefined)[]; gambar?: Map<string, GambarExcel> }
+export interface MasukanExcel { dok: DokSLD; simple?: boolean; sheet2?: boolean; sheet3?: boolean; lembar1?: (GambarExcel | undefined)[]; gambar?: Map<string, GambarExcel> }
 
 const KERTAS_A3 = 8 as unknown as ExcelJS.PaperSize;
 const argb = (hex: string) => `FF${hex.replace('#', '').toUpperCase()}`;
@@ -129,8 +129,8 @@ export async function bukuExcel(m: MasukanExcel): Promise<Uint8Array> {
   for (let i = 0; i < n; i++) {
     const g = m.lembar1?.[i];
     if (g) lembarGambar(wb, nama('Sheet 1 - Diagram', i), g);
-    if (!m.simple && !m.dok.tanpaKoneksi) lembarTabel(wb, dokRuang(m.dok, i), nama('Sheet 2 - Koneksi', i));
+    if (!m.simple && m.sheet2 !== false && !m.dok.tanpaKoneksi) lembarTabel(wb, dokRuang(m.dok, i), nama('Sheet 2 - Koneksi', i));
   }
-  if (!m.simple) lembarBoq(wb, m.dok, m.gambar);
+  if (!m.simple && m.sheet3 !== false) lembarBoq(wb, m.dok, m.gambar);
   return new Uint8Array(await wb.xlsx.writeBuffer());
 }

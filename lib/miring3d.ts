@@ -22,7 +22,7 @@ export function pasangMiring3D(akar: HTMLElement): () => void {
   const gerak = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     const t = e.target as Element | null;
-    if (!t || t.closest('[role="dialog"], .fixed')) { lepas(); return; }
+    if (!t || t.closest('[role="dialog"], .fixed, [data-tanpa-miring]')) { lepas(); return; }
     const kartu = t.closest(KARTU) as HTMLElement | null;
     if (!kartu || !akar.contains(kartu) || !kartu.closest('.isi-portal, .dasbor-3d')) { lepas(); return; }
     const r = kartu.getBoundingClientRect();

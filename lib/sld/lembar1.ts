@@ -1,14 +1,13 @@
-import { GAYA_KABEL, LABEL_GARIS, LABEL_PERANGKAT, SUDUT_GARIS, TITIK_UJUNG, WARNA } from './gaya';
+import { GAYA_KABEL, LABEL_GARIS, LABEL_PERANGKAT, SUDUT_GARIS, WARNA } from './gaya';
 import { geometri, hurufPerangkat, kotakTampak, teksLabel } from './geometri';
 import { bingkaiPrim, bukaSvg, gambarPerangkat, type OpsiLembar, watermark } from './lembar-umum';
 import { type Prim, svgPrimitif } from './primitif';
 import { bungkus, lebarTeks, n, potong, teks } from './teks';
 import { jenisTerpakai } from './turunan';
 import { svgTeksBebas } from './teks-bebas';
+import { keduaUjung, skalaUjung, tebalKabel, ujungAkhir, ujungAwal } from './ujung-garis';
 import { svgZona } from './zona';
 import { type DokSLD, type GeoKabel, halamanDok, type Perangkat, type Titik } from './tipe';
-
-const PANJANG_PANAH = 2.2, LEBAR_PANAH = 1.8;
 
 export const JARI_LOMPAT = 0.9;
 export type Lompat = (a: Titik, b: Titik) => number[];
@@ -55,17 +54,6 @@ export function petaLompat(geo: GeoKabel[]): (id: string) => Lompat {
   };
 }
 
-function panah(t: Titik[], warna: string): { titik: Titik[]; svg: string } {
-  const z = t[t.length - 1], y = t[t.length - 2];
-  const l = Math.hypot(z.x - y.x, z.y - y.y);
-  if (l < PANJANG_PANAH + 0.2) return { titik: t, svg: '' };
-  const ux = (z.x - y.x) / l, uy = (z.y - y.y) / l;
-  const dasar = { x: z.x - ux * PANJANG_PANAH, y: z.y - uy * PANJANG_PANAH };
-  const px = -uy * LEBAR_PANAH / 2, py = ux * LEBAR_PANAH / 2;
-  const svg = `<path d="M${n(z.x)} ${n(z.y)} L${n(dasar.x + px)} ${n(dasar.y + py)} L${n(dasar.x - px)} ${n(dasar.y - py)} Z" fill="${warna}"/>`;
-  return { titik: [...t.slice(0, -1), dasar], svg };
-}
-
 export function svgKabel(d: DokSLD, geo: GeoKabel[]): { garis: string; label: string } {
   const peta = new Map(d.kabel.map(c => [c.id, c]));
   const g: string[] = [], l: string[] = [];
@@ -75,9 +63,9 @@ export function svgKabel(d: DokSLD, geo: GeoKabel[]): { garis: string; label: st
     const s = GAYA_KABEL[c.jenis];
     const dash = s.putus ? ` stroke-dasharray="${s.putus}"` : '';
     for (const gr of k.garis) {
-      const ujung = c.duaArah ? { titik: gr.titik, svg: `<circle cx="${n(gr.titik[gr.titik.length - 1].x)}" cy="${n(gr.titik[gr.titik.length - 1].y)}" r="${TITIK_UJUNG}" fill="${s.warna}"/>` } : panah(gr.titik, s.warna);
-      g.push(`<path d="${jalurBulat(ujung.titik, SUDUT_GARIS, lompat?.(k.id))}" fill="none" stroke="${s.warna}" stroke-width="${s.tebal}" stroke-linejoin="round"${dash}/>${ujung.svg}`);
-      if (gr.awal) g.push(`<circle cx="${n(gr.titik[0].x)}" cy="${n(gr.titik[0].y)}" r="${TITIK_UJUNG}" fill="${s.warna}"/>`);
+      const tebal = tebalKabel(c, s.tebal);
+      const ujung = keduaUjung(gr.titik, ujungAwal(c, gr.awal), ujungAkhir(c), s.warna, tebal, skalaUjung(c));
+      g.push(`<path d="${jalurBulat(ujung.titik, SUDUT_GARIS, lompat?.(k.id))}" fill="none" stroke="${s.warna}" stroke-width="${tebal}" stroke-linejoin="round"${dash}/>${ujung.svg}`);
     }
     const tl = LABEL_GARIS.tinggi * k.huruf;
     l.push(`<rect x="${n(k.label.x - k.lebarLabel / 2)}" y="${n(k.label.y - tl / 2)}" width="${n(k.lebarLabel)}" height="${n(tl)}" fill="${WARNA.putih}"/>`

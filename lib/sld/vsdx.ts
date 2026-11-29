@@ -7,11 +7,12 @@ import { lebarTeks, satuBaris } from './teks';
 import { type DokSLD, halamanDok, HALAMAN, type Titik } from './tipe';
 import { aturTinggiHalaman, bentukPrim, bentukTeksBebas, bentukZona, f, geomKotak, INCI, pisahTeks, sel, teksRun, vy, xe } from './vsdx-bentuk';
 import { STYLE_DASAR } from './vsdx-gaya';
+import { panahVisio, skalaUjung, tebalKabel, ujungAkhir, ujungAwal, ukuranPanahVisio } from './ujung-garis';
 import { tulisZip } from './zip';
 
 export interface GambarVsdx { isi: Uint8Array; jpeg: boolean }
 export interface MasukanVsdx {
-  dok: DokSLD; gambar: Map<string, GambarVsdx>; kartu?: Map<string, GambarVsdx>; watermark?: GambarVsdx; judul?: string; simple?: boolean;
+  dok: DokSLD; gambar: Map<string, GambarVsdx>; kartu?: Map<string, GambarVsdx>; watermark?: GambarVsdx; judul?: string; simple?: boolean; sheet2?: boolean;
   ruang?: { dok: DokSLD; nama: string }[];
 }
 
@@ -140,8 +141,9 @@ function lembar1(m: MasukanVsdx, media: Media): Halaman {
         + `${sel('BegTrigger', 2, ` F='_XFTRIGGER(Sheet.${a.id}!EventXFMod)'`)}${sel('EndTrigger', 2, ` F='_XFTRIGGER(Sheet.${b.id}!EventXFMod)'`)}`
         + `${sel('ObjType', 2)}${sel('GlueType', 2)}${sel('DynFeedback', 2)}${sel('NoAlignBox', 1)}${sel('LockHeight', 1)}${sel('LockCalcWH', 1)}${sel('ShapeSplittable', 1)}`
         + `${sel('ShapeRouteStyle', 1)}${sel('ConFixedCode', 0)}${sel('Rounding', INCI(SUDUT_GARIS), " U='MM'")}`
-        + `${sel('LineWeight', INCI(s.tebal), " U='MM'")}${sel('LineColor', s.warna)}${sel('LinePattern', !s.putus ? 1 : /^0\./.test(s.putus) ? 3 : 2)}`
-        + `${sel('BeginArrow', gr.awal ? 10 : 0)}${sel('BeginArrowSize', 1)}${sel('EndArrow', c.duaArah ? 10 : 13)}${sel('EndArrowSize', 1)}`
+        + `${sel('LineWeight', INCI(tebalKabel(c, s.tebal)), " U='MM'")}${sel('LineColor', s.warna)}${sel('LinePattern', !s.putus ? 1 : /^0\./.test(s.putus) ? 3 : 2)}`
+        + `${sel('BeginArrow', panahVisio(ujungAwal(c, gr.awal)))}${sel('BeginArrowSize', ukuranPanahVisio(skalaUjung(c)))}`
+        + `${sel('EndArrow', panahVisio(ujungAkhir(c)))}${sel('EndArrowSize', ukuranPanahVisio(skalaUjung(c)))}`
         + (label ? `${sel('TxtPinX', lp.x, " F='SETATREF(Controls.TextPosition)'")}${sel('TxtPinY', lp.y, " F='SETATREF(Controls.TextPosition.Y)'")}`
           + `${sel('TxtWidth', lw)}${sel('TxtHeight', lh)}${sel('TxtLocPinX', lw / 2, " F='TxtWidth*0.5'")}${sel('TxtLocPinY', lh / 2, " F='TxtHeight*0.5'")}`
           + `${sel('TextBkgnd', '#ffffff')}${sel('LeftMargin', 0)}${sel('RightMargin', 0)}${sel('TopMargin', 0)}${sel('BottomMargin', 0)}`
@@ -211,7 +213,7 @@ export function buatVsdx(m: MasukanVsdx): Uint8Array {
     let h1: Halaman;
     try { aturTinggiHalaman(tinggi1); h1 = lembar1(mr, media); } finally { aturTinggiHalaman(HALAMAN.h); }
     hal.push({ h: h1, nama: `${awalan}Sheet 1 - Diagram`, tinggi: tinggi1 });
-    if (!m.simple && !r.dok.tanpaKoneksi) lembar2(mr, media).forEach((h2, j, semua) => hal.push({ h: h2, nama: `${awalan}Sheet 2 - Koneksi & catatan${semua.length > 1 ? ` (${j + 1})` : ''}`, tinggi: HALAMAN.h }));
+    if (!m.simple && m.sheet2 !== false && !r.dok.tanpaKoneksi) lembar2(mr, media).forEach((h2, j, semua) => hal.push({ h: h2, nama: `${awalan}Sheet 2 - Koneksi & catatan${semua.length > 1 ? ` (${j + 1})` : ''}`, tinggi: HALAMAN.h }));
   }
   const judul = xe(m.judul ?? 'Single Line Diagram');
   const tipeGambar = "<Default Extension='png' ContentType='image/png'/><Default Extension='jpeg' ContentType='image/jpeg'/>";

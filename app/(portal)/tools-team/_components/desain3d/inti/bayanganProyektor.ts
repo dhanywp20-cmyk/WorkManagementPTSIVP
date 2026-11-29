@@ -142,3 +142,22 @@ export function bayanganProyektor(benda: Benda[], opsi: { NU?: number; NV?: numb
     };
   });
 }
+
+export function jumlahDalamSinar(p: Benda, benda: Benda[]): number {
+  if (p.jenis !== 'proyektor') return 0;
+  const L = lensaDari(p);
+  let n = 0;
+  for (const b of benda) {
+    if (b.id === p.id) continue;
+    const c: Titik = [b.x, b.elev + b.h / 2, b.z];
+    const w: Titik = [c[0] - L.O[0], c[1] - L.O[1], c[2] - L.O[2]];
+    const t = w[0] * L.D[0] + w[1] * L.D[1] + w[2] * L.D[2];
+    const r = Math.hypot(b.w, b.h, b.d) / 2;
+    if (t + r <= 0.05) continue;
+    const kedalaman = Math.max(0.05, t);
+    const u = (w[0] * L.kanan[0] + w[1] * L.kanan[1] + w[2] * L.kanan[2]) / kedalaman / L.w1 - L.gH;
+    const v = (w[0] * L.atas[0] + w[1] * L.atas[1] + w[2] * L.atas[2]) / kedalaman / L.h1 - L.gV;
+    if (Math.abs(u) <= 0.5 + r / (kedalaman * L.w1) && Math.abs(v) <= 0.5 + r / (kedalaman * L.h1)) n++;
+  }
+  return n;
+}

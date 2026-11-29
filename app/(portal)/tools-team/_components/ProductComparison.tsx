@@ -86,7 +86,15 @@ export function ProductComparison() {
 
       {tab === 'pengajuan' ? (
         p.peran ? <DaftarPengajuan daftar={p.daftar} peran={p.peran} sibuk={kerja} buka={r => void bukaPengajuan(r)}
-          unduh={r => void jalankan(r.id, async () => { await unduhPdf(await p.ambil(r.id)); })} />
+          unduh={r => void jalankan(r.id, async () => { await unduhPdf(await p.ambil(r.id)); })}
+          dasar={r => void jalankan(r.id, async () => {
+            const k = await p.ambil(r.id); berkas.pakaiFile(null); setKartu(k); setMode({ jenis: 'baru' }); setTab('buat');
+            return 'Isi disalin jadi Comparison baru - ubah seperlunya lalu ajukan / unduh.';
+          })}
+          hapus={r => setKonfirmasi({
+            message: r.status === 'menunggu' && !p.peran?.verifikator ? `Tarik pengajuan "${r.judul}"?` : `Hapus "${r.judul}" dari database? Tidak bisa dibatalkan.`,
+            confirmLabel: 'Hapus', danger: true, onConfirm: () => void jalankan(r.id, async () => { await p.hapus(r.id); return 'Dihapus.'; }),
+          })} />
           : <p className="text-[13px] text-slate-500">{p.galat ?? 'Memuat…'}</p>
       ) : (
         <>
