@@ -91,12 +91,14 @@ export async function POST(request: NextRequest) {
   const batchId = (acuan as { batch_id?: string | null }).batch_id;
   let ids = [body.reminderId];
   if (batchId) {
-    const { data: sebatch } = await supabase.from('reminders').select('id').eq('batch_id', batchId);
+    const { data: sebatch, error: galatBatch } = await supabase.from('reminders').select('id').eq('batch_id', batchId);
+    if (galatBatch) return NextResponse.json({ error: 'Gagal membaca proyek satu batch. Coba lagi.' }, { status: 503 });
     ids = [...new Set([...((sebatch ?? []) as { id: string }[]).map(r => r.id), body.reminderId])];
   }
 
-  const { data: adaTahapan } = await supabase
+  const { data: adaTahapan, error: galatTahapan } = await supabase
     .from('incentive_tranches').select('id').in('project_id', ids).limit(1);
+  if (galatTahapan) return NextResponse.json({ error: 'Gagal memeriksa tahapan pencairan. Coba lagi.' }, { status: 503 });
   if (adaTahapan && adaTahapan.length > 0) {
     return NextResponse.json({
       error: 'Nominal terkunci — tahapan pencairan proyek ini sudah dibuat. Hapus tahapannya lebih dulu bila nominalnya memang keliru.',
