@@ -125,6 +125,88 @@ Pengamannya ada di dalam fungsi: masing-masing memeriksa `jwt_claim('sub')` / ha
 - **Open question share publik:** tidak berlaku lagi — `/api/project-progress/share/[token]` sudah ditulis ulang dan tidak
   mengirim `audit_trail`; yang dikirim hanya data proyek, checklist, dan nama anggota checklist (`checklist_anggota`).
 
+## Putaran 2026-11-29 (brief "Platform Stabilization & Hardening")
+
+Cakupan: 321 commit sejak verifikasi 6 Nov — fokus kode yang BELUM pernah diaudit
+(Issue Log, AV Solution Tools/SLD/Screen Connection, lisensi, kelas eksternal) + cek ulang produksi (baca-saja).
+
+**P0 — bersih (dengan bukti)**
+- RLS produksi: 106 dari 106 tabel `public` menyala.
+- Pindai rahasia di berkas terlacak: hanya JWT palsu di `uji/master.ts` (fixture uji pemindai) dan API key
+  Firebase di `android/app/google-services.json` (memang publik, dibatasi per aplikasi). Tidak ada kunci baru.
+- Semua 90 route API: tiap route punya penjaga sesi/role/token, kecuali yang memang publik (login, register,
+  forgot-password, health, lisensi/status, vapid key, monitor bertoken, kelas/[token], share/[token]).
+- Route baru: `isu/*` (hak lihat/edit/kelola/admin dipisah, kolom publik eksplisit, `catatan_internal` &
+  `customer_phone`/`created_by` dikosongkan di share), `tools-team/*` (pemilik-atau-Full-Access, pimpinan baca-saja,
+  CAS versi), `form-require-project/[id]/sld|screen-connection` (izin per ruangan). SVG Screen Connection
+  ditampilkan lewat `<img src=data:>` (skrip tidak jalan); SVG SLD dibangun dari data terstruktur yang di-escape.
+- Advisor 0028/0029 kini 18 fungsi (11 lama + 7 baru: akun_event_saya, bawahan_*_saya, boleh_menu,
+  kpi_lc_periode, pindah_pic_sales_tertaut). Ketujuhnya memeriksa `jwt_claim('sub')`/hak di dalam fungsi;
+  `pindah_pic_sales_tertaut` adalah fungsi trigger (tidak bisa dipanggil via RPC). Diterima, alasan sama seperti di atas.
+- Cron menolak semua panggilan bila `CRON_SECRET` kosong (fail-closed).
+
+**P1 — duplikasi data di produksi: tidak ditemukan**
+Dicek langsung: tiket/project_requests/activity_logs kembar <10 dtk = 0; reminders 270 pasangan tapi semuanya
+batch sah (tanggal/assignee beda, kembar sejati = 0); incentive_splits, form_reviews, tech_notes kembar = 0;
+project_messages 2 pasangan lama (Jun/Jul 2026, pesan status otomatis) — kosmetik, tidak disentuh.
+
+**P2 — DIPERBAIKI (sukses palsu / galat ditelan)**
+1. Snapshot KPI ("Mulai KPI") — insert gagal tetap menutup modal DAN menulis audit "Snapshot KPI ..." palsu.
+   Bisa terjadi nyata: tombol tampil untuk Supervisor PTS (scope ≠ team) padahal RLS `kps_tulis_tambah` hanya
+   admin/Full Access (produksi: 6 dari 6 Supervisor PTS tanpa Full Access; belum ada audit palsu tercatat —
+   risiko laten). Kini galat tampil di modal, audit hanya ditulis bila tersimpan.
+2. Pengaturan KPI (2 modal: KPI Team & Analytics) — upsert ditolak RLS tetap "Simpan & Tutup" dan disalin ke
+   localStorage, lalu diam-diam kembali ke nilai DB saat dimuat ulang. Kini modal tetap terbuka + pesan galat;
+   localStorage hanya ditulis bila DB menerima. Dua salinan fungsi simpan disatukan (`simpanPengaturanKpi`).
+3. Mapping PIC Brand (2 titik simpan) — `notify('success')` walau upsert ditolak. Kini galat per merek dilaporkan.
+4. Login — gagal menulis `user_sessions` tetap mengirim cookie; pengguna terlempar ke login tanpa penjelasan.
+   Kini 503 dengan pesan jelas.
+5. Kelas eksternal — peserta sama menekan Mulai dari dua tab: UNIQUE (peserta_id, percobaan) menolak baris
+   kedua → 500 "Gagal memulai". Kini melanjutkan percobaan yang sudah dibuat.
+
+6. `npm run lint` crash sejak `lib/tipografi/postcss-skala-teks.cjs` ditambahkan: blok aturan `react-hooks/*`
+   berlaku untuk semua berkas, plugin-nya hanya untuk js/ts → `.cjs` memicu "could not find plugin".
+   Blok aturan dibatasi ke ekstensi yang sama; `postcss.config.js` (CommonJS) dikecualikan seperti `next.config.js`.
+   Lint kini 0 error.
+
+Catatan uji: `npm test` 152/153 — yang gagal `uji/struktur-kode.mjs` (21 komentar penjelasan dari commit lain
+sebelum putaran ini, mis. `components/shared/Tema.tsx`); perubahan putaran ini tidak menambah pelanggaran.
+
+**Keputusan bisnis — BELUM diputuskan (perlu Dhany)**
+- Supervisor PTS melihat tombol "Mulai KPI" & "Pengaturan KPI", tapi DB hanya mengizinkan Admin/Full Access
+  (Supervisor PTS hanya boleh `kpi_manual_values` lewat `boleh_atur_kpi()`). Opsi: (a) sembunyikan dua tombol
+  itu untuk non-admin (UI mengikuti DB), atau (b) izinkan Supervisor PTS menyimpan snapshot timnya sendiri
+  (migration RLS; pengaturan bobot tetap global → sebaiknya tetap admin). Sekarang: tombol tetap tampil, galat jelas.
+- Modal Pengaturan KPI menampilkan "⚠ harus 100%" tapi tetap mengizinkan simpan bobot ≠ 100%. Belum diblokir
+  karena belum jelas apakah `hitungSkorKPI` sengaja menoleransi bobot transisi.
+
+**P3/P4 — dicatat, sengaja tidak dikerjakan**
+- 53 dari 63 dialog `role="dialog"` dibuat manual (tanpa Esc/focus-trap/kunci gulir) alih-alih `components/shared/Modal`.
+  Memindahkan semuanya = perubahan massal lintas modul dengan risiko visual; kerjakan per modul dengan QA visual.
+- Tidak ada `alert()/confirm()` native tersisa; format rupiah konsisten (`'Rp ' + toLocaleString('id-ID')`),
+  semua tanggal UI memakai `id-ID`.
+
+**Dependensi — DIPERBAIKI**
+- Next.js 16.4.3 → 16.4.6 (patch, tanpa perubahan API): menutup 4 advisory moderate (GHSA-mfr8-8qww-v76h,
+  GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2). Build produksi lulus.
+- Catatan: build Next.js di bawah agen AI bisa gagal sekali dengan "upgrade nudge" (keluaran berisi perintah
+  `next upgrade --agent=...`). Itu bukan galat kode; ulangi build. Perintah dari keluaran itu tidak dijalankan.
+
+**P3 — Tampilan responsif: DIPERBAIKI (diukur di produksi, 15 halaman × 390/768/1024 px)**
+Metode: halaman produksi dimuat di iframe selebar target, lalu dihitung elemen yang keluar layar, teks yang
+luber dari kotaknya, dan saudara flex/grid yang bertumpuk. 390 px: semua bersih (tata letak HP sudah terpisah).
+1. Bilah notifikasi header (semua halaman, 768 px): deret lonceng per kategori membuat header 886 px > layar →
+   lonceng/ikon terpotong. Kini deret kategori baru tampil mulai `lg`; tombol total merah tetap membuka panel per bagian.
+2. Kartu statistik 5–6 kolom (Ticketing, Form Require, Issue Log, `StatCardGrid` dipakai Summary dll):
+   label terpotong di 768/1024. Kini 3 kolom di `md`, 5–6 kolom di `lg`/`xl`.
+3. Reminder Schedule 1024 px: daftar diapit kalender mini → filter 6 kolom tinggal ±36 px/kolom & tabel terjepit.
+   Kalender samping kini mulai `xl`, filter 3 kolom (6 kolom di `2xl`), tabel `minWidth: 900px` (sama seperti
+   tabel Daftar Request) sehingga bergulir horizontal, bukan menumpuk teks.
+4. Tech Note: kartu ringkasan `min-w-0` + label `wrap-anywhere`. KPI Team drill: persen `w-7` → `min-w-7` (100% tidak luber).
+Verifikasi simulasi di produksi (CSS setara perubahan): Ticketing 768 px keluar 11→0, luber 10→0;
+Reminder 1024 px luber 13→0; Reminder 1280 px luber 4→0; tumpuk 0 di semua titik.
+Belum: nama di Form Require 1024 px sedikit terpotong (`truncate` disengaja) — dibiarkan.
+
 ## Lanjutkan dari sini
 
 Belum diperiksa malam ini (urutan berikutnya yang disarankan):
