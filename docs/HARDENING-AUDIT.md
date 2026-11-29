@@ -260,10 +260,12 @@ hasilnya SELALU mundur sehari; untuk `new Date()` mundur sehari bila dipanggil 0
   "seminggu lagi" di Dashboard KPI (`DashboardKPI-bantu.tsx`, `useMuatKPI.ts`).
   Helper baru `lib/tanggal-lokal.ts` (`tanggalLokal`, getter lokal). Uji `uji/tanggal-lokal-wib.ts`
   (TZ Asia/Jakarta): kode lama 7/8 GAGAL, kode baru 8/8 lulus.
-- Sisa, ringan (hanya salah bila dipakai 00.00–07.00 WIB; belum diubah agar perubahan tetap kecil):
-  nilai bawaan tanggal form (Reminder Schedule `due_date`/BAST, Unit Movement, LED, Form Require `min`),
-  sorotan "hari ini" (Reminder `isDueToday`, MiniCalendar, StatsSection, Form Require), Analytics `today`,
-  dan nama berkas ekspor. Learning Center (`QuestionsPage`, `useBuatSoal`) sengaja tidak disentuh.
+- Ringan (hanya salah bila dipakai 00.00–07.00 WIB) — DIPERBAIKI juga atas persetujuan pemilik: 22 berkas
+  klien kini memakai `tanggalLokal()` — tanggal bawaan form (Reminder Schedule `due_date`/BAST, Unit Movement,
+  LED, Form Require `min`), sorotan "hari ini" (Reminder `isDueToday`, MiniCalendar, StatsSection, Form
+  Require, Unit Movement pinjaman terbuka), Analytics `today`, `hariIni` redistribusi insentif, nama berkas
+  ekspor. Rute server/cron tidak diubah (sudah memakai `+7 jam`). Learning Center (`QuestionsPage`,
+  `useBuatSoal`) sengaja tidak disentuh.
   Pola yang sudah benar: `+ 7 * 3600_000` lalu slice (server/cron), `lib/isu` `timeZone: 'Asia/Jakarta'`,
   `lib/checklist` `hariIni()`, dashboard `tanggalLokal`.
 - `dashboard/_components/kpi-bagian.tsx` punya salinan `todayStr/monthStart/getMonday` yang sama tapi tidak
@@ -286,7 +288,7 @@ Belum diperiksa malam ini (urutan berikutnya yang disarankan):
    dimulai sama sekali malam ini.
 4. P4 Table standard: konsisten-kan currency/date format, empty/error
    state - sebagian 2026-11-29: rupiah & tampilan tanggal `id-ID` sudah konsisten; bug tanggal UTC di
-   KPI Team diperbaiki (lihat "P4 — Tanggal"); sisa pola 00.00–07.00 WIB tercatat. Empty/error state belum.
+   KPI Team + 22 berkas klien diperbaiki (lihat "P4 — Tanggal"). Empty/error state belum.
 
 Jangan mulai P5+ sebelum P0-P4 di atas selesai diperiksa, sesuai urutan
 prioritas di brief.
