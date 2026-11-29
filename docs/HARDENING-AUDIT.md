@@ -186,6 +186,9 @@ sebelum putaran ini, mis. `components/shared/Tema.tsx`); perubahan putaran ini t
   `simpanPengaturanKpi` (satu jalur untuk dua modal) & tombol Simpan nonaktif. Admin bisa mematikan lewat
   sakelar "Wajib total 100%" di modal; keterangan menyebut skor tertinggi = total bobot. Uji: `uji/kpi-bobot-100.ts`.
   Bobot produksi saat ini total 100% → tidak ada yang langsung terblokir.
+- Tombol "Pengaturan KPI" kini hanya tampil untuk scope admin (Admin/Full Access; pimpinan sudah dikecualikan),
+  sesuai RLS `kpi_global_settings`. Supervisor PTS tetap melihat "Mulai KPI" & "Export KPI Excel".
+  (Modal kedua di `DashboardKPI` tidak punya pembuka sama sekali → tidak perlu diubah.)
 
 **P0 lanjutan — race / duplikat (putaran 2, 2026-11-29)**
 - 14 pasangan `upsert(onConflict)` di kode dicocokkan dengan UNIQUE index produksi: semua ada.
