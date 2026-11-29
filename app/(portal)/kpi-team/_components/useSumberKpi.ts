@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { pesanGalat } from '@/lib/galat/pesan';
 import { notifyKPIAlert } from '@/lib/notifications';
 import { lingkupSaya } from '@/lib/kelompok/inti';
-import { KPIUser, KPIMember, KPISettings, Scope, PeriodKey, fmt, getPeriodRange } from './shared';
+import { KPIUser, KPIMember, KPISettings, Scope, PeriodKey, fmt, getPeriodRange, pesanBobotKpi } from './shared';
 import { bacaPicPiket } from '@/lib/piket/inti';
 import { ambilRekapLCTahunan, REKAP_LC_KOSONG } from '@/lib/kuis/kpi-lc-tahunan';
 import { ingat } from '@/lib/cache-singkat';
@@ -25,11 +25,13 @@ export interface SumberKpiKonteks {
 
 export function pesanGagalKpi(e: { code?: string; message: string }): string {
   return e.code === '42501' || /row-level security/i.test(e.message)
-    ? 'Hanya Admin atau akun Full Access yang bisa mengubah pengaturan & riwayat KPI.'
+    ? 'Akun ini tidak diizinkan menyimpan perubahan ini. Pengaturan bobot KPI: hanya Admin / Full Access. Riwayat KPI: Admin / Full Access, atau Supervisor PTS untuk timnya sendiri.'
     : e.message;
 }
 
 export async function simpanPengaturanKpi(s: KPISettings): Promise<string | null> {
+  const galatBobot = pesanBobotKpi(s);
+  if (galatBobot) return galatBobot;
   try {
     const { error } = await supabase.from('kpi_global_settings').upsert({ id: 1, settings: s, updated_at: new Date().toISOString() });
     if (error) return 'Pengaturan KPI gagal disimpan: ' + pesanGagalKpi(error);

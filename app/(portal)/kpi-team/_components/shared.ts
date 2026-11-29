@@ -31,12 +31,24 @@ export type KPISettings = {
   bastWeight: number;
   lcWeight: number;
   rndWeight: number;
+  wajibTotal100: boolean;
 };
 
 export const DEFAULT_KPI_SETTINGS: KPISettings = {
   lcMinScore: 70, rndTarget: 2,
   ticketOverdueWeight: 0.20, bastWeight: 0.40, lcWeight: 0.30, rndWeight: 0.10,
+  wajibTotal100: true,
 };
+
+export const totalBobotKpi = (s: KPISettings) =>
+  Math.round((s.ticketOverdueWeight + s.bastWeight + s.lcWeight + s.rndWeight) * 100);
+
+export function pesanBobotKpi(s: KPISettings): string | null {
+  const total = totalBobotKpi(s);
+  return s.wajibTotal100 !== false && total !== 100
+    ? `Total bobot ${total}% - harus tepat 100%. Sesuaikan bobot, atau matikan "Wajib total 100%".`
+    : null;
+}
 
 export interface KPIPeriodSnapshot {
   id: string;

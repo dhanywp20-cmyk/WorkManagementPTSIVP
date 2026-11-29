@@ -2,7 +2,8 @@
 
 import { createPortal } from 'react-dom';
 import { IkonTeks } from '@/components/shared/Ikon';
-import { KPISettings, DEFAULT_KPI_SETTINGS } from './shared';
+import { KPISettings, DEFAULT_KPI_SETTINGS, pesanBobotKpi } from './shared';
+import { TotalBobotKPI } from './TotalBobotKPI';
 import React, { useState } from 'react';
 
 export interface ModalPengaturanKPIProps {
@@ -60,7 +61,7 @@ export function ModalPengaturanKPI({ kpiSettings, saveKpiSettings, setKpiSetting
                 <div className="text-xs text-slate-500 mt-1">Minimal Tech Note approved per tahun untuk nilai penuh</div>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-3 uppercase tracking-wide"><IkonTeks nama="📊" />Bobot Komponen KPI (total harus 100%)</label>
+                <label className="block text-xs font-bold text-slate-600 mb-3 uppercase tracking-wide"><IkonTeks nama="📊" />Bobot Komponen KPI {kpiSettings.wajibTotal100 !== false ? '(total harus 100%)' : '(total bebas)'}</label>
                 <div className="space-y-3">
                   {([
                     { key: 'ticketOverdueWeight' as keyof KPISettings, label: '🎫 Ticketing',      color: '#ef4444' },
@@ -80,13 +81,7 @@ export function ModalPengaturanKPI({ kpiSettings, saveKpiSettings, setKpiSetting
                     </div>
                   ))}
                 </div>
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="text-xs text-slate-500">Total bobot sekarang:</span>
-                  <span className={`text-xs font-black ${Math.round((kpiSettings.ticketOverdueWeight + kpiSettings.bastWeight + kpiSettings.lcWeight + kpiSettings.rndWeight) * 100) === 100 ? 'text-emerald-700' : 'text-red-500'}`}>
-                    {Math.round((kpiSettings.ticketOverdueWeight + kpiSettings.bastWeight + kpiSettings.lcWeight + kpiSettings.rndWeight) * 100)}%
-                    {Math.round((kpiSettings.ticketOverdueWeight + kpiSettings.bastWeight + kpiSettings.lcWeight + kpiSettings.rndWeight) * 100) === 100 ? ' ✓' : ' ⚠ harus 100%'}
-                  </span>
-                </div>
+                <TotalBobotKPI kpiSettings={kpiSettings} setKpiSettings={setKpiSettings} teks="text-xs" />
               </div>
             </div>
             {galat && <p role="alert" className="mx-6 mb-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{galat}</p>}
@@ -95,7 +90,7 @@ export function ModalPengaturanKPI({ kpiSettings, saveKpiSettings, setKpiSetting
                 className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 transition-colors">
                 Reset Default
               </button>
-              <button disabled={menyimpan} onClick={() => { void simpan(kpiSettings, true); }}
+              <button disabled={menyimpan || !!pesanBobotKpi(kpiSettings)} title={pesanBobotKpi(kpiSettings) ?? undefined} onClick={() => { void simpan(kpiSettings, true); }}
                 className="tombol-utama px-4 py-2 rounded-kontrol text-xs font-bold  transition-colors">
                 ✓ Simpan & Tutup
               </button>
