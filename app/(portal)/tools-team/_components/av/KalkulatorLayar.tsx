@@ -4,6 +4,7 @@ import { Angka, Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../
 import { aksiLembar, type Baris, lembarAV } from './lembar';
 import { FAKTOR_PANDANG, jarakMaksDariLayar, type JenisPandang, layarDariJarak, ukuranDariDiagonal } from '@/lib/av/hitung';
 
+import { GambarPandang } from './gambar/GambarPandang';
 import { PanelPasang } from './layar/PanelPasang';
 import { PanelVideowall } from './layar/PanelVideowall';
 
@@ -73,6 +74,7 @@ export function KalkulatorLayar() {
             ))}
           </div>
         )}
+        <GambarPandang tinggiM={gambar.tinggiM} jarakM={mode === 'dariJarak' ? jarak : undefined} />
       </Kartu>
     </div>
     <PanelPasang lebarM={gambar.lebarM} tinggiM={gambar.tinggiM} />

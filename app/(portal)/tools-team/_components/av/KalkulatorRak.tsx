@@ -6,6 +6,7 @@ import { hitungRak, type ItemRak } from '@/lib/av/audio-jaringan';
 
 import { angkaDari } from '@/lib/pustaka';
 import { PilihPustaka } from '../pustaka/PilihPustaka';
+import { ElevasiRak } from './gambar/ElevasiRak';
 
 const AWAL: ItemRak[] = [
   { nama: 'Switcher / matrix HDMI', u: 1, kg: 4, watt: 60, jumlah: 1 },
@@ -68,7 +69,7 @@ export function KalkulatorRak() {
           </div>
         </div>
       </Kartu>
-      <div className="lg:sticky lg:top-24">
+      <div className="space-y-4">
       <Kartu judul="Hasil" aksi={<TombolSalin teks={ringkas} {...aksiLembar(lembar, 'Kebutuhan Rak')} />}>
         <div className="kisi-nilai">
           <Nilai label="U dibutuhkan" nilai={h.uButuh} satuan="U" ket={`${h.uPerangkat}U + ${h.uVentilasi}U vent + ${cadangan}%`} />
@@ -77,6 +78,10 @@ export function KalkulatorRak() {
           <Nilai label="Daya" nilai={f(h.watt, 0)} satuan="W" ket={`±${f(h.btu, 0)} BTU/jam`} />
         </div>
         <Catatan>{CATATAN}</Catatan>
+      </Kartu>
+      <Kartu judul={`Elevasi rak ${h.rakU ?? ''}${h.rakU ? 'U' : '(lebih dari 47U)'}`}>
+        <ElevasiRak item={item} ventilasi={ventilasi} rakU={h.rakU} />
+        <p className="mt-2 text-center text-[11.5px] text-slate-500">Urutan dari atas sesuai daftar; sisa U = cadangan & manajemen kabel.</p>
       </Kartu>
       </div>
     </div>

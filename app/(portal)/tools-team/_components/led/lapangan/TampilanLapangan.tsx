@@ -48,22 +48,28 @@ export function TampilanLapangan({ a }: { a: AlatLED }) {
       <div className="grid gap-4 lg:grid-cols-2 items-start">
         <Kartu judul="LED lengkung (curved)">
           <div className="flex flex-wrap items-end gap-3">
-            <Segmen label="Hitung dari" nilai={o.dari} onUbah={v => ubah({ dari: v })} opsi={[{ v: 'sudut', l: 'Sudut per unit' }, { v: 'radius', l: 'Radius target' }]} />
-            <Segmen label="Arah" nilai={o.arah} onUbah={v => ubah({ arah: v })} opsi={[{ v: 'cekung', l: 'Cekung (ke penonton)' }, { v: 'cembung', l: 'Cembung' }]} />
+            <Segmen label="Hitung dari" nilai={o.dari} onUbah={v => ubah({ dari: v })} opsi={[{ v: 'sudut', l: 'Sudut' }, { v: 'radius', l: 'Radius' }]} />
+            <Segmen label="Arah lengkung" nilai={o.arah} onUbah={v => ubah({ arah: v })} opsi={[{ v: 'cekung', l: 'Cekung' }, { v: 'cembung', l: 'Cembung' }]} />
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             {o.dari === 'sudut'
               ? <Angka label={`Sudut antar ${namaUnit}`} nilai={o.sudut} satuan="°" step={0.5} onUbah={v => v >= 0 && v <= 45 && ubah({ sudut: v })} />
               : <Angka label="Radius target" nilai={o.radius} satuan="m" onUbah={v => v > 0 && ubah({ radius: v })} />}
-            <div className="flex flex-wrap items-end gap-1">
-              {SUDUT_LENGKUNG_UMUM.map(s => (
-                <button key={s} type="button" onClick={() => ubah({ dari: 'sudut', sudut: s })}
-                  className={`rounded-md border px-2 py-1 text-[11.5px] font-bold ${o.dari === 'sudut' && o.sudut === s ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>{s}°</button>
-              ))}
+            <div>
+              <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-600">Kunci sudut umum</span>
+              <div role="group" aria-label="Kunci sudut umum" className="flex gap-1 rounded-xl bg-slate-100 p-1">
+                {SUDUT_LENGKUNG_UMUM.map(s => {
+                  const on = o.dari === 'sudut' && o.sudut === s;
+                  return (
+                    <button key={s} type="button" aria-pressed={on} onClick={() => ubah({ dari: 'sudut', sudut: s })}
+                      className={`min-w-10 rounded-lg px-2 py-1.5 text-[12.5px] font-bold tabular-nums transition-colors ${on ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}>{s}°</button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-          <GambarLengkung kolom={kolom} lebarUnitM={wUnit} sudut={sudut} arah={o.arah} />
-          <div className="kisi-nilai mt-3">
+          <GambarLengkung kolom={kolom} lebarUnitM={wUnit} sudut={sudut} arah={o.arah} taliM={L.taliM} kedalamanM={L.kedalamanM} />
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
             <Nilai label="Sudut total" nilai={f(L.sudutTotal, 1)} satuan="°" ket={`${kolom} ${namaUnit} × ${f(sudut, 2)}°`} nada={L.penuh ? 'awas' : undefined} />
             <Nilai label="Radius" nilai={Number.isFinite(L.radiusM) ? f(L.radiusM, 2) : 'datar'} satuan={Number.isFinite(L.radiusM) ? 'm' : undefined} ket={o.arah === 'cekung' ? 'posisi pandang paling rata' : 'dari pusat lengkung'} />
             <Nilai label="Lebar tali (lurus)" nilai={f(L.taliM, 2)} satuan="m" ket={`permukaan ${f(L.permukaanM, 2)} m`} />
@@ -80,12 +86,12 @@ export function TampilanLapangan({ a }: { a: AlatLED }) {
         </Kartu>
         <div className="space-y-4">
           <Kartu judul="Biaya energi operasional">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Angka label="Jam / hari" nilai={o.jam} satuan="jam" onUbah={v => v >= 0 && v <= 24 && ubah({ jam: v })} />
               <Angka label="Hari / bulan" nilai={o.hari} satuan="hari" step={1} onUbah={v => v >= 0 && v <= 31 && ubah({ hari: Math.round(v) })} />
               <Angka label="Tarif" nilai={o.tarif} satuan="Rp/kWh" onUbah={v => v >= 0 && ubah({ tarif: v })} />
             </div>
-            <div className="kisi-nilai mt-3">
+            <div className="mt-3 grid grid-cols-2 gap-2.5">
               <Nilai label="Daya rata-rata" nilai={f(dayaRata / 1000, 2)} satuan="kW" ket={multi ? `${hTotal.screen} screen` : n > 1 ? `${n} screen` : 'per screen'} />
               <Nilai label="Energi / bulan" nilai={f(E.kWhBulan, 0)} satuan="kWh" ket={`${f(E.kWhHari, 1)} kWh/hari`} />
               <Nilai label="Biaya / bulan" nilai={rupiah(E.biayaBulan)} ket={`${f(E.kWhTahun, 0)} kWh/tahun`} />
@@ -94,7 +100,7 @@ export function TampilanLapangan({ a }: { a: AlatLED }) {
             <Catatan>Memakai daya rata-rata (persentase pemakaian di Spesifikasi), bukan daya maksimum. Belum termasuk AC untuk membuang panas layar. Ubah tarif sesuai golongan PLN pelanggan.</Catatan>
           </Kartu>
           <Kartu judul="Kepadatan piksel">
-            <div className="kisi-nilai">
+            <div className="grid grid-cols-2 gap-2.5">
               <Nilai label="Pitch efektif" nilai={f(P.pitchMm, 2)} satuan="mm" />
               <Nilai label="Kepadatan" nilai={f(P.pxPerM2, 0)} satuan="px/m²" />
               <Nilai label="Jarak retina" nilai={`±${f(P.jarakRetinaM, 1)}`} satuan="m" ket="piksel tak lagi terlihat" />

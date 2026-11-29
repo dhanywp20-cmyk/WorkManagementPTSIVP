@@ -2,6 +2,7 @@
 import { useIsi } from '../../bersama/berkas/isian';
 import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/ui';
 import { aksiLembar, lembarAV } from '../lembar';
+import { DenahSpeaker } from '../gambar/DenahSpeaker';
 import { speakerPlafon, splMaks, splPadaJarak } from '@/lib/av/hitung';
 import { dayaUntukSPL } from '@/lib/av/audio-jaringan';
 import { angkaDari } from '@/lib/pustaka';
@@ -65,6 +66,9 @@ export function AudioSpeaker() {
             <Nilai label="Jarak antar speaker" nilai={f(sp.jarakM)} satuan="m" />
             <Nilai label="Jumlah speaker" nilai={sp.jumlah} ket={`${sp.kolom} × ${sp.baris} titik`} nada="baik" />
           </div>
+        ) : null}
+        {mode === 'plafon' ? (
+          <DenahSpeaker panjangM={p} lebarM={l} kolom={sp.kolom} baris={sp.baris} diameterM={sp.diameterM} />
         ) : (
           <div className="kisi-nilai">
             <Nilai label="SPL maks @1 m" nilai={f(maks, 1)} satuan="dB" />

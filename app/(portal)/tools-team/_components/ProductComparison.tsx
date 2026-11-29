@@ -1,9 +1,9 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { ConfirmDialog, type ConfirmState, ModalTolak, TombolSetujui, TombolTolak } from '@/components/shared';
-import { Bot, CheckCheck, ClipboardCopy, Download, Info, Loader2, Send, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { CheckCheck, Download, Loader2, Send, ShieldCheck } from 'lucide-react';
 import { type Bahasa, jumlahCek, type KartuBanding, loloskanSemua } from '@/lib/perbandingan/inti';
-import { UnggahBrosur } from './perbandingan/UnggahBrosur';
+import { type CaraSusun, PanelBuat } from './perbandingan/PanelBuat';
 import { PratinjauKartu } from './perbandingan/PratinjauKartu';
 import { DaftarPengajuan } from './perbandingan/DaftarPengajuan';
 import { useBuatPerbandingan } from './perbandingan/useBuatPerbandingan';
@@ -35,7 +35,7 @@ export function ProductComparison() {
   const p = usePengajuan();
   const [tab, setTab] = useState<'buat' | 'pengajuan'>('buat');
   const [bahasa, setBahasa] = useState<Bahasa>('en');
-  const [cara, setCara] = useState<'otomatis' | 'salin'>('otomatis');
+  const [cara, setCara] = useState<CaraSusun>('otomatis');
   const [jawaban, setJawaban] = useState('');
   const [kartu, setKartu] = useState<KartuBanding | null>(null);
   const [mode, setMode] = useState<Mode>({ jenis: 'baru' });
@@ -105,42 +105,11 @@ export function ProductComparison() {
             </div>
           )}
           {mode.jenis === 'baru' && !kartu && (
-            <section className="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
-              <UnggahBrosur daftar={b.brosur} unggulan={b.unggulan} kunci={b.sibuk} tambah={f => { const t = b.tambah(f); if (t) setPesan({ t, galat: true }); }}
-                ubah={b.ubahNama} hapus={b.hapus} pilihUnggulan={b.setUnggulan} />
-              <div className="flex flex-wrap items-center gap-2">
-                <select value={bahasa} onChange={e => setBahasa(e.target.value as Bahasa)} aria-label="Bahasa dokumen" className="rounded-lg border border-slate-200 px-2.5 py-2 text-[13px] font-semibold">
-                  <option value="en">English</option><option value="id">Bahasa Indonesia</option>
-                </select>
-                <div className="inline-flex rounded-lg border border-slate-200 overflow-hidden" role="group" aria-label="Cara menyusun">
-                  {([['otomatis', 'Otomatis', Sparkles], ['salin', 'AI chat lain', Bot]] as const).map(([v, l, I]) => (
-                    <button key={v} type="button" onClick={() => setCara(v)} aria-pressed={cara === v}
-                      title={v === 'otomatis' ? 'Gemini (gratis) milik platform' : 'Salin prompt ke Claude.ai / ChatGPT / Gemini, lalu tempel jawabannya'}
-                      className={`inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-bold ${cara === v ? 'bg-slate-800 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'}`}><I size={14} /> {l}</button>
-                  ))}
-                </div>
-                {cara === 'otomatis' ? (
-                  <>
-                    <button type="button" disabled={!b.siap || b.sibuk} onClick={() => void jalankan('ai', async () => terima(await b.otomatis(bahasa)))} className={`${tombol} text-white bg-blue-700 hover:bg-blue-800`}>
-                      {b.sibuk ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />} {b.sibuk ? 'Menyusun… (±30 dtk)' : 'Buat Comparison'}
-                    </button>
-                    {b.sibuk && <button type="button" onClick={b.batalkan} className={`${tombol} text-slate-600 hover:bg-slate-100`}><X size={14} /> Batal</button>}
-                    <span title="Teks brosur dikirim ke Google Gemini untuk disusun dan tidak disimpan di platform. Layanan Gemini gratis dapat memakai isi permintaan untuk peningkatan layanannya." className="inline-flex items-center gap-1 text-[12px] text-slate-500"><Info size={13} /> Diproses Google Gemini</span>
-                  </>
-                ) : (
-                  <button type="button" disabled={!b.siap} onClick={() => void jalankan('salin', async () => { await navigator.clipboard.writeText(b.prompt(bahasa)); return 'Prompt tersalin - tempel di AI chat, lalu tempel jawabannya di bawah.'; })}
-                    className={`${tombol} border border-slate-200 text-slate-800 hover:bg-slate-50`}><ClipboardCopy size={15} /> Salin prompt</button>
-                )}
-              </div>
-              {cara === 'salin' && (
-                <div className="space-y-2">
-                  <textarea value={jawaban} onChange={e => setJawaban(e.target.value)} rows={5} placeholder="Tempel jawaban JSON dari AI di sini"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 font-mono text-[12px]" />
-                  <button type="button" disabled={!jawaban.trim() || !b.siap} onClick={() => void jalankan('pakai', async () => terima(b.pakaiJawaban(jawaban, bahasa)))}
-                    className={`${tombol} text-white bg-blue-700 hover:bg-blue-800`}>Pakai jawaban</button>
-                </div>
-              )}
-            </section>
+            <PanelBuat b={b} bahasa={bahasa} setBahasa={setBahasa} cara={cara} setCara={setCara} jawaban={jawaban} setJawaban={setJawaban}
+              galatBrosur={t => setPesan({ t, galat: true })}
+              buatOtomatis={() => void jalankan('ai', async () => terima(await b.otomatis(bahasa)))}
+              salinPrompt={() => void jalankan('salin', async () => { await navigator.clipboard.writeText(b.prompt(bahasa)); return 'Prompt tersalin - tempel di AI chat, lalu tempel jawabannya di bawah.'; })}
+              pakaiJawaban={() => void jalankan('pakai', async () => terima(b.pakaiJawaban(jawaban, bahasa)))} />
           )}
 
           {kartu && (

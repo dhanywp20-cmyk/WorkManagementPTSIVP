@@ -6,6 +6,7 @@ import {
   RASIO_PROYEKTOR as RASIO_GAMBAR, type RasioProyektor, resolusiPanel, SUMBER_LAIN,
 } from '../desain3d/inti';
 import { aksiLembar, lembarAV } from './lembar';
+import { GambarLempar } from './gambar/GambarLempar';
 import { PanelBlending } from './proyektor/PanelBlending';
 import { PilihPanasonic } from '../pustaka/PilihPanasonic';
 import { PilihMerekLain } from '../pustaka/PilihMerekLain';
@@ -240,6 +241,7 @@ export function KalkulatorProyektor() {
                 ket={`output ${f(outputModel, 0)} lm · ${f(luxModel, 0)} lux · ${f(luminanceLayar(luxModel, gain), 0)} cd/m²`} />
             )}
           </div>
+          <GambarLempar tinggiM={tinggi} bawahM={bawah} dekatM={lempar.dekatM} jauhM={lempar.jauhM} lensaRendahM={lensa.terendahM} lensaTinggiM={lensa.tertinggiM} plafon={pasang === 'plafon'} />
           <Catatan>{CATATAN}</Catatan>
         </Kartu>
       </div>

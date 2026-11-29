@@ -12,6 +12,8 @@ import {
   type PasangVideowall, saranIFP, SINYAL_VIDEOWALL, type SinyalVideowall, USB_PASIF_MAKS_M, WATT_PANEL_BAWAAN,
 } from '@/lib/av/hitung-display';
 import { angkaDari, teksDari } from '@/lib/pustaka';
+import { GambarPandang } from './gambar/GambarPandang';
+import { GambarVideowall } from './gambar/GambarVideowall';
 
 const JENIS: { v: JenisPandang; l: string }[] = [
   { v: 'umum', l: 'Umum (video, presentasi)' },
@@ -221,6 +223,9 @@ export function KalkulatorDisplay() {
               {panjangMeja > USB_PASIF_MAKS_M && <Nilai label="Sentuh dari meja" nilai="Extender" nada="awas" ket={`lebih dari ${USB_PASIF_MAKS_M} m, USB pasif tidak andal`} />}
             </div>
           )}
+          {jenis === 'videowall'
+            ? <GambarVideowall kolom={kolom} baris={baris} lebarPanelM={satuPanel.lebarM} tinggiPanelM={satuPanel.tinggiM} bezelMm={panel.bezelMm} diagonalInci={panel.diagonalInci} />
+            : <GambarPandang tinggiM={ukuranDariDiagonal(ifp.diagonal, 16, 9).tinggiM} jarakM={jarak} />}
           <Catatan>{jenis === 'videowall'
             ? 'Ukuran panel = area gambar 16:9 dari diagonalnya, ditambah celah bezel. Daya panel dari Pustaka (bidang Daya), bawaan 180 W/panel bila kosong.'
             : 'Diagonal minimum dari aturan 4-6-8 (AVIXA). Daftar ukuran dari Pustaka (display tanpa bezel, ≥ 55"), bawaan 55-110" bila kosong.'}</Catatan>
