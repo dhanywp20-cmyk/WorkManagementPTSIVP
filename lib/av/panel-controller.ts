@@ -6,7 +6,7 @@ export interface KelompokPanel { judul: 'Input' | 'Loop' | 'Output' | 'Kontrol' 
 
 export interface PanelController {
   model: string;
-  merek: 'NovaStar' | 'Hikvision';
+  merek: string;
   rak: '1U' | '1U ½' | '2U' | '5U' | '9U';
   kelompok: KelompokPanel[];
   sumber: string;
@@ -147,10 +147,23 @@ export const PANEL_CONTROLLER: PanelController[] = [
 export const panelUntuk = (nama: string | null | undefined): PanelController | null =>
   (nama ? PANEL_CONTROLLER.find(p => p.model.toLowerCase() === nama.trim().toLowerCase()) ?? null : null);
 
-export function panelUmum(nama: string, jumlahPort: number): PanelController {
+const MEREK_CONTROLLER = ['NovaStar', 'Hikvision', 'Colorlight', 'Linsn', 'Kystar', 'Huidu', 'Mooncell', 'Magnimage', 'Brompton'];
+export function merekController(nama: string | null | undefined, merek?: string, ket?: string): string {
+  if (merek?.trim()) return merek.trim();
+  const resmi = panelUntuk(nama);
+  if (resmi) return resmi.merek;
+  const teks = `${nama ?? ''} ${ket ?? ''}`.toLowerCase();
+  const dikenal = MEREK_CONTROLLER.find(m => teks.includes(m.toLowerCase()));
+  if (dikenal) return dikenal;
+  if (/^\s*DS-/i.test(nama ?? '')) return 'Hikvision';
+  if (/^\s*(MCTRL|VX\d|NovaPro|V1260|H[259]\b|TB\d)/i.test(nama ?? '')) return 'NovaStar';
+  return '';
+}
+
+export function panelUmum(nama: string, jumlahPort: number, merek = ''): PanelController {
   return {
-    model: nama, merek: 'NovaStar', rak: jumlahPort > 10 ? '2U' : '1U', sumber: '',
-    catatan: 'Spesifikasi resmi tipe ini tidak tersedia di situs pabrikan; hanya port LAN yang digambar.',
+    model: nama, merek, rak: jumlahPort > 10 ? '2U' : '1U', sumber: '',
+    catatan: 'Skema port resmi tipe ini belum tersedia; hanya port LAN yang digambar.',
     kelompok: [{ judul: 'Output', isi: [lanOut(Math.max(1, jumlahPort))] }, AC],
   };
 }
@@ -244,10 +257,10 @@ export function svgPanelController(p: PanelController, judul: string, tandaLan: 
   }
   const tinggiPanel = Math.max(p.rak.startsWith('1U') ? 84 : 110, tinggiIsi);
   const W = Math.max(x + 8, 360), H = ATAS + tinggiPanel + (p.catatan ? 26 : 12);
-  const kaki = [p.merek, p.rak, p.sumber ? 'skema dari spesifikasi resmi' : ''].filter(Boolean).join(' · ');
+  const kaki = [p.merek, p.sumber ? p.rak : '', p.sumber ? 'skema dari spesifikasi resmi' : ''].filter(Boolean).join(' · ');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`
     + `<text x="10" y="16" font-size="12" font-weight="800" fill="#0f172a" ${HURUF}>${esc(judul)}</text>`
-    + `<text x="10" y="31" font-size="9.5" fill="#64748b" ${HURUF}>Tampak belakang · ${esc(kaki)}</text>`
+    + `<text x="10" y="31" font-size="9.5" fill="#64748b" ${HURUF}>${esc(['Tampak belakang', kaki].filter(Boolean).join(' · '))}</text>`
     + `<rect x="6" y="${ATAS + 4}" width="${W - 12}" height="${tinggiPanel}" rx="6" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>`
     + kisi.join('')
     + (p.catatan ? `<text x="10" y="${H - 8}" font-size="9" fill="#92400e" ${HURUF}>${esc(p.catatan)}</text>` : '')

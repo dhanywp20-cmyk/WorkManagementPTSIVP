@@ -34,7 +34,7 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
   };
   const lembar = (): Lembar => {
     const fmt = (n: number) => n.toLocaleString('id-ID', { maximumFractionDigits: 2 });
-    const hwBaris = (d: Hardware[]) => d.map(x => [x.nama, x.maksPx.toLocaleString('id-ID'), String(x.port), x.senderBawaan && x.port > 0 ? 'Ya' : 'Tidak', x.ket]);
+    const hwBaris = (d: Hardware[]) => d.map(x => [x.nama, x.merek ?? '', x.maksPx.toLocaleString('id-ID'), String(x.port), x.senderBawaan && x.port > 0 ? 'Ya' : 'Tidak', x.ket]);
     const urutBrand = brands.map(b => b.nama);
     const modulUrut = [...r.modul].sort((a, b) => urutBrand.indexOf(brandModul(a)) - urutBrand.indexOf(brandModul(b)) || a.pitch - b.pitch);
     return {
@@ -46,8 +46,8 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
           isi: brands.map(b => [b.nama, b.sendiri ? 'Ya' : '—', String(b.jumlah)]) },
         { judul: `Modul / cabinet (${r.modul.length})`, jenis: 'tabel', kepala: ['Brand', 'Model / seri', 'Unit', 'Pitch', 'Ukuran (mm)', 'Pixel', 'Tipe', 'Pemakaian'],
           isi: modulUrut.map(m => [brandModul(m), m.model ?? '—', m.unit === 'cabinet' ? 'Cabinet' : 'Modul', `${m.kode} (${fmt(m.pitch)} mm)`, `${fmt(m.w)} × ${fmt(m.h)}`, `${m.pxW} × ${m.pxH}`, m.tipe, m.guna || '—']) },
-        { judul: 'Sending card', jenis: 'tabel', kepala: ['Model', 'Maks pixel', 'Port LAN', 'All-in-one', 'Keterangan'], rataKanan: [1, 2], isi: hwBaris(r.kartu) },
-        { judul: 'Video processor', jenis: 'tabel', kepala: ['Model', 'Maks pixel', 'Port LAN', 'All-in-one', 'Keterangan'], rataKanan: [1, 2], isi: hwBaris(r.vp) },
+        { judul: 'Sending card', jenis: 'tabel', kepala: ['Model', 'Merek', 'Maks pixel', 'Port LAN', 'All-in-one', 'Keterangan'], rataKanan: [2, 3], isi: hwBaris(r.kartu) },
+        { judul: 'Video processor', jenis: 'tabel', kepala: ['Model', 'Merek', 'Maks pixel', 'Port LAN', 'All-in-one', 'Keterangan'], rataKanan: [2, 3], isi: hwBaris(r.vp) },
       ],
       catatan: 'Isi sesuai datasheet produk. Video processor dengan sender bawaan dan port LAN > 0 dianggap all-in-one.',
     };

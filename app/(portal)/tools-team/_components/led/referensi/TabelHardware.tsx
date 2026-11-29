@@ -11,7 +11,7 @@ export function TabelHardware({ judul, data, onUbah, tampilSender }: { judul: st
         <table className="w-full text-sm">
           <thead className="bg-slate-50">
             <tr>
-              <th className={th}>Model</th><th className={th}>Maks pixel</th><th className={th}>Port LAN</th>
+              <th className={th}>Model</th><th className={th}>Merek</th><th className={th}>Maks pixel</th><th className={th}>Port LAN</th>
               {tampilSender && <th className={th}>Sender bawaan</th>}
               <th className={th}>Keterangan</th><th className={th}><span className="sr-only">Hapus</span></th>
             </tr>
@@ -20,6 +20,7 @@ export function TabelHardware({ judul, data, onUbah, tampilSender }: { judul: st
             {data.map((h, i) => (
               <tr key={i} className="border-t border-slate-100">
                 <td className={td}><SelTeks label="Model" nilai={h.nama} onUbah={v => set(i, { nama: v })} lebar="w-36" /></td>
+                <td className={td}><SelTeks label="Merek" nilai={h.merek ?? ''} onUbah={v => set(i, { merek: v || undefined })} lebar="w-28" /></td>
                 <td className={td}><SelAngka label="Maks pixel" nilai={h.maksPx} onUbah={v => set(i, { maksPx: Math.round(v) })} lebar="w-28" /></td>
                 <td className={td}><SelAngka label="Port LAN" nilai={h.port} onUbah={v => set(i, { port: Math.round(v) })} lebar="w-16" /></td>
                 {tampilSender && (

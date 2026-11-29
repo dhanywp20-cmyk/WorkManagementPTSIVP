@@ -1,4 +1,4 @@
-import { jumlahLanPanel, panelUmum, panelUntuk, svgPanelController, type PanelController, type TandaPort } from '@/lib/av/panel-controller';
+import { jumlahLanPanel, merekController, panelUmum, panelUntuk, svgPanelController, type PanelController, type TandaPort } from '@/lib/av/panel-controller';
 import { type DataKoneksi, kodePort, type Susunan, warnaPort } from './data';
 
 export const MAKS_PANEL = 4;
@@ -9,7 +9,7 @@ function panelDipakai(d: DataKoneksi, t: Susunan): PanelController | null {
   if (t.ppkPenuh <= 0) return null;
   const resmi = panelUntuk(d.namaHw);
   if (resmi && jumlahLanPanel(resmi) === t.ppkPenuh) return resmi;
-  return panelUmum(d.namaHw ? `${d.namaHw}${resmi ? ' (port diatur manual)' : ''}` : 'Controller', t.ppkPenuh);
+  return panelUmum(d.namaHw ? `${d.namaHw}${resmi ? ' (port diatur manual)' : ''}` : 'Controller', t.ppkPenuh, d.merekHw ?? merekController(d.namaHw));
 }
 
 export function gambarPanelKoneksi(d: DataKoneksi, t: Susunan): { gambar: GambarPanel[]; sisa: number } {
