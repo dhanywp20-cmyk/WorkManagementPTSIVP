@@ -207,8 +207,26 @@ sebelum putaran ini, mis. `components/shared/Tema.tsx`); perubahan putaran ini t
 `modal-merek.tsx` 418 → 356 baris (pratinjau dipindah utuh ke `merek-pratinjau.tsx`). `npm test` 154/154.
 
 **P3/P4 — dicatat, sengaja tidak dikerjakan**
-- 53 dari 63 dialog `role="dialog"` dibuat manual (tanpa Esc/focus-trap/kunci gulir) alih-alih `components/shared/Modal`.
-  Memindahkan semuanya = perubahan massal lintas modul dengan risiko visual; kerjakan per modul dengan QA visual.
+- ~~53 dari 63 dialog dibuat manual tanpa Esc/focus-trap~~ — KOREKSI: `components/shared/PenjagaDialog.tsx`
+  (dipasang global di `app/layout.tsx`) sudah memberi Esc (klik tombol Tutup/✕/Batal), kunci Tab, dan
+  pengembalian fokus ke SEMUA `role="dialog"`. Pindai statis 62 berkas: 13 tanpa tombol tutup yang dikenali,
+  diperiksa satu per satu → 6 salah positif (tombol di komponen anak/bersama, string selektor, Esc sendiri),
+  4 sengaja tak bisa ditutup (Sesi Habis, update Android wajib, layar memuat tiket, konfirmasi keluar quiz —
+  Esc tidak mengeluarkan dari quiz = aman), 1 kecil dibiarkan (DialogFormSoal mode grup "Selesai").
+  Tidak ada perubahan kode yang diperlukan.
+
+**P1/P2 — penanganan galat (putaran 3, 2026-11-29)**
+- DIPERBAIKI P1: `POST /api/incentive/nominal` — kunci "nominal terkunci setelah tahapan dibuat" HANYA
+  ditegakkan di route ini (tabel service-role only, tanpa trigger), tetapi galat query `incentive_tranches`
+  diabaikan → bila query gagal, nominal proyek bertahapan bisa tertimpa. Kini 503 (fail-closed), juga untuk
+  query proyek satu batch (sebelumnya diam-diam hanya satu proyek yang terisi).
+- DIPERBAIKI P2: unggah Tech Note baru — insert yang ditolak menutup modal & MENGOSONGKAN isian tanpa pesan.
+  Kini pesan galat tampil, modal & isian tetap.
+- Dicek, aman: `GET` nominal (galat → fail-closed), hapus splits (galat dicek), toast galat Form Require.
+- Dicatat, sengaja tidak diubah: cek "jadwal terbuka" sebelum buat jadwal Onsite (ticketing) mengabaikan
+  galat; mengubahnya jadi "lewati" membuat jadwal hilang diam-diam (lebih buruk). Produksi 0 duplikat.
+- Sisa (P4, tampilan saja): ±15 pemuatan notifikasi/pencarian dashboard mengabaikan galat → daftar kosong
+  sementara; tidak menulis data.
 - Tidak ada `alert()/confirm()` native tersisa; format rupiah konsisten (`'Rp ' + toLocaleString('id-ID')`),
   semua tanggal UI memakai `id-ID`.
 
