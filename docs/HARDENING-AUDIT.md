@@ -172,13 +172,36 @@ project_messages 2 pasangan lama (Jun/Jul 2026, pesan status otomatis) — kosme
 Catatan uji: `npm test` 152/153 — yang gagal `uji/struktur-kode.mjs` (21 komentar penjelasan dari commit lain
 sebelum putaran ini, mis. `components/shared/Tema.tsx`); perubahan putaran ini tidak menambah pelanggaran.
 
-**Keputusan bisnis — BELUM diputuskan (perlu Dhany)**
-- Supervisor PTS melihat tombol "Mulai KPI" & "Pengaturan KPI", tapi DB hanya mengizinkan Admin/Full Access
-  (Supervisor PTS hanya boleh `kpi_manual_values` lewat `boleh_atur_kpi()`). Opsi: (a) sembunyikan dua tombol
-  itu untuk non-admin (UI mengikuti DB), atau (b) izinkan Supervisor PTS menyimpan snapshot timnya sendiri
-  (migration RLS; pengaturan bobot tetap global → sebaiknya tetap admin). Sekarang: tombol tetap tampil, galat jelas.
-- Modal Pengaturan KPI menampilkan "⚠ harus 100%" tapi tetap mengizinkan simpan bobot ≠ 100%. Belum diblokir
-  karena belum jelas apakah `hitungSkorKPI` sengaja menoleransi bobot transisi.
+**Keputusan bisnis — DIPUTUSKAN Dhany 2026-11-29 & diterapkan**
+- Snapshot KPI → opsi (b). Migration `086_kpi_snapshot_supervisor_pts` (sudah diterapkan ke produksi):
+  fungsi `boleh_snapshot_kpi(team_type)` = Admin/Full Access, ATAU Supervisor PTS (role team, jabatan
+  Supervisor, `Team PTS%`) untuk `team_type` timnya sendiri. Dipakai kebijakan INSERT `kps_tulis_tambah`
+  (`kpi_period_snapshots`) dan `ksm_insert` (`kpi_snapshot_members`, lewat snapshot induknya).
+  Tetap admin: snapshot `all`, ubah/hapus snapshot, bobot global (`kpi_global_settings`). Pimpinan tetap
+  baca-saja (restrictive `pimpinan_hanya_lihat_*` tidak diubah). Diuji di produksi dalam transaksi yang
+  di-rollback: Supervisor PTS IVP → tim sendiri BOLEH (snapshot + anggota), tim MVI DITOLAK, `all` DITOLAK;
+  0 baris uji tertinggal.
+- Bobot ≠ 100% → setelan baru `wajibTotal100` di `kpi_global_settings.settings` (JSON, tanpa migration),
+  bawaan aktif; setelan lama tanpa kolom ini dianggap aktif. Saat aktif, simpan ditolak di
+  `simpanPengaturanKpi` (satu jalur untuk dua modal) & tombol Simpan nonaktif. Admin bisa mematikan lewat
+  sakelar "Wajib total 100%" di modal; keterangan menyebut skor tertinggi = total bobot. Uji: `uji/kpi-bobot-100.ts`.
+  Bobot produksi saat ini total 100% → tidak ada yang langsung terblokir.
+
+**P0 lanjutan — race / duplikat (putaran 2, 2026-11-29)**
+- 14 pasangan `upsert(onConflict)` di kode dicocokkan dengan UNIQUE index produksi: semua ada.
+- Penjaga "sudah ada" di layar yang dicek: Daily Report per user/tanggal, mapping atasan divisi, tahapan
+  insentif → semuanya juga dijaga UNIQUE di DB. Jadwal terbuka ganda per tiket: tanpa UNIQUE, tetapi data
+  produksi 0 kasus → tidak dimigrasi.
+- 2FA: TOTP (`lt langkah_terakhir`) & kode cadangan (`contains`) sudah klaim atomik.
+- DIPERBAIKI: OTP reset password diklaim atomik (`used=false→true` bersyarat) sebelum password diganti;
+  sebelumnya penandaan `used` terjadi sesudahnya tanpa cek galat → OTP bisa dipakai ulang bila penandaan gagal,
+  dan dua request bersamaan sama-sama lolos. Bila simpan password gagal, klaim dilepas.
+- Catatan (tidak diubah): dua kode cadangan 2FA berbeda yang dipakai bersamaan dapat memulihkan satu kode
+  yang sudah terpakai (daftar sisa dihitung dari salinan lama). Butuh pemilik akun sendiri memegang dua kode
+  → risiko sangat rendah.
+
+**Uji struktur-kode — hijau lagi**: 33 komentar penjelasan dari commit lama dihapus (hanya baris komentar),
+`modal-merek.tsx` 418 → 356 baris (pratinjau dipindah utuh ke `merek-pratinjau.tsx`). `npm test` 154/154.
 
 **P3/P4 — dicatat, sengaja tidak dikerjakan**
 - 53 dari 63 dialog `role="dialog"` dibuat manual (tanpa Esc/focus-trap/kunci gulir) alih-alih `components/shared/Modal`.
@@ -218,8 +241,8 @@ Belum diperiksa malam ini (urutan berikutnya yang disarankan):
    apakah ada UNIQUE constraint yang seharusnya ada tapi cuma dijaga di
    layar. Sudah digrep komentar "Penjagaan di layar" / "cuma menahan satu
    peramban" di seluruh app/ - NIHIL selain kasus insentif yang sudah
-   ditutup. Kalau mau lebih dalam, cari pola serupa dengan kata kunci lain
-   (mis. "dua kali", "double", "race") - belum dicoba.
+   ditutup. ~~Kalau mau lebih dalam, cari pola serupa dengan kata kunci lain~~
+   Selesai 2026-11-29: onConflict vs UNIQUE, penjaga "sudah ada", OTP/2FA - lihat putaran 2026-11-29.
 3. P3 UI Consistency: audit duplikat Button/Modal/Table/Badge - belum
    dimulai sama sekali malam ini.
 4. P4 Table standard: konsisten-kan currency/date format, empty/error
