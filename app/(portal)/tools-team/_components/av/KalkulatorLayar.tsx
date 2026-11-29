@@ -4,6 +4,8 @@ import { Angka, Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../
 import { aksiLembar, type Baris, lembarAV } from './lembar';
 import { FAKTOR_PANDANG, jarakMaksDariLayar, type JenisPandang, layarDariJarak, ukuranDariDiagonal } from '@/lib/av/hitung';
 
+import { GambarPandang } from './gambar/GambarPandang';
+import { seksiGambar } from './gambar/ekspor';
 import { PanelPasang } from './layar/PanelPasang';
 import { PanelVideowall } from './layar/PanelVideowall';
 
@@ -56,7 +58,7 @@ export function KalkulatorLayar() {
         mode === 'dariJarak'
           ? [['Tinggi gambar minimum', `${f(dariJarak.tinggiM)} m`, true], ['Lebar gambar', `${f(dariJarak.lebarM)} m`], ['Diagonal minimum', `${f(dariJarak.diagonalInci, 0)}"`], ['Saran TV/display', tvCocok ? `${tvCocok}"` : '> 110" (LED / proyektor)', true]]
           : [['Lebar × tinggi', `${f(ukuran.lebarM)} × ${f(ukuran.tinggiM)} m`, true], ...(Object.keys(FAKTOR_PANDANG) as JenisPandang[]).map(j => [`Jarak maks · ${j}`, `${f(jarakMaksDariLayar(ukuran.tinggiM, j), 1)} m`] as Baris)],
-        'Aturan 4-6-8 (praktik AVIXA): penonton terjauh maksimal 8× tinggi gambar untuk tontonan umum, 6× analitis, 4× detail.'), 'Ukuran Layar')} />}>
+        'Aturan 4-6-8 (praktik AVIXA): penonton terjauh maksimal 8× tinggi gambar untuk tontonan umum, 6× analitis, 4× detail.', seksiGambar('Tampak samping · zona pandang 4H / 6H / 8H', 'pandang')), 'Ukuran Layar')} />}>
         {mode === 'dariJarak' ? (
           <div className="kisi-nilai">
             <Nilai label="Tinggi gambar min" nilai={f(dariJarak.tinggiM)} satuan="m" />
@@ -73,6 +75,7 @@ export function KalkulatorLayar() {
             ))}
           </div>
         )}
+        <GambarPandang tinggiM={gambar.tinggiM} jarakM={mode === 'dariJarak' ? jarak : undefined} />
       </Kartu>
     </div>
     <PanelPasang lebarM={gambar.lebarM} tinggiM={gambar.tinggiM} />

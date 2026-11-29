@@ -9,6 +9,7 @@ import { BISA_TEMPEL, duplikatBanyak, kunciSembunyi, larik, MAKS_LARIK, ratakan,
 import type { Sisi } from '../mesin/tipe';
 import { GarisMenu, ItemMenu, JudulMenu, kelasIkon, kelasIkonAktif, Menu, TombolIkon, useTutupMenu } from '../../bersama/MenuBilah';
 import { GeserCepat } from './GeserCepat';
+import { MenuTransformasi } from './MenuTransformasi';
 import { GeserTepat } from './GeserTepat';
 import type { AlatDesain } from './alat';
 
@@ -92,7 +93,7 @@ export function AksiTerpilih({ a }: { a: AlatDesain }) {
         const h = duplikatBanyak(benda, ids, batas.x);
         setBenda(h.benda); setPilihan(h.baru[0]?.id ?? null, h.baru.slice(1).map(b => b.id));
       }} />
-      <Menu label="Susun: ratakan, sebar, larik, tempel ke dinding, salin ke ruang lain" ikon={LayoutGrid} lebar="w-72" onBuka={v => { if (!v) setLarikBuka(false); }}>
+      <Menu label="Susun: ratakan, sebar, larik, salin ke dinding lain, cermin, larik melingkar, tempel ke dinding, salin ke ruang lain" ikon={LayoutGrid} lebar="w-80" onBuka={v => { if (!v) setLarikBuka(false); }}>
         {banyak ? (<>
           <JudulMenu>Ratakan & sebar · {ids.length} benda</JudulMenu>
           {([['Kiri-kanan', 'x', [AlignStartVertical, AlignCenterVertical, AlignEndVertical], StretchHorizontal], ['Depan-belakang', 'z', [AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal], StretchVertical]] as const).map(([l, s, ik, Sebar]) => (
@@ -122,6 +123,7 @@ export function AksiTerpilih({ a }: { a: AlatDesain }) {
             </div>
           )}
         </>)}
+        <MenuTransformasi a={a} />
         {BISA_TEMPEL.includes(terpilih.jenis) && !kunci && (<>
           <GarisMenu />
           <JudulMenu><PanelTop size={12} /> Tempel ke dinding</JudulMenu>

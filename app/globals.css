@@ -580,6 +580,11 @@
 .isi-portal :is(.rounded-2xl.bg-white, [data-kartu3d]):nth-child(4) { animation-delay: .21s; }
 .isi-portal :is(.rounded-2xl.bg-white, [data-kartu3d]):nth-child(5) { animation-delay: .28s; }
 .isi-portal :is(.rounded-2xl.bg-white, [data-kartu3d]):nth-child(n+6) { animation-delay: .34s; }
+/* panah AutoConnect SLD: samar, jelas saat disorot */
+.sld-panah-cepat path { opacity: .45; transition: opacity .15s; }
+.sld-panah-cepat:hover path { opacity: 1; }
+/* AV Tools (semua alat kerja): tanpa animasi kartu berdiri / miring - panel & popup langsung tampil tegak */
+[data-tanpa-miring] :is(.rounded-2xl.bg-white, [data-kartu3d]), [data-tanpa-miring]:is(.rounded-2xl.bg-white, [data-kartu3d]) { animation: none !important; }
 @keyframes kartuBerdiri {
   from { opacity: 0; transform: perspective(900px) translateY(18px) rotateX(18deg) scale(.97); }
   55%  { opacity: 1; }

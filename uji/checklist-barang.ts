@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from 'fs';
 import PDFDocument from 'pdfkit';
 import {
-  bacaDraf, bacaPdf, bacaTabel, barisTeks, type DokChecklist, dokBaru, itemBaru,
-  namaBerkasPdf, type PotongPdf, ringkas, tglIndo,
+  angkaQty, bacaDraf, bacaPdf, bacaTabel, barisTeks, daftarSn, type DokChecklist, dokBaru, itemBaru,
+  namaBerkasPdf, type PotongPdf, ringkas, selisihTerima, tglIndo,
 } from '../lib/checklist/barang';
 import { type DokCek, gambarChecklist } from '../lib/checklist/barang-gambar';
 
@@ -153,6 +153,43 @@ async function potongPdf(data: Uint8Array): Promise<{ halaman: PotongPdf[][]; te
   const kosong = await buat(d => gambarChecklist(d as unknown as DokCek, dokBaru('2026-10-29')), { bufferPages: true });
   cek('dokumen tanpa barang tetap jadi PDF', (await potongPdf(kosong)).teks[0].includes('Belum ada barang'));
   if (process.env.SIMPAN_PDF) writeFileSync(process.env.SIMPAN_PDF, hasil);
+
+  console.log('\n7. Qty diterima, serial number & foto bukti');
+  const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+  cek('angka qty (ribuan, desimal koma, satuan)', angkaQty('1.000') === 1000 && angkaQty('2,5') === 2.5 && angkaQty('8 pcs') === 8 && angkaQty('') === null);
+  const s1 = selisihTerima({ qty: '8', diterima: '6' });
+  cek('selisih: kurang 2 dari 8', s1?.kurang === 2 && s1.dipesan === 8 && s1.diterima === 6, s1);
+  cek('qty diterima kosong = belum dihitung', selisihTerima({ qty: '8', diterima: ' ' }) === null && selisihTerima({ qty: '8' }) === null);
+  cek('SN dipecah per baris / koma, ganda dibuang', daftarSn('A1\nA2, A3;A1\n\n').join('|') === 'A1|A2|A3');
+  const draf2 = bacaDraf({ items: [{ id: 'b1', nama: 'X', qty: '4', diterima: '3', sn: 'S1\nS2' }, { id: 'b1', nama: 'Y' }, { id: '<script>', nama: 'Z' }], penanda: [] });
+  cek('draf menyimpan id, qty diterima & SN', draf2?.items[0].id === 'b1' && draf2.items[0].diterima === '3' && draf2.items[0].sn === 'S1\nS2', draf2?.items[0]);
+  cek('id ganda / tidak wajar diganti baru', draf2 !== null && draf2.items[1].id !== 'b1' && draf2.items[2].id !== '<script>');
+  cek('ringkasan menghitung qty kurang', ringkas(draf2?.items ?? []).kurang === 1);
+  const imp = bacaTabel([
+    ['No', 'Nama Barang', 'Qty Dipesan', 'Qty Diterima', 'Satuan', 'Serial Number', 'Hasil Cek'],
+    [1, 'Speaker', 8, 6, 'pcs', 'SN1, SN2', 'Tidak sesuai'], [2, 'Amplifier', 1, 1, 'unit', '', 'Sesuai'],
+  ]);
+  cek('impor kolom Qty Diterima & Serial Number (Excel hasil bisa diimpor ulang)',
+    imp.length === 2 && imp[0].qty === '8' && imp[0].diterima === '6' && imp[0].sn === 'SN1\nSN2' && imp[0].status === 'tidak' && imp[1].status === 'ok', imp);
+  const dok2: DokChecklist = {
+    ...dokBaru('2026-11-29'), judul: 'Penerimaan Barang',
+    items: [
+      itemBaru({ id: 'p1', nama: 'Speaker ceiling', qty: '8', satuan: 'pcs', diterima: '6', sn: 'SPK-001\nSPK-002', status: 'tidak' }),
+      itemBaru({ id: 'p2', nama: 'Amplifier', qty: '1', satuan: 'unit', diterima: '1', status: 'ok' }),
+    ],
+  };
+  let galat2 = '';
+  const pdf2 = await buat(d => {
+    try { gambarChecklist(d as unknown as DokCek, dok2, { foto: { p1: [PNG, PNG], p2: ['data:image/gif;base64,xx'] } }); } catch (e) { galat2 = String(e); }
+  }, { bufferPages: true });
+  cek('PDF dengan foto tanpa galat', !galat2, galat2);
+  const b2 = await potongPdf(pdf2), t2 = b2.teks.join('\n');
+  cek('kolom Pesan & Terima + selisih', b2.teks[0].includes('Pesan') && b2.teks[0].includes('Terima') && t2.includes('kurang 2'));
+  cek('SN & penanda foto di baris barang', t2.includes('SN: SPK-001, SPK-002') && t2.includes('Foto bukti: 2 (lampiran)'));
+  cek('ubin Qty kurang', b2.teks[0].includes('QTY KURANG'));
+  cek('lampiran foto di halaman sendiri, hanya barang berfoto', b2.teks.length === 2 && b2.teks[1].replace(/ /g, '').includes('FOTOBUKTI') && b2.teks[1].includes('1. Speaker ceiling') && !b2.teks[1].includes('Amplifier'), b2.teks[1]);
+  const tanpaTerima = await potongPdf(await buat(d => gambarChecklist(d as unknown as DokCek, { ...dok2, items: dok2.items.map(it => ({ ...it, diterima: undefined })) }), { bufferPages: true }));
+  cek('tanpa qty diterima: kolom tetap "Qty"', tanpaTerima.teks[0].includes('Qty') && !tanpaTerima.teks[0].includes('Terima') && tanpaTerima.teks.length === 1);
 
   console.log(`\n${lulus} lulus, ${gagal} gagal`);
   process.exit(gagal ? 1 : 0);

@@ -1,5 +1,5 @@
 import { f, fTetap } from '../../bersama/ui';
-import { arahSinar, type Benda, kotakGrid, warnaSah, type Blending, type CahayaDiPermukaan, hasilPanasonic, keGambar, kontrasProyektor, koreksiJarakDari, kunciBidangMask, lensaDari, type Lensa, lumenGambarDari, permukaanUtama, rollDari, ronaProyektor, sisiTampil, sinarProyektor, type Titik, ujiKenaBidang, ukuranTampak, uvAsli, uvTampil, warnaSinarProyektor } from '../inti';
+import { arahSinar, type Benda, kotakGrid, warnaSah, type Blending, type CahayaDiPermukaan, hasilPanasonic, jumlahDalamSinar, keGambar, kontrasProyektor, koreksiJarakDari, kunciBidangMask, lensaDari, type Lensa, lumenGambarDari, permukaanUtama, rollDari, ronaProyektor, sisiTampil, sinarProyektor, type Titik, ujiKenaBidang, ukuranTampak, uvAsli, uvTampil, warnaSinarProyektor } from '../inti';
 import type * as T from 'three';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import { type DataBlend, gambarBlending } from './blending';
@@ -29,7 +29,8 @@ export function gambarSinar(m: Mesin, k: KeadaanSinar, labelP: (teks: string, po
   const { THREE, grupBantu } = m;
   const { benda, ruang, sinar, ukur, labelProduk, plafonDi, tampilBlending, detailBlending, gridSinar, teksSinar, setInfoBlending, setUkuranCahaya, sinarNyata, gambarLayar } = k;
   const daftarProj = benda.filter(p => p.jenis === 'proyektor');
-  const gambarNyata = sinar && daftarProj.length > 0 && daftarProj.length <= batasProyektorNyata(m), nyata = gambarNyata && sinarNyata;
+  const menyala = daftarProj.filter(p => p.konten !== 'mati');
+  const gambarNyata = sinar && daftarProj.length > 0 && menyala.length <= batasProyektorNyata(m), nyata = gambarNyata && sinarNyata;
   const hitungBlend = (tampilBlending || gambarNyata) && daftarProj.length >= 2;
   if (!hitungBlend) setInfoBlending(v => (v.length ? [] : v));
   if (!gambarNyata) aturLampuProyektor(m, []);
@@ -354,11 +355,12 @@ export function gambarSinar(m: Mesin, k: KeadaanSinar, labelP: (teks: string, po
       if (b.arah === 'kiri-kanan') { if (g.u < 0) kiri = Math.max(kiri, porsi); else kanan = Math.max(kanan, porsi); }
       else if (g.v > 0) atas = Math.max(atas, porsi); else bawah = Math.max(bawah, porsi);
     }
-    if (gambarNyata) {
+    if (gambarNyata && bg.p.konten !== 'mati') {
       const kt = kontenProyektor(THREE, bg.p, gridSinar, bg.lebar, bg.tinggi, gambarLayar.current);
       const kp = kontrasProyektor(bg.p, benda, ruang, 15);
       lampu.push({ p: bg.p, L: bg.L, normal: bg.normal, pusat: bg.pusat, lebar: bg.lebar, tinggi: bg.tinggi, luxAmbien: kp.cahaya.total, luxGambar: kp.luxGambar, silau: kp.silau.rasio,
-        konten: kt.sumber, kunciKonten: kt.kunci, mati: kt.mati, blend: { kiri, kanan, atas, bawah }, mask: bg.p.maskBidang ? maskDari() : null });
+        konten: kt.sumber, kunciKonten: kt.kunci, mati: kt.mati, blend: { kiri, kanan, atas, bawah }, mask: bg.p.maskBidang ? maskDari() : null,
+        penghalang: jumlahDalamSinar(bg.p, benda) });
     }
     if (!bg.pos.length) continue;
     if (!nyata) {

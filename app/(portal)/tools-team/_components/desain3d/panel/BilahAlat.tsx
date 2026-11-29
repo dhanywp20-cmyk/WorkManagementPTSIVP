@@ -11,6 +11,7 @@ import { BANTUAN_KONTROL, IdentitasBerkas } from './BilahBerkas';
 import { MenuEkspor } from './MenuEkspor';
 import { MenuSnap, MenuTampilan } from './MenuKanvas';
 import { type AlatAktif, useAlatKanvas } from './useAlatKanvas';
+import { adaDialogTerbuka, usePintasanEdit } from './usePintasanEdit';
 import type { AlatDesain } from './alat';
 
 const ITEM_TEKS = KATALOG.flatMap(g => g.item).find(i => i.kunci === 'teks-dinding');
@@ -40,12 +41,13 @@ export function BilahAlat({ a }: { a: AlatDesain }) {
   const { adaPerubahan, benda, bukaSisi, daftarKanvas, hanyaLihat, inputLaptop, layarPenuh, riwayat, setDaftarKanvas, setLayarPenuh, setModal, sisi, tampilan } = a.K;
   const alat = useAlatKanvas(a);
   const akar = useRef<HTMLElement>(null);
+  usePintasanEdit(a, akar);
   const aRef = useRef(a);
   useEffect(() => { aRef.current = a; });
   useEffect(() => {
     const tekan = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 's' || e.defaultPrevented) return;
-      if (!akar.current || akar.current.offsetParent === null || document.querySelector('[role="dialog"]')) return;
+      if (!akar.current || akar.current.offsetParent === null || adaDialogTerbuka()) return;
       const x = aRef.current;
       if (x.K.hanyaLihat) return;
       e.preventDefault();

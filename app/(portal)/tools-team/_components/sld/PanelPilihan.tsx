@@ -64,7 +64,8 @@ export function PanelBanyak({ a }: { a: KeadaanSLD }) {
       )}
       <p className="text-[11.5px] text-slate-500">
         Seret salah satu item untuk memindahkan semuanya. Shift + klik menambah / mengurangi pilihan; seret kotak di area kosong untuk memilih banyak.
-        Ctrl+C / Ctrl+V / Ctrl+D / Ctrl+A, Delete untuk hapus.
+        Ctrl / Alt + seret = duplikat lalu geser. Ctrl+D berulang mengulang jarak salinan terakhir. Susun → Sambungkan terpilih untuk menyambung semuanya sekaligus.
+        Ctrl+G kelompokkan (klik anggota sekali lagi = pilih satu saja), Ctrl+Shift+G pisahkan, Ctrl+Shift+L kunci posisi. Ctrl+C / Ctrl+V / Ctrl+A, Delete untuk hapus.
       </p>
     </div>
   );

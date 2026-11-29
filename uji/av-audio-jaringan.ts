@@ -1,4 +1,4 @@
-import { amplifierLine, danteMbps, dayaUntukSPL, hitungPoE, hitungRak, impedansiSpeaker, rt60Sabine, rugiKabel, runtimeUPSMenit, saranKabel, saranLink, serapanTambahanM2 } from '../lib/av/audio-jaringan';
+import { amplifierLine, bebanAmplifier, danteMbps, dayaUntukSPL, hitungPoE, hitungRak, impedansiSpeaker, rt60Sabine, rugiKabel, saranKabel, saranLink, serapanTambahanM2 } from '../lib/av/audio-jaringan';
 
 let lulus = 0, gagal = 0;
 const dekat = (a: number, b: number, t = 0.01) => Math.abs(a - b) <= t;
@@ -34,7 +34,9 @@ cek('perangkat 20 W di port 802.3af terdeteksi melebihi', hitungPoE([{ watt: 20,
 console.log('\nRak & UPS');
 const rak = hitungRak([{ nama: 'Amplifier', u: 2, kg: 10, watt: 400, jumlah: 1 }, { nama: 'Switch', u: 1, kg: 3, watt: 50, jumlah: 2 }]);
 cek('4U + 1U ventilasi + 25% -> 7U, rak 9U, 16 kg, 500 W', rak.uPerangkat === 4 && rak.uVentilasi === 1 && rak.uButuh === 7 && rak.rakU === 9 && rak.beratKg === 16 && rak.watt === 500);
-cek('UPS 2 × 12 V 9 Ah, beban 500 W -> ±17,6 menit', dekat(runtimeUPSMenit(500, 12, 9, 2), 17.63, 0.05));
+const amp240 = bebanAmplifier(120, 240);
+cek('tap 120 W di amplifier 240 W: beban 50%, headroom 3 dB', amp240.persen === 50 && dekat(amp240.headroomDb, 3.01) && amp240.nada === 'baik');
+cek('beban 90% = awas, 125% = buruk', bebanAmplifier(216, 240).nada === 'awas' && bebanAmplifier(300, 240).nada === 'buruk');
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);

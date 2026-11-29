@@ -4,6 +4,7 @@ import { useIsi } from '../bersama/berkas/isian';
 import { Angka, Catatan, f, Kartu, kelasInput, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/ui';
 import { bukaCetak, diagramSusunan, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
 import { isiLembarBom, TabelBom, teksBarisBom } from '../bersama/TabelBom';
+import { KirimAlat } from '../bersama/KirimAlat';
 import { usePustaka } from '../pustaka/usePustaka';
 import { PANEL_VIDEOWALL, videowallUntuk } from '@/lib/av/layar-proyektor';
 import { totalPenawaran, type JenisPandang, ukuranDariDiagonal } from '@/lib/av/hitung';
@@ -12,7 +13,11 @@ import {
   type PasangVideowall, saranIFP, SINYAL_VIDEOWALL, type SinyalVideowall, USB_PASIF_MAKS_M, WATT_PANEL_BAWAAN,
 } from '@/lib/av/hitung-display';
 import { angkaDari, teksDari } from '@/lib/pustaka';
+import { GambarPandang } from './gambar/GambarPandang';
+import { GambarVideowall } from './gambar/GambarVideowall';
+import { seksiGambar } from './gambar/ekspor';
 
+const PERANGKAT_SLD = new Set(['panel', 'controller', 'player', 'ifp', 'kamera', 'mic', 'dongle']);
 const JENIS: { v: JenisPandang; l: string }[] = [
   { v: 'umum', l: 'Umum (video, presentasi)' },
   { v: 'analitis', l: 'Analitis (dokumen, spreadsheet)' },
@@ -122,7 +127,9 @@ export function KalkulatorDisplay() {
             satu('Kelengkapan', [ops && 'OPS PC', kamera && 'kamera', mic && 'speakerphone', dongle > 0 && `${dongle} dongle`].filter(Boolean).join(', ') || '—')],
           kanan: [satu('Penonton terjauh', `${f(jarak, 1)} m · ${JENIS.find(j => j.v === jenisPandang)!.l}`),
             satu('Diagonal minimum', `${f(saran.diagonalMin, 0)}"`, true), satu('Daya / ruang', `±${f(dI.totalW, 0)} W · ${f(dI.arusA, 1)} A`)] },
-      ...(jenis === 'videowall' ? [{ judul: 'Susunan panel', jenis: 'html' as const, html: diagramSusunan(kolom, baris, vw.lebarM, vw.tinggiM, 'panel') }] : []),
+      ...(jenis === 'videowall'
+        ? [seksiGambar('Tampak depan videowall', 'videowall')[0] ?? { judul: 'Susunan panel', jenis: 'html' as const, html: diagramSusunan(kolom, baris, vw.lebarM, vw.tinggiM, 'panel') }]
+        : seksiGambar('Tampak samping · jarak pandang IFP', 'pandang')),
       { judul: adaHarga ? 'Rincian penawaran' : 'Daftar material', jenis: 'tabel', ...isiLembarBom(barisBom, harga, ppn, nilai) },
     ],
     catatan: 'Jumlah bracket, kabel, stop kontak & jalur power adalah perkiraan lapangan dari AV Solution Tools. Pastikan panel mendukung jalur sinyal yang dipilih; verifikasi datasheet, stok & harga sebelum penawaran resmi.',
@@ -221,6 +228,9 @@ export function KalkulatorDisplay() {
               {panjangMeja > USB_PASIF_MAKS_M && <Nilai label="Sentuh dari meja" nilai="Extender" nada="awas" ket={`lebih dari ${USB_PASIF_MAKS_M} m, USB pasif tidak andal`} />}
             </div>
           )}
+          {jenis === 'videowall'
+            ? <GambarVideowall kolom={kolom} baris={baris} lebarPanelM={satuPanel.lebarM} tinggiPanelM={satuPanel.tinggiM} bezelMm={panel.bezelMm} diagonalInci={panel.diagonalInci} />
+            : <GambarPandang tinggiM={ukuranDariDiagonal(ifp.diagonal, 16, 9).tinggiM} jarakM={jarak} />}
           <Catatan>{jenis === 'videowall'
             ? 'Ukuran panel = area gambar 16:9 dari diagonalnya, ditambah celah bezel. Daya panel dari Pustaka (bidang Daya), bawaan 180 W/panel bila kosong.'
             : 'Diagonal minimum dari aturan 4-6-8 (AVIXA). Daftar ukuran dari Pustaka (display tanpa bezel, ≥ 55"), bawaan 55-110" bila kosong.'}</Catatan>
@@ -232,6 +242,11 @@ export function KalkulatorDisplay() {
           <Angka label="PPN" nilai={ppn} satuan="%" onUbah={v => v >= 0 && v <= 30 && setPpn(v)} />
         </div>
         <TabelBom baris={barisBom} harga={harga} setHarga={setHarga} ppn={ppn} nilai={nilai} />
+        <KirimAlat sumber={`BOM ${judulAlat}`} project={project}
+          checklist={() => barisBom.filter(b => b.qty > 0).map(b => ({ nama: b.item, qty: b.qty, satuan: b.satuan, ket: b.ket }))}
+          sld={() => barisBom.filter(b => b.qty > 0 && PERANGKAT_SLD.has(b.kunci)).map(b => (b.kunci === 'panel'
+            ? { nama: `Videowall ${kolom} × ${baris}`, spek: panel.nama, qty: Math.max(1, screen), satuan: 'unit', ket: `${kolom * baris} panel ${panel.diagonalInci}" · ${f(vw.lebarM)} × ${f(vw.tinggiM)} m` }
+            : { nama: b.item, qty: b.qty, satuan: b.satuan, ket: b.ket }))} />
         <Catatan>Isi harga satuan untuk membuat lembar penawaran. Simpan ke proyek menyimpan potret lembar ini di Project Progress.</Catatan>
       </Kartu>
         </div>

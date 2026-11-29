@@ -11,6 +11,7 @@ import { catatPemakaian } from '@/lib/pemakaian';
 import { PenjagaAlat } from './_components/bersama/PenjagaAlat';
 import { KonteksLayarPenuh, useLayarPenuh } from './_components/bersama/layarPenuh';
 import { Expand, Minimize } from 'lucide-react';
+import { useBukaAlat } from './_components/bersama/antarAlat';
 
 const Memuat = () => <div className="h-[420px] grid place-items-center text-sm text-slate-500">Memuat...</div>;
 const Desain3D = dynamic(() => import('./_components/Desain3D'), { ssr: false, loading: Memuat });
@@ -38,7 +39,7 @@ function ToolsKerjaInner() {
   const [alat] = useState(() => ALAT.filter(x => x.k !== 'pustaka' || bolehLihatPustaka(getSession<Parameters<typeof bolehLihatPustaka>[0]>())));
   const [aktif, setAktif] = useState<string>(() => (sp.get('alat') === 'koneksi' ? 'led' : alat.some(a => a.k === sp.get('alat')) ? sp.get('alat')! : '3d'));
   const subQ = sp.get('sub');
-  const subAwal: SubLED = sp.get('alat') === 'koneksi' ? 'koneksi' : (['koneksi', 'daya', 'banding', 'konten'] as const).find(v => v === subQ) ?? 'led';
+  const subAwal: SubLED = sp.get('alat') === 'koneksi' ? 'koneksi' : (['koneksi', 'daya', 'banding', 'konten', 'lapangan'] as const).find(v => v === subQ) ?? 'led';
 
   useEffect(() => {
     const u = getSession();
@@ -63,6 +64,7 @@ function ToolsKerjaInner() {
   const pilihSub = (sub: SubLED) => {
     try { const url = new URL(window.location.href); url.searchParams.set('alat', 'led'); if (sub === 'led') url.searchParams.delete('sub'); else url.searchParams.set('sub', sub); window.history.replaceState(null, '', url); } catch {  }
   };
+  useBukaAlat(pilih);
 
   if (!siap) return <div className="min-h-screen grid place-items-center text-sm text-slate-500">Memuat...</div>;
 
@@ -85,7 +87,7 @@ function ToolsKerjaInner() {
         </button>
       </PageHeader>
       <div className="mx-auto px-3 sm:px-6 py-4 space-y-4">
-        <main className="min-w-0">
+        <main data-tanpa-miring className="min-w-0">
           {alat.filter(a => dibuka.includes(a.k)).map(a => {
             const layar = penuh && a.k === aktif && !PUNYA_LAYAR.has(a.k);
             return (

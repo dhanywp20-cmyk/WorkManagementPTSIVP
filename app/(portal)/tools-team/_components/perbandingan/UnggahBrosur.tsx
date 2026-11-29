@@ -17,7 +17,9 @@ export function UnggahBrosur({ daftar, unggulan, tambah, ubah, hapus, pilihUnggu
     <div className="space-y-2">
       <div onDragOver={e => { e.preventDefault(); setSeret(true); }} onDragLeave={() => setSeret(false)}
         onDrop={e => { e.preventDefault(); setSeret(false); if (!kunci) tambah([...e.dataTransfer.files]); }}
-        className={`rounded-xl border-2 border-dashed p-4 text-center transition-colors ${seret ? 'border-blue-500 bg-blue-50' : 'border-slate-300 bg-slate-50'}`}>
+        className={`rounded-xl border-2 border-dashed px-4 text-center transition-colors ${daftar.length ? 'py-4' : 'py-10'} ${seret ? 'border-blue-500 bg-blue-50' : 'border-slate-300 bg-slate-50'}`}>
+        {!daftar.length && <FileText size={28} className="mx-auto mb-2 text-slate-300" aria-hidden />}
+        {!daftar.length && <p className="mb-3 text-[13px] font-semibold text-slate-700">Seret brosur PDF ke sini, atau</p>}
         <button type="button" disabled={kunci || penuh} onClick={() => input.current?.click()}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-bold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50">
           <Upload size={15} /> Tambah brosur PDF

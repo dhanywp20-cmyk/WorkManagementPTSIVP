@@ -13,6 +13,7 @@ import { gambarAlatBantu } from './alatBantu';
 import { gambarBayangan } from './bayangan';
 import { aturTeksTersembunyi } from './label';
 import { aturCahayaRuang } from './proyektorNyata';
+import { pasMatahari } from './matahari';
 import { faktorCahayaRuang } from '../inti';
 
 export function useAdegan(K: KeadaanDesain) {
@@ -21,6 +22,7 @@ export function useAdegan(K: KeadaanDesain) {
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;
     bangunRuangan(m.THREE, m.grupRuang, ruang, k => gambarTekstur.current.get(k));
+    pasMatahari(m, ruang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ruang, siap, versiTekstur]);
 

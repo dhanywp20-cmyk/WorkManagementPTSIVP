@@ -1,6 +1,6 @@
 'use client';
 import {
-  bacaPdf, bacaTabel, type DokChecklist, type ItemBarang, namaBerkasPdf, type PotongPdf,
+  bacaPdf, bacaTabel, daftarSn, type DokChecklist, type ItemBarang, namaBerkasPdf, type PotongPdf, selisihTerima,
 } from '@/lib/checklist/barang';
 import { type DokCek, gambarChecklist } from '@/lib/checklist/barang-gambar';
 import { loadXLSX } from '@/lib/xlsx-loader';
@@ -71,14 +71,38 @@ export function unduhTemplate(): Promise<void> {
   return new Promise((ok, gagal) => loadXLSX(XLSX => {
     try {
       const ws = XLSX.utils.aoa_to_sheet([
-        ['No', 'Nama Barang', 'Merk / Tipe', 'Qty', 'Satuan', 'Keterangan'],
-        [1, 'Speaker ceiling', 'JBL Control 26C', 8, 'pcs', ''],
-        [2, 'Kabel HDMI 10 m', '', 2, 'roll', ''],
+        ['No', 'Nama Barang', 'Merk / Tipe', 'Qty', 'Satuan', 'Serial Number', 'Keterangan'],
+        [1, 'Speaker ceiling', 'JBL Control 26C', 8, 'pcs', '', ''],
+        [2, 'Kabel HDMI 10 m', '', 2, 'roll', '', ''],
       ]);
-      ws['!cols'] = [6, 40, 24, 8, 10, 30].map(wch => ({ wch }));
+      ws['!cols'] = [6, 40, 24, 8, 10, 26, 30].map(wch => ({ wch }));
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Checklist Barang');
       XLSX.writeFile(wb, 'Template-Checklist-Barang.xlsx');
+      ok();
+    } catch (e) { gagal(e); }
+  }, () => gagal(new Error('Library Excel gagal dimuat - periksa koneksi.'))));
+}
+
+const HASIL_CEK = { ok: 'Sesuai', tidak: 'Tidak sesuai', '': 'Belum dicek' } as const;
+
+export function unduhExcelHasil(d: DokChecklist, foto: Record<string, string[]>): Promise<void> {
+  return new Promise((ok, gagal) => loadXLSX(XLSX => {
+    try {
+      let no = 0;
+      const baris = d.items.map(it => {
+        if (it.grup) return ['', it.nama];
+        const s = selisihTerima(it);
+        return [++no, it.nama, it.spek, it.qty, it.diterima ?? '', s ? s.kurang : '', it.satuan, daftarSn(it.sn).join(', '), HASIL_CEK[it.status], it.ket, foto[it.id]?.length || ''];
+      });
+      const ws = XLSX.utils.aoa_to_sheet([
+        ['No', 'Nama Barang', 'Merk / Tipe', 'Qty Dipesan', 'Qty Diterima', 'Kurang', 'Satuan', 'Serial Number', 'Hasil Cek', 'Keterangan', 'Foto'],
+        ...baris,
+      ]);
+      ws['!cols'] = [6, 40, 24, 11, 12, 8, 9, 34, 13, 30, 6].map(wch => ({ wch }));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Hasil Cek');
+      XLSX.writeFile(wb, namaBerkasPdf(d).replace(/\.pdf$/, '.xlsx'));
       ok();
     } catch (e) { gagal(e); }
   }, () => gagal(new Error('Library Excel gagal dimuat - periksa koneksi.'))));
@@ -118,7 +142,7 @@ function potongTtd(src: string): Promise<string> {
 
 type DokPdfkit = DokCek & { registerFont(n: string, src: ArrayBuffer): void; on(e: string, f: (x?: Uint8Array) => void): void; end(): void };
 
-export async function unduhPdfChecklist(d: DokChecklist, dicetak: string): Promise<void> {
+export async function unduhPdfChecklist(d: DokChecklist, dicetak: string, foto: Record<string, string[]> = {}): Promise<void> {
   const [{ Pdf, huruf }, penanda] = await Promise.all([
     siapkan(),
     Promise.all(d.penanda.map(async p => ({ ...p, ttd: await potongTtd(p.ttd) }))),
@@ -132,7 +156,7 @@ export async function unduhPdfChecklist(d: DokChecklist, dicetak: string): Promi
     doc.on('end', () => ok(new Blob(potong as BlobPart[], { type: 'application/pdf' })));
     doc.on('error', () => gagal(new Error('PDF gagal dibuat.')));
   });
-  gambarChecklist(doc, { ...d, penanda }, { dicetak });
+  gambarChecklist(doc, { ...d, penanda }, { dicetak, foto });
   doc.end();
   const url = URL.createObjectURL(await selesai);
   unduhUrl(url, namaBerkasPdf(d));

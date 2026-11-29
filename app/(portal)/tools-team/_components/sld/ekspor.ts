@@ -1,7 +1,7 @@
 'use client';
 import { unduhUrl } from '@/lib/lembar-cetak';
 import { CSS_BOQ, htmlBoq } from '@/lib/sld/boq';
-import { bytesExcel, bytesVsdx, lembarSvg, lembarSvgProyek, namaEkspor, pngDariSvg, type OpsiEkspor, ukuranSvgMm } from '@/lib/sld/ekspor';
+import { bytesExcel, bytesVsdx, lembarSvg, lembarSvgProyek, namaEkspor, pakaiSheet3, pngDariSvg, type OpsiEkspor, ukuranSvgMm } from '@/lib/sld/ekspor';
 import { sematkanFoto } from '@/lib/sld/sematkan';
 import { esc } from '@/lib/sld/teks';
 import type { DokSLD } from '@/lib/sld/tipe';
@@ -14,7 +14,7 @@ export async function cetakPdf(d: DokSLD, o: OpsiEkspor = {}): Promise<void> {
     const halaman = (await lembarSvgProyek(d, o)).map(s => {
       const h = ukuranSvgMm(s).h;
       return `<div class="hal${h < 297 ? ' lebar' : ''}" style="height:${h}mm">${s}</div>`;
-    }).join('') + (o.simple ? '' : `<div class="hal-boq">${await sematkanFoto(htmlBoq(d))}</div>`);
+    }).join('') + (!pakaiSheet3(o) ? '' : `<div class="hal-boq">${await sematkanFoto(htmlBoq(d))}</div>`);
     w.document.open();
     w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(namaEkspor(d, o.simple))}</title><style>`
       + '@page{size:A3 landscape;margin:0}@page lebar{size:420mm 236.25mm;margin:0}.lebar{page:lebar}html,body{margin:0;padding:0;background:#fff}'

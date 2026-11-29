@@ -10,6 +10,8 @@ export interface ItemBarang {
   ket: string;
   status: StatusCek;
    grup?: boolean;
+  diterima?: string;
+  sn?: string;
 }
 
 export interface Penanda { label: string; nama: string;  ttd: string }
@@ -47,14 +49,21 @@ export function bacaDraf(x: unknown): DokChecklist | null {
   const o = x as Record<string, unknown> | null;
   if (!o || typeof o !== 'object' || !Array.isArray(o.items) || !Array.isArray(o.penanda)) return null;
   const t = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
+  const dipakai = new Set<string>();
   const items = o.items.slice(0, MAKS_ITEM).flatMap((v): ItemBarang[] => {
     const i = v as Record<string, unknown> | null;
     if (!i || typeof i !== 'object' || typeof i.nama !== 'string') return [];
+    const id = typeof i.id === 'string' && /^[\w-]{1,48}$/.test(i.id) && !dipakai.has(i.id) ? i.id : idBaru();
+    dipakai.add(id);
     const it = itemBaru({
+      id,
       nama: t(i.nama, 500), spek: t(i.spek, 500), qty: t(i.qty, 40), satuan: t(i.satuan, 40), ket: t(i.ket, 500),
       status: i.status === 'ok' || i.status === 'tidak' ? i.status : '',
     });
     if (i.grup === true) it.grup = true;
+    const diterima = t(i.diterima, 40).trim(), sn = t(i.sn, 4000).trim();
+    if (diterima) it.diterima = diterima;
+    if (sn) it.sn = sn;
     return [it];
   });
   const penanda = o.penanda.slice(0, MAKS_PENANDA).flatMap((v): Penanda[] => {
@@ -70,14 +79,35 @@ export function bacaDraf(x: unknown): DokChecklist | null {
   };
 }
 
+export function angkaQty(s: string | undefined): number | null {
+  const m = /-?\d+(?:[.,]\d+)?/.exec((s ?? '').replace(/\.(?=\d{3}\b)/g, ''));
+  return m ? Number(m[0].replace(',', '.')) : null;
+}
+
+export function selisihTerima(it: Pick<ItemBarang, 'qty' | 'diterima'>): { dipesan: number; diterima: number; kurang: number } | null {
+  const dipesan = angkaQty(it.qty), diterima = it.diterima?.trim() ? angkaQty(it.diterima) : null;
+  if (dipesan === null || diterima === null) return null;
+  return { dipesan, diterima, kurang: Math.round((dipesan - diterima) * 1000) / 1000 };
+}
+
+export function daftarSn(sn: string | undefined): string[] {
+  const hasil: string[] = [];
+  for (const x of (sn ?? '').split(/[\n,;]+/)) {
+    const v = x.trim();
+    if (v && !hasil.includes(v)) hasil.push(v);
+  }
+  return hasil;
+}
+
 export function ringkas(items: ItemBarang[]) {
-  let total = 0, ok = 0, tidak = 0;
+  let total = 0, ok = 0, tidak = 0, kurang = 0;
   for (const it of items) {
     if (it.grup) continue;
     total++;
     if (it.status === 'ok') ok++; else if (it.status === 'tidak') tidak++;
+    if ((selisihTerima(it)?.kurang ?? 0) > 0) kurang++;
   }
-  return { total, ok, tidak, belum: total - ok - tidak };
+  return { total, ok, tidak, belum: total - ok - tidak, kurang };
 }
 
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -92,11 +122,13 @@ export function namaBerkasPdf(d: Pick<DokChecklist, 'judul' | 'project' | 'tangg
   return `${bagian.join('-')}.pdf`;
 }
 
-type Peran = 'no' | 'nama' | 'spek' | 'qty' | 'satuan' | 'ket' | 'status';
+type Peran = 'no' | 'nama' | 'spek' | 'qty' | 'diterima' | 'satuan' | 'sn' | 'ket' | 'status';
 
 const POLA_KEPALA: [Peran, RegExp][] = [
   ['no', /^(no|nomor|num|nr|#)\.?$/],
+  ['diterima', /\b(diterima|terima|received|aktual|actual)\b/],
   ['qty', /^(qty|q'ty|jumlah|jml|kuantitas|quantity|vol|volume|banyak(nya)?)\b/],
+  ['sn', /^(serial( ?(number|no\.?|num))?|s\/n|sn|no\.? ?seri|nomor seri)\.?$/],
   ['satuan', /^(satuan|sat|uom|unit|units)\.?$/],
   ['status', /^(status|cek|check|checklist|ok|hasil|kondisi|ada)\b/],
   ['ket', /^(ket|keterangan|catatan|remarks?|notes?)\.?$/],
@@ -199,12 +231,16 @@ function dariKolom(baris: string[][], peran: (Peran | null)[]): ItemBarang[] {
     let nama = ambil(r, 'nama', ' - '), spek = ambil(r, 'spek');
     let qty = ambil(r, 'qty'), satuan = ambil(r, 'satuan');
     const no = ambil(r, 'no'), ket = ambil(r, 'ket'), status = ambil(r, 'status');
+    const diterima = ambil(r, 'diterima'), sn = ambil(r, 'sn', '\n');
     if (!nama && spek) { nama = spek; spek = ''; }
     if (!nama || RE_TOTAL.test(nama) || RE_HALAMAN.test(nama)) continue;
     const qs = RE_QTY_SATUAN.exec(qty);
     if (qs && qs[2] && !satuan) { qty = qs[1]; satuan = qs[2]; }
-    const grup = adaKolomQty && !qty && !/^\d+\.?$/.test(no) && !spek && !satuan && !ket && !status;
-    out.push(itemBaru(grup ? { nama, grup: true } : { nama, spek, qty, satuan, ket, status: statusDari(status) }));
+    const grup = adaKolomQty && !qty && !/^\d+\.?$/.test(no) && !spek && !satuan && !ket && !status && !diterima && !sn;
+    const it = itemBaru(grup ? { nama, grup: true } : { nama, spek, qty, satuan, ket, status: statusDari(status) });
+    if (!grup && diterima) it.diterima = diterima;
+    if (!grup && sn) it.sn = daftarSn(sn).join('\n');
+    out.push(it);
   }
   return out.filter((it, i) => !it.grup || (out[i + 1] && !out[i + 1].grup));
 }

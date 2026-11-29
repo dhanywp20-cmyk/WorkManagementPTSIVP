@@ -6,6 +6,8 @@ import {
   RASIO_PROYEKTOR as RASIO_GAMBAR, type RasioProyektor, resolusiPanel, SUMBER_LAIN,
 } from '../desain3d/inti';
 import { aksiLembar, lembarAV } from './lembar';
+import { GambarLempar } from './gambar/GambarLempar';
+import { seksiGambar } from './gambar/ekspor';
 import { PanelBlending } from './proyektor/PanelBlending';
 import { PilihPanasonic } from '../pustaka/PilihPanasonic';
 import { PilihMerekLain } from '../pustaka/PilihMerekLain';
@@ -144,7 +146,7 @@ export function KalkulatorProyektor() {
       ...(geserH ? [['Geser lensa kiri-kanan', `±${f(geserH)} m dari tengah gambar`] as [string, string]] : []),
       ...(luxModel ? [['Model di layar', `${f(outputModel, 0)} lm · ${f(luxModel, 0)} lux · ${f(luminanceLayar(luxModel, gain), 0)} cd/m² · kontras ${f(kontrasModel, 1)} : 1`] as [string, string]] : []),
       ['Lumen perlu', takTercapai ? 'tidak tercapai (melebihi kontras asli)' : `±${f(perlu, 0)} lm`], ['Lumen spesifikasi', takTercapai ? '—' : `±${f(spek, 0)} lm`, true]],
-    CATATAN);
+    CATATAN, seksiGambar('Tampak samping · jarak lempar & tinggi lensa', 'lempar'));
   const adaPustaka = usePustaka('proyektor').entri.length > 0;
   const teksModel = model ? `${model.nama}${model.lumen ? ` · ${f(model.lumen, 0)} lm` : ''}${resolusiModel ? ` · ${resolusiModel}` : ''}${panasonic ? ` · Panasonic TDC ${panasonic.versi}` : ''}${lain ? ` · ${SUMBER_LAIN[lain.k.merek].singkat} ${lain.k.versi}` : ''}` : '';
   return (
@@ -240,6 +242,7 @@ export function KalkulatorProyektor() {
                 ket={`output ${f(outputModel, 0)} lm · ${f(luxModel, 0)} lux · ${f(luminanceLayar(luxModel, gain), 0)} cd/m²`} />
             )}
           </div>
+          <GambarLempar tinggiM={tinggi} bawahM={bawah} dekatM={lempar.dekatM} jauhM={lempar.jauhM} lensaRendahM={lensa.terendahM} lensaTinggiM={lensa.tertinggiM} plafon={pasang === 'plafon'} />
           <Catatan>{CATATAN}</Catatan>
         </Kartu>
       </div>

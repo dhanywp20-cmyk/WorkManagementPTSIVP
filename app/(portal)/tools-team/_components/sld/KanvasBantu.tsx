@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { type Kotak, sisiKeTitik } from '@/lib/sld/geometri';
 import { letakLabel } from '@/lib/sld/lembar1';
+import { PRESET_KABEL } from '@/lib/sld/preset-kabel';
 import type { Perangkat, Titik } from '@/lib/sld/tipe';
 import type { Alat } from './useKeadaanSLD';
 
 export type Seret =
-  | { mode: 'grup'; mulai: Titik; awal: Map<string, Titik>; kotak?: Kotak; lain: Kotak[] }
+  | { mode: 'grup'; mulai: Titik; awal: Map<string, Titik>; kotak?: Kotak; lain: Kotak[]; sub?: string }
+  | { mode: 'tunda'; id: string; mulai: Titik; cx: number; cy: number }
   | { mode: 'kotak'; dari: Titik; ke: Titik }
   | { mode: 'ukurZona'; id: string; x0: number; y0: number }
   | { mode: 'ukur'; id: string; x0: number; y0: number }
@@ -87,16 +89,25 @@ export function GridKanvas({ w, h }: { w: number; h: number }) {
   );
 }
 
-export function PetunjukAlat({ alat, onTutup, sumber, garis }: { alat: Alat; onTutup: () => void; sumber: boolean; garis?: 'asal' | number }) {
+export function PetunjukAlat({ alat, onTutup, sumber, garis, preset }: {
+  alat: Alat; onTutup: () => void; sumber: boolean; garis?: 'asal' | number; preset?: { nilai: string; onPilih: (k: string) => void };
+}) {
   return (
-    <div className="absolute left-2 bottom-2 z-10 flex items-start gap-1.5 max-w-[min(520px,calc(100%-16px))]">
+    <div className="absolute left-2 bottom-2 z-10 flex items-start gap-1.5 max-w-[min(680px,calc(100%-16px))]">
       <p role="status" className={`rounded-lg border bg-white/95 px-3 py-1.5 text-[12px] leading-snug text-slate-700 shadow-sm ${alat === 'hapus' ? 'border-rose-200' : 'border-blue-200'}`}>
         {garis !== undefined ? (<><b>Alat garis.</b> {garis === 'asal' ? <>Klik perangkat <b>asal</b> kabel.</>
-          : <>Klik di kanvas untuk titik belok ({garis}), lalu klik perangkat <b>tujuan</b>. Shift = titik bebas. Backspace / klik kanan = batalkan titik. Esc = keluar.</>}</>)
+          : <>Klik di kanvas untuk titik belok ({garis}), lalu klik perangkat <b>tujuan</b>. Shift = titik bebas. Backspace / klik kanan = batalkan titik.</>}
+          {' '}Alat tetap aktif untuk kabel berikutnya: Shift + klik tujuan = lanjut dari asal yang sama, Ctrl + klik tujuan = lanjut berantai dari tujuan. Esc = keluar.</>)
           : alat === 'format' ? (<><b>Kuas format.</b> {sumber ? 'Klik objek sejenis untuk menyalin ukuran, huruf, warna & posisi label. Bisa berkali-kali.' : 'Klik objek sumber yang formatnya mau disalin.'}</>)
             : PETUNJUK[alat]}
         {garis === undefined && ' Esc = selesai.'}
       </p>
+      {preset && (
+        <select value={preset.nilai} onChange={e => preset.onPilih(e.target.value)} aria-label="Jenis kabel untuk garis berikutnya" title="Jenis kabel untuk garis berikutnya (detail kabel bisa diubah di panel Properti)"
+          className="shrink-0 h-8 rounded-lg border border-blue-200 bg-white px-2 text-[12px] font-semibold text-slate-700 shadow-sm focus:outline-hidden focus:border-blue-400">
+          {PRESET_KABEL.map(p => <option key={p.k} value={p.k}>{p.l}</option>)}
+        </select>
+      )}
       <button type="button" onClick={onTutup} aria-label="Keluar dari alat" title="Keluar (Esc)"
         className="shrink-0 grid place-items-center w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-slate-50"><X size={15} /></button>
     </div>

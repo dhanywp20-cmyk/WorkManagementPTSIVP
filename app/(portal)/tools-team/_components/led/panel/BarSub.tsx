@@ -1,11 +1,12 @@
 'use client';
-import { Cable, Calculator, GitCompareArrows, Grid3x3, Zap } from 'lucide-react';
+import { Cable, Calculator, GitCompareArrows, Grid3x3, Wrench, Zap } from 'lucide-react';
 import type { AlatLED } from './alat';
 
-export type SubLED = 'led' | 'koneksi' | 'daya' | 'banding' | 'konten';
+export type SubLED = 'led' | 'koneksi' | 'daya' | 'banding' | 'konten' | 'lapangan';
 export const SUB_LED: { v: SubLED; l: string; Ikon: typeof Calculator }[] = [
   { v: 'led', l: 'Calculator LED', Ikon: Calculator }, { v: 'koneksi', l: 'Screen Connection', Ikon: Cable }, { v: 'daya', l: 'Power Connection', Ikon: Zap },
   { v: 'banding', l: 'Bandingkan Pitch', Ikon: GitCompareArrows }, { v: 'konten', l: 'Konten & Pola Uji', Ikon: Grid3x3 },
+  { v: 'lapangan', l: 'Alat Lapangan', Ikon: Wrench },
 ];
 
 export function BarSub({ a }: { a: AlatLED }) {

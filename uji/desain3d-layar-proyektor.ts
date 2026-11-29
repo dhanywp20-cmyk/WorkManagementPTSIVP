@@ -70,7 +70,7 @@ cek('adegan tidak lagi memberi konten ke layar proyektor di mode apa pun; TV / I
 
 const sinarSrc = readFileSync(`${dir}mesin/sinar.ts`, 'utf8');
 cek('gambar konten proyektor selalu diproyeksikan saat "Sinar proyektor" aktif; "Sinar nyata" hanya gaya sinar di udara',
-  /const gambarNyata = sinar && daftarProj\.length > 0 && daftarProj\.length <= batasProyektorNyata\(m\), nyata = gambarNyata && sinarNyata;/.test(sinarSrc)
+  /const gambarNyata = sinar && daftarProj\.length > 0 && menyala\.length <= batasProyektorNyata\(m\), nyata = gambarNyata && sinarNyata;/.test(sinarSrc)
   && /if \(gambarNyata\) bahanKerucut\.opacity = Math\.sqrt\(aturLampuProyektor\(/.test(sinarSrc) && !/if \(nyata\) aturLampuProyektor/.test(sinarSrc));
 cek('mode marker: isian warna penanda tidak menutupi gambar konten (hanya untuk proyektor mati)', /const adaIsi = gambarNyata && p\.konten !== 'mati';/.test(sinarSrc) && /if \(!bg\.isi\) \{/.test(sinarSrc));
 cek('kerucut marker ikut eksposur; eksposur ditahan selama diseret & dihitung ulang saat dilepas',

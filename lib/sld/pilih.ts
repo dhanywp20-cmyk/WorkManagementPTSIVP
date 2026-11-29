@@ -22,8 +22,8 @@ const kunciJalur = (id: string, i: number) => `jalur:${id}:${i}`;
 
 export const posisiAwal = (d: DokSLD, ids: string[]) => {
   const s = new Set(ids), hasil = new Map<string, Titik>();
-  for (const o of [...d.perangkat, ...d.teks, ...(d.zona ?? [])]) if (s.has(o.id)) hasil.set(o.id, { x: o.x, y: o.y });
-  for (const c of d.kabel) if (c.jalur && s.has(c.dari.p) && s.has(c.ke.p)) c.jalur.forEach((t, i) => hasil.set(kunciJalur(c.id, i), t));
+  for (const o of [...d.perangkat, ...d.teks, ...(d.zona ?? [])]) if (s.has(o.id) && !o.kunci) hasil.set(o.id, { x: o.x, y: o.y });
+  for (const c of d.kabel) if (c.jalur && hasil.has(c.dari.p) && hasil.has(c.ke.p)) c.jalur.forEach((t, i) => hasil.set(kunciJalur(c.id, i), t));
   return hasil;
 };
 
@@ -46,13 +46,16 @@ export function salinObjek(d: DokSLD, ids: string[]): Klip {
   return { perangkat, kabel, teks: d.teks.filter(t => s.has(t.id)), zona: (d.zona ?? []).filter(z => s.has(z.id)) };
 }
 
-export function tempelKlip(d: DokSLD, k: Klip, geser = 8): { dok: DokSLD; ids: string[] } {
+export function tempelKlip(d: DokSLD, k: Klip, geser: number | { x: number; y: number } = 8): { dok: DokSLD; ids: string[] } {
   const peta = new Map(k.perangkat.map(p => [p.id, idBaru('p')]));
-  const pindah = <T extends { id: string; x: number; y: number }>(o: T, id: string): T => ({ ...o, id, x: o.x + geser, y: o.y + geser });
+  const gx = typeof geser === 'number' ? geser : geser.x, gy = typeof geser === 'number' ? geser : geser.y;
+  const grup = new Map<string, string>(), grupBaru = (g: string) => grup.get(g) ?? grup.set(g, idBaru('g')).get(g)!;
+  const pindah = <T extends { id: string; x: number; y: number; grup?: string; kunci?: boolean }>(o: T, id: string): T =>
+    ({ ...o, id, x: o.x + gx, y: o.y + gy, kunci: undefined, ...(o.grup ? { grup: grupBaru(o.grup) } : {}) });
   const perangkat = k.perangkat.map(p => pindah(p, peta.get(p.id)!));
   const ganti = <U extends { p: string }>(u: U): U => ({ ...u, p: peta.get(u.p) ?? u.p });
   const kabel = k.kabel.map(c => ({ ...c, id: idBaru('k'), dari: ganti(c.dari), ke: ganti(c.ke), cabang: c.cabang.map(ganti), tengah: undefined,
-    ...(c.jalur ? { jalur: c.jalur.map(t => ({ x: t.x + geser, y: t.y + geser })) } : {}) }));
+    ...(c.jalur ? { jalur: c.jalur.map(t => ({ x: t.x + gx, y: t.y + gy })) } : {}) }));
   const teks = k.teks.map(t => pindah(t, idBaru('t'))), zona = k.zona.map(z => pindah(z, idBaru('z')));
   return {
     dok: { ...d, perangkat: [...d.perangkat, ...perangkat], kabel: [...d.kabel, ...kabel], teks: [...d.teks, ...teks], zona: [...(d.zona ?? []), ...zona] },
@@ -64,7 +67,7 @@ export type Format =
   | { jenis: 'p'; gaya: Pick<Perangkat, 'w' | 'h' | 'huruf' | 'labelDi' | 'lebarLabel'> }
   | { jenis: 't'; gaya: Pick<TeksBebas, 'ukuran' | 'warna' | 'tebal' | 'lebar'> }
   | { jenis: 'z'; gaya: Pick<ZonaSLD, 'warna' | 'huruf' | 'tebal'> }
-  | { jenis: 'k'; gaya: Pick<Kabel, 'jenis' | 'duaArah' | 'labelBalik' | 'huruf'> };
+  | { jenis: 'k'; gaya: Pick<Kabel, 'jenis' | 'duaArah' | 'labelBalik' | 'huruf' | 'ujungAwal' | 'ujungAkhir' | 'tebal' | 'skalaUjung'> };
 
 export function formatDari(d: DokSLD, id: string): Format | null {
   const p = d.perangkat.find(x => x.id === id);
@@ -74,7 +77,7 @@ export function formatDari(d: DokSLD, id: string): Format | null {
   const z = (d.zona ?? []).find(x => x.id === id);
   if (z) return { jenis: 'z', gaya: { warna: z.warna, huruf: z.huruf, tebal: z.tebal } };
   const c = d.kabel.find(x => x.id === id);
-  if (c) return { jenis: 'k', gaya: { jenis: c.jenis, duaArah: c.duaArah, labelBalik: c.labelBalik, huruf: c.huruf } };
+  if (c) return { jenis: 'k', gaya: { jenis: c.jenis, duaArah: c.duaArah, labelBalik: c.labelBalik, huruf: c.huruf, ujungAwal: c.ujungAwal, ujungAkhir: c.ujungAkhir, tebal: c.tebal, skalaUjung: c.skalaUjung } };
   return null;
 }
 

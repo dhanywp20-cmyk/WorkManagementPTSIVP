@@ -76,11 +76,12 @@ export function AturanPerbandinganInline() {
         <input type="checkbox" className="w-5 h-5" checked={a.lolosSemua} onChange={e => set({ lolosSemua: e.target.checked })} />
       </label>
       <div className="grid grid-cols-2 gap-3 max-w-md">
-        <label className="text-[12.5px] font-semibold text-slate-700">Simpan pengajuan (hari)
+        <label className="text-[12.5px] font-semibold text-slate-700">Simpan pengajuan ditolak (hari)
           <input type="number" min={1} max={365} value={a.simpanHari} onChange={e => set({ simpanHari: Number(e.target.value) })} className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 text-base sm:text-sm" /></label>
         <label className="text-[12.5px] font-semibold text-slate-700">Maks menunggu / orang
           <input type="number" min={1} max={100} value={a.maksMenunggu} onChange={e => set({ maksMenunggu: Number(e.target.value) })} className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 text-base sm:text-sm" /></label>
       </div>
+      <p className="text-[12px] text-slate-500 max-w-md">Pengajuan yang menunggu & yang sudah disetujui disimpan permanen di database. Hanya yang ditolak dihapus otomatis setelah jumlah hari di atas (dihitung dari tanggal ditolak). Verifikator bisa menghapus manual dari daftar Verifikasi.</p>
       <div className="flex items-center gap-3">
         <button type="button" onClick={() => void simpan()} disabled={sibuk} className="px-4 py-2 rounded-xl text-[13px] font-bold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60">{sibuk ? 'Menyimpan…' : 'Simpan'}</button>
         <button type="button" onClick={() => setA(ATURAN_BAWAAN)} className="px-3 py-2 rounded-xl text-[13px] font-bold text-slate-600 hover:bg-slate-100">Bawaan</button>

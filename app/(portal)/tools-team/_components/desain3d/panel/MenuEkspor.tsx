@@ -2,21 +2,30 @@
 import type React from 'react';
 import { useState } from 'react';
 import {
-  Box, Camera, ClipboardCopy, Download, DraftingCompass, FileImage, FileSpreadsheet, Grid2x2, ListChecks, Map as Denah, PanelLeft, Printer, RectangleHorizontal,
+  Box, Camera, ClipboardCheck, ClipboardCopy, Download, DraftingCompass, FileImage, FileSpreadsheet, Grid2x2, ListChecks, Map as Denah, PanelLeft, Printer, RectangleHorizontal,
 } from 'lucide-react';
 import { GarisMenu, ItemMenu, JudulMenu, Menu, Sakelar } from '../../bersama/MenuBilah';
 import { ModalChecklistBom } from './ModalChecklistBom';
+import { kirimKeAlat } from '../../bersama/antarAlat';
 import type { AlatDesain } from './alat';
 
 type Item = [React.ElementType, string, string, () => unknown];
 
 export function MenuEkspor({ a }: { a: AlatDesain }) {
   const { namaDesain, setPesan } = a.K;
-  const { denahCetak, setDenahCetak, kabelCetak, setKabelCetak, rakCetak, setRakCetak, cetak, draftChecklist, jalankanPng, menuPng, pngLembar, ringkasan, setMenuPng, sibukPng, unduhBomExcel, unduhDxf, unduhEmpatTampak, unduhFoto } = a.ekspor;
+  const { bomSekarang, denahCetak, setDenahCetak, kabelCetak, setKabelCetak, rakCetak, setRakCetak, cetak, draftChecklist, jalankanPng, menuPng, pngLembar, ringkasan, setMenuPng, sibukPng, unduhBomExcel, unduhDxf, unduhEmpatTampak, unduhFoto } = a.ekspor;
   const [checklistBuka, setChecklistBuka] = useState(false);
   const salin = async () => {
     try { await navigator.clipboard.writeText(ringkasan()); setPesan('Ringkasan desain tersalin - tempel di WA / penawaran.'); }
     catch { setPesan('Gagal menyalin - izinkan akses clipboard di peramban.'); }
+  };
+  const keChecklistBarang = () => {
+    setMenuPng(false);
+    const n = kirimKeAlat('cekbarang', {
+      sumber: `BOM Desain 3D${namaDesain ? ` · ${namaDesain}` : ''}`,
+      barang: bomSekarang().filter(b => b.jumlah > 0).map(b => ({ nama: b.item, spek: b.ukuran, qty: b.jumlah, satuan: b.satuan, kategori: b.kategori, ket: b.catatan })),
+    });
+    if (!n) setPesan('BOM masih kosong - tambahkan perangkat ke ruang dulu.');
   };
   const kelompok: { judul: string; ket?: string; item: Item[] }[] = [
     { judul: 'Gambar PNG', ket: 'Label yang sedang tampil ikut tergambar. Resolusi 2× layar.', item: [
@@ -32,6 +41,7 @@ export function MenuEkspor({ a }: { a: AlatDesain }) {
       [DraftingCompass, 'Denah CAD (.dxf)', 'AutoCAD · ukuran mm, per lapis', unduhDxf],
       [FileSpreadsheet, 'BOM Excel (.xlsx)', 'Perangkat, aksesori, isi rack, kabel', unduhBomExcel],
       [ListChecks, 'Jadikan checklist proyek', 'Checklist instalasi di Project Progress', () => setChecklistBuka(true)],
+      [ClipboardCheck, 'Kirim BOM ke Checklist Barang', 'Cek barang datang: qty diterima, SN & foto', keChecklistBarang],
       [ClipboardCopy, 'Salin ringkasan', 'Teks daftar perangkat untuk WA / penawaran', salin],
     ] },
     { judul: 'Model 3D', item: [

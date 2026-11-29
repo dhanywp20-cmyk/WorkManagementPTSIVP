@@ -26,7 +26,7 @@ async function akun(req: NextRequest): Promise<{ db: Db; u: Akun; aturan: Aturan
   if (!u || !bolehPerbandingan(u)) return gagal('Product Comparison hanya untuk akun yang diberi akses AV Solution Tools.', 403);
   const { data: setel } = await db.from('app_settings').select('value').eq('key', KUNCI_ATURAN_PERBANDINGAN).maybeSingle();
   const aturan = rapikanAturan(setel?.value);
-  await db.from(TABEL).delete().lt('created_at', new Date(Date.now() - aturan.simpanHari * 86_400_000).toISOString());
+  await db.from(TABEL).delete().eq('status', 'ditolak').lt('diverifikasi_at', new Date(Date.now() - aturan.simpanHari * 86_400_000).toISOString());
   return { db, u, aturan };
 }
 
@@ -108,5 +108,20 @@ export async function PATCH(req: NextRequest) {
     await beritahu(db, [pengaju as { id: string; phone_number: string | null }], disetujui ? 'Product Comparison disetujui' : 'Product Comparison ditolak',
       disetujui ? `"${r.judul}" sudah diverifikasi ${u.full_name ?? ''} - PDF siap diunduh.` : `"${r.judul}" ditolak ${u.full_name ?? ''}: ${catatan}`, r.id, u.full_name ?? '');
   }
+  return NextResponse.json({ ok: true });
+}
+
+export async function DELETE(req: NextRequest) {
+  const a = await akun(req); if (a instanceof NextResponse) return a;
+  const { db, u, aturan } = a;
+  const id = req.nextUrl.searchParams.get('id') ?? '';
+  if (!POLA_ID.test(id)) return gagal('ID tidak sah.');
+  const { data } = await db.from(TABEL).select('id, status, dibuat_oleh').eq('id', id).maybeSingle();
+  const r = data as { id: string; status: string; dibuat_oleh: string } | null;
+  if (!r) return gagal('Pengajuan tidak ditemukan.', 404);
+  const verifikator = bolehVerifikasi(u, aturan);
+  if (!verifikator && (r.dibuat_oleh !== u.id || r.status === 'disetujui')) return gagal('Comparison yang sudah disetujui hanya bisa dihapus verifikator.', 403);
+  const { error } = await db.from(TABEL).delete().eq('id', r.id);
+  if (error) return gagal('Gagal menghapus.', 500);
   return NextResponse.json({ ok: true });
 }

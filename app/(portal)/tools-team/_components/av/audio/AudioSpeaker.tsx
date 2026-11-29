@@ -2,6 +2,8 @@
 import { useIsi } from '../../bersama/berkas/isian';
 import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/ui';
 import { aksiLembar, lembarAV } from '../lembar';
+import { DenahSpeaker } from '../gambar/DenahSpeaker';
+import { seksiGambar } from '../gambar/ekspor';
 import { speakerPlafon, splMaks, splPadaJarak } from '@/lib/av/hitung';
 import { dayaUntukSPL } from '@/lib/av/audio-jaringan';
 import { angkaDari } from '@/lib/pustaka';
@@ -54,7 +56,7 @@ export function AudioSpeaker() {
         ? lembarAV('Audio · Speaker Plafon',
           [['Ruang', `${f(p)} × ${f(l)} m`], ['Tinggi plafon / telinga', `${f(t)} m / ${f(telinga)} m`], ['Sudut sebaran', `${sudut}° · ${rapat === 'rapat' ? 'merata' : 'tepi-tepi'}`]],
           [['Diameter cakupan', `${f(sp.diameterM)} m`], ['Jarak antar speaker', `${f(sp.jarakM)} m`], ['Jumlah speaker', `${sp.jumlah} (${sp.kolom} × ${sp.baris})`, true]],
-          'Hitungan geometris; sisakan headroom 6-10 dB dari daya amplifier.')
+          'Hitungan geometris; sisakan headroom 6-10 dB dari daya amplifier.', seksiGambar('Denah plafon · cakupan speaker', 'denah-speaker'))
         : lembarAV('Audio · SPL & Jarak',
           [['Sensitivitas', `${sens} dB (1 W / 1 m)`], ['Daya ke speaker', `${daya} W`], ['Jarak pendengar', `${f(jarak)} m`]],
           [['SPL maks @1 m', `${f(maks, 1)} dB`], [`SPL @${f(jarak)} m`, `${f(diJarak, 1)} dB`, true], [`Daya untuk ${target} dB (+${headroom} dB)`, `${f(dayaPerlu, 1)} W`, true]],
@@ -65,6 +67,9 @@ export function AudioSpeaker() {
             <Nilai label="Jarak antar speaker" nilai={f(sp.jarakM)} satuan="m" />
             <Nilai label="Jumlah speaker" nilai={sp.jumlah} ket={`${sp.kolom} × ${sp.baris} titik`} nada="baik" />
           </div>
+        ) : null}
+        {mode === 'plafon' ? (
+          <DenahSpeaker panjangM={p} lebarM={l} kolom={sp.kolom} baris={sp.baris} diameterM={sp.diameterM} />
         ) : (
           <div className="kisi-nilai">
             <Nilai label="SPL maks @1 m" nilai={f(maks, 1)} satuan="dB" />
