@@ -140,12 +140,17 @@ export function useAksiTechNote(k: AksiTechNoteKonteks) {
       return;
     }
 
-    const { data: inserted } = await supabase.from('tech_notes').insert({
+    const { data: inserted, error: galatBuat } = await supabase.from('tech_notes').insert({
       title: uploadForm.title.trim(), description: uploadForm.description.trim(),
       folder_id: uploadForm.folder_id, author_id: currentUser.id, author_name: currentUser.full_name,
       one_drive_link: uploadForm.one_drive_link.trim(), product: uploadForm.product.trim(),
       tags, status:'pending', submitted_at: now, team_type: currentUser.team_type ?? '',
     }).select('id').single();
+    if (galatBuat || !inserted) {
+      setSaving(false);
+      beritahu('error', 'Gagal mengunggah tech note: ' + (galatBuat?.message ?? 'tidak ada data yang tersimpan.'));
+      return;
+    }
     if (inserted && (inserted as { id:string }).id) {
       await supabase.from('tech_note_history').insert({
         tech_note_id: (inserted as { id:string }).id, action:'submitted',
