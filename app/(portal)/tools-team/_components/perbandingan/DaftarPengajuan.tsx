@@ -1,7 +1,9 @@
 'use client';
 import { useState } from 'react';
-import { CheckCircle2, Clock, CopyPlus, Download, Eye, Search, Trash2, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, CopyPlus, Eye, Search, Trash2, XCircle } from 'lucide-react';
 import type { Peran, RingkasPengajuan } from './usePengajuan';
+import type { FormatUnduh } from './ekspor';
+import { TombolUnduh } from './TombolUnduh';
 
 const STATUS = {
   menunggu: { l: 'Menunggu verifikasi', c: 'bg-amber-50 text-amber-800 border-amber-200', I: Clock },
@@ -13,7 +15,7 @@ const tgl = (s: string | null) => (s ? new Date(s).toLocaleString('id-ID', { day
 const kecil = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-60';
 
 export function DaftarPengajuan({ daftar, peran, buka, unduh, dasar, hapus, sibuk }: {
-  daftar: RingkasPengajuan[]; peran: Peran; sibuk: string | null; buka: (r: RingkasPengajuan) => void; unduh: (r: RingkasPengajuan) => void;
+  daftar: RingkasPengajuan[]; peran: Peran; sibuk: string | null; buka: (r: RingkasPengajuan) => void; unduh: (r: RingkasPengajuan, f: FormatUnduh) => void;
   dasar: (r: RingkasPengajuan) => void; hapus: (r: RingkasPengajuan) => void;
 }) {
   const [cari, setCari] = useState('');
@@ -61,12 +63,7 @@ export function DaftarPengajuan({ daftar, peran, buka, unduh, dasar, hapus, sibu
                     <CopyPlus size={13} /> Pakai jadi dasar
                   </button>
                 )}
-                {r.status === 'disetujui' && (
-                  <button type="button" onClick={() => unduh(r)} disabled={sibuk === r.id}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60">
-                    <Download size={13} /> PDF
-                  </button>
-                )}
+                {r.status === 'disetujui' && <TombolUnduh kecil sibuk={sibuk === r.id} pilih={f => unduh(r, f)} />}
                 {bolehHapus && (
                   <button type="button" onClick={() => hapus(r)} disabled={sibuk === r.id} aria-label={r.status === 'menunggu' && !peran.verifikator ? 'Tarik pengajuan' : 'Hapus'}
                     title={r.status === 'menunggu' && !peran.verifikator ? 'Tarik pengajuan' : 'Hapus dari database'}

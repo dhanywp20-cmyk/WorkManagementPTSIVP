@@ -24,6 +24,7 @@
     "next": "^16.4.6",
     "pdfjs-dist": "6.4.299",
     "pdfkit": "0.17.2",
+    "pptxgenjs": "^4.0.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

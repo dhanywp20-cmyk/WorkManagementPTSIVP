@@ -2,17 +2,15 @@
 import { useMemo, useState } from 'react';
 import { ConfirmDialog, type ConfirmState, Toast, useNotif } from '@/components/shared';
 import { Modal } from '@/components/shared/Modal';
+import { GitCompare, Upload } from 'lucide-react';
 import { type EntriPustaka, type JenisPustaka, teksDari } from '@/lib/pustaka';
+import { MAKS_BANDING, MIN_BANDING, tampilBidang, tukarPilihan } from '@/lib/pustaka-banding';
 import { FormEntri } from './FormEntri';
+import { BandingPustaka } from './BandingPustaka';
+import { ImporPustaka } from './ImporPustaka';
 import { hapusEntri, usePustaka } from './usePustaka';
 
-const tampil = (e: EntriPustaka, k: string, jenis: JenisPustaka) => {
-  const b = jenis.bidang.find(x => x.k === k)!;
-  const v = e.data[k];
-  if (v === undefined || v === '') return '—';
-  if (b.tipe === 'pilih') return b.opsi?.find(o => o.v === String(v))?.l ?? String(v);
-  return `${typeof v === 'number' ? v.toLocaleString('id-ID') : v}${b.satuan ? ` ${b.satuan}` : ''}`;
-};
+const tampil = (e: EntriPustaka, k: string, jenis: JenisPustaka) => tampilBidang(e, jenis.bidang.find(x => x.k === k)!);
 
 export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
   const { entri, bolehAtur, memuat, gagal } = usePustaka(jenis.v);
@@ -20,6 +18,9 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
   const [ubah, setUbah] = useState<EntriPustaka | null | 'baru'>(null);
   const [baca, setBaca] = useState<EntriPustaka | null>(null);
   const [konfirmasi, setKonfirmasi] = useState<ConfirmState | null>(null);
+  const [pilih, setPilih] = useState<string[]>([]);
+  const [banding, setBanding] = useState(false);
+  const [impor, setImpor] = useState(false);
   const { notif, notify } = useNotif();
   const kolom = jenis.bidang.filter(b => b.kolom);
   const [milikSaya, setMilikSaya] = useState(false);
@@ -35,6 +36,7 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
     onConfirm: async () => { setKonfirmasi(null); const h = await hapusEntri(e.id, jenis.v); if (h.ok) notify('success', `"${e.nama}" dihapus.`); else notify('error', h.alasan ?? 'Gagal menghapus.'); },
   });
   const artikel = jenis.kelompok === 'artikel';
+  const terpilih = pilih.map(id => entri.find(e => e.id === id)).filter((e): e is EntriPustaka => !!e);
   return (
     <div className="space-y-3">
       <ConfirmDialog state={konfirmasi} onCancel={() => setKonfirmasi(null)} />
@@ -47,6 +49,12 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
             👤 Milik saya
           </button>
         )}
+        {bolehAtur && !artikel && (
+          <button type="button" onClick={() => setImpor(true)} title="Tambah / perbarui banyak entri sekaligus dari file Excel"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            <Upload size={15} /> Impor Excel
+          </button>
+        )}
         {bolehAtur && (
           <button type="button" onClick={() => setUbah('baru')} className="px-3.5 py-2 rounded-xl bg-blue-700 text-white text-sm font-bold hover:bg-blue-800">
             + Tambah {artikel ? 'artikel' : jenis.l.toLowerCase()}
@@ -54,6 +62,19 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
         )}
       </div>
       <Toast notif={notif} />
+      {!artikel && entri.length >= MIN_BANDING && (
+        <div className={`flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[12.5px] ${terpilih.length ? 'border-blue-200 bg-blue-50 text-blue-900' : 'border-slate-200 bg-slate-50 text-slate-600'}`}>
+          <GitCompare size={15} className="shrink-0" />
+          <span className="font-semibold">{terpilih.length ? `${terpilih.length} dipilih (maks ${MAKS_BANDING})` : `Centang ${MIN_BANDING}-${MAKS_BANDING} entri untuk dibandingkan berdampingan.`}</span>
+          {terpilih.length > 0 && (
+            <div className="ml-auto flex gap-1.5">
+              <button type="button" onClick={() => setPilih([])} className="px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-slate-600 hover:bg-white">Batal</button>
+              <button type="button" disabled={terpilih.length < MIN_BANDING} onClick={() => setBanding(true)}
+                className="px-3 py-1.5 rounded-lg bg-blue-700 text-[12px] font-bold text-white hover:bg-blue-800 disabled:opacity-50">Bandingkan</button>
+            </div>
+          )}
+        </div>
+      )}
       {memuat ? <p className="text-sm text-slate-500 py-6 text-center">Memuat…</p>
         : gagal ? <p className="text-sm text-rose-700 py-6 text-center">Pustaka tidak bisa dimuat - kalkulator memakai nilai bawaan.</p>
         : !daftar.length ? <p className="text-sm text-slate-500 py-6 text-center">{cari ? 'Tidak ada yang cocok.' : 'Belum ada isi.'}</p>
@@ -79,13 +100,21 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
             <table className="w-full text-[12.5px]">
               <thead className="bg-slate-50 text-slate-600"><tr>
+                {entri.length >= MIN_BANDING && <th className="w-9 px-3 py-2"><span className="sr-only">Pilih untuk dibandingkan</span></th>}
                 <th className="px-3 py-2 text-left">Nama</th>
                 {kolom.map(b => <th key={b.k} className="px-3 py-2 text-left whitespace-nowrap">{b.l}</th>)}
                 <th className="px-3 py-2 text-left">Diubah</th>
                 {bolehAtur && <th className="px-3 py-2" />}
               </tr></thead>
               <tbody>{daftar.map(e => (
-                <tr key={e.id} className="border-t border-slate-100 align-top">
+                <tr key={e.id} className={`border-t border-slate-100 align-top ${pilih.includes(e.id) ? 'bg-blue-50/60' : ''}`}>
+                  {entri.length >= MIN_BANDING && (
+                    <td className="px-3 py-2">
+                      <input type="checkbox" checked={pilih.includes(e.id)} onChange={() => setPilih(p => tukarPilihan(p, e.id))}
+                        disabled={!pilih.includes(e.id) && pilih.length >= MAKS_BANDING} aria-label={`Pilih ${e.nama} untuk dibandingkan`}
+                        className="mt-0.5 h-4 w-4 rounded border-slate-300 disabled:opacity-40" />
+                    </td>
+                  )}
                   <td className="px-3 py-2 font-semibold text-slate-800">{e.nama}{teksDari(e, 'catatan') && <span className="block text-[11.5px] font-normal text-slate-500">{teksDari(e, 'catatan')}</span>}</td>
                   {kolom.map(b => <td key={b.k} className="px-3 py-2 tabular-nums whitespace-nowrap">{tampil(e, b.k, jenis)}</td>)}
                   <td className="px-3 py-2 text-slate-500 whitespace-nowrap">{e.diubah_oleh_nama ?? '—'}</td>
@@ -102,6 +131,10 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
             </table>
           </div>
         )}
+      {banding && terpilih.length >= MIN_BANDING && (
+        <BandingPustaka jenis={jenis} entri={terpilih} lepas={id => setPilih(p => p.filter(x => x !== id))} onTutup={() => setBanding(false)} />
+      )}
+      {impor && <ImporPustaka jenis={jenis} ada={entri} onTutup={() => setImpor(false)} onSelesai={t => { setImpor(false); notify('success', `Impor selesai: ${t}`); }} />}
       {ubah && <FormEntri jenis={jenis} entri={ubah === 'baru' ? null : ubah} onTutup={() => setUbah(null)} />}
       {baca && (
         <Modal buka onTutup={() => setBaca(null)} ukuran="lg" judul={baca.nama} keterangan={teksDari(baca, 'ringkas')}>
