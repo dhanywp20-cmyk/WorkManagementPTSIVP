@@ -5,6 +5,7 @@ import { aksiLembar, lembarAV } from './lembar';
 import { ANTARMUKA, bandwidthGbps, type Chroma, kebutuhanAntarmuka } from '@/lib/av/hitung';
 
 import { PanelJaringanAV } from './sinyal/PanelJaringanAV';
+import { PanelTransport } from './sinyal/PanelTransport';
 
 const RESOLUSI = [[1280, 720], [1920, 1080], [2560, 1440], [3840, 2160], [4096, 2160], [7680, 4320]];
 
@@ -59,6 +60,7 @@ export function KalkulatorSinyal() {
         <Catatan>Perhitungan memakai timing standar (termasuk blanking). Extender/matrix tertentu memakai kompresi (DSC, VC-2) sehingga bisa membawa format di atas kapasitas murninya - cek spesifikasi perangkat.</Catatan>
       </Kartu>
     </div>
+    <PanelTransport gbps={b.dataGbps} format={`${lebar}×${tinggi} @${hz} Hz ${bit}-bit ${chroma}`} />
     <PanelJaringanAV />
     </div>
   );

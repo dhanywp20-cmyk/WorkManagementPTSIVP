@@ -129,7 +129,10 @@ export function hitungRak(item: ItemRak[], cadanganPersen = 25, ventilasi = true
   return { uPerangkat, uVentilasi, uButuh, rakU: naikKe(UKURAN_RAK_U, uButuh), beratKg, watt, btu: watt * 3.412 };
 }
 
-export function runtimeUPSMenit(bebanW: number, bateraiV: number, bateraiAh: number, jumlahBaterai: number, efisiensi = 0.85, dod = 0.8): number {
-  if (bebanW <= 0) return Infinity;
-  return ((bateraiV * bateraiAh * Math.max(0, jumlahBaterai) * efisiensi * dod) / bebanW) * 60;
+export type Nada = 'baik' | 'awas' | 'buruk';
+
+export function bebanAmplifier(totalTapW: number, ampW: number) {
+  const persen = ampW > 0 ? (Math.max(0, totalTapW) / ampW) * 100 : Infinity;
+  const nada: Nada = persen <= 80 ? 'baik' : persen <= 100 ? 'awas' : 'buruk';
+  return { persen, nada, headroomDb: ampW > 0 && totalTapW > 0 ? 10 * Math.log10(ampW / totalTapW) : Infinity, sisaW: ampW - Math.max(0, totalTapW) };
 }
