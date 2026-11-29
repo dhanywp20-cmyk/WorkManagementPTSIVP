@@ -55,9 +55,9 @@ export function periksaDaftarBerkas(berkas: { nama: string; ukuran: number }[]):
   return null;
 }
 
-export function namaBerkasPdf(produk: { nama: string }[]): string {
+export function namaBerkasPdf(produk: { nama: string }[], ekstensi: 'pdf' | 'png' | 'pptx' = 'pdf'): string {
   const bersih = (s: string) => s.normalize('NFKD').replace(/[^\w.\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'Produk';
-  return `Product-Comparison-${produk.map(p => bersih(p.nama)).join('-vs-')}.pdf`.slice(0, 180);
+  return `${`Product-Comparison-${produk.map(p => bersih(p.nama)).join('-vs-')}`.slice(0, 174)}.${ekstensi}`;
 }
 
 export function normalTeks(s: string): string {

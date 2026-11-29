@@ -3,7 +3,7 @@ import { esc } from '../../bersama/cetak';
 import { f } from '../../bersama/ui';
 import { type DataKoneksi, kodePort, kunci, namaCadangan, namaPort, type PengaturanKoneksi, type Susunan, warnaPort } from './data';
 import { teksCadangan, teksCara } from './teks';
-import { bisaUbin, detailRC, jariLencana, modulPerSel, namaUnitKoneksi, KET_LABEL_SEL, pathSiku, penandaSE, skalaKoneksi, teksSpekRC, titikSiku, ubinModul, ujungPort } from './svgModul';
+import { bisaUbin, detailRC, jariLencana, modulPerSel, namaUnitKoneksi, KET_LABEL_SEL, pathSiku, penandaSE, skalaKoneksi, tengahLangkah, teksSpekRC, titikSiku, ubinModul, ujungPort } from './svgModul';
 import { type LayarKoneksi, type SusunanMulti, susunMulti, teksRentangPort } from './multi';
 
 export interface OpsiSvgKoneksi {
@@ -82,13 +82,12 @@ export function svgKoneksi(d: DataKoneksi, t: Susunan, o: OpsiSvgKoneksi = {}): 
       for (let i = 1; i < siku.length; i++) {
         const [x0, y0] = siku[i - 1], [x1, y1] = siku[i];
         if (Math.abs(x1 - x0) < 0.5) tandaiTegak(x0, Math.min(y0, y1), Math.max(y0, y1));
-        const pj = Math.hypot(x1 - x0, y1 - y0);
-        if (selMin < 12 || pj < panah * 4) continue;
-        const ux = (x1 - x0) / pj, uy = (y1 - y0) / pj, jumlah = Math.max(1, Math.floor(pj / Math.max(selMin * 3, 120)));
-        for (let j = 0; j < jumlah; j++) {
-          const mx = x0 + (x1 - x0) * ((j + 0.5) / jumlah), my = y0 + (y1 - y0) * ((j + 0.5) / jumlah), bx = mx - panah * ux, by = my - panah * uy;
-          seg.push(`${n(mx + panah * ux)},${n(my + panah * uy)} ${n(bx - 0.8 * panah * uy)},${n(by + 0.8 * panah * ux)} ${n(bx + 0.8 * panah * uy)},${n(by - 0.8 * panah * ux)}`);
-        }
+      }
+      for (let i = 1; selMin >= 12 && i < titik.length; i++) {
+        const m = tengahLangkah(titik[i - 1], titik[i]);
+        if (!m || m.l < panah * 3) continue;
+        const bx = m.x - panah * m.ux, by = m.y - panah * m.uy;
+        seg.push(`${n(m.x + panah * m.ux)},${n(m.y + panah * m.uy)} ${n(bx - 0.8 * panah * m.uy)},${n(by + 0.8 * panah * m.ux)} ${n(bx + 0.8 * panah * m.uy)},${n(by - 0.8 * panah * m.ux)}`);
       }
       if (seg.length) atas.push(`<g fill="${warna}" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" paint-order="stroke">${seg.map(p => `<polygon points="${p}"/>`).join('')}</g>`);
     });

@@ -48,6 +48,45 @@ function seksiHtml(s: Seksi): string {
   return `<div class="section"><div class="section-title">${esc(s.judul)}</div>${isi}</div>`;
 }
 
+export const SKALA_GAMBAR = [0.95, 0.9, 0.85, 0.8, 0.75];
+
+export const HITUNG_HALAMAN = 'function (blok, P) { var n = 1, y = 0; for (var i = 0; i < blok.length; i++) { var h = blok[i].h, mb = blok[i].mb; '
+  + 'if (y > 0 && y + h > P + 0.5 && h <= P) { n++; y = 0; } '
+  + 'if (y + h > P + 0.5) { var lebih = y + h - P, tambah = Math.ceil(lebih / P - 1e-6); n += tambah; y = lebih - (tambah - 1) * P; } else y += h; '
+  + 'y = Math.min(P, y + mb); } return n; }';
+
+const skripPas = (lebarMm: number, tinggiMm: number) => `(function () {
+  var hitung = ${HITUNG_HALAMAN}, skala = ${JSON.stringify(SKALA_GAMBAR)}, MM = 96 / 25.4;
+  var hal = document.querySelector('.page'); if (!hal) return;
+  var akar = document.documentElement, badan = document.body.style, gambar = hal.querySelectorAll('.section svg, .section img');
+  function batasi(asli, s) {
+    for (var i = 0; i < gambar.length; i++) gambar[i].style.maxHeight = s < 1 && asli[i] > 40 ? asli[i] * s + 'px' : '';
+  }
+  function halaman(asli, s) {
+    batasi(asli, s);
+    var blok = Array.prototype.map.call(hal.children, function (el) { return { h: el.getBoundingClientRect().height, mb: parseFloat(getComputedStyle(el).marginBottom) || 0 }; });
+    return hitung(blok, ${tinggiMm} * MM);
+  }
+  function pas() {
+    akar.classList.add('ukur'); badan.width = ${lebarMm} * MM + 'px';
+    batasi([], 1);
+    var asli = Array.prototype.map.call(gambar, function (g) { return g.getBoundingClientRect().height; });
+    var awal = halaman(asli, 1), s = 1;
+    if (awal > 1) for (var j = 0; j < skala.length; j++) if (halaman(asli, skala[j]) < awal) { s = skala[j]; break; }
+    batasi(asli, 1);
+    var css = '';
+    for (var k = 0; k < gambar.length; k++) {
+      gambar[k].setAttribute('data-pas', String(k));
+      if (s < 1 && asli[k] > 40) css += '[data-pas="' + k + '"]{max-height:' + (asli[k] * s).toFixed(1) + 'px;object-fit:contain}';
+    }
+    akar.classList.remove('ukur'); badan.width = '';
+    var gaya = document.getElementById('pas-cetak');
+    if (!gaya) { gaya = document.createElement('style'); gaya.id = 'pas-cetak'; document.head.appendChild(gaya); }
+    gaya.textContent = css ? '@media print {' + css + '}' : '';
+  }
+  pas(); window.addEventListener('load', pas);
+})();`;
+
 export function htmlLembar(l: Lembar): string {
   const dicetak = new Date().toLocaleString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const html = `<!DOCTYPE html>
@@ -89,12 +128,14 @@ tr:last-child td { border-bottom: none; }
 .diagram { padding: 14px; text-align: center; }
 .baik { color: #047857; font-weight: 700; } .buruk { color: #b91c1c; font-weight: 700; }
 .catatan { font-size: 10.5px; color: #64748b; line-height: 1.6; margin: 4px 2px 0; }
-.ttd { display: flex; gap: 48px; margin-top: 36px; page-break-inside: avoid; }
+.akhir { break-inside: avoid; page-break-inside: avoid; break-before: avoid; page-break-before: avoid; }
+.ttd { display: flex; gap: 48px; margin-top: 24px; }
 .ttd > div { flex: 0 0 200px; border-top: 1.5px solid #334155; padding-top: 8px; }
 .ttd .l { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .06em; }
 .ttd .n { margin-top: 6px; font-size: 12.5px; font-weight: 800; color: #1e3a8a; min-height: 16px; }
 .footer { margin-top: 18px; padding-top: 10px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; font-size: 10px; color: #94a3b8; }
 @media print { .page { padding: 0; } }
+html.ukur .page { padding: 0; max-width: none; }
 </style></head>
 <body><div class="page">
 <div class="header">
@@ -102,10 +143,12 @@ tr:last-child td { border-bottom: none; }
   <div class="header-right">${[['Dicetak', dicetak], ...l.kepala].filter(([, v]) => v).map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}</div>
 </div>
 ${l.seksi.map(seksiHtml).join('\n')}
+<div class="akhir">
 ${l.catatan ? `<p class="catatan">${esc(l.catatan)}</p>` : ''}
 ${l.tandaTangan?.length ? `<div class="ttd">${l.tandaTangan.map(t => `<div><div class="l">${esc(t.label)}</div><div class="n">${esc(t.nama ?? '')}</div></div>`).join('')}</div>` : ''}
 <div class="footer"><div>${esc(l.kaki ?? 'IndoVisual Professional Tools — AV Solution Tools')}</div><div>Dicetak: ${esc(dicetak)}</div></div>
-</div></body></html>`;
+</div>
+</div><script>${l.mendatar ? skripPas(273, 186) : skripPas(186, 273)}</script></body></html>`;
   return html;
 }
 

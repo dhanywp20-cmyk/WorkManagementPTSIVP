@@ -121,6 +121,17 @@ export function titikSiku(titik: number[][]) {
   });
 }
 
+export function tengahLangkah(a: number[], b: number[]) {
+  const t = titikSiku([a, b]);
+  const ruas = t.slice(1).map((q, i) => ({ p: t[i], q, l: Math.hypot(q[0] - t[i][0], q[1] - t[i][1]) }));
+  let sisa = ruas.reduce((s, r) => s + r.l, 0) / 2;
+  for (const { p, q, l } of ruas) {
+    if (sisa <= l && l > 0) return { x: p[0] + ((q[0] - p[0]) * sisa) / l, y: p[1] + ((q[1] - p[1]) * sisa) / l, ux: (q[0] - p[0]) / l, uy: (q[1] - p[1]) / l, l };
+    sisa -= l;
+  }
+  return null;
+}
+
 export function pathSiku(t: number[][], rr: number) {
   if (t.length < 2) return '';
   const out = [`M${n(t[0][0])},${n(t[0][1])}`];

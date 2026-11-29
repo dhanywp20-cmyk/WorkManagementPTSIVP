@@ -54,7 +54,7 @@ export interface DataKoneksi {
    wUnit: number; hUnit: number; pxX: number; pxY: number;
   satuan: 'modul' | 'cabinet';
   pxPerPort: number;  portIdeal: number;
-   ppkHw: number; namaHw: string | null;
+   ppkHw: number; namaHw: string | null; merekHw?: string;
   refresh: number; bit: number;
 }
 

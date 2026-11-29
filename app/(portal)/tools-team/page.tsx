@@ -92,7 +92,7 @@ function ToolsKerjaInner() {
             const layar = penuh && a.k === aktif && !PUNYA_LAYAR.has(a.k);
             return (
               <section key={a.k} hidden={a.k !== aktif} aria-label={a.judul}
-                className={layar ? 'fixed inset-0 z-[900] overflow-auto bg-slate-100 px-2 sm:px-4 pb-4 print:static print:overflow-visible print:p-0' : undefined}>
+                className={layar ? 'fixed top-0 right-0 bottom-0 left-0 z-[900] overflow-auto bg-slate-100 px-2 sm:px-4 pb-4 print:static print:overflow-visible print:p-0' : undefined}>
                 {layar && (
                   <div className="sticky top-0 z-40 -mx-2 sm:-mx-4 mb-3 flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur print:hidden">
                     <Ikon nama={a.ikon} ukuran={15} />

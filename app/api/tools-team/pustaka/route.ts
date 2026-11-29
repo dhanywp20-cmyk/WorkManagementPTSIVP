@@ -4,6 +4,7 @@ import { getAdminClient } from '@/lib/supabase-admin';
 import { hasFullAccess } from '@/lib/constants';
 import { pimpinanDiDb } from '@/lib/pimpinan';
 import { bolehLihatPustaka, bolehUbahEntri, KODE_JENIS, periksaEntri } from '@/lib/pustaka';
+import { MAKS_IMPOR } from '@/lib/pustaka-impor';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -60,9 +61,11 @@ export async function POST(req: NextRequest) {
   if (!hak.atur) return gagal('Hanya Admin yang boleh mengubah Pustaka.', 403);
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return gagal('Body tidak sah.'); }
+  const oleh = jaga.user.full_name ?? jaga.user.username ?? null;
+  if (b.impor) return impor(db, b.impor, { id: jaga.user.id, admin: hak.admin, oleh });
   const cek = periksaEntri(b.jenis, b.nama, b.data);
   if (!cek.ok) return gagal(cek.alasan);
-  const isi = { jenis: cek.jenis, nama: cek.nama, data: cek.data, diubah_oleh_nama: jaga.user.full_name ?? jaga.user.username ?? null, updated_at: new Date().toISOString() };
+  const isi = { jenis: cek.jenis, nama: cek.nama, data: cek.data, diubah_oleh_nama: oleh, updated_at: new Date().toISOString() };
 
   if (typeof b.id === 'string' && b.id) {
     if (!POLA_ID.test(b.id)) return gagal('ID tidak sah.');
@@ -78,6 +81,37 @@ export async function POST(req: NextRequest) {
   const { data, error } = await db.from(TABEL).insert({ ...isi, dibuat_oleh: jaga.user.id }).select('id, jenis, nama, data, diubah_oleh_nama, updated_at').single();
   if (error) return gagal(error.message, 500);
   return NextResponse.json({ ok: true, entri: { ...data, bolehUbah: true } });
+}
+
+async function impor(db: Db, masuk: unknown, akun: { id: string; admin: boolean; oleh: string | null }) {
+  const m = (masuk && typeof masuk === 'object' ? masuk : {}) as { jenis?: unknown; entri?: unknown };
+  if (!Array.isArray(m.entri) || !m.entri.length) return gagal('Tidak ada baris untuk diimpor.');
+  if (m.entri.length > MAKS_IMPOR) return gagal(`Maksimal ${MAKS_IMPOR} baris sekali impor.`);
+  type Isi = { jenis: string; nama: string; data: Record<string, string | number>; diubah_oleh_nama: string | null; updated_at: string };
+  const sekarang = new Date().toISOString(), baru: (Isi & { dibuat_oleh: string })[] = [], ubah: { id: string; isi: Isi }[] = [];
+  for (const [i, x] of (m.entri as Record<string, unknown>[]).entries()) {
+    const cek = periksaEntri(m.jenis, x?.nama, x?.data);
+    if (!cek.ok) return gagal(`Baris ${i + 1}: ${cek.alasan}`);
+    const isi = { jenis: cek.jenis, nama: cek.nama, data: cek.data, diubah_oleh_nama: akun.oleh, updated_at: sekarang };
+    if (typeof x.id === 'string' && x.id) { if (!POLA_ID.test(x.id)) return gagal(`Baris ${i + 1}: ID tidak sah.`); ubah.push({ id: x.id, isi }); } else baru.push({ ...isi, dibuat_oleh: akun.id });
+  }
+  if (ubah.length) {
+    const { data } = await db.from(TABEL).select('id, jenis, dibuat_oleh').in('id', ubah.map(u => u.id));
+    const ada = new Map(((data ?? []) as { id: string; jenis: string; dibuat_oleh: string | null }[]).map(r => [r.id, r]));
+    const tolak = ubah.find(u => { const r = ada.get(u.id); return !r || r.jenis !== u.isi.jenis || !bolehUbahEntri(akun, r.dibuat_oleh); });
+    if (tolak) return gagal(`"${tolak.isi.nama}" tidak ditemukan atau dibuat orang lain - muat ulang lalu impor lagi.`, 403);
+  }
+  if (baru.length) {
+    const { count } = await db.from(TABEL).select('id', { count: 'exact', head: true });
+    if ((count ?? 0) + baru.length > MAKS_ENTRI) return gagal(`Pustaka akan melebihi ${MAKS_ENTRI} entri - sisa kuota ${Math.max(0, MAKS_ENTRI - (count ?? 0))}.`);
+    const { error } = await db.from(TABEL).insert(baru);
+    if (error) return gagal(error.message, 500);
+  }
+  for (const u of ubah) {
+    const { error } = await db.from(TABEL).update(u.isi).eq('id', u.id);
+    if (error) return gagal(error.message, 500);
+  }
+  return NextResponse.json({ ok: true, baru: baru.length, diperbarui: ubah.length });
 }
 
 export async function DELETE(req: NextRequest) {

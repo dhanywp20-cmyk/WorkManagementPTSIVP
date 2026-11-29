@@ -82,7 +82,8 @@ export function gambarSinar(m: Mesin, k: KeadaanSinar, labelP: (teks: string, po
   const dataBlend: DataBlend[] = [];
   const sumberCahaya: SumberCahaya[] = [];
   const bidangGambar: { p: Benda; isi: boolean; L: Lensa; pos: number[]; uv: number[]; warnaTitik: number[]; opasitas: number; warna: T.Color; tepi: T.Color; lebar: number; tinggi: number; permukaan: string | null; teks: { info: string[]; lux: (number | null)[]; pos: number[]; uv: number[] } | null; normal: T.Vector3 | null; pusat: T.Vector3 | null }[] = [];
-  const bendaTersinari = new Set<string>();
+  const bendaTersinari = new Set<string>(), ujiHalang = new Map<string, (u: number, v: number) => boolean>();
+  const kunciHalang = JSON.stringify([ruang, benda], (_k, v: unknown) => (typeof v === 'string' && v.length > 200 ? v.length : v));
   daftarProj.forEach((p, idx) => {
     const sn = sinarProyektor(p, benda, ruang);
     const kj = koreksiJarakDari(p);
@@ -93,6 +94,7 @@ export function gambarSinar(m: Mesin, k: KeadaanSinar, labelP: (teks: string, po
     const D = new THREE.Vector3(...Lp.D), kanan = new THREE.Vector3(...Lp.kanan), atas = new THREE.Vector3(...Lp.atas), { w1, h1, gH, gV } = Lp;
     const arah = new THREE.Vector3();
     const arahUV = (u: number, v: number) => arah.copy(D).addScaledVector(kanan, (u + gH) * w1).addScaledVector(atas, (v + gV) * h1).normalize();
+    ujiHalang.set(p.id, (u, v) => { const h = tembakIni(O, arahUV(u, v)); return !!h && diBenda(idDari(h.mesh)); });
     const ingat = new Map<number, Kena | null>();
     const tembakUV = (u: number, v: number) => {
       const k = Math.round(u * 1e7) * 1e8 + Math.round(v * 1e7);
@@ -360,7 +362,7 @@ export function gambarSinar(m: Mesin, k: KeadaanSinar, labelP: (teks: string, po
       const kp = kontrasProyektor(bg.p, benda, ruang, 15);
       lampu.push({ p: bg.p, L: bg.L, normal: bg.normal, pusat: bg.pusat, lebar: bg.lebar, tinggi: bg.tinggi, luxAmbien: kp.cahaya.total, luxGambar: kp.luxGambar, silau: kp.silau.rasio,
         konten: kt.sumber, kunciKonten: kt.kunci, mati: kt.mati, blend: { kiri, kanan, atas, bawah }, mask: bg.p.maskBidang ? maskDari() : null,
-        penghalang: jumlahDalamSinar(bg.p, benda) });
+        penghalang: jumlahDalamSinar(bg.p, benda), halang: ujiHalang.has(bg.p.id) ? { kunci: kunciHalang, uji: ujiHalang.get(bg.p.id)! } : null });
     }
     if (!bg.pos.length) continue;
     if (!nyata) {

@@ -1,5 +1,5 @@
 import { SENDING_CARD, VIDEO_PROCESSOR } from '../lib/av/hitung-led';
-import { jumlahLanPanel, lanPerKartu, panelUmum, panelUntuk, PANEL_CONTROLLER, svgPanelController, type TandaPort } from '../lib/av/panel-controller';
+import { jumlahLanPanel, lanPerKartu, merekController, panelUmum, panelUntuk, PANEL_CONTROLLER, svgPanelController, type TandaPort } from '../lib/av/panel-controller';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, ok: boolean, c = '') => {
@@ -44,6 +44,19 @@ for (const [seri, kartu] of [['H2', 2], ['H5', 3], ['H9', 5]] as const) {
     const y = (l: string) => Number(svg.match(new RegExp(`y="([\\d.]+)"[^>]*>${l}</text>`))?.[1]);
     cek(`${m}: port satu kartu sebaris, kartu berikutnya di bawah`, y('PA') === y('PB') && y('PC') > y('PB'));
   }
+}
+
+console.log('\n5. Merek controller mengikuti pilihan, tidak selalu NovaStar');
+cek('DS-DT60P-02HDI12NO/U (Pustaka, tanpa merek) = Hikvision', merekController('DS-DT60P-02HDI12NO/U') === 'Hikvision');
+cek('merek yang diisi dipakai', merekController('X100 Pro', 'Colorlight') === 'Colorlight');
+cek('merek dari keterangan', merekController('V1260', undefined, 'data distributor, tidak ada di novastar.tech') === 'NovaStar');
+cek('controller resmi: merek dari katalog panel', merekController('DS-DT20C-01HI04NO') === 'Hikvision' && merekController('MCTRL700') === 'NovaStar');
+cek('merek tidak dikenal: kosong, bukan NovaStar', merekController('Model baru') === '');
+{
+  const svg = svgPanelController(panelUmum('DS-DT60P-02HDI12NO/U', 12, merekController('DS-DT60P-02HDI12NO/U')), 'DS-DT60P-02HDI12NO/U', new Map());
+  cek('panel umum Hikvision: tertulis Hikvision, tanpa NovaStar & tanpa ukuran rak tebakan', svg.includes('Tampak belakang · Hikvision<') && !/novastar/i.test(svg) && !svg.includes('2U'));
+  const polos = svgPanelController(panelUmum('Model baru', 4), 'Model baru', new Map());
+  cek('panel umum merek tak dikenal: hanya "Tampak belakang"', polos.includes('>Tampak belakang<') && !/novastar/i.test(polos));
 }
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);

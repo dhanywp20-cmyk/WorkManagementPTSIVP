@@ -5,6 +5,7 @@ import { daftarRuang, ikutUtama, jepitProyektor, magnet, ruangDari, tampilDi, to
 import type * as T from 'three';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import { kenaPermukaan } from './kena';
+import { buangAdegan, lingkunganSimetris } from './lingkungan';
 import type { Mesin } from './tipe';
 import { batasDunia, terbangKe } from './kamera';
 import { hindariTumpuk } from './label';
@@ -53,7 +54,9 @@ export function useMesin(K: KeadaanDesain) {
 
         const scene = new THREE.Scene();
         const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        const ruangPantul = new RoomEnvironment(), pantul = lingkunganSimetris(THREE, ruangPantul);
+        scene.environment = pmrem.fromScene(pantul, 0.04).texture;
+        buangAdegan(pantul); ruangPantul.dispose();
         const matahari = new THREE.DirectionalLight(0xffffff, 1.6);
         matahari.position.set(6, 10, 8);
         matahari.target.position.set(6, 0, 3);

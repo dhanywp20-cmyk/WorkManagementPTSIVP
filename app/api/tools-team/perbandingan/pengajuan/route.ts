@@ -5,6 +5,7 @@ import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { getAdminClient } from '@/lib/supabase-admin';
 import { sendWA } from '@/lib/wa/inti';
 import { bolehPerbandingan, jumlahCek, periksaKartu } from '@/lib/perbandingan/inti';
+import { MAKS_PUSTAKA, ringkasPustaka } from '@/lib/perbandingan/pustaka';
 import { type AturanPerbandingan, bolehLangsungUnduh, bolehVerifikasi, KUNCI_ATURAN_PERBANDINGAN, rapikanAturan } from '@/lib/perbandingan/aturan';
 
 export const runtime = 'nodejs';
@@ -47,9 +48,15 @@ export async function GET(req: NextRequest) {
   if (id) {
     if (!POLA_ID.test(id)) return gagal('ID tidak sah.');
     const { data } = await db.from(TABEL).select('*').eq('id', id).maybeSingle();
-    const r = data as { dibuat_oleh: string } | null;
-    if (!r || (!verifikator && r.dibuat_oleh !== u.id)) return gagal('Pengajuan tidak ditemukan.', 404);
+    const r = data as { dibuat_oleh: string; status: string } | null;
+    if (!r || (!verifikator && r.dibuat_oleh !== u.id && r.status !== 'disetujui')) return gagal('Pengajuan tidak ditemukan.', 404);
     return NextResponse.json({ ok: true, peran, pengajuan: r });
+  }
+  if (req.nextUrl.searchParams.get('pustaka') === '1') {
+    const { data } = await db.from(TABEL)
+      .select('id, judul, dibuat_nama, diverifikasi_nama, diverifikasi_at, created_at, kategori:data->>kategori, bahasa:data->>bahasa, produk:data->produk')
+      .eq('status', 'disetujui').order('diverifikasi_at', { ascending: false }).limit(MAKS_PUSTAKA);
+    return NextResponse.json({ ok: true, peran, daftar: ((data ?? []) as unknown as Record<string, unknown>[]).map(ringkasPustaka) });
   }
   let q = db.from(TABEL).select('id, judul, status, dibuat_oleh, dibuat_nama, catatan_verifikator, diverifikasi_nama, diverifikasi_at, created_at').order('created_at', { ascending: false }).limit(100);
   if (!verifikator) q = q.eq('dibuat_oleh', u.id);

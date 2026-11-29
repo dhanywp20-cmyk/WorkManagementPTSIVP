@@ -5,9 +5,15 @@ import { type DataDaya, susunDaya } from './daya/data';
 import { type DataKoneksi } from './koneksi/data';
 import { bomLED, brandModul, cabinetUntukUkuran, daftarBrand, type Hardware, hitungLED, kapasitasHardware, saranHardware, totalPenawaran } from '@/lib/av/hitung';
 import { BULAT } from './data';
+import { merekController } from '@/lib/av/panel-controller';
 import { beratUmum, dayaUmum, susunanLayar, unitLED } from './layar';
 import { type LayarKoneksi, susunMulti } from './koneksi/multi';
 import type { useIsianLED } from './useIsianLED';
+
+const merekHardware = (nama: string | null, daftar: Hardware[]) => {
+  const hw = daftar.find(x => x.nama === nama);
+  return merekController(nama, hw?.merek, hw?.ket);
+};
 
 type IsianLED = ReturnType<typeof useIsianLED>['isian'];
 type DataRefLED = ReturnType<typeof useReferensiLED>['data'];
@@ -73,8 +79,8 @@ export function useTurunanLED(isian: IsianLED, data: DataRefLED) {
   const namaHw = hwKoneksi?.nama ?? null;
   const dataKoneksi: DataKoneksi = useMemo(() => ({
     kolom, baris, wUnit: u.w, hUnit: u.h, pxX: px.x, pxY: px.y, satuan: namaUnit, pxPerPort: h.pxPerPort, portIdeal: h.portLAN,
-    ppkHw, namaHw, refresh, bit,
-  }), [kolom, baris, u.w, u.h, px.x, px.y, namaUnit, h.pxPerPort, h.portLAN, ppkHw, namaHw, refresh, bit]);
+    ppkHw, namaHw, merekHw: merekHardware(namaHw, [...daftarVP, ...daftarKartu]), refresh, bit,
+  }), [kolom, baris, u.w, u.h, px.x, px.y, namaUnit, h.pxPerPort, h.portLAN, ppkHw, namaHw, daftarVP, daftarKartu, refresh, bit]);
   const dataDaya: DataDaya = useMemo(() => ({
     kolom, baris, wUnit: u.w, hUnit: u.h, satuan: namaUnit, wattUnit: dayaUnitEf, tegangan, faktorDaya,
   }), [kolom, baris, u.w, u.h, namaUnit, dayaUnitEf, tegangan, faktorDaya]);
