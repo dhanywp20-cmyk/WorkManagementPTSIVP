@@ -1,4 +1,4 @@
-import { LABEL_PENDEK, PRIORITAS_MENU, TOMBOL_TERLIHAT, urutNav } from '../app/(portal)/dashboard/_components/nav-bawah';
+import { LABEL_PENDEK, MENU_TETAP, PRIORITAS_MENU, TOMBOL_TERLIHAT, bagiNav, jumlahLencana, urutNav } from '../app/(portal)/dashboard/_components/nav-bawah';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, catatan = '') {
@@ -13,7 +13,13 @@ const sidebar = ['kpi-team', 'learning-center', 'summary-project', 'reminder-sch
 const u = urutNav(sidebar);
 cek('semua menu tetap ada (tidak ada yang hilang)', u.length === sidebar.length && new Set(u.map(x => x.key)).size === sidebar.length);
 cek('menu harian di depan: Schedule, Ticketing, Progress', k(u.slice(0, 3)) === 'reminder-schedule,ticket-troubleshooting,project-progress', k(u));
-cek('4 menu pertama + Dashboard = 5 tombol layar pertama', TOMBOL_TERLIHAT === 5);
+cek('Beranda + 2 menu tetap + Menu + Akun = 5 tombol', TOMBOL_TERLIHAT === 1 + MENU_TETAP + 2);
+const b = bagiNav(sidebar);
+cek('tombol tetap: Schedule & Ticketing', k(b.tetap) === 'reminder-schedule,ticket-troubleshooting', k(b.tetap));
+cek('lembar Semua menu memuat semua menu', b.semua.length === sidebar.length);
+cek('akun 1 menu: hanya 1 tombol tetap', bagiNav([{ key: 'tech-note' }]).tetap.length === 1);
+cek('akun tanpa menu: tidak ada tombol tetap', bagiNav([]).tetap.length === 0);
+cek('lencana dijumlah, nilai 0/negatif diabaikan', jumlahLencana([{ badge: 3 }, { badge: 0 }, {}, { badge: -2 }, { badge: 4 }]) === 7);
 cek('urutan mengikuti prioritas', k(u) === PRIORITAS_MENU.filter(p => sidebar.some(s => s.key === p)).join(','), k(u));
 
 const terbatas = urutNav([{ key: 'tech-note' }, { key: 'request-design-project' }, { key: 'form-bast' }]);

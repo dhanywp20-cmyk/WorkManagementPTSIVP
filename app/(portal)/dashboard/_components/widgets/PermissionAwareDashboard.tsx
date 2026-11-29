@@ -13,6 +13,8 @@ import PanelAgenda, { type RingkasAgenda } from '../workcenter/PanelAgenda';
 import { IsiBeranda } from '../beranda/IsiBeranda';
 import { useDasborWidget } from '../beranda/useDasborWidget';
 import { useSkalaMuat } from '../beranda/useSkalaMuat';
+import { KepalaSuperApp } from '../beranda/KepalaSuperApp';
+import type { MenuNav } from '../nav-bawah';
 
 const SIZE_SPAN: Record<string, string> = {
   lg: 'sm:col-span-2 lg:col-span-2',
@@ -53,11 +55,12 @@ function TabHalaman({ tab, aktif, onPilih }: {
   );
 }
 
-export default function PermissionAwareDashboard({ currentUser, openMenu, openUrl, onHubungkanTelegram }: {
+export default function PermissionAwareDashboard({ currentUser, openMenu, openUrl, onHubungkanTelegram, menuCepat }: {
   currentUser: User;
   openMenu: (key: string) => void;
   openUrl: (url: string, title: string) => void;
   onHubungkanTelegram?: () => void;
+  menuCepat?: MenuNav[];
 }) {
   const [ajakTelegram, setAjakTelegram] = useState(false);
   const [tutupAjakan, setTutupAjakan] = useState(false);
@@ -98,6 +101,8 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const widgetUtama = visible.filter(w => w.size === 'full' && !['work-queue', 'team-monitoring', 'analytics'].includes(w.id));
   const widgetKisi = visible.filter(w => w.size !== 'full');
 
+  const superApp = !!menuCepat;
+  const judulSapaan = firstName ? `${sapaan}, ${firstName}` : sapaan;
   const skala = useSkalaMuat(!adaAnalytics, akarRef, kepalaRef, wadahRef);
 
   const panel = adaAgenda && !widgetDasbor.sembunyi.includes('agenda')
@@ -107,11 +112,15 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   return (
     <div ref={akarRef} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'}`}
       style={widgetDasbor.latarRedup ? { background: 'rgba(241,245,249,0.9)' } : undefined}>
-      <header ref={kepalaRef} className="dasbor-kepala sticky top-0 z-40"
+      {menuCepat && (
+        <KepalaSuperApp judul={judulSapaan} tanggal={today} menu={menuCepat}
+          adaAgenda={!!panel} ringkas={ringkasAgenda} />
+      )}
+      <header ref={kepalaRef} className={`dasbor-kepala sticky top-0 z-40 ${superApp && !adaAnalytics ? 'hidden md:block' : ''}`}
         style={{ background: 'rgba(255,255,255,0.96)', borderBottom: '1px solid #e2e8f0', backdropFilter: 'blur(16px)' }}>
         <div className="mx-auto px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-3 flex-wrap">
-          <div className="min-w-0">
-            <h1 className="judul-sapaan text-base md:text-xl md:leading-7 font-extrabold tracking-tight leading-tight text-slate-900">{firstName ? `${sapaan}, ${firstName}` : sapaan}</h1>
+          <div className={`min-w-0 ${superApp ? 'hidden md:block' : ''}`}>
+            <h1 className="judul-sapaan text-base md:text-xl md:leading-7 font-extrabold tracking-tight leading-tight text-slate-900">{judulSapaan}</h1>
             <p className="text-[11px] md:text-xs text-slate-500 font-medium mt-0.5">{today}</p>
           </div>
           {adaAnalytics && (
@@ -162,7 +171,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
         ) : (
           <>
             {ringkasAgenda && (
-              <p className="flex items-center gap-2 mb-3 text-[13px] font-semibold text-slate-700 bb-naik">
+              <p className={`${superApp ? 'hidden md:flex' : 'flex'} items-center gap-2 mb-3 text-[13px] font-semibold text-slate-700 bb-naik`}>
                 <span aria-hidden="true" className="w-2 h-2 rounded-full shrink-0" style={{ background: ringkasAgenda.aksi ? '#dc2626' : '#16a34a' }} />
                 {ringkasAgenda.aksi ? `${ringkasAgenda.aksi} hal perlu tindakan Anda` : 'Tidak ada yang mendesak'}
                 {ringkasAgenda.hari > 0 && ` · ${ringkasAgenda.hari} agenda hari ini`}

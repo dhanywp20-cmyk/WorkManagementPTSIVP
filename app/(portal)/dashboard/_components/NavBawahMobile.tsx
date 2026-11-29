@@ -1,7 +1,9 @@
 'use client';
-import { cloneElement, isValidElement, useEffect, useRef, type CSSProperties, type ReactElement, type ReactNode } from 'react';
-import { TOMBOL_TERLIHAT, urutNav, type MenuNav } from './nav-bawah';
+import { useEffect, useState, type ReactNode } from 'react';
+import { BUKA_MENU_MOBILE, bagiNav, jumlahLencana, type MenuNav } from './nav-bawah';
 import { IkonGaya, useGaya } from '@/components/shared/Tema';
+import { IkonNav, UbinMenu } from './ubin-menu';
+import { LembarMobile } from './LembarMobile';
 
 const IKON_DASHBOARD = (
   <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -9,7 +11,18 @@ const IKON_DASHBOARD = (
     <rect x="13.5" y="11.5" width="7" height="9" rx="1.5" strokeWidth={1.8} /><rect x="3.5" y="15.5" width="7" height="5" rx="1.5" strokeWidth={1.8} />
   </svg>
 );
+const IKON_MENU = (
+  <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" strokeWidth={1.8} /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" strokeWidth={1.8} />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" strokeWidth={1.8} /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" strokeWidth={1.8} />
+  </svg>
+);
 export const IKON_AKUN = {
+  profil: (
+    <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" strokeWidth={1.8} /><path strokeLinecap="round" strokeWidth={1.8} d="M4 21a8 8 0 0116 0" />
+    </svg>
+  ),
   admin: (
     <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M10.3 4.3c.4-1.7 3-1.7 3.4 0a1.7 1.7 0 002.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 001 2.6c1.8.4 1.8 3 0 3.4a1.7 1.7 0 00-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 00-2.6 1c-.4 1.8-3 1.8-3.4 0a1.7 1.7 0 00-2.6-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 00-1-2.6c-1.8-.4-1.8-3 0-3.4a1.7 1.7 0 001-2.6c-.9-1.6.9-3.3 2.4-2.4a1.7 1.7 0 002.6-1.1z" />
@@ -23,66 +36,95 @@ export const IKON_AKUN = {
   ),
 };
 
-function IkonNav({ ikon, ukuran }: { ikon: ReactNode; ukuran: number }) {
-  if (isValidElement(ikon) && ikon.type === 'svg') {
-    return cloneElement(ikon as ReactElement<{ className?: string; style?: CSSProperties }>, { className: '', style: { width: ukuran, height: ukuran } });
-  }
-  return <span className="leading-none" style={{ fontSize: ukuran - 2 }}>{ikon}</span>;
-}
+type Lembar = 'menu' | 'akun' | null;
 
 export function NavBawahMobile({ beranda, menu, akun, aksen = '#b45309' }: {
   beranda: Omit<MenuNav, 'ikon'> & { ikon?: ReactNode };
-   menu: MenuNav[];
-   akun: MenuNav[];
+  menu: MenuNav[];
+  akun: MenuNav[];
   aksen?: string;
 }) {
-  const jalur = useRef<HTMLDivElement>(null);
   const [matte, tukarGaya] = useGaya();
+  const [lembar, setLembar] = useState<Lembar>(null);
+  useEffect(() => {
+    const buka = () => setLembar('menu');
+    window.addEventListener(BUKA_MENU_MOBILE, buka);
+    return () => window.removeEventListener(BUKA_MENU_MOBILE, buka);
+  }, []);
+
+  const { tetap, semua } = bagiNav(menu);
+  const lain = semua.filter(m => !tetap.includes(m));
   const tema: MenuNav = { key: '__tema', label: matte ? 'Tampilan Matte - ketuk untuk Glass' : 'Tampilan Glass - ketuk untuk Matte', pendek: matte ? 'Matte' : 'Glass', ikon: IkonGaya({ matte }), onPilih: tukarGaya };
   const iKeluar = akun.findIndex(a => a.key === '__keluar');
-  const akunTema = iKeluar < 0 ? [...akun, tema] : [...akun.slice(0, iKeluar), tema, ...akun.slice(iKeluar)];
-  const daftar: MenuNav[] = [{ ...beranda, ikon: beranda.ikon ?? IKON_DASHBOARD }, ...urutNav(menu), ...akunTema];
-  const kunciAktif = daftar.find(m => m.aktif)?.key;
+  const isiAkun = iKeluar < 0 ? [...akun, tema] : [...akun.slice(0, iKeluar), tema, ...akun.slice(iKeluar)];
+  const pilih = (m: MenuNav) => { setLembar(null); m.onPilih(); };
 
-  useEffect(() => {
-    const bar = jalur.current, el = bar?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!bar || !el) return;
-    bar.scrollTo({ left: Math.max(0, el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2), behavior: 'smooth' });
-  }, [kunciAktif]);
+  const tombol: MenuNav[] = [
+    { ...beranda, pendek: 'Beranda', ikon: beranda.ikon ?? IKON_DASHBOARD },
+    ...tetap,
+    { key: '__menu', label: 'Semua menu', pendek: 'Menu', ikon: IKON_MENU, aktif: lain.some(m => m.aktif), badge: jumlahLencana(lain), onPilih: () => setLembar('menu') },
+    { key: '__akun', label: 'Akun', pendek: 'Akun', ikon: IKON_AKUN.profil, badge: jumlahLencana(akun), onPilih: () => setLembar('akun') },
+  ];
+  const aktifKah = (m: MenuNav) => (lembar ? m.key === `__${lembar}` : !!m.aktif);
 
   return (
-    <nav aria-label="Menu utama" className="nav-bawah-3d md:hidden shrink-0 relative"
-      style={{
-        background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(18px) saturate(170%)', WebkitBackdropFilter: 'blur(18px) saturate(170%)',
-        borderTop: '1px solid rgba(15,23,42,0.08)', boxShadow: '0 -4px 18px rgba(15,23,42,0.06)',
-        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-      }}>
-      <div ref={jalur} className="relative flex overflow-x-auto snap-x snap-mandatory"
-        style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
-        {daftar.map(m => {
-          const warna = m.bahaya ? '#dc2626' : m.aktif ? aksen : '#64748b';
-          return (
-            <button key={m.key} type="button" onClick={m.onPilih} aria-current={m.aktif ? 'page' : undefined}
-              className="relative snap-start shrink-0 flex flex-col items-center justify-center gap-1 pt-2 pb-1.5 active:scale-95 transition-transform"
-              style={{ width: `${100 / TOMBOL_TERLIHAT}%`, minWidth: 64, color: warna }}>
-              {m.aktif && <span aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-b-full" style={{ background: aksen }} />}
-              <span className="relative">
-                <IkonNav ikon={m.ikon} ukuran={24} />
-                {!!m.badge && m.badge > 0 && (
-                  <span className="absolute -top-1.5 left-1/2 ml-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-red-500 text-white text-[11px] font-black flex items-center justify-center ring-2 ring-white">
-                    {m.badge > 99 ? '99+' : m.badge}
-                  </span>
-                )}
-              </span>
-              <span className={`w-full px-0.5 truncate text-center text-[11px] leading-tight ${m.aktif ? 'font-bold' : 'font-semibold'}`}>{m.pendek ?? m.label}</span>
-            </button>
-          );
-        })}
-      </div>
-      {daftar.length > TOMBOL_TERLIHAT && (
-        <div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 bottom-0 w-6"
-          style={{ background: 'linear-gradient(270deg, rgba(255,255,255,0.95), rgba(255,255,255,0))' }} />
+    <>
+      <nav aria-label="Menu utama" className="nav-bawah-3d md:hidden shrink-0 relative"
+        style={{
+          background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(18px) saturate(170%)', WebkitBackdropFilter: 'blur(18px) saturate(170%)',
+          borderTop: '1px solid rgba(15,23,42,0.08)', boxShadow: '0 -4px 18px rgba(15,23,42,0.06)',
+          paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        }}>
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${tombol.length}, minmax(0, 1fr))` }}>
+          {tombol.map(m => {
+            const aktif = aktifKah(m);
+            return (
+              <button key={m.key} type="button" onClick={m.onPilih} aria-current={aktif ? 'page' : undefined}
+                aria-label={m.badge ? `${m.label}, ${m.badge} baru` : m.label}
+                aria-haspopup={m.key === '__menu' || m.key === '__akun' ? 'dialog' : undefined}
+                className="relative flex flex-col items-center justify-center gap-1 pt-2 pb-1.5 min-h-[56px] active:scale-95 transition-transform"
+                style={{ color: aktif ? aksen : '#475569' }}>
+                {aktif && <span aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-b-full" style={{ background: aksen }} />}
+                <span className="relative">
+                  <IkonNav ikon={m.ikon} ukuran={24} />
+                  {!!m.badge && m.badge > 0 && (
+                    <span className="absolute -top-1.5 left-1/2 ml-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[11px] font-black flex items-center justify-center ring-2 ring-white">
+                      {m.badge > 99 ? '99+' : m.badge}
+                    </span>
+                  )}
+                </span>
+                <span className={`w-full px-0.5 truncate text-center text-[11px] leading-tight ${aktif ? 'font-bold' : 'font-semibold'}`}>{m.pendek ?? m.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {lembar === 'menu' && (
+        <LembarMobile judul="Semua menu" onTutup={() => setLembar(null)}>
+          <div className="grid grid-cols-4 gap-x-2 gap-y-4">
+            {semua.map(m => <UbinMenu key={m.key} m={m} onPilih={() => pilih(m)} />)}
+          </div>
+        </LembarMobile>
       )}
-    </nav>
+
+      {lembar === 'akun' && (
+        <LembarMobile judul="Akun" onTutup={() => setLembar(null)}>
+          <div className="flex flex-col">
+            {isiAkun.map(m => (
+              <button key={m.key} type="button" onClick={() => pilih(m)}
+                className="flex items-center gap-4 min-h-[52px] px-1 rounded-xl text-left active:bg-slate-100"
+                style={{ color: m.bahaya ? '#b91c1c' : '#1e293b' }}>
+                <IkonNav ikon={m.ikon} ukuran={22} />
+                <span className={`flex-1 text-[15px] ${m.bahaya ? 'font-bold' : 'font-medium'}`}>{m.label}</span>
+                {!!m.badge && m.badge > 0 && (
+                  <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-red-600 text-white text-[11px] font-black flex items-center justify-center">{m.badge}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        </LembarMobile>
+      )}
+    </>
   );
 }

@@ -8,7 +8,7 @@ import GlobalSearch from '../dashboard/_components/GlobalSearch';
 import PermissionAwareDashboard from '../dashboard/_components/widgets/PermissionAwareDashboard';
 import OnboardingTour from '../dashboard/_components/OnboardingTour';
 import { NavBawahMobile, IKON_AKUN } from '../dashboard/_components/NavBawahMobile';
-import { LABEL_PENDEK } from '../dashboard/_components/nav-bawah';
+import { LABEL_PENDEK, type MenuNav } from '../dashboard/_components/nav-bawah';
 import { AsistenPlatform } from '../dashboard/_components/AsistenPlatform';
 import { LayarMasuk } from './LayarMasuk';
 import { SidebarPortal } from './SidebarPortal';
@@ -145,21 +145,23 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   );
 
   const bukaDashboard = () => { setShowSidebar(true); pindahKe('/dashboard'); };
+  const menuMobile: MenuNav[] = visibleMenuItems.filter(m => m.items.length).map(menu => {
+    const it = menu.items[0];
+    return {
+      key: menu.key, label: menu.title, pendek: LABEL_PENDEK[menu.key],
+      ikon: MENU_ICONS[menu.key] ?? <Ikon nama={menu.icon} ukuran="1em" className="inline-block align-[-0.12em]" />,
+      aktif: showSidebar && !berandaTersorot && menu.items.some(x => aktifUrl(x.url)),
+      badge: menu.key === 'reminder-schedule' && isFullAccess ? pendingRequests : 0,
+      onPilih: () => handleMenuClick(it, menu.title),
+    };
+  });
   const renderNavBawah = () => (!layarPenuh && currentUser ? (
     <NavBawahMobile
       aksen={merek.warnaAksen}
       beranda={{ key: '__dashboard', label: 'Dashboard', ikon: IKON_BERANDA, aktif: showSidebar ? berandaTersorot : true, onPilih: bukaDashboard }}
-      menu={visibleMenuItems.filter(m => m.items.length).map(menu => {
-        const it = menu.items[0];
-        return {
-          key: menu.key, label: menu.title, pendek: LABEL_PENDEK[menu.key],
-          ikon: MENU_ICONS[menu.key] ?? <Ikon nama={menu.icon} ukuran="1em" className="inline-block align-[-0.12em]" />,
-          aktif: showSidebar && !berandaTersorot && menu.items.some(x => aktifUrl(x.url)),
-          badge: menu.key === 'reminder-schedule' && isFullAccess ? pendingRequests : 0,
-          onPilih: () => handleMenuClick(it, menu.title),
-        };
-      })}
+      menu={menuMobile}
       akun={[
+        { key: '__profil', label: 'Profil Saya', ikon: IKON_AKUN.profil, onPilih: () => setShowUserProfile(true) },
         ...(isAdmin ? [{ key: '__admin', label: 'Admin Panel', ikon: IKON_AKUN.admin, badge: pendingUsers,
           onPilih: () => { setAdminPanelTab(pendingUsers > 0 ? 'userManagement' : 'settings'); setShowAdminPanel(true); } }] : []),
         { key: '__keluar', label: 'Keluar', ikon: IKON_AKUN.keluar, bahaya: true, onPilih: handleLogout },
@@ -250,7 +252,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
             {showDashboardPanel && currentUser ? (
               <div className="panel-dasbor w-full h-full overflow-hidden relative"
                 style={latarDasbor(merek)}>
-                <PermissionAwareDashboard currentUser={currentUser} openMenu={openMenuByKey} openUrl={handleNotifNavigate}
+                <PermissionAwareDashboard currentUser={currentUser} openMenu={openMenuByKey} openUrl={handleNotifNavigate} menuCepat={menuMobile}
                   onHubungkanTelegram={() => setShowUserProfile(true)} />
               </div>
             ) : (
