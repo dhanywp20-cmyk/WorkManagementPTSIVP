@@ -99,15 +99,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'User tidak ditemukan.' }, { status: 404 });
     }
 
+    const { data: diklaim, error: galatKlaim } = await supabase
+      .from('password_reset_otps')
+      .update({ used: true })
+      .eq('id', otpRecord.id)
+      .eq('used', false)
+      .select('id');
+    if (galatKlaim) {
+      return NextResponse.json({ error: 'Gagal memverifikasi OTP. Coba lagi.' }, { status: 500 });
+    }
+    if (!diklaim?.length) {
+      await catatSalah();
+      return NextResponse.json({ error: 'Kode OTP sudah digunakan.' }, { status: 400 });
+    }
+
     const hash = await bcrypt.hash(newPassword, 12);
     const { error: galatPassword } = await supabase
       .from('user_credentials')
       .upsert({ user_id: user.id, password_hash: hash, algorithm: 'bcrypt' }, { onConflict: 'user_id' });
     if (galatPassword) {
+      await supabase.from('password_reset_otps').update({ used: false }).eq('id', otpRecord.id);
       return NextResponse.json({ error: 'Gagal menyimpan password baru. Coba lagi.' }, { status: 500 });
     }
-
-    await supabase.from('password_reset_otps').update({ used: true }).eq('id', otpRecord.id);
 
     const { error: galatSesi } = await supabase.from('user_sessions').delete().eq('user_id', user.id);
     if (galatSesi) console.error('verify-otp: gagal mencabut sesi lama', galatSesi.message);
