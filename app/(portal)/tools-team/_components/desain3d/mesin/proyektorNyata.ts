@@ -114,7 +114,7 @@ export function gulungTerang(q: number): number {
   return PUTIH_LAYAR + r * (1 - Math.exp(-(q - PUTIH_LAYAR) / r));
 }
 export const eksposurLayar = (putih: number) => (putih > PUTIH_LAYAR ? Math.max(EKSPOSUR_MIN, PUTIH_LAYAR / putih) : 1);
-const LEBAR_PETA = 768, LEBAR_MASK = 384, LEBAR_MASK_KASAR = 192;
+const LEBAR_PETA = 768, LEBAR_MASK = 384, LEBAR_MASK_KASAR = 192, LEBAR_HALANG = 128, LEBAR_HALANG_KASAR = 48;
 const tinggiPeta = (L: Lensa) => Math.max(64, Math.round((LEBAR_PETA * L.h1) / L.w1));
 
 export interface MasukanLampu {
@@ -129,6 +129,7 @@ export interface MasukanLampu {
    silau?: number;
    pusat?: T.Vector3 | null; lebar?: number; tinggi?: number;
    penghalang?: number;
+   halang?: { kunci: string; uji: (u: number, v: number) => boolean } | null;
 }
 
 const PETA_BAHAN = ['map', 'alphaMap', 'aoMap', 'bumpMap', 'normalMap', 'emissiveMap', 'lightMap', 'roughnessMap', 'metalnessMap',
@@ -150,7 +151,7 @@ export function batasProyektorNyata(m: Mesin): number {
 
 interface Lampu {
   light: T.SpotLight; kanvas: HTMLCanvasElement; tex: T.CanvasTexture;
-  dasar: HTMLCanvasElement; kanvasMask: HTMLCanvasElement; kunciIsi: string; kunciBlend: string; kunciMask: string; lebarMask: number; halo: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>;
+  dasar: HTMLCanvasElement; kanvasMask: HTMLCanvasElement; kanvasHalang: HTMLCanvasElement; kunciIsi: string; kunciBlend: string; kunciMask: string; lebarMask: number; kunciHalang: string; lebarHalang: number; halo: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>;
 }
 const simpanan = new WeakMap<object, Map<string, Lampu>>();
 
@@ -234,8 +235,19 @@ function gambarMask(kv: HTMLCanvasElement, L: Lensa, uji: UjiBidang[], lebar: nu
   g.putImageData(img, 0, 0);
 }
 
-function susunPeta(l: Lampu, adaMask: boolean) {
-  const { kanvas, dasar, kanvasMask, tex } = l;
+function gambarHalang(kv: HTMLCanvasElement, L: Lensa, uji: (u: number, v: number) => boolean, lebar: number) {
+  const tinggi = Math.max(12, Math.round((lebar * tinggiPeta(L)) / LEBAR_PETA));
+  kv.width = lebar; kv.height = tinggi;
+  const g = kv.getContext('2d')!, img = g.createImageData(lebar, tinggi), d = img.data;
+  for (let y = 0; y < tinggi; y++) for (let x = 0; x < lebar; x++) {
+    const v = uji((x + 0.5) / lebar - 0.5, 0.5 - (y + 0.5) / tinggi) ? 0 : 255, i = (y * lebar + x) * 4;
+    d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+}
+
+function susunPeta(l: Lampu, adaMask: boolean, adaHalang: boolean) {
+  const { kanvas, dasar, kanvasMask, kanvasHalang, tex } = l;
   if (kanvas.width !== dasar.width || kanvas.height !== dasar.height) {
     kanvas.width = dasar.width; kanvas.height = dasar.height;
     tex.dispose();
@@ -245,6 +257,10 @@ function susunPeta(l: Lampu, adaMask: boolean) {
   if (adaMask) {
     g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(kanvasMask, 0, 0, kanvas.width, kanvas.height);
+  }
+  if (adaHalang) {
+    g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(kanvasHalang, 0, 0, kanvas.width, kanvas.height);
   }
   g.globalCompositeOperation = 'source-over';
   tex.needsUpdate = true;
@@ -277,7 +293,7 @@ export function aturLampuProyektor(m: Mesin, daftar: MasukanLampu[], kasar = fal
       const light = new THREE.SpotLight(0xffffff, 1, 0, 0.5, 0, 2);
       const halo = haloBaru(THREE);
       light.map = tex; scene.add(light, light.target, halo);
-      lampu = { light, kanvas, tex, dasar: document.createElement('canvas'), kanvasMask: document.createElement('canvas'), kunciIsi: '', kunciBlend: '', kunciMask: '', lebarMask: 0, halo };
+      lampu = { light, kanvas, tex, dasar: document.createElement('canvas'), kanvasMask: document.createElement('canvas'), kanvasHalang: document.createElement('canvas'), kunciIsi: '', kunciBlend: '', kunciMask: '', lebarMask: 0, kunciHalang: '', lebarHalang: 0, halo };
       peta!.set(p.id, lampu);
     }
     const { light } = lampu;
@@ -317,7 +333,13 @@ export function aturLampuProyektor(m: Mesin, daftar: MasukanLampu[], kasar = fal
       if (x.mask) gambarMask(lampu.kanvasMask, L, x.mask.uji, lebar);
       lampu.kunciMask = kunciMask; lampu.lebarMask = x.mask ? lebar : 0; ubah = true;
     }
-    if (ubah) susunPeta(lampu, !!x.mask);
+    const halang = pakaiBayang.has(i) ? null : x.halang ?? null, kunciHalang = halang ? JSON.stringify([halang.kunci, L]) : '';
+    if (kunciHalang !== lampu.kunciHalang || (halang && !kasar && lampu.lebarHalang < LEBAR_HALANG)) {
+      const lebar = kasar ? LEBAR_HALANG_KASAR : LEBAR_HALANG;
+      if (halang) gambarHalang(lampu.kanvasHalang, L, halang.uji, lebar);
+      lampu.kunciHalang = kunciHalang; lampu.lebarHalang = halang ? lebar : 0; ubah = true;
+    }
+    if (ubah) susunPeta(lampu, !!x.mask, !!halang);
     const n = x.normal ?? new THREE.Vector3(-L.D[0], -L.D[1], -L.D[2]);
     const pusat = x.pusat ?? null, arah = pusat && n.dot(new THREE.Vector3(...L.O).sub(pusat)) < 0 ? n.clone().negate() : n.clone();
     ukur.push({ light, cd: x.mati ? 0 : (lumenGambarDari(p) / (L.w1 * L.h1)) * pengali, A: ambienAdegan(m, n), lux: Math.max(0.5, x.luxAmbien), luxGambar: x.luxGambar, silau: x.silau ?? 1,

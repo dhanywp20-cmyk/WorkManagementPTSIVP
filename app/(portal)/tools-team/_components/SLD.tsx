@@ -224,7 +224,7 @@ export function SLD() {
     if (!n) setPesan({ t: 'BOQ masih kosong - tambahkan perangkat dulu.', galat: true });
   };
   return (
-    <div data-tanpa-miring className={penuh ? 'fixed inset-0 z-[900] bg-slate-100 p-2 flex flex-col gap-2' : 'space-y-3'}>
+    <div data-tanpa-miring className={penuh ? 'fixed top-0 right-0 bottom-0 left-0 z-[900] bg-slate-100 p-2 flex flex-col gap-2' : 'space-y-3'}>
       <section aria-label="Toolbar SLD" className="relative z-30 rounded-2xl bg-white border border-slate-200 divide-y divide-slate-100">
         <div className="flex flex-wrap items-center gap-0.5 px-1.5 py-1">
           <BilahSimpan a={a} s={simpan} onBaru={() => ganti('Mulai SLD baru?', () => { a.baru(); simpan.lepas(); })}
