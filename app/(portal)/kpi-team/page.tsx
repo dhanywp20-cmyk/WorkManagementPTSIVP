@@ -20,7 +20,7 @@ export default function KPITeamPage() {
     calcKPI, filterTeam, kpiFiltered, kpiPeriodLabel, kpiPeriodLen, kpiScoreColor, kpiScoreLabel, kpiStartMonth,
     setKpiPeriodLen, setKpiStartMonth, setKpiYear, setSelectedKPIMember, setPeriod, periodLabel, loading, allTeamTypes,
     setFilterTeam, SortIcon, handleSort, searchQ, setDrillMember, setSearchQ, expandedSnapshot, kpiSnapshots,
-    setExpandedSnapshot, setSelectedSnapMember, drillMember, selectedKPIMember, saveKPISnapshot, savingSnapshot, showStartKPI, selectedSnapMember,
+    setExpandedSnapshot, setSelectedSnapMember, drillMember, selectedKPIMember, saveKPISnapshot, savingSnapshot, galatSnapshot, showStartKPI, selectedSnapMember,
     saveKpiSettings, setKpiSettings, showSettings,
   } = useKpiTeam();
 
@@ -146,7 +146,7 @@ export default function KPITeamPage() {
       />
 
       <ModalMulaiKPI
-        kpiMembers={kpiMembers} kpiPeriodLabel={kpiPeriodLabel} kpiSettings={kpiSettings} kpiYear={kpiYear} saveKPISnapshot={saveKPISnapshot} savingSnapshot={savingSnapshot} setShowStartKPI={setShowStartKPI} showStartKPI={showStartKPI}
+        kpiMembers={kpiMembers} kpiPeriodLabel={kpiPeriodLabel} kpiSettings={kpiSettings} kpiYear={kpiYear} saveKPISnapshot={saveKPISnapshot} savingSnapshot={savingSnapshot} galatSnapshot={galatSnapshot} setShowStartKPI={setShowStartKPI} showStartKPI={showStartKPI}
       />
 
       <ModalDetailSnapshot

@@ -12,11 +12,12 @@ export interface ModalMulaiKPIProps {
   kpiYear: number;
   saveKPISnapshot: () => Promise<void>;
   savingSnapshot: boolean;
-  setShowStartKPI: React.Dispatch<React.SetStateAction<boolean>>;
+  galatSnapshot: string;
+  setShowStartKPI: (v: boolean) => void;
   showStartKPI: boolean;
 }
 
-export function ModalMulaiKPI({ kpiMembers, kpiPeriodLabel, kpiSettings, kpiYear, saveKPISnapshot, savingSnapshot, setShowStartKPI, showStartKPI }: ModalMulaiKPIProps) {
+export function ModalMulaiKPI({ kpiMembers, kpiPeriodLabel, kpiSettings, kpiYear, saveKPISnapshot, savingSnapshot, galatSnapshot, setShowStartKPI, showStartKPI }: ModalMulaiKPIProps) {
   return (
     <>
       {showStartKPI && typeof document !== 'undefined' && createPortal(
@@ -44,6 +45,9 @@ export function ModalMulaiKPI({ kpiMembers, kpiPeriodLabel, kpiSettings, kpiYear
               <p className="text-sm text-slate-500">
                 Data KPI akan dibekukan dan disimpan ke Riwayat KPI. Proses ini tidak dapat dibatalkan.
               </p>
+              {galatSnapshot && (
+                <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{galatSnapshot}</p>
+              )}
             </div>
             <div className="flex gap-3 px-6 pb-5 justify-end">
               <button onClick={() => setShowStartKPI(false)} disabled={savingSnapshot}

@@ -3,30 +3,40 @@
 import { createPortal } from 'react-dom';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { KPISettings, DEFAULT_KPI_SETTINGS } from '@/app/(portal)/kpi-team/_components/shared';
-import React from 'react';
+import React, { useState } from 'react';
 
 export interface ModalPengaturanDasborKPIProps {
   kpiSettings: KPISettings;
-  saveKpiSettings: (s: KPISettings) => Promise<void>;
+  saveKpiSettings: (s: KPISettings) => Promise<string | null>;
   setKpiSettings: React.Dispatch<React.SetStateAction<KPISettings>>;
   setShowSettings: React.Dispatch<React.SetStateAction<boolean>>;
   showSettings: boolean;
 }
 
 export function ModalPengaturanDasborKPI({ kpiSettings, saveKpiSettings, setKpiSettings, setShowSettings, showSettings }: ModalPengaturanDasborKPIProps) {
+  const [menyimpan, setMenyimpan] = useState(false);
+  const [galat, setGalat] = useState('');
+  const tutup = () => { setGalat(''); setShowSettings(false); };
+  const simpan = async (s: KPISettings, laluTutup: boolean) => {
+    setMenyimpan(true); setGalat('');
+    const g = await saveKpiSettings(s);
+    setMenyimpan(false);
+    if (g) { setGalat(g); return; }
+    if (laluTutup) tutup();
+  };
   return (
     <>
       {showSettings && typeof document !== 'undefined' && createPortal(
         <div role="dialog" aria-modal="true" aria-label="Pengaturan KPI" className="fixed inset-0 z-1000 flex items-center justify-center p-4"
           style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(6px)' }}
-          onClick={e => { if (e.target === e.currentTarget) setShowSettings(false); }}>
+          onClick={e => { if (e.target === e.currentTarget) tutup(); }}>
           <div className="bg-white rounded-kartu shadow-modal w-full max-w-md overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
               <div>
                 <div className="font-bold text-slate-800 text-base"><IkonTeks nama="⚙" />Pengaturan KPI</div>
                 <div className="text-sm text-slate-500 mt-0.5">Atur batas & bobot masing-masing komponen</div>
               </div>
-              <button aria-label="Tutup" onClick={()=>setShowSettings(false)} className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100">×</button>
+              <button aria-label="Tutup" onClick={()=>tutup()} className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100">×</button>
             </div>
             <div className="p-6 space-y-5">
               <div>
@@ -78,15 +88,13 @@ export function ModalPengaturanDasborKPI({ kpiSettings, saveKpiSettings, setKpiS
                 </div>
               </div>
             </div>
+            {galat && <p role="alert" className="mx-6 mb-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{galat}</p>}
             <div className="flex gap-3 px-6 pb-5 justify-end">
-              <button onClick={()=>{
-                  setKpiSettings(DEFAULT_KPI_SETTINGS);
-                  saveKpiSettings(DEFAULT_KPI_SETTINGS);
-                }}
+              <button disabled={menyimpan} onClick={() => { setKpiSettings(DEFAULT_KPI_SETTINGS); void simpan(DEFAULT_KPI_SETTINGS, false); }}
                 className="px-4 py-2 rounded-xl text-sm font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 transition-colors">
                 Reset Default
               </button>
-              <button onClick={()=>{ saveKpiSettings(kpiSettings); setShowSettings(false); }}
+              <button disabled={menyimpan} onClick={() => { void simpan(kpiSettings, true); }}
                 className="tombol-utama px-4 py-2 rounded-kontrol text-sm font-bold transition-colors">
                 ✓ Simpan & Tutup
               </button>

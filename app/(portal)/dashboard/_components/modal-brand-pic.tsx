@@ -44,10 +44,11 @@ export function BrandPicSettingModal({ onClose }: { onClose: () => void }) {
         const key = `${brand_type}:${brand_name}`;
         const picId = mappings[key] || null;
         const picUser = picId ? brandUsers.find(u=>u.id===picId) : null;
-        await supabase.from('brand_pic_mappings').upsert(
+        const { error } = await supabase.from('brand_pic_mappings').upsert(
           {brand_type,brand_name,pic_user_id:picId,pic_user_name:picUser?.full_name||null},
           {onConflict:'brand_type,brand_name'}
         );
+        if (error) throw new Error(`Mapping PIC Brand gagal disimpan (${brand_name}): ${error.message}`);
       }
       notify('success','Mapping PIC Brand disimpan!');
     } catch(e:any) { notify('error',e.message); }
@@ -148,10 +149,11 @@ export function BrandPicSettingContent() {
         const key = `${brand_type}:${brand_name}`;
         const picId = mappings[key] || null;
         const picUser = picId ? brandUsers.find(u=>u.id===picId) : null;
-        await supabase.from('brand_pic_mappings').upsert(
+        const { error } = await supabase.from('brand_pic_mappings').upsert(
           {brand_type,brand_name,pic_user_id:picId,pic_user_name:picUser?.full_name||null},
           {onConflict:'brand_type,brand_name'}
         );
+        if (error) throw new Error(`Mapping PIC Brand gagal disimpan (${brand_name}): ${error.message}`);
       }
       notify('success','Mapping PIC Brand disimpan!');
     } catch(e:any) { notify('error',e.message); }

@@ -91,13 +91,17 @@ export async function selesaikanMasuk(supabase: SupabaseClient, user: UserMasuk,
   supabase.from('login_attempts').delete().lt('attempted_at', new Date(Date.now() - 90 * 864e5).toISOString()).then(() => {});
 
   const sessionToken = crypto.randomUUID() + '-' + crypto.randomUUID();
-  await supabase.from('user_sessions').insert({
+  const { error: galatSesi } = await supabase.from('user_sessions').insert({
     user_id: user.id,
     token_hash: hashToken(sessionToken),
     ip_address: ip,
     user_agent: request.headers.get('user-agent') ?? '',
     expires_at: new Date(Date.now() + SESSION_HOURS * 3600 * 1000).toISOString(),
   });
+  if (galatSesi) {
+    console.error('[login] gagal membuat sesi:', galatSesi.message);
+    return NextResponse.json({ error: 'Sesi login gagal dibuat. Coba lagi sebentar lagi.' }, { status: 503 });
+  }
 
   const { data: pim } = await supabase.from('users').select('pimpinan').eq('id', user.id).maybeSingle();
   const userKeluar = { ...user, pimpinan: pim?.pimpinan === true };

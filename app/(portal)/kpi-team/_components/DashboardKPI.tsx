@@ -7,6 +7,7 @@ import { isPimpinan } from '@/lib/pimpinan';
 import { supabase } from '@/lib/supabase';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ModalPengaturanDasborKPI } from './dasbor/ModalPengaturanDasborKPI';
+import { simpanPengaturanKpi } from './useSumberKpi';
 import { AuditEntry, KPIData, KPITeamState, Scope } from './DashboardKPI-tipe';
 import { useAuditKPI } from './useAuditKPI';
 import { useMuatKPI } from './useMuatKPI';
@@ -63,12 +64,7 @@ export default function DashboardKPI({ currentUser: userProp, renderIsi }: Dashb
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const saveKpiSettings = async (s: KPISettings) => {
-    try { localStorage.setItem('kpi_global_settings', JSON.stringify(s)); } catch {  }
-    try {
-      await supabase.from('kpi_global_settings').upsert({ id: 1, settings: s, updated_at: new Date().toISOString() });
-    } catch {  }
-  };
+  const saveKpiSettings = simpanPengaturanKpi;
 
   useEffect(() => {
     (async () => {
