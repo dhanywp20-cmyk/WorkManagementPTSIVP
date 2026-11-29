@@ -122,7 +122,11 @@ console.log('\n4. Tepi cahaya & Mask ke bidang');
   cek('lis / bingkai layar tidak menghalangi sinar: tanpa bayangan & dilewati penembak sinar',
     /const garisTepi = \(m: T\.Mesh\) => \{ m\.userData\.tanpaBayangan = true; return m; \};/.test(readFileSync(`${D3}bangun/mapping.ts`, 'utf8'))
     && /return !!o\.userData\.tanpaBayangan \|\|/.test(readFileSync(`${D3}mesin/penembak.ts`, 'utf8'))
-    && /isMesh && !o\.userData\.tanpaBayangan\) \{ o\.castShadow = true;/.test(readFileSync(`${D3}bangun/index.ts`, 'utf8')));
+    && /if \(!\(o as T\.Mesh\)\.isMesh \|\| o\.userData\.tanpaBayangan\) return;\s*o\.castShadow = true;/.test(readFileSync(`${D3}bangun/index.ts`, 'utf8')));
+  cek('benda gantung (tiang plafon, berapa pun tingginya, atau ≥ 1,6 m) tidak memberi bayangan lampu ruang di lantai; bayangan dari lampu proyektor tetap',
+    /export const ELEV_GANTUNG = 1\.6;/.test(readFileSync(`${D3}bangun/index.ts`, 'utf8'))
+    && /const gantung = \(\) => g\.matrixWorld\.elements\[13\] >= ELEV_GANTUNG \|\| g\.children\.some\(c => c\.userData\.peran === 'tiang' && c\.visible\);/.test(readFileSync(`${D3}bangun/index.ts`, 'utf8'))
+    && /isOrthographicCamera && gantung\(\)\) o\.modelViewMatrix\.makeScale\(0, 0, 0\)/.test(readFileSync(`${D3}bangun/index.ts`, 'utf8')));
   cek('pojok ruangan (lantai-dinding) bukan "satu permukaan": dibedakan per mesh & normal', /if \(a\.kunci === b\.kunci\) return d > 0\.7;/.test(sinar));
   cek('bidang gambar diangkat tegak lurus permukaan (tidak tenggelam di layar lengkung yang disinari miring)',
     /hit\.titik\.clone\(\)\.addScaledVector\(n, ANGKAT\)/.test(sinar) && /melengkung\(q\)/.test(sinar));

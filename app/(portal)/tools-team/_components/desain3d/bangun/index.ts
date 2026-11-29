@@ -61,11 +61,12 @@ export function buatModel(b: Benda, bahan: Bahan): T.Group {
   const WS = (bawaan: string) => warnaB ?? bawaan;
 
   PEMBANGUN[b.jenis]({ THREE, g, b, bahan, muka, warnaB, W, WS });
+  const gantung = () => g.matrixWorld.elements[13] >= ELEV_GANTUNG || g.children.some(c => c.userData.peran === 'tiang' && c.visible);
   g.traverse(o => {
     if (!(o as T.Mesh).isMesh || o.userData.tanpaBayangan) return;
     o.castShadow = true; o.receiveShadow = true;
     o.onBeforeShadow = (_r, _s, _k, kamBayang) => {
-      if ((kamBayang as T.OrthographicCamera).isOrthographicCamera && g.matrixWorld.elements[13] >= ELEV_GANTUNG) o.modelViewMatrix.makeScale(0, 0, 0);
+      if ((kamBayang as T.OrthographicCamera).isOrthographicCamera && gantung()) o.modelViewMatrix.makeScale(0, 0, 0);
     };
   });
   return g;
