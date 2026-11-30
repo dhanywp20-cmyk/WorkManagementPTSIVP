@@ -20,8 +20,8 @@ import { useKonteksAtur, type PropsPanelBenda } from './benda/konteks';
 import { Bagian, BilahTabAtur, PenyediaTab, type TabAtur, useTabAtur } from './benda/TabAtur';
 import { TANPA_KABEL } from './benda/AturKabel';
 
-export function PanelBenda({ b, plafon, batas, onUbah, onGambar, onTutup, ekstra, onSimpanProduk, onSimpanObjek, adaFoto = false, onGambarObjek, semua, ruang }: PropsPanelBenda) {
-  const c = useKonteksAtur({ b, plafon, batas, onUbah, onGambar, onTutup, ekstra, onSimpanProduk, onSimpanObjek, adaFoto, onGambarObjek, semua, ruang });
+export function PanelBenda({ b, plafon, batas, onUbah, onGambar, onTutup, ekstra, onSimpanProduk, onSimpanObjek, adaFoto = false, onGambarObjek, semua, ruang, onLihatPlafon }: PropsPanelBenda) {
+  const c = useKonteksAtur({ b, plafon, batas, onUbah, onGambar, onTutup, ekstra, onSimpanProduk, onSimpanObjek, adaFoto, onGambarObjek, semua, ruang, onLihatPlafon });
   const { label, set } = c;
   const tersedia: TabAtur[] = ['produk', 'posisi', ...(b.jenis === 'proyektor' ? ['lensa' as const] : []), 'tampilan', ...(TANPA_KABEL.includes(b.jenis) ? [] : ['kabel' as const])];
   const t = useTabAtur(tersedia);

@@ -1,12 +1,12 @@
 'use client';
 import { Copy } from 'lucide-react';
 import { Angka, f, Pilih, Segmen, Catatan } from '../../bersama/ui';
-import { type Benda, type Bukaan, daftarRuang, JENDELA_AWAL, type Kotak, LUX_LUAR, luxBidangKerja, luxRuangDari, luxSiang,
+import { type Benda, type Bukaan, daftarRuang, type JenisPlafon, JENDELA_AWAL, type Kotak, LUX_LUAR, MODUL_PLAFON, modulPlafon, luxBidangKerja, luxRuangDari, luxSiang,
   PILIHAN_CAHAYA, MAKS_RUANG, panjangDinding, pintuSekat, type Ruang, ruangDari, type RuangSambung, sambungan, sambunganKe, type Siang, type SisiDinding, sisiLuar, ukuranPintu } from '../inti';
 import { PilihWarna } from './ModalBuka';
 import { PilihTekstur, type PetaTeksturPanel } from './PilihTekstur';
 
-export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tambahBukaan, ubahBukaan, tambahRuang, hapusRuangTerakhir, ubahSambungan, pasangSambungan, gantiIsi, setGantiIsi, salinIsiRuang, duaRuang, peta }: {
+export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tambahBukaan, ubahBukaan, tambahRuang, hapusRuangTerakhir, ubahSambungan, pasangSambungan, gantiIsi, setGantiIsi, salinIsiRuang, duaRuang, peta, lihatPlafon }: {
   ruang: Ruang;
   setRuang: (fn: (r: Ruang) => Ruang) => void;
   ubahUkuran: (fn: (r: Ruang) => Ruang) => void;
@@ -23,6 +23,7 @@ export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tam
   salinIsiRuang: (asal: number, ganti: boolean, ke?: number) => void;
   duaRuang: boolean;
    peta: PetaTeksturPanel;
+  lihatPlafon?: () => void;
 }) {
   return (
     <>
@@ -49,6 +50,7 @@ export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tam
         </div>
         <Segmen label="Dinding depan (feature wall)" nilai={ruang.dindingDepan ?? 'polos'} onUbah={(v: 'polos' | 'marmer' | 'kayu') => setRuang(r => ({ ...r, dindingDepan: v }))}
           opsi={[{ v: 'polos', l: 'Polos' }, { v: 'marmer', l: 'Marmer' }, { v: 'kayu', l: 'Panel kayu' }]} />
+        <PilihPlafon ruang={ruang} setRuang={setRuang} lihatPlafon={lihatPlafon} />
         <div>
           <Segmen label="Cahaya ruangan" nilai={ruang.cahaya ?? 'terang'} onUbah={v => setRuang(r => ({ ...r, cahaya: v, luxManual: undefined }))} opsi={PILIHAN_CAHAYA} />
           <div className="mt-2">
@@ -233,5 +235,32 @@ export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tam
         )}
       </div>
     </>
+  );
+}
+
+function PilihPlafon({ ruang, setRuang, lihatPlafon }: { ruang: Ruang; setRuang: (fn: (r: Ruang) => Ruang) => void; lihatPlafon?: () => void }) {
+  const m = ruang.modelPlafon, modul = modulPlafon(m), kunci = (x: { mx: number; mz: number }) => `${x.mx}x${x.mz}`;
+  return (
+    <div className="space-y-2">
+      <Segmen label="Model plafon" nilai={m?.jenis ?? 'tanpa'} onUbah={(v: 'tanpa' | JenisPlafon) => setRuang(r => ({ ...r, modelPlafon: v === 'tanpa' ? undefined : { jenis: v } }))}
+        opsi={[{ v: 'tanpa', l: 'Tanpa' }, { v: 'polos', l: 'Polos' }, { v: 'grid', l: 'Kotak-kotak' }, { v: 'cell', l: 'Cube' }]} />
+      {m && m.jenis !== 'polos' && modul && (
+        <Pilih label={m.jenis === 'grid' ? 'Modul rangka T' : 'Sel open cell'} nilai={kunci(modul)}
+          onUbah={(v: string) => { const o = MODUL_PLAFON[m.jenis as 'grid' | 'cell'].find(x => kunci(x) === v); if (o) setRuang(r => ({ ...r, modelPlafon: { jenis: m.jenis, mx: o.mx, mz: o.mz } })); }}
+          opsi={MODUL_PLAFON[m.jenis].map(x => ({ v: kunci(x), l: x.label }))} />
+      )}
+      {m && (
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-[12px] leading-snug text-slate-600">
+            {m.jenis === 'grid' ? 'Rangka T dipasang seimbang: potongan tepi sama di kedua sisi. ' : m.jenis === 'cell' ? 'Kisi kubus terbuka, ruang di atasnya gelap. ' : ''}
+            Plafon terlihat dari dalam ruang; dari atas disembunyikan. Proyektor yang badannya masuk plafon otomatis diberi bukaan.
+          </p>
+          {lihatPlafon && (
+            <button type="button" onClick={lihatPlafon}
+              className="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[12px] font-semibold text-slate-700 hover:bg-slate-50">Lihat dari bawah</button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

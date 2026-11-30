@@ -7,6 +7,7 @@ import type { KeadaanDesain } from '../useKeadaanDesain';
 import { useEffect } from 'react';
 import type * as T from 'three';
 import { bangunRuangan } from '../bangun/ruangan';
+import { bangunPlafon } from '../bangun/plafon';
 import { aturSnapGizmo, gambarGridSnap, gambarJarakDinding, gambarPenggaris } from './presisi';
 import { penggarisSah, ruangDari, tampilDi } from '../inti';
 import { gambarAlatBantu } from './alatBantu';
@@ -14,7 +15,7 @@ import { gambarBayangan } from './bayangan';
 import { aturTeksTersembunyi } from './label';
 import { aturCahayaRuang } from './proyektorNyata';
 import { pasMatahari } from './matahari';
-import { faktorCahayaRuang } from '../inti';
+import { bukaanPlafon, faktorCahayaRuang } from '../inti';
 
 export function useAdegan(K: KeadaanDesain) {
   const { sinarNyata, sembunyiTeks, jarakDinding, teksSinar, setUkuranCahaya, sembunyiGolongan, snap, titikUkur, setRuang, gambarTekstur, versiTekstur, pilihLain, analisis, bayangan, benda, detailBlending, gambarLayar, gridSinar, garisUkur, jangkau, kabel, kerucut, kotakRuang, labelProduk, mesin, modeGizmo, modelImpor, pilih, plafonDi, ruang, setInfoBlending, siap, sinar, sudutNyaman, tampilBlending, tampilKabel, tampilShare, tampilan, teksturBayang, ukur, versiGambar } = K;
@@ -25,6 +26,13 @@ export function useAdegan(K: KeadaanDesain) {
     pasMatahari(m, ruang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ruang, siap, versiTekstur]);
+
+  const kunciPlafon = ruang.modelPlafon ? JSON.stringify(bukaanPlafon(benda, ruang)) : '';
+  useEffect(() => {
+    const m = mesin.current; if (!m || !siap) return;
+    bangunPlafon(m.THREE, m.grupPlafon, ruang, benda);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ruang, siap, kunciPlafon]);
 
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;

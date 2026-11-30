@@ -114,6 +114,7 @@ export interface Ruang {
   teksturLantai?: TeksturRuang; teksturDinding?: TeksturRuang;
   penggaris?: { id: string; a: Titik; b: Titik }[];
   dindingDepan?: 'polos' | 'marmer' | 'kayu';
+  modelPlafon?: ModelPlafon;
    cahaya?: 'terang' | 'koridor' | 'redup' | 'gelap';
    luxManual?: number;
    dimmer?: number;
@@ -131,6 +132,8 @@ export interface RuangSambung {
     jendela?: { lebar: number; tinggi: number; ambang: number; geser: number };
 }
 export type SisiDinding = 'depan' | 'belakang' | 'kiri' | 'kanan';
+export type JenisPlafon = 'polos' | 'grid' | 'cell';
+export interface ModelPlafon { jenis: JenisPlafon; mx?: number; mz?: number }
 export interface TeksturRuang { kunci: string; ubin: number }
 export interface Bukaan { id: string; ruang: number; sisi: SisiDinding; jenis: 'pintu' | 'jendela'; posisi: number; lebar: number; tinggi: number; ambang: number }
 export interface Kotak { x0: number; p: number; l: number; t: number }

@@ -10,6 +10,7 @@ export type Mesin = {
   gizmo: T.Object3D & { attach: (o: T.Object3D) => void; detach: () => void; setMode: (m: 'translate' | 'rotate') => void; showX: boolean; showY: boolean; showZ: boolean; dragging: boolean; dispose: () => void; object?: T.Object3D };
   grupRuang: T.Group; grupBenda: T.Group; grupBantu: T.Group;
    grupBayang: T.Group;
+   grupPlafon: T.Group;
    lampu: { matahari: T.DirectionalLight; langit: T.HemisphereLight };
   CSS2DObject: new (el: HTMLElement) => T.Object3D;
   GLTFExporter: new () => { parse: (o: T.Object3D, ok: (r: ArrayBuffer | object) => void, err: (e: unknown) => void, opsi: object) => void };

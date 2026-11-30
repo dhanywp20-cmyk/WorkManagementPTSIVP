@@ -97,7 +97,9 @@ export default function Desain3D() {
                 <div className="flex-1 min-h-0 overflow-y-auto p-3">
                   <PanelTambah a={a} />
                   {sisi === 'ruang' && (
-                    <PanelRuang ruang={ruang} setRuang={setRuang} ubahUkuran={ubahUkuran} benda={benda} kotakRuang={kotakRuang} tambahBukaan={tambahBukaan} ubahBukaan={ubahBukaan} tambahRuang={tambahRuang} hapusRuangTerakhir={hapusRuangTerakhir} ubahSambungan={ubahSambungan} pasangSambungan={pasangSambungan} gantiIsi={gantiIsi} setGantiIsi={setGantiIsi} salinIsiRuang={salinIsiRuang} duaRuang={duaRuang} peta={K} />
+                    <PanelRuang ruang={ruang} setRuang={setRuang} ubahUkuran={ubahUkuran} benda={benda} kotakRuang={kotakRuang} tambahBukaan={tambahBukaan} ubahBukaan={ubahBukaan} tambahRuang={tambahRuang}
+                      hapusRuangTerakhir={hapusRuangTerakhir} ubahSambungan={ubahSambungan} pasangSambungan={pasangSambungan} gantiIsi={gantiIsi} setGantiIsi={setGantiIsi} salinIsiRuang={salinIsiRuang}
+                      duaRuang={duaRuang} peta={K} lihatPlafon={() => kamera.lihatPlafon()} />
                   )}
                   <PanelKategori a={a} />
                 </div>
@@ -110,7 +112,8 @@ export default function Desain3D() {
                 ekstra={terpilih.jenis === 'proyektor' ? <InfoProyektor p={terpilih} K={K} /> : undefined}
                 onSimpanProduk={hanyaLihat || produkTim?.bolehTambah === false ? undefined : (label, ket) => simpanProduk(terpilih, label, ket)}
                 onSimpanObjek={hanyaLihat ? undefined : (nama, ket) => objekSaya.simpan(terpilih, nama, ket)}
-                adaFoto={gambarLayar.current.has(terpilih.id)} onGambarObjek={() => setObjekGambar({ ganti: terpilih })} />
+                adaFoto={gambarLayar.current.has(terpilih.id)} onGambarObjek={() => setObjekGambar({ ganti: terpilih })}
+                onLihatPlafon={ruang.modelPlafon ? () => kamera.lihatPlafon(terpilih) : undefined} />
             )}
           </aside>
         )}
