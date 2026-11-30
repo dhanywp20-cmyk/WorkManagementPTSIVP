@@ -58,6 +58,15 @@ console.log('\n2. Sel receiving card tidak penuh teks');
   cek('RC tepi yang tidak penuh tetap diberi ukuran (berbeda dari Detail 1 RC)', tepi.includes('128×192') && !tepi.includes('2×3 = 6 modul'));
   cek('keterangan label menyesuaikan', !ketLabelSel([susunKoneksi(modul(12, 9), KONEKSI_AWAL)]).includes('angka kecil') && ketLabelSel([t]).includes('tepi yang tidak penuh')
     && ketLabelSel([{ custom: true, lebar: [256], tinggi: [256] }]).includes('ukuran receiving card (px)'));
+  const dH: DataKoneksi = { ...modul(12, 6), wUnit: 500, hUnit: 500, pxX: 192, pxY: 192, satuan: 'cabinet', pxPerPort: 230_000, ppkHw: 60, namaHw: 'H5 (H_20xRJ45)' };
+  for (const cadangan of ['tidak', 'loop'] as const) {
+    const s = svgKoneksi(dH, susunKoneksi(dH, { ...KONEKSI_AWAL, beban: 100, cadangan }));
+    const xT = Number(/rotate\(-90 ([\d.]+)/.exec(s)?.[1]);
+    const ox = Number(/<rect x="([\d.]+)" y="[\d.]+" width="[\d.]+" height="[\d.]+" fill="none" stroke="#0f172a" stroke-width="2.4"/.exec(s)?.[1]);
+    const kiri = [...s.matchAll(/<rect x="([\d.-]+)" y="[\d.-]+" width="[\d.]+" height="15" rx="4"/g)].map(m => Number(m[1])).filter(x => x < ox);
+    cek(`teks ukuran tegak (kiri) tidak tertimpa label port P1:1–P1:6${cadangan === 'loop' ? ' + kabel cadangan' : ''}`,
+      kiri.length === 6 && s.includes('>P1:1<') && xT + 4 < Math.min(...kiri) && xT >= 10, `teks ${xT}, label ${Math.min(...kiri)}`);
+  }
 }
 
 console.log('\n3. Jalur simpan & unduh memakai dokumen yang sama');
