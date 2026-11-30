@@ -8,6 +8,7 @@ import { htmlLembar, type Lembar } from '../lib/lembar-cetak';
 import { svgLembar } from '../lib/lembar-svg';
 import { sisiTajamSvg } from '../lib/pdf-gambar';
 import { bersihkanSvgKoneksi, MAKS_SVG_KONEKSI } from '../lib/tools-team';
+import { formatLamaScreen } from '../app/(portal)/form-require-project/_components/screen-connection-request';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
@@ -90,6 +91,16 @@ console.log('\n4. Nama menu LED Configurator');
     'app/(portal)/form-require-project/_components/detail/PanelLampiranDetail.tsx', 'app/api/form-require-project/[id]/screen-connection/route.ts',
     'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/panduan.ts'].filter(b => /LED Display/.test(baca(b)));
   cek('semua rujukan ke menu memakai nama "LED Configurator"', menu.length === 0 && baca(`${L}useEksporLED.ts`).includes("judul: 'LED Configurator',"), menu.join(', '));
+}
+
+console.log('\n5. Request Design memberi petunjuk bila gambar tersimpan masih format lama');
+{
+  const lama = '<svg xmlns="http://www.w3.org/2000/svg"><text x="20" y="30">PEMBAGIAN PORT LAN</text><text>S kolom</text></svg>';
+  cek('poster lama dikenali, dokumen baru tidak', formatLamaScreen(lama) && !formatLamaScreen(dok));
+  const ui = baca('app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx');
+  cek('petunjuk format lama: Buka di AV Solution Tools → Simpan → Perbarui, plus alasan kunci', ui.includes('{formatLamaScreen(svg) && (') && ui.includes('tekan Simpan, lalu tekan Perbarui')
+    && ui.includes('Ruangan sudah Completed, jadi Perbarui terkunci.') && ui.includes('`Perbarui belum bisa: ${kunci}`') && ui.includes('kunci={kunci}'));
+  cek('alasan kunci tidak tampil dua kali untuk ruangan Completed', ui.includes('{kunci && !kunciBawah && ') && ui.includes('{kunciBawah && tautan.length > 0 && ('));
 }
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);

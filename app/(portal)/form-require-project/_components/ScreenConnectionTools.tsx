@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal } from '@/components/shared/Modal';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
 import { Ikon } from '@/components/shared/Ikon';
-import { type DataScreen, type TautanScreen, adaVersiBaru, svgTautanScreen, tautanScreenKeTools, urlGambarSvg } from './screen-connection-request';
+import { type DataScreen, type TautanScreen, adaVersiBaru, formatLamaScreen, svgTautanScreen, tautanScreenKeTools, urlGambarSvg } from './screen-connection-request';
 import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 interface FileLed {
@@ -13,7 +13,7 @@ interface FileLed {
 
 const tgl = (s: string) => new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
-function Pratinjau({ requestId, t }: { requestId: string; t: TautanScreen }) {
+function Pratinjau({ requestId, t, kunci }: { requestId: string; t: TautanScreen; kunci: string }) {
   const [svg, setSvg] = useState<string | null | undefined>(undefined);
   useEffect(() => {
     let hidup = true;
@@ -25,6 +25,20 @@ function Pratinjau({ requestId, t }: { requestId: string; t: TautanScreen }) {
   const url = urlGambarSvg(svg);
   return (
     <div className="mt-2 rounded-lg border border-gray-100 bg-gray-50 p-2 space-y-1.5">
+      {formatLamaScreen(svg) && (
+        <div className="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] leading-snug text-amber-900">
+          <p className="font-bold">Gambar ini masih format lama</p>
+          <p className="mt-0.5">
+            {t.led_id ? 'Agar sama dengan Export AV Design: klik Buka di AV Solution Tools, tekan Simpan, lalu tekan Perbarui yang muncul di sini.'
+              : 'Hitungan sumbernya sudah dihapus. Simpan ulang hitungan di AV Solution Tools, lalu tautkan lagi ke ruangan ini.'}
+          </p>
+          {kunci && (
+            <p className="mt-0.5 text-amber-800">
+              🔒 {/Completed/.test(kunci) ? 'Ruangan sudah Completed, jadi Perbarui terkunci. Ubah status ruangan dulu, tekan Perbarui, lalu set Completed lagi.' : `Perbarui belum bisa: ${kunci}`}
+            </p>
+          )}
+        </div>
+      )}
       <a href={url} target="_blank" rel="noopener noreferrer" title="Buka gambar ukuran penuh">
         <img src={url} alt={`Screen Connection ${t.nama}`} className="block w-full h-auto rounded border border-gray-200 bg-white" />
       </a>
@@ -47,6 +61,8 @@ export function ScreenConnectionTools({ requestId, roomIdx, namaRuang, projectNa
   const [konfirmasi, setKonfirmasi] = useState<ConfirmState | null>(null);
   const izinIni = data?.izin[roomIdx];
   const bolehUbah = !!izinIni?.ok;
+  const kunci = izinIni && !izinIni.ok ? izinIni.alasan : '';
+  const kunciBawah = /Completed/.test(kunci);
   const mintaTerakhir = useRef(mintaPilih);
   useEffect(() => {
     if (mintaPilih !== mintaTerakhir.current) { mintaTerakhir.current = mintaPilih; setPilih(true); }
@@ -98,6 +114,7 @@ export function ScreenConnectionTools({ requestId, roomIdx, namaRuang, projectNa
                     {baru && (
                       <p className="mt-1 text-[11px] font-semibold text-amber-700">
                         Hitungan di AV Solution Tools sudah diubah ({tgl(t.sumber!.updated_at)}) - request ini masih memakai gambar lama.
+                        {kunci && !kunciBawah && <span className="block mt-0.5 font-normal text-amber-800">🔒 {kunci}</span>}
                         {bolehUbah && (
                           <button type="button" disabled={sibuk} onClick={() => setKonfirmasi({
                             message: `Perbarui gambar Screen Connection untuk ${namaRuang}?`, description: 'Gambar lama diganti dengan hasil simpan terakhir di AV Solution Tools.',
@@ -123,14 +140,14 @@ export function ScreenConnectionTools({ requestId, roomIdx, namaRuang, projectNa
                     })} className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 disabled:opacity-50">Lepas</button>
                   )}
                 </div>
-                {terbuka && <Pratinjau requestId={requestId} t={t} />}
+                {terbuka && <Pratinjau requestId={requestId} t={t} kunci={kunci} />}
               </li>
             );
           })}
         </ul>
       )}
-      {izinIni && !izinIni.ok && tautan.length > 0 && /Completed/.test(izinIni.alasan) && (
-        <p className="px-3 py-1.5 text-[11px] text-gray-500 border-t border-gray-100">🔒 {izinIni.alasan}</p>
+      {kunciBawah && tautan.length > 0 && (
+        <p className="px-3 py-1.5 text-[11px] text-gray-500 border-t border-gray-100">🔒 {kunci}</p>
       )}
       <PemilihLed buka={pilih} onTutup={() => setPilih(false)} projectName={projectName} namaRuang={namaRuang}
         sudah={new Set(tautan.map(t => t.led_id ?? ''))} sibuk={sibuk}
