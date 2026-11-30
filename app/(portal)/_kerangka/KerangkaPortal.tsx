@@ -16,6 +16,7 @@ import { MENU_ICONS, IKON_BERANDA } from './daftar-menu';
 import { latarDasbor } from '@/lib/merek/inti';
 import { LogoMerek, FooterPlatform } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
+import { PemuatPindahMenu } from '@/components/shared/LoadingScreen';
 import { AnalyticsIframe } from './AnalyticsIframe';
 import { GridMenuPortal } from './KartuMenuPortal';
 import { BannerLisensi } from '@/components/shared/Lisensi';
@@ -28,7 +29,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     aktifUrl, isFullAccess, pendingRequests, handleMenuClick, isAdmin, pendingUsers, setAdminPanelTab, setShowAdminPanel,
     showAdminPanel, adminPanelTab, showUserProfile, dasborMuncul, tourVisible, modulAktif, asistenAtasan, setShowTour,
     canAccessKPI, learningMenuItems, projectMenuItems, internalMenuItems, showTour, setTourHighlightKey, setTourVisible, sidebarCollapsed,
-    setSidebarCollapsed, tourHighlightKey, sedangPindah, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
+    setSidebarCollapsed, tourHighlightKey, sedangPindah, namaTujuan, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
   } = useKerangkaPortal();
 
   if (loading) {
@@ -247,6 +248,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
           <div className={`flex-1 min-h-0 overflow-hidden relative ${sedangPindah ? 'isi-sedang-pindah' : ''}`}
             style={{ ['--warna-pindah' as string]: merek.warnaAksen }}>
             {sedangPindah && <div aria-hidden="true" className="bilah-pindah-menu" />}
+            {sedangPindah && <PemuatPindahMenu nama={namaTujuan} />}
             {showDashboardPanel && currentUser ? (
               <div className="panel-dasbor w-full h-full overflow-hidden relative"
                 style={latarDasbor(merek)}>

@@ -67,7 +67,7 @@ function ToolsKerjaInner() {
   };
   useBukaAlat(pilih);
 
-  if (!siap) return <LoadingScreen message="Memuat Tools Team…" />;
+  if (!siap) return <LoadingScreen message="Memuat AV Solution Tools…" />;
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--latar-halaman, #f1f5f9)' }}>

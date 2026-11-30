@@ -98,6 +98,25 @@ export function InlineSpinner({ label = 'Memuat data…', className = 'py-16' }:
   );
 }
 
+/** Kartu "Membuka <menu>…" di atas isi lama selama pindah menu. Muncul setelah 0,35 dtk, jadi pindah yang cepat
+ *  tetap mulus; pindah yang lama tidak lagi terlihat seperti halaman buram yang macet. */
+export function PemuatPindahMenu({ nama }: { nama?: string }) {
+  const tahap = useTahapLama();
+  return (
+    <div role="status" aria-live="polite" aria-busy="true"
+      className="absolute inset-0 z-[55] flex items-center justify-center px-4 pointer-events-none">
+      <div className="pemuat-muncul flex items-center gap-3 px-5 py-3.5 rounded-2xl max-w-[20rem]"
+        style={{ animationDelay: '.35s', background: 'var(--permukaan, #fff)', border: '1px solid var(--garis, #e2e8f0)', boxShadow: '0 12px 32px rgba(15,23,42,0.16)' }}>
+        <PutaranMemuat ukuran={30} />
+        <div className="min-w-0 space-y-0.5">
+          <p className="text-sm font-semibold truncate" style={{ color: 'var(--tinta, #0f172a)' }}>{nama ? `Membuka ${nama}…` : 'Membuka menu…'}</p>
+          <PesanLama tahap={tahap} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Memuat sebaris (pengganti teks "Memuat…" polos di bidang kecil). */
 export function PemuatTeks({ label = 'Memuat…', className = '' }: { label?: string; className?: string }) {
   return (

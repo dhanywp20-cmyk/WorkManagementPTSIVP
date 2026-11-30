@@ -191,6 +191,8 @@ export function useKerangkaPortal() {
 
   useEffect(() => { setLayarPenuh(false); }, [pathname]);
 
+  const namaTujuan = tujuanMenu === '/dashboard' ? 'Beranda'
+    : visibleMenuItems.flatMap(m => m.items).find(it => it.url.split('?')[0] === tujuanMenu)?.name;
   const daftarPrefetch = visibleMenuItems.flatMap(m => m.items)
     .filter(it => it.internal || (it.embed && !it.external)).map(it => it.url.split('?')[0]);
   const kunciPrefetch = [...new Set(daftarPrefetch)].join('|');
@@ -343,6 +345,6 @@ export function useKerangkaPortal() {
     aktifUrl, isFullAccess, pendingRequests, handleMenuClick, isAdmin, pendingUsers, setAdminPanelTab, setShowAdminPanel,
     showAdminPanel, adminPanelTab, showUserProfile, dasborMuncul, tourVisible, modulAktif, asistenAtasan, setShowTour,
     canAccessKPI, learningMenuItems, projectMenuItems, internalMenuItems, showTour, setTourHighlightKey, setTourVisible, sidebarCollapsed,
-    setSidebarCollapsed, tourHighlightKey, sedangPindah, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
+    setSidebarCollapsed, tourHighlightKey, sedangPindah, namaTujuan, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
   };
 }
