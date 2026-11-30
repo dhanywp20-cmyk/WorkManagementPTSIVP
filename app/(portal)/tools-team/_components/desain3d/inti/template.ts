@@ -23,7 +23,7 @@ export const KATEGORI_RUANG: { id: KategoriRuang; judul: string; ket: string; ik
 const ABU_DINDING = '#9ca3af', ABU_LANTAI = '#6b7280';
 
 function proyektorKe(k: Kotak, lensa: Titik, target: Titik, ln: LensaPanasonic, tr: number, nama: string, badan?: Partial<Benda>): Benda {
-  const p0 = bendaBaru('proyektor', k, { pasangProyektor: 'plafon' });
+  const p0 = bendaBaru('proyektor', k, { pasangProyektor: 'plafon', instalasi: 'desktop' });
   let p: Benda = { ...p0, ...lensaMZ882(ln, tr, badan), x: lensa[0], z: lensa[2], elev: lensa[1] - p0.h / 2, offsetLensa: 0, nama };
   for (let i = 0; i < 4; i++) {
     p = arahkanKe(p, target);

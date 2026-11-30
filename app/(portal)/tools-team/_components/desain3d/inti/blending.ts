@@ -1,3 +1,4 @@
+import { arahShiftV } from './instalasi';
 import { arahProyektor, geserLensaDari, gulungBadan, keDunia, koreksiJarakDari, lensaProyektor, offsetLensaDari, putaranGambar, rasioGambarProyektor, rasioProyektorDari, resolusiProyektorDari, throwRatioDari } from './proyektor';
 import type { Benda, Titik } from './tipe';
 
@@ -22,7 +23,7 @@ export function lensaDari(p: Benda): Lensa {
   const k0: Titik = [-Math.cos(r), 0, Math.sin(r)], a0 = satuan(silang(k0, D)), { c, s } = gulungBadan(p);
   const kanan = tambah(tambah([0, 0, 0], k0, c), a0, -s), atas = tambah(tambah([0, 0, 0], k0, s), a0, c);
   const w1 = 1 / throwRatioDari(p), h1 = w1 * rasioGambarProyektor(p);
-  const arahV = p.pasangProyektor === 'meja' ? 1 : -1;
+  const arahV = arahShiftV(p);
   const O = tambah(keDunia(p, lensaProyektor(p)), D, -koreksiJarakDari(p));
   return { O, D, kanan, atas, w1, h1, gH: geserLensaDari(p), gV: arahV * offsetLensaDari(p), putar: putaranGambar(p) };
 }

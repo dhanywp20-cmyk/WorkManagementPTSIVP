@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { History, X } from 'lucide-react';
-import type { Benda, Ruang } from '../inti';
+import { type Benda, rapikanMuat, type Ruang } from '../inti';
 import { RUANG_AWAL } from '../useKeadaanDesain';
 import type { AlatDesain } from '../panel/alat';
 
@@ -36,7 +36,7 @@ export function useDrafDesain(a: AlatDesain) {
     const { setAsal, setBenda, setDesainAktif, setDasar, setLihatVersi, setNamaDesain, setPesan, setPilih, setRuang, ruangRef } = a.K;
     const rb = { ...RUANG_AWAL, ...tawaran.ruang };
     ruangRef.current = rb;
-    setRuang(rb); setBenda(tawaran.benda); setNamaDesain(tawaran.nama);
+    setRuang(rb); setBenda(rapikanMuat(tawaran.benda)); setNamaDesain(tawaran.nama);
     setDesainAktif(null); setLihatVersi(null); setDasar(null); setPilih(null);
     setAsal({ jenis: 'lokal', nama: 'Draf otomatis' });
     setPesan('Draf dipulihkan sebagai salinan baru - Simpan untuk menyimpannya ke server tim.');

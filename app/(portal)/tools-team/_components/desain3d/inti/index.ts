@@ -5,6 +5,8 @@ export * from './katalog';
 export * from './cahaya';
 export * from './audio';
 export * from './proyektor';
+export * from './instalasi';
+export * from './muatDesain';
 export * from './blending';
 export * from './susunBlending';
 export * from './lensaPanasonic';

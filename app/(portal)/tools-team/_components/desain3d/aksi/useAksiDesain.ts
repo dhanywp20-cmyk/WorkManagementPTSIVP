@@ -1,5 +1,5 @@
 'use client';
-import { type Benda, bendaBaru, BISA_PASANG, type Bukaan, BUKAAN_AWAL, CELAH_PASANG, daftarRuang, idBaru, type ItemKatalog, KATEGORI_RUANG, type KategoriRuang, type Kotak, layarTerdekat, MAKS_RUANG, panjangDinding, pasangDari, proyektorKeLayar, pusatkanIsi, type Ruang, ruangDari, type RuangSambung, salinIsi, salinKeRuang, sambungan, sambunganKe, sesuaikanUkuranRuang, setRuangKelas, type SisiDinding, sisiLuar, type SumbuPusat, tempatTeksBebas, templateRuang, tinggiAlasDi } from '../inti';
+import { type Benda, bendaBaru, rapikanMuat, BISA_PASANG, type Bukaan, BUKAAN_AWAL, CELAH_PASANG, daftarRuang, idBaru, type ItemKatalog, KATEGORI_RUANG, type KategoriRuang, type Kotak, layarTerdekat, MAKS_RUANG, panjangDinding, pasangDari, proyektorKeLayar, pusatkanIsi, type Ruang, ruangDari, type RuangSambung, salinIsi, salinKeRuang, sambungan, sambunganKe, sesuaikanUkuranRuang, setRuangKelas, type SisiDinding, sisiLuar, type SumbuPusat, tempatTeksBebas, templateRuang, tinggiAlasDi } from '../inti';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import { R2_AWAL, RUANG_AWAL } from '../useKeadaanDesain';
 import type { Sisi } from '../mesin/tipe';
@@ -21,7 +21,7 @@ export function useAksiDesain(K: KeadaanDesain) {
   };
   const pasangKategoriYa = (id: KategoriRuang, kustom?: IsiTemplateKategori | null) => {
     const kat = KATEGORI_RUANG.find(k => k.id === id);
-    const t = kustom ? { nama: kustom.nama, ruang: { ...RUANG_AWAL, ...kustom.ruang }, benda: kustom.benda } : templateRuang(id);
+    const t = kustom ? { nama: kustom.nama, ruang: { ...RUANG_AWAL, ...kustom.ruang }, benda: rapikanMuat(kustom.benda) } : templateRuang(id);
     const m = mesin.current;
     if (kustom?.layar && m) for (const [idL, url] of Object.entries(kustom.layar)) {
       muatGambarLayar(m, idL, url, gambarLayar.current, () => setVersiGambar(v => v + 1));

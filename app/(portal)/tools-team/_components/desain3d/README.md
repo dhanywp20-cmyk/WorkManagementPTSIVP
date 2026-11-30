@@ -34,6 +34,8 @@ Arah ketergantungan **satu arah**: `panel → (aksi, simpan, ekspor, mesin) → 
 | `cahaya.ts` | lampu, lux langsung + pantul, cahaya siang, kontras proyektor |
 | `audio.ts` | speaker, line array, cakupan speaker plafon |
 | `proyektor.ts` | lensa (throw ratio, zoom, koreksi jarak L = TR × W − b, batas lens shift, rasio 16:9/16:10/17:9/4:3/21:9), arah, sinar ke layar, luminance (lux × gain / π) - setara kalkulator Panasonic TDC (uji/proyektor-panasonic.ts) |
+| `instalasi.ts` | instalasi proyektor Ceiling (terbalik) / Desktop (tegak): bawaan dari pemasangan, arah lens shift |
+| `muatDesain.ts` | rapikan desain yang dibuka (LED, proyektor lama tanpa instalasi: lensa tetap di titik yang sama) |
 | `efekRasio.ts` | efek rasio sinyal terhadap panel proyektor: ikut / penuh / pillarbox / letterbox, bagian panel terpakai, saran resolusi panel |
 | `plafon.ts` | model plafon (polos, kotak-kotak rangka T, open cell): garis modul seimbang, letak proyektor di modul, bukaan proyektor tanam, bidang tanpa bukaan |
 | `blending.ts` | area blending antar proyektor: lebar (cm) menyusuri permukaan & persen gambar (piksel dari resolusi panel) |

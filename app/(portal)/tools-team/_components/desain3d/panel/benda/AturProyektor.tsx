@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/ui';
 import {
   BATAS_B, BATAS_TR, batasShift, bendaBaru, gantiRasioProyektor, isiDariKatalog, isiDariKatalogLain, geserLensaDari, koreksiJarakDari, lumenDari,
+  instalasiBawaan, instalasiDari, type InstalasiProyektor, LABEL_INSTALASI,
   rollDari, offsetLensaDari, type KontenLayar, type PasangProyektor, RASIO_PROYEKTOR, RESOLUSI_PROYEKTOR, type RasioProyektor, type ResolusiProyektor,
   shiftOtomatis, throwRatioDari, warnaSah, warnaSinarProyektor, zoomLensa
 } from '../../inti';
@@ -28,11 +29,18 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
             if (pasang === (b.pasangProyektor ?? 'plafon')) { onUbah({ ...b, tanpaTiang }); return; }
             const baru = bendaBaru('proyektor', kosong, { pasangProyektor: pasang });
             const namaBawaan = ['Proyektor', 'Proyektor plafon', 'Proyektor portabel'].includes(b.nama);
-            onUbah({ ...b, pasangProyektor: pasang, tanpaTiang, w: baru.w, h: baru.h, d: baru.d, elev: baru.elev, nama: namaBawaan ? baru.nama : b.nama });
+            onUbah({ ...b, pasangProyektor: pasang, instalasi: instalasiBawaan({ pasangProyektor: pasang }), tanpaTiang, w: baru.w, h: baru.h, d: baru.d, elev: baru.elev, nama: namaBawaan ? baru.nama : b.nama });
           }} opsi={[{ v: 'plafon', l: 'Gantung plafon' }, { v: 'melayang', l: 'Melayang' }, { v: 'meja', l: 'Portabel meja' }]} />
           {b.pasangProyektor !== 'meja' && (
             <Catatan>Melayang = proyektor tanpa tiang & pelat plafon (dipasang ke rangka layar / truss), supaya tampilan tidak terhalang tiang. Bawaan di template immersive, mapping & simulator.</Catatan>
           )}
+          <Segmen label="Instalasi (menu Installation proyektor)" nilai={instalasiDari(b)} onUbah={(v: InstalasiProyektor) => set({ instalasi: v })}
+            opsi={(['ceiling', 'desktop'] as const).map(v => ({ v, l: LABEL_INSTALASI[v].pendek }))} />
+          <Catatan>
+            {instalasiDari(b) === 'ceiling'
+              ? `Ceiling: badan dipasang terbalik (kaki ke atas, bracket di sisi kaki) - lensa pindah ke sisi seberang & gambar bergeser ke bawah sumbu lensa. Set menu proyektor ke ${LABEL_INSTALASI.ceiling.menu} supaya gambar tidak terbalik.`
+              : `Desktop: badan tegak - gambar bergeser ke atas sumbu lensa. Set menu proyektor ke ${LABEL_INSTALASI.desktop.menu}.`}
+          </Catatan>
           <div>
             <span className={label}>Pan & tilt</span>
             <div className="grid grid-cols-2 gap-2">
@@ -59,13 +67,13 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
             <Angka label="Roll (putar di sumbu lensa)" nilai={rollDari(b)} satuan="°" step={1} min={-180}
               onUbah={v => v >= -180 && v <= 180 && set({ roll: Math.round(v * 10) / 10 || undefined })} />
             <div className="mt-1.5 grid grid-cols-4 gap-1" role="group" aria-label="Pilih orientasi proyektor">
-              {[{ v: 0, l: 'Landscape 0°' }, { v: 90, l: 'Potret 90°' }, { v: -90, l: 'Potret −90°' }, { v: 180, l: 'Terbalik 180°' }].map(x => (
+              {[{ v: 0, l: 'Landscape 0°' }, { v: 90, l: 'Potret 90°' }, { v: -90, l: 'Potret −90°' }, { v: 180, l: 'Putar 180°' }].map(x => (
                 <button key={x.v} type="button" aria-pressed={rollDari(b) === x.v} onClick={() => set({ roll: x.v || undefined })}
                   className={`px-1 py-1.5 rounded-lg text-[11.5px] font-bold border ${rollDari(b) === x.v ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>{x.l}</button>
               ))}
             </div>
             <Catatan>
-              Roll memutar badan proyektor di sumbu lensanya. 90° = potret, diputar searah jarum jam dilihat dari belakang proyektor; −90° = potret berlawanan arah; 180° = terbalik.
+              Roll memutar badan proyektor di sumbu lensanya. 90° = potret, diputar searah jarum jam dilihat dari belakang proyektor; −90° = potret berlawanan arah; 180° = setengah putaran (Ceiling + 180° = badan kembali tegak). Untuk proyektor terbalik di plafon pakai Instalasi Ceiling.
               Saat potret, lebar & tinggi gambar tertukar (16:9 jadi 9:16); isi konten di 3D tetap tegak karena sumber / media server ikut diputar.
               Lens shift & tepi blending tetap mengikuti sisi panel proyektor. Pastikan model mendukung pemasangan potret / 360°.
             </Catatan>
@@ -205,7 +213,7 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
               opsi={(Object.keys(RASIO_PROYEKTOR) as RasioProyektor[]).map(k => ({ v: k, l: k }))} />
             <PenjelasanRasio b={b} semua={semua} ruang={ruang} />
             <Catatan>
-              Vertikal = geser pusat gambar dalam % tinggi gambar (relatif proyektor; gantung plafon = terbalik): 0% = tepat di sumbu lensa,
+              Vertikal = geser pusat gambar dalam % tinggi gambar (relatif badan proyektor; Instalasi Ceiling = terbalik, jadi + bergeser ke bawah): 0% = tepat di sumbu lensa,
               50% = tepi gambar sejajar lensa (umum pada proyektor tanpa lens shift). Horizontal = % lebar gambar, + ke kanan.
               Batas = kemampuan lens shift lensa dari datasheet (Panasonic: VS1 / VS2 / HS); 0 = tidak dibatasi.
             </Catatan>
