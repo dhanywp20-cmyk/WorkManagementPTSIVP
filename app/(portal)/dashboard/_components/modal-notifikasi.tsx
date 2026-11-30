@@ -192,14 +192,15 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
       style={{ background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(12px)', border: '1px solid rgba(0,0,0,0.09)', boxShadow: '0 1px 8px rgba(0,0,0,0.07)' }}>
       <button type="button" onClick={() => setPanelBuka(true)}
         aria-label={`Notifikasi: ${totalCount} - lihat rincian per bagian`} title="Lihat rincian notifikasi"
-        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg shrink-0 mr-1 min-h-[28px] transition-transform active:scale-95"
-        style={totalCount > 0
-          ? { background: 'linear-gradient(135deg, #dc2626, #b91c1c)', boxShadow: '0 1px 4px rgba(220,38,38,0.35)' }
-          : { background: 'rgba(0,0,0,0.05)' }}>
-        <svg aria-hidden="true" focusable="false" className="w-4 h-4" style={{ color: totalCount > 0 ? '#fff' : '#64748b' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        className="relative flex items-center justify-center w-8 h-8 rounded-lg shrink-0 mr-1 text-slate-600 hover:bg-slate-900/5 active:bg-slate-900/10 transition-colors">
+        <svg aria-hidden="true" focusable="false" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
-        {totalCount > 0 && <span className="text-white font-bold text-xs leading-none">{totalCount}</span>}
+        {totalCount > 0 && (
+          <span aria-hidden="true" className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
+            {totalCount > 99 ? '99+' : totalCount}
+          </span>
+        )}
       </button>
       <div className="relative">
         <button type="button" onClick={toggleNotifAlerts} disabled={pushProses}

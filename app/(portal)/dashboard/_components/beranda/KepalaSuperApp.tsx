@@ -48,11 +48,17 @@ export function KepalaSuperApp({ judul, menu, adaAgenda, ringkas, openMenu }: {
             <h1 className="text-[21px] font-extrabold leading-tight tracking-tight truncate">{judul}</h1>
           </div>
           <button type="button" onClick={bukaNotif} aria-label={notif > 0 ? `Notifikasi, ${notif} baru` : 'Notifikasi'}
-            className="relative w-11 h-11 rounded-full flex items-center justify-center shrink-0" style={{ background: 'rgba(255,255,255,0.18)' }}>
-            <svg aria-hidden="true" focusable="false" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-              <path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8" /><path d="M13.7 21a2 2 0 01-3.4 0" />
+            className="relative w-11 h-11 rounded-full flex items-center justify-center shrink-0 active:scale-95 transition-transform"
+            style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
+            <svg aria-hidden="true" focusable="false" className="w-[21px] h-[21px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
             </svg>
-            {notif > 0 && <span aria-hidden="true" className="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-amber-400" style={{ boxShadow: `0 0 0 2px ${merek.warnaUtama}` }} />}
+            {notif > 0 && (
+              <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums"
+                style={{ color: merek.warnaUtama, boxShadow: `0 0 0 2px ${merek.warnaUtama}` }}>
+                {notif > 99 ? '99+' : notif}
+              </span>
+            )}
           </button>
         </div>
         <button type="button" onClick={bukaCari}

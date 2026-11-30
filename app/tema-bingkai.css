@@ -273,14 +273,11 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
 :root .kerangka-bingkai .sidebar-3d .kc-profil p:first-child { color: var(--kc-tinta) !important; }
 :root .kerangka-bingkai .sidebar-3d .kc-profil p:last-child { color: var(--kc-aksen-2) !important; }
 
-/* ── Nav bawah HP: bilah mengambang bersudut membulat ── */
+/* ── Nav bawah HP: bilah rata selebar layar, menempel di dasar, garis tipis di atas ── */
 :root .kerangka-bingkai .nav-bawah-3d {
-  margin: 0 10px 8px; border-radius: 24px; overflow: hidden;
-  background: var(--kc-permukaan) !important; border: 1px solid var(--kc-garis) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: var(--kc-bayang) !important;
+  margin: 0; border-radius: 0; border: 0 !important; border-top: 1px solid var(--kc-garis) !important;
+  background: var(--kc-permukaan) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
-:root .kerangka-bingkai .nav-bawah-3d button[aria-current="page"] > span.absolute:first-child { background: var(--kc-aksen) !important; }
 
 /* ── Panel isi (Dashboard & semua modul): wadah besar bersudut membulat, sedikit transparan ── */
 :root .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) {
@@ -377,11 +374,11 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
   :root .kerangka-bingkai .kepala-3d :is(button[aria-label^="Pencarian"], button[aria-label^="Notifikasi"], button[aria-label$="notifikasi"]) {
     height: 38px !important; min-width: 38px !important; min-height: 38px !important; border-radius: 12px !important; justify-content: center;
   }
-  :root .kerangka-bingkai .kepala-3d button[aria-label^="Notifikasi"] { padding: 0 10px !important; margin: 0 !important; }
+  :root .kerangka-bingkai .kepala-3d button[aria-label^="Notifikasi"] { padding: 0 !important; margin: 0 !important; width: 38px; }
   :root .kerangka-bingkai .kepala-3d button[aria-label^="Profil"] { width: 38px; height: 38px; }
 
   :root .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) { inset: 6px; border-radius: 20px; }
-  :root .kerangka-bingkai .nav-bawah-3d { margin: 0 6px 6px; border-radius: 20px; }
+  :root .kerangka-bingkai .nav-bawah-3d ~ footer { display: none; }
 
   :root .kerangka-bingkai .kepala-modul { position: relative !important; }
   :root .kerangka-bingkai .kepala-modul > div { padding-top: 12px; padding-bottom: 12px; row-gap: 10px; }
