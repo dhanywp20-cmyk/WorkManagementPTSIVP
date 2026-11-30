@@ -71,19 +71,19 @@ export function NavBawahMobile({ beranda, menu, akun, aksen = '#b45309' }: {
     <>
       <nav aria-label="Menu utama" className="nav-bawah-3d md:hidden shrink-0 relative"
         style={{ background: '#ffffff', borderTop: '1px solid rgba(15,23,42,0.08)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
-        <div className="grid h-16" style={{ gridTemplateColumns: `repeat(${tombol.length}, minmax(0, 1fr))` }}>
+        <div className="grid h-[60px]" style={{ gridTemplateColumns: `repeat(${tombol.length}, minmax(0, 1fr))` }}>
           {tombol.map(m => {
             const aktif = aktifKah(m);
             return (
               <button key={m.key} type="button" onClick={m.onPilih} aria-current={aktif ? 'page' : undefined}
                 aria-label={m.badge ? `${m.label}, ${m.badge} baru` : m.label}
                 aria-haspopup={m.key === '__menu' || m.key === '__akun' ? 'dialog' : undefined}
-                className="flex flex-col items-center justify-center gap-1 min-w-0 select-none [-webkit-tap-highlight-color:transparent]">
-                <span className="pil-nav flex items-center justify-center w-14 h-8 rounded-full transition-colors duration-200"
+                className="flex flex-col items-center justify-center gap-[4px] min-w-0 select-none [-webkit-tap-highlight-color:transparent]">
+                <span className="pil-nav flex items-center justify-center w-[56px] h-[30px] rounded-full transition-colors duration-200"
                   style={{ position: 'relative', background: aktif ? `color-mix(in srgb, ${aksen} 13%, transparent)` : 'transparent', color: aktif ? aksen : '#64748b' }}>
                   <IkonNav ikon={m.ikon} ukuran={22} />
                   {!!m.badge && m.badge > 0 && (
-                    <span className="absolute top-0 right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
+                    <span className="absolute top-[-2px] right-[8px] min-w-[16px] h-[16px] px-[4px] rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
                       {m.badge > 99 ? '99+' : m.badge}
                     </span>
                   )}
