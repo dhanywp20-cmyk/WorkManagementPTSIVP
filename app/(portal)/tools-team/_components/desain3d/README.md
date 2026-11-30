@@ -34,6 +34,8 @@ Arah ketergantungan **satu arah**: `panel → (aksi, simpan, ekspor, mesin) → 
 | `cahaya.ts` | lampu, lux langsung + pantul, cahaya siang, kontras proyektor |
 | `audio.ts` | speaker, line array, cakupan speaker plafon |
 | `proyektor.ts` | lensa (throw ratio, zoom, koreksi jarak L = TR × W − b, batas lens shift, rasio 16:9/16:10/17:9/4:3/21:9), arah, sinar ke layar, luminance (lux × gain / π) - setara kalkulator Panasonic TDC (uji/proyektor-panasonic.ts) |
+| `efekRasio.ts` | efek rasio sinyal terhadap panel proyektor: ikut / penuh / pillarbox / letterbox, bagian panel terpakai, saran resolusi panel |
+| `plafon.ts` | model plafon (polos, kotak-kotak rangka T, open cell): garis modul seimbang, letak proyektor di modul, bukaan proyektor tanam, bidang tanpa bukaan |
 | `blending.ts` | area blending antar proyektor: lebar (cm) menyusuri permukaan & persen gambar (piksel dari resolusi panel) |
 | `susunBlending.ts` | susun proyektor identik jadi edge blending ke layar seperti kalkulator Panasonic: lurus tanpa keystone, TR dalam rentang zoom, lens shift dalam daerah lensa |
 | `lensaPanasonic.ts` | lensa nyata PT-MZ882 (ELU20 / ELW22 / ELW20 / ELS20) untuk template Mapping, Immersive & Simulator - angka sama dengan Pustaka (uji/desain3d-template-lensa.ts) |
@@ -66,6 +68,7 @@ satu baris di tabel (TypeScript menolak bila ada jenis yang terlewat).
 | `mapping.ts` | bidang mapping, objek mapping (bentuk dasar & siluet), model 3D impor |
 | `teks.ts` | teks manual: tulisan di kanvas 2D -> bidang (dinding / lantai) atau billboard menghadap kamera |
 | `ruangan.ts` | lantai & dinding tiap ruang, sekat, pintu & jendela |
+| `plafon.ts` | plafon tiap ruang (grup terpisah dari raycast): bidang berlubang, rangka T / sirip open cell, ruang gelap di atas bukaan, tampak hanya dari dalam ruang |
 | `permukaan.ts` | tekstur bahan: kayu, kain, gril speaker, logam berlubang, dinding aksen |
 | `tekstur.ts` / `konten.ts` / `rak.ts` | tekstur kanvas: lantai & lampu · konten layar (pola, CCTV, dashboard, home screen) · muka perangkat rack |
 

@@ -6,11 +6,12 @@ import {
   rasioGambarProyektor, throwRatioDari,
 } from '../../inti';
 import type { KonteksAtur } from './konteks';
+import { PlafonProyektor } from './PlafonProyektor';
 
 const mm = (v: number) => Math.round(v * 1000) / 1000;
 
 export function PosisiProyektor({ c }: { c: KonteksAtur }) {
-  const { b, batas, plafon, label, set, semua, ruang } = c;
+  const { b, batas, plafon, label, set, semua, ruang, onLihatPlafon } = c;
   const [peringatan, setPeringatan] = useState<string | null>(null);
   const jepit = (ubah: Pick<Benda, 'x' | 'z' | 'elev'>) => {
     const j = jepitProyektor({ ...b, ...ubah }, batas.x, batas.z, plafon);
@@ -65,6 +66,7 @@ export function PosisiProyektor({ c }: { c: KonteksAtur }) {
         )}
         {peringatan && <p className="text-[12px] font-semibold text-amber-700">{peringatan}</p>}
       </div>
+      <PlafonProyektor b={b} ruang={ruang} onTanam={y => ubahLensa('y', y)} onPusatkan={(x, z) => set(jepit({ x, z, elev: b.elev }))} onLihat={onLihatPlafon} />
       <Catatan>
         Badan proyektor: tengah X {f(b.x, 3)} · Z {f(b.z, 3)} m, bawah badan {f(b.elev, 3)} m dari lantai (untuk bracket / drop pole).
         {jp.cara === 'tegak' ? ' Layar & bidang datar: proyektor bergeser tegak lurus bidang, posisi kiri-kanan & tinggi lensa tetap.' : ' Bidang lengkung / dinding: proyektor bergeser searah sumbunya, titik bidik tetap.'}

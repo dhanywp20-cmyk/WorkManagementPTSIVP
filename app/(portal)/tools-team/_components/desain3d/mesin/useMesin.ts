@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { sesuaikanTinggi } from '../bangun';
+import { aturTampakPlafon } from '../bangun/plafon';
 import { daftarRuang, ikutUtama, jepitProyektor, magnet, ruangDari, tampilDi, togglePilih } from '../inti';
 import type * as T from 'three';
 import type { KeadaanDesain } from '../useKeadaanDesain';
@@ -132,12 +133,13 @@ export function useMesin(K: KeadaanDesain) {
         });
         scene.add(gizmo.getHelper ? gizmo.getHelper() : (gizmo as unknown as T.Object3D));
 
-        const grupRuang = new THREE.Group(), grupBenda = new THREE.Group(), grupBantu = new THREE.Group(), grupBayang = new THREE.Group();
-        scene.add(grupRuang, grupBenda, grupBantu, grupBayang);
+        const grupRuang = new THREE.Group(), grupBenda = new THREE.Group(), grupBantu = new THREE.Group(), grupBayang = new THREE.Group(), grupPlafon = new THREE.Group();
+        scene.add(grupRuang, grupBenda, grupBantu, grupBayang, grupPlafon);
+        scene.onBeforeRender = ((_r: unknown, _s: unknown, k: T.Camera) => aturTampakPlafon(grupPlafon, k)) as unknown as T.Scene['onBeforeRender'];
 
         mesin.current = {
           THREE, renderer, labelRenderer, scene, kamera, orbit,
-          gizmo: gizmo as unknown as Mesin['gizmo'], grupRuang, grupBenda, grupBantu, grupBayang, lampu: { matahari, langit },
+          gizmo: gizmo as unknown as Mesin['gizmo'], grupRuang, grupBenda, grupBantu, grupBayang, grupPlafon, lampu: { matahari, langit },
           CSS2DObject: CSS2DObject as unknown as Mesin['CSS2DObject'],
           GLTFExporter: GLTFExporter as unknown as Mesin['GLTFExporter'],
           GLTFLoader: GLTFLoader as unknown as Mesin['GLTFLoader'],
@@ -220,6 +222,7 @@ export function useMesin(K: KeadaanDesain) {
             vT.set(Math.min(bt.x + ls, Math.max(-ls, orbit.target.x)), Math.min(bt.t + ls, Math.max(-0.5, orbit.target.y)), Math.min(bt.z + ls, Math.max(-ls, orbit.target.z)));
             if (!vT.equals(orbit.target)) { vS.subVectors(vT, orbit.target); orbit.target.add(vS); kamera.position.add(vS); }
           }
+          if (orbit.maxPolarAngle > Math.PI / 2 && kamera.position.y < 0.15) kamera.position.y = 0.15;
           orbit.update(); jagaBayangan(); renderer.render(scene, kamera); labelRenderer.render(scene, kamera);
           const kini = performance.now();
           if (kini - tumpukTerakhir > 150) { tumpukTerakhir = kini; if (mesin.current) hindariTumpuk(labelRenderer.domElement, mesin.current); }

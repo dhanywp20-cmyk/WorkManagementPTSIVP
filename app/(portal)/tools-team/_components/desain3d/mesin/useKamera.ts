@@ -1,9 +1,12 @@
 'use client';
 import { useEffect } from 'react';
-import { ruangDari } from '../inti';
+import { type Benda, keDunia, lensaProyektor, ruangDari } from '../inti';
 import type { KeadaanDesain } from '../useKeadaanDesain';
-import { ARAH_SUDUT, type Sudut } from './tipe';
+import { ARAH_SUDUT, type Mesin, type Sudut } from './tipe';
 import { posisiPas, terbangKe } from './kamera';
+
+const SUDUT_BIASA = Math.PI / 2 - 0.02;
+const orbitBiasa = (m: Mesin, sudut = SUDUT_BIASA) => { m.orbit.maxPolarAngle = sudut; };
 
 export function useKamera(K: KeadaanDesain) {
   const { analisis, batas, benda, fokusRuang, kameraSiap, kotakRuang, mesin, pasSetelahTemplate, pilih, ruang, setTampilan, siap, sudutRef } = K;
@@ -16,6 +19,7 @@ export function useKamera(K: KeadaanDesain) {
 
   const kameraKe = (sudut: Sudut | 'kursi', fk: 'semua' | number = fokusRuang, langsung = false) => {
     const m = mesin.current; if (!m) return;
+    orbitBiasa(m);
     sudutRef.current = sudut;
     if (sudut === 'kursi') {
       const sel = benda.find(b => b.id === pilih && b.jenis === 'kursi');
@@ -38,6 +42,7 @@ export function useKamera(K: KeadaanDesain) {
 
   const pasKeLayar = (fk: 'semua' | number = fokusRuang, langsung = false, tidakLandai = false) => {
     const m = mesin.current; if (!m) return;
+    orbitBiasa(m);
     const { target, kotak } = fokusKotak(fk);
     const arah = m.kamera.position.clone().sub(m.orbit.target).normalize();
     const iso = new m.THREE.Vector3(...ARAH_SUDUT.iso).normalize();
@@ -71,6 +76,22 @@ export function useKamera(K: KeadaanDesain) {
     terbangKe(m, posisiPas(m, target, m.kamera.position.clone().sub(m.orbit.target).normalize(), kotak, 1.15), target);
   };
 
+  const lihatPlafon = (fokus?: Benda | null) => {
+    const m = mesin.current; if (!m) return;
+    const p = fokus ?? benda.find(b => b.id === pilih && b.jenis === 'proyektor') ?? null;
+    const ri = p ? ruangDari(ruang, p.x) : fokusRuang === 'semua' ? 0 : fokusRuang;
+    const k = kotakRuang[ri] ?? kotakRuang[0];
+    const lensa = p ? keDunia(p, lensaProyektor(p)) : null;
+    const tx = lensa ? lensa[0] : k.x0 + k.p / 2, tz = lensa ? lensa[2] : k.l / 2;
+    const mata = Math.max(0.6, Math.min(1.7, k.t - 0.9)), mundur = Math.min(p ? 2 : 3, Math.max(0.8, (k.t - mata) * (p ? 0.9 : 1.8)));
+    const pos = new m.THREE.Vector3(
+      Math.min(k.x0 + k.p - 0.3, Math.max(k.x0 + 0.3, tx + (tx > k.x0 + k.p / 2 ? -1 : 1) * mundur * 0.45)), mata,
+      Math.min(k.l - 0.3, Math.max(0.3, tz + (tz > k.l / 2 ? -1 : 1) * mundur)));
+    orbitBiasa(m, Math.PI - 0.08);
+    setTampilan('3d');
+    terbangKe(m, pos, new m.THREE.Vector3(tx, k.t - 0.05, tz));
+  };
+
   useEffect(() => {
     if (!siap) return;
     if (!kameraSiap.current) { kameraSiap.current = true; kameraKe('iso', 'semua', true); return; }
@@ -86,5 +107,5 @@ export function useKamera(K: KeadaanDesain) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ruang, siap]);
 
-  return { fokusBenda, fokusKotak, kameraKe, pasKeLayar, pilihSudut, putarKamera, zoom };
+  return { fokusBenda, fokusKotak, kameraKe, lihatPlafon, pasKeLayar, pilihSudut, putarKamera, zoom };
 }
