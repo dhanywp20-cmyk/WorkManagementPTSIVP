@@ -34,3 +34,4 @@ export * from './bom';
 export * from './objekDisinari';
 export * from './orang';
 export * from './transformasi';
+export * from './efekRasio';
