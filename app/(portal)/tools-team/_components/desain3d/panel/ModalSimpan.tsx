@@ -1,5 +1,6 @@
 'use client';
 import { ambilKunci, RUANG_AWAL } from '../useKeadaanDesain';
+import { rapikanMuat } from '../inti';
 import { Ikon } from '@/components/shared/Ikon';
 import { Modal } from '@/components/shared/Modal';
 import { HardDriveDownload } from 'lucide-react';
@@ -86,7 +87,7 @@ export function ModalSimpan({ a }: { a: AlatDesain }) {
             <ul className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 max-h-[50vh] overflow-y-auto p-0.5">
               {tersimpan.map(t => (
                 <li key={t.nama} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-[13px]">
-                  <button type="button" onClick={() => { const rb = { ...RUANG_AWAL, ...t.ruang }; setRuang(rb); setBenda(t.benda); riwayat.mulaiBaru({ ruang: rb, benda: t.benda }); setNamaDesain(t.nama); setDesainAktif(null); setLihatVersi(null); setAsal({ jenis: 'lokal', nama: t.nama }); setDasar(ambilKunci(rb, t.benda, t.nama)); setPilih(null); setModal(null); }}
+                  <button type="button" onClick={() => { const rb = { ...RUANG_AWAL, ...t.ruang }, bs = rapikanMuat(t.benda); setRuang(rb); setBenda(bs); riwayat.mulaiBaru({ ruang: rb, benda: bs }); setNamaDesain(t.nama); setDesainAktif(null); setLihatVersi(null); setAsal({ jenis: 'lokal', nama: t.nama }); setDasar(ambilKunci(rb, bs, t.nama)); setPilih(null); setModal(null); }}
                     className="text-blue-700 font-semibold hover:underline truncate text-left">{t.nama}</button>
                   <span className="flex items-center gap-2 shrink-0 text-slate-600">
                     <button type="button" disabled={sibukSimpan} onClick={() => void unggahLokal(t)}

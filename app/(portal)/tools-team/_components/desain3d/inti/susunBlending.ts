@@ -14,7 +14,7 @@ export interface HasilSusunBlending {
 }
 
 const SAMA: (keyof Benda)[] = [
-  'w', 'h', 'd', 'pasangProyektor', 'throwRatio', 'trMin', 'trMax', 'koreksiJarak', 'koreksiJarakTele', 'offsetLensa', 'offsetTetap',
+  'w', 'h', 'd', 'pasangProyektor', 'instalasi', 'throwRatio', 'trMin', 'trMax', 'koreksiJarak', 'koreksiJarakTele', 'offsetLensa', 'offsetTetap',
   'shiftAtasMaks', 'shiftBawahMaks', 'shiftHMaks', 'poligonShift', 'rasioProyektor', 'resolusiProyektor', 'lumen', 'kontrasAsli',
 ];
 

@@ -1,5 +1,5 @@
 import type * as T from 'three';
-import { type Benda, engselProyektor, gulungBadan, lensaDatar, pasangDari, PERMUKAAN_LAYAR, permukaanLayarDari, spekVideowall, tiltDari } from '../inti';
+import { type Benda, engselProyektor, gulungBadan, lensaDatar, pasangDari, PERMUKAAN_LAYAR, permukaanLayarDari, spekVideowall, terbalikDari, tiltDari } from '../inti';
 import { teksturGrid } from './tekstur';
 import { batang, blok, diLantai, type Konteks, kotak, mat, papan, pelatAntara, tiangAntara } from './dasar';
 import { teksturBerlubang, teksturGril } from './permukaan';
@@ -173,8 +173,8 @@ export function bangunLayar({ THREE, g, b, W }: Konteks) {
 }
 
 export function bangunProyektor({ THREE, g, b, W }: Konteks) {
-  const meja = b.pasangProyektor === 'meja';
-  const utama = g;
+  const meja = b.pasangProyektor === 'meja', terbalik = terbalikDari(b);
+  const utama = g, ya = (v: number) => (terbalik ? b.h - v : v);
   const badan = new THREE.Group();
   {
   const g = badan;
@@ -214,18 +214,18 @@ export function bangunProyektor({ THREE, g, b, W }: Konteks) {
     }
   } else if (!b.tanpaTiang) {
     const besi = mat(THREE, 0x25282e, { metalness: 0.75, roughness: 0.35 });
-    const hub = new THREE.Vector3(0, b.h + 0.022, 0);
-    g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.016, 24), besi).translateY(b.h + 0.016));
+    const hub = new THREE.Vector3(0, ya(b.h + 0.022), 0);
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.016, 24), besi).translateY(ya(b.h + 0.016)));
     for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
-      const ujung = new THREE.Vector3(sx * b.w * 0.3, b.h + 0.004, sz * b.d * 0.28);
+      const ujung = new THREE.Vector3(sx * b.w * 0.3, ya(b.h + 0.004), sz * b.d * 0.28);
       g.add(tiangAntara(THREE, hub, ujung, 0.006, besi));
-      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.006, 12), besi).translateX(ujung.x).translateY(b.h + 0.003).translateZ(ujung.z));
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.006, 12), besi).translateX(ujung.x).translateY(ya(b.h + 0.003)).translateZ(ujung.z));
     }
   }
   }
   const [, ey, ez] = engselProyektor(b);
   const pivot = new THREE.Group(); pivot.position.set(0, ey, ez);
-  const gb = gulungBadan(b), gulung = new THREE.Group();
+  const gb = gulungBadan(b, true), gulung = new THREE.Group();
   gulung.position.set(0, gb.y - ey, -ez); gulung.rotation.z = gb.g;
   badan.position.set(0, -b.h / 2, 0); gulung.add(badan); pivot.add(gulung);
   pivot.rotation.x = -(tiltDari(b) * Math.PI) / 180;

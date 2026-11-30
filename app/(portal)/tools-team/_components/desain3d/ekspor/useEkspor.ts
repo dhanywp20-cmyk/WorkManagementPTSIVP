@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { bukaCetak, esc, type Lembar, namaBerkas, unduhKanvasPNG, unduhLembarPNG, unduhUrl } from '../../bersama/cetak';
+import { instalasiDari, LABEL_INSTALASI } from '../inti';
 import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, skalaDenah, svgDenah, formatPanjang, penggarisSah, rincianGaris, type Benda, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
 import { denganLegendaSamping, gambarLegendaBaris, htmlLegendaKabel } from '../panel/LegendaKabel';
 import { f } from '../../bersama/ui';
@@ -153,7 +154,7 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
           isi: proyektor.map(({ p, sn }) => {
             const g = gambarDiSasaran(p, benda, ruang), u = ukuranTampak(p, g.lebar, g.tinggi), roll = rollDari(p);
             return [p.modelProduk ? `${p.nama} (${p.modelProduk})` : p.nama,
-              `${p.pasangProyektor === 'meja' ? 'Portabel di meja' : `${p.tanpaTiang ? 'Melayang / rangka' : 'Plafon'} (${fm(p.elev)} m dari lantai)`}${roll ? ` · putar ${fm(roll, 0)}°${potretDari(p) ? ' (potret)' : ''}` : ''}`,
+              `${p.pasangProyektor === 'meja' ? 'Portabel di meja' : `${p.tanpaTiang ? 'Melayang / rangka' : 'Plafon'} (${fm(p.elev)} m dari lantai)`} · ${LABEL_INSTALASI[instalasiDari(p)].menu}${roll ? ` · putar ${fm(roll, 0)}°${potretDari(p) ? ' (potret)' : ''}` : ''}`,
               g.sasaran?.nama ?? 'Dinding / permukaan', `${fm(g.jarak)} m`, `${fm(u.lebar)} × ${fm(u.tinggi)} m`, `${fm(throwRatioDari(p))} : 1`, sn.trPas ? `${fm(sn.trPas)} : 1` : '—'];
           }),
         }, {

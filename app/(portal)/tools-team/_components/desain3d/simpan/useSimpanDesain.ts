@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { unduhUrl } from '../../bersama/cetak';
-import { type Benda, idBaru, rapikanLED, type Ruang } from '../inti';
+import { type Benda, idBaru, rapikanMuat, type Ruang } from '../inti';
 import { denganLegendaSamping } from '../panel/LegendaKabel';
 import { bacaDesainGLB, dataDesainFile, KUNCI_DESAIN, namaFileDesain } from './file-glb';
 import { daftarkanTekstur, teksturUntukFile, teksturUntukSimpan } from './teksturRuang';
@@ -67,7 +67,7 @@ export function useSimpanDesain(K: KeadaanDesain) {
     }
     const namaBerkas = file.name;
     const pasang = (bendaMentah: Benda[]) => {
-      const bendaBaru = rapikanLED(bendaMentah);
+      const bendaBaru = rapikanMuat(bendaMentah);
       const rb = { ...RUANG_AWAL, ...d.ruang };
       ruangRef.current = rb;
       setRuang(rb); setBenda(bendaBaru); setNamaDesain(d.nama);
@@ -222,7 +222,7 @@ export function useSimpanDesain(K: KeadaanDesain) {
       if (m) for (const [idL, url] of Object.entries(d.data.layar ?? {})) {
         muatGambarLayar(m, idL, url, gambarLayar.current, () => setVersiGambar(v => v + 1));
       }
-      const bendaBuka = rapikanLED(d.data.benda);
+      const bendaBuka = rapikanMuat(d.data.benda);
       setRuang(ruangBaru); setBenda(bendaBuka); setNamaDesain(d.nama);
       setAsal({ jenis: 'baru' }); setDasar(ambilKunci(ruangBaru, bendaBuka, d.nama));
       riwayat.mulaiBaru({ ruang: ruangBaru, benda: bendaBuka });

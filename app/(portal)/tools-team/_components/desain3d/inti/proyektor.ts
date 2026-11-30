@@ -1,3 +1,4 @@
+import { arahShiftV, terbalikDari } from './instalasi';
 import { daftarRuang, ruangDari } from './ruang';
 import { type Benda, type Kotak, type PermukaanLayar, type RasioProyektor, type ResolusiProyektor, type Ruang, type Titik, warnaSah } from './tipe';
 
@@ -15,12 +16,12 @@ export function ukuranTampak(b: Pick<Benda, 'roll'>, lebar: number, tinggi: numb
   const g = (rollDari(b) * Math.PI) / 180, c = Math.abs(Math.cos(g)), s = Math.abs(Math.sin(g));
   return { lebar: lebar * c + tinggi * s, tinggi: lebar * s + tinggi * c };
 }
-export function gulungBadan(b: Pick<Benda, 'roll' | 'w' | 'h' | 'pasangProyektor'>) {
-  const g = (rollDari(b) * Math.PI) / 180, c = Math.cos(g), s = Math.sin(g), separuh = (b.w * Math.abs(s) + b.h * Math.abs(c)) / 2;
+export function gulungBadan(b: Pick<Benda, 'roll' | 'w' | 'h' | 'pasangProyektor' | 'instalasi'>, fisik = false) {
+  const g = ((rollDari(b) + (fisik && terbalikDari(b) ? 180 : 0)) * Math.PI) / 180, c = Math.cos(g), s = Math.sin(g), separuh = (b.w * Math.abs(s) + b.h * Math.abs(c)) / 2;
   return { g, c, s, y: b.pasangProyektor === 'meja' ? separuh : b.h - separuh };
 }
 export function lensaBadan(b: Benda): Titik {
-  const [x, y, z] = lensaDatar(b), { c, s, y: yc } = gulungBadan(b), dy = y - b.h / 2;
+  const [x, y, z] = lensaDatar(b), { c, s, y: yc } = gulungBadan(b, true), dy = y - b.h / 2;
   return [x * c - dy * s, x * s + dy * c + yc, z];
 }
 export function lebarAsliUntuk(p: Benda, w: number, h: number, muat = false) {
@@ -236,7 +237,7 @@ export function sinarProyektor(p: Benda, semua: Benda[], ruang: Ruang): Sinar {
   const maju = [Math.sin(r), Math.cos(r)];
   const ri = ruangDari(ruang, p.x);
   const tr = throwRatioDari(p), rasioG = rasioGambarProyektor(p);
-  const naikTurun = p.pasangProyektor === 'meja' ? 1 : -1;
+  const naikTurun = arahShiftV(p);
   const offV = offsetLensaDari(p), geserH = geserLensaDari(p);
   const kananP: Titik = [-Math.cos(r), 0, Math.sin(r)];
   const { c: cg, s: sg } = gulungBadan(p);
@@ -304,7 +305,7 @@ export function shiftOtomatis(p: Benda, semua: Benda[], ruang: Ruang) {
   if (p.offsetTetap !== undefined) return null;
   const s = sinarProyektor(p, semua, ruang);
   if (!s.layar || s.selisihV === null || s.selisihH === null) return null;
-  const naikTurun = p.pasangProyektor === 'meja' ? 1 : -1;
+  const naikTurun = arahShiftV(p);
   const searah = -Math.cos(((p.rot - s.layar.rot) * Math.PI) / 180);
   let v = Math.min(1.5, Math.max(-0.5, offsetLensaDari(p) - s.selisihV / (naikTurun * s.tinggi)));
   let g = Math.abs(searah) < 0.2 ? geserLensaDari(p) : Math.min(0.6, Math.max(-0.6, geserLensaDari(p) - s.selisihH / (s.lebar * searah)));
@@ -362,7 +363,7 @@ export function pasangKeLayar(p: Benda, l: Benda, k: Kotak, ruang: Ruang, sasara
   const jarak = Math.max(0.5, Math.min(jarakPerlu, bebas));
   const tinggiGambar = lebarGambarDi(p, jarak, tr) * rasioG;
 
-  const arahV = plafon ? -1 : 1, off0 = potret ? 0 : offsetLensaDari(p), efekV = potret ? 0 : arahV * tinggiGambar;
+  const arahV = arahShiftV(p), off0 = potret ? 0 : offsetLensaDari(p), efekV = potret ? 0 : arahV * tinggiGambar;
   const yLokal = lensaBadan(p)[1];
   const elev = plafon
     ? Math.max(0.3, Math.min(k.t - p.h - 0.06, S[1] - efekV * off0 - yLokal))
