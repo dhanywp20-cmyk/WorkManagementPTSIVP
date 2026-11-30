@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import { BarSub } from './led/panel/BarSub';
 import { ModalBersama } from './led/panel/ModalBersama';
 import { TampilanDaya } from './led/panel/TampilanDaya';
@@ -24,6 +25,7 @@ export function KalkulatorLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
   const K = useKeadaanLED({ subAwal, onSub });
   useDrafLokal('wm_led_draf', K.isian, d => { K.terapkan(d); K.riwayat.mulaiBaru(d); });
   const E = useEksporLED(K);
+  useEffect(() => { K.aturSvgKoneksi(E.svgKoneksi); });
   const a: AlatLED = { K, E };
 
   if (K.tampilan === 'daya') return <TampilanDaya a={a} />;

@@ -6,7 +6,7 @@ Menu **Tools Team** (`app/tools-team/page.tsx`) berisi tiga alat. Tiap alat puny
 ```
 _components/
   Desain3D.tsx       kerangka Desain 3D Ruang AV        → desain3d/  (lihat desain3d/README.md)
-  KalkulatorLED.tsx  kerangka LED Videotron             → led/
+  KalkulatorLED.tsx  kerangka LED Configurator        → led/
   KalkulatorAV.tsx   kerangka Kalkulator AV (5 sub)     → av/
   SLD.tsx            kerangka Single Line Diagram       → sld/ (logika murni lib/sld/, diuji uji/sld.ts)
   ChecklistBarang.tsx kerangka Checklist Barang         → cekbarang/ (impor Excel / PDF, PDF hasil + tanda tangan;
@@ -19,12 +19,15 @@ _components/
 Rumus murni yang dipakai lintas modul (ukuran layar, lumen, bandwidth, SPL, hitung LED,
 koneksi & daya LED) ada di `lib/av/hitung.ts` dan diuji di `uji/av-hitung.ts`.
 
-## led/ — LED Videotron
+## led/ — LED Configurator
 
 ```
 led/
   useKeadaanLED.ts    isian, referensi produk, hasil hitung, hardware Novastar, data koneksi & daya, BOM
   useEksporLED.ts     ringkasan teks, lembar cetak / PNG (LED, BOM & penawaran, Screen & Power Connection)
+                      svgKoneksi = lembar Screen Connection versi SVG murni (lib/lembar-svg.ts): disimpan sebagai svg_koneksi
+                      (lampiran & zip Request Design) dan dipakai tombol PNG / SVG di kanvas, isinya sama dengan export AV Design.
+                      Diuji uji/led-dokumen-koneksi.ts
   data.ts             pengaturan BOM, pitch & cabinet umum, daya / berat per m²
   layar.ts            multi screen: Screen 2, 3, … (modul & ukuran sendiri) dalam isian.layarLain; Screen 1 = isian utama.
                       Semua screen digerakkan SATU video processor: hardware dipilih dari total piksel & port (hTotal),

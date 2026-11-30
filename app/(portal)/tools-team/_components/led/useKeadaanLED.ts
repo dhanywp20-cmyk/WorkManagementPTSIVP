@@ -4,7 +4,6 @@ import { useRiwayat } from '../bersama/riwayat';
 import { useBerkas } from '../bersama/berkas/useBerkas';
 import { f } from '../bersama/ui';
 import { adapterLED, type EkstraLED } from './adapterLED';
-import { svgPosterKoneksiMulti } from './koneksi/svg';
 import type { PengaturanKoneksi } from './koneksi/data';
 import { layarBaru, type LayarTambahan, MAKS_LAYAR } from './layar';
 import { useReferensiLED } from './referensi/useReferensiLED';
@@ -43,11 +42,13 @@ export function useKeadaanLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
     vpSaja, vpM, vpAio, kartuM, teksHw, hwKoneksi, lewat4K, n, tKon, hDaya, ctrlBom, barisBom, nilaiPenawaran, adaHarga, selisihW, selisihH, dataKoneksi, dataDaya,
     layarTurunan, multi, modulCampur, hTotal, layarKoneksi, mKon, layarDaya, sirkuitTotal } = useTurunanLED(isian, refData);
 
+  const svgKoneksiRef = useRef<() => string>(() => '');
+  const aturSvgKoneksi = (fn: () => string) => { svgKoneksiRef.current = fn; };
   const ekstra = useRef<() => EkstraLED>(() => ({ ringkasan: { project: '', customer: '', kode: '', lebarM: 0, tinggiM: 0, resX: 0, resY: 0, jumlahCab: 0, screen: 1 }, svg: () => '' }));
   useEffect(() => {
     ekstra.current = () => ({
       ringkasan: { project, customer, kode: labelLED.slice(0, 30), lebarM: h.lebarM, tinggiM: h.tinggiM, resX: h.resX, resY: h.resY, jumlahCab: hTotal.jumlahCab, screen: multi ? hTotal.screen : n },
-      svg: () => svgPosterKoneksiMulti(layarKoneksi, pisahKartu, 'Screen Connection LED', [project || 'Tanpa nama project', customer].filter(Boolean).join(' — ')),
+      svg: () => svgKoneksiRef.current(),
     });
   });
   const adapter = useMemo(() => adapterLED(ekstra), []);
@@ -97,7 +98,17 @@ export function useKeadaanLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
   const hapusLayar = (i: number) => setLayarLain(daftar => daftar.filter((_, j) => j !== i - 1));
   const ubahKoneksiLayar = (i: number, s: PengaturanKoneksi) => (i === 0 ? setKoneksi(s) : ubahLayar(i, { koneksi: s }));
 
-  return { ruang, setRuang, refHilang, hTotal, hapusLayar, modulCampur, layarDaya, layarKoneksi, layarLain, layarTurunan, mKon, multi, namaLayar, pisahKartu, setNamaLayar, setPisahKartu, sirkuitTotal, tambahLayar, ubahKoneksiLayar, ubahLayar, adaHarga, baris, barisBom, barisIn, beratUnit, beratUnitEf, bit, berkas, bom, brandAda, brandAktif, bukaRef, bulat, cabH, cabKey, cabW, ctrlBom, customer, daftarKartu, daftarModul, daftarVP, dataDaya, dataKoneksi, dayaLED, dayaUnit, dayaUnitEf, faktorDaya, faktorRata, h, hDaya, hanyaLihat, harga, hw, hwKoneksi, isian, kartuM, kartuPilih, kolom, kolomIn, koneksi, labelLED, lewat4K, lingkungan, luasUnit, mode, modeHw, modul, modulBrand, modulKode, n, namaUnit, nilaiPenawaran, opsiBulat, pembuat, pilihBrand, pilihCab, pilihModul, pindah, pitch, project, px, pxIn, refLED, refresh, resetUnit, riwayat, satuan, screen, selisihH, selisihW, setBarisIn, setBeratUnit, setBit, setBom, setBukaRef, setBulat, setCabH, setCabKey, setCabW, setCustomer, setDayaLED, setDayaUnit, setFaktorDaya, setFaktorRata, setHarga, setKartuPilih, setKolomIn, setKoneksi, setLingkungan, setMode, setModeHw, setModulKode, setPembuat, setPitch, setProject, setPxIn, setRefresh, setSatuan, setScreen, setTampilan, setTanggal, setTargetH, setTargetW, setTegangan, setVpPilih, tKon, tampilan, tanggal, targetH, targetW, tegangan, teksHw, terapkan, u, vpAio, vpM, vpPilih, vpSaja };
+  return {
+    aturSvgKoneksi, ruang, setRuang, refHilang, hTotal, hapusLayar, modulCampur, layarDaya, layarKoneksi, layarLain, layarTurunan, mKon, multi, namaLayar, pisahKartu,
+    setNamaLayar, setPisahKartu, sirkuitTotal, tambahLayar, ubahKoneksiLayar, ubahLayar, adaHarga, baris, barisBom, barisIn, beratUnit, beratUnitEf, bit, berkas, bom,
+    brandAda, brandAktif, bukaRef, bulat, cabH, cabKey, cabW, ctrlBom, customer, daftarKartu, daftarModul, daftarVP, dataDaya, dataKoneksi, dayaLED, dayaUnit,
+    dayaUnitEf, faktorDaya, faktorRata, h, hDaya, hanyaLihat, harga, hw, hwKoneksi, isian, kartuM, kartuPilih, kolom, kolomIn, koneksi, labelLED, lewat4K, lingkungan,
+    luasUnit, mode, modeHw, modul, modulBrand, modulKode, n, namaUnit, nilaiPenawaran, opsiBulat, pembuat, pilihBrand, pilihCab, pilihModul, pindah, pitch, project, px,
+    pxIn, refLED, refresh, resetUnit, riwayat, satuan, screen, selisihH, selisihW, setBarisIn, setBeratUnit, setBit, setBom, setBukaRef, setBulat, setCabH, setCabKey,
+    setCabW, setCustomer, setDayaLED, setDayaUnit, setFaktorDaya, setFaktorRata, setHarga, setKartuPilih, setKolomIn, setKoneksi, setLingkungan, setMode, setModeHw,
+    setModulKode, setPembuat, setPitch, setProject, setPxIn, setRefresh, setSatuan, setScreen, setTampilan, setTanggal, setTargetH, setTargetW, setTegangan, setVpPilih,
+    tKon, tampilan, tanggal, targetH, targetW, tegangan, teksHw, terapkan, u, vpAio, vpM, vpPilih, vpSaja
+  };
 }
 
 export type KeadaanLED = ReturnType<typeof useKeadaanLED>;

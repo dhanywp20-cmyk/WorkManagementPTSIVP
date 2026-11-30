@@ -139,7 +139,7 @@ export interface TeksturRuang { kunci: string; ubin: number }
 export interface Bukaan { id: string; ruang: number; sisi: SisiDinding; jenis: 'pintu' | 'jendela'; posisi: number; lebar: number; tinggi: number; ambang: number }
 export interface Kotak { x0: number; p: number; l: number; t: number }
 export const LABEL: Record<Jenis, string> = {
-  videowall: 'Videowall', led: 'LED Videotron', layar: 'Layar proyektor', ifp: 'Interactive display', tv: 'TV / Display',
+  videowall: 'Videowall', led: 'LED Display', layar: 'Layar proyektor', ifp: 'Interactive display', tv: 'TV / Display',
   meja: 'Meja', kursi: 'Kursi',
   speaker: 'Speaker', 'speaker-plafon': 'Speaker plafon', mic: 'Mic', touchpanel: 'Touch panel',
   kamera: 'Kamera', proyektor: 'Proyektor', rak: 'Rack server', lift: 'Display lift', model: 'Model 3D (GLB)',

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { namaBerkas, unduhSvgPNG, unduhUrl } from '../../bersama/cetak';
 import { type PengaturanKoneksi, rantaiDari, rapikanManual, susunKoneksi } from './data';
 import { KUNCI_VP, type LayarKoneksi, susunMulti } from './multi';
-import { svgKoneksiMulti, svgPosterKoneksiMulti } from './svg';
+import { svgKoneksiMulti } from './svg';
 import type { SelRC } from '@/lib/av/hitung';
 
 export interface PropsRuangKoneksi {
@@ -11,10 +11,11 @@ export interface PropsRuangKoneksi {
   onUbah: (i: number, s: PengaturanKoneksi) => void;
   pisahKartu: boolean; onPisahKartu: (v: boolean) => void;
   namaFile: string;
+  dokumen: () => string;
 }
 
 export function useRuangKoneksi(p: PropsRuangKoneksi) {
-  const { layar, onUbah: onUbahLayar, pisahKartu, onPisahKartu, namaFile } = p;
+  const { layar, onUbah: onUbahLayar, pisahKartu, onPisahKartu, namaFile, dokumen } = p;
   const m = useMemo(() => susunMulti(layar, pisahKartu), [layar, pisahKartu]);
   const [aktifIn, setAktifIn] = useState(0);
   const aktif = Math.min(aktifIn, m.per.length - 1);
@@ -101,15 +102,14 @@ export function useRuangKoneksi(p: PropsRuangKoneksi) {
   };
   const [samaW, setSamaW] = useState(256), [samaH, setSamaH] = useState(256);
 
-  const poster = () => svgPosterKoneksiMulti(layar, pisahKartu, 'Screen Connection LED', namaFile);
   const [pngStatus, setPngStatus] = useState<'siap' | 'proses' | 'gagal'>('siap');
   const unduhPNG = async () => {
     setPngStatus('proses');
-    try { await unduhSvgPNG(poster(), namaBerkas('Screen Connection', namaFile), 2); setPngStatus('siap'); }
+    try { await unduhSvgPNG(dokumen(), namaBerkas('Screen Connection', namaFile), 2); setPngStatus('siap'); }
     catch { setPngStatus('gagal'); setTimeout(() => setPngStatus('siap'), 2500); }
   };
   const unduhSVG = () => {
-    const url = URL.createObjectURL(new Blob([poster()], { type: 'image/svg+xml' }));
+    const url = URL.createObjectURL(new Blob([dokumen()], { type: 'image/svg+xml' }));
     unduhUrl(url, `${namaBerkas('Screen Connection', namaFile)}.svg`);
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
@@ -120,7 +120,7 @@ export function useRuangKoneksi(p: PropsRuangKoneksi) {
   const pAktif = k.port.find(x => x.port === off + portAktif);
   const resKalk = { x: d.kolom * d.pxX, y: d.baris * d.pxY };
 
-  return { aktif, alat, alatEf, b, d, g, gantiManual, k, keCustom, keManual, klikSel, m, nPortManual, nUnit, namaFile, off, onPisahKartu, onUbah, pAktif, pilihLayar, pisahKartu, pngStatus, portAktif, poster, rantaiSalin, rataBeban, resKalk, s, sRef, sama, samaH, samaW, selDari, seret, seretKe, setAlat, setPngStatus, setPortAktif, setSamaH, setSamaW, svg, t, terapkan, ubah, ubahJumlah, unduhPNG, unduhSVG, zona };
+  return { aktif, alat, alatEf, b, d, g, gantiManual, k, keCustom, keManual, klikSel, m, nPortManual, nUnit, namaFile, off, onPisahKartu, onUbah, pAktif, pilihLayar, pisahKartu, pngStatus, portAktif, rantaiSalin, rataBeban, resKalk, s, sRef, sama, samaH, samaW, selDari, seret, seretKe, setAlat, setPngStatus, setPortAktif, setSamaH, setSamaW, svg, t, terapkan, ubah, ubahJumlah, unduhPNG, unduhSVG, zona };
 }
 
 export type AlatRuangKoneksi = ReturnType<typeof useRuangKoneksi>;

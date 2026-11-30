@@ -80,10 +80,10 @@ export function KanvasKoneksi({ a }: { a: AlatRuangKoneksi }) {
               <button type="button" onClick={pas} title="Pas layar: tampilkan seluruh diagram" aria-label="Pas layar"
                 className="px-2 py-1.5 text-slate-700 hover:bg-slate-50 border-l border-slate-200 rounded-r-lg"><Maximize size={14} /></button>
             </div>
-            <button type="button" onClick={() => void unduhPNG()} disabled={pngStatus === 'proses'} title="Unduh diagram + legenda port sebagai gambar PNG (resolusi 2x)" className={kelasTombol}>
+            <button type="button" onClick={() => void unduhPNG()} disabled={pngStatus === 'proses'} title="Unduh dokumen Screen Connection (sama dengan Export & lampiran Request Design) sebagai PNG resolusi 2x" className={kelasTombol}>
               <IkonGambar size={14} /> {pngStatus === 'proses' ? 'Membuat...' : pngStatus === 'gagal' ? 'PNG gagal' : 'PNG'}
             </button>
-            <button type="button" onClick={unduhSVG} title="Unduh diagram sebagai SVG (vektor, bisa diedit di Illustrator / Inkscape)" className={kelasTombol}><Download size={14} /> SVG</button>
+            <button type="button" onClick={unduhSVG} title="Unduh dokumen Screen Connection sebagai SVG (vektor, bisa diedit di Illustrator / Inkscape)" className={kelasTombol}><Download size={14} /> SVG</button>
           </div>
         </div>
         <div ref={wadah} className="overflow-auto max-h-[80vh]">

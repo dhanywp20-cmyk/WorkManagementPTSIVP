@@ -75,4 +75,10 @@ export async function pngDariSvgPiksel(svg: string, sisi = 3000): Promise<Uint8A
   return new Uint8Array(await blob.arrayBuffer());
 }
 
-export const pdfDariSvg = async (svg: string, judul: string) => pdfDariGambar([await pngDariSvgPiksel(svg)], judul);
+export function sisiTajamSvg(svg: string) {
+  const { w, h } = ukuranSvgPiksel(svg);
+  const skala = Math.min(2.5, Math.sqrt(16e6 / Math.max(1, w * h)));
+  return Math.round(Math.max(3000, Math.min(12000, Math.max(w, h) * skala)));
+}
+
+export const pdfDariSvg = async (svg: string, judul: string) => pdfDariGambar([await pngDariSvgPiksel(svg, sisiTajamSvg(svg))], judul);

@@ -1,5 +1,6 @@
 'use client';
 import { bukaCetak, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
+import { svgLembar } from '@/lib/lembar-svg';
 import { f } from '../bersama/ui';
 import { ringkasanDaya, seksiCetakDaya } from './daya/teks';
 import { ringkasanKoneksiMulti, seksiCetakKoneksiMulti } from './koneksi/teks';
@@ -20,7 +21,7 @@ export function useEksporLED(K: KeadaanLED) {
   const perHw = multi ? ` untuk ${hTotal.screen} screen` : '/screen';
   const ringkasan = () => [
     project && `*${project}*${customer ? ` - ${customer}` : ''}`,
-    `*LED Videotron ${multi ? ledMulti : labelLED} ${lingkungan}*${n > 1 ? ` · ${n} screen identik` : ''}`,
+    `*LED Display ${multi ? ledMulti : labelLED} ${lingkungan}*${n > 1 ? ` · ${n} screen identik` : ''}`,
     `${namaUnit[0].toUpperCase()}${namaUnit.slice(1)} ${u.w}×${u.h} mm (${px.x}×${px.y} px): ${kolom} × ${baris} = ${h.jumlahCab} ${namaUnit}/screen${n > 1 ? `, total ${h.jumlahCab * n}` : ''}`,
     `Ukuran: ${f(h.lebarM)} × ${f(h.tinggiM)} m (${f(h.luasM2)} m², diagonal ${f(h.diagonalInci, 0)}")${n > 1 ? `, total ${f(h.luasM2 * n)} m²` : ''}`,
     `Resolusi: ${h.resX} × ${h.resY} px (${f(h.totalPx / 1e6, 2)} MP), rasio ${h.rasioTerdekat}`,
@@ -57,7 +58,7 @@ export function useEksporLED(K: KeadaanLED) {
         ...(hw.kartu ? [satu('Opsi B · Sending card', `${hw.kartu.qty}× ${hw.kartu.hw.nama}${multi ? perHw : ' / screen'} + video processor — ${hw.kartu.hw.ket}`)] : []),
       ];
     return {
-      judul: 'Kalkulator LED Videotron',
+      judul: 'LED Configurator',
       subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
       kepala: [['Tanggal', tanggal], ['Dibuat oleh', pembuat]],
       seksi: [
@@ -122,7 +123,7 @@ export function useEksporLED(K: KeadaanLED) {
   const pngLED = () => unduhLembarPNG(lembarLED(), namaBerkas('LED', labelLED, project, customer));
 
   const lembarBom = (): Lembar => ({
-    judul: adaHarga ? 'Penawaran LED Videotron' : 'Daftar Material LED Videotron',
+    judul: adaHarga ? 'Penawaran LED Display' : 'Daftar Material LED Display',
     subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
     kepala: [['Tanggal', tanggal], ['Dibuat oleh', pembuat]],
     seksi: [
@@ -191,6 +192,7 @@ export function useEksporLED(K: KeadaanLED) {
   });
   const cetakKoneksi = () => bukaCetak(lembarKoneksi());
   const pngKoneksi = () => unduhLembarPNG(lembarKoneksi(), namaBerkas('Screen Connection', labelLED, project, customer));
+  const svgKoneksi = () => svgLembar(lembarKoneksi());
   const teksKoneksi = () => [
     project && `*${project}*${customer ? ` - ${customer}` : ''}`,
     multi ? `*Screen Connection LED ${ledMulti}* · ${hTotal.screen} screen, 1 video processor`
@@ -199,5 +201,5 @@ export function useEksporLED(K: KeadaanLED) {
     (pembuat || tanggal) && `Dibuat: ${[pembuat, tanggal].filter(Boolean).join(', ')}`,
   ].filter(Boolean).join('\n');
 
-  return { cetak, cetakKoneksi, lembarBom, lembarDaya, lembarKoneksi, lembarLED, namaFile, pngKoneksi, pngLED, ringkasan, teksBom, teksDaya, teksKoneksi };
+  return { cetak, cetakKoneksi, lembarBom, lembarDaya, lembarKoneksi, lembarLED, namaFile, pngKoneksi, pngLED, ringkasan, svgKoneksi, teksBom, teksDaya, teksKoneksi };
 }

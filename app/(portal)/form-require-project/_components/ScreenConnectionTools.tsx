@@ -170,13 +170,13 @@ function PemilihLed({ buka, onTutup, projectName, namaRuang, sudah, sibuk, onPil
 
   return (
     <Modal buka={buka} onTutup={onTutup} judul="Tautkan Screen Connection dari AV Solution Tools" ukuran="md" ikon={<Ikon nama="🖥️" ukuran={18} />}
-      keterangan={`Untuk ${namaRuang}. Yang ditautkan adalah gambar Screen Connection saat hitungan terakhir disimpan di AV Solution Tools → LED Videotron.`}>
+      keterangan={`Untuk ${namaRuang}. Yang ditautkan adalah gambar Screen Connection saat hitungan terakhir disimpan di AV Solution Tools → LED Configurator.`}>
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="Cari nama hitungan, project, atau pembuat" aria-label="Cari hitungan LED"
         className="w-full rounded-xl border border-gray-200 px-3 py-2 text-base sm:text-sm mb-3" />
       {galat && <p className="text-[12px] text-rose-700 mb-2">{galat}</p>}
       {daftar === null ? <PemuatTeks label="Memuat…" /> : urut.length === 0 ? (
         <p className="text-sm text-gray-500">
-          {q ? 'Tidak ada hitungan yang cocok.' : 'Belum ada hitungan LED tersimpan.'} Buat & simpan di AV Solution Tools → LED Videotron.
+          {q ? 'Tidak ada hitungan yang cocok.' : 'Belum ada hitungan LED tersimpan.'} Buat & simpan di AV Solution Tools → LED Configurator.
         </p>
       ) : (
         <ul className="space-y-2">
