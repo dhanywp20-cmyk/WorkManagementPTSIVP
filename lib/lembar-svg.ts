@@ -185,10 +185,11 @@ function isiGambar(s: SeksiGambar, x: number, y: number): Blok {
   const gb = gambarBerurut(s.svg, datar ? x : x + 14, datar ? cy : cy + 14, datar ? DALAM : DALAM - 28, 10);
   out.push(gb.svg); cy += gb.h + (datar ? 0 : 14);
   if (s.statistik?.length) { const st = statistik(s.statistik, x, cy); out.push(st.svg); cy += st.h; }
-  const ket = blokTeks(s.ket ?? [], x + 14, cy - (datar ? 0 : 14), DALAM - 28, '#475569', 6);
-  const awas = blokTeks(s.peringatan ?? [], x + 14, cy - (datar ? 0 : 14) + ket.h, DALAM - 28, '#b91c1c', 4);
+  const yKet = cy + (datar ? 0 : 4);
+  const ket = blokTeks(s.ket ?? [], x + 14, yKet, DALAM - 28, '#475569', 6);
+  const awas = blokTeks(s.peringatan ?? [], x + 14, yKet + ket.h, DALAM - 28, '#b91c1c', 4);
   out.push(ket.svg, awas.svg);
-  cy += ket.h + awas.h + (datar && ket.h + awas.h ? 14 : 0);
+  if (ket.h + awas.h) cy = yKet + ket.h + awas.h + 14;
   return { svg: out.join(''), h: cy - y };
 }
 
