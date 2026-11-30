@@ -1,12 +1,17 @@
 'use client';
 import { useState } from 'react';
 import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/ui';
-import { BATAS_B, BATAS_TR, batasShift, bendaBaru, gantiRasioProyektor, isiDariKatalog, isiDariKatalogLain, geserLensaDari, keteranganPanel, koreksiJarakDari, lumenDari, rollDari, lumenGambarDari, offsetLensaDari, type KontenLayar, type PasangProyektor, RASIO_PROYEKTOR, RESOLUSI_PROYEKTOR, type RasioProyektor, type ResolusiProyektor, shiftOtomatis, throwRatioDari, warnaSah, warnaSinarProyektor, zoomLensa } from '../../inti';
+import {
+  BATAS_B, BATAS_TR, batasShift, bendaBaru, gantiRasioProyektor, isiDariKatalog, isiDariKatalogLain, geserLensaDari, koreksiJarakDari, lumenDari,
+  rollDari, offsetLensaDari, type KontenLayar, type PasangProyektor, RASIO_PROYEKTOR, RESOLUSI_PROYEKTOR, type RasioProyektor, type ResolusiProyektor,
+  shiftOtomatis, throwRatioDari, warnaSah, warnaSinarProyektor, zoomLensa
+} from '../../inti';
 import { PilihPanasonic } from '../../../pustaka/PilihPanasonic';
 import { PilihMerekLain } from '../../../pustaka/PilihMerekLain';
 import { RumusLensaPabrikan } from '../../../pustaka/RumusLensaPabrikan';
 import type { KonteksAtur } from './konteks';
 import { Bagian } from './TabAtur';
+import { PenjelasanRasio } from './PenjelasanRasio';
 
 export function AturProyektor({ c }: { c: KonteksAtur }) {
   const { b, kosong, label, onGambar, onUbah, ruang, set, semua } = c;
@@ -198,11 +203,7 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
             <Segmen label="Rasio sinyal (aspect ratio)" nilai={b.rasioProyektor ?? '16:9'}
               onUbah={(v: RasioProyektor) => set(gantiRasioProyektor(b, v))}
               opsi={(Object.keys(RASIO_PROYEKTOR) as RasioProyektor[]).map(k => ({ v: k, l: k }))} />
-            {keteranganPanel(b) && (
-              <p className="text-[12px] text-slate-700 leading-snug">
-                Sinyal {b.rasioProyektor ?? '16:9'} - {keteranganPanel(b)}: lumen gambar {Math.round(lumenGambarDari(b)).toLocaleString('id-ID')} dari {lumenDari(b).toLocaleString('id-ID')} lm.
-              </p>
-            )}
+            <PenjelasanRasio b={b} semua={semua} ruang={ruang} />
             <Catatan>
               Vertikal = geser pusat gambar dalam % tinggi gambar (relatif proyektor; gantung plafon = terbalik): 0% = tepat di sumbu lensa,
               50% = tepi gambar sejajar lensa (umum pada proyektor tanpa lens shift). Horizontal = % lebar gambar, + ke kanan.
