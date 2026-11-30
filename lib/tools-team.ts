@@ -215,6 +215,15 @@ export function bersihkanSvgKoneksi(x: unknown): string | null {
   return s;
 }
 
+export const svgKoneksiLama = (svg: string) => svg.includes('>PEMBAGIAN PORT LAN</text>');
+
+const ENTITAS: Record<string, string> = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&amp;': '&' };
+
+export function ringkasSvgLama(svg: string): string {
+  const m = /<text x="20" y="80"[^>]*>([^<]*)<\/text>/.exec(svg);
+  return m ? m[1].replace(/&(lt|gt|quot|#39|amp);/g, e => ENTITAS[e]) : '';
+}
+
 export function bersihkanRingkasanLED(x: unknown): RingkasanLED {
   const r = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
   const t = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');

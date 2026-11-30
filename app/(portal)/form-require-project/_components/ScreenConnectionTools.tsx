@@ -5,6 +5,7 @@ import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDia
 import { Ikon } from '@/components/shared/Ikon';
 import { type DataScreen, type TautanScreen, adaVersiBaru, formatLamaScreen, svgTautanScreen, tautanScreenKeTools, urlGambarSvg } from './screen-connection-request';
 import { PemuatTeks } from '@/components/shared/LoadingScreen';
+import { PerbaruiFormatScreen } from './PerbaruiFormatScreen';
 
 interface FileLed {
   id: string; nama: string; dibuat_oleh_nama: string; updated_at: string;
@@ -25,7 +26,7 @@ function Pratinjau({ requestId, t, kunci }: { requestId: string; t: TautanScreen
   const url = urlGambarSvg(svg);
   return (
     <div className="mt-2 rounded-lg border border-gray-100 bg-gray-50 p-2 space-y-1.5">
-      {formatLamaScreen(svg) && (
+      {formatLamaScreen(svg) && !t.bisa_format && (
         <div className="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] leading-snug text-amber-900">
           <p className="font-bold">Gambar ini masih format lama</p>
           <p className="mt-0.5">
@@ -124,6 +125,7 @@ export function ScreenConnectionTools({ requestId, roomIdx, namaRuang, projectNa
                       </p>
                     )}
                     {!t.led_id && <p className="mt-1 text-[11px] text-gray-500">Hitungan sumber sudah dihapus - gambar ini tetap tersimpan.</p>}
+                    {t.bisa_format && <PerbaruiFormatScreen requestId={requestId} t={t} onSelesai={muatUlang} />}
                   </div>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">

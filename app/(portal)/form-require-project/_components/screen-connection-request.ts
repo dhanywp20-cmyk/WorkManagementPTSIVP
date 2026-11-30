@@ -1,4 +1,7 @@
 import type { IzinRuang } from './desain-3d-request';
+import { svgKoneksiLama } from '@/lib/tools-team';
+
+export const formatLamaScreen = svgKoneksiLama;
 
 export interface TautanScreen {
   id: string;
@@ -10,6 +13,8 @@ export interface TautanScreen {
   created_at: string;
   updated_at: string;
   sumber: { nama: string; updated_at: string } | null;
+  format_lama?: boolean;
+  bisa_format?: boolean;
 }
 
 export type DataScreen = { tautan: TautanScreen[]; izin: IzinRuang[]; galat?: string };
@@ -44,7 +49,5 @@ export function svgTautanScreen(requestId: string, t: Pick<TautanScreen, 'id' | 
   }
   return p;
 }
-
-export const formatLamaScreen = (svg: string) => svg.includes('>PEMBAGIAN PORT LAN</text>');
 
 export const urlGambarSvg = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;

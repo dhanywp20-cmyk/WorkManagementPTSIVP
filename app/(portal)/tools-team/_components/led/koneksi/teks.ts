@@ -68,6 +68,14 @@ export function ringkasanKoneksiMulti(layar: LayarKoneksi[], pisahKartu: boolean
   ].filter(Boolean).join('\n');
 }
 
+export function sidikKoneksi(layar: LayarKoneksi[], pisahKartu: boolean): string {
+  const m = susunMulti(layar, pisahKartu), t = m.gabung, k = t.hasil, d = m.per[0].d;
+  const kontrol = `${t.portTerpakai} port LAN${t.ppkPenuh > 0 ? ` · ${t.controller} controller × ${t.ppkPenuh} port` : ''}${teksCadangan(t)}`;
+  return m.multi
+    ? `${m.per.length} screen · 1 video processor${d.namaHw ? ` ${d.namaHw}` : ''} · ${k.sel.length} receiving card${t.rc ? ` ${t.rc.nama}` : ''} · ${kontrol} · ${m.per.map(b => `${b.nama} ${b.t.resX}×${b.t.resY}`).join(', ')}`
+    : `${k.sel.length} receiving card${t.rc ? ` ${t.rc.nama}` : ''} (${t.K} × ${t.B}) · ${t.resX} × ${t.resY} px · ${kontrol} · ${teksCara(m.per[0].s)}`;
+}
+
 export function seksiCetakKoneksiMulti(layar: LayarKoneksi[], pisahKartu: boolean): Seksi[] {
   if (layar.length === 1) return seksiCetakKoneksi(layar[0].d, layar[0].s);
   const m = susunMulti(layar, pisahKartu), g = m.gabung, k = g.hasil;

@@ -2,17 +2,18 @@ import { readFileSync } from 'node:fs';
 import { KONEKSI_AWAL, type DataKoneksi, susunKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/data';
 import { svgKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/svg';
 import { ketLabelSel } from '../app/(portal)/tools-team/_components/led/koneksi/svgModul';
-import { seksiCetakKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
+import { seksiCetakKoneksi, sidikKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
 import { seksiPanggung } from '../app/(portal)/tools-team/_components/led/panggung/seksiPanggung';
 import { htmlLembar, type Lembar } from '../lib/lembar-cetak';
 import { svgLembar } from '../lib/lembar-svg';
 import { sisiTajamSvg } from '../lib/pdf-gambar';
-import { bersihkanSvgKoneksi, MAKS_SVG_KONEKSI } from '../lib/tools-team';
+import { bersihkanSvgKoneksi, MAKS_SVG_KONEKSI, ringkasSvgLama, svgKoneksiLama } from '../lib/tools-team';
 import { formatLamaScreen } from '../app/(portal)/form-require-project/_components/screen-connection-request';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
 const baca = (p: string) => readFileSync(p, 'utf8');
+const n2 = (v: number) => Math.round(v * 10) / 10;
 const T = 'app/(portal)/tools-team/';
 const L = `${T}_components/led/`;
 
@@ -98,9 +99,41 @@ console.log('\n5. Request Design memberi petunjuk bila gambar tersimpan masih fo
   const lama = '<svg xmlns="http://www.w3.org/2000/svg"><text x="20" y="30">PEMBAGIAN PORT LAN</text><text>S kolom</text></svg>';
   cek('poster lama dikenali, dokumen baru tidak', formatLamaScreen(lama) && !formatLamaScreen(dok));
   const ui = baca('app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx');
-  cek('petunjuk format lama: Buka di AV Solution Tools → Simpan → Perbarui, plus alasan kunci', ui.includes('{formatLamaScreen(svg) && (') && ui.includes('tekan Simpan, lalu tekan Perbarui')
+  cek('petunjuk manual hanya bila tidak bisa diubah otomatis: Buka di AV Solution Tools → Simpan → Perbarui, plus alasan kunci', ui.includes('{formatLamaScreen(svg) && !t.bisa_format && (') && ui.includes('tekan Simpan, lalu tekan Perbarui')
     && ui.includes('Ruangan sudah Completed, jadi Perbarui terkunci.') && ui.includes('`Perbarui belum bisa: ${kunci}`') && ui.includes('kunci={kunci}'));
   cek('alasan kunci tidak tampil dua kali untuk ruangan Completed', ui.includes('{kunci && !kunciBawah && ') && ui.includes('{kunciBawah && tautan.length > 0 && ('));
+}
+
+console.log('\n6. Gambar format lama diubah otomatis ke format Export AV Design');
+{
+  const t = susunKoneksi(modul(13, 14), KONEKSI_AWAL);
+  const sidik = sidikKoneksi([{ nama: 'Screen 1', d: modul(13, 14), s: KONEKSI_AWAL }], true);
+  cek(`sidik = ringkasan poster lama ("${sidik.slice(0, 60)}…")`, sidik === `${t.hasil.sel.length} receiving card (${t.K} × ${t.B}) · ${t.resX} × ${t.resY} px · ${t.portTerpakai} port LAN · ${t.controller} controller × ${t.ppkPenuh} port · mulai kiri atas, mendatar pola S, baris utuh`);
+  const poster = `<svg xmlns="http://www.w3.org/2000/svg"><text x="20" y="80" font-size="12" font-weight="600" fill="#334155">3 screen · 1 video processor H2 (H_20xRJ45) &amp; &lt;x&gt;</text><text>PEMBAGIAN PORT LAN</text></svg>`;
+  cek('ringkasan poster lama terbaca (entitas XML dikembalikan), dokumen baru tidak punya', ringkasSvgLama(poster) === '3 screen · 1 video processor H2 (H_20xRJ45) & <x>' && ringkasSvgLama(dok) === '' && svgKoneksiLama(poster) && !svgKoneksiLama(dok));
+  const rute = baca('app/api/form-require-project/[id]/screen-connection/route.ts');
+  cek('daftar tautan menandai format_lama & bisa_format (tim PTS, versi hitungan sama)', rute.includes(".like('svg', POLA_LAMA)") && rute.includes('format_lama: formatLama, bisa_format: formatLama && !!t.led_id && timPTS(user.role)')
+    && rute.includes('sumber.updated_at === t.sumber_diubah_at'));
+  cek('PATCH format_baru: versi harus sama, gambar baru wajib bukan format lama, hanya menimpa gambar lama', rute.includes("if (fb) return ubahFormat(db, request, user, t, sumber, fb);")
+    && rute.includes('sumber.updated_at !== t.sumber_diubah_at || fb.sumber_updated_at !== sumber.updated_at') && rute.includes('if (!svg || svgKoneksiLama(svg))')
+    && rute.includes(".eq('sumber_diubah_at', sumber.updated_at).like('svg', POLA_LAMA)") && rute.includes('formatSaja && timPTS(role)'));
+  const ubah = rute.slice(rute.indexOf('async function ubahFormat'), rute.indexOf('export async function DELETE'));
+  cek('ubah format tidak mengirim pesan chat, hanya audit', !ubah.includes('project_messages') && ubah.includes("from('audit_trail')"));
+  const klien = baca('app/(portal)/form-require-project/_components/PerbaruiFormatScreen.tsx'), buat = baca(`${L}BuatUlangKoneksi.tsx`);
+  const ui = baca('app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx');
+  cek('Request Design menghitung ulang dari hitungan sumber & hanya menyimpan bila sidik sama', klien.includes("import('../../tools-team/_components/led/BuatUlangKoneksi')") && klien.includes('ringkasSvgLama(lama')
+    && klien.includes('format_baru: { svg, sumber_updated_at: sumber.diubah }') && buat.includes('sidikKoneksi(K.layarKoneksi, K.pisahKartu) !== sidik') && buat.includes('onHasil(E.svgKoneksi())'));
+  cek('ScreenConnectionTools menjalankan ubah otomatis untuk tautan bisa_format', ui.includes('{t.bisa_format && <PerbaruiFormatScreen requestId={requestId} t={t} onSelesai={muatUlang} />}'));
+}
+
+console.log('\n7. Keterangan gambar tidak menempel ke gambar');
+{
+  const kecil = svgLembar({ judul: 'Uji', subjudul: '', kepala: [], seksi: [{ judul: 'Gambar', jenis: 'gambar',
+    svg: ['<svg xmlns="http://www.w3.org/2000/svg" width="300" height="80" viewBox="0 0 300 80"><rect width="300" height="80" fill="#1e293b"/></svg>'], ket: ['Keterangan di bawah gambar'] }] });
+  const g = /<svg x="[\d.]+" y="([\d.]+)" width="[\d.]+" height="([\d.]+)"/.exec(kecil.slice(10));
+  const ket = Number(/<text x="[\d.]+" y="([\d.]+)"[^>]*>Keterangan di bawah gambar/.exec(kecil)?.[1]);
+  const jarak = ket - 8 - (Number(g?.[1]) + Number(g?.[2]));
+  cek(`keterangan di bawah gambar diberi jarak (${n2(jarak)} px), tidak menempel ke catatan kecil di dasar gambar panel`, jarak >= 12 && jarak <= 24);
 }
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
