@@ -45,4 +45,6 @@ export function svgTautanScreen(requestId: string, t: Pick<TautanScreen, 'id' | 
   return p;
 }
 
+export const formatLamaScreen = (svg: string) => svg.includes('>PEMBAGIAN PORT LAN</text>');
+
 export const urlGambarSvg = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
