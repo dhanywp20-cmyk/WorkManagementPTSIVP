@@ -192,12 +192,12 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
       style={{ background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(12px)', border: '1px solid rgba(0,0,0,0.09)', boxShadow: '0 1px 8px rgba(0,0,0,0.07)' }}>
       <button type="button" onClick={() => setPanelBuka(true)}
         aria-label={`Notifikasi: ${totalCount} - lihat rincian per bagian`} title="Lihat rincian notifikasi"
-        className="relative flex items-center justify-center w-8 h-8 rounded-lg shrink-0 mr-1 text-slate-600 hover:bg-slate-900/5 active:bg-slate-900/10 transition-colors">
+        className="relative flex items-center justify-center w-[32px] h-[32px] rounded-lg shrink-0 mr-1 text-slate-600 hover:bg-slate-900/5 active:bg-slate-900/10 transition-colors">
         <svg aria-hidden="true" focusable="false" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
         {totalCount > 0 && (
-          <span aria-hidden="true" className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
+          <span aria-hidden="true" className="absolute top-[-4px] right-[-4px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
             {totalCount > 99 ? '99+' : totalCount}
           </span>
         )}

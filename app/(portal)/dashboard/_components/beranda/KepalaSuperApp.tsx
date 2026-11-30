@@ -48,13 +48,13 @@ export function KepalaSuperApp({ judul, menu, adaAgenda, ringkas, openMenu }: {
             <h1 className="text-[21px] font-extrabold leading-tight tracking-tight truncate">{judul}</h1>
           </div>
           <button type="button" onClick={bukaNotif} aria-label={notif > 0 ? `Notifikasi, ${notif} baru` : 'Notifikasi'}
-            className="relative w-11 h-11 rounded-full flex items-center justify-center shrink-0 active:scale-95 transition-transform"
+            className="relative w-[40px] h-[40px] rounded-full flex items-center justify-center shrink-0 active:scale-95 transition-transform"
             style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
             <svg aria-hidden="true" focusable="false" className="w-[21px] h-[21px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
             </svg>
             {notif > 0 && (
-              <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums"
+              <span aria-hidden="true" className="absolute top-[-4px] right-[-4px] min-w-[19px] h-[19px] px-[4px] rounded-full bg-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums"
                 style={{ color: merek.warnaUtama, boxShadow: `0 0 0 2px ${merek.warnaUtama}` }}>
                 {notif > 99 ? '99+' : notif}
               </span>
