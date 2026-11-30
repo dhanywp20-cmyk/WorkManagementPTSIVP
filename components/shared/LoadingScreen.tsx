@@ -2,12 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-/* Pemuat (loading) seragam untuk semua menu.
-   - Satu bentuk: lingkaran warna merek yang berputar sambil busurnya memanjang-memendek, jadi selalu terlihat
-     "hidup" (bukan cincin statis yang terkesan macet).
-   - Kalau memuat terlalu lama, teksnya ikut berganti (6 dtk, 15 dtk) dan layar penuh menawarkan tombol muat ulang,
-     supaya pengguna tahu sistem masih bekerja, bukan hang.
-   - Gaya & keyframes ada di globals.css (.pemuat-*), tetap berputar walau "kurangi animasi" aktif (lebih pelan). */
 
 type Ukuran = 'kecil' | 'sedang' | 'besar';
 const PX: Record<Ukuran, number> = { kecil: 16, sedang: 32, besar: 44 };
@@ -15,7 +9,6 @@ const PX: Record<Ukuran, number> = { kecil: 16, sedang: 32, besar: 44 };
 export function PutaranMemuat({ ukuran = 'sedang', className = '', warna }: {
   ukuran?: Ukuran | number;
   className?: string;
-  /** Hanya untuk latar gelap/berwarna (mis. putih di atas kartu gradien). Biasanya biarkan kosong. */
   warna?: string;
 }) {
   const px = typeof ukuran === 'number' ? ukuran : PX[ukuran];
@@ -28,7 +21,6 @@ export function PutaranMemuat({ ukuran = 'sedang', className = '', warna }: {
   );
 }
 
-/** 0 = normal, 1 = sudah > 6 dtk, 2 = sudah > 15 dtk. */
 function useTahapLama() {
   const [tahap, setTahap] = useState(0);
   useEffect(() => {
@@ -48,10 +40,8 @@ function PesanLama({ tahap }: { tahap: number }) {
   );
 }
 
-/** Layar memuat satu menu / halaman penuh (menutupi area isi). */
 export function LoadingScreen({ message = 'Memuat…', onRetry }: {
   message?: string;
-  /** Aksi tombol "Muat ulang" yang muncul setelah 15 dtk. Bawaan: muat ulang halaman. */
   onRetry?: () => void;
 }) {
   const tahap = useTahapLama();
@@ -78,10 +68,8 @@ export function LoadingScreen({ message = 'Memuat…', onRetry }: {
   );
 }
 
-/** Memuat di dalam satu bagian (daftar, tabel, tab, modal). */
 export function InlineSpinner({ label = 'Memuat data…', className = 'py-16' }: {
   label?: string;
-  /** Jarak/tinggi area, mis. "py-10" atau "h-[420px]". */
   className?: string;
 }) {
   const tahap = useTahapLama();
@@ -98,8 +86,6 @@ export function InlineSpinner({ label = 'Memuat data…', className = 'py-16' }:
   );
 }
 
-/** Kartu "Membuka <menu>…" di atas isi lama selama pindah menu. Muncul setelah 0,35 dtk, jadi pindah yang cepat
- *  tetap mulus; pindah yang lama tidak lagi terlihat seperti halaman buram yang macet. */
 export function PemuatPindahMenu({ nama }: { nama?: string }) {
   const tahap = useTahapLama();
   return (
@@ -117,7 +103,6 @@ export function PemuatPindahMenu({ nama }: { nama?: string }) {
   );
 }
 
-/** Memuat sebaris (pengganti teks "Memuat…" polos di bidang kecil). */
 export function PemuatTeks({ label = 'Memuat…', className = '' }: { label?: string; className?: string }) {
   return (
     <span role="status" aria-live="polite" aria-busy="true"

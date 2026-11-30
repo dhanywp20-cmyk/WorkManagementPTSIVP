@@ -3,7 +3,6 @@
 import { Ikon } from './Ikon';
 import { InlineSpinner } from './LoadingScreen';
 
-/** Alias lama - memakai pemuat seragam (InlineSpinner). */
 export function LoadingSpinner({ message = 'Memuat data…' }: { message?: string; color?: string }) {
   return <InlineSpinner label={message} />;
 }
