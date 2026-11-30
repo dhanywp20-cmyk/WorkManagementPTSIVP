@@ -6,7 +6,7 @@ Menu **Tools Team** (`app/tools-team/page.tsx`) berisi tiga alat. Tiap alat puny
 ```
 _components/
   Desain3D.tsx       kerangka Desain 3D Ruang AV        → desain3d/  (lihat desain3d/README.md)
-  KalkulatorLED.tsx  kerangka LED Display             → led/
+  KalkulatorLED.tsx  kerangka LED Configurator        → led/
   KalkulatorAV.tsx   kerangka Kalkulator AV (5 sub)     → av/
   SLD.tsx            kerangka Single Line Diagram       → sld/ (logika murni lib/sld/, diuji uji/sld.ts)
   ChecklistBarang.tsx kerangka Checklist Barang         → cekbarang/ (impor Excel / PDF, PDF hasil + tanda tangan;
@@ -19,7 +19,7 @@ _components/
 Rumus murni yang dipakai lintas modul (ukuran layar, lumen, bandwidth, SPL, hitung LED,
 koneksi & daya LED) ada di `lib/av/hitung.ts` dan diuji di `uji/av-hitung.ts`.
 
-## led/ — LED Display
+## led/ — LED Configurator
 
 ```
 led/

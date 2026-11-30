@@ -69,14 +69,18 @@ console.log('\n3. Jalur simpan & unduh memakai dokumen yang sama');
   cek('poster lama dihapus', !baca(`${L}koneksi/svg.ts`).includes('svgPoster'));
 }
 
-console.log('\n4. Nama menu LED Display');
+console.log('\n4. Nama menu LED Configurator');
 {
-  cek('menu AV Solution Tools', baca(`${T}page.tsx`).includes("{ k: 'led', judul: 'LED Display',"));
+  cek('menu AV Solution Tools', baca(`${T}page.tsx`).includes("{ k: 'led', judul: 'LED Configurator',"));
   const berkas = [`${T}page.tsx`, `${L}panel/BarSub.tsx`, `${L}panel/KartuBom.tsx`, `${L}useEksporLED.ts`, 'app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx',
     'app/(portal)/form-require-project/_components/detail/PanelLampiranDetail.tsx', 'app/api/form-require-project/[id]/screen-connection/route.ts',
     'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/inti/tipe.ts`, `${T}_components/desain3d/inti/katalog.ts`, `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/panduan.ts'];
   const sisa = berkas.filter(b => /LED Videotron/.test(baca(b)));
   cek('tidak ada lagi label "LED Videotron" di menu, dokumen, Request Design, analitik & Desain 3D', sisa.length === 0, sisa.join(', '));
+  const menu = [`${T}page.tsx`, `${L}panel/BarSub.tsx`, `${L}panel/KartuBom.tsx`, 'app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx',
+    'app/(portal)/form-require-project/_components/detail/PanelLampiranDetail.tsx', 'app/api/form-require-project/[id]/screen-connection/route.ts',
+    'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/panduan.ts'].filter(b => /LED Display/.test(baca(b)));
+  cek('semua rujukan ke menu memakai nama "LED Configurator"', menu.length === 0 && baca(`${L}useEksporLED.ts`).includes("judul: 'LED Configurator',"), menu.join(', '));
 }
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);

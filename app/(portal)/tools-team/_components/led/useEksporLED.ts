@@ -58,7 +58,7 @@ export function useEksporLED(K: KeadaanLED) {
         ...(hw.kartu ? [satu('Opsi B · Sending card', `${hw.kartu.qty}× ${hw.kartu.hw.nama}${multi ? perHw : ' / screen'} + video processor — ${hw.kartu.hw.ket}`)] : []),
       ];
     return {
-      judul: 'Kalkulator LED Display',
+      judul: 'LED Configurator',
       subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
       kepala: [['Tanggal', tanggal], ['Dibuat oleh', pembuat]],
       seksi: [

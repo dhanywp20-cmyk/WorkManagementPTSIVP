@@ -176,10 +176,10 @@ export const PANDUAN: Panduan[] = [
   {
     kunci: 'tools-team',
     judul: 'AV Solution Tools',
-    guna: 'Kalkulator & desain untuk engineer AV: LED Display dan desain 3D ruang.',
+    guna: 'Kalkulator & desain untuk engineer AV: LED Configurator dan desain 3D ruang.',
     langkah: [
       'Pilih alat di kolom kiri (di HP: deretan di atas).',
-      'LED Display: pilih modul referensi (atau cabinet), isi ukuran target dan jumlah screen - hasil modul, resolusi, daya, MCB, berat, port, serta sending card / video processor Novastar muncul langsung.',
+      'LED Configurator: pilih modul referensi (atau cabinet), isi ukuran target dan jumlah screen - hasil modul, resolusi, daya, MCB, berat, port, serta sending card / video processor Novastar muncul langsung.',
       'Isi Informasi project agar nama project, customer, dan pembuat ikut di hasil salin/cetak.',
       'Di kartu Hardware pilih "Pilih model" untuk mensimulasikan video processor / sending card tertentu; pemakaian pixel & port dan jumlah unit dihitung otomatis.',
       'Buka "Tabel referensi modul & hardware" untuk menyesuaikan pitch, ukuran & pixel modul, serta kapasitas hardware sesuai datasheet.',

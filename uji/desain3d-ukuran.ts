@@ -156,7 +156,7 @@ console.log('\n9. Rasio aspek proyektor (16:9 / 16:10 / 4:3 / 21:9)');
   cek('piksel blending dari rasio tiap proyektor (16:10 10% tinggi = 120 px, 16:9 = 108 px)', barisKeterangan(b)[2] === 'P1: 10% ≈ 120 px · P2: 10% ≈ 108 px' && barisKeterangan(b)[3] === 'dari tinggi gambar (acuan 1200 / 1080 px)');
 }
 
-console.log('\n10. LED: unit utuh & referensi menu LED Display');
+console.log('\n10. LED: unit utuh & referensi menu LED Configurator');
 {
   const led = bendaBaru('led', k3);
   const s = susunanLED(led);
@@ -167,10 +167,10 @@ console.log('\n10. LED: unit utuh & referensi menu LED Display');
   const ref = { ...led, satuanLED: 'referensi' as const, unitLED: 'modul' as const, pitch: m.pitch, cabW: m.w, cabH: m.h, pxUnitX: m.pxW, pxUnitY: m.pxH, w: 4.5, h: 2.5 };
   const sr = susunanLED(ref);
   const h = hitungLED({ pitch: m.pitch, cabLebar: m.w, cabTinggi: m.h, kolom: sr.kolom, baris: sr.baris, pxX: m.pxW, pxY: m.pxH, dayaMaksCab: 1, faktorRata: 0.3, beratCab: 1, refresh: 60, bit: 8, tegangan: 220 });
-  cek(`modul P1.86 320 x 160 (172 x 86 px): ${sr.kolom} x ${sr.baris} modul, ${sr.resX} x ${sr.resY} px = hitungLED alat LED Display`,
+  cek(`modul P1.86 320 x 160 (172 x 86 px): ${sr.kolom} x ${sr.baris} modul, ${sr.resX} x ${sr.resY} px = hitungLED alat LED Configurator`,
     sr.resX === h.resX && sr.resY === h.resY && Math.abs(sr.lebarM - h.lebarM) < 1e-9 && Math.abs(sr.tinggiM - h.tinggiM) < 1e-9 && sr.unit === 'modul');
   const src = readFileSync(`${D3}/panel/benda/AturLED.tsx`, 'utf8');
-  cek('panel LED memakai referensi & daftar cabinet / pitch menu LED Display', /useReferensiLED\(\)/.test(src) && /from '\.\.\/\.\.\/\.\.\/led\/data'/.test(src) && /'referensi'/.test(src));
+  cek('panel LED memakai referensi & daftar cabinet / pitch menu LED Configurator', /useReferensiLED\(\)/.test(src) && /from '\.\.\/\.\.\/\.\.\/led\/data'/.test(src) && /'referensi'/.test(src));
 }
 
 console.log('\n11. BOM: videowall per panel, LED per unit');

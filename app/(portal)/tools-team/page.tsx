@@ -24,7 +24,7 @@ const ChecklistBarang = dynamic(() => import('./_components/ChecklistBarang').th
 
 const ALAT = [
   { k: '3d', judul: 'Desain 3D Ruang', ket: 'Tata letak ruang AV + analisis jarak pandang', ikon: '🧊', C: Desain3D },
-  { k: 'led', judul: 'LED Display', ket: 'Calculator LED, Screen & Power Connection, daftar material & penawaran', ikon: '📺', C: KalkulatorLED },
+  { k: 'led', judul: 'LED Configurator', ket: 'Calculator LED, Screen & Power Connection, daftar material & penawaran', ikon: '📺', C: KalkulatorLED },
   { k: 'av', judul: 'Kalkulator AV', ket: 'Ukuran layar, videowall & IFP (BOM & penawaran), proyektor, sinyal & jaringan AV, audio & akustik, daya, rak, PoE', ikon: '🧮', C: KalkulatorAV },
   { k: 'sld', judul: 'Single Line Diagram', ket: 'Diagram koneksi perangkat (SLD) A3: kanvas drag & drop, tabel koneksi, daftar perangkat, ekspor PDF / PNG', ikon: '〰', C: SLD },
   { k: 'banding', judul: 'Product Comparison', ket: 'Battle card perbandingan produk dari brosur PDF - template baku, diverifikasi Team PTS', ikon: '⚖️', C: ProductComparison },
