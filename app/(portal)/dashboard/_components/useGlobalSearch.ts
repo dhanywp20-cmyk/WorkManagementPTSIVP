@@ -10,6 +10,7 @@ import { ambilBawahan } from '@/lib/atasan';
 import { hasFullAccess } from '@/lib/constants';
 import { ALL_TYPES, type ResultType, type SearchResult } from './cari-global-tipe';
 import { cariPengguna } from './cari/cariPengguna';
+import { BUKA_CARI } from './sinyal-hp';
 import { cariMateri } from './cari/cariMateri';
 import { cariBast } from './cari/cariBast';
 import { cariDailyReport } from './cari/cariDailyReport';
@@ -70,8 +71,10 @@ export function useGlobalSearch(k: GlobalSearchKonteks) {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); setOpen(o => !o); }
       if (e.key === 'Escape') setOpen(false);
     };
+    const buka = () => setOpen(true);
     window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
+    window.addEventListener(BUKA_CARI, buka);
+    return () => { window.removeEventListener('keydown', handler); window.removeEventListener(BUKA_CARI, buka); };
   }, []);
 
   useEffect(() => {

@@ -393,3 +393,7 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
   :root .kerangka-bingkai .bb-muat .dasbor-kepala > div { padding-top: 10px; padding-bottom: 10px; }
   :root .kerangka-bingkai .bb-muat .judul-sapaan { font-size: 22px !important; }
 }
+
+@media (max-width: 767px) {
+  :root .kerangka-bingkai .panel-dasbor:has(.kepala-superapp) { inset: 0; border-radius: 0; border: 0; }
+}

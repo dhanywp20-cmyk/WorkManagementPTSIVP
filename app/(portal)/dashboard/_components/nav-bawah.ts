@@ -13,6 +13,19 @@ export interface MenuNav {
 
 export const TOMBOL_TERLIHAT = 5;
 
+export const MENU_TETAP = 2;
+
+export const BUKA_MENU_MOBILE = 'pts:buka-menu-mobile';
+
+export const bukaMenuMobile = () => window.dispatchEvent(new Event(BUKA_MENU_MOBILE));
+
+export function bagiNav<T extends { key: string }>(menu: T[]): { tetap: T[]; semua: T[] } {
+  const semua = urutNav(menu);
+  return { tetap: semua.slice(0, MENU_TETAP), semua };
+}
+
+export const jumlahLencana = (xs: { badge?: number }[]) => xs.reduce((n, x) => n + (x.badge && x.badge > 0 ? x.badge : 0), 0);
+
 export const PRIORITAS_MENU = [
   'reminder-schedule', 'ticket-troubleshooting', 'project-progress', 'request-design-project', 'summary-project',
   'daily-report', 'picket-showroom', 'form-bast', 'incentive-pts', 'tools-team', 'kpi-team',
