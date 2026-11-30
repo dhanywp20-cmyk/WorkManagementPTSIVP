@@ -192,7 +192,7 @@ export function useKerangkaPortal() {
   useEffect(() => { setLayarPenuh(false); }, [pathname]);
 
   const namaTujuan = tujuanMenu === '/dashboard' ? 'Beranda'
-    : visibleMenuItems.flatMap(m => m.items).find(it => it.url.split('?')[0] === tujuanMenu)?.name;
+    : visibleMenuItems.find(m => m.items.some(it => it.url.split('?')[0] === tujuanMenu))?.title;
   const daftarPrefetch = visibleMenuItems.flatMap(m => m.items)
     .filter(it => it.internal || (it.embed && !it.external)).map(it => it.url.split('?')[0]);
   const kunciPrefetch = [...new Set(daftarPrefetch)].join('|');
