@@ -36,9 +36,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
       <div className="flex items-center justify-center" style={{ background: 'var(--latar-halaman)', minHeight: '100dvh' }} aria-busy="true">
         <div className="flex flex-col items-center gap-5" style={{ animation: 'fadeIn 400ms ease 200ms both' }}>
           <LogoMerek ukuran="lg" />
-          <div className="w-28 h-1 rounded-full overflow-hidden" style={{ background: 'rgba(15,23,42,0.1)' }}>
-            <div className="h-full w-1/2 rounded-full" style={{ background: merek.warnaUtama, animation: 'loadingBar 1.1s ease-in-out infinite' }} />
-          </div>
+          <div role="status" aria-label="Memuat" className="pemuat-bilah w-28" style={{ '--merek-utama': merek.warnaUtama } as React.CSSProperties} />
         </div>
       </div>
     );
@@ -274,11 +272,6 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
       <style>{`
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
         @keyframes dropIn { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: none; } }
-        @keyframes loadingBar {
-          0%   { transform: translateX(-100%); }
-          50%  { transform: translateX(80%); }
-          100% { transform: translateX(200%); }
-        }
       `}</style>
     </div>
   );

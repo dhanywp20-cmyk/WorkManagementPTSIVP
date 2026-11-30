@@ -6,6 +6,7 @@ import { User, JabatanType, JABATAN_CONFIG } from '../shared';
 import { Username } from '@/components/shared';
 import { maskPhone } from '../modal-bersama';
 import React from 'react';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export interface TabAtasanProps {
   ATASAN_JABATAN: ("Staff" | "Supervisor" | "Manager" | "Deputy General Manager" | "General Manager" | "Direktur")[];
@@ -77,7 +78,7 @@ export function TabAtasan({ ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, at
 
           <div className="flex-1 overflow-y-auto p-5">
             {loadingData ? (
-              <div className="flex justify-center py-8"><div className="w-6 h-6 rounded-full border-2 border-t-amber-500 border-amber-200 animate-spin" /></div>
+              <InlineSpinner className="py-8" />
             ) : Object.keys(atasanByDiv).length === 0 ? (
               <div className="text-center py-10 text-slate-500">
                 <p className="text-3xl mb-2">👨‍💼</p>

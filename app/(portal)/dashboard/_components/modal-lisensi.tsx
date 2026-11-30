@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { LABEL_ALASAN, MENU_PRO } from '@/lib/lisensi/inti';
 import { muatLisensi, type StatusLisensiKlien } from '@/components/shared/Lisensi';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 const NAMA_MENU_PRO: Record<string, string> = { 'tools-team': 'AV Solution Tools', 'learning-center': 'Learning Center', 'incentive-pts': 'Incentive PTS' };
 const tanggal = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -17,7 +18,7 @@ function Baris({ label, isi }: { label: string; isi: React.ReactNode }) {
 export function LisensiInline() {
   const [s, setS] = useState<StatusLisensiKlien | null | undefined>(undefined);
   useEffect(() => { muatLisensi(true).then(setS); }, []);
-  if (s === undefined) return <p className="text-sm text-slate-500">Memuat status lisensi...</p>;
+  if (s === undefined) return <PemuatTeks label="Memuat status lisensi…" />;
   if (!s) return <p className="text-sm text-rose-700">Status lisensi tidak terbaca.</p>;
   if (s.pemilik) {
     return (

@@ -10,6 +10,7 @@ import { WARNA_BAWAAN, jadwalLive, labelTahap, statusLive, type StatusLive } fro
 import { FormKelas } from './FormKelas';
 import { HasilKelas } from './HasilKelas';
 import { LayarHost, masukLayarPenuh } from './LayarHost';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 type Baris = KelasEksternal & StatusLive & { jumlahPeserta: number; jumlahSelesai: number; rataRata: number | null };
 
@@ -99,7 +100,7 @@ export function KelasEksternalPage() {
 
       {kabar && <p className="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-[13px] font-semibold text-emerald-700 break-all">{kabar}</p>}
       {galat && <p className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[13px] font-semibold text-red-700">{galat}</p>}
-      {!daftar && !galat && <p className="py-12 text-center text-[13px] text-slate-500 bg-white/90 rounded-2xl border border-slate-200">Memuat…</p>}
+      {!daftar && !galat && <div className="bg-white/90 rounded-2xl border border-slate-200"><InlineSpinner label="Memuat kelas…" className="py-12" /></div>}
       {daftar && daftar.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <p className="text-[14px] font-bold text-slate-800">Belum ada kelas eksternal</p>

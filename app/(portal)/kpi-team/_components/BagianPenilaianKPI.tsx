@@ -5,6 +5,7 @@ import { lingkupSaya } from '@/lib/kelompok/inti';
 import { KPIUser, KPIMember, KPISettings, warnaTim } from './shared';
 import { bisaDiklik } from '@/components/shared/bisaDiklik';
 import React from 'react';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export interface BagianPenilaianKPIProps {
   calcKPI: (m: KPIMember) => number;
@@ -80,9 +81,7 @@ export function BagianPenilaianKPI({ calcKPI, currentUser, fetchKPIMembers, filt
         </div>
 
         {kpiLoading ? (
-          <div className="flex items-center justify-center py-10">
-            <div className="w-6 h-6 border-2 border-sky-200 border-t-sky-600 rounded-full animate-spin" />
-          </div>
+          <InlineSpinner label="Memuat penilaian…" className="py-10" />
         ) : kpiFiltered.length === 0 ? (
           <p className="text-center py-10 text-slate-500 text-sm">Tidak ada anggota dengan KPI aktif. Aktifkan kpi_enabled di user management.</p>
         ) : (() => {

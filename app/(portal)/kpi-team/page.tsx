@@ -12,6 +12,7 @@ import { BagianRiwayatKPI } from './_components/BagianRiwayatKPI';
 import { TabelKinerjaHandler } from './_components/TabelKinerjaHandler';
 import { BagianPenilaianKPI } from './_components/BagianPenilaianKPI';
 import { useKpiTeam } from './_components/useKpiTeam';
+import { LoadingScreen } from '@/components/shared/LoadingScreen';
 
 export default function KPITeamPage() {
   const {
@@ -24,12 +25,7 @@ export default function KPITeamPage() {
     saveKpiSettings, setKpiSettings, showSettings,
   } = useKpiTeam();
 
-  if (!isLoggedIn || !appReady) return (
-    <div className="flex items-center justify-center min-h-screen"
-      style={{ background: 'var(--latar-halaman)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}>
-      <div className="w-8 h-8 border-[3px] rounded-full animate-spin" style={{ borderColor: 'rgba(2,132,199,0.2)', borderTopColor: '#0284c7' }} />
-    </div>
-  );
+  if (!isLoggedIn || !appReady) return <LoadingScreen message="Memuat KPI Team…" />;
 
   if (scopeReady && scope.kind === 'none') return (
     <div className="flex flex-col items-center justify-center min-h-screen gap-3"

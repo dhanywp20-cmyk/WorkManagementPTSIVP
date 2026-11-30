@@ -19,6 +19,7 @@ import { ModalProyek, type IsianProyek } from './_components/FormProyek';
 import type { CalonAnggota } from './_components/PilihAnggota';
 import { panggil, pesanGalat } from './_components/api';
 import { IssueLog } from './_components/isu/IssueLog';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 type Halaman = 'proyek' | 'isu';
 type Saring = 'semua' | 'berjalan' | 'kendala' | 'terlambat' | 'saya' | 'selesai';
@@ -226,7 +227,7 @@ export default function ProjectProgressPage() {
                 </span>
               </div>
 
-              {memuat && <p className="px-4 py-10 text-center text-sm" style={{ color: TEMA.samar }}>Memuat…</p>}
+              {memuat && <InlineSpinner label="Memuat proyek…" className="py-10" />}
               {!memuat && galat && (
                 <div className="px-4 py-10 text-center space-y-2">
                   <p className="text-sm font-bold" style={{ color: TEMA.bahaya }}>{galat}</p>

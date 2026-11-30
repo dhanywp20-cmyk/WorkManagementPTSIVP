@@ -1,20 +1,11 @@
 'use client';
 
 import { Ikon } from './Ikon';
+import { InlineSpinner } from './LoadingScreen';
 
-interface LoadingSpinnerProps {
-  message?: string;
-  color?: string;
-}
-
-export function LoadingSpinner({ message = 'Memuat data...', color = '#6366f1' }: LoadingSpinnerProps) {
-  return (
-    <div role="status" aria-live="polite" aria-busy="true" className="flex flex-col items-center justify-center py-16 gap-3">
-      <div className="w-8 h-8 rounded-full animate-spin" aria-hidden="true"
-        style={{ border: '3px solid #e2e8f0', borderTopColor: color }} />
-      <span className="text-gray-500 text-sm">{message}</span>
-    </div>
-  );
+/** Alias lama - memakai pemuat seragam (InlineSpinner). */
+export function LoadingSpinner({ message = 'Memuat data…' }: { message?: string; color?: string }) {
+  return <InlineSpinner label={message} />;
 }
 
 interface EmptyStateProps {

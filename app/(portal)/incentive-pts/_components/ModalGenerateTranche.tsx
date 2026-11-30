@@ -3,6 +3,7 @@
 import { ModalPortal } from '@/components/shared';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { IncentiveProjectRow, generateTranches, petaPorsiBerlaku, type SkemaInsentif, formatRupiah } from './calc';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 export interface ModalGenerateTrancheProps {
   generateProject: IncentiveProjectRow | null;
@@ -25,7 +26,7 @@ export function ModalGenerateTranche({ generateProject, generating, handleGenera
             <p className="text-sm text-gray-500 mb-1">Project: <strong className="text-gray-800">{generateProject.project_name}</strong></p>
             <p className="text-sm text-gray-500 mb-4">BAST: <strong>{generateProject.bast_date}</strong> · Pool: <strong className="text-emerald-700">{formatRupiah(generateProject.incentive_value || 0)}</strong></p>
             {(() => {
-              if (!skema) return <p className="text-sm text-gray-500 mb-6">Memuat skema insentif...</p>;
+              if (!skema) return <PemuatTeks label="Memuat skema insentif…" className="mb-6" />;
               if (!generateProject.bast_date) return <p className="text-sm text-amber-700 mb-6"><IkonTeks nama="⚠" />BAST belum diisi - isi lewat 💲 Input Nominal dulu.</p>;
               const pool = generateProject.incentive_value || 0;
               const pctInst = petaPorsiBerlaku(

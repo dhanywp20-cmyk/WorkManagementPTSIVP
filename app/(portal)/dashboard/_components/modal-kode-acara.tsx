@@ -10,6 +10,7 @@ import { ConfirmDialog, type ConfirmState } from '@/components/shared';
 import type { User } from './shared';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { DaftarAkunEvent } from './DaftarAkunEvent';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export interface AkunEvent {
   id: string;
@@ -143,7 +144,7 @@ export function KodeAcaraInline() {
     });
   };
 
-  if (muat) return <div className="p-6 text-sm text-slate-500">Memuat pengaturan…</div>;
+  if (muat) return <InlineSpinner label="Memuat pengaturan…" className="py-10" />;
   if (!form) {
     return (
       <div className="p-6">

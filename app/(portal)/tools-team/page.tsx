@@ -12,8 +12,9 @@ import { PenjagaAlat } from './_components/bersama/PenjagaAlat';
 import { KonteksLayarPenuh, useLayarPenuh } from './_components/bersama/layarPenuh';
 import { Expand, Minimize } from 'lucide-react';
 import { useBukaAlat } from './_components/bersama/antarAlat';
+import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
 
-const Memuat = () => <div className="h-[420px] grid place-items-center text-sm text-slate-500">Memuat...</div>;
+const Memuat = () => <InlineSpinner label="Memuat alat…" className="h-[420px]" />;
 const Desain3D = dynamic(() => import('./_components/Desain3D'), { ssr: false, loading: Memuat });
 const KalkulatorLED = dynamic(() => import('./_components/KalkulatorLED').then(m => m.KalkulatorLED), { loading: Memuat });
 const KalkulatorAV = dynamic(() => import('./_components/KalkulatorAV').then(m => m.KalkulatorAV), { loading: Memuat });
@@ -66,7 +67,7 @@ function ToolsKerjaInner() {
   };
   useBukaAlat(pilih);
 
-  if (!siap) return <div className="min-h-screen grid place-items-center text-sm text-slate-500">Memuat...</div>;
+  if (!siap) return <LoadingScreen message="Memuat Tools Team…" />;
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--latar-halaman, #f1f5f9)' }}>

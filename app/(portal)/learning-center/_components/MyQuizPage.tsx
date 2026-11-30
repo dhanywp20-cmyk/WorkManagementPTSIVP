@@ -11,6 +11,7 @@ import { IsiSoalKuis } from './kuis/IsiSoalKuis';
 import { BilahAtasKuis } from './kuis/BilahAtasKuis';
 import { GambarSoal } from '@/components/shared/GambarSoal';
 import { useQuizPlayer } from './useQuizPlayer';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 function QuizPlayer({ session, user, attempt, onDone, onRetake }: {
   session: QuizSession; user: User; attempt: QuizAttempt; onDone: () => void;
@@ -143,7 +144,7 @@ function QuizPlayer({ session, user, attempt, onDone, onRetake }: {
   }
 
   if (questions.length === 0) {
-    return <div className="flex items-center justify-center h-full text-slate-500" style={{ background: '#f8fafc' }}>Memuat soal...</div>;
+    return <div className="h-full" style={{ background: '#f8fafc' }}><InlineSpinner label="Memuat soal…" className="h-full" /></div>;
   }
 
   const q = questions[current];

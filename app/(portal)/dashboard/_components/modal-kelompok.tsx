@@ -7,6 +7,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { DEFAULT_MENU_KEYS, SALES_MENU_KEYS } from './shared';
 import { Ikon } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function namaKelompokDari(ketikan: string): string {
   const asli = ketikan.trim();
@@ -118,7 +119,7 @@ export function KelompokSettingInline() {
       : 'Tersimpan. Lonceng ikut berubah tanpa perlu deploy.');
   };
 
-  if (!siap) return <div className="p-6 text-sm text-slate-500">Memuat pengaturan…</div>;
+  if (!siap) return <InlineSpinner label="Memuat pengaturan…" className="py-10" />;
 
   return (
     <div className="h-full overflow-y-auto p-4 sm:p-6 space-y-5">

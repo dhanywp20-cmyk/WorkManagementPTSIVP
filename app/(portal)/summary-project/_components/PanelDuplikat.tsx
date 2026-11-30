@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared';
 import { ambilKandidatDuplikat, gabungkanProject, type KandidatDuplikat } from '@/lib/summary-project';
 import { IkonTeks } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function PanelDuplikat({ currentUserName, onBerubah }: {
   currentUserName: string;
@@ -72,7 +73,7 @@ export function PanelDuplikat({ currentUserName, onBerubah }: {
 
       <div className="border border-gray-100 rounded-xl divide-y divide-gray-100 max-h-[55vh] overflow-y-auto">
         {memuat ? (
-          <p className="py-8 text-center text-xs text-gray-500">Memuat...</p>
+          <InlineSpinner label="Memuat…" className="py-8" />
         ) : galat ? (
           <p className="py-8 text-center text-xs text-red-500">Gagal memuat: {galat}</p>
         ) : tampil.length === 0 ? (

@@ -8,6 +8,7 @@ import { jumlahRuang, semuaPerangkat } from '@/lib/sld/ruang';
 import { WATERMARK_BAWAAN } from '@/lib/sld/lembar-umum';
 import { type DokSLD, halamanDok } from '@/lib/sld/tipe';
 import { type DataSld, type TautanSld, dokTautanSld, namaTautanSld, ringkasanSld, tautanSldKeTools } from './sld-request';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 interface SldTim { id: string; nama: string; versi: number; jumlah_perangkat: number; dibuat_oleh_nama: string; updated_at: string }
 
@@ -21,7 +22,7 @@ function Ringkasan({ requestId, t }: { requestId: string; t: TautanSld }) {
     return () => { hidup = false; };
   }, [requestId, t]);
   const svg = useMemo(() => (dok ? isiLembar1(dok, { watermark: WATERMARK_BAWAAN }) : ''), [dok]);
-  if (dok === undefined) return <p className="mt-2 text-[11px] text-gray-500">Memuat pratinjau...</p>;
+  if (dok === undefined) return <PemuatTeks label="Memuat pratinjau…" className="mt-2" />;
   if (!dok) return <p className="mt-2 text-[11px] text-rose-700">Isi SLD v{t.versi} tidak bisa dimuat.</p>;
   const baris = ringkasanSld(dok);
   return (
@@ -188,7 +189,7 @@ function PemilihSld({ buka, onTutup, projectName, namaRuang, sudah, sibuk, onPil
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="Cari nama SLD atau pembuat" aria-label="Cari SLD"
         className="w-full rounded-xl border border-gray-200 px-3 py-2 text-base sm:text-sm mb-3" />
       {galat && <p className="text-[12px] text-rose-700 mb-2">{galat}</p>}
-      {daftar === null ? <p className="text-sm text-gray-500">Memuat...</p> : urut.length === 0 ? (
+      {daftar === null ? <PemuatTeks label="Memuat…" /> : urut.length === 0 ? (
         <p className="text-sm text-gray-500">
           {q ? 'Tidak ada SLD yang cocok.' : 'Belum ada SLD tersimpan.'} Buat & simpan SLD di AV Solution Tools → Single Line Diagram.
         </p>

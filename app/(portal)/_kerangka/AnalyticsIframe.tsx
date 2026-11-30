@@ -1,17 +1,15 @@
 'use client';
 import { useState } from 'react';
 import { Ikon } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function AnalyticsIframe() {
   const [iframeState, setIframeState] = useState<'loading' | 'ready' | 'error'>('loading');
   return (
     <div style={{ animation: 'fadeInUp 0.35s ease forwards', opacity: 0, height: '85vh', position: 'relative' }}>
       {iframeState === 'loading' && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white/10 rounded-3xl z-10">
-          <div className="flex flex-col items-center gap-3">
-            <div className="w-10 h-10 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: 'rgba(226,168,75,0.3)', borderTopColor: '#e2a84b' }} />
-            <p className="text-white/70 text-sm">Memuat analytics...</p>
-          </div>
+        <div className="absolute inset-0 rounded-3xl z-10" style={{ background: 'var(--permukaan, #fff)' }}>
+          <InlineSpinner label="Memuat analytics…" className="h-full" />
         </div>
       )}
       {iframeState === 'error' && (

@@ -5,6 +5,7 @@ import { Username } from '@/components/shared';
 import { maskPhone } from '../modal-bersama';
 import React from 'react';
 import { User } from '../shared';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export interface TabIVPProps {
   activeTab: "atasan" | "ivp" | "user_cc";
@@ -78,7 +79,7 @@ export function TabIVP({ activeTab, getUserById, handleAddIvp, handleDeleteIvp, 
           </div>
           <div className="flex-1 overflow-y-auto p-5">
             {loadingData ? (
-              <div className="flex justify-center py-8"><div className="w-6 h-6 rounded-full border-2 border-t-violet-500 border-violet-200 animate-spin" /></div>
+              <InlineSpinner className="py-8" />
             ) : Object.keys(ivpByDiv).length === 0 ? (
               <div className="text-center py-10 text-slate-500"><p className="text-3xl mb-2"><Ikon nama="🔗" ukuran="1em" className="inline-block align-[-0.12em]" /></p><p className="font-semibold">Belum ada mapping IVP</p></div>
             ) : (

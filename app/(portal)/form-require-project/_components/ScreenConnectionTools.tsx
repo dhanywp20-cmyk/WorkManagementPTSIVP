@@ -4,6 +4,7 @@ import { Modal } from '@/components/shared/Modal';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
 import { Ikon } from '@/components/shared/Ikon';
 import { type DataScreen, type TautanScreen, adaVersiBaru, svgTautanScreen, tautanScreenKeTools, urlGambarSvg } from './screen-connection-request';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 interface FileLed {
   id: string; nama: string; dibuat_oleh_nama: string; updated_at: string;
@@ -19,7 +20,7 @@ function Pratinjau({ requestId, t }: { requestId: string; t: TautanScreen }) {
     void svgTautanScreen(requestId, t).then(s => { if (hidup) setSvg(s); });
     return () => { hidup = false; };
   }, [requestId, t]);
-  if (svg === undefined) return <p className="mt-2 text-[11px] text-gray-500">Memuat gambar...</p>;
+  if (svg === undefined) return <PemuatTeks label="Memuat gambar…" className="mt-2" />;
   if (!svg) return <p className="mt-2 text-[11px] text-rose-700">Gambar Screen Connection tidak bisa dimuat.</p>;
   const url = urlGambarSvg(svg);
   return (
@@ -173,7 +174,7 @@ function PemilihLed({ buka, onTutup, projectName, namaRuang, sudah, sibuk, onPil
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="Cari nama hitungan, project, atau pembuat" aria-label="Cari hitungan LED"
         className="w-full rounded-xl border border-gray-200 px-3 py-2 text-base sm:text-sm mb-3" />
       {galat && <p className="text-[12px] text-rose-700 mb-2">{galat}</p>}
-      {daftar === null ? <p className="text-sm text-gray-500">Memuat...</p> : urut.length === 0 ? (
+      {daftar === null ? <PemuatTeks label="Memuat…" /> : urut.length === 0 ? (
         <p className="text-sm text-gray-500">
           {q ? 'Tidak ada hitungan yang cocok.' : 'Belum ada hitungan LED tersimpan.'} Buat & simpan di AV Solution Tools → LED Videotron.
         </p>

@@ -6,6 +6,7 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { type CSSProperties } from 'react';
 import { useKonteksRequest } from './konteks-request';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 export function DaftarRequest() {
   const k = useKonteksRequest();
@@ -31,10 +32,7 @@ export function DaftarRequest() {
               <div className="h-8 bg-gray-200 rounded-lg w-16" />
             </div>
           ))}
-          <div className="flex items-center justify-center gap-3 py-4 text-gray-500">
-            <div className="w-5 h-5 border-2 border-gray-300 border-t-teal-500 rounded-full animate-spin" />
-            <span className="text-sm font-medium">Memuat data...</span>
-          </div>
+          <div className="flex justify-center py-4"><PemuatTeks label="Memuat data…" /></div>
         </div>
       ) : filteredRequests.length === 0 ? (
         <ListEmptyState

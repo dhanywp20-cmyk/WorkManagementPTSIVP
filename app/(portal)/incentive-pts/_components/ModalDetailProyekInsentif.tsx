@@ -4,6 +4,7 @@ import { ModalPortal } from '@/components/shared';
 import { bisaKonfig, bisaInput, type CurrentUser } from './aturan-halaman';
 import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser, type SkemaInsentif, formatRupiah, formatPct, ROLE_LABELS, TRANCHE_STATUS } from './calc';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 export interface ModalDetailProyekInsentifProps {
   allUsers: CurrentUser[];
@@ -76,7 +77,7 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
               </div>
 
               {(() => {
-                if (!skema) return <p className="text-sm text-gray-500">Memuat skema insentif...</p>;
+                if (!skema) return <PemuatTeks label="Memuat skema insentif…" />;
                 const pool = detailProject.incentive_value || 0;
                 const effectiveMode = detailProject.mode_penyelesaian || 'onsite';
                 const effectivePool = pool > 0 ? pool : 1_000_000;

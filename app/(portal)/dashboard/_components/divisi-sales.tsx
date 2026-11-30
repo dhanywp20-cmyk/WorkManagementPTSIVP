@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { divisiSales, muatMerek, simpanDivisi, divisiTerpakai, rapikanDivisi } from '@/lib/merek/inti';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function DivisiSalesInline() {
   const [divisi, setDivisi] = useState<string[]>([]);
@@ -48,7 +49,7 @@ export function DivisiSalesInline() {
     else beritahu('ok', `${rapikanDivisi(divisi).length} divisi tersimpan.`);
   };
 
-  if (!siap) return <div className="p-4 text-sm text-slate-500">Memuat daftar divisi…</div>;
+  if (!siap) return <InlineSpinner label="Memuat daftar divisi…" className="py-10" />;
 
   return (
     <div className="rounded-2xl border border-slate-200 overflow-hidden">

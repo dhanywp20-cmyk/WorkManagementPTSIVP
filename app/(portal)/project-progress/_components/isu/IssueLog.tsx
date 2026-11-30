@@ -14,6 +14,7 @@ import { PilihGrup } from './PilihGrup';
 import { ModalDetailIsu, type UpdateCepat } from './DetailIsu';
 import { ModalFormIsu, type IsianFormIsu } from './FormIsu';
 import { ModalGrup, type IsianGrup, type ProyekPilihan } from './ModalGrup';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const KUNCI_GRUP = 'pp-isu-grup';
 const tombol = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12.5px] font-bold';
@@ -227,7 +228,7 @@ export function IssueLog({ beritahu, namaSaya }: { beritahu: (type: 'success' | 
         </div>
       )}
 
-      {memuat && !grup && <p className="px-4 py-10 text-center text-sm" style={{ color: TEMA.samar }}>Memuat…</p>}
+      {memuat && !grup && <InlineSpinner label="Memuat isu…" className="py-10" />}
       {grup && (
         <PapanIsu namaGrup={grup.nama} klienGrup={grup.client} isu={isu} lokasi={lokasi} kategori={grup.kategori}
           onBuka={i => setBukaId(i.id)} beritahu={beritahu} aksiAtas={aksiAtas} />

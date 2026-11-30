@@ -8,6 +8,7 @@ import { ModalPortal, ConfirmDialog, type ConfirmState } from '@/components/shar
 import { PiketRow, KegiatanEntry, JenisKegiatan, UserRow, ProdukLain, DAY_COLOR, TEAM_LABEL } from './shared';
 import { useKelompokPTS, namaKelompokPTS, labelKelompokPTS } from '@/lib/kelompok/inti';
 import { IkonTeks } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 interface KFEntry {
   id?:string; jenis_kegiatan:JenisKegiatan; jam_mulai:string; jam_selesai:string; produk:string[];
@@ -145,7 +146,7 @@ export function FillDetailModal({row,onClose,onSaved,currentUser}:{row:PiketRow;
         </div>
         {toast&&<div className={`mx-5 mt-4 px-4 py-3 rounded-xl text-sm font-semibold flex gap-2 shrink-0 ${toast.type==='success'?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-red-50 text-red-700 border border-red-200'}`}><span>{toast.type==='success'?'✅':'❌'}</span><span>{toast.msg}</span></div>}
         <div className="p-6 space-y-5 overflow-y-auto flex-1 min-h-0">
-          {loadingE?<div className="flex justify-center py-10"><div className="w-6 h-6 rounded-full border-2 border-t-red-600 border-red-200 animate-spin"/></div>
+          {loadingE?<InlineSpinner className="py-10" />
           :entries.map((entry,idx)=>(
             <div key={idx} className="rounded-2xl overflow-hidden" style={{border:`1.5px solid ${dc.accent}30`,background:'rgba(255,255,255,0.7)'}}>
               <div className="flex items-center justify-between px-4 py-2.5" style={{background:dc.light,borderBottom:`1px solid ${dc.accent}20`}}>

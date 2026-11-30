@@ -6,6 +6,7 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { useAnalyticsLC } from './useAnalyticsLC';
 import { TabelDivisiLC } from './TabelDivisiLC';
 import { KartuSesiKuis } from './KartuSesiKuis';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function AnalyticsPage() {
   const {
@@ -140,10 +141,7 @@ export function AnalyticsPage() {
 
             <div className="overflow-y-auto flex-1 p-6 space-y-5">
               {loadingUser ? (
-                <div className="py-16 text-center">
-                  <div className="w-8 h-8 border-2 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-3" />
-                  <p className="text-slate-500 text-sm">Memuat data...</p>
-                </div>
+                <InlineSpinner />
               ) : (
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

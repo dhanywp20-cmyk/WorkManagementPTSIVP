@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 export function PilihModel({ nilai, profil, onGanti, warna }: {
   nilai: string;
@@ -28,7 +29,7 @@ export function PilihModel({ nilai, profil, onGanti, warna }: {
 
   const fokus = warna === 'violet' ? 'focus:border-violet-400' : 'focus:border-sky-400';
 
-  if (memuat) return <p className="text-[11px] text-slate-500 py-2">Memuat daftar model…</p>;
+  if (memuat) return <PemuatTeks label="Memuat daftar model…" />;
 
   if (daftar.length === 0) {
     return (

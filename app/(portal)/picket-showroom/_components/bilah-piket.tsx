@@ -2,17 +2,10 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { KEGIATAN_COLORS, addDays, getMonday } from './shared';
 import { Ikon } from '@/components/shared/Ikon';
+import { LoadingScreen } from '@/components/shared/LoadingScreen';
 
 export function LapisanMemuatPiket() {
-  return (
-    <div role="status" aria-busy="true" className="absolute inset-0 z-40 flex items-center justify-center" style={{background: 'var(--latar-halaman)',backgroundSize:'cover'}}>
-      <div className="absolute inset-0" style={{background:'rgba(255,255,255,0.15)',backdropFilter:'blur(2px)'}}/>
-      <div className="relative flex flex-col items-center gap-4 px-10 py-8 rounded-3xl" style={{background:'rgba(255,255,255,0.92)',backdropFilter:'blur(20px)',boxShadow:'0 8px 40px rgba(0,0,0,0.18)'}}>
-        <svg aria-hidden="true" focusable="false" className="w-16 h-16 animate-spin" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="#f1f5f9" strokeWidth="6"/><path d="M32 6 A26 26 0 0 1 58 32" stroke="#dc2626" strokeWidth="6" strokeLinecap="round"/></svg>
-        <p className="text-sm font-bold text-slate-700">Loading...</p>
-      </div>
-    </div>
-  );
+  return <LoadingScreen message="Memuat Picket Showroom…" />;
 }
 
 export function NavigasiMinggu({ wLabel, wLabel2, isCurrWeek, setWeekStart }: {

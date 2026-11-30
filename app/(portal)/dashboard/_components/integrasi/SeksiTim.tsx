@@ -1,6 +1,7 @@
 'use client';
 
 import { Cek } from '../modal-integrasi';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 export interface SeksiTimProps {
   belumTG: number;
@@ -38,7 +39,7 @@ export function SeksiTim({ belumTG, seksi, tim }: SeksiTimProps) {
                 </thead>
                 <tbody>
                   {tim.length === 0 ? (
-                    <tr><td colSpan={5} className="px-3.5 py-6 text-center text-xs text-slate-500">Memuat daftar tim…</td></tr>
+                    <tr><td colSpan={5} className="px-3.5 py-6 text-center"><PemuatTeks label="Memuat daftar tim…" className="text-xs" /></td></tr>
                   ) : tim.map(t => (
                     <tr key={t.nama} className="border-b border-slate-50 last:border-0 hover:bg-slate-50">
                       <td className="px-3.5 py-2.5">

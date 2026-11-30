@@ -8,6 +8,7 @@ import { Ikon } from '@/components/shared/Ikon';
 import { PanelPemakaian } from './PanelPemakaian';
 import { Panel, Empty, Row, ACTION_STYLE, MODULE_ICON } from './panel-analitik';
 import { useAnalyticsPlatform } from './useAnalyticsPlatform';
+import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export interface User {
   id: string; full_name: string; role: string | null;
@@ -82,12 +83,7 @@ export function AnalyticsPlatform({
   );
 
   if (auth === 'checking' || !user) return (
-    <div className="flex items-center justify-center h-screen bg-cover bg-center" style={{background: 'var(--latar-halaman)'}}>
-      <div className="flex flex-col items-center gap-4 bg-white/85 backdrop-blur-md rounded-2xl px-10 py-8">
-        <div className="w-10 h-10 rounded-full border-4 border-t-amber-500 border-amber-200 animate-spin" />
-        <p className="text-gray-700 font-semibold text-sm">Memuat Analytics Platform...</p>
-      </div>
-    </div>
+    <div className="relative h-screen"><LoadingScreen message="Memuat Analytics…" /></div>
   );
 
   return (
@@ -166,7 +162,7 @@ export function AnalyticsPlatform({
         {tab === 'command' && (
           <div className="space-y-4">
             {loading
-              ? <div className="flex justify-center py-16"><div className="w-10 h-10 rounded-full border-4 border-t-amber-500 border-amber-200 animate-spin" /></div>
+              ? <InlineSpinner />
               : <>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <StatCard label="Tiket Open"     value={stats?.ticketOpen ?? 0}      sub={`${stats?.ticketOverdue ?? 0} overdue`} accent="#b91c1c" />
@@ -257,7 +253,7 @@ export function AnalyticsPlatform({
             </div>
 
             {auditLoading
-              ? <div className="flex justify-center py-16"><div className="w-8 h-8 rounded-full border-4 border-t-amber-500 border-amber-200 animate-spin" /></div>
+              ? <InlineSpinner />
               : auditPaged.length === 0
               ? <div className="flex flex-col items-center py-16 gap-2">
                   <span className="text-4xl"><Ikon nama="📋" ukuran="1em" className="inline-block align-[-0.12em]" /></span>

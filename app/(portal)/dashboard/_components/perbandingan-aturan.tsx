@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { muatKelompok, semuaKelompok } from '@/lib/kelompok/inti';
 import { ATURAN_BAWAAN, type AturanPerbandingan, JABATAN_PILIHAN, ROLE_PILIHAN } from '@/lib/perbandingan/aturan';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const LABEL_ROLE: Record<string, string> = { admin: 'Admin', superadmin: 'Superadmin', team: 'Team', team_pts: 'Team PTS', guest: 'Sales / Marketing (guest)' };
 const API = '/api/tools-team/perbandingan/aturan';
@@ -39,7 +40,7 @@ export function AturanPerbandinganInline() {
       } catch (e) { setPesan({ t: (e as Error).message, galat: true }); setA(ATURAN_BAWAAN); }
     })();
   }, []);
-  if (!a) return <p className="p-4 text-sm text-slate-500">Memuat…</p>;
+  if (!a) return <InlineSpinner label="Memuat…" className="py-10" />;
   const set = (x: Partial<AturanPerbandingan>) => setA({ ...a, ...x });
   const simpan = async () => {
     setSibuk(true); setPesan(null);

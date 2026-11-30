@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
 import { Modal, TombolModal } from '@/components/shared';
 import { LABEL_PELANGGARAN, type JenisPelanggaran } from '@/lib/kuis/kelas-eksternal';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const LABEL_OTOMATIS: Record<string, string> = { waktu: 'Waktu habis', pelanggaran: 'Batas pelanggaran', diakhiri: 'Diakhiri admin' };
 const SINGKAT: Record<JenisPelanggaran, string> = { pindah_tab: 'Tab', keluar_jendela: 'Jendela', salin_tempel: 'Salin' };
@@ -80,7 +81,7 @@ export function HasilKelas({ id, judul, onTutup }: { id: string; judul: string; 
         <TombolModal jenis="utama" onClick={unduh} disabled={!baris?.length}><Download size={14} className="inline mr-1" />CSV</TombolModal>
       </>}>
       {galat && <p className="text-[13px] font-semibold text-red-700">{galat}</p>}
-      {!baris && !galat && <p className="py-8 text-center text-[13px] text-slate-400">Memuat…</p>}
+      {!baris && !galat && <InlineSpinner label="Memuat hasil…" className="py-8" />}
       {baris && baris.length === 0 && <p className="py-8 text-center text-[13px] text-slate-500">Belum ada peserta.</p>}
       {baris && baris.length > 0 && (
         <div className="overflow-x-auto -mx-1">

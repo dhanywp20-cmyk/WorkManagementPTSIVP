@@ -19,6 +19,7 @@ import { TabTambahAkun } from './akun/TabTambahAkun';
 import { useKunciLogin } from './akun/useKunciLogin';
 import { LencanaKunci, TombolBukaKunci } from './akun/KunciLogin';
 import { pesanSebar, propagateUserRename, sendWelcomeWA } from './modal-bersama';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function paketMenuKelompok(labelPTS: string, daftar: { label: string; dashboard: 'team' | 'sales' }[]): string[] {
   return daftar.find(k => k.label === labelPTS)?.dashboard === 'sales'
@@ -310,7 +311,7 @@ export function AccountSettingsInline() {
             </div>
 
             {loadingUsers ? (
-              <div className="flex items-center justify-center py-10"><div className="w-6 h-6 rounded-full border-2 border-t-rose-600 border-rose-200 animate-spin" /></div>
+              <InlineSpinner className="py-10" />
             ) : editingUser ? (
               <div className="space-y-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div className="flex items-center justify-between mb-2">

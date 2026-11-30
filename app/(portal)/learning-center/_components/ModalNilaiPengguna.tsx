@@ -4,6 +4,7 @@ import React from 'react';
 import { ModalPortal, DonutChart } from '@/components/shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import type { PercobaanPengguna } from './tipe-dasbor';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function ModalNilaiPengguna({ selectedUser, setSelectedUser, userAttempts, loadingUser }: {
   selectedUser: { uid: string; name: string } | null;
@@ -29,10 +30,7 @@ export function ModalNilaiPengguna({ selectedUser, setSelectedUser, userAttempts
           </div>
           <div className="overflow-y-auto flex-1 p-6 space-y-5">
             {loadingUser ? (
-              <div className="py-16 text-center">
-                <div className="w-8 h-8 border-2 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-3" />
-                <p className="text-slate-500 text-sm">Memuat data...</p>
-              </div>
+              <InlineSpinner />
             ) : (
               <>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

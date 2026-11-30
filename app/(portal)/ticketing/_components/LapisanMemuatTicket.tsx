@@ -1,6 +1,7 @@
 'use client';
 import { ModalPortal } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
+import { PutaranMemuat } from '@/components/shared/LoadingScreen';
 
 export function LapisanMemuatTicket({ showLoadingPopup, loadingMessage, uploading }: {
   showLoadingPopup: boolean; loadingMessage: string; uploading: boolean;
@@ -13,10 +14,7 @@ export function LapisanMemuatTicket({ showLoadingPopup, loadingMessage, uploadin
             {loadingMessage.includes("✅") ? (
               <div className="text-6xl mb-4 animate-bounce"><Ikon nama="✅" ukuran="1em" className="inline-block align-[-0.12em]" /></div>
             ) : (
-              <div className="relative w-16 h-16 mb-4">
-                <div className="absolute inset-0 rounded-full border-4 border-gray-200"></div>
-                <div className="absolute inset-0 rounded-full border-4 border-merek border-t-transparent animate-spin"></div>
-              </div>
+              <PutaranMemuat ukuran={52} className="mb-4" />
             )}
             <p className="text-base font-bold text-slate-800 text-center">{loadingMessage}</p>
           </div>
@@ -25,9 +23,7 @@ export function LapisanMemuatTicket({ showLoadingPopup, loadingMessage, uploadin
     </ModalPortal>
   );
   if (uploading) return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-gray-200">
-      <div className="h-full bg-merek animate-pulse" style={{ width: "100%", transition: "width 0.3s" }}></div>
-    </div>
+    <div role="status" aria-label="Mengunggah" className="pemuat-bilah fixed top-0 left-0 right-0 z-50" style={{ borderRadius: 0 }} />
   );
   return null;
 }

@@ -7,6 +7,7 @@ import { Modal, TombolModal } from '@/components/shared';
 import { supabase } from '@/lib/supabase';
 import { ISIAN_PESERTA, type IsianPeserta, type JenisKelas, type KelasEksternal } from '@/lib/kuis/kelas-eksternal';
 import { PALET_TEMA, PILIHAN_DETIK, WARNA_BAWAAN, teksDiAtas } from '@/lib/kuis/live';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 interface SoalRingkas { id: string; materi_name: string | null; batch_name: string | null; question: string }
 
@@ -207,7 +208,7 @@ export function FormKelas({ awal, onTutup, onSimpan }: {
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 overflow-y-auto max-h-[52vh] divide-y divide-slate-100">
-            {soal === null && <p className="p-6 text-center text-[13px] text-slate-400">Memuat bank soal…</p>}
+            {soal === null && <InlineSpinner label="Memuat bank soal…" className="py-10" />}
             {soal && grup.length === 0 && <p className="p-6 text-center text-[13px] text-slate-400">Tidak ada soal pilihan ganda.</p>}
             {grup.map(([nama, daftar]) => {
               const semua = daftar.every(s => pilih.has(s.id));

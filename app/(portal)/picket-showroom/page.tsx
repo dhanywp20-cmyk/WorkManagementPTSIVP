@@ -18,6 +18,7 @@ import { DaftarPiketHp } from './_components/DaftarPiketHp';
 import { SpandukHariIni } from './_components/SpandukHariIni';
 import { LapisanMemuatPiket, NavigasiMinggu, ChipFilterAktif } from './_components/bilah-piket';
 import { usePiketShowroom } from './_components/usePiketShowroom';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 function PiketShowroomPageInner() {
   const {
@@ -130,7 +131,7 @@ function PiketShowroomPageInner() {
             {fetchError?(
               <ErrorState message={fetchError} onRetry={()=>{setFetchError(null);fetchData();}} />
             ):loading?(
-              <div className="flex justify-center py-16"><div className="flex flex-col items-center gap-3"><div className="w-8 h-8 rounded-full border-2 border-t-red-600 border-red-200 animate-spin"/><p className="text-sm text-slate-500">Memuat jadwal...</p></div></div>
+              <InlineSpinner label="Memuat jadwal…" />
             ):(
               <>
               <DaftarPiketHp displayRows={displayRows} holidays={holidays} kegiatanList={kegiatanList} isAdmin={isAdmin} bolehIsi={bolehIsi}

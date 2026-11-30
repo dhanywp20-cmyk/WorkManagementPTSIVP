@@ -21,6 +21,7 @@ export interface WidgetDef {
 }
 
 import { UBIN, BAYANG_UBIN, AKSEN_UTAMA, LABEL_UBIN, RelAksen } from '@/components/shared/ubin';
+import { PutaranMemuat } from '@/components/shared/LoadingScreen';
 export { UBIN, BAYANG_UBIN, AKSEN_UTAMA, LABEL_UBIN, RelAksen };
 
 export function WidgetCard({ title, children, onSeeAll, seeAllLabel }: {
@@ -66,8 +67,8 @@ export function EmptyState({ text, judul, aksi }: {
 
 export function Loading() {
   return (
-    <div className="flex items-center justify-center h-full min-h-[80px]">
-      <div className="w-6 h-6 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: 'rgba(29,78,216,0.18)', borderTopColor: AKSEN_UTAMA }} />
+    <div role="status" aria-busy="true" aria-label="Memuat" className="flex items-center justify-center h-full min-h-[80px]">
+      <PutaranMemuat ukuran={26} />
     </div>
   );
 }

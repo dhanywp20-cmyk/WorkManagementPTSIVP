@@ -8,6 +8,7 @@ import {
 } from '@/lib/incentive/scheme';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { rp, inputKecil, CONTOH, TotalPersen, Seksi, SeksiDaerahRemote, SeksiAturanPencairan } from './seksi-skema';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function SchemeTab({ olehNama, notify }: {
   olehNama: string;
@@ -21,7 +22,7 @@ export function SchemeTab({ olehNama, notify }: {
   const muatRiwayat = () => riwayatSkema(10).then(setRiwayat);
   useEffect(() => { ambilSkema().then(x => { setSk(x); setAwal(JSON.stringify(x)); }); muatRiwayat(); }, []);
 
-  if (!sk) return <div className="py-16 text-center text-sm text-gray-500">Memuat skema…</div>;
+  if (!sk) return <InlineSpinner label="Memuat skema…" />;
 
   const ubah = (patch: Partial<SkemaInsentif>) => setSk({ ...sk, ...patch });
   const semuaMasalah = periksaSkema(sk);

@@ -22,6 +22,7 @@ import { IsiTicketing } from './_components/IsiTicketing';
 import { KepalaTicketing } from './_components/KepalaTicketing';
 import { KonteksTicket, type NilaiKonteksTicket } from './_components/konteks-ticket';
 import { useTicketing } from './_components/useTicketing';
+import { LoadingScreen } from '@/components/shared/LoadingScreen';
 
 function TicketingSystemInner() {
   const {
@@ -50,14 +51,7 @@ function TicketingSystemInner() {
   } = useTicketing();
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed" style={{ background: 'var(--latar-halaman)' }}>
-        <div className="bg-white/75 p-8 rounded-2xl shadow-2xl">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-red-600 mx-auto"></div>
-          <p className="mt-4 font-bold">Loading...</p>
-        </div>
-      </div>
-    );
+    return <LoadingScreen message="Memuat Ticketing…" />;
   }
 
   const konteksTicket: NilaiKonteksTicket = {

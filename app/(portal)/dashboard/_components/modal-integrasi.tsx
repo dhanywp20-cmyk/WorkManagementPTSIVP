@@ -14,6 +14,7 @@ import { SeksiWhatsApp } from './integrasi/SeksiWhatsApp';
 import { SeksiKanal } from './integrasi/SeksiKanal';
 import { useIntegrasi } from './useIntegrasi';
 import { StatusRahasia, PesanKotak } from './integrasi-bagian';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 export { PilihModel, Saklar, PesanKotak, LencanaStatus, Cek } from './integrasi-bagian';
 export type { StatusRahasia, StatusKoneksi } from './integrasi-bagian';
 
@@ -88,7 +89,7 @@ export function IntegrasiInline() {
     setAi, setPenilai, pesan, simpan, confirmState,
   } = useIntegrasi();
 
-  if (!p) return <div className="text-xs text-slate-500 py-8 text-center">Memuat…</div>;
+  if (!p) return <InlineSpinner label="Memuat…" className="py-8" />;
 
   const ubah = (f: (x: PengaturanNotifikasi) => PengaturanNotifikasi) => {
     setP(f({ ...p, aktif: { ...p.aktif }, perEvent: { ...p.perEvent } }));

@@ -15,6 +15,7 @@ import { ringkasDariLokasi } from './ringkasan/hitung';
 import { LABEL_STATUS_LOKASI, LABEL_TENGGAT, RingkasanProyek, type SaringRingkasan } from './ringkasan/Ringkasan';
 import { HitunganAV } from './HitunganAV';
 import { panggil, pesanGalat } from './api';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const kecil = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12px] font-bold transition-colors';
 
@@ -126,7 +127,7 @@ export function DetailProyek({ proyekId, onKembali, onBukaChecklist, beritahu, o
       </div>
     );
   }
-  if (!data) return <div className="py-16 text-center text-sm font-semibold" style={{ color: TEMA.samar }}>Memuat proyek…</div>;
+  if (!data) return <InlineSpinner label="Memuat proyek…" />;
 
   const { proyek, checklist, admin } = data;
   const st = STATUS_PROYEK[proyek.status] ?? STATUS_PROYEK.in_progress;

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Ikon } from '@/components/shared/Ikon';
 import { ambilRilisTerbaru, formatTanggal, formatUkuran, URL_UNDUH_APK, type RilisAndroid } from '@/lib/rilis-android';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 const MIME_APK = 'application/vnd.android.package-archive';
 
@@ -122,7 +123,7 @@ export function AplikasiAndroidInline() {
           </a>
         )}>
           {riwayat === null ? (
-            <p className="text-sm text-slate-500">Memuat...</p>
+            <PemuatTeks label="Memuat…" />
           ) : !terbaru ? (
             <p className="text-sm text-slate-500">Belum ada APK yang diunggah. Unggah versi pertama di bawah.</p>
           ) : (

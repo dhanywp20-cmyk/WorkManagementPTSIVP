@@ -11,6 +11,7 @@ import { AddEditModal } from './_components/AddEditModal';
 import { Ikon } from '@/components/shared/Ikon';
 import { Toast } from '@/components/shared/Toast';
 import { useUnitMovement } from './_components/useUnitMovement';
+import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
 
 function UnitMovementPageInner() {
   const {
@@ -22,16 +23,7 @@ function UnitMovementPageInner() {
     logs,
   } = useUnitMovement();
 
-  if (!appReady) return (
-    <div className="min-h-screen flex items-center justify-center" style={{background: 'var(--latar-halaman)',backgroundSize:'cover'}}>
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-xl" style={{background:'linear-gradient(135deg,#f59e0b,#d97706)'}}><Ikon nama="🚚" ukuran="1em" className="inline-block align-[-0.12em]" /></div>
-        <div className="w-10 h-10 rounded-full" style={{border:'3px solid rgba(245,158,11,0.25)',borderTopColor:'#f59e0b',animation:'spin 0.8s linear infinite'}}/>
-        <p className="text-slate-600 text-sm font-semibold tracking-wide">Memuat Unit Movement Log...</p>
-      </div>
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-    </div>
-  );
+  if (!appReady) return <LoadingScreen message="Memuat Unit Movement…" />;
 
   if (!isLoggedIn) return (
     <div className="min-h-screen flex items-center justify-center" style={{background: 'var(--latar-halaman)',backgroundSize:'cover'}}>
@@ -287,12 +279,7 @@ function UnitMovementPageInner() {
                 {fetchError ? (
                   <tr><td colSpan={9} className="py-2"><ErrorState message={fetchError} onRetry={fetchLogs} /></td></tr>
                 ) : loading ? (
-                  <tr><td colSpan={9} className="py-16 text-center">
-                    <div className="flex flex-col items-center gap-3">
-                      <div className="w-8 h-8 rounded-full animate-spin" style={{border:'3px solid #fde68a',borderTopColor:'#f59e0b'}}/>
-                      <span className="text-gray-500 text-sm">Memuat data...</span>
-                    </div>
-                  </td></tr>
+                  <tr><td colSpan={9}><InlineSpinner /></td></tr>
                 ) : filteredLogs.length===0 ? (
                   <tr><td colSpan={9} className="py-16 text-center">
                     <div className="flex flex-col items-center gap-2">

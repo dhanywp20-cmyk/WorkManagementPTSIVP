@@ -5,6 +5,7 @@ import { User, ALL_MENU_KEYS, DEFAULT_MENU_KEYS } from '../shared';
 import { TombolSetujui, TombolTolak, Username } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
 import React from 'react';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export interface TabAkunTertundaProps {
   activeTab: "list" | "add" | "pending";
@@ -26,7 +27,7 @@ export function TabAkunTertunda({ activeTab, approveMenus, approvingUser, handle
       {activeTab === 'pending' && (
         <div className="space-y-3">
           {loadingUsers ? (
-            <div className="flex items-center justify-center py-10"><div className="w-6 h-6 rounded-full border-2 border-t-amber-500 border-amber-200 animate-spin" /></div>
+            <InlineSpinner className="py-10" />
           ) : approvingUser ? (
             <div className="space-y-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
               <div className="flex items-center justify-between">

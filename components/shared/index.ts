@@ -10,7 +10,7 @@ export { Toast, InlineToast, useNotif, type Notif } from './Toast';
 export { PenjagaGalatTulis } from './PenjagaGalatTulis';
 export { PelaporGalat } from './PelaporGalat';
 export { PenjagaDialog } from './PenjagaDialog';
-export { LoadingScreen, InlineSpinner } from './LoadingScreen';
+export { LoadingScreen, InlineSpinner, PutaranMemuat, PemuatTeks } from './LoadingScreen';
 export { FormField, SectionHeader, SectionHeaderSmall, InfoRow, InfoLine } from './FormParts';
 export { StarRating } from './StarRating';
 export { PageHeader } from './PageHeader';

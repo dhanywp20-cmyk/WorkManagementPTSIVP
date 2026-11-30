@@ -5,6 +5,7 @@ import { Modal, TombolModal } from '@/components/shared/Modal';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
 import type { BarisFile } from './tipe';
 import type { Berkas } from './useBerkas';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 const tgl = (x: string) => new Date(x).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const sama = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -83,7 +84,7 @@ function IsiDialog({ b, mode }: { b: Berkas; mode: 'buka' | 'sebagai' }) {
             className="w-full rounded-xl border border-slate-200 pl-8 pr-3 py-2 text-base sm:text-sm" />
         </label>
         {mode === 'sebagai' && <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Atau ganti berkas yang ada</p>}
-        {daftar === null ? <p className="text-sm text-slate-500">Memuat…</p> : daftar.length === 0 ? (
+        {daftar === null ? <PemuatTeks label="Memuat…" /> : daftar.length === 0 ? (
           <p className="text-sm text-slate-500">{q ? 'Tidak ada yang cocok.' : 'Belum ada berkas tersimpan.'}</p>
         ) : (
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 max-h-[60vh] overflow-y-auto p-0.5">

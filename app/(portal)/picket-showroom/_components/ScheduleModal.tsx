@@ -9,6 +9,7 @@ import {
 } from './shared';
 import { useKelompokPTS, labelKelompokPTS } from '@/lib/kelompok/inti';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function ScheduleModal({weekStart,users,currentUser,onClose,onSaved}:{weekStart:Date;users:UserRow[];currentUser:any;onClose:()=>void;onSaved:()=>void}) {
   const kelompokPTSList = useKelompokPTS();
@@ -122,7 +123,7 @@ export function ScheduleModal({weekStart,users,currentUser,onClose,onSaved}:{wee
         {toast&&<div className={`mx-5 mt-3 px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 ${toast.type==='success'?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-red-50 text-red-700 border border-red-200'}`}>{toast.type==='success'?'✅':'❌'} {toast.msg}</div>}
 
         <div className="p-5 flex-1 min-h-0 overflow-y-auto space-y-4">
-          {loading?<div className="flex justify-center py-10"><div className="w-6 h-6 rounded-full border-2 border-t-red-600 border-red-200 animate-spin"/></div>:(
+          {loading?<InlineSpinner className="py-10" />:(
             <>
               <div className="grid grid-cols-[100px_1fr_1fr] gap-2">
                 <div/>

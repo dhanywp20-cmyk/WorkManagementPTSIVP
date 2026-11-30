@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { StatCard } from '@/components/shared';
 import { DAFTAR_MENU } from '@/app/(portal)/_kerangka/daftar-menu';
 import { LABEL_KELOMPOK, URUTAN_KELOMPOK, type RingkasPemakaian } from '@/lib/pemakaian';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 type Data = RingkasPemakaian & { hari: number; mulaiDicatat: string | null };
 
@@ -61,7 +62,7 @@ export function PanelPemakaian() {
       </div>
 
       {galat && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{galat}</div>}
-      {muat && !data && <div className="flex justify-center py-16"><div className="w-10 h-10 rounded-full border-4 border-slate-200 border-t-slate-500 animate-spin" /></div>}
+      {muat && !data && <InlineSpinner label="Memuat pemakaian…" />}
 
       {data && (
         <>

@@ -11,6 +11,7 @@ import { TIPE_CFG, STATUS_PROJECT, fmtTgl, warnaStatus, type AktivitasTipe } fro
 import { bangunLinimasa, diMasaDepan, LABEL_TANGGAL, saringLinimasa, type SaringLinimasa } from './linimasa';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { TombolEkspor } from '@/components/shared/TombolEkspor';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const INPUT = 'w-full px-3 py-2 rounded-lg text-sm outline-hidden bg-white border border-gray-200 focus:ring-2 focus:ring-indigo-400';
 
@@ -176,7 +177,7 @@ export function ModalDetailProject({ project, lingkup, isAdmin, currentUserName,
         {galat ? (
           <ErrorState message={galat} onRetry={() => { void muat(); }} />
         ) : !detail ? (
-          <p className="py-10 text-center text-sm text-gray-500" role="status">Memuat riwayat...</p>
+          <InlineSpinner label="Memuat riwayat…" className="py-10" />
         ) : linimasa.length === 0 ? (
           <div className="py-10 text-center space-y-1">
             <p className="text-sm font-semibold text-gray-600">Belum ada aktivitas yang bisa ditampilkan.</p>

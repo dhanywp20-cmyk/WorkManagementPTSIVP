@@ -6,6 +6,7 @@ import { User } from './shared';
 import { muatKelompok, namaKelompokPTS, cariKelompok } from '@/lib/kelompok/inti';
 import { StripInfo } from './modal-bersama';
 import { IkonTeks } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export const TEAM_PALETTE: Record<string, { color: string; bg: string; border: string }> = {
   'Team PTS IVP': { color: '#0d9488', bg: '#f0fdfa', border: '#99f6e4' },
@@ -176,9 +177,7 @@ export function KpiRosterInline() {
 
       <div className="flex-1 overflow-y-auto px-5 pb-5">
         {loading ? (
-          <div className="flex items-center justify-center py-16">
-            <div className="w-7 h-7 rounded-full border-2 border-t-sky-600 border-sky-200 animate-spin" />
-          </div>
+          <InlineSpinner />
         ) : (
           <>
             {teamNames.filter(t => filterTeam === 'all' || filterTeam === t).map(t => {

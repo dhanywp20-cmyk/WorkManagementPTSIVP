@@ -11,6 +11,7 @@ import { bisaKonfig } from './aturan-halaman';
 import { SchemeTab } from './SchemeTab';
 import { TabPengaturanAkses } from './TabPengaturanAkses';
 import { useKonteksInsentif } from './konteks-insentif';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function IsiInsentif() {
   const k = useKonteksInsentif();
@@ -21,9 +22,7 @@ export function IsiInsentif() {
     <>
       <div className="flex-1 overflow-y-auto p-4">
         {loading && (
-          <div className="flex justify-center py-16">
-            <div className="w-10 h-10 rounded-full border-4 border-t-transparent animate-spin" style={{ borderColor: 'rgba(99,102,241,0.2)', borderTopColor: '#f43f5e' }} />
-          </div>
+          <InlineSpinner />
         )}
 
         {tab === 'projects' && !loading && (<>

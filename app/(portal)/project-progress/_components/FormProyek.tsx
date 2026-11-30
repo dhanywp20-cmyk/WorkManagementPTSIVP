@@ -10,6 +10,7 @@ import { TEMA } from './tampilan';
 import { ModalImpor } from './ModalImpor';
 import { PilihAnggota, type CalonAnggota } from './PilihAnggota';
 import { panggil } from './api';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 const isian = 'mt-1 w-full rounded-xl px-3 py-2 text-[13px] outline-hidden focus:ring-2';
 const gayaIsian = { border: `1px solid ${NETRAL.garis}`, color: NETRAL.tinta, background: NETRAL.permukaan };
@@ -228,7 +229,7 @@ export function ModalChecklistBaru({ proyekId, buka, calonAnggota, onTutup, onDi
                     className="w-full rounded-lg pl-9 pr-3 py-2 text-[13px] outline-hidden focus:ring-2" style={gayaIsian} />
                 </div>
                 <div className="max-h-48 overflow-y-auto rounded-lg divide-y" style={{ border: `1px solid ${NETRAL.garis}`, borderColor: NETRAL.garis }}>
-                  {!sumberSalin && <p className="px-3 py-3 text-[12px]" style={{ color: TEMA.samar }}>Memuat…</p>}
+                  {!sumberSalin && <PemuatTeks label="Memuat…" className="px-3" />}
                   {sumberSalin && salinTampil.length === 0 && <p className="px-3 py-3 text-[12px]" style={{ color: TEMA.samar }}>Tidak ada checklist berisi yang cocok.</p>}
                   {salinTampil.map(s => (
                     <label key={s.id} className="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-slate-50">

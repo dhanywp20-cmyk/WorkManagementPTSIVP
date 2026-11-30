@@ -10,6 +10,7 @@ import type { KelasEksternal, Pilihan } from '@/lib/kuis/kelas-eksternal';
 import type { AksiLive, Tahap } from '@/lib/kuis/live';
 import type { KeadaanHost } from '@/lib/kuis/live-server';
 import { Z } from '@/lib/z-index';
+import { PutaranMemuat } from '@/components/shared/LoadingScreen';
 import {
   BilahSoal, BilahWaktu, HitungMundur, LatarKuis, LogoEvent, PILIHAN_KUIS, Podium, WARNA_PILIHAN,
   formatPoin, ukuranTeks, useDetak, useJamServer, type TemaKuis,
@@ -180,7 +181,7 @@ export function LayarHost({ kelas, onTutup, onHasil }: { kelas: KelasEksternal; 
       )}
 
       <main className="flex-1 min-h-0 flex flex-col px-6 py-4">
-        {!h && <div className="m-auto w-12 h-12 rounded-full border-[5px] border-white/25 border-t-white animate-spin" aria-label="Memuat" />}
+        {!h && <span role="status" aria-label="Memuat" className="m-auto"><PutaranMemuat ukuran={48} warna="#fff" /></span>}
 
         {h && tahap === 'lobi' && (
           <div className={`flex-1 min-h-0 grid gap-6 ${skala ? 'grid-cols-[minmax(0,400px)_minmax(0,1fr)]' : 'grid-cols-1'}`}>

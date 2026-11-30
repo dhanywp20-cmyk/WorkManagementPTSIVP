@@ -7,6 +7,7 @@ import { Ikon } from '@/components/shared/Ikon';
 import { type CSSProperties } from 'react';
 import { Paginasi } from '@/components/shared';
 import { useKonteksLaporan } from './konteks-laporan';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function DaftarLaporanHarian() {
   const k = useKonteksLaporan();
@@ -21,10 +22,7 @@ export function DaftarLaporanHarian() {
   return (
     <>
       {liveLoading && filteredRows.length === 0 ? (
-        <div className="flex items-center justify-center py-16 text-slate-500 gap-3">
-          <div className="w-5 h-5 border-2 border-slate-300 border-t-slate-600 rounded-full animate-spin" />
-          <span className="text-sm">Memuat aktivitas dari semua platform...</span>
-        </div>
+        <InlineSpinner label="Memuat aktivitas dari semua platform…" />
       ) : filteredRows.length === 0 ? (
         <ListEmptyState
           adaFilterAktif={

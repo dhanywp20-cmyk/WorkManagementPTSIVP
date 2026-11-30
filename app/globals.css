@@ -868,3 +868,28 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
 .kisi-nilai { display: flex; flex-wrap: wrap; gap: .625rem; }
 .kisi-nilai > * { flex: 1 1 11rem; min-width: 0; }
 .kisi-nilai-rapat > * { flex-basis: 9.5rem; }
+
+/* ── Pemuat (loading) seragam — components/shared/LoadingScreen.tsx ─────────────────────────────────────
+   Lingkaran berputar + busur memanjang-memendek, warna merek. Tetap bergerak (lebih pelan) saat "kurangi
+   animasi" aktif, karena pemuat yang diam terlihat seperti aplikasi macet. Selektor ganda (.x.x) supaya
+   menang atas aturan "animation: none !important" milik tema/beranda. */
+.pemuat-putar { color: var(--merek-utama, #e11d48); animation: pemuatPutar 1.4s linear infinite; }
+.pemuat-jalur { stroke: color-mix(in srgb, currentColor 14%, transparent); }
+.pemuat-busur { stroke: currentColor; stroke-linecap: round; stroke-dasharray: 1 150; stroke-dashoffset: 0; animation: pemuatBusur 1.4s ease-in-out infinite; }
+@keyframes pemuatPutar { to { transform: rotate(360deg); } }
+@keyframes pemuatBusur {
+  0%   { stroke-dasharray: 1 150;  stroke-dashoffset: 0; }
+  50%  { stroke-dasharray: 90 150; stroke-dashoffset: -35; }
+  100% { stroke-dasharray: 90 150; stroke-dashoffset: -124; }
+}
+.pemuat-bilah { position: relative; height: 3px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--merek-utama, #e11d48) 14%, transparent); }
+.pemuat-bilah::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: inherit; background: var(--merek-utama, #e11d48); animation: pemuatBilah 1.2s cubic-bezier(.65, .05, .36, 1) infinite; }
+@keyframes pemuatBilah { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.pemuat-muncul { animation: pemuatMuncul .28s ease-out .12s both; }
+@keyframes pemuatMuncul { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .pemuat-putar.pemuat-putar { animation: pemuatPutar 2.4s linear infinite !important; }
+  .pemuat-busur.pemuat-busur { animation: none !important; stroke-dasharray: 80 150; }
+  .pemuat-bilah.pemuat-bilah::before { animation-duration: 2.4s !important; }
+  .pemuat-muncul.pemuat-muncul { animation: none !important; }
+}

@@ -4,6 +4,7 @@ import { simpanPengaturanPenilai } from '@/lib/ai-pengaturan';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { GambarSoal } from '@/components/shared/GambarSoal';
 import { useUlasanJawaban } from './useUlasanJawaban';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function UserAnswerReview({ user, onBack, isAdminView, autoOpenAttemptId }: {
   user: User; onBack: () => void; isAdminView: boolean;
@@ -103,7 +104,7 @@ export function UserAnswerReview({ user, onBack, isAdminView, autoOpenAttemptId 
             ))}
           </div>
           {loadingDetail ? (
-            <div className="text-center py-10 text-slate-500">Memuat detail jawaban...</div>
+            <InlineSpinner label="Memuat detail jawaban…" className="py-10" />
           ) : (
             <div className="space-y-4">
               {questions.map((q, idx) => {

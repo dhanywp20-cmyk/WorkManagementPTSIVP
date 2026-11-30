@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 import {
   Kelompok, LingkupManager, kelompokPTS, muatKelompok, lingkupManager,
   simpanLingkupManager,
@@ -51,7 +52,7 @@ export function LingkupManagerInline() {
     else beritahu('ok', 'Lingkup tersimpan.');
   };
 
-  if (!siap) return <div className="p-4 text-sm text-slate-500">Memuat…</div>;
+  if (!siap) return <InlineSpinner label="Memuat…" className="py-10" />;
 
   return (
     <div className="rounded-2xl border border-slate-200 overflow-hidden">

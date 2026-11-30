@@ -9,6 +9,7 @@ import {
 } from '@/lib/summary-project';
 import { PanelDuplikat } from './PanelDuplikat';
 import { IkonTeks } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const MODUL_LABEL: Record<ModulTerpeta, { label: string; color: string }> = {
   reminders: { label: '🗓️ Schedule', color: '#0e7490' },
@@ -149,7 +150,7 @@ export function ModalMappingCenter({ currentUserName, onTutup, onBerubah }: {
             </div>
             <div className="border border-gray-100 rounded-xl divide-y divide-gray-100 max-h-[55vh] overflow-y-auto">
               {memuat ? (
-                <p className="py-8 text-center text-xs text-gray-500">Memuat antrean...</p>
+                <InlineSpinner label="Memuat antrean…" className="py-8" />
               ) : galat ? (
                 <p className="py-8 text-center text-xs text-red-500">Gagal memuat antrean: {galat}</p>
               ) : antreanTampil.length === 0 ? (

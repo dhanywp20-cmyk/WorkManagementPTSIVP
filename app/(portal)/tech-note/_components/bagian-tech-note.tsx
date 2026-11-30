@@ -16,19 +16,13 @@ import { ModalDetailNote } from './ModalDetailNote';
 import { ModalUnggahNote } from './ModalUnggahNote';
 import { ModalBuatFolder } from './ModalBuatFolder';
 import { IsiTechNote } from './IsiTechNote';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 export { DOMAIN_ONEDRIVE, linkOneDriveSah, KATEGORI_FOLDER, type KategoriFolder } from '@/lib/aturan-tech-note';
 
 export const hrefAman = (u: string | null | undefined) => (u && /^https?:\/\//i.test(u.trim()) ? u.trim() : undefined);
 
 export function Spinner() {
-  return (
-    <div className="flex items-center justify-center py-24">
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-9 h-9 rounded-full border-[3px] border-gray-200 border-t-rose-500 animate-spin" />
-        <span className="text-gray-500 text-xs font-medium tracking-wide">Memuat...</span>
-      </div>
-    </div>
-  );
+  return <InlineSpinner label="Memuat…" className="py-24" />;
 }
 
 export function Avatar({ name, size = 32 }: { name: string; size?: number }) {

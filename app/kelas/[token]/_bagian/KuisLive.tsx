@@ -10,6 +10,7 @@ import {
 import { panggilKelas, simpanTokenPeserta, type InfoLive } from './api';
 import { ISIAN_KOSONG, IsianTambahan, isianLengkap, type NilaiIsian } from './IsianPeserta';
 import { GambarSoal } from '@/components/shared/GambarSoal';
+import { PutaranMemuat } from '@/components/shared/LoadingScreen';
 
 type JawabanLokal = { sesi: number; indeks: number; mulai: number | null; pilihan: Pilihan; galat?: string };
 
@@ -163,7 +164,7 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
             <div className="m-auto text-center space-y-4 max-w-sm">
               <p className="text-[30px] font-black leading-tight drop-shadow-sm">Kamu sudah masuk!</p>
               <p className="text-[15px] font-bold text-white/85">Lihat namamu di layar</p>
-              <div className="mx-auto w-14 h-14 rounded-full border-[5px] border-white/25 border-t-white animate-spin" aria-hidden="true" />
+              <PutaranMemuat ukuran={56} warna="#fff" className="block mx-auto" />
               <p className="text-[14px] font-bold text-white/85">Menunggu admin menekan <span className="font-black text-white">Mulai</span>…</p>
               <p className="text-[12px] text-white/70">Biarkan halaman ini terbuka. Soal muncul serentak untuk semua.</p>
             </div>

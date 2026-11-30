@@ -18,6 +18,7 @@ import { TabAtasanInline } from './TabAtasanInline';
 import { TabStrukturOrganisasi } from './TabStrukturOrganisasi';
 import { TabUserCC } from './TabUserCC';
 import { PilihModeAtasan } from './PilihModeAtasan';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function UserManagementInline() {
   const [allUsers, setAllUsers] = useState<User[]>([]);
@@ -285,7 +286,7 @@ export function UserManagementInline() {
 
       <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
         {loadingData ? (
-          <div className="flex items-center justify-center py-16"><div className="w-6 h-6 rounded-full border-2 border-t-teal-600 border-teal-200 animate-spin" /></div>
+          <InlineSpinner className="py-16" />
         ) : (
           <>
             <TabStrukturOrganisasi

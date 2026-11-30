@@ -2,6 +2,7 @@
 import { Keterangan } from '@/components/shared/Keterangan';
 import React, { useEffect, useState } from 'react';
 import { DAFTAR_PILIHAN, type DefDaftar, type KunciDaftar, MAKS_ITEM, MAKS_PANJANG, muatDaftarPilihan, rapikanDaftar, semuaDaftarPilihan, simpanDaftarPilihan, type SemuaDaftar } from '@/lib/daftar-pilihan';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const sama = (a: string[], b: string[]) => a.join('\u0000') === b.join('\u0000');
 
@@ -79,7 +80,7 @@ export function DaftarPilihanInline() {
     void muatDaftarPilihan().then(() => { const s = semuaDaftarPilihan(); setIsi(s); setAwal(s); });
   }, []);
 
-  if (!isi || !awal) return <div className="p-4 text-sm text-slate-500">Memuat daftar pilihan…</div>;
+  if (!isi || !awal) return <InlineSpinner label="Memuat daftar pilihan…" className="py-10" />;
   const berubah = DAFTAR_PILIHAN.some(d => !sama(isi[d.k], awal[d.k]));
   const ubah = (k: KunciDaftar, v: string[]) => setIsi(s => s && { ...s, [k]: v });
   const simpan = async () => {

@@ -7,6 +7,7 @@ import { Ikon } from '@/components/shared/Ikon';
 import { ReviewForm, formatDatetime } from './shared';
 import { type CSSProperties } from 'react';
 import { useKonteksDaftarReview } from './konteks-daftar-review';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function DaftarReview() {
   const k = useKonteksDaftarReview();
@@ -19,9 +20,7 @@ export function DaftarReview() {
   return (
     <>
       {listLoading ? (
-        <div className="flex items-center justify-center py-16">
-          <div className="w-8 h-8 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: 'rgba(124,58,237,0.3)', borderTopColor: '#7c3aed' }} />
-        </div>
+        <InlineSpinner />
       ) : fetchError ? (
         <ErrorState message={fetchError} onRetry={() => { setFetchError(null); fetchReviews(); }} />
       ) : tableReviews.length === 0 ? (

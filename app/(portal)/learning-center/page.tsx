@@ -18,6 +18,7 @@ import { HistoryPage } from './_components/HistoryPage';
 import { ScorePage } from './_components/ScorePage';
 import { KelasEksternalPage } from './_components/kelas-eksternal/KelasEksternalPage';
 import { Ikon } from '@/components/shared/Ikon';
+import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export default function LearningCenterPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -40,18 +41,7 @@ export default function LearningCenterPage() {
     loadUser();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center"
-        style={{ background: 'var(--latar-halaman)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="text-center px-10 py-8 rounded-3xl"
-          style={{ background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(20px)', boxShadow: '0 8px 40px rgba(0,0,0,0.18)' }}>
-          <div className="mb-3 animate-pulse text-indigo-600 flex justify-center"><Ikon nama="🎓" ukuran={36} tebal={1.75} /></div>
-          <p className="text-slate-500 font-medium">Memuat Learning Center...</p>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen message="Memuat Learning Center…" />;
 
   if (!currentUser) {
     return (
@@ -104,11 +94,8 @@ function LearningCenter({ currentUser }: { currentUser: User }) {
   };
 
   const LoadingView = () => (
-    <div className="flex items-center justify-center" style={{ height: 'calc(var(--tinggi-isi, 100vh) - 110px)' }}>
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-8 h-8 rounded-full border-[3px] border-slate-200 border-t-blue-500 animate-spin" />
-        <span className="text-xs text-slate-500 font-medium tracking-wide">Memuat...</span>
-      </div>
+    <div style={{ height: 'calc(var(--tinggi-isi, 100vh) - 110px)' }}>
+      <InlineSpinner label="Memuat…" className="h-full" />
     </div>
   );
 

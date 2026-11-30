@@ -6,6 +6,7 @@ import {
   unggahBerkasMerek, angkaTembus, gradasiPanelLogin, type JenisBerkasMerek,
 } from '@/lib/merek/inti';
 import { PratinjauGlass, PratinjauMatte } from './merek-pratinjau';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function MerekSettingInline() {
   const [form, setForm] = useState<Merek>(MEREK_BAWAAN);
@@ -44,7 +45,7 @@ export function MerekSettingInline() {
     beritahu('ok', 'Berhasil diunggah. Lihat pratinjaunya, lalu tekan Simpan.');
   };
 
-  if (!siap) return <div className="p-6 text-sm text-slate-500">Memuat pengaturan…</div>;
+  if (!siap) return <InlineSpinner label="Memuat pengaturan…" className="py-10" />;
 
   const tombolSimpan = (
     <button type="button" onClick={simpan} disabled={menyimpan || mengunggah !== null}

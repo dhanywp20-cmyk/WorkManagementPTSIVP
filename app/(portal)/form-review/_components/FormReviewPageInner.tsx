@@ -30,9 +30,9 @@ export function FormReviewPageInner() {
     toggleSelectAll, toggleSelectId, bulkConfirm, setBulkDeleting, setReviews, currentUser, notify,
   } = useFormReview();
 
-  if (!appReady) return <LoadingScreen message={loadingMessage} accentColor="#7c3aed" />;
+  if (!appReady) return <LoadingScreen message={loadingMessage} />;
 
-  if (dashLoading) return <LoadingScreen message="Memuat data..." accentColor="#7c3aed" />;
+  if (dashLoading) return <LoadingScreen message="Memuat data…" />;
 
   return (
     <div className="h-screen overflow-hidden flex flex-col relative" style={{

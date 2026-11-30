@@ -6,6 +6,7 @@ import { BrandPicMappingDB } from './shared';
 import { useDaftarPilihan } from '@/lib/daftar-pilihan';
 import { InlineToast, ModalPortal } from '@/components/shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function BrandPicSettingModal({ onClose }: { onClose: () => void }) {
   const merekDisplay = useDaftarPilihan('merek-display');
@@ -83,7 +84,7 @@ export function BrandPicSettingModal({ onClose }: { onClose: () => void }) {
         </div>
         <InlineToast notif={notif} />
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
-          {loading ? <div className="flex justify-center py-10"><div className="w-6 h-6 rounded-full border-2 border-t-amber-500 border-amber-200 animate-spin"/></div> : (
+          {loading ? <InlineSpinner className="py-10" /> : (
             <>
               <div>
                 <p className="text-sm font-bold text-amber-700 uppercase tracking-widest mb-3"><IkonTeks nama="🖥" />Brand Display</p>
@@ -182,7 +183,7 @@ export function BrandPicSettingContent() {
         <div className="h-full flex flex-col bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
         {loading ? (
-          <div className="flex justify-center py-16"><div className="w-6 h-6 rounded-full border-2 border-t-amber-500 border-amber-200 animate-spin"/></div>
+          <InlineSpinner />
         ) : (
           <>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

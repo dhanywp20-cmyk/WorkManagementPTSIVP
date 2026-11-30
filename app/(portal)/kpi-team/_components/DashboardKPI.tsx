@@ -12,6 +12,7 @@ import { AuditEntry, KPIData, KPITeamState, Scope } from './DashboardKPI-tipe';
 import { useAuditKPI } from './useAuditKPI';
 import { useMuatKPI } from './useMuatKPI';
 import { IsiDashboardKPI } from './IsiDashboardKPI';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 interface DashboardKPIProps {
   currentUser: User;
@@ -137,11 +138,7 @@ export default function DashboardKPI({ currentUser: userProp, renderIsi }: Dashb
     return matchFilter && (!q||[a.actor,a.target,a.action,a.detail].some(x=>x.toLowerCase().includes(q)));
   });
 
-  if (!scopeReady) return (
-    <div className="flex items-center justify-center py-16">
-      <div className="w-8 h-8 border-3 border-white/30 border-t-white rounded-full animate-spin"/>
-    </div>
-  );
+  if (!scopeReady) return <InlineSpinner />;
 
   return (
     <div className="w-full">

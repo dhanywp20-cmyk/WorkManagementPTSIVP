@@ -5,6 +5,7 @@ import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDia
 import { Ikon } from '@/components/shared/Ikon';
 import { urlGambarDesain } from '@/lib/tools-team';
 import { type TautanDesain3D, type IzinRuang, tautanKeTools, ukuranRuang } from './desain-3d-request';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 interface DesainTim {
   id: string; nama: string; versi: number; jumlah_benda: number; dibuat_oleh_nama: string; updated_at: string;
@@ -197,7 +198,7 @@ function PemilihDesain({ buka, onTutup, projectName, namaRuang, sudah, sibuk, on
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="Cari nama desain atau pembuat" aria-label="Cari desain"
         className="w-full rounded-xl border border-gray-200 px-3 py-2 text-base sm:text-sm mb-3" />
       {galat && <p className="text-[12px] text-rose-700 mb-2">{galat}</p>}
-      {daftar === null ? <p className="text-sm text-gray-500">Memuat...</p> : urut.length === 0 ? (
+      {daftar === null ? <PemuatTeks label="Memuat…" /> : urut.length === 0 ? (
         <p className="text-sm text-gray-500">
           {q ? 'Tidak ada desain yang cocok.' : 'Belum ada desain tersimpan.'} Buat & simpan desain di AV Solution Tools → Desain 3D Ruang.
         </p>

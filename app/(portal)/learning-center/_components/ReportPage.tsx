@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { supabase, User, QuizSession, fmtDate, ScoreBadge, SearchInput, BtnView, GradingStatusBadge } from './shared';
 import { UserAnswerReview } from './UlasanJawaban';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function ReportPage({ initialSessionId, onSessionConsumed }: {
   currentUser: User;
@@ -238,12 +239,7 @@ export function ReportPage({ initialSessionId, onSessionConsumed }: {
         )}
 
         {selectedSession && loading && (
-          <div className="flex justify-center py-16">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-8 h-8 rounded-full border-[3px] border-slate-200 border-t-blue-500 animate-spin" />
-              <span className="text-xs text-slate-500 font-medium">Memuat hasil...</span>
-            </div>
-          </div>
+          <InlineSpinner label="Memuat hasil…" />
         )}
 
         {selectedSession && !loading && loadErr && (

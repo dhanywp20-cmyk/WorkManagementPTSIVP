@@ -9,6 +9,7 @@ import { ISIAN_KOSONG, IsianTambahan, isianLengkap, type NilaiIsian } from './_b
 import { adalahLive, hapusDraf, panggilKelas, simpanTokenPeserta, type Hasil, type InfoKelas, type InfoLive, type Percobaan } from './_bagian/api';
 import { KuisLive } from './_bagian/KuisLive';
 import { LayarQuiz } from './_bagian/LayarQuiz';
+import { PutaranMemuat } from '@/components/shared/LoadingScreen';
 
 const CEK_MULAI_MS = 4000;
 
@@ -99,7 +100,7 @@ export default function HalamanKelas() {
     return <Kartu><div className="text-center space-y-3"><Lock size={32} className="mx-auto text-slate-400" /><p className="text-[15px] font-bold text-slate-800">{galat}</p></div></Kartu>;
   }
   if (!info) {
-    return <div className="min-h-dvh bg-slate-50 flex items-center justify-center"><Loader2 size={28} className="animate-spin text-slate-400" /></div>;
+    return <div className="min-h-dvh bg-slate-50 flex items-center justify-center"><PutaranMemuat ukuran="besar" /></div>;
   }
   if (percobaan) {
     return (
@@ -158,7 +159,7 @@ export default function HalamanKelas() {
         <div className="text-center space-y-4">
           <p className="text-[13px] font-semibold text-slate-500">{k.judul}</p>
           <p className="text-[15px] text-slate-700">Halo, <span className="font-bold">{info.peserta!.nama}</span></p>
-          <div className="mx-auto w-14 h-14 rounded-full border-4 border-indigo-100 border-t-indigo-600 animate-spin" aria-hidden="true" />
+          <PutaranMemuat ukuran={56} className="block mx-auto" />
           <p className="text-[17px] font-bold text-slate-900">Menunggu pengajar memulai</p>
           {typeof info.jumlahPeserta === 'number' && (
             <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500"><Users size={14} />{info.jumlahPeserta} peserta hadir</p>

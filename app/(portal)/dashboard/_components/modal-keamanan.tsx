@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 interface Akun { id: string; full_name: string; username: string; role: string }
 
@@ -90,7 +91,7 @@ export function KeamananInline() {
 
       <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
         <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-600 px-4 pt-3 pb-1">Administrator ({admin.length})</h3>
-        {memuat ? <p className="px-4 pb-3 text-sm text-slate-400">Memuat…</p>
+        {memuat ? <PemuatTeks label="Memuat…" className="px-4 pb-3" />
           : <ul className="divide-y divide-slate-100">{admin.map(baris)}</ul>}
       </section>
 

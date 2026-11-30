@@ -2,16 +2,14 @@
 import dynamic from 'next/dynamic';
 import { Modal } from '@/components/shared';
 import type { User } from '../shared';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 const UserAnswerReview = dynamic(
   () => import('@/app/(portal)/learning-center/_components/UlasanJawaban').then(m => m.UserAnswerReview),
   {
     ssr: false,
     loading: () => (
-      <div className="flex items-center justify-center py-16">
-        <div className="w-6 h-6 rounded-full border-2 border-t-transparent animate-spin"
-          style={{ borderColor: 'rgba(67,56,202,0.25)', borderTopColor: '#4338ca' }} />
-      </div>
+      <InlineSpinner label="Memuat jawaban…" />
     ),
   }
 );

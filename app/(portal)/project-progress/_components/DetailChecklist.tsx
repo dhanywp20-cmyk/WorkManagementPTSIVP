@@ -13,6 +13,7 @@ import { BilahSimpan } from './tertunda';
 import { useDetailChecklist } from './useDetailChecklist';
 import { RingkasanDetailChecklist } from './RingkasanDetailChecklist';
 import { KepalaDetailChecklist } from './KepalaDetailChecklist';
+import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export type FormItem = { mode: 'tambah' | 'ubah'; bagianId: string; item?: ChecklistItem; teks: string; kelompok: string; catatan: string };
 export type FormBagian = { bagian: ChecklistBagian | null; judul: string; catatan: string };
@@ -55,7 +56,7 @@ export function DetailChecklist({ id, onKembali, beritahu, onBerubah, calonAnggo
     );
   }
   if (!detail || !stat) {
-    return <div className="py-16 text-center text-sm font-semibold" style={{ color: TEMA.samar }}>Memuat checklist…</div>;
+    return <InlineSpinner label="Memuat checklist…" />;
   }
 
   const { daftar, proyek } = detail;

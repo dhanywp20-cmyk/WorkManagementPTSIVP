@@ -8,6 +8,7 @@ import {
   type BarisKota, type Isu, type PrioritasIsu, type RiwayatIsu, type StatusIsu,
 } from '@/lib/isu/inti';
 import { TEMA, fontAngka } from '../tampilan';
+import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
 export function KepingStatus({ status, label }: { status: StatusIsu; label?: string }) {
   const s = STATUS_ISU[status];
@@ -181,7 +182,7 @@ export function BarisIsu({ isu, acuan, client = '', onBuka }: { isu: Isu; acuan:
 const LABEL_AKSI: Record<string, string> = { dibuat: 'mencatat isu', status: 'mengubah status', action: 'update action', ubah: 'mengubah data' };
 
 export function TimelineRiwayat({ riwayat }: { riwayat: RiwayatIsu[] | null }) {
-  if (!riwayat) return <p className="text-[12px]" style={{ color: TEMA.samar }}>Memuat riwayat…</p>;
+  if (!riwayat) return <PemuatTeks label="Memuat riwayat…" />;
   if (!riwayat.length) return <p className="text-[12px]" style={{ color: TEMA.samar }}>Belum ada riwayat.</p>;
   return (
     <ol className="space-y-2.5">

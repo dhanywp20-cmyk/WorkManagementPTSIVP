@@ -28,6 +28,7 @@ import { useEksporInsentif } from './_components/useEksporInsentif';
 import { useTahapanInsentif } from './_components/useTahapanInsentif';
 import { IsiInsentif } from './_components/IsiInsentif';
 import { KonteksInsentif, type NilaiKonteksInsentif } from './_components/konteks-insentif';
+import { LoadingScreen } from '@/components/shared/LoadingScreen';
 
 export default function IncentivePTSPage() {
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
@@ -174,14 +175,7 @@ export default function IncentivePTSPage() {
 
   const { konfirmasiMarkPaid, cariUser, setCariUser, handleSetBrandScope, handleSetAkses, handleSetProjectBrand } = usePengaturanInsentif({ currentUser, detailProject, loadAll, notify, openProjectDetail, setAllUsers, setConfirmState, setMarkingPaid, setProjects });
 
-  if (!appReady) return (
-    <div className="flex items-center justify-center" style={{ minHeight: '100%', background: 'var(--latar-halaman)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-      <div className="flex flex-col items-center gap-3 bg-white/90 rounded-2xl px-8 py-6 shadow-xl">
-        <div className="w-10 h-10 rounded-full border-4 border-t-transparent animate-spin" style={{ borderColor: 'rgba(99,102,241,0.2)', borderTopColor: '#f43f5e' }} />
-        <p className="text-slate-500 text-sm font-semibold">Memuat Incentive PTS...</p>
-      </div>
-    </div>
-  );
+  if (!appReady) return <LoadingScreen message="Memuat Incentive PTS…" />;
 
   const muatUlangLampiran = async () => {
     const r = await fetchLateTickets();

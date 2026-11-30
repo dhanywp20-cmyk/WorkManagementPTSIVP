@@ -7,20 +7,8 @@ export function KepalaReview({ loadingBar, setShowBellPopup, jumlahAktif }: {
   return (
     <div className="kepala-modul sticky top-0 z-50 animate-slide-down anim-d0"
       style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', boxShadow: 'inset 0 2px 0 #b45309' }}>
-      {loadingBar > 0 && (
-        <div className="absolute top-0 left-0 w-full h-0.5 z-60 overflow-hidden" style={{ background: 'rgba(217,119,6,0.15)' }}>
-          <div
-            className="h-full transition-all duration-300 ease-out"
-            style={{
-              width: `${loadingBar}%`,
-              background: 'linear-gradient(90deg,#d97706,#fbbf24,#d97706)',
-              backgroundSize: '200% 100%',
-              animation: loadingBar < 100 ? 'shimmer 1.2s infinite' : 'none',
-              opacity: loadingBar === 100 ? 0 : 1,
-              transition: 'width 0.3s ease-out, opacity 0.3s ease-out',
-            }}
-          />
-        </div>
+      {loadingBar > 0 && loadingBar < 100 && (
+        <div role="status" aria-label="Memuat" className="pemuat-bilah absolute top-0 left-0 w-full z-60" style={{ height: 2, borderRadius: 0 }} />
       )}
       <div className="px-6 py-3 flex items-center justify-between">
       <div className="flex items-center gap-3">
