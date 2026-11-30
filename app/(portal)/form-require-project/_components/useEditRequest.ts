@@ -9,7 +9,6 @@ import { supabase } from '@/lib/supabase';
 import { logAudit } from '@/lib/audit';
 import { appLink } from '@/lib/app-url';
 import { createNotification } from '@/lib/notifications';
-import { penerimaAdminBernomor } from '@/lib/penerima-admin';
 import { pesanGalat } from '@/lib/galat/pesan';
 
 export interface EditRequestKonteks {
@@ -166,7 +165,6 @@ export function useEditRequest(k: EditRequestKonteks) {
     let roomsPayload: RoomDetail[] | null = null;
     const perubahanRuangan: Perubahan[] = [];
     const namaRuanganBaru: string[] = [];
-    let butuhApprovalRuanganBaru = false;
     if (editanLama.length > 0 || ruanganBaru.length > 0) {
       const { data: segar } = await supabase.from('project_requests').select('rooms, status').eq('id', selectedRequest.id).maybeSingle();
       const dbRooms: RoomDetail[] = Array.isArray(segar?.rooms) ? (segar.rooms as unknown as RoomDetail[]) : (selectedRequest.rooms || []);
@@ -188,10 +186,10 @@ export function useEditRequest(k: EditRequestKonteks) {
         ));
         return { ...dbR, ...baru };
       });
-      butuhApprovalRuanganBaru = statusRequest !== 'pending';
+      const projectSelesai = statusRequest === 'completed';
       const tambahan: RoomDetail[] = ruanganBaru.map(r => ({
         ...r, room_name: r.room_name.trim(),
-        ...(butuhApprovalRuanganBaru ? { status: 'pending' as const } : {}),
+        ...(projectSelesai ? { status: 'approved' as const } : {}),
       }));
       tambahan.forEach((r, i) => {
         const nama = namaRuangan(r, dbRooms.length + i + 2);
@@ -240,23 +238,6 @@ export function useEditRequest(k: EditRequestKonteks) {
             tautan: appLink('/form-require-project'),
           }) });
         }
-      } catch {  }
-    }
-
-    if (namaRuanganBaru.length > 0 && butuhApprovalRuanganBaru) {
-      try {
-        const admins = (await penerimaAdminBernomor()) as { id?: string; phone_number?: string | null }[] | null;
-        const pesanAdmin = [
-          '🏗️ *Request Design Project — Ruangan Baru*',
-          `📋 *Project  :* ${String(updateData.project_name ?? selectedRequest.project_name)}`,
-          `🛋️ *Ruangan  :* ${namaRuanganBaru.join(', ')}`,
-          `👤 *Oleh     :* ${currentUser.full_name}`,
-          'Ruangan ini berstatus *Pending* - buka dashboard untuk *Approve / Reject*.',
-          appLink('/form-require-project'),
-        ].join('\n');
-        await Promise.allSettled((admins ?? [])
-          .filter(a => a.phone_number && a.id !== currentUser.id)
-          .map(a => sendWANotif({ type: 'reminder_wa', event: 'project.approval_needed', target: a.phone_number as string, message: pesanAdmin })));
       } catch {  }
     }
 
