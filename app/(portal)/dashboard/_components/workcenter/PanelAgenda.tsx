@@ -8,7 +8,11 @@ import { Ikon } from '@/components/shared/Ikon';
 
 type TabAgenda = 'aksi' | 'hari' | 'nanti';
 
-export interface RingkasAgenda { aksi: number; hari: number; nanti: number }
+export interface RingkasAgenda {
+  aksi: number; hari: number; nanti: number;
+  jadwal: number; tiket: number; proyek: number;
+  daftar: ActionItem[];
+}
 
 const WARNA_URGENSI: Record<Urgency, string> = { urgent: '#dc2626', pending: '#ea580c', upcoming: '#2563eb' };
 
@@ -47,8 +51,15 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
   const aktif = pilihanTab ?? tabAwal;
 
   useEffect(() => {
-    if (!loading && !error) onRingkas?.({ aksi: myAction.length, hari: hariIni.length, nanti: upcoming.length });
-  }, [loading, error, myAction.length, hariIni.length, upcoming.length, onRingkas]);
+    if (loading || error) return;
+    const semua = [...myAction, ...hariIni, ...upcoming];
+    const hitung = (k: string) => semua.filter(i => i.menuKey === k).length;
+    onRingkas?.({
+      aksi: myAction.length, hari: hariIni.length, nanti: upcoming.length,
+      jadwal: hitung('reminder-schedule'), tiket: hitung('ticket-troubleshooting'), proyek: hitung('project-progress'),
+      daftar: [...myAction, ...hariIni].slice(0, 3),
+    });
+  }, [loading, error, myAction, hariIni, upcoming, onRingkas]);
 
   const TAB: { k: TabAgenda; label: string; items: ActionItem[]; warna: string }[] = [
     { k: 'aksi', label: 'Aksi', items: myAction, warna: '#dc2626' },

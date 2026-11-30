@@ -11,6 +11,7 @@ import { BagianNotif, PanelNotifBagian } from './modal-notifikasi-panel';
 import { IconBell, IconBriefcase, IconCalendar, IconSpeaker, IconStar, IconTicket } from './notif-icons';
 import { NotificationItem, User } from './shared';
 import { useMuatNotifikasi } from './useMuatNotifikasi';
+import { BUKA_NOTIF, setJumlahNotif } from './sinyal-hp';
 
 interface NotificationBarProps {
   currentUser: User;
@@ -169,6 +170,12 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
   };
 
   const totalCount = ticketNotifs.length + requireNotifs.length + reminderNotifs.length + reviewNotifs.length + personalNotifs.length;
+  useEffect(() => { setJumlahNotif(totalCount); }, [totalCount]);
+  useEffect(() => {
+    const buka = () => setPanelBuka(true);
+    window.addEventListener(BUKA_NOTIF, buka);
+    return () => window.removeEventListener(BUKA_NOTIF, buka);
+  }, []);
 
   const bagianNotif: BagianNotif[] = [
     ...(bolehTiket ? [{ kunci: 'tiket', label: 'Ticket', icon: IconTicket, color: '#be123c', bgColor: 'rgba(254,205,211,0.6)', dotColor: '#e11d48', items: ticketNotifs }] : []),

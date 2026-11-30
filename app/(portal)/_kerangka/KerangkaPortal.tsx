@@ -59,7 +59,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   }
 
   const renderHeader = (_withBackBtn = false) => (
-    <div className="kepala-3d bg-white/80 backdrop-blur-md shadow-md shrink-0" style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', position: 'relative', zIndex: 60 }}>
+    <div className={`kepala-3d bg-white/80 backdrop-blur-md shadow-md shrink-0 ${showSidebar && showDashboardPanel ? 'max-md:hidden' : ''}`} style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', position: 'relative', zIndex: 60 }}>
       <div className="w-full px-3 md:px-4 py-3 md:py-3.5">
         <div className="flex items-center justify-between gap-2 md:gap-4">
           <div className="flex items-center gap-2 md:gap-3 shrink-0">
@@ -157,7 +157,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   });
   const renderNavBawah = () => (!layarPenuh && currentUser ? (
     <NavBawahMobile
-      aksen={merek.warnaAksen}
+      aksen={merek.warnaUtama}
       beranda={{ key: '__dashboard', label: 'Dashboard', ikon: IKON_BERANDA, aktif: showSidebar ? berandaTersorot : true, onPilih: bukaDashboard }}
       menu={menuMobile}
       akun={[
