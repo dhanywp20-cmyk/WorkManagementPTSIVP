@@ -53,8 +53,8 @@ export function HeaderDetail({ selectedRequest, detailSc }: HeaderDetailProps) {
           )}
           {bisaKelolaRequest && detailIsPending && (
             <>
-              <TombolSetujui ukuran="kecil" onClick={() => { setAssignModal({ open: true, req: selectedRequest, roomIdx: 0 }); }}>Setujui &amp; Tugaskan</TombolSetujui>
-              <TombolTolak ukuran="kecil" onClick={() => handleReject(selectedRequest)} />
+              <TombolSetujui ukuran="kecil" onClick={() => { setAssignModal({ open: true, req: selectedRequest, roomIdx: detailRoomIdx }); }}>Setujui &amp; Tugaskan</TombolSetujui>
+              {detailRoomIdx === 0 && <TombolTolak ukuran="kecil" onClick={() => handleReject(selectedRequest)} />}
             </>
           )}
           {selectedRequest?.routing_status === 'supervisor_assign' && selectedRequest?.assigned_supervisor_id === currentUser.id && (

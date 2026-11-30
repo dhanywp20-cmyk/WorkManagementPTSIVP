@@ -262,11 +262,8 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .bb-tombol-utama {
 html.gaya-matte:not(.gelap) .kerangka-bingkai .bb-tab { background: var(--kc-isi); border-color: var(--kb-kartu-tepi); }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .bb-segmen { background: var(--kc-isi); }
 
-/* ── Nav bawah HP: pil putih dengan garis aksen tipis di atas bingkai gelap ── */
-html.gaya-matte:not(.gelap) .kerangka-bingkai .nav-bawah-3d {
-  border-color: var(--kb-kartu-tepi) !important;
-  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .6) !important;
-}
+/* ── Nav bawah HP: bilah putih rata dengan garis tipis di atas ── */
+html.gaya-matte:not(.gelap) .kerangka-bingkai .nav-bawah-3d { border-top-color: var(--kb-kartu-tepi) !important; }
 
 /* ══ Mode gelap: garis aksen tipis & tint lembut di kartu ══════════════════════════════════════════ */
 html.gaya-matte.gelap .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white),

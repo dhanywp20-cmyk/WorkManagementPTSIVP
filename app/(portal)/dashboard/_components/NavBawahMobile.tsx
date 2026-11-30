@@ -70,30 +70,26 @@ export function NavBawahMobile({ beranda, menu, akun, aksen = '#b45309' }: {
   return (
     <>
       <nav aria-label="Menu utama" className="nav-bawah-3d md:hidden shrink-0 relative"
-        style={{
-          background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(18px) saturate(170%)', WebkitBackdropFilter: 'blur(18px) saturate(170%)',
-          borderTop: '1px solid rgba(15,23,42,0.08)', boxShadow: '0 -4px 18px rgba(15,23,42,0.06)',
-          paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-        }}>
-        <div className="grid" style={{ gridTemplateColumns: `repeat(${tombol.length}, minmax(0, 1fr))` }}>
+        style={{ background: '#ffffff', borderTop: '1px solid rgba(15,23,42,0.08)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+        <div className="grid h-[60px]" style={{ gridTemplateColumns: `repeat(${tombol.length}, minmax(0, 1fr))` }}>
           {tombol.map(m => {
             const aktif = aktifKah(m);
             return (
               <button key={m.key} type="button" onClick={m.onPilih} aria-current={aktif ? 'page' : undefined}
                 aria-label={m.badge ? `${m.label}, ${m.badge} baru` : m.label}
                 aria-haspopup={m.key === '__menu' || m.key === '__akun' ? 'dialog' : undefined}
-                className="relative flex flex-col items-center justify-center gap-1 pt-2 pb-1.5 min-h-[56px] active:scale-95 transition-transform"
-                style={{ color: aktif ? aksen : '#475569' }}>
-                {aktif && <span aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-b-full" style={{ background: aksen }} />}
-                <span className="relative">
-                  <IkonNav ikon={m.ikon} ukuran={24} />
+                className="flex flex-col items-center justify-center gap-[4px] min-w-0 select-none [-webkit-tap-highlight-color:transparent]">
+                <span className="pil-nav flex items-center justify-center w-[56px] h-[30px] rounded-full transition-colors duration-200"
+                  style={{ position: 'relative', background: aktif ? `color-mix(in srgb, ${aksen} 13%, transparent)` : 'transparent', color: aktif ? aksen : '#64748b' }}>
+                  <IkonNav ikon={m.ikon} ukuran={22} />
                   {!!m.badge && m.badge > 0 && (
-                    <span className="absolute -top-1.5 left-1/2 ml-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[11px] font-black flex items-center justify-center ring-2 ring-white">
+                    <span className="absolute top-[-2px] right-[8px] min-w-[16px] h-[16px] px-[4px] rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
                       {m.badge > 99 ? '99+' : m.badge}
                     </span>
                   )}
                 </span>
-                <span className={`w-full px-0.5 truncate text-center text-[11px] leading-tight ${aktif ? 'font-bold' : 'font-semibold'}`}>{m.pendek ?? m.label}</span>
+                <span className={`w-full px-0.5 truncate text-center text-[11px] leading-none tracking-[0.01em] ${aktif ? 'font-semibold' : 'font-medium'}`}
+                  style={{ color: aktif ? aksen : '#475569' }}>{m.pendek ?? m.label}</span>
               </button>
             );
           })}
