@@ -16,10 +16,19 @@ export const urlAman = (u: unknown): string => {
 
 export interface Info { label: string; nilai: string; sorot?: boolean }
 
+export interface Statistik { label: string; nilai: string; ket?: string }
+
+export interface SeksiGambar {
+  judul: string; jenis: 'gambar'; svg: string[];
+  ket?: string[]; peringatan?: string[];
+  sudut?: Statistik; statistik?: Statistik[];
+}
+
 export type Seksi =
   | { judul: string; jenis: 'info'; kiri: Info[]; kanan?: Info[] }
   | { judul: string; jenis: 'tabel'; kepala: string[]; isi: string[][]; rataKanan?: number[] }
-  | { judul: string; jenis: 'html'; html: string };
+  | { judul: string; jenis: 'html'; html: string }
+  | SeksiGambar;
 
 export interface Lembar {
    judul: string;
@@ -36,6 +45,26 @@ export interface Lembar {
 const kotakInfo = (i: Info) =>
   `<div class="info-box"><div class="info-label">${esc(i.label)}</div><div class="info-value${i.sorot ? ' sorot' : ''}">${esc(i.nilai || '—')}</div></div>`;
 
+const LABEL_KECIL = 'font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b';
+
+const statistikHtml = (x: Statistik) => `<div style="padding:8px 12px;border-left:1px solid #e2e8f0"><div style="${LABEL_KECIL}">${esc(x.label)}</div>`
+  + `<div style="font-size:15px;font-weight:800;color:#0f172a;margin-top:2px">${esc(x.nilai)}</div>${x.ket ? `<div style="font-size:10.5px;color:#64748b">${esc(x.ket)}</div>` : ''}</div>`;
+
+const svgMuat = (x: string) => (/^<svg\b[^>]*\sstyle=/.test(x) ? x : x.replace('<svg ', '<svg style="max-width:100%;height:auto;display:block;margin:0 auto 10px" '));
+
+function gambarHtml(s: SeksiGambar): string {
+  const teks = [...(s.ket ?? []).map(k => `<p style="margin:6px 0 0;font-size:11px;color:#475569">${esc(k)}</p>`),
+    ...(s.peringatan ?? []).map(k => `<p style="margin:4px 0 0;font-size:11px;color:#b91c1c">${esc(k)}</p>`)].join('');
+  if (!s.sudut && !s.statistik?.length) return `<div class="diagram">${s.svg.map(svgMuat).join('')}${teks}</div>`;
+  const sudut = s.sudut ? `<div style="display:flex;justify-content:flex-end;padding:10px 14px 0"><div style="text-align:right">`
+    + `<div style="${LABEL_KECIL};font-size:10px">${esc(s.sudut.label)}</div><div style="font-size:20px;font-weight:800;color:#0f172a;line-height:1.15">${esc(s.sudut.nilai)}</div>`
+    + `${s.sudut.ket ? `<div style="font-size:11px;color:#475569">${esc(s.sudut.ket)}</div>` : ''}</div></div>` : '';
+  const stat = s.statistik?.length ? `<div style="display:grid;grid-template-columns:repeat(${s.statistik.length},1fr);border-top:1px solid #e2e8f0;background:#f8fafc;margin-left:-1px">`
+    + `${s.statistik.map(statistikHtml).join('')}</div>` : '';
+  return `<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#fff;break-inside:avoid;page-break-inside:avoid">${sudut}${s.svg.join('')}${stat}</div>`
+    + (teks ? `<div class="diagram">${teks}</div>` : '');
+}
+
 function seksiHtml(s: Seksi): string {
   const isi = s.jenis === 'info'
     ? (s.kanan?.length
@@ -44,7 +73,7 @@ function seksiHtml(s: Seksi): string {
     : s.jenis === 'tabel'
       ? `<table${s.kepala.length >= 7 ? ' class="rapat"' : ''}><thead><tr>${s.kepala.map((k, i) => `<th${s.rataKanan?.includes(i) ? ' class="r"' : ''}>${esc(k)}</th>`).join('')}</tr></thead>
          <tbody>${s.isi.map(r => `<tr>${r.map((c, i) => `<td${s.rataKanan?.includes(i) ? ' class="r"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
-      : s.html;
+      : s.jenis === 'gambar' ? gambarHtml(s) : s.html;
   return `<div class="section"><div class="section-title">${esc(s.judul)}</div>${isi}</div>`;
 }
 

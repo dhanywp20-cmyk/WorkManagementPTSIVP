@@ -13,7 +13,7 @@ export function BarSub({ a }: { a: AlatLED }) {
   const { pindah, tampilan } = a.K;
   return (
     <>
-      <div className="flex items-center gap-1 p-1 rounded-2xl bg-white border border-slate-200 w-fit max-w-full overflow-x-auto print:hidden" role="tablist" aria-label="Sub menu LED Videotron">
+      <div className="flex items-center gap-1 p-1 rounded-2xl bg-white border border-slate-200 w-fit max-w-full overflow-x-auto print:hidden" role="tablist" aria-label="Sub menu LED Display">
         {SUB_LED.map(({ v, l, Ikon: IkonSub }) => {
           const on = tampilan === v;
           return (

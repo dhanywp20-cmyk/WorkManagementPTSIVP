@@ -4,7 +4,17 @@ const n = (v: number) => Math.round(v * 10) / 10;
 const HURUF = 'font-family="Segoe UI,Arial"';
 const MAKS_UBIN = 9000;
 
-export const KET_LABEL_SEL = 'label sel = port-urutan, S = start (RC pertama), E = end (RC terakhir) tiap port, angka kecil = ukuran receiving card (px)';
+type UkuranSel = Pick<Susunan, 'custom' | 'lebar' | 'tinggi'>;
+
+export const selTidakPenuh = (t: UkuranSel, c: number, r: number) => t.custom || t.lebar[c] !== t.lebar[0] || t.tinggi[r] !== t.tinggi[0];
+
+const adaTepi = (t: UkuranSel) => t.lebar.some(w => w !== t.lebar[0]) || t.tinggi.some(h => h !== t.tinggi[0]);
+
+export function ketLabelSel(ts: UkuranSel[]) {
+  const ukuran = ts.some(t => t.custom) ? ', angka kecil = ukuran receiving card (px)'
+    : ts.some(adaTepi) ? ', angka kecil = ukuran receiving card tepi yang tidak penuh (px)' : '';
+  return `label sel = port-urutan, S = start (RC pertama), E = end (RC terakhir) tiap port${ukuran}`;
+}
 
 export const namaUnitKoneksi = (d: DataKoneksi) => (d.satuan === 'cabinet' ? 'cabinet' : 'modul');
 

@@ -65,7 +65,7 @@ export function KalkulatorLayar() {
             <Nilai label="Lebar gambar" nilai={f(dariJarak.lebarM)} satuan="m" />
             <Nilai label="Diagonal min" nilai={f(dariJarak.diagonalInci, 0)} satuan="inci" />
             <Nilai label="Saran TV/display" nilai={tvCocok ? `${tvCocok}"` : '> 110"'}
-              ket={tvCocok ? 'ukuran standar terdekat ke atas' : 'pertimbangkan LED videotron / proyektor'} nada={tvCocok ? 'baik' : 'awas'} />
+              ket={tvCocok ? 'ukuran standar terdekat ke atas' : 'pertimbangkan LED display / proyektor'} nada={tvCocok ? 'baik' : 'awas'} />
           </div>
         ) : (
           <div className="kisi-nilai">

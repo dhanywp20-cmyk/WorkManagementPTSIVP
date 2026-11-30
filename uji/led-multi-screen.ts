@@ -1,7 +1,8 @@
 import { bersihkanKoneksi, KONEKSI_AWAL, type DataKoneksi, kodePort, rapikanManual } from '../app/(portal)/tools-team/_components/led/koneksi/data';
 import { susunMulti, teksRentangPort } from '../app/(portal)/tools-team/_components/led/koneksi/multi';
-import { svgKoneksiMulti, svgPosterKoneksiMulti } from '../app/(portal)/tools-team/_components/led/koneksi/svg';
-import { ringkasanKoneksiMulti } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
+import { svgKoneksiMulti } from '../app/(portal)/tools-team/_components/led/koneksi/svg';
+import { ringkasanKoneksiMulti, seksiCetakKoneksiMulti } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
+import { svgLembar } from '../lib/lembar-svg';
 import { bersihkanLayar, bersihkanSpek, dayaUmum, layarBaru, susunanLayar, unitLED } from '../app/(portal)/tools-team/_components/led/layar';
 import { bomLED, MODUL_LED } from '../lib/av/hitung';
 
@@ -41,8 +42,9 @@ console.log('\n2. Dua screen pada VX1000 Pro (10 port, tanpa kartu output)');
   cek('rentang port', teksRentangPort(b) === `P${nA + 1}–P${nA + b.t.portTerpakai}`, teksRentangPort(b));
   const svg = svgKoneksiMulti(m, { interaktif: true, aktif: 1 });
   cek('kanvas memuat kedua screen', svg.includes('data-layar="0"') && svg.includes('data-layar="1"') && svg.includes('Utama') && svg.includes('Samping'));
-  const poster = svgPosterKoneksiMulti([{ nama: 'Utama', d: dasar(8, 5, 10, 'VX1000 Pro'), s: KONEKSI_AWAL }, { nama: 'Samping', d: dasar(4, 6, 10, 'VX1000 Pro'), s: KONEKSI_AWAL }], true, 'Uji', 'x');
-  cek('poster menyebut 2 screen & 1 video processor', poster.includes('2 screen · 1 video processor'));
+  const seksi = seksiCetakKoneksiMulti([{ nama: 'Utama', d: dasar(8, 5, 10, 'VX1000 Pro'), s: KONEKSI_AWAL }, { nama: 'Samping', d: dasar(4, 6, 10, 'VX1000 Pro'), s: KONEKSI_AWAL }], true);
+  const dok = svgLembar({ judul: 'Uji', subjudul: 'x', kepala: [], seksi });
+  cek('dokumen menyebut 2 screen & 1 video processor', dok.toUpperCase().includes('2 SCREEN, 1 VIDEO PROCESSOR'));
 }
 
 console.log('\n3. Tiga screen pada seri H (kartu 20 LAN) - mulai di kartu baru');

@@ -28,7 +28,7 @@ export function AturLED({ c }: { c: KonteksAtur }) {
 
   return (
     <>
-      <Segmen label="Satuan LED (menu LED Videotron)" nilai={sumber} opsi={[{ v: 'referensi', l: 'Referensi modul / cabinet' }, { v: 'cabinet', l: 'Cabinet bebas' }]}
+      <Segmen label="Satuan LED (menu LED Display)" nilai={sumber} opsi={[{ v: 'referensi', l: 'Referensi modul / cabinet' }, { v: 'cabinet', l: 'Cabinet bebas' }]}
         onUbah={(v: 'referensi' | 'cabinet') => {
           if (v === 'referensi') { const m = modul ?? modulBrand[0] ?? daftar[0]; if (m) pakaiModul(m); return; }
           setUkuran({ satuanLED: 'cabinet', modulLED: undefined, unitLED: 'cabinet', pxUnitX: undefined, pxUnitY: undefined });
@@ -40,7 +40,7 @@ export function AturLED({ c }: { c: KonteksAtur }) {
           <Pilih label="Modul / cabinet" nilai={modul ? kunciModul(modul) : ''} onUbah={(v: string) => { const m = cariModul(daftar, v); if (m) pakaiModul(m); }}
             opsi={[...(modul ? [] : [{ v: '', l: 'Pilih...' }]), ...modulBrand.map(m => ({ v: kunciModul(m), l: `${m.kode}${m.model ? ` ${m.model}` : ''} · ${m.w}×${m.h} mm · ${m.unit ?? 'modul'}` }))]} />
           {modul && <p className="col-span-2 text-[11.5px] text-slate-500">{modul.tipe} · {modul.pxW} × {modul.pxH} px per {modul.unit ?? 'modul'} · {modul.guna}</p>}
-          <p className="col-span-2 text-[11px] text-slate-500">Referensi {ref.sumber === 'tim' ? 'tim' : ref.sumber === 'lokal' ? 'draf di perangkat ini' : 'bawaan'} - sama dengan menu LED Videotron › Referensi.</p>
+          <p className="col-span-2 text-[11px] text-slate-500">Referensi {ref.sumber === 'tim' ? 'tim' : ref.sumber === 'lokal' ? 'draf di perangkat ini' : 'bawaan'} - sama dengan menu LED Display › Referensi.</p>
         </div>
       ) : (
         <>
@@ -63,7 +63,7 @@ export function AturLED({ c }: { c: KonteksAtur }) {
       </div>
       <Catatan>
         {s.kolom} × {s.baris} = {s.kolom * s.baris} {unit} · layar {f(s.lebarM, 3)} × {f(s.tinggiM, 3)} m · resolusi {s.resX} × {s.resY} px
-        ({s.pxCabX} × {s.pxCabY} px per {unit}). Ukuran selalu kelipatan {unit} utuh. Hitung daya, port & BOM lengkap di menu LED Videotron.
+        ({s.pxCabX} × {s.pxCabY} px per {unit}). Ukuran selalu kelipatan {unit} utuh. Hitung daya, port & BOM lengkap di menu LED Display.
       </Catatan>
     </>
   );

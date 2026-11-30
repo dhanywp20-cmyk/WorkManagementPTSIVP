@@ -10,7 +10,7 @@ export type KategoriRuang = 'kosong' | 'meeting' | 'auditorium' | 'kelas' | 'con
 export const KATEGORI_RUANG: { id: KategoriRuang; judul: string; ket: string; ikon: string }[] = [
   { id: 'kosong', judul: 'Ruangan kosong', ket: 'Ruang 4 × 4 m, tinggi 3 m tanpa perangkat & furnitur - mulai dari nol', ikon: '🧱' },
   { id: 'meeting', judul: 'Ruangan Meeting', ket: 'Videowall, meja rapat, kamera, mic & speaker plafon', ikon: '🤝' },
-  { id: 'auditorium', judul: 'Auditorium', ket: 'Panggung, LED videotron, line array, podium & tribun bertingkat', ikon: '🎭' },
+  { id: 'auditorium', judul: 'Auditorium', ket: 'Panggung, LED display, line array, podium & tribun bertingkat', ikon: '🎭' },
   { id: 'control-room', judul: 'Control room', ket: 'Videowall 4 × 3 (grafik + CCTV), meja operator multi monitor, rack server, kredensa', ikon: '🖥️' },
   { id: 'kelas', judul: 'Smart Classroom', ket: 'Interactive display, meja dosen di depan, kamera tracking, meja mahasiswa', ikon: '🎓' },
   { id: 'mapping-lengkung', judul: 'Mapping - layar cekung', ket: 'Screen melengkung ke dalam + 3 proyektor blending, media server di rack; bentuk & warna bisa diganti', ikon: '🌙' },
@@ -90,7 +90,7 @@ function templateDasar(id: KategoriRuang): { nama: string; ruang: Ruang; benda: 
     const ruang: Ruang = { p: 16, l: 20, t: 7, lantai: 'karpet', cahaya: 'redup', r2: null };
     const k = daftarRuang(ruang)[0];
     const panggung = { ...bendaBaru('panggung', k), x: 8, z: 2.2, w: 11, d: 4.2, h: 0.8 };
-    const led = { ...bendaBaru('led', k), x: 8, z: 0.08, w: 6.5, h: 3.5, elev: 1.6, pitch: 2.5, nama: 'LED videotron 6,5 × 3,5 m' };
+    const led = { ...bendaBaru('led', k), x: 8, z: 0.08, w: 6.5, h: 3.5, elev: 1.6, pitch: 2.5, nama: 'LED display 6,5 × 3,5 m' };
     const la = (x: number, nama: string) => ({ ...bendaBaru('speaker', k, { tipeSpeaker: 'linearray', modul: 8 }), x, z: 1.2, rot: 0, gantung: true,
       elev: 7 - 0.6 - 2.4, tiltLA: 6, sudutModul: 2, nama });
     const tribun = bendaBaru('tribun', k, { baris: 12, kursiBaris: 18, tinggiAnak: 0.3 });

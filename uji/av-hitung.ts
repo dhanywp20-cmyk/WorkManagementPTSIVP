@@ -11,7 +11,7 @@ function cek(nama: string, syarat: boolean, catatan = '') {
 }
 const dekat = (a: number, b: number, tol = 0.01) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 
-console.log('\n1. LED Videotron');
+console.log('\n1. LED Display');
 {
   const h = hitungLED({ pitch: 2.5, cabLebar: 500, cabTinggi: 500, kolom: 8, baris: 6, dayaMaksCab: 150, faktorRata: 0.33, beratCab: 7.5, refresh: 60, bit: 8, tegangan: 220 });
   cek('ukuran 4 x 3 m', h.lebarM === 4 && h.tinggiM === 3, `${h.lebarM}x${h.tinggiM}`);

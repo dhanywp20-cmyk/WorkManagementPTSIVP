@@ -1,0 +1,83 @@
+import { readFileSync } from 'node:fs';
+import { KONEKSI_AWAL, type DataKoneksi, susunKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/data';
+import { svgKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/svg';
+import { ketLabelSel } from '../app/(portal)/tools-team/_components/led/koneksi/svgModul';
+import { seksiCetakKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
+import { seksiPanggung } from '../app/(portal)/tools-team/_components/led/panggung/seksiPanggung';
+import { htmlLembar, type Lembar } from '../lib/lembar-cetak';
+import { svgLembar } from '../lib/lembar-svg';
+import { sisiTajamSvg } from '../lib/pdf-gambar';
+import { bersihkanSvgKoneksi, MAKS_SVG_KONEKSI } from '../lib/tools-team';
+
+let lulus = 0, gagal = 0;
+const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
+const baca = (p: string) => readFileSync(p, 'utf8');
+const T = 'app/(portal)/tools-team/';
+const L = `${T}_components/led/`;
+
+const modul = (kolom: number, baris: number): DataKoneksi => ({
+  kolom, baris, wUnit: 320, hUnit: 160, pxX: 128, pxY: 64, satuan: 'modul', pxPerPort: 650_000, portIdeal: 1, ppkHw: 4, namaHw: 'VX400 Pro', refresh: 60, bit: 8,
+});
+const h = { lebarM: 4.16, tinggiM: 2.24, resX: 1664, resY: 896, totalPx: 1_490_944, rasio: '13:7', rasioTerdekat: '16:9', luasM2: 9.32, diagonalInci: 186, jarakIdealM: 7.5, jarakMinM: 2.5, jumlahCab: 182 };
+const lembar: Lembar = {
+  judul: 'Screen Connection LED', subjudul: 'Ruang Rapat — PT Contoh', kepala: [['Tanggal', '2026-11-30'], ['Dibuat oleh', 'Engineer']],
+  seksi: [
+    { judul: 'Layar', jenis: 'info', kiri: [{ label: 'Project', nilai: 'Ruang Rapat — PT Contoh' }, { label: 'Resolusi', nilai: '1664 × 896 px', sorot: true }],
+      kanan: [{ label: 'Receiving card', nilai: '35 (7 × 5)', sorot: true }, { label: 'Port LAN', nilai: '3 port · 1 controller × 4 port' }] },
+    seksiPanggung({ layar: [{ nama: 'Screen 1', lebar: 4.16, tinggi: 2.24, kolom: 13, baris: 14 }], ruang: { lebar: 6, tinggi: 3.24, elevasi: 0.9 } as never,
+      h, kolom: 13, baris: 14, namaUnit: 'modul', ukuranUnit: '320×160 mm', multi: false }),
+    ...seksiCetakKoneksi(modul(13, 14), KONEKSI_AWAL),
+  ],
+  catatan: 'Diagram dari AV Solution Tools. Samakan dengan konfigurasi NovaLCT sebelum instalasi.',
+  tandaTangan: [{ label: 'Dibuat oleh', nama: 'Engineer' }, { label: 'Diperiksa', nama: 'DWP' }],
+};
+const dok = svgLembar(lembar);
+
+console.log('\n1. Dokumen Screen Connection yang disimpan = model export AV Design');
+{
+  cek('SVG murni 940 px, lolos filter server (tanpa foreignObject / script)', dok.startsWith('<svg xmlns="http://www.w3.org/2000/svg" width="940"') && bersihkanSvgKoneksi(dok) === dok && !/foreignObject|<script/i.test(dok));
+  const judul = [...htmlLembar(lembar).matchAll(/class="section-title">([^<]+)</g)].map(m => m[1].toUpperCase());
+  const hilang = judul.filter(j => !dok.includes(`>${j}<`));
+  cek(`seksi sama dengan export HTML (${judul.length}: Layar, Visual layar, Screen connection, Sending box, Pembagian port ringkas)`, judul.length === 5 && hilang.length === 0, hilang.join(' | '));
+  cek('tabel port ringkas + baris Total, bukan daftar port panjang 3 kolom', dok.includes('>Total<') && dok.includes('port 1–2 (2 port)') && !dok.includes('S kolom') && !dok.includes('PEMBAGIAN PORT LAN<'));
+  cek('Detail 1 Receiving Card, catatan & tanda tangan ikut', ['DETAIL 1 RECEIVING CARD', 'NovaLCT', '>DIBUAT OLEH<', '>DIPERIKSA<', '>DWP<', '>Engineer<'].every(x => dok.includes(x)));
+  cek('visual layar & statistik ikut (gambar dinding + Resolusi / Rasio / Jarak pandang)', dok.includes('url(#pg-dinding)') && ['>RESOLUSI<', '>16:9<', '>JARAK PANDANG<', '>13 × 14<'].every(x => dok.includes(x)));
+  cek('gambar ditempel sebagai SVG bersarang berukuran tetap (visual, diagram, panel)', (dok.match(/<svg /g) ?? []).length === 4 && !/<svg [^>]*width="100%"/.test(dok.slice(10)));
+  cek(`ukuran ${Math.round(dok.length / 1000)} KB di bawah batas simpan`, dok.length < MAKS_SVG_KONEKSI);
+  const H = Number(/height="(\d+)"/.exec(dok)?.[1]);
+  cek(`PDF zip dirender tajam (sisi ${sisiTajamSvg(dok)} px untuk tinggi ${H} px)`, sisiTajamSvg(dok) >= H * 2);
+  const html = htmlLembar(lembar);
+  cek('export HTML AV Design tetap menampilkan gambar, keterangan & statistik', html.includes('url(#pg-dinding)') && html.includes('Port LAN berwarna = terpakai') && html.includes('grid-template-columns:repeat(4,1fr)'));
+}
+
+console.log('\n2. Sel receiving card tidak penuh teks');
+{
+  const penuh = svgKoneksi(modul(12, 9), susunKoneksi(modul(12, 9), KONEKSI_AWAL));
+  cek('RC penuh: tanpa "2×3 = 6 modul" / "512×384"-style di sel (sudah di Detail 1 Receiving Card)', !penuh.includes('2×3 = 6 modul') && !penuh.includes('2×3 · 256×192') && !penuh.includes('256×192 px</text>') && penuh.includes('DETAIL 1 RECEIVING CARD'));
+  const t = susunKoneksi(modul(13, 14), KONEKSI_AWAL), tepi = svgKoneksi(modul(13, 14), t);
+  cek('RC tepi yang tidak penuh tetap diberi ukuran (berbeda dari Detail 1 RC)', tepi.includes('128×192') && !tepi.includes('2×3 = 6 modul'));
+  cek('keterangan label menyesuaikan', !ketLabelSel([susunKoneksi(modul(12, 9), KONEKSI_AWAL)]).includes('angka kecil') && ketLabelSel([t]).includes('tepi yang tidak penuh')
+    && ketLabelSel([{ custom: true, lebar: [256], tinggi: [256] }]).includes('ukuran receiving card (px)'));
+}
+
+console.log('\n3. Jalur simpan & unduh memakai dokumen yang sama');
+{
+  cek('hitungan LED tersimpan membawa dokumen export (bukan poster lama)', !baca(`${L}useKeadaanLED.ts`).includes('svgPoster') && baca(`${L}useKeadaanLED.ts`).includes('svg: () => svgKoneksiRef.current()')
+    && baca(`${T}_components/KalkulatorLED.tsx`).includes('K.aturSvgKoneksi(E.svgKoneksi)') && baca(`${L}useEksporLED.ts`).includes('const svgKoneksi = () => svgLembar(lembarKoneksi());'));
+  const ruang = baca(`${L}koneksi/useRuangKoneksi.ts`);
+  cek('tombol PNG / SVG di Screen Connection = dokumen yang sama', ruang.includes('unduhSvgPNG(dokumen(), ') && ruang.includes('new Blob([dokumen()], ') && baca(`${L}panel/TampilanKoneksi.tsx`).includes('dokumen={svgKoneksi}'));
+  cek('poster lama dihapus', !baca(`${L}koneksi/svg.ts`).includes('svgPoster'));
+}
+
+console.log('\n4. Nama menu LED Display');
+{
+  cek('menu AV Solution Tools', baca(`${T}page.tsx`).includes("{ k: 'led', judul: 'LED Display',"));
+  const berkas = [`${T}page.tsx`, `${L}panel/BarSub.tsx`, `${L}panel/KartuBom.tsx`, `${L}useEksporLED.ts`, 'app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx',
+    'app/(portal)/form-require-project/_components/detail/PanelLampiranDetail.tsx', 'app/api/form-require-project/[id]/screen-connection/route.ts',
+    'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/inti/tipe.ts`, `${T}_components/desain3d/inti/katalog.ts`, `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/panduan.ts'];
+  const sisa = berkas.filter(b => /LED Videotron/.test(baca(b)));
+  cek('tidak ada lagi label "LED Videotron" di menu, dokumen, Request Design, analitik & Desain 3D', sisa.length === 0, sisa.join(', '));
+}
+
+console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
+if (gagal) process.exit(1);

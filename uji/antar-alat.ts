@@ -27,7 +27,7 @@ const K = 'app/(portal)/tools-team/_components/';
   cek('IFP', tebakTemplat('Interactive flat panel 75"') === 'ifp', tebakTemplat('Interactive flat panel 75"'));
 
   console.log('\n3. Tombol lanjutan terpasang di tiap alat');
-  cek('LED: BOM ke SLD & Checklist', /<KirimAlat sumber="BOM LED Videotron"[^>]*sld=\{keSld\}/.test(baca(`${K}led/panel/KartuBom.tsx`)));
+  cek('LED: BOM ke SLD & Checklist', /<KirimAlat sumber="BOM LED Display"[^>]*sld=\{keSld\}/.test(baca(`${K}led/panel/KartuBom.tsx`)));
   cek('Videowall / IFP: BOM ke SLD & Checklist', baca(`${K}av/KalkulatorDisplay.tsx`).includes('<KirimAlat sumber={`BOM ${judulAlat}`}'));
   cek('Desain 3D: BOM ke Checklist Barang', baca(`${K}desain3d/panel/MenuEkspor.tsx`).includes("kirimKeAlat('cekbarang'"));
   cek('SLD: BOQ ke Checklist Barang', baca(`${K}SLD.tsx`).includes("kirimKeAlat('cekbarang'"));

@@ -1,10 +1,7 @@
-import { gambarPanelKoneksi } from './panel';
 import { esc } from '../../bersama/cetak';
-import { f } from '../../bersama/ui';
-import { type DataKoneksi, kodePort, kunci, namaCadangan, namaPort, type PengaturanKoneksi, type Susunan, warnaPort } from './data';
-import { teksCadangan, teksCara } from './teks';
-import { bisaUbin, detailRC, jariLencana, modulPerSel, namaUnitKoneksi, KET_LABEL_SEL, pathSiku, penandaSE, skalaKoneksi, tengahLangkah, teksSpekRC, titikSiku, ubinModul, ujungPort } from './svgModul';
-import { type LayarKoneksi, type SusunanMulti, susunMulti, teksRentangPort } from './multi';
+import { type DataKoneksi, kodePort, kunci, type Susunan, warnaPort } from './data';
+import { bisaUbin, detailRC, jariLencana, modulPerSel, namaUnitKoneksi, pathSiku, penandaSE, selTidakPenuh, skalaKoneksi, tengahLangkah, teksSpekRC, titikSiku, ubinModul, ujungPort } from './svgModul';
+import { type SusunanMulti, teksRentangPort } from './multi';
 
 export interface OpsiSvgKoneksi {
   judul?: string; interaktif?: boolean; portAktif?: number;
@@ -120,17 +117,18 @@ export function svgKoneksi(d: DataKoneksi, t: Susunan, o: OpsiSvgKoneksi = {}): 
     const kecil = Math.max(6, fs * 0.78), ukur: string[] = [];
     for (let r = 0; r < t.B; r++) for (let c = 0; c < t.K; c++) {
       const w = xs[c + 1] - xs[c], h = ys[r + 1] - ys[r];
-      if (t.kosong.has(kunci(c, r)) || w < kecil * 5.2 || h < fs * 3.4) continue;
+      if (t.kosong.has(kunci(c, r)) || !selTidakPenuh(t, c, r) || h < fs * 3.4) continue;
       const [x, y] = pusat(c, r), k = kunci(c, r);
-      const m = modulPerSel(d, t, c, r);
+      const m = modulPerSel(d, t, c, r), muat = (teks: string, ruang: number) => teks.length * kecil * 0.6 <= ruang;
       const jml = `${m.k * m.b > 1 ? `${m.k}×${m.b} = ${m.k * m.b}` : 1} ${namaUnitKoneksi(d)}`, px = `${t.lebar[c]}×${t.tinggi[r]} px`;
       const y1 = y + Math.max(h * 0.31, jariDi(k, c, r) + kecil + 2);
-      if (h >= fs * 4.6 && y1 + kecil * 1.2 <= ys[r + 1] - 3) {
+      if (h >= fs * 4.6 && y1 + kecil * 1.2 <= ys[r + 1] - 3 && muat(jml, w - 6) && muat(px, w - 6)) {
         ukur.push(`<text${sisi(k, 'b', x, w, jml, kecil)} y="${n(y1)}" font-weight="700" fill="#1e293b">${jml}</text>`);
         ukur.push(`<text${sisi(k, 'b', x, w, px, kecil)} y="${n(y1 + kecil * 1.2)}">${px}</text>`);
       } else {
-        const ringkas = `${m.k * m.b > 1 ? `${m.k}×${m.b} · ` : ''}${t.lebar[c]}×${t.tinggi[r]}`, y2 = Math.max(y + h * 0.36, y + jariDi(k, c, r) + kecil);
-        if (y2 <= ys[r + 1] - 2) ukur.push(`<text${sisi(k, 'b', x, w, ringkas, kecil)} y="${n(y2)}">${ringkas}</text>`);
+        const ringkas = [`${m.k * m.b > 1 ? `${m.k}×${m.b} · ` : ''}${t.lebar[c]}×${t.tinggi[r]}`, `${t.lebar[c]}×${t.tinggi[r]}`].find(v => muat(v, w - 4));
+        const y2 = Math.max(y + h * 0.36, y + jariDi(k, c, r) + kecil);
+        if (ringkas && y2 <= ys[r + 1] - 2) ukur.push(`<text${sisi(k, 'b', x, w, ringkas, kecil)} y="${n(y2)}">${ringkas}</text>`);
       }
     }
     const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"';
@@ -215,66 +213,4 @@ export function svgKoneksiMulti(m: SusunanMulti, o: { interaktif?: boolean; akti
     return sorot + g.svg.replace(/ style="[^"]*"/, '').replace('<svg ', `<svg x="${g.x}" y="0" `);
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lebar}" height="${Math.round(tinggi)}" viewBox="0 0 ${lebar} ${Math.round(tinggi)}" style="${o.interaktif ? 'display:block;touch-action:none' : 'max-width:100%;height:auto;touch-action:auto'}">${isi}</svg>`;
-}
-
-export function svgPosterKoneksi(d: DataKoneksi, s: PengaturanKoneksi, judul: string, sub: string): string {
-  return svgPosterMulti(susunMulti([{ nama: 'Screen 1', d, s }], false), judul, sub);
-}
-
-export function svgPosterKoneksiMulti(layar: LayarKoneksi[], pisahKartu: boolean, judul: string, sub: string): string {
-  return svgPosterMulti(susunMulti(layar, pisahKartu), judul, sub);
-}
-
-function svgPosterMulti(m: SusunanMulti, judul: string, sub: string): string {
-  const t = m.gabung, k = t.hasil, s = m.per[0].s, d = m.per[0].d;
-  const diagram = svgKoneksiMulti(m);
-  const dw = ukurSvg(diagram, 'width') || 800, dh = ukurSvg(diagram, 'height') || 400;
-  const panel = gambarPanelKoneksi(d, t);
-  const W = Math.max(dw, 820, ...panel.gambar.map(g => ukurSvg(g.svg, 'width'))) + 40;
-  const port = k.port;
-  const kolomLegenda = port.length > 24 ? 3 : port.length > 8 ? 2 : 1;
-  const barisLegenda = Math.ceil(port.length / kolomLegenda);
-  const yDiagram = 92, yLegenda = yDiagram + dh + 16, tinggiBaris = 19;
-  const yPanel = yLegenda + 30 + barisLegenda * tinggiBaris + (panel.gambar.length ? 24 : 0);
-  let yIsi = yPanel + (panel.gambar.length ? 16 : 0);
-  const blokPanel = panel.gambar.map(g => {
-    const svgPanel = g.svg.replace('<svg ', `<svg x="20" y="${yIsi}" `);
-    yIsi += ukurSvg(g.svg, 'height') + 8;
-    return svgPanel;
-  }).join('');
-  const H = yIsi + (panel.sisa ? 16 : 0) + 46;
-  const lebarKolom = (W - 40) / kolomLegenda;
-  const huruf = 'font-family="Segoe UI,Arial"';
-  const ujung = ujungPort(t);
-  const akhirTeks = (port: number) => { const a = ujung.get(port)?.akhir; return a ? ` → E kolom ${a.c + 1}, baris ${a.r + 1}` : ''; };
-  const legenda = port.map((p, i) => {
-    const x = 20 + Math.floor(i / barisLegenda) * lebarKolom, y = yLegenda + 30 + (i % barisLegenda) * tinggiBaris;
-    const cad = t.cadangan !== 'tidak' && p.jumlah ? ` · B${kodePort(t, p.port).slice(1)} → ${namaCadangan(t, p.port)}` : '';
-    const layar = m.multi ? `${m.per[m.pemilik(p.port)].nama} · ` : '';
-    const teks = `${layar}${namaPort(t, p.port)} · ${p.jumlah} RC · ${p.px.toLocaleString('id-ID')} px · ${f(p.beban, 0)}%${p.mulai ? ` · S kolom ${p.mulai.c + 1}, baris ${p.mulai.r + 1}` : ''}${akhirTeks(p.port)}${cad}`;
-    return `<rect x="${x}" y="${y - 10}" width="11" height="11" rx="2" fill="${warnaPort(p.port)}"/><text x="${x + 17}" y="${y}" font-size="11.5" fill="${p.beban > s.beban ? '#b91c1c' : '#1e293b'}" ${huruf}>${esc(teks)}</text>`;
-  }).join('');
-  const kontrol = `${t.portTerpakai} port LAN${t.ppkPenuh > 0 ? ` · ${t.controller} controller × ${t.ppkPenuh} port` : ''}${teksCadangan(t)}`;
-  const ringkas = m.multi
-    ? `${m.per.length} screen · 1 video processor${d.namaHw ? ` ${d.namaHw}` : ''} · ${k.sel.length} receiving card${t.rc ? ` ${t.rc.nama}` : ''} · ${kontrol} · ${m.per.map(b => `${b.nama} ${b.t.resX}×${b.t.resY}`).join(', ')}`
-    : `${k.sel.length} receiving card${t.rc ? ` ${t.rc.nama}` : ''} (${t.K} × ${t.B}) · ${t.resX} × ${t.resY} px · ${kontrol} · ${teksCara(s)}`;
-  const peringatan = [k.galat, k.tanpaPort.length ? `${k.tanpaPort.length} receiving card belum tersambung` : '', k.lewat.length ? `Port ${k.lewat.join(', ')} melebihi batas beban ${s.beban}%` : '']
-    .filter(Boolean).join(' · ');
-  const tanggal = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<rect width="${W}" height="${H}" fill="#ffffff"/>
-<rect x="0" y="0" width="${W}" height="62" fill="#1d4ed8"/>
-<text x="20" y="28" font-size="18" font-weight="800" fill="#ffffff" ${huruf}>${esc(judul)}</text>
-<text x="20" y="48" font-size="12" fill="#dbeafe" ${huruf}>${esc(sub)}</text>
-<text x="${W - 20}" y="28" font-size="11" text-anchor="end" fill="#dbeafe" ${huruf}>${esc(tanggal)}</text>
-<text x="20" y="80" font-size="12" font-weight="600" fill="#334155" ${huruf}>${esc(ringkas)}</text>
-${diagram.replace(/ style="[^"]*"/, '').replace('<svg ', `<svg x="${Math.round((W - dw) / 2)}" y="${yDiagram}" `)}
-<text x="20" y="${yLegenda + 12}" font-size="11" font-weight="800" fill="#1e3a8a" letter-spacing="0.6" ${huruf}>PEMBAGIAN PORT LAN</text>
-${legenda}
-${panel.gambar.length ? `<text x="20" y="${yPanel + 6}" font-size="11" font-weight="800" fill="#1e3a8a" letter-spacing="0.6" ${huruf}>SENDING BOX / VIDEO CONTROLLER · PORT DIPAKAI</text>` : ''}
-${blokPanel}
-${panel.sisa ? `<text x="20" y="${yIsi + 6}" font-size="10.5" fill="#475569" ${huruf}>+${panel.sisa} controller lagi dengan pola port yang sama</text>` : ''}
-${peringatan ? `<text x="20" y="${H - 30}" font-size="11" fill="#b91c1c" ${huruf}>${esc(peringatan)}</text>` : ''}
-<text x="20" y="${H - 12}" font-size="10" fill="#94a3b8" ${huruf}>IndoVisual Professional Tools — AV Solution Tools · ${KET_LABEL_SEL}</text>
-</svg>`;
 }

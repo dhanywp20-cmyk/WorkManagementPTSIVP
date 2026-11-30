@@ -7,7 +7,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const TABEL = 'request_screen_connection';
-const PESAN_TANPA_GAMBAR = 'Hitungan LED ini belum menyimpan gambar Screen Connection. Buka di AV Solution Tools → LED Videotron, lalu simpan ulang.';
+const PESAN_TANPA_GAMBAR = 'Hitungan LED ini belum menyimpan gambar Screen Connection. Buka di AV Solution Tools → LED Display, lalu simpan ulang.';
 
 type Db = ReturnType<typeof getAdminClient>;
 

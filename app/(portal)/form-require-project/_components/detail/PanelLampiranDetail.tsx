@@ -84,7 +84,7 @@ export function PanelLampiranDetail({ selectedRequest }: PanelLampiranDetailProp
                     <button onClick={() => { setShowUploadChoice(false); setActiveAttachTab(t => (t === 'all' || t === 'screen' ? t : 'screen')); setMintaPilihScreen(n => n + 1); }}
                       className="w-full text-left px-3.5 py-2.5 text-xs font-semibold text-gray-700 hover:bg-cyan-50 flex items-start gap-2 border-t border-gray-100">
                       <span className="text-base leading-none"><Ikon nama="🖥️" ukuran="1.1em" className="inline-block align-[-0.18em]" /></span>
-                      <span>Screen Connection dari AV Solution Tools<br /><span className="font-normal text-gray-500">Tautkan dari LED Videotron → Screen Connection</span></span>
+                      <span>Screen Connection dari AV Solution Tools<br /><span className="font-normal text-gray-500">Tautkan dari LED Display → Screen Connection</span></span>
                     </button>
                   </div>
                 </>)}
