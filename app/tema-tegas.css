@@ -1,63 +1,40 @@
-/* ── Tema Tegas (lapisan terakhir, di atas tema-bingkai / tema-aksen-biru / tema-glass-merah) ─────────
-   Tujuan: tampilan SaaS profesional yang tegas & elegan, bukan gaya "generik AI".
-   - Netral dingin (skala zinc) untuk teks, garis & permukaan; aksen (Warna Tema dari Admin) hanya untuk
-     penanda aktif, tautan, fokus & tombol utama.
-   - Datar: tanpa gradasi pada kartu/tombol, tanpa tepi 3D bertumpuk, tanpa pendar berwarna.
-   - Kartu putih bersih bergaris 1px, sudut 14–16px; kontrol bersudut 10px (bukan pil di mana-mana).
-   - Animasi ikon sidebar (.menu-3d) TETAP: berkas ini tidak mengubah transform/animation menu.
-   - Berlaku untuk Glass & Matte (mode terang). Warna Utama, Warna Tema & Warna Bingkai Matte tetap dari Admin.
-   Awalan :root:not(.tt) hanya menaikkan spesifisitas supaya menang atas lapisan tema sebelumnya. */
+/* ── Tema Tegas — tahap 1: menu Dashboard / Analytics (.panel-dasbor) ────────────────────────────────
+   Lapisan terakhir di atas tema-bingkai / tema-aksen-biru / tema-glass-merah. Menu lain BELUM diubah.
+   Arah: profesional, tegas, elegan — dengan gradasi yang terkendali (bukan tint di setiap kartu):
+   - Netral dingin (skala zinc) untuk teks, garis & permukaan kartu; kartu putih bergaris 1px.
+   - Gradasi dipakai di titik fokus: kartu sorotan (grafit + cahaya aksen), tab aktif & tombol (grafit),
+     isian bilah progres & batang grafik (kilau ke warna aslinya), garis aksen di bawah kepala, latar panel.
+   - Aksen dari Admin: Warna Kartu Glass (Glass) / Warna Tema (Matte) lewat --ks-aksen; tidak ada pendar.
+   - Bentuk & animasi kartu (bb-naik, kartu-miring) tidak diubah.
+   Awalan :root:not(.tt) hanya menaikkan spesifisitas supaya menang atas lapisan tema sebelumnya;
+   menambah kelas .tt pada <html> mematikan seluruh lapisan ini (untuk banding sebelum/sesudah). */
 
-/* ══ Token ══════════════════════════════════════════════════════════════════════════════════════════ */
-:root:not(.gelap):not(.tt):has(.kerangka-bingkai) {
+/* ══ Token (hanya di dalam panel Dashboard) ═══════════════════════════════════════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor {
+  --tt-aksen: var(--kg-merah, var(--kc-aksen, #2563eb));
   --tt-tinta: #18181b;
   --tt-tinta-2: #52525b;
   --tt-tinta-3: #71717a;
   --tt-garis: #e4e4e7;
   --tt-garis-kuat: #d4d4d8;
   --tt-isi: #f4f4f5;
-  --tt-isi-2: #ececee;
-  --tt-panel: #f7f7f8;
-  --tt-bayang: 0 1px 2px rgba(9, 9, 11, .04), 0 2px 6px -2px rgba(9, 9, 11, .05);
-  --tt-bayang-naik: 0 1px 2px rgba(9, 9, 11, .05), 0 10px 24px -10px rgba(9, 9, 11, .16);
-  --tt-fokus: 0 0 0 3px color-mix(in srgb, var(--kc-aksen) 22%, transparent);
+  --tt-grafit: linear-gradient(180deg, #2c2c31 0%, #17171a 100%);
+  --tt-bayang: 0 1px 2px rgba(9, 9, 11, .04), 0 2px 8px -2px rgba(9, 9, 11, .06);
+  --tt-bayang-naik: 0 1px 2px rgba(9, 9, 11, .05), 0 12px 28px -12px rgba(9, 9, 11, .18);
 
   --kc-tinta: var(--tt-tinta);
   --kc-tinta-2: var(--tt-tinta-2);
   --kc-tinta-3: var(--tt-tinta-3);
-  --kc-menu: #3f3f46;
-  --kc-ikon: #52525b;
-  --kc-arang: #18181b;
-  --kc-tombol: #18181b;
-  --kc-permukaan: #ffffff;
-  --kc-permukaan-2: #fafafa;
-  --kc-isi: var(--tt-isi);
-  --kc-isi-2: var(--tt-isi-2);
   --kc-garis: var(--tt-garis);
   --kc-garis-kuat: var(--tt-garis-kuat);
-  --kc-panel: var(--tt-panel);
-  --kc-panel-tepi: var(--tt-garis);
-  --kc-bayang: var(--tt-bayang);
-  --kc-bayang-naik: var(--tt-bayang-naik);
-  --kc-aksen-lembut: color-mix(in srgb, var(--kc-aksen) 8%, #fff);
-  --kc-aksen-tepi: color-mix(in srgb, var(--kc-aksen) 24%, #fff);
-  --kc-aksen-bayang: transparent;
-  --kc-arsir-a: #3f3f46;
-  --kc-arsir-b: #71717a;
-
-  --gb-f8fafc: #fafafa;
-  --gb-fdfdfe: #ffffff;
-  --gb-f4f6fa: #ffffff;
-  --gg-e2e8f0: var(--tt-garis);
-  --gg-cbd5e1: var(--tt-garis-kuat);
-  --gg-f1f5f9: var(--tt-isi);
-  --gs-e2e8f0: var(--tt-garis);
-  --gs-e8ecf2: var(--tt-isi-2);
-  --gs-dfe5ee: var(--tt-garis);
-  --gs-edf0f5: transparent;
+  --kc-isi: var(--tt-isi);
+  --kc-isi-2: #ececee;
+  --kc-permukaan-2: #fafafa;
+  --kc-arsir-a: #a1a1aa;
+  --kc-arsir-b: #d4d4d8;
+  --gb-e8edf3: #ececee;
+  --gb-f1f5f9: var(--tt-isi);
   --gt-0f172a: var(--tt-tinta);
-  --gt-1e293b: var(--tt-tinta);
-  --gt-334155: #3f3f46;
   --gt-475569: var(--tt-tinta-2);
 
   --color-slate-50: #fafafa;
@@ -70,7 +47,6 @@
   --color-slate-700: #3f3f46;
   --color-slate-800: #27272a;
   --color-slate-900: #18181b;
-  --color-slate-950: #09090b;
   --color-gray-50: #fafafa;
   --color-gray-100: #f4f4f5;
   --color-gray-200: #e4e4e7;
@@ -81,210 +57,116 @@
   --color-gray-700: #3f3f46;
   --color-gray-800: #27272a;
   --color-gray-900: #18181b;
-  --color-gray-950: #09090b;
+}
+:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor { --tt-aksen: var(--kc-aksen, #2563eb); }
+
+/* ══ Panel: abu netral dengan sapuan aksen sangat lembut di kanan atas ═══════════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai:not(.tt) .panel-dasbor:not(.tt):not(.tt) {
+  background:
+    radial-gradient(1100px 460px at 100% 0%, color-mix(in srgb, var(--tt-aksen) 7%, transparent), transparent 70%),
+    linear-gradient(180deg, #f7f7f8 0%, #f2f2f4 100%) !important;
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-3d { background: transparent !important; }
+
+/* ══ Kepala: putih, garis gradasi aksen tipis di bawah ═══════════════════════════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-kepala {
+  background: rgba(255, 255, 255, .94) !important; border-bottom: 1px solid var(--tt-garis) !important; box-shadow: none !important;
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-kepala::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--tt-aksen) 0%, color-mix(in srgb, var(--tt-aksen) 45%, #fff) 38%, transparent 75%);
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .judul-sapaan { letter-spacing: -.03em; color: var(--tt-tinta) !important; }
+
+/* ══ Tab halaman (Analytics · Command Center · Audit Log · Pemakaian): segmen, aktif grafit bergradasi ══ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab {
+  padding: 3px; border-radius: 11px; background: var(--tt-isi); border: 1px solid var(--tt-garis);
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button { border-radius: 8px; font-weight: 600; color: var(--tt-tinta-2); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button:hover:not([aria-current]) { background: rgba(9, 9, 11, .04); color: var(--tt-tinta); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button[aria-current="page"] { color: #fff; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab-geser {
+  top: 3px; bottom: 3px; border-radius: 8px; background: var(--tt-grafit) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(9, 9, 11, .25) !important;
 }
 
-/* Glass: latar bingkai abu netral rata (bukan krem bergradasi). Foto latar merek tetap dihormati. */
-:root:not(.gaya-matte):not(.gelap):not(.tt):has(.kerangka-bingkai) { --kc-latar: #ededef; }
-
-/* Matte: bingkai gelap RATA dari Warna Bingkai Matte (tanpa pendar aksen & radial). */
-:root.gaya-matte:not(.gelap):not(.tt):has(.kerangka-bingkai) {
-  --kb-dasar: var(--merek-bingkai-matte, #111216);
-  --kb-bingkai-1: var(--kb-dasar);
-  --kb-bingkai-2: color-mix(in srgb, var(--kb-dasar) 86%, #000);
-  --kc-latar: linear-gradient(180deg, var(--kb-dasar) 0%, var(--kb-bingkai-2) 100%);
-  background-color: var(--kb-bingkai-2);
-  --kb-kartu-latar: #fff;
-  --kb-kartu-tepi: var(--tt-garis);
-  --kb-kartu-bayang: var(--tt-bayang);
-  --kb-kartu-bayang-naik: var(--tt-bayang-naik);
-}
-
-/* ══ Kepala (header) ════════════════════════════════════════════════════════════════════════════════ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .kepala-3d { box-shadow: none !important; }
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .kepala-3d { border-bottom: 1px solid var(--tt-garis) !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .kepala-3d h1 { letter-spacing: -.02em; }
-
-/* Tombol ikon header: kotak bersudut 10px, putih, garis 1px — tenang & seragam. */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .kepala-3d:not(.tt) :is(button[aria-label^="Pencarian"], button[aria-label^="Notifikasi"], button[aria-label$="notifikasi"]) {
-  border-radius: 10px !important; background: #fff !important; border: 1px solid var(--tt-garis) !important;
-  color: var(--tt-tinta-2) !important; box-shadow: 0 1px 2px rgba(9, 9, 11, .04) !important;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-}
-@media (hover: hover) {
-  :root:not(.gelap):not(.tt) .kerangka-bingkai .kepala-3d:not(.tt) :is(button[aria-label^="Pencarian"], button[aria-label^="Notifikasi"], button[aria-label$="notifikasi"]):hover {
-    background: var(--tt-isi) !important; border-color: var(--tt-garis-kuat) !important; color: var(--tt-tinta) !important;
-  }
-}
-/* Matte: grup kontrol kanan bukan pil melayang berbayang, tapi wadah putih bersudut 12px. */
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d .px-3.py-1\.5.rounded-2xl {
-  border-radius: 12px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .2) !important;
-}
-
-/* ══ Sidebar ════════════════════════════════════════════════════════════════════════════════════════ */
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d {
-  border-radius: 18px; border-color: var(--tt-garis) !important; box-shadow: var(--tt-bayang) !important;
-}
-
-/* Baris menu: sudut 10px, tanpa bayangan bertumpuk. Transform/animasi dari .menu-3d tetap. */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d { border-radius: 10px !important; box-shadow: none !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:active { box-shadow: none !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:not(.h-9) > :first-child {
-  border-radius: 8px !important; background: transparent !important; box-shadow: none !important;
-}
-@media (hover: hover) {
-  :root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:not([aria-current]):hover {
-    background: var(--tt-isi) !important; border-color: transparent !important; color: var(--tt-tinta) !important;
-  }
-  :root:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:not(.h-9):hover > :first-child { box-shadow: none !important; }
-}
-
-/* Aktif (Glass): latar netral, teks tebal, penanda aksen tipis di kiri; ikon tanpa gelembung gradasi. */
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d[aria-current="page"] {
-  background: var(--tt-isi) !important; border-color: transparent !important; color: var(--tt-tinta) !important;
-  font-weight: 600;
-}
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:not(.h-9)[aria-current="page"] > :first-child {
-  background: transparent !important; color: var(--kc-aksen) !important;
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:not(.h-9)[aria-current="page"]::before { width: 3px; }
-
-/* Sidebar diciutkan: kotak 40px bersudut 10px; aktif = blok tinta pekat dengan ikon putih. */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d.h-9 { border-radius: 10px !important; }
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d.h-9:not([aria-current]) {
-  background: transparent !important; border-color: transparent !important;
-}
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d.h-9[aria-current="page"] {
-  background: var(--tt-tinta) !important; border-color: var(--tt-tinta) !important;
-}
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d.h-9[aria-current="page"] > :first-child { color: #fff !important; }
-
-/* Kartu profil */
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .kc-profil { border-radius: 12px; background: #fafafa !important; }
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .kc-profil p:last-child { color: var(--tt-tinta-3) !important; }
-
-/* Matte: sidebar di atas bingkai gelap — aktif rata, tanpa pendar/gradasi. */
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d { --kc-aksen-bayang: transparent; }
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d[aria-current="page"] {
-  background: rgba(255, 255, 255, .1) !important; border-color: transparent !important; color: #fff !important; font-weight: 600;
-}
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:not(.h-9)[aria-current="page"] > :first-child {
-  background: transparent !important; color: #fff !important; box-shadow: none !important;
-}
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d > :first-child { box-shadow: none !important; }
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d.h-9[aria-current="page"] { background: #fff !important; }
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d.h-9[aria-current="page"] > :first-child { color: var(--kb-dasar) !important; }
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d.h-9:not([aria-current]) { background: transparent !important; border-color: transparent !important; }
-@media (hover: hover) {
-  :root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .menu-3d:not([aria-current]):hover { background: rgba(255, 255, 255, .06) !important; border-color: transparent !important; }
-}
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .sidebar-3d .kc-profil { border-radius: 12px; }
-
-/* ══ Panel isi & kepala modul ═══════════════════════════════════════════════════════════════════════ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) {
-  border-radius: 20px; background: var(--tt-panel) !important; border: 1px solid var(--tt-garis);
-  box-shadow: none !important;
-}
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai:has(.sidebar-3d) :is(.panel-dasbor, .isi-portal:not(.fixed)) {
-  border-radius: 18px; border-color: transparent; box-shadow: 0 1px 2px rgba(0, 0, 0, .25) !important;
-}
-@media (max-width: 767px) {
-  :root:not(.gelap):not(.tt) .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) { border-radius: 16px; }
-  :root:not(.gelap):not(.tt) .kerangka-bingkai:not(.tt) .panel-dasbor:has(.kepala-superapp):not(.tt) { border-radius: 0; border: 0; box-shadow: none !important; }
-}
-
-:root:not(.gelap):not(.tt) .kerangka-bingkai :is(.dasbor-kepala, .kepala-modul) {
-  background: #fff !important; border-bottom: 1px solid var(--tt-garis) !important; box-shadow: none !important;
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .kepala-modul h1 { letter-spacing: -.02em; }
-/* Ikon judul modul: kotak netral, bukan gelembung aksen. */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .kepala-modul > div > div:first-child > div.rounded-xl:first-child {
-  background: #fff !important; color: var(--tt-tinta) !important; border: 1px solid var(--tt-garis) !important;
-  border-radius: 10px !important; box-shadow: 0 1px 2px rgba(9, 9, 11, .05) !important;
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .judul-sapaan { letter-spacing: -.03em; font-weight: 650 !important; }
-
-/* ══ Kartu (Dashboard & semua modul): putih bersih, garis 1px, bayangan halus — tanpa tint/gradasi ══ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white),
-:root:not(.gelap):not(.tt) .kerangka-bingkai .isi-portal .rounded-2xl.bg-white:not(.fixed .bg-white, button, input, select, textarea, a, label),
-:root:not(.gelap):not(.tt) .kerangka-bingkai .isi-portal .rounded-xl.bg-white.border:not(.fixed .bg-white, button, input, select, textarea, a, label) {
-  background-color: #fff !important; background-image: none !important;
+/* ══ Kartu: putih bersih, garis 1px, bayangan halus (tanpa tint aksen di setiap kartu) ═══════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white) {
+  border-radius: 16px !important; background-color: #fff !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%) !important;
   border-color: var(--tt-garis) !important; box-shadow: var(--tt-bayang) !important;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white) { border-radius: 16px !important; }
 @media (hover: hover) {
-  :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-2xl.bg-white:hover,
-  :root:not(.gelap):not(.tt) .kerangka-bingkai .isi-portal .rounded-2xl.bg-white:not(.fixed .bg-white, button, input, select, textarea, a, label):hover {
-    top: -1px; box-shadow: var(--tt-bayang-naik) !important; border-color: var(--tt-garis-kuat) !important;
+  :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-2xl.bg-white:hover {
+    box-shadow: var(--tt-bayang-naik) !important; border-color: var(--tt-garis-kuat) !important;
   }
 }
-/* Kartu miring: kemiringan diperhalus (±35%), tanpa sorotan berwarna. */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .kartu-miring:not(.bb-sel-grafik) {
-  transform: perspective(1400px) rotateX(calc(var(--miring-x, 0deg) * .35)) rotateY(calc(var(--miring-y, 0deg) * .35)) translateZ(0) !important;
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai :is(.panel-dasbor, .isi-portal) .kartu-miring.bg-white:not(.fixed .bg-white) { background-image: none !important; }
 
-/* Kartu sorotan (angka pertama Dashboard): putih seperti kartu lain, aksen hanya pada label. */
+/* Kartu sorotan (angka pertama, mis. "Tiket selesai"): grafit pekat dengan cahaya aksen di sudut. */
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
-  background-image: none !important; border-color: var(--tt-garis) !important; box-shadow: var(--tt-bayang) !important;
-  --gb-e8edf3: var(--tt-isi);
+  background-color: #141417 !important;
+  background-image:
+    radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--tt-aksen) 62%, transparent) 0%, transparent 58%),
+    radial-gradient(80% 90% at 0% 0%, rgba(255, 255, 255, .07) 0%, transparent 60%),
+    linear-gradient(160deg, #26262b 0%, #121215 100%) !important;
+  border-color: #26262b !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(9, 9, 11, .2), 0 12px 28px -14px rgba(9, 9, 11, .45) !important;
+  color: #fff;
+  --color-slate-100: rgba(255, 255, 255, .12);
+  --color-slate-500: rgba(255, 255, 255, .66);
+  --color-slate-700: rgba(255, 255, 255, .9);
+  --color-slate-900: #fff;
+  --gb-e8edf3: rgba(255, 255, 255, .16);
+  --aksen-ubin: #fff;
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) h3:not(.x) { color: rgba(255, 255, 255, .7) !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .text-\[30px\] { color: #fff !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-catatan { color: rgba(255, 255, 255, .62) !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-bilah > span {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--tt-aksen) 55%, #fff), #fff) !important;
 }
 
-/* Blok bantu Dashboard */
-:root:not(.gelap):not(.tt) .kerangka-bingkai :is(.bb-baris-judul, .bb-fokus) {
-  background: #fff; border: 1px solid var(--tt-garis); box-shadow: none; border-radius: 14px;
+/* ══ Data: bilah progres & batang grafik berkilau ke warna aslinya (warna tetap dari komponen) ══════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-bilah > span {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, 0) 70%) !important;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-piket-baris { background: #fafafa; box-shadow: inset 0 0 0 1px var(--tt-garis); border-radius: 10px; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-piket-baris span { color: var(--tt-tinta); }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-tip { background: var(--tt-tinta); border-radius: 8px; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang { border-radius: 4px 4px 1px 1px; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang > i:not(.bb-batang-sisa) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, 0) 85%) !important;
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang-sisa { background: repeating-linear-gradient(135deg, #d4d4d8 0 2px, #e4e4e7 2px 4px) !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.bb-kolom:hover, .bb-kolom-aktif) {
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--tt-aksen) 8%, transparent) 100%);
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tip { background: var(--tt-grafit); border-radius: 8px; box-shadow: 0 6px 16px -8px rgba(9, 9, 11, .5); }
 
-/* ══ Tab & segmen: kontrol bersegmen bersudut 10px ═══════════════════════════════════════════════════ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-tab { padding: 3px; border-radius: 10px; background: var(--tt-isi); border: 1px solid var(--tt-garis); }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-tab button { border-radius: 7px; font-weight: 600; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-tab-geser {
-  top: 3px; bottom: 3px; border-radius: 7px; background: #fff !important;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .08), 0 0 0 1px rgba(9, 9, 11, .04) !important;
+/* ══ Segmen periode & blok bantu ═════════════════════════════════════════════════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen { background: var(--tt-isi); border-radius: 9px; padding: 2px; box-shadow: inset 0 0 0 1px var(--tt-garis); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen button { border-radius: 7px; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: #fff !important; color: var(--tt-tinta) !important;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, .1), 0 0 0 1px rgba(9, 9, 11, .05) !important;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-segmen { background: var(--tt-isi); border-radius: 9px; padding: 2px; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-segmen button { border-radius: 7px; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-segmen button:is([aria-pressed="true"], [aria-selected="true"]) {
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .08), 0 0 0 1px rgba(9, 9, 11, .04) !important;
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.bb-baris-judul, .bb-fokus) {
+  background: #fff; border: 1px solid var(--tt-garis); border-radius: 14px; box-shadow: none;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai :is(.isi-portal, .dasbor-3d) [role="tab"][aria-selected="true"] {
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .08), 0 0 0 1px rgba(9, 9, 11, .05) !important; animation: none;
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-piket-baris {
+  background: linear-gradient(90deg, #fafafa 0%, #fff 100%); box-shadow: inset 0 0 0 1px var(--tt-garis); border-radius: 10px;
 }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-piket-baris span { color: var(--tt-tinta-2); }
 
-/* ══ Tombol ═════════════════════════════════════════════════════════════════════════════════════════ */
-/* Tombol utama: warna padat (Warna Utama), tanpa gradasi, tanpa tepi 3D & pantulan. */
-:root:not(.tt) .tombol-utama {
-  background: var(--merek-utama); color: #fff;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .12), inset 0 1px 0 rgba(255, 255, 255, .12);
-  transition: background-color .15s ease, box-shadow .15s ease, opacity .15s ease;
+/* ══ Tombol di Dashboard: grafit bergradasi, sudut 8–10px, tanpa tepi 3D ════════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tombol-utama {
+  background: var(--tt-grafit) !important; border-radius: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(9, 9, 11, .2) !important;
 }
-:root:not(.tt) .tombol-utama:hover:not(:disabled) {
-  transform: none; filter: none; opacity: 1;
-  background: color-mix(in srgb, var(--merek-utama) 88%, #000);
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .14), inset 0 1px 0 rgba(255, 255, 255, .12);
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tombol-utama:hover { filter: brightness(1.15); transform: none; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-aksi { border-radius: 9px; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .tombol-utama {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--merek-utama) 86%, #fff) 0%, var(--merek-utama) 55%, var(--merek-utama-2, var(--merek-utama)) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px rgba(9, 9, 11, .18);
 }
-:root:not(.tt) .tombol-utama:active:not(:disabled) {
-  transform: none; background: color-mix(in srgb, var(--merek-utama) 80%, #000); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .2);
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .tombol-utama:hover:not(:disabled) {
+  transform: none; filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 2px 6px -2px rgba(9, 9, 11, .3);
 }
-:root:not(.tt) .tombol-kedua { box-shadow: 0 1px 2px rgba(9, 9, 11, .05); }
-:root:not(.tt) :is(.tombol-utama, .tombol-kedua, .tombol-bahaya):focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--merek-utama) 28%, transparent); }
-
-/* Tombol utama Dashboard: tinta pekat, sudut 8px. */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-tombol-utama {
-  background: var(--tt-tinta) !important; border-radius: 8px; box-shadow: 0 1px 2px rgba(9, 9, 11, .15) !important;
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-tombol-utama:hover { filter: none; transform: none; background: #27272a !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .bb-aksi { border-radius: 8px; }
-
-/* Layar masuk: tombol padat tanpa pendar. */
-:root:not(.tt) .kaca-tombol {
-  background: var(--kaca-aksen);
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .14), inset 0 1px 0 rgba(255, 255, 255, .14);
-}
-:root:not(.tt) .kaca-tombol:hover:not(:disabled) { filter: none; background: color-mix(in srgb, var(--kaca-aksen) 88%, #000); }
-
-/* ══ Kaki (footer) ══════════════════════════════════════════════════════════════════════════════════ */
-:root:not(.gaya-matte):not(.gelap):not(.tt) .kerangka-bingkai > footer { border-top: 1px solid var(--tt-garis) !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .tombol-utama:active:not(:disabled) { transform: none; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .25); }
