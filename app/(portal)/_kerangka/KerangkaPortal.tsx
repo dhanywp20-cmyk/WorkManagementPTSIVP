@@ -248,7 +248,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
           <div className={`flex-1 min-h-0 overflow-hidden relative ${sedangPindah ? 'isi-sedang-pindah' : ''}`}
             style={{ ['--warna-pindah' as string]: merek.warnaAksen }}>
             {sedangPindah && <div aria-hidden="true" className="bilah-pindah-menu" />}
-            {sedangPindah && <PemuatPindahMenu nama={namaTujuan} />}
+            {sedangPindah && <div className="absolute inset-0 z-[58]"><PemuatPindahMenu nama={namaTujuan} /></div>}
             {showDashboardPanel && currentUser ? (
               <div className="panel-dasbor w-full h-full overflow-hidden relative"
                 style={latarDasbor(merek)}>

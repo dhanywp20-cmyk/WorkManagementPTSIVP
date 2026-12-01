@@ -20,6 +20,7 @@ export function useKerangkaPortal() {
   const router = useRouter();
   const pathname = usePathname() ?? '/dashboard';
   const [tujuanMenu, setTujuanMenu] = useState<string | null>(null);
+  const [jalurPindah, setJalurPindah] = useState<string | null>(null);
   const [sedangPindah, mulaiPindah] = useTransition();
   const urlTujuan = useRef<string | null>(null);
   const jalurSorot = tujuanMenu ?? pathname;
@@ -27,6 +28,7 @@ export function useKerangkaPortal() {
   const berandaTersorot = jalurSorot === '/dashboard';
   const pindahKe = useCallback((url: string) => {
     const jalur = url.split('?')[0];
+    setJalurPindah(jalur);
     if (jalur !== pathname) { setTujuanMenu(jalur); urlTujuan.current = url; }
     mulaiPindah(() => router.push(url));
   }, [pathname, router]);
@@ -191,8 +193,11 @@ export function useKerangkaPortal() {
 
   useEffect(() => { setLayarPenuh(false); }, [pathname]);
 
-  const namaTujuan = tujuanMenu === '/dashboard' ? 'Beranda'
-    : visibleMenuItems.find(m => m.items.some(it => it.url.split('?')[0] === tujuanMenu))?.title;
+  const namaTujuan = jalurPindah === '/dashboard' ? 'Beranda'
+    : DAFTAR_MENU.find(m => m.items.some(it => {
+      const u = it.url.split('?')[0];
+      return !!jalurPindah && (jalurPindah === u || jalurPindah.startsWith(u + '/'));
+    }))?.title;
   const daftarPrefetch = visibleMenuItems.flatMap(m => m.items)
     .filter(it => it.internal || (it.embed && !it.external)).map(it => it.url.split('?')[0]);
   const kunciPrefetch = [...new Set(daftarPrefetch)].join('|');

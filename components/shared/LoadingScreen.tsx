@@ -48,7 +48,7 @@ export function LoadingScreen({ message = 'Memuat…', onRetry }: {
   return (
     <div role="status" aria-live="polite" aria-busy="true"
       className="absolute inset-0 min-h-full flex items-center justify-center z-40 px-4"
-      style={{ background: 'var(--latar-halaman)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      style={{ background: 'var(--permukaan, #fff)' }}>
       <div className="pemuat-muncul flex flex-col items-center gap-3 w-full max-w-[18rem] px-8 py-7 rounded-2xl text-center"
         style={{ background: 'var(--permukaan, #fff)', border: '1px solid var(--garis, #e2e8f0)', boxShadow: '0 8px 28px rgba(15,23,42,0.08)' }}>
         <PutaranMemuat ukuran="besar" />
@@ -87,20 +87,7 @@ export function InlineSpinner({ label = 'Memuat data…', className = 'py-16' }:
 }
 
 export function PemuatPindahMenu({ nama }: { nama?: string }) {
-  const tahap = useTahapLama();
-  return (
-    <div role="status" aria-live="polite" aria-busy="true"
-      className="absolute inset-0 z-[55] flex items-center justify-center px-4 pointer-events-none">
-      <div className="pemuat-muncul flex items-center gap-3 px-5 py-3.5 rounded-2xl max-w-[20rem]"
-        style={{ animationDelay: '.35s', background: 'var(--permukaan, #fff)', border: '1px solid var(--garis, #e2e8f0)', boxShadow: '0 12px 32px rgba(15,23,42,0.16)' }}>
-        <PutaranMemuat ukuran={30} />
-        <div className="min-w-0 space-y-0.5">
-          <p className="text-sm font-semibold truncate" style={{ color: 'var(--tinta, #0f172a)' }}>{nama ? `Membuka ${nama}…` : 'Membuka menu…'}</p>
-          <PesanLama tahap={tahap} />
-        </div>
-      </div>
-    </div>
-  );
+  return <LoadingScreen message={nama ? `Membuka ${nama}…` : 'Membuka halaman…'} />;
 }
 
 export function PemuatTeks({ label = 'Memuat…', className = '' }: { label?: string; className?: string }) {
