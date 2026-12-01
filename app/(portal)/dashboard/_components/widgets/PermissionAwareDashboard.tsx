@@ -120,8 +120,8 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
         style={{ background: 'rgba(255,255,255,0.96)', borderBottom: '1px solid #e2e8f0', backdropFilter: 'blur(16px)' }}>
         <div className="mx-auto px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-3 flex-wrap">
           <div className={`min-w-0 ${superApp ? 'hidden md:block' : ''}`}>
-            <h1 className="judul-sapaan text-base md:text-xl md:leading-7 font-extrabold tracking-tight leading-tight text-slate-900">{judulSapaan}</h1>
-            <p className="text-[11px] md:text-xs text-slate-500 font-medium mt-0.5">{today}</p>
+            <h1 className="judul-sapaan text-base md:text-xl md:leading-7 font-extrabold tracking-tight leading-tight text-slate-900">Dashboard</h1>
+            <p className="text-[11px] md:text-xs text-slate-500 font-medium mt-0.5">{judulSapaan} · {today}</p>
           </div>
           {adaAnalytics && (
             <TabHalaman aktif={tab} onPilih={setTab} tab={[

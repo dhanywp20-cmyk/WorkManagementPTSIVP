@@ -1,172 +1,178 @@
 /* ── Tema Tegas — tahap 1: menu Dashboard / Analytics (.panel-dasbor) ────────────────────────────────
    Lapisan terakhir di atas tema-bingkai / tema-aksen-biru / tema-glass-merah. Menu lain BELUM diubah.
-   Arah: profesional, tegas, elegan — dengan gradasi yang terkendali (bukan tint di setiap kartu):
-   - Netral dingin (skala zinc) untuk teks, garis & permukaan kartu; kartu putih bergaris 1px.
-   - Gradasi dipakai di titik fokus: kartu sorotan (grafit + cahaya aksen), tab aktif & tombol (grafit),
-     isian bilah progres & batang grafik (kilau ke warna aslinya), garis aksen di bawah kepala, latar panel.
-   - Aksen dari Admin: Warna Kartu Glass (Glass) / Warna Tema (Matte) lewat --ks-aksen; tidak ada pendar.
-   - Bentuk & animasi kartu (bb-naik, kartu-miring) tidak diubah.
+   Gaya "lembar dalam bingkai": bingkai aplikasi (Glass/Matte, termasuk gradasinya) tetap; isi Dashboard
+   adalah lembar putih, kartu datar bergaris 1px tanpa bayangan, warna hanya pada DATA.
+   Yang sengaja dihilangkan karena menjadi ciri tampilan "buatan AI":
+   - label kecil berhuruf kapital & berspasi lebar di setiap kartu → judul kartu biasa (kalimat);
+   - angka sangat tebal → angka besar berbobot sedang, digit tabular;
+   - kartu bergradasi/ber-tint, bayangan & pendar → putih rata, garis 1px;
+   - tab aktif berupa pil berwarna → garis bawah 2px warna aksen;
+   - arsiran pada batang grafik & bilah progres → isian rata, satu warna aksen untuk "selesai".
+   Warna data = Warna Tema dari Admin (Glass & Matte); merah hanya untuk yang buruk (terlambat).
    Awalan :root:not(.tt) hanya menaikkan spesifisitas supaya menang atas lapisan tema sebelumnya;
-   menambah kelas .tt pada <html> mematikan seluruh lapisan ini (untuk banding sebelum/sesudah). */
+   kelas .tt pada <html> mematikan seluruh lapisan ini (untuk banding sebelum/sesudah). */
 
 /* ══ Token (hanya di dalam panel Dashboard) ═══════════════════════════════════════════════════════════ */
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor {
-  --tt-aksen: var(--kg-merah, var(--kc-aksen, #2563eb));
-  --tt-tinta: #18181b;
-  --tt-tinta-2: #52525b;
-  --tt-tinta-3: #71717a;
-  --tt-garis: #e4e4e7;
-  --tt-garis-kuat: #d4d4d8;
-  --tt-isi: #f4f4f5;
-  --tt-grafit: linear-gradient(180deg, #2c2c31 0%, #17171a 100%);
-  --tt-bayang: 0 1px 2px rgba(9, 9, 11, .04), 0 2px 8px -2px rgba(9, 9, 11, .06);
-  --tt-bayang-naik: 0 1px 2px rgba(9, 9, 11, .05), 0 12px 28px -12px rgba(9, 9, 11, .18);
+  --tt-aksen: var(--kc-aksen, #2563eb);
+  --tt-teks: #111113;
+  --tt-teks-2: #5f6368;
+  --tt-teks-3: #6b6b6b;
+  --tt-garis: #e8e8ea;
+  --tt-garis-baris: #f0f0f2;
+  --tt-kontrol: #d4d4d8;
+  --tt-isi: #f3f3f5;
+  --tt-utama: #1d1f20;
 
-  --kc-tinta: var(--tt-tinta);
-  --kc-tinta-2: var(--tt-tinta-2);
-  --kc-tinta-3: var(--tt-tinta-3);
+  --kc-tinta: var(--tt-teks);
+  --kc-tinta-2: var(--tt-teks-2);
+  --kc-tinta-3: var(--tt-teks-3);
   --kc-garis: var(--tt-garis);
-  --kc-garis-kuat: var(--tt-garis-kuat);
+  --kc-garis-kuat: var(--tt-kontrol);
   --kc-isi: var(--tt-isi);
   --kc-isi-2: #ececee;
   --kc-permukaan-2: #fafafa;
-  --kc-arsir-a: #a1a1aa;
-  --kc-arsir-b: #d4d4d8;
   --gb-e8edf3: #ececee;
   --gb-f1f5f9: var(--tt-isi);
-  --gt-0f172a: var(--tt-tinta);
-  --gt-475569: var(--tt-tinta-2);
+  --gt-0f172a: var(--tt-teks);
+  --gt-475569: var(--tt-teks-2);
+  --aksen-ubin: var(--tt-aksen);
 
   --color-slate-50: #fafafa;
-  --color-slate-100: #f4f4f5;
-  --color-slate-200: #e4e4e7;
+  --color-slate-100: #f3f3f5;
+  --color-slate-200: #e8e8ea;
   --color-slate-300: #d4d4d8;
   --color-slate-400: #a1a1aa;
-  --color-slate-500: #71717a;
+  --color-slate-500: #5f6368;
   --color-slate-600: #52525b;
   --color-slate-700: #3f3f46;
   --color-slate-800: #27272a;
-  --color-slate-900: #18181b;
+  --color-slate-900: #111113;
   --color-gray-50: #fafafa;
-  --color-gray-100: #f4f4f5;
-  --color-gray-200: #e4e4e7;
+  --color-gray-100: #f3f3f5;
+  --color-gray-200: #e8e8ea;
   --color-gray-300: #d4d4d8;
   --color-gray-400: #a1a1aa;
-  --color-gray-500: #71717a;
+  --color-gray-500: #5f6368;
   --color-gray-600: #52525b;
   --color-gray-700: #3f3f46;
   --color-gray-800: #27272a;
-  --color-gray-900: #18181b;
+  --color-gray-900: #111113;
 }
-:root.gaya-matte:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor { --tt-aksen: var(--kc-aksen, #2563eb); }
 
-/* ══ Panel: abu netral dengan sapuan aksen sangat lembut di kanan atas ═══════════════════════════════ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai:not(.tt) .panel-dasbor:not(.tt):not(.tt) {
-  background:
-    radial-gradient(1100px 460px at 100% 0%, color-mix(in srgb, var(--tt-aksen) 7%, transparent), transparent 70%),
-    linear-gradient(180deg, #f7f7f8 0%, #f2f2f4 100%) !important;
-}
+/* ══ Lembar: putih rata ═════════════════════════════════════════════════════════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai:not(.tt) .panel-dasbor:not(.tt):not(.tt) { background: #fff !important; }
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-3d { background: transparent !important; }
 
-/* ══ Kepala: putih, garis gradasi aksen tipis di bawah ═══════════════════════════════════════════════ */
+/* ══ Kepala: judul halaman + tab bergaris bawah ═════════════════════════════════════════════════════ */
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-kepala {
-  background: rgba(255, 255, 255, .94) !important; border-bottom: 1px solid var(--tt-garis) !important; box-shadow: none !important;
+  background: #fff !important; border-bottom: 1px solid var(--tt-garis) !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-kepala::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
-  background: linear-gradient(90deg, var(--tt-aksen) 0%, color-mix(in srgb, var(--tt-aksen) 45%, #fff) 38%, transparent 75%);
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-kepala > div { padding-top: 14px; padding-bottom: 0; align-items: flex-end; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-kepala > div > div:first-child { padding-bottom: 12px; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .judul-sapaan {
+  font-size: 22px !important; line-height: 28px !important; font-weight: 600 !important; letter-spacing: -.01em; color: var(--tt-teks) !important;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .judul-sapaan { letter-spacing: -.03em; color: var(--tt-tinta) !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .judul-sapaan + p { margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--tt-teks-2) !important; }
 
-/* ══ Tab halaman (Analytics · Command Center · Audit Log · Pemakaian): segmen, aktif grafit bergradasi ══ */
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab {
-  padding: 3px; border-radius: 11px; background: var(--tt-isi); border: 1px solid var(--tt-garis);
+  padding: 0; gap: 20px; border-radius: 0; background: transparent; border: 0; align-self: flex-end;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button { border-radius: 8px; font-weight: 600; color: var(--tt-tinta-2); }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button:hover:not([aria-current]) { background: rgba(9, 9, 11, .04); color: var(--tt-tinta); }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button[aria-current="page"] { color: #fff; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button {
+  padding: 10px 0 12px; border-radius: 0; gap: 7px; font-size: 13.5px; font-weight: 500; color: var(--tt-teks-2);
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button:hover:not([aria-current]) { background: transparent; color: var(--tt-teks); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button[aria-current="page"] { color: var(--tt-teks); font-weight: 600; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button svg { color: var(--tt-teks-3); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button[aria-current="page"] svg { color: var(--tt-teks); }
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab-geser {
-  top: 3px; bottom: 3px; border-radius: 8px; background: var(--tt-grafit) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(9, 9, 11, .25) !important;
+  top: auto !important; bottom: -1px; height: 2px; border-radius: 2px; background: var(--tt-aksen) !important; box-shadow: none !important;
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab .bb-tab-lencana,
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tab button[aria-current="page"] .bb-tab-lencana {
+  min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; font-weight: 600; background: #ffedea; color: #831c1e;
 }
 
-/* ══ Kartu: putih bersih, garis 1px, bayangan halus (tanpa tint aksen di setiap kartu) ═══════════════ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white) {
-  border-radius: 16px !important; background-color: #fff !important;
-  background-image: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%) !important;
-  border-color: var(--tt-garis) !important; box-shadow: var(--tt-bayang) !important;
+/* ══ Temuan & periode: tanpa kotak, langsung di bawah kepala ════════════════════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-baris-judul {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 4px 0; margin-bottom: 14px;
 }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-baris-judul > p { font-size: 14px; font-weight: 500; color: var(--tt-teks); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-wadah { padding: 20px 24px 24px; }
+@media (max-width: 767px) { :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-wadah { padding: 14px 14px 18px; } }
+
+/* Kontrol bersegmen (periode, Tiket/Jadwal): jalur abu, pilihan aktif putih. */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen { background: var(--tt-isi); border-radius: 8px; padding: 2px; box-shadow: none; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen button { border-radius: 6px; font-weight: 500; color: var(--tt-teks-2); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: #fff !important; color: var(--tt-teks) !important; font-weight: 600;
+  box-shadow: 0 0 0 1px var(--tt-garis), 0 1px 2px rgba(0, 0, 0, .05) !important; animation: none;
+}
+
+/* ══ Kartu: putih, garis 1px, sudut 10px, tanpa bayangan / gradasi / tint ═══════════════════════════ */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white) {
+  border-radius: 10px !important; background-color: #fff !important; background-image: none !important;
+  border-color: var(--tt-garis) !important; box-shadow: none !important;
+}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-2xl.bg-white { top: 0 !important; }
 @media (hover: hover) {
   :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-2xl.bg-white:hover {
-    box-shadow: var(--tt-bayang-naik) !important; border-color: var(--tt-garis-kuat) !important;
+    top: 0 !important; box-shadow: none !important; border-color: var(--tt-kontrol) !important;
   }
 }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .kartu-miring:not(.bb-sel-grafik) { transform: none !important; }
 
-/* Kartu sorotan (angka pertama, mis. "Tiket selesai"): grafit pekat dengan cahaya aksen di sudut. */
+/* Kartu angka pertama tidak lagi diberi perlakuan khusus (tint/gelap): sama dengan kartu lain. */
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
-  background-color: #141417 !important;
-  background-image:
-    radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--tt-aksen) 62%, transparent) 0%, transparent 58%),
-    radial-gradient(80% 90% at 0% 0%, rgba(255, 255, 255, .07) 0%, transparent 60%),
-    linear-gradient(160deg, #26262b 0%, #121215 100%) !important;
-  border-color: #26262b !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(9, 9, 11, .2), 0 12px 28px -14px rgba(9, 9, 11, .45) !important;
-  color: #fff;
-  --color-slate-100: rgba(255, 255, 255, .12);
-  --color-slate-500: rgba(255, 255, 255, .66);
-  --color-slate-700: rgba(255, 255, 255, .9);
-  --color-slate-900: #fff;
-  --gb-e8edf3: rgba(255, 255, 255, .16);
-  --aksen-ubin: #fff;
+  background-image: none !important; border-color: var(--tt-garis) !important; box-shadow: none !important; color: var(--tt-teks);
+  --gb-e8edf3: #ececee; --aksen-ubin: var(--tt-aksen);
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) h3:not(.x) { color: rgba(255, 255, 255, .7) !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .text-\[30px\] { color: #fff !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-catatan { color: rgba(255, 255, 255, .62) !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-bilah > span {
-  background-image: linear-gradient(90deg, color-mix(in srgb, var(--tt-aksen) 55%, #fff), #fff) !important;
-}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) h3:not(.x) { color: var(--tt-teks) !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .text-\[30px\] { color: var(--tt-teks) !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-catatan { color: var(--tt-teks-3) !important; }
 
-/* ══ Data: bilah progres & batang grafik berkilau ke warna aslinya (warna tetap dari komponen) ══════ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-bilah > span {
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, 0) 70%) !important;
+/* Judul kartu: kalimat biasa, bukan huruf kapital berspasi. */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .uppercase.tracking-\[0\.08em\] {
+  text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--tt-teks);
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang { border-radius: 4px 4px 1px 1px; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang > i:not(.bb-batang-sisa) {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, 0) 85%) !important;
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang-sisa { background: repeating-linear-gradient(135deg, #d4d4d8 0 2px, #e4e4e7 2px 4px) !important; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.bb-kolom:hover, .bb-kolom-aktif) {
-  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--tt-aksen) 8%, transparent) 100%);
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tip { background: var(--tt-grafit); border-radius: 8px; box-shadow: 0 6px 16px -8px rgba(9, 9, 11, .5); }
+/* Tombol "buka" di pojok kartu: ikon abu, muncul jelas saat diarahkan. */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-panah { color: var(--tt-teks-3); }
 
-/* ══ Segmen periode & blok bantu ═════════════════════════════════════════════════════════════════════ */
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen { background: var(--tt-isi); border-radius: 9px; padding: 2px; box-shadow: inset 0 0 0 1px var(--tt-garis); }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen button { border-radius: 7px; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-segmen button:is([aria-pressed="true"], [aria-selected="true"]) {
-  background: #fff !important; color: var(--tt-tinta) !important;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, .1), 0 0 0 1px rgba(9, 9, 11, .05) !important;
+/* Angka utama: besar, bobot sedang, digit tabular. */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.text-\[30px\], .text-\[26px\]).font-black {
+  font-size: 28px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.bb-baris-judul, .bb-fokus) {
-  background: #fff; border: 1px solid var(--tt-garis); border-radius: 14px; box-shadow: none;
-}
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-catatan { font-size: 12px; font-weight: 400; color: var(--tt-teks-3); }
+
+/* ══ Data ═══════════════════════════════════════════════════════════════════════════════════════════ */
+/* Bilah progres: 6px, isian rata. */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-bilah { height: 6px; border-radius: 3px; background: #ececee; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-bilah > span { border-radius: 3px; background-image: none !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-bilah-tik { background: #ececee; }
+
+/* Grafik kolom: "selesai" warna aksen rata, "belum" abu rata (tanpa arsiran), garis bantu samar. */
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang { width: 58%; margin-inline: auto; border-radius: 2px 2px 0 0; gap: 0; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang > i { background-image: none !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-batang-sisa { background: #dcdce0 !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-grafik-garis i { background: var(--tt-garis-baris); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-grafik-garis i:last-child { background: var(--tt-kontrol); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.bb-grafik-sumbu-y, .bb-grafik-sumbu-x) { color: var(--tt-teks-3); font-size: 11px; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.bb-kolom:hover, .bb-kolom-aktif) { background: #f4f4f5; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tip { background: var(--tt-utama); border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, .16); }
+
+/* Daftar piket: baris bergaris, bukan blok berisi. */
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-piket-baris {
-  background: linear-gradient(90deg, #fafafa 0%, #fff 100%); box-shadow: inset 0 0 0 1px var(--tt-garis); border-radius: 10px;
+  background: transparent; box-shadow: none; border-radius: 0; padding-left: 0; padding-right: 0;
+  border-bottom: 1px solid var(--tt-garis-baris);
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-piket-baris span { color: var(--tt-tinta-2); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-piket-baris:last-child { border-bottom: 0; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-piket-baris span { color: var(--tt-teks-2); font-weight: 500; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor :is(.bb-fokus) { background: #fafafa; border: 1px solid var(--tt-garis); border-radius: 10px; box-shadow: none; }
 
-/* ══ Tombol di Dashboard: grafit bergradasi, sudut 8–10px, tanpa tepi 3D ════════════════════════════ */
+/* ══ Tombol di Dashboard: hampir hitam, rata, sudut 6px ═════════════════════════════════════════════ */
 :root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tombol-utama {
-  background: var(--tt-grafit) !important; border-radius: 9px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(9, 9, 11, .2) !important;
+  background: var(--tt-utama) !important; border-radius: 6px; box-shadow: none !important; font-weight: 600;
 }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tombol-utama:hover { filter: brightness(1.15); transform: none; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-aksi { border-radius: 9px; }
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .tombol-utama {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--merek-utama) 86%, #fff) 0%, var(--merek-utama) 55%, var(--merek-utama-2, var(--merek-utama)) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px rgba(9, 9, 11, .18);
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .tombol-utama:hover:not(:disabled) {
-  transform: none; filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 2px 6px -2px rgba(9, 9, 11, .3);
-}
-:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .tombol-utama:active:not(:disabled) { transform: none; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .25); }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-tombol-utama:hover { filter: none; transform: none; background: #000 !important; }
+:root:not(.gelap):not(.tt) .kerangka-bingkai .panel-dasbor .bb-aksi { border-radius: 6px; }
