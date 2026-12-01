@@ -19,10 +19,10 @@ export default function GlobalSearch({ currentUser, onNavigate }: {
   if (!open) return (
     <button aria-label="Pencarian semua platform (Ctrl+K)" onClick={() => setOpen(true)}
       className="cari-pemicu" title="Pencarian semua platform (Ctrl+K)">
-      <svg aria-hidden="true" focusable="false" className="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg aria-hidden="true" focusable="false" className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
-      <span className="cari-pemicu-teks">Cari menu, tiket, proyek…</span>
+      <span className="cari-pemicu-teks">Cari</span>
       <kbd className="cari-pemicu-kbd">Ctrl K</kbd>
     </button>
   );
