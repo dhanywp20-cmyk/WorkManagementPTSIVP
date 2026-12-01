@@ -1,4 +1,4 @@
-import { LABEL_PENDEK, MENU_TETAP, PRIORITAS_MENU, TOMBOL_TERLIHAT, bagiNav, jumlahLencana, urutNav } from '../app/(portal)/dashboard/_components/nav-bawah';
+import { LABEL_PENDEK, MENU_TETAP, PINTASAN_REQUEST, PRIORITAS_MENU, TOMBOL_TERLIHAT, bagiNav, jumlahLencana, sisipTengah, urutNav } from '../app/(portal)/dashboard/_components/nav-bawah';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, catatan = '') {
@@ -13,7 +13,12 @@ const sidebar = ['kpi-team', 'learning-center', 'summary-project', 'reminder-sch
 const u = urutNav(sidebar);
 cek('semua menu tetap ada (tidak ada yang hilang)', u.length === sidebar.length && new Set(u.map(x => x.key)).size === sidebar.length);
 cek('menu harian di depan: Schedule, Ticketing, Progress', k(u.slice(0, 3)) === 'reminder-schedule,ticket-troubleshooting,project-progress', k(u));
-cek('Beranda + 2 menu tetap + Menu + Akun = 5 tombol', TOMBOL_TERLIHAT === 1 + MENU_TETAP + 2);
+cek('Beranda + 2 menu tetap + Pintasan + Menu = 5 tombol', TOMBOL_TERLIHAT === 1 + MENU_TETAP + 2);
+cek('Pintasan di tengah: Beranda, Schedule, +, Ticketing, Menu', sisipTengah(['b', 's', 't', 'm'], '+').join('') === 'bs+tm');
+cek('Pintasan tetap di tengah bila menu tetap kurang', sisipTengah(['b', 'm'], '+').join('') === 'b+m');
+cek('Pintasan Request: Schedule, Ticket, Request Design', PINTASAN_REQUEST.map(p => p.label).join(',') === 'Schedule,Ticket,Request Design');
+cek('Pintasan membuka form baru (?buat=1)', PINTASAN_REQUEST.every(p => p.url.endsWith('?buat=1')));
+cek('Pintasan hanya untuk menu yang dikenal', PINTASAN_REQUEST.every(p => PRIORITAS_MENU.includes(p.key)));
 const b = bagiNav(sidebar);
 cek('tombol tetap: Schedule & Ticketing', k(b.tetap) === 'reminder-schedule,ticket-troubleshooting', k(b.tetap));
 cek('lembar Semua menu memuat semua menu', b.semua.length === sidebar.length);

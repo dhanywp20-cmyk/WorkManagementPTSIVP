@@ -1,11 +1,17 @@
 'use client';
 import type { RingkasAgenda } from '../workcenter/PanelAgenda';
-import { bagiNav, bukaMenuMobile, type MenuNav } from '../nav-bawah';
-import { IkonNav, UbinMenu, warnaModul } from '../ubin-menu';
+import type { Urgency } from '../workcenter/useWorkQueue';
+import { bagiNav, bukaAkunMobile, bukaMenuMobile, type MenuNav } from '../nav-bawah';
+import { IkonNav } from '../ubin-menu';
 import { bukaCari, bukaNotif, useJumlahNotif } from '../sinyal-hp';
+import { NAVY, EMAS } from '../tema-hp';
+import { LogoMerek } from '@/components/shared';
 import { useMerek } from '@/lib/merek/inti';
 
-const MAKS_UBIN = 8;
+const MAKS_MODUL = 6;
+const TEKS_REDUP = '#4a5872';
+const GARIS = '#dde3ec';
+const WARNA_TITIK: Record<Urgency, string> = { urgent: '#b42318', pending: '#b45309', upcoming: NAVY };
 
 const IKON_SEMUA = (
   <svg aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -14,19 +20,39 @@ const IKON_SEMUA = (
   </svg>
 );
 
-function Angka({ n, label, warna }: { n: number | null; label: string; warna?: string }) {
+const tanggalHariIni = () => new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+const lihatAgenda = () => document.querySelector('.bb-samping')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+function Judul({ children }: { children: string }) {
+  return <h2 className="m-0 text-[11px] font-bold tracking-[0.08em]" style={{ color: TEKS_REDUP }}>{children}</h2>;
+}
+
+function Angka({ label, n, garis }: { label: string; n: number | null; garis?: boolean }) {
   return (
-    <div className="flex flex-col items-center gap-0.5 min-w-0 px-1 [&:not(:last-child)]:border-r border-slate-100">
-      <span className="text-[20px] font-extrabold leading-tight tabular-nums" style={{ color: warna ?? '#0f172a' }}>{n ?? '–'}</span>
-      <span className="text-[12px] text-slate-600 truncate max-w-full">{label}</span>
+    <div className="flex flex-col gap-[2px] px-[14px] py-[12px] min-w-0" style={garis ? { borderRight: '1px solid #e6eaf1' } : undefined}>
+      <span className="text-[11px] font-semibold tracking-[0.06em] truncate" style={{ color: TEKS_REDUP }}>{label}</span>
+      <span className="text-[22px] font-extrabold leading-tight tabular-nums text-slate-900">{n ?? '–'}</span>
     </div>
   );
 }
 
-const lihatAgenda = () => document.querySelector('.bb-samping')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+function UbinModul({ m, onPilih }: { m: Pick<MenuNav, 'key' | 'label' | 'pendek' | 'ikon' | 'badge'>; onPilih: () => void }) {
+  return (
+    <button type="button" onClick={onPilih} aria-label={m.badge ? `${m.label}, ${m.badge} baru` : m.label}
+      className="flex items-center gap-[10px] h-[48px] px-[12px] rounded-[10px] bg-white text-left text-[14px] font-semibold text-slate-900 min-w-0 active:bg-slate-50"
+      style={{ border: `1px solid ${GARIS}` }}>
+      <span className="shrink-0" style={{ color: NAVY }}><IkonNav ikon={m.ikon} ukuran={20} /></span>
+      <span className="flex-1 truncate">{m.pendek ?? m.label}</span>
+      {!!m.badge && m.badge > 0 && (
+        <span className="min-w-[18px] h-[18px] px-[5px] rounded-full bg-red-700 text-white text-[10px] font-bold flex items-center justify-center tabular-nums">{m.badge > 99 ? '99+' : m.badge}</span>
+      )}
+    </button>
+  );
+}
 
-export function KepalaSuperApp({ judul, menu, adaAgenda, ringkas, openMenu }: {
+export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openMenu }: {
   judul: string;
+  inisial: string;
   menu: MenuNav[];
   adaAgenda: boolean;
   ringkas: RingkasAgenda | null;
@@ -35,84 +61,95 @@ export function KepalaSuperApp({ judul, menu, adaAgenda, ringkas, openMenu }: {
   const merek = useMerek();
   const notif = useJumlahNotif();
   const { semua } = bagiNav(menu);
-  const perluSemua = semua.length > MAKS_UBIN;
-  const ubin = perluSemua ? semua.slice(0, MAKS_UBIN - 1) : semua;
-  const ikonModul = (key: string) => semua.find(m => m.key === key)?.ikon;
+  const perluSemua = semua.length > MAKS_MODUL;
+  const modul = perluSemua ? semua.slice(0, MAKS_MODUL - 1) : semua;
+  const cariMenu = (key: string) => semua.find(m => m.key === key);
 
   return (
-    <section className="kepala-superapp md:hidden bg-slate-50" aria-label="Beranda">
-      <div className={`px-5 pt-5 text-white ${adaAgenda ? 'pb-[60px]' : 'pb-6'}`} style={{ background: merek.warnaUtama }}>
-        <div className="flex items-center gap-3">
-          <div className="flex-1 min-w-0">
-            <p className="text-[13px] font-medium truncate" style={{ color: 'rgba(255,255,255,0.92)' }}>{merek.namaPlatform}</p>
-            <h1 className="text-[21px] font-extrabold leading-tight tracking-tight truncate">{judul}</h1>
-          </div>
+    <section className="kepala-superapp md:hidden" aria-label="Beranda" style={{ background: '#eef1f6' }}>
+      <div className="px-[20px] pt-[18px] pb-[20px] flex flex-col gap-[16px] text-white" style={{ background: NAVY }}>
+        <div className="flex items-center gap-[10px]">
+          <LogoMerek ukuran="sm" />
+          <span className="flex-1 min-w-0 truncate text-[14px] font-semibold">{merek.namaPlatform}</span>
           <button type="button" onClick={bukaNotif} aria-label={notif > 0 ? `Notifikasi, ${notif} baru` : 'Notifikasi'}
-            className="relative w-[40px] h-[40px] rounded-full flex items-center justify-center shrink-0 active:scale-95 transition-transform"
-            style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
-            <svg aria-hidden="true" focusable="false" className="w-[21px] h-[21px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+            className="relative w-[40px] h-[40px] rounded-[10px] flex items-center justify-center shrink-0 active:bg-white/10"
+            style={{ border: '1px solid rgba(255,255,255,0.22)' }}>
+            <svg aria-hidden="true" focusable="false" className="w-[20px] h-[20px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
             </svg>
             {notif > 0 && (
-              <span aria-hidden="true" className="absolute top-[-4px] right-[-4px] min-w-[19px] h-[19px] px-[4px] rounded-full bg-white text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums"
-                style={{ color: merek.warnaUtama, boxShadow: `0 0 0 2px ${merek.warnaUtama}` }}>
+              <span aria-hidden="true" className="absolute top-[-5px] right-[-5px] min-w-[18px] h-[18px] px-[4px] rounded-full text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums"
+                style={{ background: EMAS, color: NAVY }}>
                 {notif > 99 ? '99+' : notif}
               </span>
             )}
           </button>
+          <button type="button" onClick={bukaAkunMobile} aria-label="Akun"
+            className="w-[40px] h-[40px] rounded-[10px] flex items-center justify-center shrink-0 text-[14px] font-bold active:bg-white/20"
+            style={{ background: 'rgba(255,255,255,0.14)' }}>
+            {inisial}
+          </button>
+        </div>
+        <div className="flex flex-col gap-[3px] min-w-0">
+          <span className="text-[13px] capitalize" style={{ color: '#c9d3e6' }} suppressHydrationWarning>{tanggalHariIni()}</span>
+          <h1 className="m-0 text-[22px] font-bold leading-tight truncate">{judul}</h1>
         </div>
         <button type="button" onClick={bukaCari}
-          className="mt-4 w-full h-[46px] px-3.5 rounded-[14px] bg-white flex items-center gap-2.5 text-left text-slate-500">
-          <svg aria-hidden="true" focusable="false" className="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" viewBox="0 0 24 24">
+          className="w-full h-[44px] px-[14px] rounded-[10px] flex items-center gap-[10px] text-left"
+          style={{ background: 'rgba(255,255,255,0.12)', color: '#c9d3e6' }}>
+          <svg aria-hidden="true" focusable="false" className="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
           </svg>
-          <span className="text-[14px] truncate">Cari proyek, tiket, atau pelanggan</span>
+          <span className="text-[14px] truncate">Cari proyek, tiket, pelanggan</span>
         </button>
       </div>
 
-      {adaAgenda && (
-        <div className="relative mx-4 -mt-11 rounded-[18px] bg-white grid grid-cols-3 py-3.5" style={{ boxShadow: '0 6px 20px rgba(15,23,42,0.10)' }}>
-          <Angka n={ringkas?.jadwal ?? null} label="Jadwal" />
-          <Angka n={ringkas?.tiket ?? null} label="Tiket" warna={ringkas?.tiket ? '#b91c1c' : undefined} />
-          <Angka n={ringkas?.proyek ?? null} label="Proyek" />
-        </div>
-      )}
-
-      {ubin.length > 0 && (
-        <nav aria-label="Menu cepat" className="grid grid-cols-4 gap-x-2 gap-y-4 px-4 pt-5">
-          {ubin.map(m => <UbinMenu key={m.key} m={m} onPilih={m.onPilih} />)}
-          {perluSemua && (
-            <UbinMenu m={{ key: '__semua', label: 'Semua menu', pendek: 'Semua', ikon: IKON_SEMUA, onPilih: bukaMenuMobile }} onPilih={bukaMenuMobile} />
-          )}
-        </nav>
-      )}
-
-      {adaAgenda && (
-        <div className="px-4 pt-5 pb-2 flex flex-col gap-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-[16px] font-bold text-slate-900">Tugas hari ini</h2>
-            <button type="button" onClick={lihatAgenda} className="min-h-[44px] px-1 text-[13px] font-semibold" style={{ color: merek.warnaUtama }}>Lihat semua</button>
+      <div className="px-[16px] pt-[16px] pb-[8px] flex flex-col gap-[18px]">
+        {adaAgenda && (
+          <div className="grid grid-cols-3 rounded-[12px] bg-white" style={{ border: `1px solid ${GARIS}` }}>
+            <Angka label="JADWAL" n={ringkas?.jadwal ?? null} garis />
+            <Angka label="TIKET" n={ringkas?.tiket ?? null} garis />
+            <Angka label="PROYEK" n={ringkas?.proyek ?? null} />
           </div>
-          {ringkas && ringkas.daftar.length === 0 && <p className="text-[13px] text-slate-600 pb-2">Tidak ada tugas mendesak hari ini.</p>}
-          {ringkas?.daftar.map(t => {
-            const [latar, warna] = warnaModul(t.menuKey);
-            const ikon = ikonModul(t.menuKey);
-            return (
-              <button key={t.id} type="button" onClick={() => openMenu(t.menuKey)}
-                className="flex items-center gap-3 rounded-[14px] bg-white px-3.5 py-3 text-left" style={{ boxShadow: '0 1px 2px rgba(15,23,42,0.06)' }}>
-                <span className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: latar, color: warna }}>
-                  {ikon ? <IkonNav ikon={ikon} ukuran={20} /> : null}
-                </span>
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[14px] font-semibold text-slate-900 truncate">{t.title}</span>
-                  <span className={`block text-[12px] truncate ${t.urgency === 'urgent' ? 'font-semibold text-red-700' : 'text-slate-600'}`}>{t.subtitle}</span>
-                </span>
-                <svg aria-hidden="true" focusable="false" className="w-[18px] h-[18px] text-slate-400 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
-              </button>
-            );
-          })}
-        </div>
-      )}
+        )}
+
+        {modul.length > 0 && (
+          <nav aria-label="Modul" className="flex flex-col gap-[8px]">
+            <Judul>MODUL</Judul>
+            <div className="grid grid-cols-2 gap-[8px]">
+              {modul.map(m => <UbinModul key={m.key} m={m} onPilih={m.onPilih} />)}
+              {perluSemua && <UbinModul m={{ key: '__semua', label: 'Semua modul', ikon: IKON_SEMUA }} onPilih={bukaMenuMobile} />}
+            </div>
+          </nav>
+        )}
+
+        {adaAgenda && (
+          <div className="flex flex-col gap-[8px]">
+            <div className="flex items-center justify-between">
+              <Judul>AGENDA HARI INI</Judul>
+              <button type="button" onClick={lihatAgenda} className="min-h-[40px] px-[2px] text-[13px] font-semibold" style={{ color: NAVY }}>Lihat semua</button>
+            </div>
+            <div className="rounded-[12px] bg-white flex flex-col overflow-hidden" style={{ border: `1px solid ${GARIS}` }}>
+              {ringkas && ringkas.daftar.length === 0 && <p className="m-0 px-[14px] py-[14px] text-[13px]" style={{ color: TEKS_REDUP }}>Tidak ada agenda mendesak hari ini.</p>}
+              {ringkas?.daftar.map((t, i) => {
+                const mod = cariMenu(t.menuKey);
+                return (
+                  <button key={t.id} type="button" onClick={() => openMenu(t.menuKey)}
+                    className="flex items-center gap-[12px] px-[14px] py-[12px] text-left active:bg-slate-50"
+                    style={i > 0 ? { borderTop: '1px solid #e6eaf1' } : undefined}>
+                    <span aria-hidden="true" className="w-[8px] h-[8px] rounded-full shrink-0" style={{ background: WARNA_TITIK[t.urgency] }} />
+                    <span className="flex-1 min-w-0 flex flex-col gap-[2px]">
+                      <span className="text-[14px] font-semibold text-slate-900 truncate">{t.title}</span>
+                      <span className="text-[12px] truncate" style={{ color: TEKS_REDUP }}>{[mod?.pendek ?? mod?.label, t.subtitle].filter(Boolean).join(' · ')}</span>
+                    </span>
+                    {t.urgency === 'urgent' && <span className="text-[12px] font-semibold shrink-0" style={{ color: '#b42318' }}>Mendesak</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

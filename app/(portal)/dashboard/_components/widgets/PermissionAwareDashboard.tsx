@@ -113,7 +113,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
     <div ref={akarRef} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'}`}
       style={widgetDasbor.latarRedup ? { background: 'rgba(241,245,249,0.9)' } : undefined}>
       {menuCepat && (
-        <KepalaSuperApp judul={firstName ? `Halo, ${firstName}` : sapaan} menu={menuCepat}
+        <KepalaSuperApp judul={judulSapaan} inisial={(firstName.charAt(0) || 'U').toUpperCase()} menu={menuCepat}
           adaAgenda={!!panel} ringkas={ringkasAgenda} openMenu={openMenu} />
       )}
       <header ref={kepalaRef} className={`dasbor-kepala sticky top-0 z-40 ${superApp && !adaAnalytics ? 'hidden md:block' : ''}`}

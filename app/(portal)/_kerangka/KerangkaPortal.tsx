@@ -8,7 +8,7 @@ import GlobalSearch from '../dashboard/_components/GlobalSearch';
 import PermissionAwareDashboard from '../dashboard/_components/widgets/PermissionAwareDashboard';
 import OnboardingTour from '../dashboard/_components/OnboardingTour';
 import { NavBawahMobile, IKON_AKUN } from '../dashboard/_components/NavBawahMobile';
-import { LABEL_PENDEK, type MenuNav } from '../dashboard/_components/nav-bawah';
+import { LABEL_PENDEK, PINTASAN_REQUEST, bukaAkunMobile, type MenuNav } from '../dashboard/_components/nav-bawah';
 import { AsistenPlatform } from '../dashboard/_components/AsistenPlatform';
 import { LayarMasuk } from './LayarMasuk';
 import { SidebarPortal } from './SidebarPortal';
@@ -104,7 +104,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
             )}
 
             {currentUser && (
-              <button type="button" onClick={() => setShowUserProfile(true)} aria-label={`Profil ${currentUser.full_name ?? ''}`}
+              <button type="button" onClick={bukaAkunMobile} aria-haspopup="dialog" aria-label={`Profil ${currentUser.full_name ?? ''}`}
                 className="md:hidden w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0"
                 style={{ background: 'linear-gradient(135deg, #fde68a, #f59e0b)', color: '#78350f' }}>
                 {currentUser.full_name?.charAt(0)?.toUpperCase() ?? 'U'}
@@ -154,11 +154,15 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
       onPilih: () => handleMenuClick(it, menu.title),
     };
   });
+  const pintasanMobile: MenuNav[] = PINTASAN_REQUEST.filter(p => menuMobile.some(m => m.key === p.key)).map(p => ({
+    key: `__buat-${p.key}`, label: p.label, keterangan: p.keterangan, ikon: MENU_ICONS[p.key],
+    onPilih: () => { setShowSidebar(true); pindahKe(p.url); },
+  }));
   const renderNavBawah = () => (!layarPenuh && currentUser ? (
     <NavBawahMobile
-      aksen={merek.warnaUtama}
       beranda={{ key: '__dashboard', label: 'Dashboard', ikon: IKON_BERANDA, aktif: showSidebar ? berandaTersorot : true, onPilih: bukaDashboard }}
       menu={menuMobile}
+      pintasan={pintasanMobile}
       akun={[
         { key: '__profil', label: 'Profil Saya', ikon: IKON_AKUN.profil, onPilih: () => setShowUserProfile(true) },
         ...(isAdmin ? [{ key: '__admin', label: 'Admin Panel', ikon: IKON_AKUN.admin, badge: pendingUsers,

@@ -3,6 +3,7 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { denganNilai, useDaftarPilihan } from '@/lib/daftar-pilihan';
 import { useEffect, useRef, useState } from 'react';
 import { BrandPicMapping, RoomDetail } from './shared';
+import { PilihanYaTidak } from './InputPilihan';
 
 export function RoomSection({ room, rIdx, onUpdate, onRemove, brandPicMappings, photos, onAddPhotos, onRemovePhoto, toggleArr, boqFile, onSetBoq, isGuest }: {
   room: RoomDetail; rIdx: number;
@@ -27,20 +28,7 @@ export function RoomSection({ room, rIdx, onUpdate, onRemove, brandPicMappings, 
     brandPicMappings.find(m => m.brand_type === type && m.brand_name === brand);
 
   const YN = ({ label, field, value }: { label: string; field: keyof RoomDetail; value: string }) => (
-    <div className="mb-4">
-      <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">{label}</label>
-      <div className="flex flex-wrap gap-2">
-        {['Yes','No'].map(opt => (
-          <button key={opt} type="button" onClick={() => onUpdate({ [field]: opt })}
-            className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${value === opt ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300'}`}>
-            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${value === opt ? 'border-teal-500' : 'border-gray-400'}`}>
-              {value === opt && <div className="w-2 h-2 rounded-full bg-teal-500" />}
-            </div>
-            {opt}
-          </button>
-        ))}
-      </div>
-    </div>
+    <PilihanYaTidak label={label} value={value} onChange={v => onUpdate({ [field]: v })} />
   );
 
   const Chips = ({ label, opts, value, field, multi=true }: { label:string; opts:string[]; value:string[]; field:keyof RoomDetail; multi?:boolean }) => (
@@ -175,7 +163,7 @@ export function RoomSection({ room, rIdx, onUpdate, onRemove, brandPicMappings, 
       </div>
       </div>
 
-      <div className="pt-2 border-t border-gray-100 grid grid-cols-2 gap-3">
+      <div className="pt-2 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
         <div>
           {YN({ label: "Wallplate Input", field: "wallplate_input", value: room.wallplate_input })}
           {room.wallplate_input==='Yes' && <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4">

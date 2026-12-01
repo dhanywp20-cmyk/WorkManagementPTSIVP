@@ -8,6 +8,7 @@ export interface MenuNav {
   aktif?: boolean;
   badge?: number;
    bahaya?: boolean;
+  keterangan?: string;
   onPilih: () => void;
 }
 
@@ -18,6 +19,21 @@ export const MENU_TETAP = 2;
 export const BUKA_MENU_MOBILE = 'pts:buka-menu-mobile';
 
 export const bukaMenuMobile = () => window.dispatchEvent(new Event(BUKA_MENU_MOBILE));
+
+export const PINTASAN_REQUEST = [
+  { key: 'reminder-schedule', label: 'Schedule', keterangan: 'Reminder / jadwal baru', url: '/reminder-schedule?buat=1' },
+  { key: 'ticket-troubleshooting', label: 'Ticket', keterangan: 'Ticket troubleshooting baru', url: '/ticketing?buat=1' },
+  { key: 'request-design-project', label: 'Request Design', keterangan: 'Request design project baru', url: '/form-require-project?buat=1' },
+] as const;
+
+export function sisipTengah<T>(xs: T[], x: T): T[] {
+  const i = Math.floor(xs.length / 2);
+  return [...xs.slice(0, i), x, ...xs.slice(i)];
+}
+
+export const BUKA_AKUN_MOBILE = 'pts:buka-akun-mobile';
+
+export const bukaAkunMobile = () => window.dispatchEvent(new Event(BUKA_AKUN_MOBILE));
 
 export function bagiNav<T extends { key: string }>(menu: T[]): { tetap: T[]; semua: T[] } {
   const semua = urutNav(menu);

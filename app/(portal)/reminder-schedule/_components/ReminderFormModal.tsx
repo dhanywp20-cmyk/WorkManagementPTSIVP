@@ -55,7 +55,7 @@ export function ReminderFormModal({ editingReminder, formData, setFormData, savi
 
   return (
   <ModalPortal>
-    <div role="dialog" aria-modal="true" className="fixed inset-0 flex items-center justify-center z-1100 p-3 sm:p-4" style={LATAR_MODAL}>
+    <div role="dialog" aria-modal="true" className="form-hp fixed inset-0 flex items-center justify-center z-1100 p-3 sm:p-4" style={LATAR_MODAL}>
       <div className={`${KARTU_MODAL} w-full max-w-[1500px] h-full max-h-full flex flex-col overflow-hidden`}>
         <KepalaModal judul={editingReminder ? 'Edit Reminder' : 'Tambah Reminder'} keterangan="Isi detail jadwal & informasi project" onTutup={onClose} />
 
