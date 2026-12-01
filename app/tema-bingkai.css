@@ -394,12 +394,24 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
 /* ── Tema HP "Navy Korporat" (< 768px): kepala & nav bawah navy dengan aksen emas, isi abu muda rata
    selebar layar. Awalan html:not(#tema-hp) menaikkan prioritas di atas aturan gaya Glass/Matte & gelap. ── */
 @media (max-width: 767px) {
-  :root { --hp-navy: #0b1f4a; --hp-emas: #f5b400; --hp-latar: #eef1f6; }
+  :root {
+    --hp-navy: #0b1f4a; --hp-emas: #f5b400; --hp-latar: #eef1f6;
+    --hp-nav-latar: linear-gradient(180deg, rgba(27, 54, 112, .92) 0%, rgba(13, 34, 80, .96) 46%, rgba(6, 18, 46, .985) 100%);
+  }
   html:not(#tema-hp) .kerangka-bingkai { background: var(--hp-latar) !important; }
   html:not(#tema-hp) .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) {
     inset: 0 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; background: var(--hp-latar) !important;
   }
-  html:not(#tema-hp) .kerangka-bingkai .nav-bawah-3d { background: var(--hp-navy) !important; border: 0 !important; box-shadow: none !important; }
+  /* Nav bawah gaya kaca iOS: gradasi navy terang -> pekat, buram di belakang, garis kilau tipis di tepi atas */
+  html:not(#tema-hp) .kerangka-bingkai .nav-bawah-3d {
+    background: var(--hp-nav-latar) !important; border: 0 !important; overflow: visible !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important; backdrop-filter: blur(24px) saturate(180%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 -10px 28px -14px rgba(2, 8, 23, .55) !important;
+  }
+  html:not(#tema-hp) .kerangka-bingkai .nav-bawah-3d .tombol-pintasan {
+    background: linear-gradient(150deg, #ffe08a 0%, #f8c22a 38%, #f5b400 62%, #d69500 100%);
+    box-shadow: 0 0 0 4px #16306a, 0 10px 22px -8px rgba(245, 180, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 4px rgba(120, 70, 0, .25);
+  }
 
   html:not(#tema-hp) .kerangka-bingkai .kepala-3d { background: var(--hp-navy) !important; border: 0 !important; box-shadow: none !important; }
   html:not(#tema-hp) .kerangka-bingkai .kepala-3d .kepala-merek h1 { color: #fff !important; }

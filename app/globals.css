@@ -656,6 +656,7 @@
 
 .nav-bawah-3d { box-shadow: none !important; }
 .nav-bawah-3d button[aria-current="page"] > .pil-nav { animation: pilMuncul .22s ease-out; }
+.tombol-pintasan { background: linear-gradient(150deg, #ffe08a, #f5b400 60%, #d69500); box-shadow: 0 0 0 4px #16306a, 0 10px 22px -8px rgba(245, 180, 0, .65); }
 @keyframes pilMuncul { from { transform: scaleX(.6); opacity: .4; } }
 
 .angka-timbul { text-shadow: 0 1px 0 var(--gs-ffffff, #fff), 0 2px 0 rgba(15, 23, 42, .07), 0 6px 10px rgba(15, 23, 42, .12); }
