@@ -1,0 +1,122 @@
+/* ── Tema Dark — mode gelap sungguhan dengan nuansa navy yang sangat tipis ─────────────────────────────
+   Aktif bila <html> berkelas .gelap tanpa .gaya-matte. Kelas .gelap dipasang components/shared/Tema.tsx hanya
+   saat mode Dark dipilih DAN pengguna sudah masuk (layar masuk, kelas/kuis online & halaman bagikan tetap
+   terang). Matte (tema-aksen-biru.css) tidak berubah.
+   Palet: abu gelap netral bersuhu dingin (bukan biru, bukan hitam pekat) — kanvas #0d1117, permukaan naik
+   bertahap per lapis, garis 1px, teks tiga tingkat. Aksen = Warna Tema dari Admin, dicerahkan untuk latar gelap.
+   Berkas ini hanya mengganti TOKEN warna dari lapisan gelap lama (tema-gelap*, tema-bingkai .gelap); bentuk,
+   tata letak & animasi tetap. Dimuat paling akhir; selektor :not(.gaya-matte):has(...) supaya menang. */
+
+html.gelap:not(.gaya-matte),
+html.gelap:not(.gaya-matte):has(.kerangka-bingkai) {
+  color-scheme: dark;
+
+  /* Permukaan (dari dalam ke luar): kanvas → panel → kartu → isian. */
+  --wm-hal: #0d1117;
+  --wm-kartu: #151b23;
+  --wm-kartu-2: #19202a;
+  --wm-isi: #1e2530;
+  --wm-garis: #262d38;
+  --wm-garis-kuat: #343c49;
+  --wm-tinta: #e6edf3;
+  --wm-tinta-2: #9ea7b3;
+  --wm-tinta-3: #7d8590;
+  --wm-aksen: color-mix(in srgb, var(--merek-tema, #2563eb) 70%, #fff);
+  --wm-aksen-2: color-mix(in srgb, var(--merek-tema, #2563eb) 88%, #fff);
+  --wm-aksen-rgb: 102, 145, 241;
+  --wm-aksen-lembut: rgba(102, 145, 241, .14);
+  --wm-kilau: rgba(255, 255, 255, .04);
+  --wm-kaca: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
+  --wm-latar: radial-gradient(1100px 520px at 0% -10%, rgba(56, 108, 200, .06), transparent 60%), #0d1117;
+
+  --halaman: var(--wm-hal);
+  --permukaan: var(--wm-kartu);
+  --permukaan-redam: var(--wm-kartu-2);
+  --garis: var(--wm-garis);
+  --garis-kuat: var(--wm-garis-kuat);
+  --tinta: var(--wm-tinta);
+  --tinta-2: var(--wm-tinta-2);
+  --tinta-3: var(--wm-tinta-3);
+  --merek-utama-tembus: rgba(102, 145, 241, .12);
+
+  /* Bingkai portal (tema-bingkai.css) */
+  --kc-tinta: var(--wm-tinta);
+  --kc-tinta-2: var(--wm-tinta-2);
+  --kc-tinta-3: var(--wm-tinta-3);
+  --kc-menu: #c9d1d9;
+  --kc-ikon: #9ea7b3;
+  --kc-aksen: var(--wm-aksen);
+  --kc-aksen-2: color-mix(in srgb, var(--wm-aksen) 80%, #fff);
+  --kc-aksen-terang: color-mix(in srgb, var(--wm-aksen) 80%, #fff);
+  --kc-aksen-lembut: color-mix(in srgb, var(--wm-aksen) 15%, #151b23);
+  --kc-aksen-tepi: color-mix(in srgb, var(--wm-aksen) 34%, #151b23);
+  --kc-aksen-bayang: transparent;
+  --kc-arang: #05070a;
+  --kc-tombol: var(--wm-aksen);
+  --kc-permukaan: #10151c;
+  --kc-permukaan-2: #151b23;
+  --kc-isi: #1b2129;
+  --kc-isi-2: #212833;
+  --kc-garis: var(--wm-garis);
+  --kc-garis-kuat: var(--wm-garis-kuat);
+  --kc-panel: #0d1117;
+  --kc-panel-tepi: #222934;
+  --kc-bayang: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 28px -16px rgba(0, 0, 0, .7);
+  --kc-bayang-naik: 0 2px 4px rgba(0, 0, 0, .45), 0 22px 40px -20px rgba(0, 0, 0, .8);
+  --kc-latar: radial-gradient(1200px 620px at 0% 0%, rgba(56, 108, 200, .07), transparent 60%),
+    linear-gradient(180deg, #0b0f14 0%, #080b0f 100%);
+  --kc-arsir-a: #7d8590;
+  --kc-arsir-b: #3a424f;
+  --kc-kaki-teks: var(--wm-tinta-3);
+  --kc-kaki-bayang: none;
+  --aksen-ubin: var(--wm-aksen);
+
+  /* Skala abu Tailwind dibalik untuk latar gelap: netral dingin, kroma sangat rendah (bukan biru). */
+  --color-slate-50: oklch(22.5% 0.012 255);
+  --color-slate-100: oklch(21% 0.012 255);
+  --color-slate-200: oklch(29% 0.013 255);
+  --color-slate-300: oklch(36% 0.013 255);
+  --color-slate-400: oklch(57% 0.012 255);
+  --color-slate-500: oklch(66% 0.012 255);
+  --color-slate-600: oklch(74% 0.01 255);
+  --color-slate-700: oklch(83% 0.008 255);
+  --color-slate-800: oklch(90% 0.006 255);
+  --color-slate-900: oklch(95% 0.004 255);
+  --color-slate-950: oklch(98% 0.002 255);
+  --color-gray-50: oklch(22.5% 0.012 255);
+  --color-gray-100: oklch(21% 0.012 255);
+  --color-gray-200: oklch(29% 0.013 255);
+  --color-gray-300: oklch(36% 0.013 255);
+  --color-gray-400: oklch(57% 0.012 255);
+  --color-gray-500: oklch(66% 0.012 255);
+  --color-gray-600: oklch(74% 0.01 255);
+  --color-gray-700: oklch(83% 0.008 255);
+  --color-gray-800: oklch(90% 0.006 255);
+  --color-gray-900: oklch(95% 0.004 255);
+  --color-gray-950: oklch(98% 0.002 255);
+}
+
+/* Latar bingkai: selalu kanvas gelap (foto latar lama tidak dipakai di mode Dark). */
+html.gelap:not(.gaya-matte) .kerangka-bingkai[style*="url("],
+html.gelap:not(.gaya-matte) .kerangka-bingkai:not([style*="url("]) {
+  background: var(--kc-latar) !important; background-color: #080b0f !important; background-blend-mode: normal;
+}
+/* Halaman tiap menu melukis latarnya dari --latar-halaman (bisa foto): di Dark, biarkan panel yang tampil. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai { --latar-halaman: transparent; }
+html.gelap:not(.gaya-matte) body { background: var(--wm-latar); background-attachment: fixed; }
+
+/* Baris belang tabel (table-zebra, warna biru muda di mode terang): di Dark cukup langkah tone tipis. */
+@layer base {
+  html.gelap .table-zebra tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, .025); }
+}
+
+/* Tombol utama: teks putih butuh latar pekat, jadi memakai Warna Tema asli (bukan aksen yang dicerahkan). */
+html.gelap:not(.gaya-matte) .tombol-utama {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--merek-tema, #2563eb) 86%, #fff) 0%, var(--merek-tema, #2563eb) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .5);
+}
+html.gelap:not(.gaya-matte) .bb-tab-geser { box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+html.gelap:not(.gaya-matte) ::selection { background: rgba(102, 145, 241, .35); color: #fff; }
+
+/* Kartu sorotan Dashboard ("Tiket selesai") & bilah datanya: aksen tema, bukan merah. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--wm-aksen); }

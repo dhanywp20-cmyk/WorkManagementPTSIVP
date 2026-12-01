@@ -54,7 +54,7 @@ export function NavBawahMobile({ beranda, menu, akun, aksen = '#b45309' }: {
 
   const { tetap, semua } = bagiNav(menu);
   const lain = semua.filter(m => !tetap.includes(m));
-  const tema: MenuNav = { key: '__tema', label: matte ? 'Tampilan Matte - ketuk untuk Glass' : 'Tampilan Glass - ketuk untuk Matte', pendek: matte ? 'Matte' : 'Glass', ikon: IkonGaya({ matte }), onPilih: tukarGaya };
+  const tema: MenuNav = { key: '__tema', label: matte ? 'Tampilan Matte - ketuk untuk Dark' : 'Tampilan Dark - ketuk untuk Matte', pendek: matte ? 'Matte' : 'Dark', ikon: IkonGaya({ matte }), onPilih: tukarGaya };
   const iKeluar = akun.findIndex(a => a.key === '__keluar');
   const isiAkun = iKeluar < 0 ? [...akun, tema] : [...akun.slice(0, iKeluar), tema, ...akun.slice(iKeluar)];
   const pilih = (m: MenuNav) => { setLembar(null); m.onPilih(); };

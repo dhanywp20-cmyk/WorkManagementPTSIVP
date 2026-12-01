@@ -16,28 +16,6 @@ function KartuMini({ aksen, lebar }: { aksen: string; lebar: string }) {
   );
 }
 
-export function PratinjauGlass({ form }: { form: Merek }) {
-  const aksen = hexAman(form.warnaKartuGlass, MEREK_BAWAAN.warnaKartuGlass);
-  const tema = hexAman(form.warnaTema, MEREK_BAWAAN.warnaTema);
-  const bergambar = form.latarDasbor === 'gambar' && form.gambarLatarDasbor;
-  return (
-    <div aria-hidden="true" className="rounded-xl overflow-hidden border border-slate-200 h-32 p-2 flex flex-col gap-1.5 bg-cover bg-center"
-      style={bergambar ? { backgroundImage: `url(${form.gambarLatarDasbor})` } : { background: 'linear-gradient(180deg, #efeae3, #e8e1d8)' }}>
-      <div className="h-3 rounded-md bg-white/95" />
-      <div className="flex-1 flex gap-1.5 min-h-0">
-        <div className="w-10 rounded-lg bg-white/95 p-1 space-y-1">
-          <div className="h-1.5 rounded-full" style={{ background: tema }} />
-          <div className="h-1.5 rounded-full bg-slate-200" />
-          <div className="h-1.5 rounded-full bg-slate-200" />
-        </div>
-        <div className="flex-1 rounded-lg p-1.5 flex gap-1.5 flex-wrap content-start" style={{ background: 'rgba(248,246,242,.72)' }}>
-          <KartuMini aksen={aksen} lebar="31%" /><KartuMini aksen={aksen} lebar="31%" /><KartuMini aksen={aksen} lebar="31%" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function PratinjauMatte({ form }: { form: Merek }) {
   const aksen = hexAman(form.warnaMatte, MEREK_BAWAAN.warnaMatte);
   const dasar = hexAman(form.warnaBingkaiMatte, MEREK_BAWAAN.warnaBingkaiMatte);

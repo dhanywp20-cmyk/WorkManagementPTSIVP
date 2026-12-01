@@ -55,7 +55,7 @@ export function PanelNotifBagian({ bagian, onTutup, onItemClick }: {
               <section key={b.kunci} className="border-b border-slate-100 last:border-0">
                 <button type="button" onClick={() => setBuka(terbuka ? null : b.kunci)} aria-expanded={terbuka}
                   className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 min-h-[52px]">
-                  <Icon className="w-4 h-4 shrink-0" style={{ color: b.color }} />
+                  <Icon className="ikon-bagian w-4 h-4 shrink-0" style={{ '--warna': b.color } as React.CSSProperties} />
                   <span className="flex-1 text-sm font-semibold text-slate-800">{b.label}</span>
                   {b.items.length > 0
                     ? <span className="notif-hitung notif-hitung-ada" style={{ '--warna': b.color } as React.CSSProperties}>{b.items.length > 99 ? '99+' : b.items.length}</span>

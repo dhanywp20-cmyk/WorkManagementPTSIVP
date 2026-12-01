@@ -5,7 +5,7 @@ import './tema-gelap-kontras.css';
 import './tema-bingkai.css';
 import './tema-aksen-biru.css';
 import './tema-glass-merah.css';
-import './tema-navy.css';
+import './tema-dark.css';
 import type { Metadata, Viewport } from 'next';
 import { PwaBootstrap, PembaruanAndroid, PantauVersiWeb, PenjagaGalatTulis, PenjagaDialog, PelaporGalat } from '@/components/shared';
 import { PenyelarasTema, SKRIP_TEMA_AWAL } from '@/components/shared/Tema';

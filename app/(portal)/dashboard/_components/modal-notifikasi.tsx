@@ -6,7 +6,6 @@ import { markAllNotifsRead } from '@/lib/notifications';
 import { aktifkanPushNotif, matikanPushNotif, pushDidukung, statusIzinNotif, sudahBerlanggananPush } from '@/lib/notifikasi/push-client';
 import { supabase } from '@/lib/supabase';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { NotifBell } from './modal-notifikasi-lonceng';
 import { BagianNotif, PanelNotifBagian } from './modal-notifikasi-panel';
 import { IconBell, IconBriefcase, IconCalendar, IconSpeaker, IconStar, IconTicket } from './notif-icons';
 import { NotificationItem, User } from './shared';
@@ -188,19 +187,15 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
   return (
     <>
     {panelBuka && <PanelNotifBagian bagian={bagianNotif} onTutup={() => setPanelBuka(false)} onItemClick={handleClick} />}
-    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl"
-      style={{ background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(12px)', border: '1px solid rgba(0,0,0,0.09)', boxShadow: '0 1px 8px rgba(0,0,0,0.07)' }}>
+    <div className="flex items-center gap-0.5">
       <button type="button" onClick={() => setPanelBuka(true)}
-        aria-label={`Notifikasi: ${totalCount} - lihat rincian per bagian`} title="Lihat rincian notifikasi"
-        className="relative flex items-center justify-center w-[32px] h-[32px] rounded-lg shrink-0 mr-1 text-slate-600 hover:bg-slate-900/5 active:bg-slate-900/10 transition-colors">
+        aria-label={`Notifikasi: ${totalCount} - lihat rincian per bagian`} title="Notifikasi"
+        className="ikon-kepala relative">
         <svg aria-hidden="true" focusable="false" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
         {totalCount > 0 && (
-          <span aria-hidden="true" className="absolute top-[-4px] right-[-4px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-red-600 text-white text-[10px] font-semibold leading-none flex items-center justify-center tabular-nums"
-            style={{ boxShadow: '0 0 0 2px var(--kc-permukaan, #fff)' }}>
-            {totalCount > 99 ? '99+' : totalCount}
-          </span>
+          <span aria-hidden="true" className="ikon-kepala-hitung">{totalCount > 99 ? '99+' : totalCount}</span>
         )}
       </button>
       <div className="relative">
@@ -213,11 +208,11 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
               ? `Notifikasi (suara & HP): ${soundMuted ? 'MATI' : 'AKTIF'} - klik untuk ${soundMuted ? 'aktifkan' : 'matikan'}`
               : `Alarm suara: ${soundMuted ? 'MATI' : 'AKTIF'} - klik untuk ${soundMuted ? 'aktifkan' : 'matikan'}`
           }
-          className="notif-suara shrink-0 disabled:opacity-50" data-mati={soundMuted ? '' : undefined}>
+          className="ikon-kepala disabled:opacity-50" data-mati={soundMuted ? '' : undefined}>
           {pushProses ? (
-            <div className="w-3.5 h-3.5 rounded-full border-2 border-slate-300 border-t-slate-600 animate-spin" aria-hidden="true" />
+            <div className="w-3.5 h-3.5 rounded-full border-2 border-current/30 border-t-current animate-spin" aria-hidden="true" />
           ) : (
-            <IconSpeaker muted={soundMuted} className="w-4 h-4" />
+            <IconSpeaker muted={soundMuted} className="w-[18px] h-[18px]" />
           )}
         </button>
         {pushGalat && (
@@ -227,25 +222,8 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
           </div>
         )}
       </div>
-      <div className="hidden lg:block w-px h-5 shrink-0" style={{ background: 'rgba(0,0,0,0.09)' }} />
-      <div className="hidden lg:flex items-center gap-1">
-        {bolehTiket && (
-          <NotifBell icon={IconTicket} label="Ticket" count={ticketNotifs.length} color="#be123c" bgColor="rgba(254,205,211,0.6)" borderColor="#fda4af" dotColor="#e11d48" items={ticketNotifs} onItemClick={handleClick} />
-        )}
-        {bolehRequire && (
-          <NotifBell icon={IconBriefcase} label="Require" count={requireNotifs.length} color="#7e22ce" bgColor="rgba(233,213,255,0.6)" borderColor="#c4b5fd" dotColor="#9333ea" items={requireNotifs} onItemClick={handleClick} />
-        )}
-        {bolehJadwal && (
-          <NotifBell icon={IconCalendar} label="Reminder" count={reminderNotifs.length} color="#0e7490" bgColor="rgba(207,250,254,0.6)" borderColor="#67e8f9" dotColor="#0891b2" items={reminderNotifs} onItemClick={handleClick} />
-        )}
-        {bolehReview && (
-          <NotifBell icon={IconStar} label="Review" count={reviewNotifs.length} color="#b45309" bgColor="rgba(254,243,199,0.6)" borderColor="#fcd34d" dotColor="#d97706" items={reviewNotifs} onItemClick={handleClick} />
-        )}
-        <NotifBell icon={IconBell} label="Notifikasi" count={personalNotifs.length} color="#4338ca" bgColor="rgba(224,231,255,0.6)" borderColor="#a5b4fc" dotColor="#4f46e5" items={personalNotifs} onItemClick={handleClick} onMarkAllRead={handleMarkAllPersonalRead} />
-      </div>
     </div>
     </>
   );
 }
-export * from './modal-notifikasi-lonceng';
 export * from './modal-notifikasi-panel';

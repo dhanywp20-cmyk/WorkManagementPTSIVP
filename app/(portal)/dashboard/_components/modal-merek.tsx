@@ -5,7 +5,7 @@ import {
   Merek, MEREK_BAWAAN, merek as merekSekarang, muatMerek, simpanMerek,
   unggahBerkasMerek, angkaTembus, gradasiPanelLogin, type JenisBerkasMerek,
 } from '@/lib/merek/inti';
-import { PratinjauGlass, PratinjauMatte } from './merek-pratinjau';
+import { PratinjauMatte } from './merek-pratinjau';
 import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function MerekSettingInline() {
@@ -112,27 +112,32 @@ export function MerekSettingInline() {
       </section>
 
       <section className="rounded-2xl border border-slate-200 overflow-hidden">
-        <Kepala judul="Tampilan Glass & Matte" catatan="Dua gaya dashboard dengan pengaturan masing-masing. HP selalu Matte; di desktop pengguna bisa pindah lewat tombol Glass / Matte di sidebar." />
+        <Kepala judul="Tampilan Dark & Matte" catatan="Dua gaya dashboard. HP bawaan Matte; pengguna bisa pindah lewat tombol Dark / Matte di sidebar (desktop) atau nav bawah (HP)." />
 
         <div className="p-4 space-y-4">
           <Pilihan label="Tampilan bawaan desktop" nilai={form.gayaBawaan === 'matte' ? 'matte' : 'glass'} onChange={v => ubah('gayaBawaan', v)}
-            opsi={[['glass', 'Glass'], ['matte', 'Matte']]}
+            opsi={[['glass', 'Dark'], ['matte', 'Matte']]}
             keterangan="Dipakai pengguna desktop yang belum pernah memilih sendiri. Pilihan pengguna di sidebar tetap diutamakan." />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-slate-200 p-3.5 space-y-4">
+            <div className="rounded-xl border border-slate-200 p-3.5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="text-sm font-bold text-slate-800">Glass</h4>
-                <span className="text-[11px] font-semibold text-slate-500">bingkai terang · panel transparan</span>
+                <h4 className="text-sm font-bold text-slate-800">Dark</h4>
+                <span className="text-[11px] font-semibold text-slate-500">mode gelap · aksen Warna Tema</span>
               </div>
-              <PratinjauGlass form={form} />
-              <Warna label="Warna aksen kartu (garis & tint tipis)" nilai={form.warnaKartuGlass} onChange={v => ubah('warnaKartuGlass', v)} />
-              <Pilihan label="Latar Glass" nilai={form.latarDasbor || 'netral'} onChange={v => ubah('latarDasbor', v)}
-                opsi={[['netral', 'Netral (disarankan)'], ['gambar', 'Gambar di bawah']]}
-                keterangan="Latar netral membuat angka & grafik lebih mudah dibaca. Halaman login tetap memakai fotonya sendiri." />
-              <Unggah label="Gambar latar Glass" jenis="latarDasbor" nilai={form.gambarLatarDasbor} sedang={mengunggah === 'latarDasbor'}
-                keterangan="Foto latar dashboard gaya Glass (boleh beda dari foto Halaman Login). Maks 8MB, dikecilkan otomatis ke 2400px."
-                onBerkas={f => terimaBerkas(f, 'latarDasbor')} onHapus={() => ubah('gambarLatarDasbor', MEREK_BAWAAN.gambarLatarDasbor)} />
+              <div className="h-24 rounded-lg border border-slate-200 overflow-hidden flex" aria-hidden="true" style={{ background: '#0d1117' }}>
+                <div className="w-1/4 m-1.5 mr-0 rounded-md" style={{ background: '#11161d', border: '1px solid #262d38' }} />
+                <div className="flex-1 m-1.5 rounded-md p-2 flex flex-col gap-1.5" style={{ background: '#0f141b', border: '1px solid #262d38' }}>
+                  <div className="h-2 w-1/3 rounded-sm" style={{ background: '#2a313c' }} />
+                  <div className="flex-1 rounded-md" style={{ background: '#161b22', border: '1px solid #262d38' }}>
+                    <div className="h-1.5 w-1/2 m-2 rounded-sm" style={{ background: form.warnaTema || '#2563eb' }} />
+                  </div>
+                </div>
+              </div>
+              <p className="text-[12px] text-slate-500 leading-relaxed">
+                Palet gelap tetap supaya teks & grafik selalu terbaca; tidak memakai gambar latar. Warna aksen mengikuti
+                Warna Tema di atas. Aktif setelah pengguna masuk; halaman login tetap terang.
+              </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 p-3.5 space-y-4">
@@ -147,10 +152,10 @@ export function MerekSettingInline() {
               </div>
               <Pilihan label="Latar Matte" nilai={form.latarMatte === 'gambar' ? 'gambar' : 'gradasi'} onChange={v => ubah('latarMatte', v)}
                 opsi={[['gradasi', 'Gradasi warna bingkai (disarankan)'], ['gambar', 'Gambar di bawah']]}
-                keterangan="Terpisah dari latar Glass. Bila memakai gambar, foto ditutup lapisan warna bingkai supaya menu & teks putih tetap terbaca." />
+                keterangan="Bila memakai gambar, foto ditutup lapisan warna bingkai supaya menu & teks putih tetap terbaca." />
               <Unggah label="Gambar latar Matte" jenis="latarMatte" nilai={form.gambarLatarMatte} sedang={mengunggah === 'latarMatte'}
                 labelHapus="Hapus gambar"
-                keterangan="Foto latar bingkai gaya Matte, terpisah dari gambar latar Glass. Setelah diunggah, Latar Matte otomatis pindah ke 'Gambar di bawah'. Maks 8MB, dikecilkan otomatis ke 2400px."
+                keterangan="Foto latar bingkai gaya Matte. Setelah diunggah, Latar Matte otomatis pindah ke 'Gambar di bawah'. Maks 8MB, dikecilkan otomatis ke 2400px."
                 onBerkas={f => terimaBerkas(f, 'latarMatte')}
                 onHapus={() => { ubah('gambarLatarMatte', MEREK_BAWAAN.gambarLatarMatte); ubah('latarMatte', 'gradasi'); }} />
             </div>

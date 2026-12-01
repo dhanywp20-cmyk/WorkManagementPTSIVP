@@ -10,7 +10,8 @@ const LEBAR_HP = '(max-width: 767px)';
 
 export const WARNA_BILAH = { matte: '#0f2559', glass: '#0b1430' } as const;
 
-/* Glass = mode gelap navy (tema-navy.css). Hanya di portal setelah masuk: layar masuk, kelas/kuis online,
+/* Mode Dark (nilai tersimpan tetap 'glass' supaya pilihan lama pengguna terbawa) = tema-dark.css. Hanya di
+   portal setelah masuk: layar masuk, kelas/kuis online,
    dan halaman bagikan tetap terang. Sesi portal tersimpan di sessionStorage 'ivp_user' (lib/auth/sesi.ts). */
 const KUNCI_SESI = 'ivp_user';
 const POLA_JALUR_TERANG = '^/(kelas|checklist|project-progress/share)';
@@ -59,7 +60,7 @@ function selaraskan() {
   else { setelBilah(matte); selaraskanGelap(matte); }
 }
 
-/** Dipanggil saat sesi dibuat/dihapus supaya mode gelap navy (Glass) ikut menyala/padam. */
+/** Dipanggil saat sesi dibuat/dihapus supaya mode Dark ikut menyala/padam. */
 export const EVENT_SESI = 'wm-sesi';
 
 export function kembaliTerang() {
@@ -108,9 +109,8 @@ export function IkonGaya({ matte, className = 'w-4 h-4' }: { matte: boolean; cla
       <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
     </svg>
   ) : (
-    <svg aria-hidden="true" focusable="false" className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <rect x="3.5" y="5" width="17" height="14" rx="3.5" strokeWidth={2} />
-      <path strokeLinecap="round" strokeWidth={2} d="M8 15l5-6M12 15.5l3-3.5" />
+    <svg aria-hidden="true" focusable="false" className={className} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
     </svg>
   );
 }
