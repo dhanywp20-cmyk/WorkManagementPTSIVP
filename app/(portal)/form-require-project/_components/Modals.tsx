@@ -78,7 +78,7 @@ export function NewFormModal({
 
   return (
   <ModalPortal>
-    <div role="dialog" aria-modal="true" className="fixed inset-0 flex items-center justify-center z-1100 p-4" style={LATAR_MODAL}>
+    <div role="dialog" aria-modal="true" className="form-hp fixed inset-0 flex items-center justify-center z-1100 p-4" style={LATAR_MODAL}>
       <div className={`${KARTU_MODAL} w-full max-w-[1500px] h-full max-h-full flex flex-col overflow-hidden`}>
         <KepalaModal judul="Form Equipment Request — IVP & MVI" keterangan={<>Requester: <span className="font-bold">{currentUser.full_name}</span></>} onTutup={onClose} />
 

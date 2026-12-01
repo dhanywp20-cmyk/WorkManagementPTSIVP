@@ -409,8 +409,8 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 -10px 28px -14px rgba(2, 8, 23, .55) !important;
   }
   html:not(#tema-hp) .kerangka-bingkai .nav-bawah-3d .tombol-pintasan {
-    background: linear-gradient(150deg, #ffe08a 0%, #f8c22a 38%, #f5b400 62%, #d69500 100%);
-    box-shadow: 0 0 0 4px #16306a, 0 10px 22px -8px rgba(245, 180, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 4px rgba(120, 70, 0, .25);
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fa 55%, #dfe5ee 100%);
+    box-shadow: 0 0 0 3px #16306a, 0 6px 14px -6px rgba(2, 8, 23, .6), inset 0 1px 0 #fff, inset 0 -1px 2px rgba(15, 23, 42, .12);
   }
 
   html:not(#tema-hp) .kerangka-bingkai .kepala-3d { background: var(--hp-navy) !important; border: 0 !important; box-shadow: none !important; }

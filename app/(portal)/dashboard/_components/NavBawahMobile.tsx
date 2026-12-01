@@ -63,10 +63,10 @@ function TombolPintasan({ buka, onPilih }: { buka: boolean; onPilih: () => void 
     <button type="button" onClick={onPilih} aria-label="Pintasan Request" aria-haspopup="dialog" aria-expanded={buka}
       className="relative flex flex-col items-center justify-end pb-[9px] min-w-0 select-none [-webkit-tap-highlight-color:transparent]"
       style={{ color: buka ? '#ffffff' : NAV_REDUP }}>
-      <span aria-hidden="true" className="tombol-pintasan absolute left-1/2 top-[-20px] w-[56px] h-[56px] -translate-x-1/2 rounded-full flex items-center justify-center transition-transform duration-200 active:scale-95"
+      <span aria-hidden="true" className="tombol-pintasan absolute left-1/2 top-[-10px] w-[44px] h-[44px] -translate-x-1/2 rounded-full flex items-center justify-center transition-transform duration-200 active:scale-95"
         style={{ color: NAVY }}>
-        <svg className="transition-transform duration-200" style={{ width: 26, height: 26, transform: buka ? 'rotate(45deg)' : undefined }}
-          fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" viewBox="0 0 24 24">
+        <svg className="transition-transform duration-200" style={{ width: 20, height: 20, transform: buka ? 'rotate(45deg)' : undefined }}
+          fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" viewBox="0 0 24 24">
           <path d="M12 5v14M5 12h14" />
         </svg>
       </span>

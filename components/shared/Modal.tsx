@@ -129,7 +129,7 @@ export function Modal({
   return (
     <ModalPortal>
       <div
-        className="fixed inset-0 flex items-center justify-center p-4"
+        className={`${ukuran === 'penuh' ? 'form-hp ' : ''}fixed inset-0 flex items-center justify-center p-4`}
         style={{ zIndex: LAPISAN[lapisan], background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }}
         onClick={tutupDiLuar ? onTutup : undefined}
       >

@@ -5,6 +5,7 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { User, RoomDetail, BrandPicMapping } from '../shared';
 import { RoomSection, type InitialFormType } from '../Modals';
 import { BagianPerangkatRuangan } from './BagianPerangkatRuangan';
+import { PilihanYaTidak } from '../InputPilihan';
 
 export interface FormRuanganUtamaProps {
   activeRoomIdx: number;
@@ -181,16 +182,7 @@ export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqR
 
         <div className="mb-4 pt-2 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
         <div>
-          <div className="mb-4">
-            <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Camera Conference</label>
-            <div className="flex flex-wrap gap-2">
-              {['Yes','No'].map(opt => <button key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, camera_conference: opt }))}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${form.camera_conference === opt ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300'}`}>
-                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${form.camera_conference === opt ? 'border-teal-500' : 'border-gray-400'}`}>{form.camera_conference === opt && <div className="w-2 h-2 rounded-full bg-teal-500" />}</div>
-                {opt}
-              </button>)}
-            </div>
-          </div>
+          <PilihanYaTidak label="Camera Conference" value={form.camera_conference} onChange={v => setForm(prev => ({ ...prev, camera_conference: v }))} />
           {form.camera_conference === 'Yes' && <div className="ml-4 mb-4 space-y-3 border-l-2 border-teal-200 pl-4">
             <div><label htmlFor="f-form-require-project-components-modals-26" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Camera</label><input id="f-form-require-project-components-modals-26" value={form.camera_jumlah} onChange={e => setForm(prev => ({ ...prev, camera_jumlah: e.target.value }))} placeholder="e.g. 2 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
             <div className="mb-4">
@@ -210,16 +202,7 @@ export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqR
         </div>
 
         <div>
-          <div className="mb-4">
-            <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Audio System</label>
-            <div className="flex flex-wrap gap-2">
-              {['Yes','No'].map(opt => <button key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, audio_system: opt }))}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${form.audio_system === opt ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300'}`}>
-                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${form.audio_system === opt ? 'border-teal-500' : 'border-gray-400'}`}>{form.audio_system === opt && <div className="w-2 h-2 rounded-full bg-teal-500" />}</div>
-                {opt}
-              </button>)}
-            </div>
-          </div>
+          <PilihanYaTidak label="Audio System" value={form.audio_system} onChange={v => setForm(prev => ({ ...prev, audio_system: v }))} />
           {form.audio_system === 'Yes' && <div className="ml-4 mb-4 space-y-3 border-l-2 border-teal-200 pl-4">
             <div><label htmlFor="f-form-require-project-components-modals-27" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Mixer / DSP</label><input id="f-form-require-project-components-modals-27" value={form.audio_mixer} onChange={e => setForm(prev => ({ ...prev, audio_mixer: e.target.value }))} placeholder="e.g. Yamaha QL1, QSC, etc." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
             <div className="mb-4">
@@ -239,31 +222,13 @@ export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqR
         </div>
         </div>
 
-        <div className="mb-4 pt-2 border-t border-gray-100 grid grid-cols-2 gap-3">
+        <div className="mb-4 pt-2 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
           <div>
-            <div className="mb-4">
-              <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Wallplate Input</label>
-              <div className="flex flex-wrap gap-2">
-                {['Yes','No'].map(opt => <button key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, wallplate_input: opt }))}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${form.wallplate_input === opt ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300'}`}>
-                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${form.wallplate_input === opt ? 'border-teal-500' : 'border-gray-400'}`}>{form.wallplate_input === opt && <div className="w-2 h-2 rounded-full bg-teal-500" />}</div>
-                  {opt}
-                </button>)}
-              </div>
-            </div>
+            <PilihanYaTidak label="Wallplate Input" value={form.wallplate_input} onChange={v => setForm(prev => ({ ...prev, wallplate_input: v }))} />
             {form.wallplate_input === 'Yes' && <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4"><label htmlFor="f-form-require-project-components-modals-28" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Wallplate</label><input id="f-form-require-project-components-modals-28" value={form.wallplate_jumlah} onChange={e => setForm(prev => ({ ...prev, wallplate_jumlah: e.target.value }))} placeholder="e.g. 3 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>}
           </div>
           <div>
-            <div className="mb-4">
-              <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Tabletop Input</label>
-              <div className="flex flex-wrap gap-2">
-                {['Yes','No'].map(opt => <button key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, tabletop_input: opt }))}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${form.tabletop_input === opt ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300'}`}>
-                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${form.tabletop_input === opt ? 'border-teal-500' : 'border-gray-400'}`}>{form.tabletop_input === opt && <div className="w-2 h-2 rounded-full bg-teal-500" />}</div>
-                  {opt}
-                </button>)}
-              </div>
-            </div>
+            <PilihanYaTidak label="Tabletop Input" value={form.tabletop_input} onChange={v => setForm(prev => ({ ...prev, tabletop_input: v }))} />
             {form.tabletop_input === 'Yes' && <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4"><label htmlFor="f-form-require-project-components-modals-29" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Tabletop</label><input id="f-form-require-project-components-modals-29" value={form.tabletop_jumlah} onChange={e => setForm(prev => ({ ...prev, tabletop_jumlah: e.target.value }))} placeholder="e.g. 2 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>}
           </div>
         </div>

@@ -35,7 +35,7 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
     <>
       {editFormModal && selectedRequest && (
       <ModalPortal>
-        <div role="dialog" aria-modal="true" className="fixed inset-0 flex items-center justify-center p-4" style={{ ...LATAR_MODAL, zIndex: Z.overlayTop }}>
+        <div role="dialog" aria-modal="true" className="form-hp fixed inset-0 flex items-center justify-center p-4" style={{ ...LATAR_MODAL, zIndex: Z.overlayTop }}>
           <div className={`${KARTU_MODAL} w-full max-w-2xl max-h-full flex flex-col overflow-hidden`}>
             <KepalaModal judul="Edit Kebutuhan Project" keterangan={selectedRequest.project_name} onTutup={() => setEditFormModal(false)} />
             <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-gray-50">

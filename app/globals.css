@@ -656,7 +656,24 @@
 
 .nav-bawah-3d { box-shadow: none !important; }
 .nav-bawah-3d button[aria-current="page"] > .pil-nav { animation: pilMuncul .22s ease-out; }
-.tombol-pintasan { background: linear-gradient(150deg, #ffe08a, #f5b400 60%, #d69500); box-shadow: 0 0 0 4px #16306a, 0 10px 22px -8px rgba(245, 180, 0, .65); }
+/* Form besar (Request Design, Ticket, Schedule, dll.) di HP: layar penuh, jarak rapat, ukuran label & pilihan seragam */
+@media (max-width: 767px) {
+  .form-hp { padding: 0 !important; }
+  .form-hp > div { border-radius: 0 !important; box-shadow: none !important; height: 100% !important; max-height: 100% !important; }
+  .form-hp :is(.p-5, .p-4) { padding: 12px !important; }
+  .form-hp .rounded-2xl.border-2 { border-width: 1px !important; }
+  .form-hp :is(label, span).uppercase.tracking-widest { font-size: 12.5px !important; letter-spacing: .06em !important; line-height: 1.35; }
+  .form-hp .flex.flex-wrap.gap-2 { gap: 6px !important; }
+  .form-hp button.border-2.rounded-xl {
+    border-width: 1px !important; border-radius: 9px !important; padding: 6px 11px !important; min-height: 36px;
+    font-size: 15px !important; gap: 7px !important; box-shadow: none !important;
+  }
+  .form-hp button.border-2.rounded-xl > div { width: 15px !important; height: 15px !important; border-width: 1.5px !important; }
+  .form-hp :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select) { min-height: 42px; border-radius: 10px !important; line-height: 1.3 !important; }
+  .form-hp :is(input, textarea)::placeholder { font-size: 15px; color: #94a3b8; }
+}
+.tombol-pintasan { background: linear-gradient(180deg, #ffffff, #e6ebf3); box-shadow: 0 0 0 3px #16306a, 0 6px 14px -6px rgba(2, 8, 23, .6); }
+@media (max-width: 767px) { .form-hp .ml-4.border-l-2 { margin-left: 4px !important; padding-left: 12px !important; } }
 @keyframes pilMuncul { from { transform: scaleX(.6); opacity: .4; } }
 
 .angka-timbul { text-shadow: 0 1px 0 var(--gs-ffffff, #fff), 0 2px 0 rgba(15, 23, 42, .07), 0 6px 10px rgba(15, 23, 42, .12); }
