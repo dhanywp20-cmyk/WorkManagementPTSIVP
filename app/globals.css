@@ -923,3 +923,56 @@ html.gelap .notif-hitung { background: rgba(255, 255, 255, .08); color: var(--wm
 html.gelap .notif-hitung-ada { background: color-mix(in srgb, var(--warna) 24%, transparent); color: color-mix(in srgb, var(--warna) 40%, #fff); }
 .ikon-bagian { color: var(--warna); }
 html.gelap .ikon-bagian { color: color-mix(in srgb, var(--warna) 55%, #fff); }
+
+/* ── Pemicu pencarian di header: kolom pencarian panjang (ikon saja di HP) ─────────────────────────── */
+.cari-pemicu {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; width: 40px; padding: 0;
+  border-radius: 10px; font-size: 13px; font-weight: 500; color: #64748b; cursor: text;
+  background: rgba(15, 23, 42, .04); border: 1px solid rgba(15, 23, 42, .12);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.cari-pemicu:hover { border-color: rgba(15, 23, 42, .22); }
+.cari-pemicu:focus-visible { outline: 2px solid rgba(37, 99, 235, .5); outline-offset: 1px; }
+.cari-pemicu-teks, .cari-pemicu-kbd { display: none; }
+@media (min-width: 640px) {
+  .cari-pemicu { width: 240px; justify-content: flex-start; padding: 0 6px 0 12px; }
+  .cari-pemicu-teks { display: block; flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
+}
+@media (min-width: 1024px) {
+  .cari-pemicu { width: 300px; }
+  .cari-pemicu-kbd {
+    display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 5px;
+    font-family: inherit; font-size: 10.5px; font-weight: 600; border: 1px solid currentColor; opacity: .55;
+  }
+}
+@media (min-width: 1536px) { .cari-pemicu { width: 360px; } }
+
+/* ── Pil notifikasi per kategori (Ticket, Require, Reminder, Review, Notifikasi) ──────────────────────
+   Tiap pil punya latarnya sendiri (tanpa latar grup di belakangnya). Warna kategori hanya pada ikon & angka. */
+.notif-pil {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 9px;
+  border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #475569;
+  background: #fff; border: 1px solid rgba(15, 23, 42, .10); box-shadow: 0 1px 1px rgba(15, 23, 42, .04);
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.notif-pil:hover { border-color: rgba(15, 23, 42, .2); color: #0f172a; }
+.notif-pil[aria-expanded="true"] { border-color: color-mix(in srgb, var(--warna) 45%, rgba(15, 23, 42, .2)); }
+.notif-pil:focus-visible { outline: 2px solid color-mix(in srgb, var(--warna, #2563eb) 55%, transparent); outline-offset: 1px; }
+.notif-pil[data-ada] { color: #1e293b; }
+.notif-pil .notif-pil-ikon { color: #94a3b8; }
+.notif-pil[data-ada] .notif-pil-ikon { color: var(--warna); }
+.notif-pil[data-ada] .notif-hitung { background: color-mix(in srgb, var(--warna) 13%, transparent); color: color-mix(in srgb, var(--warna) 80%, #000); }
+
+/* Header gelap (Matte berbingkai gelap & mode Dark): pil kaca tipis, teks terang. */
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil {
+  color: rgba(255, 255, 255, .72); background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil:hover { background: rgba(255, 255, 255, .10); color: #fff; }
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] { color: #fff; }
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil .notif-pil-ikon { color: rgba(255, 255, 255, .5); }
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] .notif-pil-ikon { color: color-mix(in srgb, var(--warna) 45%, #fff); }
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil .notif-hitung { background: rgba(255, 255, 255, .10); color: rgba(255, 255, 255, .7); }
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] .notif-hitung {
+  background: color-mix(in srgb, var(--warna) 38%, transparent); color: color-mix(in srgb, var(--warna) 25%, #fff);
+}

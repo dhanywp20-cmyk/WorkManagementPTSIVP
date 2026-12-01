@@ -6,6 +6,7 @@ import { markAllNotifsRead } from '@/lib/notifications';
 import { aktifkanPushNotif, matikanPushNotif, pushDidukung, statusIzinNotif, sudahBerlanggananPush } from '@/lib/notifikasi/push-client';
 import { supabase } from '@/lib/supabase';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { NotifBell } from './modal-notifikasi-lonceng';
 import { BagianNotif, PanelNotifBagian } from './modal-notifikasi-panel';
 import { IconBell, IconBriefcase, IconCalendar, IconSpeaker, IconStar, IconTicket } from './notif-icons';
 import { NotificationItem, User } from './shared';
@@ -222,8 +223,24 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
           </div>
         )}
       </div>
+      <div className="hidden lg:flex items-center gap-1.5 ml-1">
+        {bolehTiket && (
+          <NotifBell icon={IconTicket} label="Ticket" count={ticketNotifs.length} color="#be123c" items={ticketNotifs} onItemClick={handleClick} />
+        )}
+        {bolehRequire && (
+          <NotifBell icon={IconBriefcase} label="Require" count={requireNotifs.length} color="#7e22ce" items={requireNotifs} onItemClick={handleClick} />
+        )}
+        {bolehJadwal && (
+          <NotifBell icon={IconCalendar} label="Reminder" count={reminderNotifs.length} color="#0e7490" items={reminderNotifs} onItemClick={handleClick} />
+        )}
+        {bolehReview && (
+          <NotifBell icon={IconStar} label="Review" count={reviewNotifs.length} color="#b45309" items={reviewNotifs} onItemClick={handleClick} />
+        )}
+        <NotifBell icon={IconBell} label="Notifikasi" count={personalNotifs.length} color="#4338ca" items={personalNotifs} onItemClick={handleClick} onMarkAllRead={handleMarkAllPersonalRead} />
+      </div>
     </div>
     </>
   );
 }
+export * from './modal-notifikasi-lonceng';
 export * from './modal-notifikasi-panel';

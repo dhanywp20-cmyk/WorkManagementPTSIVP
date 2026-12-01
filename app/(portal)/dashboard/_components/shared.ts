@@ -108,9 +108,9 @@ export interface NotifBellProps {
   label: string;
   count: number;
   color: string;
-  bgColor: string;
-  borderColor: string;
-  dotColor: string;
+  bgColor?: string;
+  borderColor?: string;
+  dotColor?: string;
   items: NotificationItem[];
   onItemClick: (item: NotificationItem) => void;
   onMarkAllRead?: () => void;

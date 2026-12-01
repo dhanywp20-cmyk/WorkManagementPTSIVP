@@ -63,8 +63,10 @@ html.gelap:not(.gaya-matte):has(.kerangka-bingkai) {
   --kc-panel-tepi: #222934;
   --kc-bayang: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 28px -16px rgba(0, 0, 0, .7);
   --kc-bayang-naik: 0 2px 4px rgba(0, 0, 0, .45), 0 22px 40px -20px rgba(0, 0, 0, .8);
-  --kc-latar: radial-gradient(1200px 620px at 0% 0%, rgba(56, 108, 200, .07), transparent 60%),
-    linear-gradient(180deg, #0b0f14 0%, #080b0f 100%);
+  --kc-latar:
+    radial-gradient(1100px 600px at 0% 0%, rgba(74, 112, 196, .16), transparent 62%),
+    radial-gradient(900px 600px at 100% 100%, rgba(52, 78, 140, .12), transparent 60%),
+    linear-gradient(180deg, #0c1016 0%, #07090d 100%);
   --kc-arsir-a: #7d8590;
   --kc-arsir-b: #3a424f;
   --kc-kaki-teks: var(--wm-tinta-3);
@@ -120,3 +122,74 @@ html.gelap:not(.gaya-matte) ::selection { background: rgba(102, 145, 241, .35); 
 
 /* Kartu sorotan Dashboard ("Tiket selesai") & bilah datanya: aksen tema, bukan merah. */
 html.gelap:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--wm-aksen); }
+
+/* ══ Volume: permukaan bergradasi halus + kilau tepi atas + bayangan berlapis (bukan datar) ══════════
+   Cahaya dianggap datang dari atas: tiap permukaan sedikit lebih terang di atas, garis 1px tembus pandang,
+   dan bayangan lembut di bawah memisahkan lapisan (bingkai → sidebar/panel → kartu). */
+html.gelap:not(.gaya-matte) {
+  --dk-tepi: rgba(255, 255, 255, .07);
+  --dk-kilau: inset 0 1px 0 rgba(255, 255, 255, .06);
+  --dk-angkat: 0 1px 2px rgba(0, 0, 0, .45), 0 18px 40px -22px rgba(0, 0, 0, .85);
+}
+
+/* Header atas: bilah bergradasi dengan garis bawah tipis. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai .kepala-3d {
+  background: linear-gradient(180deg, #141a23 0%, #0f141b 100%) !important;
+  border-bottom: 1px solid var(--dk-tepi) !important;
+}
+
+/* Sidebar & panel isi: lapisan mengambang. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai .sidebar-3d {
+  background: linear-gradient(180deg, #161c25 0%, #10151c 100%) !important;
+  border: 1px solid var(--dk-tepi) !important;
+  box-shadow: var(--dk-kilau), var(--dk-angkat) !important;
+}
+html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) {
+  background:
+    radial-gradient(900px 360px at 15% -8%, rgba(120, 150, 220, .07), transparent 70%),
+    linear-gradient(180deg, #11161e 0%, #0b0f14 100%) !important;
+  border: 1px solid var(--dk-tepi) !important;
+  box-shadow: var(--dk-kilau), var(--dk-angkat) !important;
+}
+html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.dasbor-kepala, .kepala-modul) {
+  background: linear-gradient(180deg, #171d27 0%, #121820 100%) !important;
+  border-bottom: 1px solid var(--dk-tepi) !important;
+  box-shadow: 0 10px 20px -16px rgba(0, 0, 0, .9) !important;
+}
+
+/* Kartu: sedikit lebih terang di atas, kilau tepi, bayangan bawah. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.panel-dasbor, .isi-portal) :is(.rounded-2xl.bg-white, .kartu-miring.bg-white, .rounded-xl.bg-white.border):not(.fixed .bg-white, button, input, select, textarea, a, label) {
+  background-color: #151b23 !important;
+  background-image: linear-gradient(180deg, #1e2631 0%, #161c24 55%, #141a22 100%) !important;
+  border-color: var(--dk-tepi) !important;
+  box-shadow: var(--dk-kilau), 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 2px rgba(0, 0, 0, .4), 0 14px 30px -18px rgba(0, 0, 0, .8) !important;
+}
+@media (hover: hover) {
+  html.gelap:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-2xl.bg-white:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 1px rgba(255, 255, 255, .04), 0 2px 4px rgba(0, 0, 0, .45), 0 24px 44px -20px rgba(0, 0, 0, .9) !important;
+  }
+}
+
+/* Tab, segmen & baris bantu: cekungan halus (inset) supaya terasa tertanam. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.bb-tab, .bb-segmen) {
+  background: #0d1117; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .04);
+}
+html.gelap:not(.gaya-matte) .kerangka-bingkai .bb-tab-geser,
+html.gelap:not(.gaya-matte) .kerangka-bingkai .bb-segmen button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: linear-gradient(180deg, #262e3a 0%, #1d242e 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .5) !important;
+}
+html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.bb-baris-judul, .bb-fokus) {
+  background: linear-gradient(180deg, #171d26 0%, #131820 100%); border-color: var(--dk-tepi);
+  box-shadow: var(--dk-kilau), 0 1px 2px rgba(0, 0, 0, .35);
+}
+html.gelap:not(.gaya-matte) .kerangka-bingkai .bb-piket-baris { background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
+
+/* Kartu profil & menu aktif sidebar ikut berkilau tipis. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai .sidebar-3d .kc-profil {
+  background: linear-gradient(180deg, #1b222c 0%, #161c25 100%) !important; box-shadow: var(--dk-kilau);
+}
+html.gelap:not(.gaya-matte) .kerangka-bingkai .sidebar-3d .menu-3d[aria-current="page"] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wm-aksen) 20%, #161c25) 0%, color-mix(in srgb, var(--wm-aksen) 12%, #121820) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 6px 14px -10px rgba(0, 0, 0, .8) !important;
+}
