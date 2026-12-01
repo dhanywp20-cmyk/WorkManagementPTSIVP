@@ -126,7 +126,6 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
           {adaAnalytics && (
             <TabHalaman aktif={tab} onPilih={setTab} tab={[
               { kunci: 'kpi', label: 'Analytics', ikon: '📊' },
-              { kunci: 'command', label: 'Command Center', ikon: '🏠', badge: hitung.totalAlerts },
               { kunci: 'audit', label: 'Audit Log', ikon: '📋', badge: hitung.auditCount },
               ...(hasFullAccess(currentUser) ? [{ kunci: 'pemakaian' as const, label: 'Pemakaian', ikon: '👥' }] : []),
             ]} />
