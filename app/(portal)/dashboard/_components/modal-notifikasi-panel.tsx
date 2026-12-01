@@ -55,20 +55,18 @@ export function PanelNotifBagian({ bagian, onTutup, onItemClick }: {
               <section key={b.kunci} className="border-b border-slate-100 last:border-0">
                 <button type="button" onClick={() => setBuka(terbuka ? null : b.kunci)} aria-expanded={terbuka}
                   className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 min-h-[52px]">
-                  <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: b.bgColor }}>
-                    <Icon className="w-4 h-4" style={{ color: b.color }} />
-                  </span>
+                  <Icon className="w-4 h-4 shrink-0" style={{ color: b.color }} />
                   <span className="flex-1 text-sm font-semibold text-slate-800">{b.label}</span>
                   {b.items.length > 0
-                    ? <span className="min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-bold text-white flex items-center justify-center" style={{ background: b.dotColor }}>{b.items.length > 99 ? '99+' : b.items.length}</span>
-                    : <span className="text-[11px] font-semibold text-slate-500">0</span>}
+                    ? <span className="notif-hitung notif-hitung-ada" style={{ '--warna': b.color } as React.CSSProperties}>{b.items.length > 99 ? '99+' : b.items.length}</span>
+                    : <span className="notif-hitung">0</span>}
                   <svg aria-hidden="true" className={`w-4 h-4 text-slate-500 transition-transform ${terbuka ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                 </button>
                 {terbuka && (
                   <div className="pb-2">
                     {b.onMarkAllRead && b.items.length > 0 && (
                       <button type="button" onClick={b.onMarkAllRead}
-                        className="mx-4 mb-1 text-[12px] font-bold hover:underline" style={{ color: b.color }}>
+                        className="mx-4 mb-1 text-[12px] font-semibold text-slate-600 hover:underline">
                         Tandai semua dibaca
                       </button>
                     )}

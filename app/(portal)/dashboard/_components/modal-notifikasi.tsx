@@ -197,7 +197,8 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
         {totalCount > 0 && (
-          <span aria-hidden="true" className="absolute top-[-4px] right-[-4px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
+          <span aria-hidden="true" className="absolute top-[-4px] right-[-4px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-red-600 text-white text-[10px] font-semibold leading-none flex items-center justify-center tabular-nums"
+            style={{ boxShadow: '0 0 0 2px var(--kc-permukaan, #fff)' }}>
             {totalCount > 99 ? '99+' : totalCount}
           </span>
         )}
@@ -212,12 +213,11 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
               ? `Notifikasi (suara & HP): ${soundMuted ? 'MATI' : 'AKTIF'} - klik untuk ${soundMuted ? 'aktifkan' : 'matikan'}`
               : `Alarm suara: ${soundMuted ? 'MATI' : 'AKTIF'} - klik untuk ${soundMuted ? 'aktifkan' : 'matikan'}`
           }
-          className="flex items-center justify-center w-7 h-7 rounded-lg shrink-0 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
-          style={{ background: soundMuted ? 'rgba(0,0,0,0.05)' : 'rgba(79,70,229,0.12)', border: `1px solid ${soundMuted ? 'rgba(0,0,0,0.1)' : 'rgba(79,70,229,0.3)'}` }}>
+          className="notif-suara shrink-0 disabled:opacity-50" data-mati={soundMuted ? '' : undefined}>
           {pushProses ? (
             <div className="w-3.5 h-3.5 rounded-full border-2 border-slate-300 border-t-slate-600 animate-spin" aria-hidden="true" />
           ) : (
-            <IconSpeaker muted={soundMuted} className="w-4 h-4" style={{ color: soundMuted ? '#94a3b8' : '#4338ca' }} />
+            <IconSpeaker muted={soundMuted} className="w-4 h-4" />
           )}
         </button>
         {pushGalat && (

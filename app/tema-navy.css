@@ -1,0 +1,122 @@
+/* ── Tema Navy — mode Glass = gelap bernuansa navy (bukan sekadar hitam) ──────────────────────────────
+   Aktif bila <html> berkelas .gelap tanpa .gaya-matte. Kelas .gelap dipasang oleh components/shared/Tema.tsx
+   hanya saat Glass dipilih DAN pengguna sudah masuk (layar masuk, kelas/kuis online & halaman bagikan tetap
+   terang). Matte (tema-aksen-biru.css) tidak berubah.
+   Berkas ini hanya mengganti TOKEN warna dari lapisan gelap lama (tema-gelap*, tema-bingkai .gelap) ke
+   palet navy; bentuk, tata letak & animasi tetap. Aksen = Warna Tema dari Admin, dicerahkan untuk latar gelap.
+   Dimuat paling akhir; selektor :not(.gaya-matte):has(...) supaya menang atas token .gelap sebelumnya. */
+
+html.gelap:not(.gaya-matte),
+html.gelap:not(.gaya-matte):has(.kerangka-bingkai) {
+  color-scheme: dark;
+
+  /* Permukaan: lapisan navy dari dalam ke luar, tiap langkah sedikit lebih terang. */
+  --wm-hal: #0b1430;
+  --wm-kartu: #131f3e;
+  --wm-kartu-2: #172445;
+  --wm-isi: #1c2b4f;
+  --wm-garis: #243559;
+  --wm-garis-kuat: #30436e;
+  --wm-tinta: #e8edf8;
+  --wm-tinta-2: #aab6d0;
+  --wm-tinta-3: #8391b2;
+  --wm-aksen: color-mix(in srgb, var(--merek-tema, #2563eb) 62%, #fff);
+  --wm-aksen-2: color-mix(in srgb, var(--merek-tema, #2563eb) 85%, #fff);
+  --wm-aksen-rgb: 120, 158, 243;
+  --wm-aksen-lembut: rgba(120, 158, 243, .16);
+  --wm-kilau: rgba(255, 255, 255, .06);
+  --wm-kaca: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+  --wm-latar:
+    radial-gradient(1100px 560px at 8% -10%, rgba(76, 130, 255, .16), transparent 60%),
+    radial-gradient(900px 520px at 108% 0%, rgba(56, 99, 200, .12), transparent 60%),
+    linear-gradient(180deg, #0d1736 0%, #0a1229 100%);
+
+  --halaman: var(--wm-hal);
+  --permukaan: var(--wm-kartu);
+  --permukaan-redam: var(--wm-kartu-2);
+  --garis: var(--wm-garis);
+  --garis-kuat: var(--wm-garis-kuat);
+  --tinta: var(--wm-tinta);
+  --tinta-2: var(--wm-tinta-2);
+  --tinta-3: var(--wm-tinta-3);
+  --merek-utama-tembus: rgba(120, 158, 243, .14);
+
+  /* Bingkai portal (tema-bingkai.css) */
+  --kc-tinta: var(--wm-tinta);
+  --kc-tinta-2: var(--wm-tinta-2);
+  --kc-tinta-3: var(--wm-tinta-3);
+  --kc-menu: #cdd6ec;
+  --kc-ikon: #b7c3df;
+  --kc-aksen: var(--wm-aksen);
+  --kc-aksen-2: color-mix(in srgb, var(--wm-aksen) 78%, #fff);
+  --kc-aksen-terang: color-mix(in srgb, var(--wm-aksen) 80%, #fff);
+  --kc-aksen-lembut: color-mix(in srgb, var(--wm-aksen) 18%, #131f3e);
+  --kc-aksen-tepi: color-mix(in srgb, var(--wm-aksen) 38%, #131f3e);
+  --kc-aksen-bayang: color-mix(in srgb, var(--wm-aksen) 40%, transparent);
+  --kc-arang: #070d1f;
+  --kc-tombol: var(--wm-aksen);
+  --kc-permukaan: #111c39;
+  --kc-permukaan-2: #16223f;
+  --kc-isi: #1b2848;
+  --kc-isi-2: #213052;
+  --kc-garis: var(--wm-garis);
+  --kc-garis-kuat: var(--wm-garis-kuat);
+  --kc-panel: rgba(13, 23, 50, .80);
+  --kc-panel-tepi: rgba(255, 255, 255, .07);
+  --kc-bayang: 0 1px 2px rgba(2, 6, 23, .4), 0 14px 32px -16px rgba(2, 6, 23, .8);
+  --kc-bayang-naik: 0 2px 4px rgba(2, 6, 23, .45), 0 24px 44px -20px rgba(2, 6, 23, .9);
+  --kc-latar:
+    radial-gradient(1200px 640px at 0% 0%, rgba(76, 130, 255, .20), transparent 60%),
+    radial-gradient(1000px 620px at 100% 100%, rgba(37, 72, 170, .22), transparent 62%),
+    linear-gradient(165deg, #10204a 0%, #0a1431 100%);
+  --kc-arsir-a: #8391b2;
+  --kc-arsir-b: #4b5b80;
+  --kc-kaki-teks: var(--wm-tinta-2);
+  --kc-kaki-bayang: 0 0 6px rgba(0, 0, 0, .9);
+  --aksen-ubin: var(--wm-aksen);
+
+  /* Skala abu Tailwind dibalik untuk latar gelap, bernuansa navy (hue 262). */
+  --color-slate-50: oklch(24% 0.04 262);
+  --color-slate-100: oklch(22.5% 0.04 262);
+  --color-slate-200: oklch(30% 0.04 262);
+  --color-slate-300: oklch(37% 0.04 262);
+  --color-slate-400: oklch(58% 0.035 262);
+  --color-slate-500: oklch(67% 0.03 262);
+  --color-slate-600: oklch(75% 0.024 262);
+  --color-slate-700: oklch(84% 0.016 262);
+  --color-slate-800: oklch(91% 0.01 262);
+  --color-slate-900: oklch(95.5% 0.006 262);
+  --color-slate-950: oklch(98% 0.004 262);
+  --color-gray-50: oklch(24% 0.04 262);
+  --color-gray-100: oklch(22.5% 0.04 262);
+  --color-gray-200: oklch(30% 0.04 262);
+  --color-gray-300: oklch(37% 0.04 262);
+  --color-gray-400: oklch(58% 0.035 262);
+  --color-gray-500: oklch(67% 0.03 262);
+  --color-gray-600: oklch(75% 0.024 262);
+  --color-gray-700: oklch(84% 0.016 262);
+  --color-gray-800: oklch(91% 0.01 262);
+  --color-gray-900: oklch(95.5% 0.006 262);
+  --color-gray-950: oklch(98% 0.004 262);
+}
+
+/* Latar bingkai: selalu gradasi navy (foto Latar Dashboard Glass tidak dipakai di mode gelap). */
+html.gelap:not(.gaya-matte) .kerangka-bingkai[style*="url("],
+html.gelap:not(.gaya-matte) .kerangka-bingkai:not([style*="url("]) {
+  background: var(--kc-latar) !important; background-color: #0a1431 !important; background-blend-mode: normal;
+}
+/* Halaman tiap menu melukis latarnya dari --latar-halaman (bisa foto Glass): di navy, biarkan panel yang tampil. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai { --latar-halaman: transparent; }
+html.gelap:not(.gaya-matte) body { background: var(--wm-latar); background-attachment: fixed; }
+
+/* Tab & tombol utama: aksen navy tanpa pendar berlebih. */
+html.gelap:not(.gaya-matte) .bb-tab-geser { box-shadow: 0 1px 2px rgba(2, 6, 23, .5); }
+/* Teks putih butuh latar yang cukup pekat: tombol utama memakai Warna Tema asli, bukan aksen yang dicerahkan. */
+html.gelap:not(.gaya-matte) .tombol-utama {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--merek-tema, #2563eb) 82%, #fff) 0%, var(--merek-tema, #2563eb) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 1px rgba(120, 158, 243, .35), 0 6px 16px -8px rgba(2, 6, 23, .8);
+}
+html.gelap:not(.gaya-matte) ::selection { background: rgba(120, 158, 243, .35); color: #fff; }
+
+/* Kartu sorotan Dashboard ("Tiket selesai") & bilah datanya: aksen navy, bukan merah Kartu Glass. */
+html.gelap:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--wm-aksen); }

@@ -5,6 +5,11 @@ import { SESSION_DURATION_MS } from '../constants';
 const SS_USER = 'ivp_user';
 const SS_TIME = 'ivp_login_time';
 
+/** Sama dengan EVENT_SESI di components/shared/Tema.tsx: mode gelap navy (Glass) mengikuti ada/tidaknya sesi. */
+function kabariSesi(): void {
+  try { window.dispatchEvent(new Event('wm-sesi')); } catch {}
+}
+
 export function setSession(userData: object): void {
   const now = Date.now();
   let data = userData as Record<string, unknown>;
@@ -22,11 +27,13 @@ export function setSession(userData: object): void {
   }
   sessionStorage.setItem(SS_USER, JSON.stringify(data));
   sessionStorage.setItem(SS_TIME, String(now));
+  kabariSesi();
 }
 
 export function clearSession(): void {
   sessionStorage.removeItem(SS_USER);
   sessionStorage.removeItem(SS_TIME);
+  kabariSesi();
   setDbToken(null);
   fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
 }

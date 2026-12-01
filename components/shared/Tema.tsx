@@ -8,14 +8,23 @@ const KELAS = 'gelap';
 const KELAS_MATTE = 'gaya-matte';
 const LEBAR_HP = '(max-width: 767px)';
 
-export const WARNA_BILAH = { matte: '#0f2559', glass: '#e11d48' } as const;
+export const WARNA_BILAH = { matte: '#0f2559', glass: '#0b1430' } as const;
 
-export const SKRIP_TEMA_AWAL = `try{var d=document.documentElement,h=matchMedia('${LEBAR_HP}').matches,l=localStorage,g=l.getItem('${KUNCI_GAYA}');if(h?g!=='glass':(g||l.getItem('${KUNCI_GAYA_BAWAAN}'))==='matte')d.classList.add('${KELAS_MATTE}')}catch(e){}`;
+/* Glass = mode gelap navy (tema-navy.css). Hanya di portal setelah masuk: layar masuk, kelas/kuis online,
+   dan halaman bagikan tetap terang. Sesi portal tersimpan di sessionStorage 'ivp_user' (lib/auth/sesi.ts). */
+const KUNCI_SESI = 'ivp_user';
+const POLA_JALUR_TERANG = '^/(kelas|checklist|project-progress/share)';
+
+export const SKRIP_TEMA_AWAL = `try{var d=document.documentElement,h=matchMedia('${LEBAR_HP}').matches,l=localStorage,g=l.getItem('${KUNCI_GAYA}');if(h?g!=='glass':(g||l.getItem('${KUNCI_GAYA_BAWAAN}'))==='matte')d.classList.add('${KELAS_MATTE}');else if(sessionStorage.getItem('${KUNCI_SESI}')&&!new RegExp('${POLA_JALUR_TERANG}').test(location.pathname)){d.classList.add('${KELAS}');d.style.colorScheme='dark'}}catch(e){}`;
 
 const sedangGelap = () => typeof document !== 'undefined' && document.documentElement.classList.contains(KELAS);
 const sedangMatte = () => typeof document !== 'undefined' && document.documentElement.classList.contains(KELAS_MATTE);
 const layarHp = () => typeof window !== 'undefined' && window.matchMedia(LEBAR_HP).matches;
 const baca = (kunci: string) => { try { return localStorage.getItem(kunci); } catch { return null; } };
+const bolehGelap = () => {
+  try { return !!sessionStorage.getItem(KUNCI_SESI) && !new RegExp(POLA_JALUR_TERANG).test(location.pathname); }
+  catch { return false; }
+};
 
 function terapkan(gelap: boolean) {
   document.documentElement.classList.toggle(KELAS, gelap);
@@ -31,19 +40,27 @@ function setelBilah(matte: boolean) {
   try { (window as JendelaApk).AndroidApp?.warnaBilah?.(warna); } catch {}
 }
 
+function selaraskanGelap(matte: boolean) {
+  const gelap = !matte && bolehGelap();
+  if (gelap !== sedangGelap()) terapkan(gelap);
+}
+
 function terapkanGaya(matte: boolean) {
   document.documentElement.classList.toggle(KELAS_MATTE, matte);
   setelBilah(matte);
+  selaraskanGelap(matte);
   window.dispatchEvent(new CustomEvent('wm-gaya', { detail: matte }));
 }
 
 function selaraskan() {
-  if (sedangGelap()) terapkan(false);
   const pilihan = baca(KUNCI_GAYA);
   const matte = layarHp() ? pilihan !== 'glass' : (pilihan ?? baca(KUNCI_GAYA_BAWAAN)) === 'matte';
   if (matte !== sedangMatte()) terapkanGaya(matte);
-  else setelBilah(matte);
+  else { setelBilah(matte); selaraskanGelap(matte); }
 }
+
+/** Dipanggil saat sesi dibuat/dihapus supaya mode gelap navy (Glass) ikut menyala/padam. */
+export const EVENT_SESI = 'wm-sesi';
 
 export function kembaliTerang() {
   try { localStorage.removeItem(KUNCI_TEMA); } catch {}
@@ -57,10 +74,12 @@ export function PenyelarasTema() {
     const mq = window.matchMedia(LEBAR_HP);
     window.addEventListener('storage', dariTabLain);
     window.addEventListener(KUNCI_GAYA_BAWAAN, selaraskan);
+    window.addEventListener(EVENT_SESI, selaraskan);
     mq.addEventListener('change', selaraskan);
     return () => {
       window.removeEventListener('storage', dariTabLain);
       window.removeEventListener(KUNCI_GAYA_BAWAAN, selaraskan);
+      window.removeEventListener(EVENT_SESI, selaraskan);
       mq.removeEventListener('change', selaraskan);
     };
   }, []);

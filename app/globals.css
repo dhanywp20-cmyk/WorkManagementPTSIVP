@@ -890,3 +890,49 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
   .pemuat-bilah.pemuat-bilah::before { animation-duration: 2.4s !important; }
   .pemuat-muncul.pemuat-muncul { animation: none !important; }
 }
+
+/* ── Pil notifikasi di header (Ticket, Require, Reminder, Review, Notifikasi) ─────────────────────────
+   Netral & tenang: tanpa latar/garis berwarna, pendar, denyut, atau efek membesar. Warna kategori hanya
+   pada ikon & angka (lewat --warna), angka berupa lencana pucat dengan teks gelap sewarna. */
+.notif-pil {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 9px;
+  border-radius: 9px; border: 1px solid transparent; background: transparent;
+  font-size: 12px; font-weight: 600; color: #64748b; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.notif-pil:hover { background: rgba(15, 23, 42, .05); color: #334155; }
+.notif-pil[aria-expanded="true"] { background: rgba(15, 23, 42, .06); border-color: rgba(15, 23, 42, .08); }
+.notif-pil:focus-visible { outline: 2px solid color-mix(in srgb, var(--warna, #2563eb) 55%, transparent); outline-offset: 1px; }
+.notif-pil[data-ada] { color: #1e293b; }
+.notif-pil .notif-pil-ikon { color: #94a3b8; }
+.notif-pil[data-ada] .notif-pil-ikon { color: var(--warna); }
+
+.notif-hitung {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 6px;
+  border-radius: 99px; font-size: 11px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums;
+  background: rgba(15, 23, 42, .06); color: #64748b;
+}
+:is(.notif-pil[data-ada] .notif-hitung, .notif-hitung-ada) {
+  background: color-mix(in srgb, var(--warna) 13%, transparent); color: color-mix(in srgb, var(--warna) 80%, #000);
+}
+
+.notif-suara {
+  display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px;
+  color: #475569; transition: background-color .15s ease, color .15s ease;
+}
+.notif-suara:hover:not(:disabled) { background: rgba(15, 23, 42, .05); color: #0f172a; }
+.notif-suara[data-mati] { color: #94a3b8; }
+
+html.gelap .notif-pil { color: var(--wm-tinta-3, #8290b0); }
+html.gelap .notif-pil:hover { background: rgba(255, 255, 255, .06); color: var(--wm-tinta, #e8edf8); }
+html.gelap .notif-pil[aria-expanded="true"] { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .08); }
+html.gelap .notif-pil[data-ada] { color: var(--wm-tinta, #e8edf8); }
+html.gelap .notif-pil .notif-pil-ikon { color: var(--wm-tinta-3, #8290b0); }
+html.gelap .notif-pil[data-ada] .notif-pil-ikon { color: color-mix(in srgb, var(--warna) 55%, #fff); }
+html.gelap .notif-hitung { background: rgba(255, 255, 255, .08); color: var(--wm-tinta-2, #aab5cf); }
+html.gelap :is(.notif-pil[data-ada] .notif-hitung, .notif-hitung-ada) {
+  background: color-mix(in srgb, var(--warna) 26%, transparent); color: color-mix(in srgb, var(--warna) 40%, #fff);
+}
+html.gelap .notif-suara { color: var(--wm-tinta-2, #aab5cf); }
+html.gelap .notif-suara:hover:not(:disabled) { background: rgba(255, 255, 255, .06); color: var(--wm-tinta, #e8edf8); }
+html.gelap .notif-suara[data-mati] { color: var(--wm-tinta-3, #8290b0); }

@@ -3,7 +3,7 @@ import { Ikon } from '@/components/shared/Ikon';
 import { useEffect, useRef, useState } from 'react';
 import { NotifBellProps } from './shared';
 
-export function NotifBell({ icon: Icon, label, count, color, bgColor, borderColor, dotColor, items, onItemClick, onMarkAllRead }: NotifBellProps) {
+export function NotifBell({ icon: Icon, label, count, color, items, onItemClick, onMarkAllRead }: NotifBellProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -40,56 +40,37 @@ export function NotifBell({ icon: Icon, label, count, color, bgColor, borderColo
     <div ref={ref} className="relative shrink-0">
       <button
         onClick={() => setOpen(o => !o)}
-        aria-label={`${label}: ${count} notifikasi`} title={label}
-        className="relative flex items-center gap-2 px-3 py-2 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95"
-        style={{
-          background: count > 0 ? bgColor : 'rgba(255,255,255,0.55)',
-          border: `1.5px solid ${count > 0 ? borderColor : 'rgba(0,0,0,0.1)'}`,
-          boxShadow: count > 0 ? `0 2px 12px ${borderColor}55` : 'none',
-        }}
+        aria-label={`${label}: ${count} notifikasi`} title={label} aria-expanded={open}
+        className="notif-pil" data-ada={count > 0 ? '' : undefined}
+        style={{ '--warna': color } as React.CSSProperties}
       >
-        <Icon className="w-4 h-4 shrink-0" style={{ color: count > 0 ? color : '#64748b' }} />
-        <span className="text-xs font-bold hidden 2xl:block" style={{ color: count > 0 ? color : '#64748b' }}>{label}</span>
-        {count > 0 && (
-          <span className="flex items-center justify-center rounded-full text-white font-black text-[11px] min-w-[18px] h-[18px] px-1 animate-pulse"
-            style={{ background: dotColor, boxShadow: `0 0 6px ${dotColor}88` }}>
-            {count > 99 ? '99+' : count}
-          </span>
-        )}
-        {count === 0 && <span className="text-[11px] font-semibold text-slate-500">0</span>}
+        <Icon className="notif-pil-ikon w-4 h-4 shrink-0" />
+        <span className="hidden 2xl:block">{label}</span>
+        <span className="notif-hitung">{count > 99 ? '99+' : count}</span>
       </button>
 
       {open && (
-        <div className="absolute top-full mt-2 right-0 z-40 rounded-2xl shadow-2xl overflow-hidden"
-          style={{
-            width: 320,
-            background: 'rgba(255,255,255,0.97)',
-            border: `1.5px solid ${borderColor}`,
-            backdropFilter: 'blur(16px)',
-            boxShadow: `0 8px 40px rgba(0,0,0,0.18), 0 0 0 1px ${borderColor}33`,
-            animation: 'dropIn 0.18s cubic-bezier(0.34,1.56,0.64,1)',
-          }}>
-          <div className="px-4 py-3 flex items-center justify-between" style={{ background: bgColor, borderBottom: `1px solid ${borderColor}44` }}>
+        <div className="absolute top-full mt-2 right-0 z-40 rounded-xl overflow-hidden bg-white border border-slate-200 shadow-xl"
+          style={{ width: 320, animation: 'dropIn 0.16s ease-out' }}>
+          <div className="px-4 py-3 flex items-center justify-between border-b border-slate-100"
+            style={{ '--warna': color } as React.CSSProperties}>
             <div className="flex items-center gap-2">
-              <Icon className="w-[18px] h-[18px] shrink-0" style={{ color }} />
-              <span className="text-sm font-bold" style={{ color }}>{label}</span>
+              <Icon className="notif-pil-ikon w-4 h-4 shrink-0" style={{ color }} />
+              <span className="text-sm font-semibold text-slate-800">{label}</span>
             </div>
-            {count > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-black text-white" style={{ background: dotColor }}>{count} baru</span>
-            )}
+            {count > 0 && <span className="notif-hitung notif-hitung-ada">{count} baru</span>}
           </div>
           {onMarkAllRead && count > 0 && (
             <button onClick={() => onMarkAllRead()}
-              className="w-full text-center py-2 text-[11px] font-bold hover:bg-slate-50 transition-colors border-b border-slate-100"
-              style={{ color }}>
-              ✓ Tandai semua dibaca
+              className="w-full text-center py-2 text-[12px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors border-b border-slate-100">
+              Tandai semua dibaca
             </button>
           )}
           <div className="max-h-72 overflow-y-auto">
             {items.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 gap-2">
-                <span className="text-3xl opacity-40"><Ikon nama="✅" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
-                <p className="text-xs text-slate-500 font-medium">Tidak ada notifikasi</p>
+                <span className="text-slate-400"><Ikon nama="✅" ukuran={18} className="inline-block align-[-0.12em]" /></span>
+                <p className="text-[13px] text-slate-500">Tidak ada notifikasi</p>
               </div>
             ) : (
               items.map((item) => (
