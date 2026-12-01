@@ -32,7 +32,7 @@ export function FormReviewPageInner() {
 
   if (!appReady) return <LoadingScreen message={loadingMessage} />;
 
-  if (dashLoading) return <LoadingScreen message="Memuat data…" />;
+  if (dashLoading) return <LoadingScreen message="Memuat Form Review Demo & BAST…" />;
 
   return (
     <div className="h-screen overflow-hidden flex flex-col relative" style={{

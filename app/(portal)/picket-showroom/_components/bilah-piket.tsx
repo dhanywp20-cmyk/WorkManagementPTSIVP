@@ -5,7 +5,7 @@ import { Ikon } from '@/components/shared/Ikon';
 import { LoadingScreen } from '@/components/shared/LoadingScreen';
 
 export function LapisanMemuatPiket() {
-  return <LoadingScreen message="Memuat Picket Showroom…" />;
+  return <LoadingScreen message="Memuat Piket Showroom…" />;
 }
 
 export function NavigasiMinggu({ wLabel, wLabel2, isCurrWeek, setWeekStart }: {

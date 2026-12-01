@@ -133,7 +133,7 @@ export default function DailyReportPage() {
 
   const { openNewForm, openEditForm, handleSave, updM, updT } = useFormLaporan({ bacaDraf, currentUser, editingId, formDate, formOpen, formReminders, formTickets, formUserId, hapusDraf, isAdmin, loadLiveData, loadReports, manualActs, notify, pulihkanDraf, reminderNotes, setEditingId, setFormDate, setFormLoading, setFormOpen, setFormReminders, setFormTickets, setFormUserId, setManualActs, setReminderNotes, setSaving, setTeamEntries, teamEntries, teamUsers });
 
-  if (!appReady) return <LoadingScreen />;
+  if (!appReady) return <LoadingScreen message="Memuat Daily Report…" />;
 
   const susunDenganAI = async () => {
     setMenyusun(true); setGalatSusun('');

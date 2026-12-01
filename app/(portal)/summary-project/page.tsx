@@ -165,7 +165,7 @@ export default function SummaryProjectPage() {
     setProjectDariUrl(null);
   }, [projectDariUrl, memuat, galat, daftar, beritahu, bukaProject]);
 
-  if (!currentUser || !lingkup || memuat) return <LoadingScreen />;
+  if (!currentUser || !lingkup || memuat) return <LoadingScreen message="Memuat Summary Project…" />;
 
   if (!bolehBukaMenu(currentUser)) {
     return (

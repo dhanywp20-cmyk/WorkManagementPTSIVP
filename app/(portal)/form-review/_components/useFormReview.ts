@@ -24,7 +24,7 @@ export function useFormReview() {
   const [dashLoading, ] = useState(false);
   const [appReady, setAppReady] = useState(false);
   const [loadingBar, setLoadingBar] = useState(0);
-  const [loadingMessage, setLoadingMessage] = useState('Loading...');
+  const [loadingMessage, setLoadingMessage] = useState('Memuat Form Review Demo & BAST…');
 
   const [reviews, setReviews] = useState<ReviewForm[]>([]);
   const [listLoading, setListLoading] = useState(false);
@@ -97,10 +97,10 @@ export function useFormReview() {
     }
     setCurrentUser(user);
 
-    if (user?.role === 'guest') setLoadingMessage('Memuat form review Anda...');
-    else if (user?.role === 'team') setLoadingMessage('Memuat jadwal review tim...');
-    else if (user?.role === 'admin') setLoadingMessage('Memuat semua data review...');
-    else setLoadingMessage('Loading Form Review...');
+    if (user?.role === 'guest') setLoadingMessage('Memuat form review Anda…');
+    else if (user?.role === 'team') setLoadingMessage('Memuat jadwal review tim…');
+    else if (user?.role === 'admin') setLoadingMessage('Memuat semua data review…');
+    else setLoadingMessage('Memuat Form Review Demo & BAST…');
 
     setLoadingBar(20);
     const t1 = setTimeout(() => setLoadingBar(60), 200);

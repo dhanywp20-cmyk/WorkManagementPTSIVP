@@ -37,7 +37,7 @@ function ReminderSchedulePageInner() {
     mulaiBuatReminder, mulaiRequestJadwal, pendingReviewCount, view,
   } = useHalamanJadwal();
 
-  if (!appReady) return <LoadingScreen />;
+  if (!appReady) return <LoadingScreen message="Memuat Request Schedule…" />;
 
   return (
     <KonteksJadwal.Provider value={konteksJadwal}>

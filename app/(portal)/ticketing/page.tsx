@@ -51,7 +51,7 @@ function TicketingSystemInner() {
   } = useTicketing();
 
   if (loading) {
-    return <LoadingScreen message="Memuat Ticketing…" />;
+    return <LoadingScreen message="Memuat Ticket Troubleshooting…" />;
   }
 
   const konteksTicket: NilaiKonteksTicket = {

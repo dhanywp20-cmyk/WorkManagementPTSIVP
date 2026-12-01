@@ -51,7 +51,7 @@ function FormRequireProject({ currentUser }: { currentUser: User }) {
     setEditFormData, setEditFormModal, setEditRoomIdx,
   } = useHalamanRequest({ currentUser });
 
-  if (!appReady) return <LoadingScreen />;
+  if (!appReady) return <LoadingScreen message="Memuat Request Design Project…" />;
 
   const detailRoomStatus = selectedRequest ? getRoomStatus(selectedRequest, detailRoomIdx) : undefined;
   const detailSc = detailRoomStatus ? (statusConfig[detailRoomStatus] || statusConfig.pending) : null;
@@ -165,7 +165,7 @@ export default function Page() {
     setLoading(false);
   }, []);
 
-  if (loading) return <LoadingScreen />;
+  if (loading) return <LoadingScreen message="Memuat Request Design Project…" />;
 
   if (!currentUser) return (
   <ModalPortal>

@@ -49,7 +49,7 @@ export function LoadingScreen({ message = 'Memuat…', onRetry }: {
     <div role="status" aria-live="polite" aria-busy="true"
       className="absolute inset-0 min-h-full flex items-center justify-center z-40 px-4"
       style={{ background: 'var(--permukaan, #fff)' }}>
-      <div className="pemuat-muncul flex flex-col items-center gap-3 w-full max-w-[18rem] px-8 py-7 rounded-2xl text-center"
+      <div className="flex flex-col items-center gap-3 w-full max-w-[18rem] px-8 py-7 rounded-2xl text-center"
         style={{ background: 'var(--permukaan, #fff)', border: '1px solid var(--garis, #e2e8f0)', boxShadow: '0 8px 28px rgba(15,23,42,0.08)' }}>
         <PutaranMemuat ukuran="besar" />
         <div className="space-y-1">
@@ -87,7 +87,7 @@ export function InlineSpinner({ label = 'Memuat data…', className = 'py-16' }:
 }
 
 export function PemuatPindahMenu({ nama }: { nama?: string }) {
-  return <LoadingScreen message={nama ? `Membuka ${nama}…` : 'Membuka halaman…'} />;
+  return <LoadingScreen message={nama ? `Memuat ${nama}…` : 'Memuat…'} />;
 }
 
 export function PemuatTeks({ label = 'Memuat…', className = '' }: { label?: string; className?: string }) {

@@ -23,7 +23,7 @@ function UnitMovementPageInner() {
     logs,
   } = useUnitMovement();
 
-  if (!appReady) return <LoadingScreen message="Memuat Unit Movement…" />;
+  if (!appReady) return <LoadingScreen message="Memuat Unit Movement Log…" />;
 
   if (!isLoggedIn) return (
     <div className="min-h-screen flex items-center justify-center" style={{background: 'var(--latar-halaman)',backgroundSize:'cover'}}>
