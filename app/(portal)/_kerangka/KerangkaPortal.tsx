@@ -156,7 +156,6 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   });
   const renderNavBawah = () => (!layarPenuh && currentUser ? (
     <NavBawahMobile
-      aksen={merek.warnaUtama}
       beranda={{ key: '__dashboard', label: 'Dashboard', ikon: IKON_BERANDA, aktif: showSidebar ? berandaTersorot : true, onPilih: bukaDashboard }}
       menu={menuMobile}
       akun={[

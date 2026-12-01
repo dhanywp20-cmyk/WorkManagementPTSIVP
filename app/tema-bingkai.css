@@ -391,6 +391,27 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
   :root .kerangka-bingkai .bb-muat .judul-sapaan { font-size: 22px !important; }
 }
 
+/* ── Tema HP "Navy Korporat" (< 768px): kepala & nav bawah navy dengan aksen emas, isi abu muda rata
+   selebar layar. Awalan html:not(#tema-hp) menaikkan prioritas di atas aturan gaya Glass/Matte & gelap. ── */
 @media (max-width: 767px) {
-  :root .kerangka-bingkai .panel-dasbor:has(.kepala-superapp) { inset: 0; border-radius: 0; border: 0; }
+  :root { --hp-navy: #0b1f4a; --hp-emas: #f5b400; --hp-latar: #eef1f6; }
+  html:not(#tema-hp) .kerangka-bingkai { background: var(--hp-latar) !important; }
+  html:not(#tema-hp) .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) {
+    inset: 0 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; background: var(--hp-latar) !important;
+  }
+  html:not(#tema-hp) .kerangka-bingkai .nav-bawah-3d { background: var(--hp-navy) !important; border: 0 !important; box-shadow: none !important; }
+
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d { background: var(--hp-navy) !important; border: 0 !important; box-shadow: none !important; }
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d .kepala-merek h1 { color: #fff !important; }
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d .kepala-merek :is(p[style], h1 ~ span[style]) { color: #c9d3e6 !important; }
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d .px-3.py-1\.5.rounded-2xl { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d :is(button[aria-label^="Pencarian"], button[aria-label^="Notifikasi"], button[aria-label$="notifikasi"]) {
+    background: transparent !important; border: 1px solid rgba(255, 255, 255, .22) !important; border-radius: 10px !important;
+    color: #fff !important; box-shadow: none !important;
+  }
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d :is(button[aria-label^="Pencarian"], button[aria-label$="notifikasi"]) svg { color: #fff !important; }
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d button[aria-label^="Notifikasi"] > span {
+    background: var(--hp-emas) !important; color: var(--hp-navy) !important; box-shadow: 0 0 0 2px var(--hp-navy) !important;
+  }
+  html:not(#tema-hp) .kerangka-bingkai .kepala-3d button[aria-label^="Profil"] { border-radius: 10px !important; }
 }

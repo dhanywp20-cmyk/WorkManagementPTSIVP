@@ -19,6 +19,10 @@ export const BUKA_MENU_MOBILE = 'pts:buka-menu-mobile';
 
 export const bukaMenuMobile = () => window.dispatchEvent(new Event(BUKA_MENU_MOBILE));
 
+export const BUKA_AKUN_MOBILE = 'pts:buka-akun-mobile';
+
+export const bukaAkunMobile = () => window.dispatchEvent(new Event(BUKA_AKUN_MOBILE));
+
 export function bagiNav<T extends { key: string }>(menu: T[]): { tetap: T[]; semua: T[] } {
   const semua = urutNav(menu);
   return { tetap: semua.slice(0, MENU_TETAP), semua };

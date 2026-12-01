@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
-import { BUKA_MENU_MOBILE, bagiNav, jumlahLencana, type MenuNav } from './nav-bawah';
+import { BUKA_AKUN_MOBILE, BUKA_MENU_MOBILE, bagiNav, jumlahLencana, type MenuNav } from './nav-bawah';
+import { EMAS, NAVY, NAV_REDUP } from './tema-hp';
 import { IkonGaya, useGaya } from '@/components/shared/Tema';
 import { IkonNav, UbinMenu } from './ubin-menu';
 import { LembarMobile } from './LembarMobile';
@@ -38,18 +39,19 @@ export const IKON_AKUN = {
 
 type Lembar = 'menu' | 'akun' | null;
 
-export function NavBawahMobile({ beranda, menu, akun, aksen = '#b45309' }: {
+export function NavBawahMobile({ beranda, menu, akun }: {
   beranda: Omit<MenuNav, 'ikon'> & { ikon?: ReactNode };
   menu: MenuNav[];
   akun: MenuNav[];
-  aksen?: string;
 }) {
   const [matte, tukarGaya] = useGaya();
   const [lembar, setLembar] = useState<Lembar>(null);
   useEffect(() => {
-    const buka = () => setLembar('menu');
-    window.addEventListener(BUKA_MENU_MOBILE, buka);
-    return () => window.removeEventListener(BUKA_MENU_MOBILE, buka);
+    const bukaMenu = () => setLembar('menu');
+    const bukaAkun = () => setLembar('akun');
+    window.addEventListener(BUKA_MENU_MOBILE, bukaMenu);
+    window.addEventListener(BUKA_AKUN_MOBILE, bukaAkun);
+    return () => { window.removeEventListener(BUKA_MENU_MOBILE, bukaMenu); window.removeEventListener(BUKA_AKUN_MOBILE, bukaAkun); };
   }, []);
 
   const { tetap, semua } = bagiNav(menu);
@@ -70,7 +72,7 @@ export function NavBawahMobile({ beranda, menu, akun, aksen = '#b45309' }: {
   return (
     <>
       <nav aria-label="Menu utama" className="nav-bawah-3d md:hidden shrink-0 relative"
-        style={{ background: '#ffffff', borderTop: '1px solid rgba(15,23,42,0.08)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+        style={{ background: NAVY, paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <div className="grid h-[60px]" style={{ gridTemplateColumns: `repeat(${tombol.length}, minmax(0, 1fr))` }}>
           {tombol.map(m => {
             const aktif = aktifKah(m);
@@ -78,18 +80,19 @@ export function NavBawahMobile({ beranda, menu, akun, aksen = '#b45309' }: {
               <button key={m.key} type="button" onClick={m.onPilih} aria-current={aktif ? 'page' : undefined}
                 aria-label={m.badge ? `${m.label}, ${m.badge} baru` : m.label}
                 aria-haspopup={m.key === '__menu' || m.key === '__akun' ? 'dialog' : undefined}
-                className="flex flex-col items-center justify-center gap-[4px] min-w-0 select-none [-webkit-tap-highlight-color:transparent]">
-                <span className="pil-nav flex items-center justify-center w-[56px] h-[30px] rounded-full transition-colors duration-200"
-                  style={{ position: 'relative', background: aktif ? `color-mix(in srgb, ${aksen} 13%, transparent)` : 'transparent', color: aktif ? aksen : '#64748b' }}>
+                className="relative flex flex-col items-center justify-center gap-[4px] min-w-0 select-none [-webkit-tap-highlight-color:transparent]"
+                style={{ color: aktif ? '#ffffff' : NAV_REDUP }}>
+                {aktif && <span aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[28px] h-[3px] rounded-b-[3px]" style={{ background: EMAS }} />}
+                <span className="pil-nav flex items-center justify-center w-[56px] h-[30px]" style={{ position: 'relative' }}>
                   <IkonNav ikon={m.ikon} ukuran={22} />
                   {!!m.badge && m.badge > 0 && (
-                    <span className="absolute top-[-2px] right-[8px] min-w-[16px] h-[16px] px-[4px] rounded-full bg-red-600 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white tabular-nums">
+                    <span className="absolute top-[-2px] right-[8px] min-w-[16px] h-[16px] px-[4px] rounded-full text-[10px] font-extrabold leading-none flex items-center justify-center tabular-nums"
+                      style={{ background: EMAS, color: NAVY }}>
                       {m.badge > 99 ? '99+' : m.badge}
                     </span>
                   )}
                 </span>
-                <span className={`w-full px-0.5 truncate text-center text-[11px] leading-none tracking-[0.01em] ${aktif ? 'font-semibold' : 'font-medium'}`}
-                  style={{ color: aktif ? aksen : '#475569' }}>{m.pendek ?? m.label}</span>
+                <span className={`w-full px-[2px] truncate text-center text-[11px] leading-none tracking-[0.01em] ${aktif ? 'font-bold' : 'font-medium'}`}>{m.pendek ?? m.label}</span>
               </button>
             );
           })}
