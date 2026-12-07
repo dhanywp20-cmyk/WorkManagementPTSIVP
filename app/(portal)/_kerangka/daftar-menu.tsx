@@ -66,7 +66,7 @@ export const DAFTAR_MENU: MenuItem[] = [
     title: 'Database PTS', icon: '💼', key: 'database-pts',
     gradient: 'from-indigo-700 via-indigo-600 to-indigo-500',
     description: 'Central repository & documentation',
-    items: [{ name: 'Access Database', url: 'https://1drv.ms/f/c/25d404c0b5ee2b43/IgBDK-61wATUIIAlAgQAAAAAAZWW6TamAlBHUnCoirmplNs', icon: '🗃️', embed: false, external: true }]
+    items: [{ name: 'Access Database', url: 'https://1drv.ms/f/c/4f099d9b32893afe/IgAu_IUfqdXvQZHLzHDTUitrAX1J00obf2mUXcTL1mvsXkY?e=lexRhK', icon: '🗃️', embed: false, external: true }]
   },
   {
     title: 'Unit Movement Log', icon: '🚚', key: 'unit-movement',
