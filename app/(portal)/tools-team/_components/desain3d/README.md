@@ -53,6 +53,7 @@ Arah ketergantungan **satu arah**: `panel → (aksi, simpan, ekspor, mesin) → 
 | `rasioLayar.ts` | ganti rasio layar proyektor seperti kalkulator Panasonic / Epson / Vivitek: rasio lebih lebar = lebar tetap, lebih sempit dari panel proyektor = tinggi tetap (21:9 = 64:27) |
 | `titikUkur.ts` | magnet penggaris: pojok / tengah sisi / pusat gambar proyektor, lensa, pojok layar - ukuran penggaris = kalkulator lensa |
 | `tampak2d.ts` | mode 2D (tampak atas / depan / belakang / samping): kontur benda, sinar, garis ukur mm (ruang, proyektor ke dinding / lantai / plafon, jarak lempar L, ukuran gambar) |
+| `pandangan.ts` | pandangan tersimpan (seperti Scenes SketchUp): sudut kamera bernama di `ruang.pandangan`, maks 12, dibersihkan saat dibuka (uji/desain3d-pandangan.ts); UI `panel/PandanganTersimpan.tsx` di menu Kamera |
 | `index.ts` | barrel: `import { ... } from '../inti'` |
 
 ## bangun/ — geometri three.js

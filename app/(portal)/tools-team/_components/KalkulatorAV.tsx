@@ -4,6 +4,7 @@ import { KalkulatorDaya } from './av/KalkulatorDaya';
 import { KalkulatorDisplay } from './av/KalkulatorDisplay';
 import { KalkulatorLayar } from './av/KalkulatorLayar';
 import { KalkulatorPoE } from './av/KalkulatorPoE';
+import { KalkulatorKamera } from './av/KalkulatorKamera';
 import { KalkulatorProyektor } from './av/KalkulatorProyektor';
 import { KalkulatorRak } from './av/KalkulatorRak';
 import { KalkulatorSinyal } from './av/KalkulatorSinyal';
@@ -23,6 +24,7 @@ const SUB_AV = [
   { k: 'daya', judul: 'Daya & Panas', ikon: '⚡', C: KalkulatorDaya },
   { k: 'rak', judul: 'Rak', ikon: '🗄', C: KalkulatorRak },
   { k: 'poe', judul: 'PoE', ikon: '🔌', C: KalkulatorPoE },
+  { k: 'kamera', judul: 'Kamera', ikon: '📷', C: KalkulatorKamera },
 ] as const;
 
 export function KalkulatorAV() {
