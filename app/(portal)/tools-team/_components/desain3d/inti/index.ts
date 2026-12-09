@@ -1,4 +1,5 @@
 export * from './tipe';
+export * from './pandangan';
 export * from './ruang';
 export * from './produk';
 export * from './katalog';

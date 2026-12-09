@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { type Benda, keDunia, lensaProyektor, ruangDari } from '../inti';
+import { type Benda, dariBawah, keDunia, lensaProyektor, type Pandangan, ruangDari, type Titik } from '../inti';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import { ARAH_SUDUT, type Mesin, type Sudut } from './tipe';
 import { posisiPas, terbangKe } from './kamera';
@@ -67,6 +67,20 @@ export function useKamera(K: KeadaanDesain) {
     terbangKe(m, m.orbit.target.clone().add(jauh), m.orbit.target.clone());
   };
 
+  const ambilPandangan = (): { pos: Titik; target: Titik } | null => {
+    const m = mesin.current; if (!m) return null;
+    const p = m.kamera.position, t = m.orbit.target;
+    return { pos: [p.x, p.y, p.z], target: [t.x, t.y, t.z] };
+  };
+
+  const kePandangan = (v: Pandangan) => {
+    const m = mesin.current; if (!m) return;
+    orbitBiasa(m, dariBawah(v) ? Math.PI - 0.08 : SUDUT_BIASA);
+    sudutRef.current = 'iso';
+    setTampilan('3d');
+    terbangKe(m, new m.THREE.Vector3(...v.pos), new m.THREE.Vector3(...v.target));
+  };
+
   const fokusBenda = () => {
     const m = mesin.current; const o = pilih ? m?.cache.get(pilih)?.obj : null;
     if (!m || !o) return;
@@ -107,5 +121,5 @@ export function useKamera(K: KeadaanDesain) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ruang, siap]);
 
-  return { fokusBenda, fokusKotak, kameraKe, lihatPlafon, pasKeLayar, pilihSudut, putarKamera, zoom };
+  return { ambilPandangan, fokusBenda, fokusKotak, kameraKe, kePandangan, lihatPlafon, pasKeLayar, pilihSudut, putarKamera, zoom };
 }

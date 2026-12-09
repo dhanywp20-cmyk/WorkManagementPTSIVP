@@ -116,6 +116,7 @@ export interface Ruang {
    warnaDinding?: string;
   teksturLantai?: TeksturRuang; teksturDinding?: TeksturRuang;
   penggaris?: { id: string; a: Titik; b: Titik }[];
+  pandangan?: Pandangan[];
   dindingDepan?: 'polos' | 'marmer' | 'kayu';
   modelPlafon?: ModelPlafon;
    cahaya?: 'terang' | 'koridor' | 'redup' | 'gelap';
@@ -127,6 +128,7 @@ export interface Ruang {
   r2?: RuangSambung | null;
   lain?: RuangSambung[];
 }
+export interface Pandangan { id: string; nama: string; pos: Titik; target: Titik }
 export interface RuangSambung {
     aktif: boolean; p: number; l: number; t: number; lantai: Ruang['lantai']; pintu: boolean;
      warnaLantai?: string;
