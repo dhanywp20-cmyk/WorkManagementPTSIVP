@@ -95,7 +95,7 @@ export function potongan2D(pd: Pandang2D, ruang: Ruang, semua: Benda[], tampil: 
       for (let i = 0; i + 1 < t.length; i++) if (ada(t[i], t[i + 1])) ukur.push(buat(t[i], t[i + 1]));
     };
     bantu.push([[lu, lv], [uSeberang, lv]]);
-    rantai(dinding ? [k.v0, lv, k.v1] : [k.v0, lv], (a, b) => ({ a: [uSeberang, a], b: [uSeberang, b], nilai: b - a, geser: arahLuar * J * 0.8, jenis: 'dinding' }));
+    rantai(dinding ? [k.v0, lv, k.v1] : [k.v0, lv], (a, b) => ({ a: [uSeberang, a], b: [uSeberang, b], nilai: b - a, geser: arahLuar * J * 0.8, jenis: 'ruang' }));
     if (dinding) {
       ukur.push({ a: [Math.min(uT, lu), lv], b: [Math.max(uT, lu), lv], nilai: Math.abs(lu - uT), geser: 0, jenis: 'throw', awalan: 'L = ' });
       rantai([k.v0, sb.v0, sb.v1, k.v1], (a, b) => ({ a: [uT, a], b: [uT, b], nilai: b - a, geser: -arahLuar * J * 0.8, jenis: 'gambar' }));

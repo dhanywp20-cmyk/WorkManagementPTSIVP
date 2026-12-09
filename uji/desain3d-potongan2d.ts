@@ -38,9 +38,9 @@ const L = t.ukur.find(u => u.jenis === 'throw');
 cek('L = jarak lensa ke dinding (datar)', !!L && L.awalan === 'L = ' && dekat(L.nilai, lensa[0] * 1000, 1), `${L?.nilai} vs ${lensa[0] * 1000}`);
 const sisiDinding = t.ukur.filter(u => u.jenis === 'gambar' && u.a[0] === u.b[0]);
 cek('rantai ukur di sisi dinding (luar kotak) = tinggi ruang', sisiDinding.length >= 2 && dekat(sisiDinding.reduce((s, u) => s + u.nilai, 0), 2400, 2) && sisiDinding.every(u => u.a[0] - u.geser < k.u0));
-const kanannya = t.ukur.filter(u => u.jenis === 'dinding');
+const kanannya = t.ukur.filter(u => u.jenis === 'ruang' && !u.tebal);
 cek('tinggi lensa & lensa ke plafon di luar kotak kanan', kanannya.length === 2 && kanannya.every(u => u.a[0] - u.geser > k.u1) && kanannya.some(u => dekat(u.nilai, lensa[1] * 1000, 1)));
-cek('ukuran ruang di luar kotak', t.ukur.filter(u => u.jenis === 'ruang').length === 2);
+cek('ukuran ruang (tebal) 2 garis', t.ukur.filter(u => u.jenis === 'ruang' && u.tebal).length === 2);
 cek('label 1 nama dengan jumlah unit', t.label.length === 1 && t.label[0].teks === 'Vivitek DH2360Z-ST · 2 unit');
 cek('judul cetak = tampak samping dinding', namaArah(t).startsWith('Tampak samping · tembakan ke dinding kiri'));
 cek('legenda menjelaskan L & bagian dinding terkena gambar', legendaTampak2D(t, OPSI_2D_PENUH).includes('jarak lempar') && legendaTampak2D(t, OPSI_2D_PENUH).includes('terkena gambar'));
@@ -49,7 +49,7 @@ const tk = potongan2D(daftar[2], ruang, semua), kk = tk.ruang[0], dk = tk.sinar[
 cek('tampak dinding kanan: dinding di sisi kanan gambar (searah denah)', !!dk && tk.bentuk.every(b => b.id.startsWith('n')));
 cek('dinding kanan: rantai ukur di luar kanan, tinggi lensa di luar kiri, label rata kanan',
   tk.ukur.filter(u => u.jenis === 'gambar' && u.a[0] === u.b[0]).every(u => u.a[0] - u.geser > kk.u1)
-  && tk.ukur.filter(u => u.jenis === 'dinding').every(u => u.a[0] - u.geser < kk.u0) && tk.label[0]?.rata === 'end');
+  && tk.ukur.filter(u => u.jenis === 'ruang' && !u.tebal).every(u => u.a[0] - u.geser < kk.u0) && tk.label[0]?.rata === 'end');
 const beda = [{ ...kiri[0], x: 2.5 }, kiri[1]];
 const tA = potongan2D(pKiri, ruang, beda, undefined, 'k0'), tB = potongan2D(pKiri, ruang, beda, undefined, 'k1');
 cek('proyektor terpilih jadi acuan ukuran', tA.ukur.find(u => u.jenis === 'throw')!.nilai < tB.ukur.find(u => u.jenis === 'throw')!.nilai - 500);

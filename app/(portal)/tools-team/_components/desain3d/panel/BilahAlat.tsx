@@ -90,7 +90,7 @@ export function BilahAlat({ a }: { a: AlatDesain }) {
             aktif={daftarKanvas} onClick={() => setDaftarKanvas(!daftarKanvas)} />
           <Pemisah />
           <Segmen label="Sudut pandang" nilai={a.K.mode2D ? ('' as typeof tampilan) : tampilan} opsi={SUDUT} onPilih={v => { a.K.setMode2D(null); a.kamera.pilihSudut(KAMERA[v]); }} />
-          <TombolIkon ikon={PenTool} label="Mode 2D: tampak atas, depan, belakang & samping dengan garis ukur (seperti Illustrator)" teks="2D"
+          <TombolIkon ikon={PenTool} label="Mode 2D: denah & tampak samping tiap dinding yang ditembak proyektor, dengan garis ukur" teks="2D"
             aktif={!!a.K.mode2D} onClick={() => a.K.setMode2D(a.K.mode2D ? null : 'atas')} />
           <Pemisah className="max-sm:hidden" />
           <span tabIndex={0} className={`${kelasIkon} cursor-help max-sm:!hidden`} aria-label={`Pintasan & kontrol: ${BANTUAN_KONTROL}`} title={BANTUAN_KONTROL}><Keyboard size={16} /></span>
