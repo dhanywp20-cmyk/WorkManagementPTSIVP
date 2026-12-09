@@ -33,7 +33,6 @@ export function ukuranIFP(diag: number): { w: number; h: number; d: number } {
 }
 export const RASIO_LAYAR: RasioLayar[] = ['16:9', '16:10', '4:3', '21:9'];
 export function ukuranLayar(diag: number, rasio: RasioLayar | string) {
-  // 21:9 layar = 64:27 (2,37:1) seperti panel proyektor & kalkulator Panasonic / Epson / Vivitek
   const [a, b] = String(rasio) === '21:9' ? [64, 27] : (String(rasio).match(/^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)$/)?.slice(1).map(Number) ?? [16, 9]) as number[];
   const u = ukuranDariDiagonal(diag, a, b);
   return { w: u.lebarM, h: u.tinggiM };

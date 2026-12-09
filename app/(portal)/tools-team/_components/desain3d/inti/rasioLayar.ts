@@ -8,20 +8,12 @@ const pecah = (r: string): [number, number] => {
 };
 const kunciRasio = (r: string): RasioProyektor => (RASIO_PROYEKTOR[r as RasioProyektor] ? (r as RasioProyektor) : '16:9');
 
-/** Proyektor yang sinarnya jatuh ke layar ini (dipakai sebagai acuan panel saat ganti rasio layar). */
 export function proyektorMenujuLayar(l: Benda, semua: Benda[], ruang: Ruang | null): Benda | null {
   if (!ruang) return null;
   for (const p of semua) if (p.jenis === 'proyektor' && sinarProyektor(p, semua, ruang).layar?.id === l.id) return p;
   return null;
 }
 
-/**
- * Ganti rasio layar proyektor seperti kalkulator Panasonic TDC (jarak tetap, gambar mengikuti panel):
- * sinyal yang lebih lebar dari / sama dengan panel = lebar tetap, tinggi berubah (letterbox);
- * sinyal yang lebih sempit dari panel = tinggi tetap, lebar berubah (pillarbox).
- * Contoh TDC PT-MZ882 (WUXGA) di 5 m: 16:10 3,084 × 1,928 → 16:9 3,084 × 1,735 → 21:9 3,084 × 1,301 → 4:3 2,570 × 1,927.
- * Tanpa proyektor yang mengarah ke layar: lebar tetap, tinggi yang berubah.
- */
 export function gantiRasioLayar(l: Benda, rasio: RasioLayar, panel: RasioProyektor | null): { rasio: RasioLayar; diag: number; w: number; h: number } {
   const lama = l.rasio ?? '16:9', [a, b] = pecah(rasio);
   let w = l.w;

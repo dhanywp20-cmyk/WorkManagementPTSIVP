@@ -1,16 +1,10 @@
 import { keDunia, sinarProyektor } from './proyektor';
 import type { Benda, Ruang, Titik } from './tipe';
 
-/** Jarak tangkap magnet penggaris (m): klik sedekat ini ke titik penting langsung menempel tepat di titik itu. */
 export const MAGNET_UKUR = 0.15;
 
 const tengah = (a: Titik, b: Titik): Titik => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 
-/**
- * Titik penting untuk penggaris: pojok, tengah sisi & pusat gambar proyektor (persis ukuran kalkulator lensa:
- * lebar = (L + b) / TR), titik lensa, dan pojok muka layar proyektor. Supaya ukuran yang dibaca penggaris
- * sama dengan kalkulator, bukan selisih karena klik meleset atau dibulatkan ke grid.
- */
 export function titikPentingUkur(benda: Benda[], ruang: Ruang): Titik[] {
   const hasil: Titik[] = [];
   for (const b of benda) {
@@ -24,7 +18,6 @@ export function titikPentingUkur(benda: Benda[], ruang: Ruang): Titik[] {
   return hasil;
 }
 
-/** Titik penting terdekat dalam radius magnet, atau null. */
 export function magnetUkur(p: Titik, titik: Titik[], radius = MAGNET_UKUR): Titik | null {
   let terbaik: Titik | null = null, jarak = radius;
   for (const t of titik) {

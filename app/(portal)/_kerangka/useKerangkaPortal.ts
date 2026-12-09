@@ -79,6 +79,7 @@ export function useKerangkaPortal() {
     const el = isiEl;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const ukur = () => {
+      if (el.clientHeight === 0) return;
       el.style.setProperty('--tinggi-isi', `${el.clientHeight}px`);
       const bawah = Math.max(0, window.innerHeight - el.getBoundingClientRect().bottom);
       document.documentElement.style.setProperty('--jarak-bawah-isi', `${Math.round(bawah)}px`);

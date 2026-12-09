@@ -80,7 +80,6 @@ export function gambarPenggaris(m: Mesin, daftar: GarisPenggaris[], titikAwal: T
   if (titikAwal) titik(titikAwal);
 }
 
-/** Garis jarak benda ke dinding X / Z, lantai & plafon (Y). Daftar kosong = hapus. */
 export function gambarJarakDinding(m: Mesin, daftar: { b: Benda; k: Kotak | null }[]) {
   const g = grup(m, 'presisi-jarak');
   for (const { b, k } of daftar) if (k && b.jenis !== 'teks') jarakSatuBenda(m, g, b, k);

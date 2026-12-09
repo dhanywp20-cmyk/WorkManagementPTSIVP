@@ -9,7 +9,6 @@ const WARNA: Partial<Record<string, [string, string]>> = {
   proyektor: ['#3f3f46', '#18181b'], layar: ['#ffffff', '#334155'], bidang: ['#f8fafc', '#475569'],
 };
 
-/** Garis ukur: kaki ukur, garis utama, batang ujung tegak lurus, angka mm di tengah (seperti gambar kerja). */
 function garisUkur(u: Ukur2D, fs: number, ns: string, k: number): string {
   const dx = u.b[0] - u.a[0], dy = u.b[1] - u.a[1], L = Math.hypot(dx, dy) || 1, d = [dx / L, dy / L], n = [-d[1], d[0]];
   const a = [u.a[0] + n[0] * u.geser, u.a[1] + n[1] * u.geser], b = [u.b[0] + n[0] * u.geser, u.b[1] + n[1] * u.geser];
@@ -22,13 +21,12 @@ function garisUkur(u: Ukur2D, fs: number, ns: string, k: number): string {
   let sudut = (Math.atan2(d[1], d[0]) * 180) / Math.PI;
   if (sudut > 90.5 || sudut < -89.5) sudut += 180;
   const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ukuran = u.tebal ? fs * 1.25 : fs;
-  return `${s}<g transform="translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) rotate(${sudut.toFixed(2)})"><text y="${(-ukuran * 0.35).toFixed(1)}" text-anchor="middle" font-size="${ukuran.toFixed(1)}" font-weight="700" fill="${WARNA_UKUR}" stroke="#fff" stroke-width="${(ukuran * 0.25).toFixed(1)}" paint-order="stroke" font-family="system-ui,Segoe UI,Arial,sans-serif">${angkaMm(u.nilai)}</text></g>`;
+  const posisi = `translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) rotate(${sudut.toFixed(2)})`;
+  const gaya = `font-size="${ukuran.toFixed(1)}" font-weight="700" fill="${WARNA_UKUR}" stroke="#fff" stroke-width="${(ukuran * 0.25).toFixed(1)}"`;
+  return `${s}<g transform="${posisi}"><text y="${(-ukuran * 0.35).toFixed(1)}" text-anchor="middle" ${gaya}`
+    + ` paint-order="stroke" font-family="system-ui,Segoe UI,Arial,sans-serif">${angkaMm(u.nilai)}</text></g>`;
 }
 
-/**
- * Isi gambar 2D sebagai SVG (satuan mm). `fs` = tinggi huruf ukur (mm), `layar` = garis tidak ikut membesar saat zoom.
- * Dipakai di kanvas 2D (dalam <g> yang di-zoom) dan lembar cetak.
- */
 export function isiTampak2D(t: Tampak2D, fs: number, layar = false, ukur = true, k = 1): string {
   const ns = layar ? ' vector-effect="non-scaling-stroke"' : '', sw = (n: number) => (n * k).toFixed(2);
   let s = '';
@@ -43,7 +41,6 @@ export function isiTampak2D(t: Tampak2D, fs: number, layar = false, ukur = true,
   return s;
 }
 
-/** Lembar cetak A4 landscape: kepala ringkas kiri atas + judul kanan atas + gambar (tanpa tulisan lain). */
 export function htmlCetakTampak2D(t: Tampak2D, kepala: { label: string; nilai: string }[], judul: string): string {
   const { u0, u1, v0, v1 } = t.batas, W = u1 - u0, H = v1 - v0, fs = Math.max(W, H) / 95;
   const nama = ARAH_TAMPAK.find(x => x.v === t.arah)?.l ?? t.arah;

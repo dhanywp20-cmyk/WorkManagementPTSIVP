@@ -17,7 +17,6 @@ export function useAlatKanvas(a: AlatDesain) {
     if (!ukur) { klikUkurRef.current = null; return; }
     const penting = titikPentingUkur(benda, ruang);
     klikUkurRef.current = p => {
-      // magnet ke pojok / tengah sisi gambar proyektor, lensa & pojok layar dulu - baru snap grid
       const t = magnetUkur(p, penting) ?? titikSnap(p, snap);
       if (!titikUkur) { setTitikUkur(t); return; }
       setTitikUkur(null);

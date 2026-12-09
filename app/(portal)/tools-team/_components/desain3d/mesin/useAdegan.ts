@@ -102,7 +102,6 @@ export function useAdegan(K: KeadaanDesain) {
   }, [ruang.penggaris, titikUkur, siap, mesin, setRuang]);
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;
-    // dipilih -> benda itu; tidak ada yang dipilih -> semua proyektor (jarak ke dinding X/Z, lantai & plafon)
     const satu = pilih && !pilihLain.length ? benda.find(x => x.id === pilih) ?? null : null;
     const daftar = !jarakDinding ? [] : satu ? [satu] : pilih ? [] : benda.filter(x => x.jenis === 'proyektor');
     gambarJarakDinding(m, daftar.map(b => ({ b, k: kotakRuang[ruangDari(ruang, b.x)] ?? null })));

@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import { type Benda, idBaru, type Langkah, selisihLangkah, sudutTapak, tampilDi, terapkanLangkah } from '../inti';
 
 const CELAH_DUPLIKAT = 0.1;
-/** Salinan pertama Ctrl+D: tepat di samping kanan benda (ikut putaran benda), berjarak 10 cm - tidak menumpuk. */
 function keSamping(b: Benda, semua: Benda[], batas: { x: number; z: number }): Benda {
   const r = (v: number) => Math.round(v * 1000) / 1000;
   if (semua.length === 1) {

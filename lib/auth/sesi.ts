@@ -5,7 +5,6 @@ import { SESSION_DURATION_MS } from '../constants';
 const SS_USER = 'ivp_user';
 const SS_TIME = 'ivp_login_time';
 
-/** Sama dengan EVENT_SESI di components/shared/Tema.tsx: mode gelap navy (Glass) mengikuti ada/tidaknya sesi. */
 function kabariSesi(): void {
   try { window.dispatchEvent(new Event('wm-sesi')); } catch {}
 }

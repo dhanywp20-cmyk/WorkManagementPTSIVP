@@ -8,11 +8,6 @@ import type { AlatDesain } from './alat';
 type Seret = { jenis: 'benda' | 'kanvas'; x0: number; y0: number; dx: number; dy: number; ids: string[]; ox0: number; oy0: number };
 const HURUF_PX = 12;
 
-/**
- * Mode 2D seperti Illustrator: tampak atas / depan / belakang / samping, digambar dari desain 3D yang sama.
- * Klik = pilih (Shift / Ctrl = tambah), seret benda = geser di bidang tampak, seret area kosong = geser kanvas,
- * roda mouse = zoom. Ctrl+D (duplikat & ulangi jarak) dan Delete tetap jalan karena memakai pilihan yang sama.
- */
 export function Tampak2D({ a }: { a: AlatDesain }) {
   const { mode2D, setMode2D, benda, ruang, pilih, pilihLain, setPilih, setPilihLain, setBenda, snap, batas, plafonDi, hanyaLihat, bukaAtur, namaDesain } = a.K;
   const arah: ArahTampak = mode2D ?? 'atas';

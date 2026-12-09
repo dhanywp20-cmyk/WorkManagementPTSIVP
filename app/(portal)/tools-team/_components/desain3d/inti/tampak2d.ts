@@ -2,11 +2,6 @@ import { keDunia, sinarProyektor, throwRatioDari } from './proyektor';
 import { daftarRuang, ruangDari } from './ruang';
 import type { Benda, Ruang, Titik } from './tipe';
 
-/**
- * Mode 2D (seperti gambar kerja Illustrator): tampak atas / depan / belakang / kiri / kanan.
- * Satuan 2D = mm; u ke kanan, v ke bawah (koordinat SVG). Nama tampak = dinding yang dilihat, sama dengan kamera 3D
- * (depan = melihat dinding depan z = 0, kiri = melihat dinding kiri x = 0).
- */
 export type ArahTampak = 'atas' | 'depan' | 'belakang' | 'kiri' | 'kanan';
 export const ARAH_TAMPAK: { v: ArahTampak; l: string }[] = [
   { v: 'atas', l: 'Atas' }, { v: 'depan', l: 'Depan' }, { v: 'belakang', l: 'Belakang' }, { v: 'kiri', l: 'Samping kiri' }, { v: 'kanan', l: 'Samping kanan' },
@@ -24,7 +19,6 @@ export function ke2D(arah: ArahTampak, [x, y, z]: Titik): T2 {
   }
 }
 
-/** Geser di layar 2D (mm) -> geser di dunia (m): dx, naik (elev), dz. */
 export function geserDunia(arah: ArahTampak, du: number, dv: number): { dx: number; dy: number; dz: number } {
   const u = du / 1000, v = dv / 1000;
   switch (arah) {
@@ -60,14 +54,12 @@ export function diDalam(pg: T2[], [x, y]: T2): boolean {
 
 export interface Bentuk2D { id: string; jenis: Benda['jenis']; nama: string; poligon: T2[]; kotak: { u0: number; u1: number; v0: number; v1: number } }
 export interface Sinar2D { id: string; poligon: T2[]; gambar: T2[] }
-/** Garis ukur merah: a-b diukur, digambar bergeser `geser` mm tegak lurus garis (0 = di tempat). */
 export interface Ukur2D { a: T2; b: T2; nilai: number; geser: number; tebal?: boolean }
 export interface Tampak2D {
   arah: ArahTampak; ruang: { u0: number; u1: number; v0: number; v1: number }[]; bentuk: Bentuk2D[]; sinar: Sinar2D[]; ukur: Ukur2D[];
   batas: { u0: number; u1: number; v0: number; v1: number };
 }
 
-/** 8 pojok kotak benda (ikut rotasi), sudah dalam koordinat dunia. */
 function pojokBenda(b: Benda): Titik[] {
   const t: Titik[] = [];
   for (const x of [-1, 1]) for (const y of [0, 1]) for (const z of [-1, 1]) t.push(keDunia(b, [(x * b.w) / 2, y * b.h, (z * b.d) / 2]));
@@ -88,7 +80,6 @@ export function tampak2D(arah: ArahTampak, ruang: Ruang, benda: Benda[]): Tampak
     ukur.push(u);
   };
 
-  // ukuran ruangan: lebar (u) di atas, tinggi / dalam (v) di kanan
   const lebarRuang = Math.max(...kotakRuang.map(k => Math.max(k.u1 - k.u0, k.v1 - k.v0)), 1000);
   const jarakUkur = Math.max(250, lebarRuang * 0.05);
   for (const k of kotakRuang) {
@@ -105,7 +96,6 @@ export function tampak2D(arah: ArahTampak, ruang: Ruang, benda: Benda[]): Tampak
     const bk = bentuk.find(x => x.id === p.id)?.kotak;
     if (!bk || !k) continue;
     const cu = (bk.u0 + bk.u1) / 2, cv = (bk.v0 + bk.v1) / 2;
-    // jarak badan proyektor ke dinding / lantai / plafon terdekat di tiap sumbu tampak
     const kiri = bk.u0 - k.u0, kanan = k.u1 - bk.u1, atas = bk.v0 - k.v0, bawah = k.v1 - bk.v1;
     if (kiri <= kanan) tambah({ a: [k.u0, cv], b: [bk.u0, cv], nilai: kiri, geser: 0 }); else tambah({ a: [bk.u1, cv], b: [k.u1, cv], nilai: kanan, geser: 0 });
     if (arah === 'atas') {
@@ -114,11 +104,9 @@ export function tampak2D(arah: ArahTampak, ruang: Ruang, benda: Benda[]): Tampak
       tambah({ a: [cu, k.v0], b: [cu, bk.v0], nilai: atas, geser: 0 });
       tambah({ a: [cu, bk.v1], b: [cu, k.v1], nilai: bawah, geser: 0 });
     }
-    // jarak lempar L (lensa -> gambar) bila sumbu lensa terlihat sejajar bidang tampak
     const pusat = P([(s.sudut[0][0] + s.sudut[2][0]) / 2, (s.sudut[0][1] + s.sudut[2][1]) / 2, (s.sudut[0][2] + s.sudut[2][2]) / 2]);
     const L2 = Math.hypot(pusat[0] - lensa[0], pusat[1] - lensa[1]);
     if (L2 > s.jarak * 1000 * 0.97) tambah({ a: lensa, b: pusat, nilai: s.jarak * 1000, geser: 0 });
-    // ukuran gambar di bidang (lebar / tinggi yang terlihat di tampak ini)
     const g = kotakDari(gambar);
     if (g.u1 - g.u0 > 50) tambah({ a: [g.u0, g.v1], b: [g.u1, g.v1], nilai: g.u1 - g.u0, geser: jarakUkur * 0.6 });
     if (g.v1 - g.v0 > 50) tambah({ a: [g.u1, g.v0], b: [g.u1, g.v1], nilai: g.v1 - g.v0, geser: jarakUkur * 0.6 });
@@ -129,7 +117,6 @@ export function tampak2D(arah: ArahTampak, ruang: Ruang, benda: Benda[]): Tampak
   return { arah, ruang: kotakRuang, bentuk, sinar, ukur, batas: { u0: kb.u0 - t, u1: kb.u1 + t, v0: kb.v0 - t, v1: kb.v1 + t } };
 }
 
-/** Ringkasan kepala cetak (seperti contoh Illustrator): tampak, proyektor × unit, lensa / TR. */
 export function kepalaTampak(arah: ArahTampak, benda: Benda[]): { label: string; nilai: string }[] {
   const proj = benda.filter(b => b.jenis === 'proyektor');
   const baris = [{ label: 'Tampak', nilai: ARAH_TAMPAK.find(x => x.v === arah)?.l ?? arah }];
