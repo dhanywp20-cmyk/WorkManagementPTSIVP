@@ -2,13 +2,15 @@
 import { useMemo, useState } from 'react';
 import { ConfirmDialog, type ConfirmState, Toast, useNotif } from '@/components/shared';
 import { Modal } from '@/components/shared/Modal';
-import { GitCompare, Upload } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, GitCompare, Upload } from 'lucide-react';
 import { type EntriPustaka, type JenisPustaka, teksDari } from '@/lib/pustaka';
 import { MAKS_BANDING, MIN_BANDING, tampilBidang, tukarPilihan } from '@/lib/pustaka-banding';
 import { FormEntri } from './FormEntri';
 import { BandingPustaka } from './BandingPustaka';
 import { ImporPustaka } from './ImporPustaka';
 import { hapusEntri, usePustaka } from './usePustaka';
+import { SaringPustaka } from './SaringPustaka';
+import { type Saring, SARING_KOSONG, saringEntri, type Urutan, urutBerikut, urutkanEntri } from '@/lib/pustaka-saring';
 
 const tampil = (e: EntriPustaka, k: string, jenis: JenisPustaka) => tampilBidang(e, jenis.bidang.find(x => x.k === k)!);
 
@@ -25,11 +27,24 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
   const kolom = jenis.bidang.filter(b => b.kolom);
   const [milikSaya, setMilikSaya] = useState(false);
   const adaMilik = entri.some(e => e.bolehUbah) && entri.some(e => !e.bolehUbah);
+  const [saring, setSaring] = useState<Saring>(SARING_KOSONG);
+  const [urut, setUrut] = useState<Urutan>(null);
   const daftar = useMemo(() => {
     const q = cari.trim().toLowerCase();
     const sumber = milikSaya && adaMilik ? entri.filter(e => e.bolehUbah) : entri;
-    return q ? sumber.filter(e => `${e.nama} ${Object.values(e.data).join(' ')}`.toLowerCase().includes(q)) : sumber;
-  }, [entri, cari, milikSaya, adaMilik]);
+    const cocok = q ? sumber.filter(e => `${e.nama} ${Object.values(e.data).join(' ')}`.toLowerCase().includes(q)) : sumber;
+    return urutkanEntri(saringEntri(cocok, saring), jenis, urut);
+  }, [entri, cari, milikSaya, adaMilik, saring, urut, jenis]);
+  const kepala = (k: string, l: string) => {
+    const aktif = urut?.k === k, Panah = !aktif ? ArrowUpDown : urut!.naik ? ArrowUp : ArrowDown;
+    return (
+      <th key={k} className="px-3 py-2 text-left whitespace-nowrap" aria-sort={aktif ? (urut!.naik ? 'ascending' : 'descending') : 'none'}>
+        <button type="button" onClick={() => setUrut(u => urutBerikut(u, k))} className={`inline-flex items-center gap-1 font-semibold hover:text-slate-900 ${aktif ? 'text-blue-700' : ''}`}>
+          {l} <Panah size={12} className={aktif ? '' : 'opacity-40'} />
+        </button>
+      </th>
+    );
+  };
   const hapus = (e: EntriPustaka) => setKonfirmasi({
     message: `Hapus "${e.nama}" dari Pustaka?`, danger: true, confirmLabel: 'Hapus',
     description: 'Kalkulator tidak bisa memilihnya lagi. Hasil hitung yang sudah dicetak tidak berubah.',
@@ -62,6 +77,7 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
         )}
       </div>
       <Toast notif={notif} />
+      {!artikel && <SaringPustaka jenis={jenis} s={saring} onUbah={setSaring} jumlah={daftar.length} total={entri.length} />}
       {!artikel && entri.length >= MIN_BANDING && (
         <div className={`flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[12.5px] ${terpilih.length ? 'border-blue-200 bg-blue-50 text-blue-900' : 'border-slate-200 bg-slate-50 text-slate-600'}`}>
           <GitCompare size={15} className="shrink-0" />
@@ -77,7 +93,7 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
       )}
       {memuat ? <p className="text-sm text-slate-500 py-6 text-center">Memuat…</p>
         : gagal ? <p className="text-sm text-rose-700 py-6 text-center">Pustaka tidak bisa dimuat - kalkulator memakai nilai bawaan.</p>
-        : !daftar.length ? <p className="text-sm text-slate-500 py-6 text-center">{cari ? 'Tidak ada yang cocok.' : 'Belum ada isi.'}</p>
+        : !daftar.length ? <p className="text-sm text-slate-500 py-6 text-center">{cari || entri.length ? 'Tidak ada yang cocok.' : 'Belum ada isi.'}</p>
         : artikel ? (
           <div className="grid gap-2.5 sm:grid-cols-2">
             {daftar.map(e => (
@@ -101,8 +117,8 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
             <table className="w-full text-[12.5px]">
               <thead className="bg-slate-50 text-slate-600"><tr>
                 {entri.length >= MIN_BANDING && <th className="w-9 px-3 py-2"><span className="sr-only">Pilih untuk dibandingkan</span></th>}
-                <th className="px-3 py-2 text-left">Nama</th>
-                {kolom.map(b => <th key={b.k} className="px-3 py-2 text-left whitespace-nowrap">{b.l}</th>)}
+                {kepala('nama', 'Nama')}
+                {kolom.map(b => kepala(b.k, b.l))}
                 <th className="px-3 py-2 text-left">Diubah</th>
                 {bolehAtur && <th className="px-3 py-2" />}
               </tr></thead>
