@@ -98,8 +98,8 @@ cek('panel proyektor: status & peringatan silau, pantulan gambar di rincian caha
 
 console.log('\n5. Ekspor: pilihan isi & objek yang disinari');
 const ekspor = readFileSync(`${dir}ekspor/useEkspor.ts`, 'utf8'), menu = readFileSync(`${dir}panel/MenuEkspor.tsx`, 'utf8');
-cek('Cetak / Lembar lengkap bisa tanpa Jadwal kabel & Rack elevation (sakelar tersimpan, bawaan ikut)', /const kabel = kabelCetak \? kabelLengkap\(\) : \[\];/.test(ekspor) && /rakCetak && benda\.some\(b => b\.jenis === 'rak'\)/.test(ekspor)
-  && /useSakelarTersimpan\('wm_desain3d_kabel_cetak', true\)/.test(ekspor) && /useSakelarTersimpan\('wm_desain3d_rak_cetak', true\)/.test(ekspor) && /Jadwal kabel di Cetak/.test(menu) && /Rack elevation di Cetak/.test(menu));
+cek('Cetak / Lembar lengkap bisa tanpa Jadwal kabel & Rack elevation (pilihan bagian tersimpan, bawaan Ringkas)', /const kabel = B\.kabel \? kabelLengkap\(\) : \[\];/.test(ekspor) && /B\.rak && benda\.some\(b => b\.jenis === 'rak'\)/.test(ekspor)
+  && /useRekamTersimpan\('wm_desain3d_isi_cetak', BAGIAN_RINGKAS\)/.test(ekspor) && /ModalIsiCetak/.test(menu));
 const tLengkung = templateRuang('mapping-lengkung'), oLengkung = objekDisinari(tLengkung.benda, tLengkung.ruang);
 cek(`mapping cekung: layar mapping disinari 3 proyektor, tertutup ${((oLengkung[0]?.tertutup ?? 0) * 100).toFixed(0)}%, area blending ${((oLengkung[0]?.tumpang ?? 0) * 100).toFixed(0)}%`,
   oLengkung.length === 1 && oLengkung[0].b.jenis === 'bidang' && oLengkung[0].proyektor.length === 3 && (oLengkung[0].tertutup ?? 0) > 0.95 && (oLengkung[0].tumpang ?? 0) > 0);

@@ -189,9 +189,16 @@ function jendelaAndroid(): JendelaAndroid | null {
   return null;
 }
 
-export function bukaCetak(l: Lembar): void {
+export function siapkanCetak(): { isi: (l: Lembar) => void; batal: () => void } {
   const w = (jendelaAndroid() ?? window).open('', '_blank');
-  if (w) { w.document.write(htmlLembar(l)); w.document.close(); setTimeout(() => w.print(), 400); }
+  return {
+    isi: l => { if (w) { w.document.write(htmlLembar(l)); w.document.close(); setTimeout(() => w.print(), 400); } },
+    batal: () => { try { w?.close(); } catch {  } },
+  };
+}
+
+export function bukaCetak(l: Lembar): void {
+  siapkanCetak().isi(l);
 }
 
 export const namaBerkas = (...bagian: string[]) =>
