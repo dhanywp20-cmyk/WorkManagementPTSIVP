@@ -2,8 +2,8 @@
 import { Maximize, Printer, Ruler, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ARAH_TAMPAK, type ArahTampak, type Benda, bulatkanKe, daftarRuang, deteksiTransformasi, diDalam, geserDunia, idBaru, jepitProyektor, kedalamanDari,
-  ke2D, ke3D, kepalaTampak, MAKS_PENGGARIS, pojokBenda, type T2, tampak2D, tampilDi, type Titik, titikPentingUkur, togglePilih,
+  type Benda, bulatkanKe, daftarPandang2D, daftarRuang, deteksiTransformasi, diDalam, gambar2D, geserDunia, idBaru, jepitProyektor, kedalamanDari,
+  ke2D, ke3D, kepalaTampak, MAKS_PENGGARIS, pojokBenda, proyektorPandang, type T2, tampilDi, type Titik, titikPentingUkur, togglePilih,
 } from '../inti';
 import { htmlCetakTampak2D, isiTampak2D, opsi2DDari, WARNA_PENGGARIS } from '../ekspor/svgTampak2D';
 import type { AlatDesain } from './alat';
@@ -17,13 +17,14 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
   const K = a.K;
   const { mode2D, setMode2D, benda, ruang, setRuang, pilih, pilihLain, setPilih, setPilihLain, setBenda, snap, batas, plafonDi, hanyaLihat, bukaAtur, namaDesain } = K;
   const { alatKanvas, setAlatKanvas, titikUkur, setTitikUkur, sembunyiGolongan, setPesan } = K;
-  const arah: ArahTampak = mode2D ?? 'atas';
+  const tampil = useCallback((b: Benda) => tampilDi(b, sembunyiGolongan), [sembunyiGolongan]);
+  const daftarPandang = useMemo(() => daftarPandang2D(ruang, benda, tampil), [ruang, benda, tampil]);
+  const pd = daftarPandang.find(x => x.kunci === mode2D) ?? daftarPandang[0], arah = pd.arah;
   const ukurAktif = alatKanvas === 'ukur';
   const wadah = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ s: 0.05, ox: 0, oy: 0 });
   const [seret, setSeret] = useState<Seret | null>(null);
   const [kursor, setKursor] = useState<T2 | null>(null);
-  const tampil = useCallback((b: Benda) => tampilDi(b, sembunyiGolongan), [sembunyiGolongan]);
   const o = opsi2DDari(K);
 
   const pindah = useCallback((b: Benda, dxPx: number, dyPx: number, s: number): Benda => {
@@ -44,16 +45,16 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     if (seret.salin) return [...benda, ...benda.filter(b => seret.ids.includes(b.id)).map(b => ({ ...geser(b), id: `~${b.id}` }))];
     return benda.map(b => (seret.ids.includes(b.id) ? geser(b) : b));
   }, [benda, seret, pindah, view.s]);
-  const t = useMemo(() => tampak2D(arah, ruang, tampilBenda, tampil), [arah, ruang, tampilBenda, tampil]);
+  const t = useMemo(() => gambar2D(pd, ruang, tampilBenda, tampil, pilih), [pd, ruang, tampilBenda, tampil, pilih]);
 
   const kunciRuang = daftarRuang(ruang).map(k => [k.x0, k.p, k.l, k.t].join()).join('|');
   const pas = useCallback(() => {
     const el = wadah.current; if (!el) return;
-    const b = tampak2D(arah, ruang, benda, tampil).batas, W = el.clientWidth, H = el.clientHeight - 44;
+    const b = gambar2D(pd, ruang, benda, tampil, pilih).batas, W = el.clientWidth, H = el.clientHeight - 44;
     const s = Math.min(W / (b.u1 - b.u0), H / (b.v1 - b.v0));
     setView({ s, ox: (W - (b.u1 - b.u0) * s) / 2 - b.u0 * s, oy: 44 + (H - (b.v1 - b.v0) * s) / 2 - b.v0 * s });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [arah, kunciRuang]);
+  }, [pd.kunci, kunciRuang]);
   useEffect(() => { pas(); }, [pas]);
 
   useEffect(() => {
@@ -69,10 +70,10 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
 
   const magnet = useMemo(() => {
     if (!ukurAktif) return [];
-    const terlihat = benda.filter(tampil);
+    const diGambar = new Set(t.bentuk.map(b => b.id)), terlihat = benda.filter(b => tampil(b) && diGambar.has(b.id));
     const ruangan = daftarRuang(ruang).flatMap(k => [0, k.t].flatMap(y => [[k.x0, y, 0], [k.x0 + k.p, y, 0], [k.x0, y, k.l], [k.x0 + k.p, y, k.l]] as Titik[]));
     return [...titikPentingUkur(terlihat, ruang), ...terlihat.flatMap(pojokBenda), ...ruangan];
-  }, [ukurAktif, benda, ruang, tampil]);
+  }, [ukurAktif, benda, ruang, tampil, t]);
 
   const keMm = (e: React.PointerEvent): T2 => {
     const r = wadah.current!.getBoundingClientRect();
@@ -148,7 +149,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
   const cetak = () => {
     const w = window.open('', '_blank');
     if (!w) return;
-    const daftar = ARAH_TAMPAK.map(x => ({ t: tampak2D(x.v, ruang, benda, tampil), kepala: kepalaTampak(x.v, benda) }));
+    const daftar = daftarPandang.map(x => ({ t: gambar2D(x, ruang, benda, tampil), kepala: kepalaTampak(x.judul, proyektorPandang(x, ruang, benda, tampil)) }));
     w.document.write(htmlCetakTampak2D(daftar, namaDesain || 'Desain ruang AV', o));
     w.document.close();
   };
@@ -193,9 +194,9 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
       </svg>
       <div className="absolute left-2 right-2 top-2 flex flex-wrap items-center gap-1.5 pointer-events-none">
         <div className="pointer-events-auto flex rounded-lg bg-white shadow-sm border border-slate-200 p-0.5" role="radiogroup" aria-label="Arah tampak 2D">
-          {ARAH_TAMPAK.map(x => (
-            <button key={x.v} type="button" role="radio" aria-checked={arah === x.v} onClick={() => setMode2D(x.v)}
-              className={`h-7 px-2.5 rounded-md text-[12.5px] font-bold ${arah === x.v ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>{x.l}</button>
+          {daftarPandang.map(x => (
+            <button key={x.kunci} type="button" role="radio" aria-checked={pd.kunci === x.kunci} onClick={() => setMode2D(x.kunci)} title={x.judul}
+              className={`h-7 px-2.5 rounded-md text-[12.5px] font-bold whitespace-nowrap ${pd.kunci === x.kunci ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>{x.label}</button>
           ))}
         </div>
         <div className="pointer-events-auto ml-auto flex gap-1">
@@ -203,8 +204,8 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
             onClick={() => { setTitikUkur(null); if (ukurAktif) setAlatKanvas('pilih'); else { setPilih(null); setPilihLain([]); setAlatKanvas('ukur'); } }}
             className={`${TOMBOL} ${ukurAktif ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}><Ruler size={15} /> Penggaris</button>
           <button type="button" onClick={pas} title="Pas ke layar" className={`${TOMBOL} bg-white border-slate-200 text-slate-700 hover:bg-slate-50`}><Maximize size={15} /> Pas</button>
-          <button type="button" onClick={cetak} title="Cetak tampak 2D semua sisi (atas, depan, belakang, kiri, kanan) - A4 landscape"
-            className={`${TOMBOL} bg-white border-slate-200 text-slate-700 hover:bg-slate-50`}><Printer size={15} /> Cetak 5 sisi</button>
+          <button type="button" onClick={cetak} title={`Cetak ${daftarPandang.map(x => x.label.toLowerCase()).join(', ')} - A4 landscape`}
+            className={`${TOMBOL} bg-white border-slate-200 text-slate-700 hover:bg-slate-50`}><Printer size={15} /> Cetak {daftarPandang.length} gambar</button>
           <button type="button" onClick={() => setMode2D(null)} title="Kembali ke 3D" className={`${TOMBOL} border-slate-900 bg-slate-900 text-white hover:bg-slate-800`}><X size={15} /> 3D</button>
         </div>
       </div>

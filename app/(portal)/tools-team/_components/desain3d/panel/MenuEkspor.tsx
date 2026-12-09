@@ -61,8 +61,8 @@ export function MenuEkspor({ a }: { a: AlatDesain }) {
         ))}
         <GarisMenu />
         <div className="px-2.5 py-1.5 space-y-1">
-          <Sakelar label="Tampak 2D (5 sisi) di Cetak" nilai={tampak2DCetak} onUbah={setTampak2DCetak}
-            judul="Sertakan gambar 2D atas, depan, belakang, kiri & kanan di Cetak & Lembar lengkap - isi gambar ikut menu Tampilan (mode 2D)" />
+          <Sakelar label="Gambar 2D (denah & tampak samping) di Cetak" nilai={tampak2DCetak} onUbah={setTampak2DCetak}
+            judul="Sertakan denah & tampak samping tiap dinding yang ditembak proyektor di Cetak & Lembar lengkap - isi gambar ikut menu Tampilan (mode 2D)" />
           <Sakelar label="Jadwal kabel di Cetak" nilai={kabelCetak} onUbah={setKabelCetak} judul="Sertakan tabel jadwal kabel (dari, ke, panjang, jalur) di Cetak & Lembar lengkap" />
           <Sakelar label="Rack elevation di Cetak" nilai={rakCetak} onUbah={setRakCetak} judul="Sertakan gambar isi rack per U di Cetak & Lembar lengkap" />
         </div>

@@ -38,12 +38,12 @@ const urutkan = (a: BarisBom, b: BarisBom) =>
   URUTAN_KATEGORI.indexOf(a.kategori) - URUTAN_KATEGORI.indexOf(b.kategori) || a.item.localeCompare(b.item, 'id');
 
 export function daftarBenda(benda: Benda[]): BarisBom[] {
-  const grup = new Map<string, BarisBom>();
+  const grup = new Map<string, BarisBom>(), trDi = new Map<string, Set<string>>();
   for (const b of benda) {
     if (BUKAN_BARANG.includes(b.jenis)) continue;
     const item = namaItem(b);
     const kategori = kategoriBenda(b.jenis);
-    let jumlah = 1, satuan = 'unit', ukuran = `${fm(b.w)} × ${fm(b.h)} × ${fm(b.d)} m`, catatan = '';
+    let jumlah = 1, satuan = 'unit', ukuran = `${fm(b.w)} × ${fm(b.h)} × ${fm(b.d)} m`, catatan = '', tr = '';
     if (b.jenis === 'videowall') {
       const sp = spekVideowall(b), kol = Math.max(1, b.kol ?? 2), bar = Math.max(1, b.bar ?? 2);
       jumlah = kol * bar; satuan = 'panel'; ukuran = `${fm(sp.w)} × ${fm(sp.h)} m / panel`; catatan = `Susunan ${kol} × ${bar} = ${fm(b.w)} × ${fm(b.h)} m`;
@@ -57,14 +57,16 @@ export function daftarBenda(benda: Benda[]): BarisBom[] {
       catatan = `Permukaan ${PERMUKAAN_LAYAR[permukaanLayarDari(b)].label.toLowerCase()} · gain ${fm(gainLayarDari(b))}`;
     } else if (b.jenis === 'proyektor') {
       const [lo, hi] = zoomLensa(b);
-      catatan = `${lumenDari(b).toLocaleString('id-ID')} lm · TR ${fm(lo)}${hi - lo > 0.005 ? `-${fm(hi)}` : ''}`;
+      catatan = `${lumenDari(b).toLocaleString('id-ID')} lm`;
+      tr = `${fm(lo)}${hi - lo > 0.005 ? `-${fm(hi)}` : ''}`;
     }
     const kunci = `${kategori}|${item}|${ukuran}|${catatan}|${satuan}`;
     const ada = grup.get(kunci);
     if (ada) ada.jumlah += jumlah;
     else grup.set(kunci, { kategori, item, ukuran, jumlah, satuan, catatan, pasang: DIPASANG.includes(b.jenis) });
+    if (tr) trDi.set(kunci, (trDi.get(kunci) ?? new Set<string>()).add(tr));
   }
-  return [...grup.values()].sort(urutkan);
+  return [...grup].map(([k, r]) => (trDi.has(k) ? { ...r, catatan: `${r.catatan} · TR ${[...trDi.get(k)!].sort().join(' / ')}` } : r)).sort(urutkan);
 }
 
 export function bomDesain(benda: Benda[], kabel: JalurKabel[]): BarisBom[] {

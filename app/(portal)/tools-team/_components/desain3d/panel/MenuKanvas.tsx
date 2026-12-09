@@ -98,6 +98,7 @@ export function MenuTampilan({ a }: { a: AlatDesain }) {
           </div>
         </div>
       ))}
+      {mode2D && <p className="px-2.5 pb-2 pt-1 text-[11px] leading-snug text-slate-500">Kabel, sudut pandang, speaker, blending & bayangan ada di mode 3D dan tabel Cetak.</p>}
     </Menu>
   );
 }

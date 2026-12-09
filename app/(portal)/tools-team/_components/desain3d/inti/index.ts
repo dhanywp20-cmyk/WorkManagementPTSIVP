@@ -9,6 +9,7 @@ export * from './badanProyektor';
 export * from './rasioLayar';
 export * from './titikUkur';
 export * from './tampak2d';
+export * from './potongan2d';
 export * from './instalasi';
 export * from './muatDesain';
 export * from './blending';

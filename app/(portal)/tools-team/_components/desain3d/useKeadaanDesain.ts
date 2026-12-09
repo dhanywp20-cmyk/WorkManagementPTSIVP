@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useImporObjek } from './impor/useImporObjek';
-import { analisisDari, type ArahTampak, type Benda, type CahayaDiPermukaan, contohAwal, daftarRuang, golonganDipakai, jalurKabel, type OpsiKelas, type Titik, type Ruang, ruangDari, tinggiAlasDi, type Blending } from './inti';
+import { analisisDari, type Benda, type CahayaDiPermukaan, contohAwal, daftarRuang, golonganDipakai, jalurKabel, type OpsiKelas, type Titik, type Ruang, ruangDari, tinggiAlasDi, type Blending } from './inti';
 import { useRiwayat } from '../bersama/riwayat';
 import { useLayarPenuhAlat } from '../bersama/layarPenuh';
 import type { ConfirmState } from '@/components/shared/ConfirmDialog';
@@ -52,7 +52,7 @@ export function useKeadaanDesain() {
   const bukaSisi = (k: 'kategori' | 'tambah' | 'ruang') => { setPanel(false); setSisi(v => (v === k ? null : k)); };
   const [targetRuang, setTargetRuang] = useState<string>('0');
   const [tampilan, setTampilan] = useState<'3d' | 'atas' | 'kursi'>('3d');
-  const [mode2D, setMode2D] = useState<ArahTampak | null>(null);
+  const [mode2D, setMode2D] = useState<string | null>(null);
   const [modeGizmo, setModeGizmo] = useState<'translate' | 'rotate'>('translate');
   const [ukur, setUkur] = useState(true);
   const [garisUkur, setGarisUkur] = useState(true);

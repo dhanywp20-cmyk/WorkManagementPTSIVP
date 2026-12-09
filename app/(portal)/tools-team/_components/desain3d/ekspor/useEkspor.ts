@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { bukaCetak, esc, type Lembar, namaBerkas, unduhKanvasPNG, unduhLembarPNG, unduhUrl } from '../../bersama/cetak';
 import { instalasiDari, LABEL_INSTALASI } from '../inti';
-import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, ARAH_TAMPAK, tampak2D, tampilDi, formatPanjang, penggarisSah, rincianGaris, type Benda, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
+import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, daftarPandang2D, gambar2D, tampilDi, formatPanjang, penggarisSah, rincianGaris, type Benda, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
 import { denganLegendaSamping, gambarLegendaBaris, htmlLegendaKabel } from '../panel/LegendaKabel';
 import { f } from '../../bersama/ui';
 import { getSession } from '@/lib/auth/sesi';
@@ -18,6 +18,13 @@ function useSakelarTersimpan(kunci: string, awal: boolean): [boolean, (v: boolea
   const [nilai, setNilai] = useState(() => { try { const v = localStorage.getItem(kunci); return v === null ? awal : v === '1'; } catch { return awal; } });
   return [nilai, (v: boolean) => { setNilai(v); try { localStorage.setItem(kunci, v ? '1' : '0'); } catch {  } }];
 }
+
+const gabungBaris = (isi: string[][]) => [...isi.reduce((m, r) => {
+  const k = r.join(''), ada = m.get(k);
+  if (ada) ada.n++; else m.set(k, { r, n: 1 });
+  return m;
+}, new Map<string, { r: string[]; n: number }>()).values()];
+const denganJumlah = ({ r, n }: { r: string[]; n: number }) => [n > 1 ? `${r[0]} (${n} unit)` : r[0], ...r.slice(1)];
 
 export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamera>, 'fokusKotak'>) {
   const { analisis, benda, duaRuang, faktorCustom, infoBlending, jenisPandang, kotakRuang, legendaKabel, mesin, namaDesain, pilih, ruang, setGalat, tampilBlending, targetKontras } = K;
@@ -115,7 +122,8 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
     const cakupanObjek = (o: (typeof disinari)[number]) => (o.tertutup === null ? `Sisi ${o.sisi.join(', ')}`
       : `${fm(o.tertutup * 100, 0)}% tertutup${(o.tumpang ?? 0) > 0.005 ? ` · tumpang (blending) ${fm((o.tumpang ?? 0) * 100, 0)}%` : ''}${o.celah.length ? ` · celah di ${o.celah.join(', ')}` : ''}`);
     const ruangGerak = cekRuangGerak(benda, ruang), opsi2D = opsi2DDari(K);
-    const tampak2DSemua = tampak2DCetak ? ARAH_TAMPAK.map(x => ({ x, t: tampak2D(x.v, ruang, benda, b => tampilDi(b, K.sembunyiGolongan)) })) : [];
+    const tampil2D = (b: Benda) => tampilDi(b, K.sembunyiGolongan);
+    const tampak2DSemua = tampak2DCetak ? daftarPandang2D(ruang, benda, tampil2D).map(x => ({ x, t: gambar2D(x, ruang, benda, tampil2D) })) : [];
     const NAMA_TIPE: Record<string, string> = { kotak: 'Speaker box', dinding6: 'Speaker dinding 6"', kolom: 'Portable aktif (kolom)', linearray: 'Line array' };
     return {
       judul: 'Desain 3D Ruang AV',
@@ -130,48 +138,35 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
           }) },
         ...(penggarisSah(ruang.penggaris).length ? [{ judul: 'Garis ukur', jenis: 'tabel' as const, kepala: ['Garis', 'Panjang', 'Jarak datar', 'Beda tinggi'], rataKanan: [1, 2, 3],
           isi: penggarisSah(ruang.penggaris).map((g, i) => { const r = rincianGaris(g); return [`Garis ${i + 1}`, formatPanjang(Math.hypot(r.datar, r.tinggi)), formatPanjang(r.datar), formatPanjang(r.tinggi)]; }) }] : []),
-        ...tampak2DSemua.map(({ x, t }) => ({ judul: `Tampak 2D · ${x.l}`, jenis: 'html' as const,
-          html: svgTampak2D(t, opsi2D, tinggiPas(t, 182, 225)) + (legendaTampak2D(t, opsi2D) && `<p style="margin:4px 0 0;font-size:10.5px;font-weight:600">${legendaTampak2D(t, opsi2D)}</p>`) })),
-        ...(ruangGerak.length ? [{ judul: 'Cek ruang gerak', jenis: 'tabel' as const, kepala: ['Catatan'], isi: ruangGerak.map(c => [c.pesan]) }] : []),
         { judul: 'Tampilan desain', jenis: 'html',
           html: `<div class="gambar dua">${foto.map(x => gambar(x.url, x.judul)).join('')}</div>` },
-        ...(legendaKabel ? [{ judul: 'Legend kabel', jenis: 'html' as const, html: htmlLegendaKabel(legendaKabel) }] : []),
-        ...(kabel.length ? [{ judul: 'Jadwal kabel', jenis: 'tabel' as const, kepala: ['Dari', 'Ke', 'Kabel', 'Panjang', 'Lewat'], rataKanan: [3],
-          isi: [...kabel.map(k => [k.dari, k.ke, k.kabel.nama, `±${fm(k.panjang)} m`, k.lewat]),
-            ...rekapKabel(kabel).map(r => ['TOTAL', '', r.kabel.nama, `±${fm(r.meter)} m`, r.gulungan])] }] : []),
-        ...(rakCetak && benda.some(b => b.jenis === 'rak') ? [{ judul: 'Rack elevation', jenis: 'html' as const,
-          html: `<div class="gambar dua">${benda.filter(b => b.jenis === 'rak').map(b => `<div>${svgElevasiRak(b)}</div>`).join('')}</div>` }] : []),
+        ...tampak2DSemua.map(({ x, t }) => ({ judul: x.judul, jenis: 'html' as const,
+          html: svgTampak2D(t, opsi2D, tinggiPas(t, 182, 225)) + (legendaTampak2D(t, opsi2D) && `<p style="margin:4px 0 0;font-size:10.5px;font-weight:600">${legendaTampak2D(t, opsi2D)}</p>`) })),
+        ...(ruangGerak.length ? [{ judul: 'Cek ruang gerak', jenis: 'tabel' as const, kepala: ['Catatan'], isi: ruangGerak.map(c => [c.pesan]) }] : []),
         { judul: `Daftar perangkat & furnitur (${baris.length} jenis)`, jenis: 'tabel', kepala: ['Kategori', 'Item', 'Ukuran (L × T × P)', 'Jumlah', 'Catatan'], rataKanan: [3],
           isi: baris.map(r => [r.kategori, r.item, r.ukuran, `${r.jumlah} ${r.satuan}`, r.catatan]) },
-        ...(analisis.length ? [{
-          judul: `Analisis jarak pandang · konten ${label}`, jenis: 'tabel' as const,
-          kepala: ['Display', ...(duaRuang ? ['Ruang'] : []), 'Ukuran gambar', 'Penonton terjauh', 'Tinggi minimal', 'Sudut maks', 'Status'],
-          rataKanan: duaRuang ? [3, 4, 5] : [2, 3, 4],
-          isi: analisis.map(a => [a.d.nama, ...(duaRuang ? [`Ruang ${a.ri + 1}`] : []), `${fm(a.gambar.w)} × ${fm(a.gambar.h)} m`,
-            a.jumlah ? `${fm(a.terjauh, 1)} m` : '—', `${fm(a.tinggiPerlu)} m`, `${fm(a.sudutMaks, 0)}°`, a.jumlah ? (a.cukup ? 'Cukup' : 'Kurang') : 'Tanpa penonton']),
-        }] : []),
         ...(proyektor.length ? [{
           judul: 'Proyektor & jarak lempar', jenis: 'tabel' as const,
-          kepala: ['Proyektor', 'Pemasangan', 'Sasaran', 'Jarak lempar', 'Ukuran gambar', 'Throw ratio', 'TR agar pas'],
-          rataKanan: [3, 5, 6],
-          isi: proyektor.map(({ p, sn }) => {
+          kepala: ['Proyektor', 'Jumlah', 'Pemasangan', 'Sasaran', 'Jarak lempar', 'Ukuran gambar', 'Throw ratio', 'TR agar pas'],
+          rataKanan: [1, 4, 6, 7],
+          isi: gabungBaris(proyektor.map(({ p, sn }) => {
             const g = gambarDiSasaran(p, benda, ruang), u = ukuranTampak(p, g.lebar, g.tinggi), roll = rollDari(p);
             return [p.modelProduk ? `${p.nama} (${p.modelProduk})` : p.nama,
               `${p.pasangProyektor === 'meja' ? 'Portabel di meja' : `${p.tanpaTiang ? 'Melayang / rangka' : 'Plafon'} (${fm(p.elev)} m dari lantai)`} · ${LABEL_INSTALASI[instalasiDari(p)].menu}${roll ? ` · putar ${fm(roll, 0)}°${potretDari(p) ? ' (potret)' : ''}` : ''}`,
               g.sasaran?.nama ?? 'Dinding / permukaan', `${fm(g.jarak)} m`, `${fm(u.lebar)} × ${fm(u.tinggi)} m`, `${fm(throwRatioDari(p))} : 1`, sn.trPas ? `${fm(sn.trPas)} : 1` : '—'];
-          }),
+          })).map(({ r, n }) => [r[0], `${n} unit`, ...r.slice(1)]),
         }, {
           judul: `Kecerahan & kontras proyektor · target ${targetKontras}:1`, jenis: 'tabel' as const,
           kepala: ['Proyektor', 'Lumen', 'Cahaya di gambar', 'Luminance', 'Cahaya ruang di gambar', 'Kontras'],
           rataKanan: [1, 2, 3, 4, 5],
-          isi: proyektor.map(({ p }) => {
+          isi: gabungBaris(proyektor.map(({ p }) => {
             const kp = kontrasProyektor(p, benda, ruang, targetKontras);
             const silau = { nyaman: 'nyaman', terang: 'terang', silau: 'SILAU' }[kp.silau.tingkat];
             const perlu = Number.isFinite(kp.lumenPerlu) ? `perlu ±${kp.lumenPerlu.toLocaleString('id-ID')} lm` : kp.batasPantul <= targetKontras ? `pantulan ruang membatasi ±${fm(kp.batasPantul, 0)} : 1` : 'melebihi kontras asli proyektor';
             return [p.nama, lumenDari(p).toLocaleString('id-ID'), `${fm(kp.luxGambar, 0)} lux`, `${fm(kp.luminance, 0)} cd/m² (gain ${fm(kp.gain, 2)}) · ${silau}`,
               `${fm(kp.cahaya.total, 0)} lux${kp.cahaya.dariLampu ? '' : ' (perkiraan)'}${kp.cahaya.layar > 0.5 ? `, ${fm(kp.cahaya.layar, 0)} dari pantulan gambar` : ''}`,
               `${fm(kp.kontras, 1)} : 1 ${kp.cukup ? '✓' : `✗ (${perlu})`}`];
-          }),
+          })).map(denganJumlah),
         }] : []),
         ...(disinari.length ? [{
           judul: `Objek yang disinari proyektor (${disinari.length})`, jenis: 'tabel' as const,
@@ -184,6 +179,13 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
           kepala: ['Proyektor', 'Tepi kiri', 'Tepi kanan', 'Tepi atas', 'Tepi bawah'],
           isi: blendingPerProyektor(benda, infoBlending).map(({ p, sisi }) => [`${p.nama}${rollDari(p) ? ` · putar ${fm(rollDari(p), 0)}°` : ''}`,
             ...SISI_GAMBAR.map(s => sisi[s].map(t => `${fm(t.persen, 1)}% ≈ ${t.px} px · ${Math.round(t.lebarM * 100)} cm (dengan ${namaPendek(t.dengan)})`).join('; ') || '—')]),
+        }] : []),
+        ...(analisis.length ? [{
+          judul: `Analisis jarak pandang · konten ${label}`, jenis: 'tabel' as const,
+          kepala: ['Display', ...(duaRuang ? ['Ruang'] : []), 'Ukuran gambar', 'Penonton terjauh', 'Tinggi minimal', 'Sudut maks', 'Status'],
+          rataKanan: duaRuang ? [3, 4, 5] : [2, 3, 4],
+          isi: analisis.map(a => [a.d.nama, ...(duaRuang ? [`Ruang ${a.ri + 1}`] : []), `${fm(a.gambar.w)} × ${fm(a.gambar.h)} m`,
+            a.jumlah ? `${fm(a.terjauh, 1)} m` : '—', `${fm(a.tinggiPerlu)} m`, `${fm(a.sudutMaks, 0)}°`, a.jumlah ? (a.cukup ? 'Cukup' : 'Kurang') : 'Tanpa penonton']),
         }] : []),
         ...(benda.some(b => b.jenis === 'lampu') ? [{
           judul: `Pencahayaan · dimmer semua lampu ${ruang.dimmer ?? 100}%`, jenis: 'tabel' as const,
@@ -201,12 +203,18 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
         ...(speaker.length ? [{
           judul: `Audio · speaker (${speaker.length})`, jenis: 'tabel' as const,
           kepala: ['Speaker', 'Tipe', 'Pemasangan', 'Sebaran H × V', 'Jangkauan / cakupan'],
-          isi: speaker.map(b => [b.nama, b.jenis === 'speaker-plafon' ? 'Speaker plafon' : `${NAMA_TIPE[tipeSpeakerDari(b)] ?? 'Speaker'}${tipeSpeakerDari(b) === 'linearray' ? ` · ${modulLA(b)} modul` : ''}`,
+          isi: gabungBaris(speaker.map(b => [b.nama, b.jenis === 'speaker-plafon' ? 'Speaker plafon' : `${NAMA_TIPE[tipeSpeakerDari(b)] ?? 'Speaker'}${tipeSpeakerDari(b) === 'linearray' ? ` · ${modulLA(b)} modul` : ''}`,
             b.jenis === 'speaker-plafon' ? `Plafon ${fm(b.elev)} m` : `${b.gantung ? 'Gantung' : 'Dinding / stand'} · ${fm(b.elev)} m`,
             `${fm(sebaranSpeaker(b), 0)}° × ${fm(sebaranVSpeaker(b), 0)}°${tipeSpeakerDari(b) === 'linearray' && b.jenis === 'speaker' ? ' / modul' : ''}`,
             b.jenis === 'speaker-plafon' ? `radius ±${fm(cakupanSpeakerPlafon(b), 1)} m di tinggi dengar`
-              : tipeSpeakerDari(b) === 'linearray' ? jangkauLA(b) : `±${fm(jangkauanDari(b), 0)} m`]),
+              : tipeSpeakerDari(b) === 'linearray' ? jangkauLA(b) : `±${fm(jangkauanDari(b), 0)} m`])).map(denganJumlah),
         }] : []),
+        ...(legendaKabel ? [{ judul: 'Legend kabel', jenis: 'html' as const, html: htmlLegendaKabel(legendaKabel) }] : []),
+        ...(kabel.length ? [{ judul: 'Jadwal kabel', jenis: 'tabel' as const, kepala: ['Dari', 'Ke', 'Kabel', 'Jalur', 'Panjang', 'Lewat'], rataKanan: [3, 4],
+          isi: [...gabungBaris(kabel.map(k => [k.dari, k.ke, k.kabel.nama, `±${fm(k.panjang)} m`, k.lewat])).map(({ r, n }) => [r[0], r[1], r[2], String(n), n > 1 ? `${r[3]} / jalur` : r[3], r[4]]),
+            ...rekapKabel(kabel).map(r => ['TOTAL', '', r.kabel.nama, '', `±${fm(r.meter)} m`, r.gulungan])] }] : []),
+        ...(rakCetak && benda.some(b => b.jenis === 'rak') ? [{ judul: 'Rack elevation', jenis: 'html' as const,
+          html: `<div class="gambar dua">${benda.filter(b => b.jenis === 'rak').map(b => `<div>${svgElevasiRak(b)}</div>`).join('')}</div>` }] : []),
       ],
       catatan: 'Aturan 4-6-8: jarak penonton terjauh maksimal 4, 6, atau 8 kali tinggi gambar untuk konten detail, analitis, atau umum. Ukuran produk mengikuti katalog bawaan; sesuaikan dengan datasheet sebelum penawaran.',
       tandaTangan: [{ label: 'Dibuat oleh', nama: getSession<{ full_name?: string }>()?.full_name ?? '' }, { label: 'Disetujui' }],
