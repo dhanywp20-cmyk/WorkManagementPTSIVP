@@ -84,6 +84,8 @@ export function svgTampak2D(t: Tampak2D, o: Opsi2D, tinggi = '165mm'): string {
     + `${isiTampak2D(t, fs, false, o, Math.max(W, H) / 900)}</svg>`;
 }
 
+export const tinggiPas = ({ batas: b }: Tampak2D, lebarMm: number, maksMm: number) => `${Math.round(Math.max(60, Math.min(maksMm, (lebarMm * (b.v1 - b.v0)) / Math.max(1, b.u1 - b.u0))))}mm`;
+
 export const legendaTampak2D = (t: Tampak2D, o: Opsi2D) => [
   o.kipas && t.vent.some(v => v.jenis === 'buang') ? `<span style="color:${WARNA_BUANG}">➜ exhaust</span>` : '',
   o.kipas && t.vent.some(v => v.jenis === 'masuk') ? `<span style="color:${WARNA_MASUK}">➜ intake</span>` : '',

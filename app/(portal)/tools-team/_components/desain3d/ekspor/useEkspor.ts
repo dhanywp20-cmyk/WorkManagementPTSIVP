@@ -12,7 +12,7 @@ import type { useKamera } from '../mesin/useKamera';
 import { ARAH_SUDUT, type Sudut, TAMPAK } from '../mesin/tipe';
 import { gambarLabel } from '../mesin/label';
 import { posisiPas } from '../mesin/kamera';
-import { legendaTampak2D, opsi2DDari, svgTampak2D } from './svgTampak2D';
+import { legendaTampak2D, opsi2DDari, svgTampak2D, tinggiPas } from './svgTampak2D';
 
 function useSakelarTersimpan(kunci: string, awal: boolean): [boolean, (v: boolean) => void] {
   const [nilai, setNilai] = useState(() => { try { const v = localStorage.getItem(kunci); return v === null ? awal : v === '1'; } catch { return awal; } });
@@ -131,7 +131,7 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
         ...(penggarisSah(ruang.penggaris).length ? [{ judul: 'Garis ukur', jenis: 'tabel' as const, kepala: ['Garis', 'Panjang', 'Jarak datar', 'Beda tinggi'], rataKanan: [1, 2, 3],
           isi: penggarisSah(ruang.penggaris).map((g, i) => { const r = rincianGaris(g); return [`Garis ${i + 1}`, formatPanjang(Math.hypot(r.datar, r.tinggi)), formatPanjang(r.datar), formatPanjang(r.tinggi)]; }) }] : []),
         ...tampak2DSemua.map(({ x, t }) => ({ judul: `Tampak 2D · ${x.l}`, jenis: 'html' as const,
-          html: `${svgTampak2D(t, opsi2D, '118mm')}<p style="margin:4px 0 0;font-size:10.5px;font-weight:600">${legendaTampak2D(t, opsi2D)}</p>` })),
+          html: svgTampak2D(t, opsi2D, tinggiPas(t, 182, 225)) + (legendaTampak2D(t, opsi2D) && `<p style="margin:4px 0 0;font-size:10.5px;font-weight:600">${legendaTampak2D(t, opsi2D)}</p>`) })),
         ...(ruangGerak.length ? [{ judul: 'Cek ruang gerak', jenis: 'tabel' as const, kepala: ['Catatan'], isi: ruangGerak.map(c => [c.pesan]) }] : []),
         { judul: 'Tampilan desain', jenis: 'html',
           html: `<div class="gambar dua">${foto.map(x => gambar(x.url, x.judul)).join('')}</div>` },

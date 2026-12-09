@@ -4,14 +4,21 @@ import { type Benda, deteksiTransformasi, idBaru, labelTransformasi, sudutTapak,
 import { catatSalinan, transformasiTerakhir, usePantauTransformasi } from './transformTerakhir';
 
 const CELAH_DUPLIKAT = 0.1;
-function keSamping(b: Benda, semua: Benda[], batas: { x: number; z: number }): Benda {
-  const r = (v: number) => Math.round(v * 1000) / 1000;
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+const muatDi = (bs: Benda[], batas: { x: number; z: number }) => bs.every(b => sudutTapak(b).every(([x, z]) => x > -1e-3 && z > -1e-3 && x < batas.x + 1e-3 && z < batas.z + 1e-3));
+function geserSamping(semua: Benda[], arah: 1 | -1, batas: { x: number; z: number }): Benda[] {
   if (semua.length === 1) {
-    const a = (b.rot * Math.PI) / 180, geser = b.w + CELAH_DUPLIKAT;
-    return { ...b, x: r(Math.min(batas.x, Math.max(0, b.x + Math.cos(a) * geser))), z: r(Math.min(batas.z, Math.max(0, b.z - Math.sin(a) * geser))) };
+    const [b] = semua, a = (b.rot * Math.PI) / 180, geser = arah * (b.w + CELAH_DUPLIKAT);
+    return [{ ...b, x: r3(Math.min(batas.x, Math.max(0, b.x + Math.cos(a) * geser))), z: r3(Math.min(batas.z, Math.max(0, b.z - Math.sin(a) * geser))) }];
   }
-  const xs = semua.flatMap(x => sudutTapak(x).map(p => p[0])), geser = Math.max(...xs) - Math.min(...xs) + CELAH_DUPLIKAT;
-  return { ...b, x: r(Math.min(batas.x, b.x + geser)) };
+  const xs = semua.flatMap(x => sudutTapak(x).map(p => p[0])), geser = arah * (Math.max(...xs) - Math.min(...xs) + CELAH_DUPLIKAT);
+  return semua.map(b => ({ ...b, x: r3(Math.min(batas.x, Math.max(0, b.x + geser))) }));
+}
+function keSamping(semua: Benda[], batas: { x: number; z: number }): Benda[] {
+  const kanan = geserSamping(semua, 1, batas);
+  if (muatDi(kanan, batas)) return kanan;
+  const kiri = geserSamping(semua, -1, batas);
+  return muatDi(kiri, batas) ? kiri : kanan;
 }
 import type { AlatDesain } from './alat';
 
@@ -35,8 +42,8 @@ export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement
       const ids = terpilih ? [terpilih.id, ...pilihLain] : [];
       const dipilih = benda.filter(b => ids.includes(b.id));
       const pilihBaru = (bs: Benda[]) => setPilihan(bs[0]?.id ?? null, bs.slice(1).map(b => b.id));
-      const salinBenda = (asal: Benda[], ubah: (b: Benda) => Benda) => {
-        const baru = asal.map(b => ({ ...ubah(b), id: idBaru(), terkunci: undefined }));
+      const salinBenda = (asal: Benda[], ubah: (b: Benda, i: number) => Benda) => {
+        const baru = asal.map((b, i) => ({ ...ubah(b, i), id: idBaru(), terkunci: undefined }));
         asal.forEach((b, i) => aksi.salinGambar(b.id, baru[i].id));
         return baru;
       };
@@ -87,7 +94,8 @@ export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement
           setPesan(`Ctrl+D mengulang: ${labelTransformasi(t)}.`);
           return;
         }
-        const baru = salinBenda(dipilih, b => (t ? terapkanTransformasi(b, t, batas) : keSamping(b, dipilih, batas)));
+        const samping = t ? [] : keSamping(dipilih, batas);
+        const baru = salinBenda(dipilih, (b, i) => (t ? terapkanTransformasi(b, t, batas) : samping[i]));
         catatSalinan(dipilih, baru, t ?? deteksiTransformasi(dipilih.map((b, i) => [b, { ...baru[i], id: b.id }] as const)));
         setBenda(bs => [...bs, ...baru]); pilihBaru(baru);
         setPesan(t ? `Ctrl+D mengulang: ${labelTransformasi(t)}.`

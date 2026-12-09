@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import {
   badanDariKatalog, bendaBaru, ke2D, ke3D, kedalamanDari, lensaDatar, lensaProyektor, pasangBadan, tampak2D, titikBadan, type Benda, type ModelTdc, type Ruang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { isiTampak2D, OPSI_2D_PENUH } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svgTampak2D';
+import { isiTampak2D, OPSI_2D_PENUH, tinggiPas } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svgTampak2D';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
@@ -69,5 +69,7 @@ cek('Tulisan mati = tanpa angka', penuh.includes('mm</text>') && !tanpaTeks.incl
 cek('Ukuran ruang mati = angka ruang hilang', (tanpaRuang.match(/<text/g) ?? []).length < (penuh.match(/<text/g) ?? []).length);
 cek('kipas mati = tanpa panah', !isiTampak2D(t, 100, false, { ...OPSI_2D_PENUH, kipas: false }).includes('#ea580c'));
 
+const tAtas = parseInt(tinggiPas(t, 182, 225)), tDepan = parseInt(tinggiPas(tampak2D('depan', r2, [proj, layar]), 182, 225));
+cek('cetak: tinggi gambar ikut bentuk ruang (tampak atas lebih tinggi dari tampak depan, batas 60-225 mm)', tAtas <= 225 && tAtas > tDepan && tDepan >= 60, `${tAtas} / ${tDepan}`);
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);

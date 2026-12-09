@@ -133,12 +133,13 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     setBenda(bs => [...bs, ...baru]); setPilih(baru[0]?.id ?? null); setPilihLain(baru.slice(1).map(b => b.id));
     setPesan(`${baru.length} benda disalin (Alt + seret). Ctrl+D = salin lagi dengan jarak yang sama.`);
   };
-  const naik = () => {
+  const naik = (e: React.PointerEvent) => {
     if (!seret) return;
-    if (!ukurAktif && seret.jenis === 'kanvas' && !seret.dx && !seret.dy) { setPilih(null); setPilihLain([]); }
-    if (seret.jenis === 'benda' && Math.hypot(seret.dx, seret.dy) > 2) {
-      const { ids, dx, dy } = seret, s = view.s;
-      if (seret.salin) salinKe(ids, dx, dy, s);
+    const dx = e.clientX - seret.x0, dy = e.clientY - seret.y0, jauh = Math.hypot(dx, dy);
+    if (!ukurAktif && seret.jenis === 'kanvas' && jauh <= 3 && !seret.dx && !seret.dy) { setPilih(null); setPilihLain([]); }
+    if (seret.jenis === 'benda' && jauh > 2) {
+      const { ids } = seret, s = view.s;
+      if (seret.salin || e.altKey) salinKe(ids, dx, dy, s);
       else setBenda(bs => bs.map(b => (ids.includes(b.id) ? pindah(b, dx, dy, s) : b)));
     }
     setSeret(null);
