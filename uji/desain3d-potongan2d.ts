@@ -79,9 +79,9 @@ const ekspor = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor
 cek('jadwal kabel & proyektor menggabung baris kembar', /gabungBaris\(kabel\.map/.test(ekspor) && /isi: gabungBaris\(proyektor\.map/.test(ekspor));
 cek('cetak memakai denah + tampak samping dinding yang ditembak', /daftarPandang2D\(ruang, benda, tampil2D\)/.test(ekspor) && !/ARAH_TAMPAK/.test(ekspor));
 const isiFoto = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/isiFoto.ts', 'utf8'), isiCetak = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/isiCetak.ts', 'utf8');
-cek('foto 3D cetak: satu kolom besar, dipotong ke isi ruang, label & blending ikut pilihan', /<div class="gambar">\$\{foto\.map/.test(ekspor) && /potongLatar\(fotoKanvas\(t\.arah, 2\)\)/.test(ekspor)
+cek('foto 3D cetak: satu kolom besar, dipotong ke isi ruang, label & blending ikut pilihan', /foto\.filter\(x => x\.url\)\.map/.test(ekspor) && /potongLatar\(fotoKanvas\(t\.arah, 2\)\)/.test(ekspor)
   && /tampilBlending: i\.ketSinar/.test(isiFoto) && /lembarSiap\(\)\.then\(tulis\.isi/.test(ekspor));
-cek('preset Ringkas: ruang, foto, 2D & daftar perangkat saja', /ruang: true, foto: true, gambar2D: true, perangkat: true, proyektor: false/.test(isiCetak) && /B\.perangkat \?/.test(ekspor) && /proyektor\.length && B\.proyektor/.test(ekspor));
+cek('preset Ringkas: ruang, foto, 2D & daftar perangkat saja', /ruang: true, foto: true, closeup: true, gambar2D: true, perangkat: true, proyektor: false/.test(isiCetak) && /B\.perangkat \?/.test(ekspor) && /proyektor\.length && B\.proyektor/.test(ekspor));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);

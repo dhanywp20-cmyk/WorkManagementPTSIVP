@@ -1,5 +1,5 @@
 'use client';
-import { BATAS_LUBER, luberLayar, masukkanKeLayar, teksLuber, type Benda, cakupanProyektor, gainLayarDari, hasilPanasonic, jarakUntukLebar, lebarAsliUntuk, keteranganPanel, koreksiJarakDari, permukaanBenda, kotakGrid, labelKotakGrid, PILIHAN_KOLOM_GRID, warnaSah, warnaSinarProyektor, kontrasProyektor, layarTerdekat, lumenDari, luxRuangDari, proyektorKeLayar, ruangDari, sinarProyektor, TARGET_KONTRAS, tiltDari, tiltKeLayar, zoomLensa } from '../inti';
+import { catatanSebaran, sebaranGambar, sisiTembak, teksSebaran, type Kotak, BATAS_LUBER, luberLayar, masukkanKeLayar, teksLuber, type Benda, cakupanProyektor, gainLayarDari, hasilPanasonic, jarakUntukLebar, lebarAsliUntuk, keteranganPanel, koreksiJarakDari, permukaanBenda, kotakGrid, labelKotakGrid, PILIHAN_KOLOM_GRID, warnaSah, warnaSinarProyektor, kontrasProyektor, layarTerdekat, lumenDari, luxRuangDari, proyektorKeLayar, ruangDari, sinarProyektor, TARGET_KONTRAS, tiltDari, tiltKeLayar, zoomLensa } from '../inti';
 import { f, fTetap, Catatan } from '../../bersama/ui';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import { SusunBlending } from './SusunBlending';
@@ -32,6 +32,11 @@ export function InfoProyektor({ p, K }: { p: Benda; K: KeadaanDesain }) {
         {c.meleset[i] > 0.05 && !layar ? ' Cahaya di luar bidang perlu di-mask di media server.' : ''}
       </p>
     );
+  };
+  const blokSebaran = (k: Kotak) => {
+    if (benda.some(b => (b.jenis === 'bidang' || b.jenis === 'layar') && ruangDari(ruang, b.x) === ruangDari(ruang, p.x))) return null;
+    const s = sebaranGambar(p, k), u = sisiTembak(p, k), t = teksSebaran(s, u);
+    return t ? <p className="text-[12px] font-semibold text-amber-700 leading-relaxed">Gambar terbagi: {t}. {catatanSebaran(s, u)}</p> : null;
   };
   const blokMask = () => {
     if (!benda.some(b => (b.jenis === 'bidang' || b.jenis === 'layar') && ruangDari(ruang, b.x) === ruangDari(ruang, p.x))) return null;
@@ -203,6 +208,7 @@ export function InfoProyektor({ p, K }: { p: Benda; K: KeadaanDesain }) {
         <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 space-y-2">
           {blokHasilPanasonic()}
           {cahaya?.permukaan && <p className="text-[12px] text-slate-700 leading-relaxed">Cahaya jatuh di <b>{cahaya.permukaan}</b>, tilt {f(tiltDari(p), 1)}°.</p>}
+          {blokSebaran(k)}
           {blokSinarSebenarnya(null)}
           {dekat
             ? <button type="button" className={tombolKecil} onClick={() => gantiBenda(proyektorKeLayar(p, dekat, k, ruang))}>Arahkan ke {dekat.nama}</button>

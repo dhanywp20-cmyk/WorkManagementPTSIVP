@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { esc, siapkanCetak, type Lembar, namaBerkas, unduhKanvasPNG, unduhLembarPNG, unduhUrl } from '../../bersama/cetak';
 import { instalasiDari, LABEL_INSTALASI } from '../inti';
-import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, daftarPandang2D, gambar2D, tampilDi, formatPanjang, penggarisSah, rincianGaris, type Benda, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
+import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, daftarPandang2D, gambar2D, tampilDi, formatPanjang, penggarisSah, rincianGaris, type Benda, kelompokGambar, type KelompokGambar, sebaranGambar, sisiTembak, teksSebaran, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
 import { denganLegendaSamping, gambarLegendaBaris, htmlLegendaKabel } from '../panel/LegendaKabel';
 import { f } from '../../bersama/ui';
 import { getSession } from '@/lib/auth/sesi';
@@ -28,13 +28,18 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
   const { fokusKotak } = dep;
   const kabelLengkap = () => jalurKabel(benda, ruang, { power: true });
   const { isiFoto, setIsiFoto, denganIsiFoto } = useIsiFoto(K);
-  const fotoKanvas = (arah: 'sekarang' | Sudut, skala = 2): HTMLCanvasElement | null => {
+  const fotoKanvas = (arah: 'sekarang' | Sudut | Pick<KelompokGambar, 'titik' | 'arah'>, skala = 2): HTMLCanvasElement | null => {
     const m = mesin.current; if (!m) return null;
     const posLama = m.kamera.position.clone(), targetLama = m.orbit.target.clone(), rasioLama = m.renderer.getPixelRatio();
     const sorot = m.grupBenda.children.filter(o => o.userData.sorot);
     m.gizmo.detach(); sorot.forEach(o => { o.visible = false; });
     try {
-      if (arah !== 'sekarang') {
+      if (typeof arah === 'object') {
+        const kotak = new m.THREE.Box3().setFromPoints(arah.titik.map(t => new m.THREE.Vector3(...t))), target = kotak.getCenter(new m.THREE.Vector3());
+        m.orbit.target.copy(target);
+        m.kamera.position.copy(posisiPas(m, target, new m.THREE.Vector3(...arah.arah).normalize(), kotak, 1.12));
+        m.kamera.lookAt(target);
+      } else if (arah !== 'sekarang') {
         const { target, kotak } = fokusKotak('semua');
         m.orbit.target.copy(target);
         m.kamera.position.copy(posisiPas(m, target, new m.THREE.Vector3(...ARAH_SUDUT[arah]).normalize(), kotak));
@@ -101,6 +106,7 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
   const lembar3D = (): Lembar => {
     const B = isiBagian;
     const foto = B.foto ? TAMPAK.map(t => ({ ...t, url: potongLatar(fotoKanvas(t.arah, 2))?.toDataURL('image/jpeg', 0.86) ?? '' })) : [];
+    const proyektor = benda.filter(b => b.jenis === 'proyektor').map(p => ({ p, sn: sinarProyektor(p, benda, ruang) }));
     const fm = (n: number, d = 2) => f(n, d);
     const jangkauLA = (b: Benda) => {
       const k = kotakRuang[ruangDari(ruang, b.x)] ?? kotakRuang[0];
@@ -111,8 +117,17 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
     const baris = daftarBenda(benda);
     const kabel = B.kabel ? kabelLengkap() : [];
     const label = jenisPandang === 'custom' ? `Custom (${faktorCustom}×)` : { detail: 'Detail (4×)', analitis: 'Analitis (6×)', umum: 'Umum (8×)' }[jenisPandang];
-    const proyektor = benda.filter(b => b.jenis === 'proyektor').map(p => ({ p, sn: sinarProyektor(p, benda, ruang) }));
-    const gambar = (src: string, ket: string) => (src ? `<figure style="break-inside:avoid;page-break-inside:avoid"><img src="${src}" alt="${esc(ket)}" style="max-height:125mm;object-fit:contain"/><figcaption>${esc(ket)}</figcaption></figure>` : '');
+    const gambar = (src: string, ket: string) => (src ? `<div class="gambar"><figure style="break-inside:avoid;page-break-inside:avoid"><img src="${src}" alt="${esc(ket)}" style="max-height:125mm;object-fit:contain"/>${ket ? `<figcaption>${esc(ket)}</figcaption>` : ''}</figure></div>` : '');
+    const kotakDari = (p: Benda) => { const i = ruangDari(ruang, p.x); return { k: kotakRuang[i] ?? kotakRuang[0], i }; };
+    const closeup = B.closeup && proyektor.length ? kelompokGambar(proyektor.map(x => x.p), kotakDari, p => proyektor.find(x => x.p.id === p.id)?.sn.layar ?? null) : [];
+    const unik = (x: string[]) => [...new Set(x.filter(Boolean))];
+    const ketCloseup = (g: KelompokGambar) => {
+      const sn = g.anggota.map(p => proyektor.find(x => x.p.id === p.id)!.sn);
+      const nama = [...g.anggota.reduce((mm, p) => mm.set(p.nama, (mm.get(p.nama) ?? 0) + 1), new Map<string, number>())].map(([n, c]) => `${c} × ${n}`);
+      const sebar = unik(g.anggota.map(p => teksSebaran(sebaranGambar(p, kotakDari(p).k), sisiTembak(p, kotakDari(p).k))));
+      return [`${g.anggota.length} proyektor: ${nama.join(', ')}`, `gambar ${unik(sn.map(x => `${fm(x.lebar)} × ${fm(x.tinggi)} m`)).join(' / ')}`,
+        sebar.length ? `terbagi ${sebar.join(' / ')} (bagian di lantai/plafon tetap tersinari)` : ''].filter(Boolean).join(' · ');
+    };
     const speaker = benda.filter(b => b.jenis === 'speaker' || b.jenis === 'speaker-plafon');
     const disinari = B.disinari ? objekDisinari(benda, ruang) : [];
     const bentukBidang = (b: Benda) => (b.jenis === 'bidang' && (b.bentukBidang ?? 'datar') !== 'datar' ? ` · jari-jari ${fm(ukuranBidang(b).R)} m, busur ${fm(ukuranBidang(b).busur, 0)}°` : '');
@@ -135,8 +150,8 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
           }) }] : []),
         ...(B.ruang && penggarisSah(ruang.penggaris).length ? [{ judul: 'Garis ukur', jenis: 'tabel' as const, kepala: ['Garis', 'Panjang', 'Jarak datar', 'Beda tinggi'], rataKanan: [1, 2, 3],
           isi: penggarisSah(ruang.penggaris).map((g, i) => { const r = rincianGaris(g); return [`Garis ${i + 1}`, formatPanjang(Math.hypot(r.datar, r.tinggi)), formatPanjang(r.datar), formatPanjang(r.tinggi)]; }) }] : []),
-        ...(foto.length ? [{ judul: 'Tampilan desain', jenis: 'html' as const,
-          html: `<div class="gambar">${foto.map(x => gambar(x.url, x.judul)).join('')}</div>` }] : []),
+        ...foto.filter(x => x.url).map(x => ({ judul: `Tampilan desain · ${x.judul}`, jenis: 'html' as const, html: gambar(x.url, '') })),
+        ...closeup.map(g => ({ judul: `Close-up · ${g.nama}`, jenis: 'html' as const, html: gambar(potongLatar(fotoKanvas(g, 2))?.toDataURL('image/jpeg', 0.86) ?? '', ketCloseup(g)) })),
         ...tampak2DSemua.map(({ x, t }) => ({ judul: x.judul, jenis: 'html' as const,
           html: svgTampak2D(t, opsi2D, tinggiPas(t, 182, 225)) + (legendaTampak2D(t, opsi2D) && `<p style="margin:4px 0 0;font-size:10.5px;font-weight:600">${legendaTampak2D(t, opsi2D)}</p>`) })),
         ...(ruangGerak.length ? [{ judul: 'Cek ruang gerak', jenis: 'tabel' as const, kepala: ['Catatan'], isi: ruangGerak.map(c => [c.pesan]) }] : []),

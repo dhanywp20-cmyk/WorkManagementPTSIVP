@@ -1,11 +1,12 @@
 'use client';
 import { useState } from 'react';
 
-export type KunciBagian = 'ruang' | 'foto' | 'gambar2D' | 'perangkat' | 'proyektor' | 'kecerahan' | 'blending' | 'disinari' | 'pandang' | 'lampu' | 'audio' | 'kabel' | 'rak' | 'gerak';
+export type KunciBagian = 'ruang' | 'foto' | 'closeup' | 'gambar2D' | 'perangkat' | 'proyektor' | 'kecerahan' | 'blending' | 'disinari' | 'pandang' | 'lampu' | 'audio' | 'kabel' | 'rak' | 'gerak';
 export type IsiBagian = Record<KunciBagian, boolean>;
 export const BAGIAN_CETAK: [KunciBagian, string, string][] = [
   ['ruang', 'Ukuran ruangan', 'Panjang × lebar × tinggi plafon & garis ukur manual'],
   ['foto', 'Foto 3D (4 sudut)', 'Perspektif, denah, tampak depan & samping'],
+  ['closeup', 'Close-up dinding (per proyektor)', 'Foto 3D dekat tiap dinding / layar yang ditembak, dengan jumlah & tipe proyektornya'],
   ['gambar2D', 'Gambar 2D', 'Denah & tampak samping tiap dinding yang ditembak proyektor, dengan garis ukur'],
   ['perangkat', 'Daftar perangkat', 'Tipe / model, lensa & jumlah unit'],
   ['proyektor', 'Proyektor & jarak lempar', 'Pemasangan, jarak lempar, ukuran gambar & throw ratio'],
@@ -20,7 +21,7 @@ export const BAGIAN_CETAK: [KunciBagian, string, string][] = [
   ['gerak', 'Cek ruang gerak', 'Catatan benda yang terlalu rapat / menghalangi'],
 ];
 export const BAGIAN_RINGKAS: IsiBagian = {
-  ruang: true, foto: true, gambar2D: true, perangkat: true, proyektor: false, kecerahan: false, blending: false, disinari: false, pandang: false, lampu: false, audio: false, kabel: false, rak: false, gerak: false,
+  ruang: true, foto: true, closeup: true, gambar2D: true, perangkat: true, proyektor: false, kecerahan: false, blending: false, disinari: false, pandang: false, lampu: false, audio: false, kabel: false, rak: false, gerak: false,
 };
 export const BAGIAN_LENGKAP = Object.fromEntries(BAGIAN_CETAK.map(([k]) => [k, true])) as IsiBagian;
 
