@@ -50,6 +50,9 @@ Arah ketergantungan **satu arah**: `panel → (aksi, simpan, ekspor, mesin) → 
 | `teksturRuang.ts` | tekstur gambar sendiri lantai & dinding: kunci, ubin (m), gambar yang ikut disimpan |
 | `presisi.ts` | snap grid geser / putar (+ magnet), penggaris: panjang, rincian datar / tinggi, format mm |
 | `tata.ts` | tapak ikut rotasi, ratakan & sebar, magnet ke tepi benda lain, larik, geser tepat, kelompok sembunyikan |
+| `rasioLayar.ts` | ganti rasio layar proyektor seperti kalkulator Panasonic / Epson / Vivitek: rasio lebih lebar = lebar tetap, lebih sempit dari panel proyektor = tinggi tetap (21:9 = 64:27) |
+| `titikUkur.ts` | magnet penggaris: pojok / tengah sisi / pusat gambar proyektor, lensa, pojok layar - ukuran penggaris = kalkulator lensa |
+| `tampak2d.ts` | mode 2D (tampak atas / depan / belakang / samping): kontur benda, sinar, garis ukur mm (ruang, proyektor ke dinding / lantai / plafon, jarak lempar L, ukuran gambar) |
 | `index.ts` | barrel: `import { ... } from '../inti'` |
 
 ## bangun/ — geometri three.js

@@ -1,6 +1,18 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { type Benda, idBaru, type Langkah, selisihLangkah, tampilDi, terapkanLangkah } from '../inti';
+import { type Benda, idBaru, type Langkah, selisihLangkah, sudutTapak, tampilDi, terapkanLangkah } from '../inti';
+
+const CELAH_DUPLIKAT = 0.1;
+/** Salinan pertama Ctrl+D: tepat di samping kanan benda (ikut putaran benda), berjarak 10 cm - tidak menumpuk. */
+function keSamping(b: Benda, semua: Benda[], batas: { x: number; z: number }): Benda {
+  const r = (v: number) => Math.round(v * 1000) / 1000;
+  if (semua.length === 1) {
+    const a = (b.rot * Math.PI) / 180, geser = b.w + CELAH_DUPLIKAT;
+    return { ...b, x: r(Math.min(batas.x, Math.max(0, b.x + Math.cos(a) * geser))), z: r(Math.min(batas.z, Math.max(0, b.z - Math.sin(a) * geser))) };
+  }
+  const xs = semua.flatMap(x => sudutTapak(x).map(p => p[0])), geser = Math.max(...xs) - Math.min(...xs) + CELAH_DUPLIKAT;
+  return { ...b, x: r(Math.min(batas.x, b.x + geser)) };
+}
 import type { AlatDesain } from './alat';
 
 let papan: Benda[] = [];
@@ -76,7 +88,7 @@ export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement
         const urut = u && bergerak ? u.salinan.map(id => dipilih.find(b => b.id === id)!).filter(Boolean) : dipilih;
         const baru = bergerak
           ? salinBenda(urut, b => terapkanLangkah(b, langkah!, batas))
-          : salinBenda(urut, b => ({ ...b, x: Math.min(batas.x, Math.round((b.x + 0.6) * 1000) / 1000) }));
+          : salinBenda(urut, b => keSamping(b, urut, batas));
         ulang.current = { asal: urut.map(b => b.id), salinan: baru.map(b => b.id) };
         setBenda(bs => [...bs, ...baru]); pilihBaru(baru);
         if (bergerak) setPesan('Ctrl+D mengulang geser / putar terakhir - tekan lagi untuk salinan berikutnya.');

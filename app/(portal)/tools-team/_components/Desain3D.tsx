@@ -30,6 +30,7 @@ import { KartuKabel } from './desain3d/panel/KartuKabel';
 import { KartuRuangGerak } from './desain3d/panel/KartuRuangGerak';
 import { ModalSimpan } from './desain3d/panel/ModalSimpan';
 import { NavKamera } from './desain3d/panel/NavKamera';
+import { Tampak2D } from './desain3d/panel/Tampak2D';
 import type { AlatDesain } from './desain3d/panel/alat';
 
 export default function Desain3D() {
@@ -79,6 +80,7 @@ export default function Desain3D() {
             <div role="status" className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-14 z-20 max-w-[calc(100%-32px)] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[12px] font-semibold shadow-lg text-center">{pesan}</div>
           )}
           <NavKamera a={a} />
+          {K.mode2D && <Tampak2D a={a} />}
         </div>
         {(sisi || (terpilih && panel)) && (
           <aside ref={asideRef} aria-label={sisi ? JUDUL_SISI[sisi].judul : 'Atur benda'}

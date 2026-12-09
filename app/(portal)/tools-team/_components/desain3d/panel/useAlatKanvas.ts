@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { MAKS_PENGGARIS, titikSnap } from '../inti';
+import { MAKS_PENGGARIS, magnetUkur, titikPentingUkur, titikSnap } from '../inti';
 import type { AlatDesain } from './alat';
 
 export type AlatAktif = 'pilih' | 'banyak' | 'ukur';
@@ -8,22 +8,24 @@ export type AlatAktif = 'pilih' | 'banyak' | 'ukur';
 const diIsian = (e: KeyboardEvent) => (e.target as HTMLElement | null)?.closest('input, textarea, select, [contenteditable="true"], [role=dialog]');
 
 export function useAlatKanvas(a: AlatDesain) {
-  const { daftarKanvas, setDaftarKanvas, alatKanvas, bukaSisi, hanyaLihat, klikUkurRef, modeBanyak, modeGizmo, setAlatKanvas, setModeBanyak, setModeGizmo,
+  const { benda, ruang, daftarKanvas, setDaftarKanvas, alatKanvas, bukaSisi, hanyaLihat, klikUkurRef, modeBanyak, modeGizmo, setAlatKanvas, setModeBanyak, setModeGizmo,
     setPilih, setPilihLain, setRuang, setSnap, setTitikUkur, snap, terpilih, titikUkur } = a.K;
   const ukur = alatKanvas === 'ukur';
   const aktif: AlatAktif = ukur ? 'ukur' : modeBanyak ? 'banyak' : 'pilih';
 
   useEffect(() => {
     if (!ukur) { klikUkurRef.current = null; return; }
+    const penting = titikPentingUkur(benda, ruang);
     klikUkurRef.current = p => {
-      const t = titikSnap(p, snap);
+      // magnet ke pojok / tengah sisi gambar proyektor, lensa & pojok layar dulu - baru snap grid
+      const t = magnetUkur(p, penting) ?? titikSnap(p, snap);
       if (!titikUkur) { setTitikUkur(t); return; }
       setTitikUkur(null);
       if (Math.hypot(t[0] - titikUkur[0], t[1] - titikUkur[1], t[2] - titikUkur[2]) < 0.005) return;
       setRuang(r => ({ ...r, penggaris: [...(r.penggaris ?? []), { id: `u${Date.now().toString(36)}`, a: titikUkur, b: t }].slice(-MAKS_PENGGARIS) }));
     };
     return () => { klikUkurRef.current = null; };
-  }, [ukur, snap, titikUkur, klikUkurRef, setRuang, setTitikUkur]);
+  }, [ukur, snap, titikUkur, klikUkurRef, setRuang, setTitikUkur, benda, ruang]);
 
   const pilihAlat = (x: AlatAktif) => {
     if (x === 'ukur') { setPilih(null); setPilihLain([]); setModeBanyak(false); setAlatKanvas('ukur'); return; }

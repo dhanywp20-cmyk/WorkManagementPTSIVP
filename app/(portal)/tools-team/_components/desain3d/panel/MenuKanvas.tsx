@@ -47,7 +47,7 @@ export function MenuTampilan({ a }: { a: AlatDesain }) {
     { judul: 'Ukuran & label', isi: [
       { v: !sembunyiTeks, s: (v: boolean) => setSembunyiTeks(!v), l: 'Tulisan di kanvas', j: 'Semua tulisan di kanvas: label produk, angka ukuran, keterangan sinar & blending' },
       { v: ukur, s: ikutTulisan(setUkur), l: 'Ukuran' },
-      { v: jarakDinding, s: ikutTulisan(setJarakDinding), l: 'Jarak ke dinding' },
+      { v: jarakDinding, s: ikutTulisan(setJarakDinding), l: 'Jarak ke dinding, lantai & plafon (semua proyektor)' },
       ...(benda.some(b => DISPLAY.includes(b.jenis)) ? [{ v: garisUkur, s: ikutTulisan(setGarisUkur), l: 'Garis ukuran (mm)' }] : []),
       teks(labelProduk, setLabelProduk, 'Label produk'),
     ] },

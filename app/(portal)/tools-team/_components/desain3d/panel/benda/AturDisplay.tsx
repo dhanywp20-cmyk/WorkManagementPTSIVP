@@ -1,11 +1,11 @@
 'use client';
 import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/ui';
-import { BISA_PASANG, CELAH_PASANG, IFP_DIAG, LABEL_PASANG, LAYAR_DIAG, type ModelVW, PANEL_VW_AWAL, type PanelVW, type Pasang, pasangDari, RASIO_LAYAR, type RasioLayar, spekVideowall, TV_DIAG, VIDEOWALL } from '../../inti';
+import { BISA_PASANG, CELAH_PASANG, gantiRasioLayar, IFP_DIAG, panelUntukLayar, LABEL_PASANG, LAYAR_DIAG, type ModelVW, PANEL_VW_AWAL, type PanelVW, type Pasang, pasangDari, RASIO_LAYAR, type RasioLayar, spekVideowall, TV_DIAG, VIDEOWALL } from '../../inti';
 import type { KonteksAtur } from './konteks';
 import { AturLED } from './AturLED';
 
 export function AturDisplay({ c }: { c: KonteksAtur }) {
-  const { b, set, setUkuran } = c;
+  const { b, set, setUkuran, semua, ruang } = c;
   return (
     <>
       {b.jenis === 'videowall' && (
@@ -63,8 +63,12 @@ export function AturDisplay({ c }: { c: KonteksAtur }) {
           <Pilih label="Ukuran layar" nilai={LAYAR_DIAG.includes(b.diag ?? 120) ? b.diag ?? 120 : -1}
             onUbah={v => v > 0 && setUkuran({ diag: v })} opsi={[...LAYAR_DIAG.map(d => ({ v: d, l: `${d}"` })), { v: -1, l: 'Custom...' }]} />
           {!LAYAR_DIAG.includes(b.diag ?? 120) && <Angka label="Diagonal" nilai={b.diag ?? 120} satuan="inci" onUbah={v => v >= 40 && v <= 400 && setUkuran({ diag: v })} />}
-          <Segmen label="Rasio" nilai={b.rasio ?? '16:9'} onUbah={(v: RasioLayar) => setUkuran({ rasio: v })} opsi={RASIO_LAYAR.map(r => ({ v: r, l: r }))} />
+          <Segmen label="Rasio" nilai={b.rasio ?? '16:9'} onUbah={(v: RasioLayar) => {
+            const g = gantiRasioLayar(b, v, panelUntukLayar(b, semua, ruang));
+            setUkuran({ rasio: g.rasio, diag: g.diag });
+          }} opsi={RASIO_LAYAR.map(r => ({ v: r, l: r }))} />
           <p className="text-[12px] text-slate-600">Area gambar {f(b.w)} × {f(b.h)} m.</p>
+          <Catatan>Ganti rasio mengikuti kalkulator pabrikan (Panasonic / Epson / Vivitek): rasio lebih lebar (16:10 → 16:9 → 21:9) = lebar tetap, tinggi berubah; rasio lebih sempit dari panel proyektor yang mengarah ke layar ini (mis. 4:3 di panel 16:10) = tinggi tetap, lebar berubah.</Catatan>
         </>
       )}
       {b.jenis === 'ifp' && (
