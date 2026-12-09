@@ -287,6 +287,12 @@ html.gelap {
 }
 
 html.gelap :is([style*="background: white"], [style*="background-color: white"]) { background: var(--wm-kartu) !important; }
+html.gelap :is([style*="background: rgb(250, 250, 250)"], [style*="background: rgb(249, 250, 251)"], [style*="background-color: rgb(249, 250, 251)"],
+  [style*="background: rgba(248, 250, 252"], [style*="background-color: rgba(248, 250, 252"]) { background: var(--wm-kartu-2) !important; }
+html.gelap :is([style*="background: rgb(243, 244, 246)"], [style*="background-color: rgb(243, 244, 246)"]) { background: var(--wm-isi) !important; }
+html.gelap [style*="background: linear-gradient(rgb(255, 255, 255), rgb(248, 250, 252))"]:not([data-kartu3d]) { background: var(--wm-kartu) !important; }
+html.gelap :is([style^="color: rgb(17, 24, 39)"], [style*="; color: rgb(17, 24, 39)"], [style^="color: rgb(31, 41, 55)"], [style*="; color: rgb(31, 41, 55)"]) { color: var(--wm-tinta) !important; }
+html.gelap :is([style^="color: rgb(55, 65, 81)"], [style*="; color: rgb(55, 65, 81)"], [style^="color: rgb(75, 85, 99)"], [style*="; color: rgb(75, 85, 99)"]) { color: var(--wm-tinta-2) !important; }
 html.gelap :is([style^="color: rgba(0, 0, 0, 0."], [style*="; color: rgba(0, 0, 0, 0."]) { color: var(--wm-tinta-3) !important; }
 html.gelap :is([style^="color: rgb(29, 78, 216)"], [style*="; color: rgb(29, 78, 216)"], [style^="color: rgb(30, 64, 175)"], [style*="; color: rgb(30, 64, 175)"]) { color: #60a5fa !important; }
 html.gelap :is([style*="background: rgba(254, 205, 211"], [style*="background: rgba(233, 213, 255"], [style*="background: rgba(207, 250, 254"],

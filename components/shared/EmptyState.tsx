@@ -26,7 +26,7 @@ export function EmptyState({ icon = '📭', title, description, action }: EmptyS
       )}
       {action && (
         <button type="button" onClick={action.onClick}
-          className="mt-2 px-4 py-2 text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl transition-all">
+          className="mt-2 px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all">
           {action.label}
         </button>
       )}
@@ -73,8 +73,8 @@ export function ErrorState({ message = 'Gagal memuat data', onRetry }: ErrorStat
   return (
     <div role="alert" className="flex flex-col items-center justify-center py-16 gap-2">
       <span className="text-5xl" aria-hidden="true"><Ikon nama="⚠" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
-      <p className="font-semibold text-gray-700 text-sm mt-1">{message}</p>
-      <p className="text-xs text-gray-500">Periksa koneksi internet dan coba lagi</p>
+      <p className="font-semibold text-slate-700 text-sm mt-1">{message}</p>
+      <p className="text-xs text-slate-500">Periksa koneksi internet dan coba lagi</p>
       {onRetry && (
         <button type="button" onClick={onRetry}
           className="mt-3 px-5 py-2 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl border border-rose-200 transition-all">

@@ -103,9 +103,9 @@ export function HandlerDonutCard({
     return { ...d, path, isFullCircle: d.value >= total, i };
   }) : [];
   return (
-    <div className="rounded-xl sm:rounded-2xl p-2 sm:p-4 flex flex-col gap-1 sm:gap-3" style={{ background: `linear-gradient(180deg, ${NETRAL.permukaan}, #f8fafc)`, border: `1px solid ${NETRAL.garis}`, boxShadow: BAYANG.kartu3d }}>
+    <div data-kartu3d className="rounded-xl p-2 sm:p-4 flex flex-col gap-1.5 sm:gap-3 min-w-0" style={{ background: `linear-gradient(180deg, ${NETRAL.permukaan}, #f8fafc)`, border: `1px solid ${NETRAL.garis}`, boxShadow: BAYANG.kartu3d }}>
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <p className="text-[10px] sm:text-xs font-bold text-gray-600 uppercase tracking-widest"><Ikon nama={icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {title}</p>
+        <p className="flex items-center gap-1.5 text-[11px] sm:text-[12.5px] font-semibold text-slate-700 leading-tight min-w-0"><Ikon nama={icon} ukuran={14} className="text-slate-500 shrink-0" /><span className="truncate">{title}</span></p>
         <div className="flex bg-gray-100 rounded-lg p-0.5">
           {(["PTS", "Services"] as const).map((t) => (
             <button key={t} onClick={() => onToggle(t)} className={`px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all ${teamToggle === t ? "bg-white shadow-sm text-purple-600" : "text-gray-500 hover:text-gray-700"}`}>{t}</button>

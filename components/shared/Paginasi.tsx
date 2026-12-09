@@ -34,7 +34,7 @@ export function usePaginasi<T>(daftar: T[], perHalaman = BARIS_PER_HALAMAN): Has
 
 export function Paginasi({
   halaman, setHalaman, totalHalaman, mulai, total, perHalaman,
-  satuan = 'baris', warna = '#dc2626',
+  satuan = 'baris', warna,
 }: {
   halaman: number;
   setHalaman: (n: number) => void;
@@ -58,9 +58,9 @@ export function Paginasi({
   const akhir = Math.min(mulai + perHalaman, total);
 
   return (
-    <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-t border-gray-200 flex-wrap gap-2"
+    <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-t border-slate-200 flex-wrap gap-2"
       style={{ background: 'rgba(255,255,255,0.97)' }}>
-      <span className="text-xs text-gray-500">
+      <span className="text-xs text-slate-500">
         {total > 0 ? `${mulai + 1}–${akhir}` : '0'} dari {total} {satuan}
       </span>
 
@@ -68,31 +68,31 @@ export function Paginasi({
         <div className="flex items-center gap-1.5">
           <button type="button" aria-label="Halaman pertama" title="Halaman pertama"
             onClick={() => setHalaman(1)} disabled={halaman === 1}
-            className="px-2 py-1 rounded-lg text-xs font-bold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all">«</button>
+            className="px-2 py-1 rounded-lg text-xs font-bold border border-slate-200 disabled:opacity-30 hover:bg-slate-50 transition-all">«</button>
           <button type="button" onClick={() => setHalaman(Math.max(1, halaman - 1))} disabled={halaman === 1}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all">‹ Prev</button>
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 disabled:opacity-30 hover:bg-slate-50 transition-all">‹ Prev</button>
 
           <div className="flex items-center gap-1">
             {tombolHalaman.map(n => (
               <button key={n} type="button" onClick={() => setHalaman(n)}
                 aria-label={`Halaman ${n}`} aria-current={halaman === n ? 'page' : undefined}
                 className={`w-7 h-7 rounded-lg text-xs font-bold transition-all ${
-                  halaman === n ? 'text-white border-0' : 'border border-gray-200 text-gray-500 hover:bg-gray-50'}`}
-                style={halaman === n ? { background: warna } : {}}>
+                  halaman === n ? 'text-white border-0' : 'border border-slate-200 text-slate-500 hover:bg-slate-50'}`}
+                style={halaman === n ? { background: warna ?? 'linear-gradient(135deg, var(--merek-utama), var(--merek-utama-2))' } : {}}>
                 {n}
               </button>
             ))}
           </div>
 
           <button type="button" onClick={() => setHalaman(Math.min(totalHalaman, halaman + 1))} disabled={halaman === totalHalaman}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all">Next ›</button>
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 disabled:opacity-30 hover:bg-slate-50 transition-all">Next ›</button>
           <button type="button" aria-label="Halaman terakhir" title="Halaman terakhir"
             onClick={() => setHalaman(totalHalaman)} disabled={halaman === totalHalaman}
-            className="px-2 py-1 rounded-lg text-xs font-bold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all">»</button>
+            className="px-2 py-1 rounded-lg text-xs font-bold border border-slate-200 disabled:opacity-30 hover:bg-slate-50 transition-all">»</button>
         </div>
       )}
 
-      <span className="text-xs text-gray-500">Hal. {halaman}/{totalHalaman}</span>
+      <span className="text-xs text-slate-500">Hal. {halaman}/{totalHalaman}</span>
     </div>
   );
 }

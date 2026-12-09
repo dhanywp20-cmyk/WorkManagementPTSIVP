@@ -1,11 +1,12 @@
 'use client';
 
 import { tukarPilihanTeks, teksPilihan, uraiPilihan } from '@/lib/pilihan-ganda';
-import { MiniPieChart, StatCard } from '@/components/shared';
+import { MiniPieChart, StatCard, TombolEkspor } from '@/components/shared';
 import { FilterRequest } from '../FilterRequest';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { DaftarRequest } from '../DaftarRequest';
 import { useKonteksRequest } from '../konteks-request';
+import { dataEksporRequest } from '../ekspor-request';
 
 export function KontenHalamanRequest() {
   const k = useKonteksRequest();
@@ -22,7 +23,7 @@ export function KontenHalamanRequest() {
     <>
       <div className="flex-1 overflow-y-auto mx-auto w-full px-5 py-5 space-y-4">
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 animate-slide-up anim-d80">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1 animate-slide-up anim-d80">
           {[
             { label: 'Total', value: stats.total, sub: 'Semua request', accent: '#4f46e5', onClick: () => setFilterStatus('all'), active: filterStatus === 'all' },
             {
@@ -77,7 +78,9 @@ export function KontenHalamanRequest() {
               <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Ticket List</span>
               <span className="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full">{loading ? '…' : filteredRequests.length}</span>
             </div>
-            <div className="flex items-center gap-2 mt-2 sm:mt-0">
+            <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
+              <TombolEkspor jumlah={filteredRequests.length} data={() => dataEksporRequest(filteredRequests, [['Project', searchQuery], ['Sales', searchSales],
+                ['Status', filterStatus], ['Handler', filterHandler], ['Tahun', filterYear], ['Bulan', filterMonth]])} />
               {bisaKelolaRequest && (
                 <button onClick={() => { setSelectMode(m => !m); setSelectedIds(new Set()); }}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${selectMode ? 'bg-red-50 border-red-300 text-red-600' : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}>

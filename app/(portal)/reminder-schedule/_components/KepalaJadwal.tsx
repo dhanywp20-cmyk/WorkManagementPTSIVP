@@ -18,7 +18,7 @@ export interface KepalaJadwalProps {
 export function KepalaJadwal({ canAddReminder, isGuest, mulaiBuatReminder, mulaiRequestJadwal, myActiveReminders, pendingReviewCount, setShowBellPopup, view }: KepalaJadwalProps) {
   return (
     <>
-      <PageHeader icon="🗓️" title="Request Schedule">
+      <PageHeader icon="🗓️" title="Request Schedule" subtitle="Jadwal & request pekerjaan team PTS">
         <button aria-label={`Notifikasi jadwal${myActiveReminders.length ? ` (${myActiveReminders.length} aktif)` : ''}`} onClick={() => setShowBellPopup(true)}
           className="relative p-2 rounded-xl transition-all hover:bg-cyan-50 border-2 border-transparent hover:border-cyan-200">
           <svg aria-hidden="true" focusable="false" className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

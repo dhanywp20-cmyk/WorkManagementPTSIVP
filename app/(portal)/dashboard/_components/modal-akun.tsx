@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 import { createNotification } from '@/lib/notifications';
 
-import { ConfirmDialog, type ConfirmState, Username } from '@/components/shared';
+import { ConfirmDialog, type ConfirmState, Paginasi, Username, usePaginasi } from '@/components/shared';
 import { labelKelompokPTS, teamTypeDariLabelPTS, useKelompokPTS } from '@/lib/kelompok/inti';
 import { useDivisiSales } from '@/lib/merek/inti';
 import { ALL_MENU_KEYS, DEFAULT_MENU_KEYS, SALES_MENU_KEYS, User } from './shared';
@@ -274,6 +274,7 @@ export function AccountSettingsInline() {
   }
 
   const filteredUsers = users.filter(u => !searchQuery || u.full_name?.toLowerCase().includes(searchQuery.toLowerCase()) || u.username?.toLowerCase().includes(searchQuery.toLowerCase()) || u.role?.toLowerCase().includes(searchQuery.toLowerCase()) || u.sales_division?.toLowerCase().includes(searchQuery.toLowerCase()) || u.team_type?.toLowerCase().includes(searchQuery.toLowerCase()));
+  const hal = usePaginasi(filteredUsers);
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-slate-50">
@@ -343,7 +344,7 @@ export function AccountSettingsInline() {
                   <tbody>
                     {filteredUsers.length === 0 ? (
                       <tr><td colSpan={6} className="text-center py-10 text-slate-500 text-sm">Tidak ada akun ditemukan</td></tr>
-                    ) : filteredUsers.map((user, idx) => {
+                    ) : hal.potongan.map((user, idx) => {
                       const divisi = (user.role === 'superadmin' || user.role === 'admin')
                         ? 'Admin / Superadmin'
                         : user.role === 'team'
@@ -378,6 +379,7 @@ export function AccountSettingsInline() {
                     })}
                   </tbody>
                 </table>
+                {filteredUsers.length > 0 && <Paginasi {...hal} satuan="akun" />}
               </div>
             )}
           </>

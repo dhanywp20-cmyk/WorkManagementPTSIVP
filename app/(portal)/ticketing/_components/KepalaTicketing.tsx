@@ -30,7 +30,7 @@ export interface KepalaTicketingProps {
 export function KepalaTicketing({ canApproveAssign, canCreateTicket, canManageTickets, currentUser, currentUserTeamType, fetchProjectReminders, notifications, pendingApprovalTickets, pendingServicesApprovalTickets, setApprovalAssignees, setNewTicket, setShowAccountSettings, setShowApprovalModal, setShowNewTicket, setShowNotifications, setShowReminderSchedule, setShowServicesApprovalModal, showNewTicket, showNotifications }: KepalaTicketingProps) {
   return (
     <>
-      <PageHeader icon="🎫" title="Ticket Troubleshooting">
+      <PageHeader icon="🎫" title="Ticket Troubleshooting" subtitle="Dukungan teknis & pelacakan kendala">
         {currentUser?.role !== "guest" && (
           <button onClick={() => setShowNotifications(!showNotifications)} className="relative p-2 rounded-xl transition-all hover:bg-red-50 border-2 border-transparent hover:border-red-200" title="Notifications">
             <svg aria-hidden="true" focusable="false" className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

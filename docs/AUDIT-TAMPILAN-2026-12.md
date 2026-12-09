@@ -1,0 +1,153 @@
+# Audit Tampilan & Fitur Bawaan Semua Menu — Desember 2026
+
+Tanggal: 10 Desember 2026 · Basis: `main` 66d5d7a (setelah PR #294)
+
+Cara audit:
+
+1. **Pemindai kode per menu**: pemakaian komponen bersama (`PageHeader`, `EmptyState`, `ConfirmDialog`,
+   `Paginasi`, `TombolEkspor`), dialog bawaan peramban (`alert/confirm/prompt`), warna mentah, varian sudut,
+   `<img>` tanpa `alt`, `select('*')`, `setInterval`.
+2. **Potret production** (login admin, Chrome) tiap menu di desktop 1568 px, HP 375–390 px, dan lebar
+   ±1000 px (laptop kecil / tablet).
+3. **Pemindai mode gelap otomatis**: tiap halaman dibuka dalam mode Dark, animasi dimatikan, lalu dicari
+   elemen berlatar putih/terang yang lolos dari tema. Popup header (Cari, Ticket, Require, Reminder,
+   Review, Notifikasi) ikut dipindai.
+
+Acuan gaya: skill `design-md` (Linear untuk daftar kerja, Stripe untuk angka & formulir) diterjemahkan ke
+token platform (`lib/desain.ts`, `tailwind.config.ts`, kelas `.tombol-utama` / `.tombol-kedua`,
+`.tabel-kartu`).
+
+Prioritas: 🔴 tinggi (rusak / tak terbaca) · 🟠 sedang (tidak seragam, terlihat) · 🟢 rendah (rapi-rapi).
+Status: ✅ dikerjakan di PR ini · ⏸ butuh keputusan pemilik · 📝 dicatat untuk nanti.
+
+---
+
+## Ringkasan lintas menu
+
+| # | Temuan | Prioritas | Status |
+|---|---|---|---|
+| L1 | Mode gelap: baris tabel, kartu, dan kepala tabel tetap putih di 6 menu | 🔴 | ✅ |
+| L2 | Tabel Summary Project hancur di lebar 900–1200 px (nama proyek jadi huruf menurun) | 🔴 | ✅ |
+| L3 | Warna tombol aksi di header tidak seragam (hijau, biru, ungu, merah bercampur) | 🟠 | ✅ |
+| L4 | Kartu statistik ganjil di HP menyisakan setengah baris kosong | 🟠 | ✅ |
+| L5 | Header halaman: subjudul hilang di Request Schedule & Ticketing | 🟠 | ✅ |
+| L6 | Tombol "+ + Tambah Report" (plus dobel) di Daily Report | 🟠 | ✅ |
+| L7 | Request Design Project belum punya ekspor daftar (menu sejenis sudah) | 🟠 | ✅ |
+| L8 | Judul kartu "TEAM HANDLERS" huruf kapital sendiri, kartu donat lain tidak | 🟢 | ✅ |
+| L9 | `EmptyState` / `ErrorState` mencampur abu `gray` dan `slate`; warna bawaan `Paginasi` bukan warna merek | 🟢 | ✅ |
+| L10 | Daftar akun Admin Panel (115 akun) tanpa paginasi | 🟢 | ✅ |
+| L11 | Polling berkala di beberapa menu & `select('*')` (egress) | 🟠 | 📝 |
+
+Yang **sudah sehat** dan tidak perlu disentuh: tidak ada lagi `alert()/confirm()/prompt()` bawaan peramban
+di menu mana pun; semua `<img>` punya `alt`; konfirmasi hapus memakai `ConfirmDialog`; popup header
+(Cari, Ticket, Require, Reminder, Review, Notifikasi) rapi di mode terang & gelap; mode Matte rapi di
+semua menu; tata letak 4 menu daftar (Request Schedule, Request Design, Form Review, Ticketing) sudah
+seragam (kartu statistik → 4 donat → daftar dengan filter).
+
+---
+
+## Per menu
+
+### Header & kerangka (Cari, lonceng, Ticket, Require, Reminder, Review, Notifikasi)
+- Sehat. Popup tiap pil, panel Notifikasi, dan Cari global terbaca di Matte & Dark, desktop & HP.
+- Berkas: `app/(portal)/_kerangka/*`, `dashboard/_components/modal-notifikasi*.tsx`, `GlobalSearch.tsx`.
+
+### Dashboard
+- Sehat di Matte & Dark. Di HP angka ringkasan naik bertahap (animasi), bukan galat.
+- Berkas: `dashboard/_components/beranda/*`, `widgets/*`.
+
+### Learning Center
+- 🟢 Header modul dibuat sendiri (bukan `PageHeader`) karena memuat tab; di HP subjudulnya hilang.
+  Dibiarkan: tab menempel ke header adalah pola yang disengaja.
+- 🟢 Judul sub-halaman beda ukuran: "Bank Soal" `text-lg`, "Materi" `text-base sm:text-lg`, lainnya
+  `text-base sm:text-xl`. 📝
+- Berkas: `learning-center/page.tsx:153`, `_components/KepalaTambahSoal.tsx:24`, `MateriPage.tsx:33`.
+
+### Tech Note R&D
+- Sehat di semua mode. 🟢 Belum ada ekspor daftar (📝, belum diminta).
+- Berkas: `tech-note/_components/bagian-tech-note.tsx`.
+
+### KPI Team
+- 🔴 Mode gelap: baris genap tabel *Handler Performance* & *Riwayat KPI* putih (`#fff/#fafafa` inline),
+  teks nyaris tak terbaca. ✅
+  Berkas: `kpi-team/_components/TabelKinerjaHandler.tsx:124`, `BagianRiwayatKPI.tsx:71,137`.
+- 🟠 Tombol header empat warna: Sync putih, *Mulai KPI* hijau `#047857`, *Pengaturan KPI* ungu, *Export*
+  biru. Diseragamkan: aksi utama `.tombol-utama`, sisanya `.tombol-kedua`. ✅
+  Berkas: `kpi-team/page.tsx:52-82`.
+
+### Summary Project
+- 🔴 Di lebar 900–1200 px kolom persen (Nama Project, Lokasi, Sales) terjepit kolom lebar-tetap sehingga
+  nama proyek tampil satu huruf per baris. Tabel diberi lebar minimum + gulir mendatar seperti tabel lain. ✅
+  Berkas: `summary-project/page.tsx:296`.
+- 🟠 HP: 5 kartu statistik → kartu terakhir sendirian setengah lebar. ✅ (lewat `StatCardGrid`, L4)
+
+### AV Solution Tools (Desain 3D, LED, Kalkulator AV, SLD, Comparison, Checklist, Pustaka)
+- Sehat di Matte & Dark (kanvas 3D sengaja terang). Tab alat terbungkus rapi di HP.
+- Tidak diubah di PR ini supaya tidak bertabrakan dengan pekerjaan Desain 3D (PR #294).
+
+### Request Schedule
+- 🔴 Mode gelap: semua baris daftar putih (`--bg-baris: #ffffff` & `#fef2f2` hardcode). ✅
+  Berkas: `reminder-schedule/_components/TabelJadwal.tsx:103`.
+- 🟠 `PageHeader` tanpa subjudul (menu lain punya). ✅ Berkas: `_components/KepalaJadwal.tsx:21`.
+
+### Request Design Project
+- 🟠 Belum ada ekspor daftar; Request Schedule, Ticketing, Form Review, Daily Report sudah punya. Ditambah
+  `TombolEkspor` (Excel / Cetak / PNG, mengikuti filter). ✅
+  Berkas: `form-require-project/_components/DaftarRequest.tsx`.
+- Catatan: saat halaman dibuka muncul popup "Request Memerlukan Perhatian" — disengaja, tidak diubah.
+
+### Form Review Demo & BAST
+- Sehat di semua mode.
+
+### Ticket Troubleshooting
+- 🔴 Mode gelap: semua baris tiket putih (`--bg-baris` hardcode) dan kartu *Team Handlers* tetap putih
+  (gradien inline, tanpa `data-kartu3d`). ✅
+  Berkas: `ticketing/_components/TicketListBody.tsx:174`, `DonutCards.tsx` (`HandlerDonutCard`).
+- 🟢 Judul kartu *TEAM HANDLERS* kapital + `tracking-widest`; kartu donat lain huruf biasa. ✅
+- 🟠 `PageHeader` tanpa subjudul. ✅ Berkas: `_components/KepalaTicketing.tsx:33`.
+
+### Incentive PTS
+- 🔴 Mode gelap: kartu *Insentif Saya* bergradien `via-white` — terang, teks tak terbaca. ✅
+  Berkas: `incentive-pts/_components/IsiInsentif.tsx:30`.
+- 🟠 Tombol *Export Summary* & pilihan *Semua Tahun* hijau sendiri. ✅
+
+### Project Progress
+- 🟠 Tombol *Proyek baru* biru (warna tema lama) — menu lain memakai warna merek. ✅
+  Berkas: `project-progress/page.tsx:161`.
+- 🟠 HP: 5 kartu statistik → kartu terakhir sendirian. ✅ (L4)
+
+### Piket Showroom
+- 🔴 Mode gelap: baris genap berlatar biru muda transparan → pita abu terang. ✅
+  Berkas: `picket-showroom/page.tsx:182`.
+
+### Daily Report
+- 🔴 Mode gelap: kepala tabel *Activity List* putih (`TH` inline `rgba(248,250,252)`); lencana status abu
+  inline teks gelap. ✅ Berkas: `daily-report/_components/bantu-halaman.tsx:26`.
+- 🟠 Tombol "+ + Tambah Report" (ikon plus dan teks plus). ✅ Berkas: `daily-report/page.tsx:204`.
+
+### Unit Movement Log
+- 🟠 HP: 3 kartu statistik bertumpuk satu kolom, menu lain dua kolom. ✅ (L4)
+
+### Admin Panel
+- 🟢 Daftar akun (115) tanpa paginasi — gulir panjang. Ditambah `Paginasi` bersama. ✅
+  Berkas: `dashboard/_components/pengguna/*`.
+
+---
+
+## Jaring pengaman mode gelap (lintas menu)
+
+Selain perbaikan per berkas, `app/tema-gelap.css` diberi pemetaan untuk gaya inline terang yang paling
+sering dipakai tapi belum tertangani (`#fafafa`, `rgba(248,250,252,…)`, gradien kartu `#fff → #f8fafc`,
+abu `gray-50/100`, teks `gray-600..900`). Dengan ini komponen lama yang belum dipindah ke token tetap gelap.
+
+## Dicatat untuk nanti (📝)
+
+1. **Polling berkala** (aturan hemat egress): Ticketing (`useEfekLiveTicketing.ts:63`), panel notifikasi
+   (`modal-notifikasi.tsx:105`, 2 menit), Request Design (`useEfekHalamanRequest.ts:92`), KPI
+   (`DashboardKPI.tsx:110`, 3 menit), Kelas Eksternal LC (`KelasEksternalPage.tsx:71`, 10 detik). Perlu
+   ditinjau apakah bisa diganti Realtime / segarkan saat tab kembali aktif. Mengubah alur data → perlu
+   persetujuan pemilik.
+2. **`select('*')`**: Learning Center 16, Request Schedule 8, Ticketing 6, Tech Note 5, Piket 5,
+   Incentive 4 titik. Mengganti ke kolom eksplisit menghemat egress tapi berisiko memutus field yang
+   dipakai; dikerjakan per menu dengan uji.
+3. Ekspor daftar Tech Note & Learning Center, judul sub-halaman Learning Center diseragamkan.
