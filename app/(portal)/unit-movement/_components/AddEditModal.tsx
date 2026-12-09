@@ -2,12 +2,13 @@
 import { denganNilai, useDaftarPilihan } from '@/lib/daftar-pilihan';
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { User, MovementLog, KONDISI_BARANG_LIST, KondisiBarang, uploadFiles } from './shared';
+import { User, MovementLog, KONDISI_BARANG_LIST, KondisiBarang, uploadFiles, splitTypeLines, fmtDate } from './shared';
 import { MultiFileField } from './MultiFileField';
 import { UrlListField } from './UrlListField';
 import { ModalPortal } from '@/components/shared';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { createNotificationForAdmins } from '@/lib/notifications';
 
 export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }: {
   log?:MovementLog|null; currentUser:User; teamMembers:string[]; onClose:()=>void; onSave:()=>void;
@@ -68,7 +69,15 @@ export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }:
         expected_return_date: (!isMasuk && form.expected_return_date) ? form.expected_return_date : null,
       };
       if (isEdit) { const {error:e}=await supabase.from('movement_logs').update(payload).eq('id',log!.id); if(e)throw e; }
-      else        { const {error:e}=await supabase.from('movement_logs').insert([payload]); if(e)throw e; }
+      else {
+        const {data:baru,error:e}=await supabase.from('movement_logs').insert([payload]).select('id').single(); if(e)throw e;
+        const unit = splitTypeLines(form.type_barang)[0] ?? form.type_barang;
+        void createNotificationForAdmins({
+          type: 'system', title: `📦 Unit ${isMasuk ? 'masuk' : 'keluar'}: ${form.project_name}`,
+          body: [unit, form.nama_pts, !isMasuk && form.expected_return_date ? `kembali ${fmtDate(form.expected_return_date)}` : ''].filter(Boolean).join(' · '),
+          action_url: '/unit-movement', ref_id: baru?.id, created_by: currentUser.id,
+        });
+      }
       onSave();
     } catch(e:any) { setError('Gagal: '+e.message); setSaving(false); setUploading(false); }
   };
