@@ -7,11 +7,14 @@ import { jalurBulat, isiLembar1 } from '@/lib/sld/lembar1';
 import { adaGrup, perluasGrup } from '@/lib/sld/kelompok';
 import { type Format, formatDari, idDalamKotak, jepret, kotakDari, type Panduan, posisiAwal } from '@/lib/sld/pilih';
 import { labelZona, tebalZona } from '@/lib/sld/zona';
+import { arahGaris, kotakGB, PANJANG_MIN_GARIS, titikGB, ubahUjungGB } from '@/lib/sld/garis-bebas';
 import { WATERMARK_BAWAAN } from '@/lib/sld/lembar-umum';
 import { kotakTeks } from '@/lib/sld/teks-bebas';
 import { halamanDok, MAKS_PERANGKAT, MAKS_TITIK_JALUR, type Perangkat, type TeksBebas, type Titik, UKURAN_MIN } from '@/lib/sld/tipe';
 import { EditorKabelBaru } from './EditorKabelBaru';
 import { PanahCepat } from './PanahCepat';
+import { PeganganPerangkat } from './PeganganPerangkat';
+import { PeganganGarisBebas, PratinjauGarisBebas, SentuhGarisBebas } from './LapisGarisBebas';
 import { areaLabel, BIRU, GridKanvas, HIJAU, PetunjukAlat, type Seret, snap, tepiMenghadap, useSpasi, useZoomRoda } from './KanvasBantu';
 import { kompresGambar } from './gambar';
 import type { KeadaanSLD } from './useKeadaanSLD';
@@ -44,7 +47,7 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
     if (!sumber) { setSumber(formatDari(dok, id)); return; }
     a.terapkanFormatKe(sumber, id);
   };
-  const jenisId = (id: string) => (dok.perangkat.some(p => p.id === id) ? 'p' : dok.teks.some(t => t.id === id) ? 't' : 'z');
+  const jenisId = (id: string) => (dok.perangkat.some(p => p.id === id) ? 'p' : dok.teks.some(t => t.id === id) ? 't' : dok.garisBebas?.some(g => g.id === id) ? 'g' : 'z');
   const H = halamanDok(dok);
   const lebarPas = Math.max(320, Math.min(ukuran.w - 16, ((ukuran.h - 16) * H.w) / H.h));
   const area = (p: Perangkat) => areaLabel(p, hurufPerangkat(p, dok));
@@ -92,7 +95,7 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
       const ids = a.terpilih.includes(seret.id) ? a.terpilih : [seret.id];
       const h = a.gandakan(ids, { x: 0, y: 0 });
       if (!h) { setSeret(null); return; }
-      const utama = h.ids[[...dok.perangkat, ...dok.teks, ...(dok.zona ?? [])].filter(o => ids.includes(o.id)).findIndex(o => o.id === seret.id)] ?? h.ids[0];
+      const utama = h.ids[[...dok.perangkat, ...dok.teks, ...(dok.zona ?? []), ...(dok.garisBebas ?? [])].filter(o => ids.includes(o.id)).findIndex(o => o.id === seret.id)] ?? h.ids[0];
       mulaiGrup(h.dok, h.ids, utama, seret.mulai);
       return;
     }
@@ -105,6 +108,11 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
       a.geserGrup(seret.awal, dx, dy); setPanduan(garis);
     }
     else if (seret.mode === 'kotak' || seret.mode === 'zonaBaru') setSeret({ ...seret, ke: t });
+    else if (seret.mode === 'garisBaru') setSeret({ ...seret, ke: arahGaris(seret.dari, t, e.shiftKey) });
+    else if (seret.mode === 'ujungGaris') {
+      const g = dok.garisBebas?.find(x => x.id === seret.id), [pa, pb] = g ? titikGB(g) : [];
+      if (g) a.ubahGarisBebas(g.id, ubahUjungGB(g, seret.ujung, arahGaris(seret.ujung === 'a' ? pb! : pa!, t, e.shiftKey)));
+    }
     else if (seret.mode === 'ukurZona') a.ubahZona(seret.id, { w: Math.max(10, snap(t.x - seret.x0)), h: Math.max(8, snap(t.y - seret.y0)) });
     else if (seret.mode === 'ukur') a.ubahPerangkat(seret.id, { w: Math.max(UKURAN_MIN.w, snap(t.x - seret.x0)), h: Math.max(UKURAN_MIN.h, snap(t.y - seret.y0)) });
     else if (seret.mode === 'sambung') setSeret({ ...seret, titik: t });
@@ -139,6 +147,7 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
       else a.tambahZona({ x: snap(m.x), y: snap(m.y) }, undefined, { w: snap(m.w), h: snap(m.h) });
       setAlat('pilih');
     }
+    if (seret?.mode === 'garisBaru' && Math.hypot(seret.ke.x - seret.dari.x, seret.ke.y - seret.dari.y) >= PANJANG_MIN_GARIS) { a.tambahGarisBebas(seret.dari, seret.ke); setAlat('pilih'); }
     if (seret?.mode === 'ruas' || seret?.mode === 'sudut') {
       const c = dok.kabel.find(k => k.id === seret.id);
       if (c?.jalur) a.ubahKabel(seret.id, { jalur: jalurDari([seret.awal[0], ...c.jalur, seret.awal[seret.awal.length - 1]]) });
@@ -223,6 +232,7 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
   const kDipilih = pilih?.jenis === 'k' ? geo.find(g => g.id === pilih.id) : undefined;
   const tDipilih = pilih?.jenis === 't' ? dok.teks.find(t => t.id === pilih.id) : undefined;
   const zDipilih = pilih?.jenis === 'z' ? dok.zona?.find(z => z.id === pilih.id) : undefined;
+  const gDipilih = pilih?.jenis === 'g' ? dok.garisBebas?.find(g => g.id === pilih.id) : undefined;
   const putarTeks = (t: TeksBebas) => { const k = kotakTeks(t); return t.putar ? `rotate(${t.putar} ${k.x + k.w / 2} ${k.y + k.h / 2})` : undefined; };
   const asal = seret?.mode === 'sambung' ? dok.perangkat.find(p => p.id === seret.dari) : undefined;
   const jalurDipilih = kDipilih && bisaEdit ? kDipilih.garis[0].titik : null;
@@ -272,6 +282,8 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
           return <rect key={t.id} x={k.x} y={k.y} width={k.w} height={k.h} fill="transparent" transform={putarTeks(t)} style={{ cursor: kurObj, touchAction: 'none' }}
             onPointerDown={e => mulaiObjek(e, t.id)} />;
         })}
+        <SentuhGarisBebas daftar={dok.garisBebas ?? []} kursor={kurObj} onTekan={mulaiObjek} />
+        {gDipilih && <PeganganGarisBebas g={gDipilih} edit={bisaEdit} onUjung={(e, u) => { e.stopPropagation(); tangkap(e); setSeret({ mode: 'ujungGaris', id: gDipilih.id, ujung: u }); }} />}
         {tDipilih && (() => {
           const k = kotakTeks(tDipilih);
           return <rect x={k.x - 0.8} y={k.y - 0.8} width={k.w + 1.6} height={k.h + 1.6} fill="none" stroke={BIRU} strokeWidth={0.35} strokeDasharray="1.2 0.8"
@@ -306,37 +318,14 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
             ))}
           </g>
         )}
-        {pDipilih && bisaEdit && !pDipilih.kunci && (() => {
-          const b = area(pDipilih);
-          return (
-            <g>
-              <rect x={b.x - 0.8} y={b.y - 0.8} width={b.w + 1.6} height={b.h + 1.6} fill="none" stroke={BIRU} strokeWidth={0.35} strokeDasharray="1.2 0.8" pointerEvents="none" />
-              <rect x={pDipilih.x} y={pDipilih.y} width={pDipilih.w} height={pDipilih.h} fill="none" stroke={BIRU} strokeWidth={0.25} strokeOpacity={0.6} pointerEvents="none" />
-              <rect x={pDipilih.x + pDipilih.w - 1.4} y={pDipilih.y + pDipilih.h - 1.4} width={2.8} height={2.8} fill="#fff" stroke={BIRU} strokeWidth={0.4}
-                style={{ cursor: 'nwse-resize', touchAction: 'none' }} aria-label="Ubah ukuran gambar"
-                onPointerDown={e => { e.stopPropagation(); tangkap(e); setSeret({ mode: 'ukur', id: pDipilih.id, x0: pDipilih.x, y0: pDipilih.y }); }} />
-              <g style={{ cursor: 'grab', touchAction: 'none' }} aria-label="Seret untuk memutar perangkat"
-                onPointerDown={e => { e.stopPropagation(); tangkap(e); setSeret({ mode: 'putar', id: pDipilih.id, cx: pDipilih.x + pDipilih.w / 2, cy: pDipilih.y + pDipilih.h / 2 }); }}>
-                <line x1={pDipilih.x + pDipilih.w / 2} y1={pDipilih.y - 0.8} x2={pDipilih.x + pDipilih.w / 2} y2={pDipilih.y - 3.6} stroke={BIRU} strokeWidth={0.3} />
-                <circle cx={pDipilih.x + pDipilih.w / 2} cy={pDipilih.y - 5} r={5} fill="transparent" />
-                <circle cx={pDipilih.x + pDipilih.w / 2} cy={pDipilih.y - 5} r={1.5} fill="#fff" stroke={BIRU} strokeWidth={0.45} />
-                {seret?.mode === 'putar' && (
-                  <text x={pDipilih.x + pDipilih.w / 2 + 2.6} y={pDipilih.y - 4} fontSize={2.6} fill={BIRU} fontWeight={700}>{pDipilih.putar ?? 0}°</text>
-                )}
-              </g>
-              <g style={{ cursor: 'crosshair', touchAction: 'none' }} aria-label="Tarik untuk menyambung kabel"
-                onPointerDown={e => { e.stopPropagation(); tangkap(e); setSeret({ mode: 'sambung', dari: pDipilih.id, titik: titik(e) }); }}>
-                <circle cx={pDipilih.x + pDipilih.w + 4} cy={pDipilih.y + pDipilih.h / 2} r={6} fill="transparent" />
-                <circle cx={pDipilih.x + pDipilih.w + 4} cy={pDipilih.y + pDipilih.h / 2} r={2.6} fill={BIRU} />
-                <path d={`M${pDipilih.x + pDipilih.w + 2.6} ${pDipilih.y + pDipilih.h / 2} h2.8 M${pDipilih.x + pDipilih.w + 4} ${pDipilih.y + pDipilih.h / 2 - 1.4} v2.8`} stroke="#fff" strokeWidth={0.5} />
-              </g>
-            </g>
-          );
-        })()}
+        {pDipilih && bisaEdit && !pDipilih.kunci && <PeganganPerangkat p={pDipilih} b={area(pDipilih)} putar={seret?.mode === 'putar'} mulai={(e, m) => {
+          const q = pDipilih; e.stopPropagation(); tangkap(e);
+          setSeret(m === 'ukur' ? { mode: 'ukur', id: q.id, x0: q.x, y0: q.y } : m === 'putar' ? { mode: 'putar', id: q.id, cx: q.x + q.w / 2, cy: q.y + q.h / 2 } : { mode: 'sambung', dari: q.id, titik: titik(e) });
+        }} />}
         {pDipilih && bisaEdit && !seret && a.terpilih.length <= 1 && dok.perangkat.length < MAKS_PERANGKAT && <PanahCepat p={pDipilih} area={area(pDipilih)} onTambah={arah => a.tambahCepat(pDipilih.id, arah)} />}
         {a.terpilih.length > 1 && a.terpilih.map(id => {
-          const p = dok.perangkat.find(x => x.id === id), t = dok.teks.find(x => x.id === id), z = dok.zona?.find(x => x.id === id);
-          const b = p ? area(p) : t ? kotakTeks(t) : z;
+          const p = dok.perangkat.find(x => x.id === id), t = dok.teks.find(x => x.id === id), z = dok.zona?.find(x => x.id === id), l = dok.garisBebas?.find(x => x.id === id);
+          const b = p ? area(p) : t ? kotakTeks(t) : z ?? (l ? kotakGB(l) : undefined);
           return b ? <rect key={id} x={b.x - 0.8} y={b.y - 0.8} width={b.w + 1.6} height={b.h + 1.6} fill="none" stroke={BIRU} strokeWidth={0.35} strokeDasharray="1.2 0.8" pointerEvents="none" /> : null;
         })}
         {zDipilih && bisaEdit && (
@@ -359,7 +348,8 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
           const m = kotakDari(seret.dari, seret.ke);
           return <rect x={m.x} y={m.y} width={m.w} height={m.h} rx={1.2} fill="none" stroke="#57606a" strokeWidth={0.45} strokeDasharray="2.2 1.4" pointerEvents="none" />;
         })()}
-        {(efektif === 'geser' || efektif === 'teks' || efektif === 'area') && (
+        {seret?.mode === 'garisBaru' && <PratinjauGarisBebas dari={seret.dari} ke={seret.ke} />}
+        {(efektif === 'geser' || efektif === 'teks' || efektif === 'area' || efektif === 'panah') && (
           <rect width={H.w} height={H.h} fill="transparent"
             style={{ cursor: efektif === 'geser' ? (seret?.mode === 'geser' ? 'grabbing' : 'grab') : efektif === 'teks' ? 'text' : 'crosshair', touchAction: 'none' }}
             onPointerDown={e => {
@@ -367,7 +357,7 @@ export function KanvasSLD({ a, zoom, penuh = false, simple = false, onZoom, grid
               if (efektif === 'geser') { const w = wadahRef.current; setSeret({ mode: 'geser', x: e.clientX, y: e.clientY, sl: w?.scrollLeft ?? 0, st: w?.scrollTop ?? 0 }); return; }
               const q = titik(e), t = { x: snap(q.x), y: snap(q.y) };
               if (efektif === 'teks') { a.tambahTeks(t); setAlat('pilih'); return; }
-              setSeret({ mode: 'zonaBaru', dari: t, ke: t });
+              setSeret(efektif === 'panah' ? { mode: 'garisBaru', dari: t, ke: t } : { mode: 'zonaBaru', dari: t, ke: t });
             }} />
         )}
         {gambarAktif && (

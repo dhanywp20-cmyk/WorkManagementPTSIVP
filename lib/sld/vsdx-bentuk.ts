@@ -2,7 +2,9 @@ import { HURUF } from './gaya';
 import type { Prim } from './primitif';
 import { barisTeks, kotakTeks, WARNA_TEKS } from './teks-bebas';
 import { lebarTeks } from './teks';
-import type { TeksBebas, ZonaSLD } from './tipe';
+import type { GarisBebas, TeksBebas, ZonaSLD } from './tipe';
+import { putusGB, skalaGB, tebalGB, titikGB, ujungGB, warnaGB } from './garis-bebas';
+import { panahVisio, ukuranPanahVisio } from './ujung-garis';
 import { GAYA_ZONA, hurufZona, labelZona, tebalZona, WARNA_ZONA } from './zona';
 
 export const INCI = (mm: number) => mm / 25.4;
@@ -60,6 +62,13 @@ export function bentukZona(z: ZonaSLD, baru: () => number): string[] {
 }
 
 const pola = (putus?: string) => (!putus ? 1 : /^0\.[0-9]+ /.test(putus) ? 3 : 2);
+
+export function bentukGarisBebas(g: GarisBebas, id: number): string {
+  const [a, b] = titikGB(g), u = ujungGB(g), ukuran = ukuranPanahVisio(skalaGB(g));
+  const garis = bentukPrim({ t: 'garis', x1: a.x, y1: a.y, x2: b.x, y2: b.y, tebal: tebalGB(g), warna: warnaGB(g), putus: g.putus ? putusGB(g) : undefined }, id, () => null);
+  const panah = `${sel('BeginArrow', panahVisio(u.awal))}${sel('BeginArrowSize', ukuran)}${sel('EndArrow', panahVisio(u.akhir))}${sel('EndArrowSize', ukuran)}`;
+  return garis.replace(`<Shape ID='${id}' Type='Shape'`, `<Shape ID='${id}' NameU='Garis' Type='Shape'`).replace("<Section N='Geometry'", `${panah}<Section N='Geometry'`);
+}
 
 export function bentukPrim(p: Prim, id: number, gambar: (perangkat: string) => { rid: string; jpeg: boolean; rasio?: number } | null): string {
   const awal = (jenis = 'Shape') => `<Shape ID='${id}' Type='${jenis}' LineStyle='3' FillStyle='3' TextStyle='3'>`;

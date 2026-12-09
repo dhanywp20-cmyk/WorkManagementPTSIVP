@@ -6,12 +6,12 @@ import { JENIS_UJUNG, keduaUjung, SKALA_UJUNG, skalaUjung, TEBAL_GARIS, tebalKab
 import { Angka, Isian, kelasKecil } from './isian';
 import type { KeadaanSLD } from './useKeadaanSLD';
 
-function Contoh({ awal, akhir, warna, tebal, skala }: { awal: JenisUjung; akhir: JenisUjung; warna: string; tebal: number; skala: number }) {
+export function ContohUjung({ awal, akhir, warna, tebal, skala, putus }: { awal: JenisUjung; akhir: JenisUjung; warna: string; tebal: number; skala: number; putus?: boolean }) {
   const u = keduaUjung([{ x: 4, y: 5 }, { x: 46, y: 5 }], awal, akhir, warna, tebal, skala);
   const d = `M${u.titik.map(t => `${t.x} ${t.y}`).join(' L')}`;
   return (
     <svg viewBox="0 0 50 10" className="h-7 w-full rounded-md border border-slate-200 bg-white" aria-hidden>
-      <path d={d} stroke={warna} strokeWidth={tebal} fill="none" />
+      <path d={d} stroke={warna} strokeWidth={tebal} fill="none" strokeDasharray={putus ? `${tebal * 3} ${tebal * 2}` : undefined} />
       <g dangerouslySetInnerHTML={{ __html: u.svg }} />
     </svg>
   );
@@ -36,7 +36,7 @@ export function IsianUjungGaris({ a, c, ubah }: { a: KeadaanSLD; c: Kabel; ubah:
         <button type="button" onClick={() => ubah({ ujungAwal: akhir, ujungAkhir: awal })} title="Tukar ujung awal & akhir"
           className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] font-bold text-slate-600 hover:bg-white"><ArrowLeftRight size={12} /> Tukar</button>
       </div>
-      <Contoh awal={awal} akhir={akhir} warna={s.warna} tebal={tebal} skala={skala} />
+      <ContohUjung awal={awal} akhir={akhir} warna={s.warna} tebal={tebal} skala={skala} />
       <div className="grid grid-cols-2 gap-2">
         {pilih('Ujung awal', awal, j => ubah({ ujungAwal: j }))}
         {pilih('Ujung akhir', akhir, j => ubah({ ujungAkhir: j, duaArah: false }))}

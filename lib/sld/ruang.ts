@@ -13,12 +13,12 @@ export function dokRuang(d: DokSLD, i: number): DokSLD {
   void _abaikan;
   if (j === 0) return { ...dasar, ...(nama ? { namaRuang: nama } : {}) };
   const r = d.ruangLain![j - 1];
-  return { ...dasar, perangkat: r.perangkat, kabel: r.kabel, teks: r.teks, catatan: r.catatan, boq: r.boq, zona: r.zona, namaRuang: nama };
+  return { ...dasar, perangkat: r.perangkat, kabel: r.kabel, teks: r.teks, catatan: r.catatan, boq: r.boq, zona: r.zona, garisBebas: r.garisBebas, namaRuang: nama };
 }
 
 export function gabungRuang(d: DokSLD, i: number, v: DokSLD): DokSLD {
   const bersama = { blok: v.blok, watermark: v.watermark, kertas: v.kertas, huruf: v.huruf, tanpaKoneksi: v.tanpaKoneksi };
-  const isi = { perangkat: v.perangkat, kabel: v.kabel, teks: v.teks, catatan: v.catatan, boq: v.boq, zona: v.zona };
+  const isi = { perangkat: v.perangkat, kabel: v.kabel, teks: v.teks, catatan: v.catatan, boq: v.boq, zona: v.zona, garisBebas: v.garisBebas };
   if (i <= 0 || !d.ruangLain?.[i - 1]) return { ...d, ...bersama, ...isi, ...(i <= 0 && jumlahRuang(d) === 1 ? { namaRuang: v.namaRuang } : {}) };
   return { ...d, ...bersama, ruangLain: d.ruangLain.map((r, k) => (k === i - 1 ? { ...r, ...isi } : r)) };
 }
@@ -41,6 +41,7 @@ export function duplikatRuang(d: DokSLD, i: number): DokSLD {
     kabel: r.kabel.map(c => ({ ...c, id: idBaru('k'), dari: ganti(c.dari), ke: ganti(c.ke), cabang: c.cabang.map(ganti) })),
     teks: r.teks.map(t => ({ ...t, id: idBaru('t') })), catatan: r.catatan.map(c => ({ ...c })),
     ...(r.boq ? { boq: { ...r.boq } } : {}), ...(r.zona?.length ? { zona: r.zona.map(z => ({ ...z, id: idBaru('z') })) } : {}),
+    ...(r.garisBebas?.length ? { garisBebas: r.garisBebas.map(g => ({ ...g, id: idBaru('l') })) } : {}),
   };
   return { ...d, namaRuang: d.namaRuang?.trim() || 'Ruangan 1', ruangLain: [...(d.ruangLain ?? []), baru] };
 }
@@ -50,7 +51,7 @@ export function hapusRuang(d: DokSLD, i: number): DokSLD {
   if (!lain.length) return d;
   if (i <= 0) {
     const [pertama, ...sisa] = lain;
-    return { ...d, namaRuang: pertama.nama, perangkat: pertama.perangkat, kabel: pertama.kabel, teks: pertama.teks, catatan: pertama.catatan, boq: pertama.boq, zona: pertama.zona,
+    return { ...d, namaRuang: pertama.nama, perangkat: pertama.perangkat, kabel: pertama.kabel, teks: pertama.teks, catatan: pertama.catatan, boq: pertama.boq, zona: pertama.zona, garisBebas: pertama.garisBebas,
       ruangLain: sisa.length ? sisa : undefined };
   }
   const sisa = lain.filter((_, k) => k !== i - 1);

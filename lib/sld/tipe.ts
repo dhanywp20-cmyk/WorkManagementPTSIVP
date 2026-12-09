@@ -86,6 +86,10 @@ export interface TeksBebas { id: string; x: number; y: number; isi: string; ukur
 
 export type WarnaZona = 'abu' | 'biru' | 'merah' | 'hijau' | 'oranye';
 export interface ZonaSLD { id: string; x: number; y: number; w: number; h: number; label: string; warna: WarnaZona; huruf?: number; tebal?: number; grup?: string; kunci?: boolean }
+export interface GarisBebas {
+  id: string; x: number; y: number; dx: number; dy: number; warna: WarnaZona; putus?: boolean;
+  ujungAwal?: JenisUjung; ujungAkhir?: JenisUjung; tebal?: number; skalaUjung?: number; grup?: string; kunci?: boolean;
+}
 
 export type IsiBoqItem = { kategori?: string; merek?: string; model?: string; spek?: string; fungsi?: string };
 
@@ -98,6 +102,7 @@ export interface RuangSLD {
   catatan: CatatanPasang[];
   boq?: Record<string, IsiBoqItem>;
   zona?: ZonaSLD[];
+  garisBebas?: GarisBebas[];
 }
 
 export interface DokSLD {
@@ -116,6 +121,7 @@ export interface DokSLD {
   namaRuang?: string;
   ruangLain?: RuangSLD[];
   zona?: ZonaSLD[];
+  garisBebas?: GarisBebas[];
 }
 
 export interface Titik { x: number; y: number }
@@ -140,6 +146,7 @@ export const HURUF_MIN = 0.5, HURUF_MAKS = 3;
 export const MAKS_TEKS = 60;
 export const MAKS_RUANG = 20;
 export const MAKS_ZONA = 40;
+export const MAKS_GARIS_BEBAS = 60;
 export const UKURAN_AWAL = { w: 46, h: 30 } as const;
 export const UKURAN_MIN = { w: 12, h: 8 } as const;
 export const MAKS_PERANGKAT = 60;

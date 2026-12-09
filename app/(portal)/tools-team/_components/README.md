@@ -95,6 +95,8 @@ lib/sld/
                 contoh.ts  contoh Voice Kamar Pasien
   pilih.ts      pilih banyak (kotak seret), geser grup, salin / tempel (kabel antar item ikut, id baru), ratakan, jepret garis panduan
   rapikan.ts    jumlah di nama ("x 4") jadi Qty, label tertimpa kabel / perangkat dipindah otomatis
+  garis-bebas.ts  garis & panah keterangan (alat Panah, L): bebas di mana saja, ujung panah / warna / tebal / putus-putus,
+                ikut PDF, PNG & Visio, tidak masuk BOQ / Sheet 2 - uji/sld-garis-bebas.ts
   zona.ts       area kotak putus-putus berlabel (Rack / Wall / Ceiling / ruangan), ukuran huruf & tebal garis bisa diatur - sheet 1 & Visio, tidak masuk BOQ
   bom.ts        baca BOM .xlsx (baris + foto kolom Gambar + crop Excel)  zip.ts  baca / tulis ZIP tanpa dependensi
   ekspor.ts     (browser) SVG per sheet + foto tersemat, .vsdx, PNG, berkas paket - dipakai juga Request Design

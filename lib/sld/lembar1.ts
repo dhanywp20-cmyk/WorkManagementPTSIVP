@@ -7,6 +7,7 @@ import { jenisTerpakai } from './turunan';
 import { svgTeksBebas } from './teks-bebas';
 import { keduaUjung, skalaUjung, tebalKabel, ujungAkhir, ujungAwal } from './ujung-garis';
 import { svgZona } from './zona';
+import { svgGarisBebas } from './garis-bebas';
 import { type DokSLD, type GeoKabel, halamanDok, type Perangkat, type Titik } from './tipe';
 
 export const JARI_LOMPAT = 0.9;
@@ -159,7 +160,7 @@ export function isiLembar1(d: DokSLD, o: OpsiLembar = {}, geo = geometri(d)): st
   const k = svgKabel(d, geo);
   return svgPrimitif(primRangka1(d, o.simple), () => '') + (d.zona ?? []).map(svgZona).join('')
     + d.perangkat.map(p => gambarPerangkat(p, p.x, p.y, p.w, p.h, p)).join('')
-    + k.garis + k.label + d.perangkat.map(p => svgLabelPerangkat(p, hurufPerangkat(p, d))).join('') + (d.teks ?? []).map(svgTeksBebas).join('')
+    + k.garis + k.label + d.perangkat.map(p => svgLabelPerangkat(p, hurufPerangkat(p, d))).join('') + (d.teks ?? []).map(svgTeksBebas).join('') + (d.garisBebas ?? []).map(svgGarisBebas).join('')
     + watermark({ ...o, tinggi: halamanDok(d).h, tanpaWatermark: o.tanpaWatermark || d.watermark === false });
 }
 

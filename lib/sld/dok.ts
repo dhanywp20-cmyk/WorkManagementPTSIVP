@@ -6,8 +6,9 @@ import { sudutSah } from './geometri';
 import { bersihkanGayaUjung } from './ujung-garis';
 import { bersihkanKelompok } from './kelompok';
 import { GAYA_ZONA, TEBAL_ZONA } from './zona';
+import { PANJANG_MIN_GARIS } from './garis-bebas';
 import {
-  AREA, areaDok, type BlokJudul, type CatatanPasang, type DokSLD, halamanDok, HURUF_MAKS, HURUF_MIN, type JenisKabel, type Kabel, type Kertas, KERTAS,
+  AREA, areaDok, type BlokJudul, type GarisBebas, MAKS_GARIS_BEBAS, type CatatanPasang, type DokSLD, halamanDok, HURUF_MAKS, HURUF_MIN, type JenisKabel, type Kabel, type Kertas, KERTAS,
   MAKS_BYTE_GAMBAR_SLD, MAKS_CATATAN, MAKS_KABEL, MAKS_PERANGKAT, MAKS_TITIK_JALUR, MAKS_RUANG, MAKS_TEKS, MAKS_ZONA, type Perangkat, type PilihSisi,
   POSISI_LABEL, type PosisiLabel, type RuangSLD, type TeksBebas, type Titik, type Ujung, UKURAN_MIN, type WarnaTeks, type WarnaZona, type ZonaSLD, LEBAR_BUNGKUS,
 } from './tipe';
@@ -28,6 +29,7 @@ export function blokBaru(dibuat = ''): BlokJudul {
 export const dokBaru = (dibuat = ''): DokSLD => ({ versi: 1, blok: blokBaru(dibuat), perangkat: [], kabel: [], teks: [], catatan: [], watermark: true, kertas: '169' });
 
 export const zonaBaru = (x: number, y: number, label = 'Area'): ZonaSLD => ({ id: idBaru('z'), x, y, w: 90, h: 60, label, warna: 'abu' });
+export const garisBebasBaru = (a: Titik, b: Titik): GarisBebas => ({ id: idBaru('l'), x: a.x, y: a.y, dx: Math.round((b.x - a.x) * 100) / 100, dy: Math.round((b.y - a.y) * 100) / 100, warna: 'abu' });
 
 export const teksBaru = (x: number, y: number, isi = 'Teks'): TeksBebas => ({ id: idBaru('t'), x, y, isi, ukuran: 3, warna: 'hitam', tebal: false });
 
@@ -143,7 +145,7 @@ function bersihkanTeks(v: unknown, area: Area): TeksBebas | null {
   };
 }
 
-type Isi = Pick<DokSLD, 'perangkat' | 'kabel' | 'teks' | 'catatan' | 'boq' | 'zona'>;
+type Isi = Pick<DokSLD, 'perangkat' | 'kabel' | 'teks' | 'catatan' | 'boq' | 'zona' | 'garisBebas'>;
 const WARNA_ZONA_SAH: WarnaZona[] = ['abu', 'biru', 'merah', 'hijau', 'oranye'];
 
 function bersihkanZona(v: unknown, area: Area): ZonaSLD | null {
@@ -154,6 +156,14 @@ function bersihkanZona(v: unknown, area: Area): ZonaSLD | null {
     x: angka(z.x, area.x - 10, area.x + area.w, area.x), y: angka(z.y, area.y - 5, area.y + area.h, area.y), w, h, ...bersihkanKelompok(z),
     ...(hurufSah(z.huruf) !== undefined ? { huruf: hurufSah(z.huruf) } : {}),
     ...(typeof z.tebal === 'number' && Number.isFinite(z.tebal) ? { tebal: angka(z.tebal, TEBAL_ZONA.min, TEBAL_ZONA.maks, GAYA_ZONA.tebal) } : {}) };
+}
+function bersihkanGarisBebas(v: unknown, area: Area): GarisBebas | null {
+  const g = (v ?? {}) as Record<string, unknown>;
+  if (typeof g.id !== 'string' || !g.id) return null;
+  const dx = angka(g.dx, -(area.w + 20), area.w + 20, 0), dy = angka(g.dy, -(area.h + 20), area.h + 20, 0);
+  if (Math.hypot(dx, dy) < PANJANG_MIN_GARIS) return null;
+  return { id: g.id.slice(0, 40), x: angka(g.x, area.x - 10, area.x + area.w + 10, area.x), y: angka(g.y, area.y - 5, area.y + area.h + 5, area.y), dx, dy,
+    warna: WARNA_ZONA_SAH.includes(g.warna as WarnaZona) ? (g.warna as WarnaZona) : 'abu', ...(g.putus === true ? { putus: true } : {}), ...bersihkanGayaUjung(g), ...bersihkanKelompok(g) };
 }
 const BIDANG_BOQ = { kategori: 120, merek: 120, model: 200, spek: 800, fungsi: 600 } as const;
 
@@ -172,7 +182,8 @@ function bersihkanIsi(d: Record<string, unknown>, area: Area): Isi {
     })
     .filter(([, v]) => Object.keys(v).length));
   const zona = (Array.isArray(d.zona) ? d.zona : []).slice(0, MAKS_ZONA).map(x => bersihkanZona(x, area)).filter((z): z is ZonaSLD => !!z);
-  return { perangkat, kabel, teks: teksBebas, catatan, ...(Object.keys(boq).length ? { boq } : {}), ...(zona.length ? { zona } : {}) };
+  const garisBebas = (Array.isArray(d.garisBebas) ? d.garisBebas : []).slice(0, MAKS_GARIS_BEBAS).map(x => bersihkanGarisBebas(x, area)).filter((g): g is GarisBebas => !!g);
+  return { perangkat, kabel, teks: teksBebas, catatan, ...(Object.keys(boq).length ? { boq } : {}), ...(zona.length ? { zona } : {}), ...(garisBebas.length ? { garisBebas } : {}) };
 }
 
 export function bersihkanDok(v: unknown): DokSLD | null {
@@ -200,7 +211,7 @@ export function bersihkanDok(v: unknown): DokSLD | null {
 
 const setengah = (v: number) => Math.round(v * 2) / 2;
 
-function skalaIsi<T extends Pick<DokSLD, 'perangkat' | 'kabel' | 'teks' | 'zona'>>(r: T, k: number): T {
+function skalaIsi<T extends Pick<DokSLD, 'perangkat' | 'kabel' | 'teks' | 'zona' | 'garisBebas'>>(r: T, k: number): T {
   const Y = (y: number) => AREA.y + (y - AREA.y) * k;
   return {
     ...r,
@@ -211,6 +222,7 @@ function skalaIsi<T extends Pick<DokSLD, 'perangkat' | 'kabel' | 'teks' | 'zona'
     kabel: r.kabel.map(c => ({ ...c, tengah: undefined, ...(c.jalur ? { jalur: c.jalur.map(t => ({ x: t.x, y: setengah(Y(t.y)) })) } : {}) })),
     teks: r.teks.map(t => ({ ...t, y: setengah(Y(t.y)) })),
     ...(r.zona ? { zona: r.zona.map(z => ({ ...z, y: setengah(Y(z.y)), h: setengah(Math.max(8, z.h * k)) })) } : {}),
+    ...(r.garisBebas ? { garisBebas: r.garisBebas.map(g => ({ ...g, y: setengah(Y(g.y)), dy: Math.round(g.dy * k * 100) / 100 })) } : {}),
   };
 }
 

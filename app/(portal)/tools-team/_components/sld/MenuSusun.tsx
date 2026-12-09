@@ -4,7 +4,7 @@ import {
   Group, Lock, LockOpen, Network, StretchHorizontal, Ungroup, StretchVertical, WandSparkles, Workflow,
 } from 'lucide-react';
 import { GarisMenu, ItemMenu, JudulMenu, kelasIkon, Menu } from '../bersama/MenuBilah';
-import { adaGrup, terkunci } from '@/lib/sld/kelompok';
+import { adaGrup, semuaIdObjek, terkunci } from '@/lib/sld/kelompok';
 import { RATA } from './PanelPilihan';
 import type { KeadaanSLD } from './useKeadaanSLD';
 
@@ -59,7 +59,7 @@ export function MenuSusun({ a, kanvas, onPesan }: { a: KeadaanSLD; kanvas: boole
         <ItemMenu ikon={Route} label="Jalur kabel otomatis" onClick={() => kabelPilih && a.ubahKabel(kabelPilih.id, { tengah: undefined, jalur: undefined })}
           disabled={!kabelPilih || (kabelPilih.tengah === undefined && !kabelPilih.jalur?.length)} />
         <GarisMenu />
-        <ItemMenu ikon={BoxSelect} label="Pilih semua" pintas="Ctrl+A" onClick={() => a.pilihBanyak([...a.dok.perangkat, ...a.dok.teks, ...(a.dok.zona ?? [])].map(o => o.id))} />
+        <ItemMenu ikon={BoxSelect} label="Pilih semua" pintas="Ctrl+A" onClick={() => a.pilihBanyak(semuaIdObjek(a.dok))} />
         <ItemMenu ikon={WandSparkles} label="Rapikan semua label" onClick={rapikanLabel} disabled={!a.dok.perangkat.length} />
       </Menu>
   );

@@ -2,7 +2,8 @@ import { idBaru } from './dok';
 import type { DokSLD } from './tipe';
 
 type Objek = { id: string; grup?: string; kunci?: boolean };
-const semuaObjek = (d: DokSLD): Objek[] => [...d.perangkat, ...d.teks, ...(d.zona ?? [])];
+const semuaObjek = (d: DokSLD): Objek[] => [...d.perangkat, ...d.teks, ...(d.zona ?? []), ...(d.garisBebas ?? [])];
+export const semuaIdObjek = (d: DokSLD) => semuaObjek(d).map(o => o.id);
 
 export const bersihkanKelompok = (o: Record<string, unknown>): { grup?: string; kunci?: boolean } => ({
   ...(typeof o.grup === 'string' && /^[\w-]{1,40}$/.test(o.grup) ? { grup: o.grup } : {}),
@@ -17,7 +18,7 @@ export function perluasGrup(d: DokSLD, ids: string[]): string[] {
 
 const ubahObjek = (d: DokSLD, ids: string[], f: <T extends Objek>(o: T) => T): DokSLD => {
   const s = new Set(ids), m = <T extends Objek>(xs: T[]) => xs.map(o => (s.has(o.id) ? f(o) : o));
-  return { ...d, perangkat: m(d.perangkat), teks: m(d.teks), ...(d.zona ? { zona: m(d.zona) } : {}) };
+  return { ...d, perangkat: m(d.perangkat), teks: m(d.teks), ...(d.zona ? { zona: m(d.zona) } : {}), ...(d.garisBebas ? { garisBebas: m(d.garisBebas) } : {}) };
 };
 
 export function kelompokkan(d: DokSLD, ids: string[]): DokSLD {

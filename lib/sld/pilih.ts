@@ -1,9 +1,11 @@
 import { hapusPerangkat, idBaru } from './dok';
 import { kotakTampak, type Kotak } from './geometri';
 import { kotakTeks } from './teks-bebas';
-import type { DokSLD, Kabel, Perangkat, TeksBebas, Titik, ZonaSLD } from './tipe';
+import { kotakGB } from './garis-bebas';
+import type { DokSLD, GarisBebas, Kabel, Perangkat, TeksBebas, Titik, ZonaSLD } from './tipe';
 
-export interface Klip { perangkat: Perangkat[]; kabel: Kabel[]; teks: TeksBebas[]; zona: ZonaSLD[] }
+export interface Klip { perangkat: Perangkat[]; kabel: Kabel[]; teks: TeksBebas[]; zona: ZonaSLD[]; garis?: GarisBebas[] }
+export const klipKosong = (k: Partial<Klip> | null | undefined) => !k || (!k.perangkat?.length && !k.teks?.length && !k.zona?.length && !k.garis?.length);
 export type Rata = 'kiri' | 'tengahH' | 'kanan' | 'atas' | 'tengahV' | 'bawah' | 'sebarH' | 'sebarV';
 
 export const kotakDari = (a: Titik, b: Titik): Kotak => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) });
@@ -15,6 +17,7 @@ export function idDalamKotak(d: DokSLD, m: Kotak): string[] {
     ...d.perangkat.filter(p => potong(kotakTampak(p), m)).map(p => p.id),
     ...d.teks.filter(t => potong(kotakTeks(t), m)).map(t => t.id),
     ...(d.zona ?? []).filter(z => di(z, m)).map(z => z.id),
+    ...(d.garisBebas ?? []).filter(g => di(kotakGB(g), m)).map(g => g.id),
   ];
 }
 
@@ -22,7 +25,7 @@ const kunciJalur = (id: string, i: number) => `jalur:${id}:${i}`;
 
 export const posisiAwal = (d: DokSLD, ids: string[]) => {
   const s = new Set(ids), hasil = new Map<string, Titik>();
-  for (const o of [...d.perangkat, ...d.teks, ...(d.zona ?? [])]) if (s.has(o.id) && !o.kunci) hasil.set(o.id, { x: o.x, y: o.y });
+  for (const o of [...d.perangkat, ...d.teks, ...(d.zona ?? []), ...(d.garisBebas ?? [])]) if (s.has(o.id) && !o.kunci) hasil.set(o.id, { x: o.x, y: o.y });
   for (const c of d.kabel) if (c.jalur && hasil.has(c.dari.p) && hasil.has(c.ke.p)) c.jalur.forEach((t, i) => hasil.set(kunciJalur(c.id, i), t));
   return hasil;
 };
@@ -37,13 +40,14 @@ export function geserObjek(d: DokSLD, awal: Map<string, Titik>, dx: number, dy: 
       ? { ...c, jalur: c.jalur.map((t, i) => { const a = awal.get(kunciJalur(c.id, i)); return a ? { x: Math.round((a.x + dx) * 100) / 100, y: Math.round((a.y + dy) * 100) / 100 } : t; }) }
       : c))
     : d.kabel;
-  return { ...d, perangkat: d.perangkat.map(geser), kabel, teks: d.teks.map(geser), ...(d.zona ? { zona: d.zona.map(geser) } : {}) };
+  return { ...d, perangkat: d.perangkat.map(geser), kabel, teks: d.teks.map(geser), ...(d.zona ? { zona: d.zona.map(geser) } : {}),
+    ...(d.garisBebas ? { garisBebas: d.garisBebas.map(geser) } : {}) };
 }
 
 export function salinObjek(d: DokSLD, ids: string[]): Klip {
   const s = new Set(ids), perangkat = d.perangkat.filter(p => s.has(p.id)), ada = new Set(perangkat.map(p => p.id));
   const kabel = d.kabel.filter(c => ada.has(c.dari.p) && ada.has(c.ke.p)).map(c => ({ ...c, cabang: c.cabang.filter(u => ada.has(u.p)) }));
-  return { perangkat, kabel, teks: d.teks.filter(t => s.has(t.id)), zona: (d.zona ?? []).filter(z => s.has(z.id)) };
+  return { perangkat, kabel, teks: d.teks.filter(t => s.has(t.id)), zona: (d.zona ?? []).filter(z => s.has(z.id)), garis: (d.garisBebas ?? []).filter(g => s.has(g.id)) };
 }
 
 export function tempelKlip(d: DokSLD, k: Klip, geser: number | { x: number; y: number } = 8): { dok: DokSLD; ids: string[] } {
@@ -56,10 +60,11 @@ export function tempelKlip(d: DokSLD, k: Klip, geser: number | { x: number; y: n
   const ganti = <U extends { p: string }>(u: U): U => ({ ...u, p: peta.get(u.p) ?? u.p });
   const kabel = k.kabel.map(c => ({ ...c, id: idBaru('k'), dari: ganti(c.dari), ke: ganti(c.ke), cabang: c.cabang.map(ganti), tengah: undefined,
     ...(c.jalur ? { jalur: c.jalur.map(t => ({ x: t.x + gx, y: t.y + gy })) } : {}) }));
-  const teks = k.teks.map(t => pindah(t, idBaru('t'))), zona = k.zona.map(z => pindah(z, idBaru('z')));
+  const teks = k.teks.map(t => pindah(t, idBaru('t'))), zona = k.zona.map(z => pindah(z, idBaru('z'))), garis = (k.garis ?? []).map(g => pindah(g, idBaru('l')));
   return {
-    dok: { ...d, perangkat: [...d.perangkat, ...perangkat], kabel: [...d.kabel, ...kabel], teks: [...d.teks, ...teks], zona: [...(d.zona ?? []), ...zona] },
-    ids: [...perangkat, ...teks, ...zona].map(o => o.id),
+    dok: { ...d, perangkat: [...d.perangkat, ...perangkat], kabel: [...d.kabel, ...kabel], teks: [...d.teks, ...teks], zona: [...(d.zona ?? []), ...zona],
+      ...(garis.length || d.garisBebas ? { garisBebas: [...(d.garisBebas ?? []), ...garis] } : {}) },
+    ids: [...perangkat, ...teks, ...zona, ...garis].map(o => o.id),
   };
 }
 
@@ -67,6 +72,7 @@ export type Format =
   | { jenis: 'p'; gaya: Pick<Perangkat, 'w' | 'h' | 'huruf' | 'labelDi' | 'lebarLabel'> }
   | { jenis: 't'; gaya: Pick<TeksBebas, 'ukuran' | 'warna' | 'tebal' | 'lebar'> }
   | { jenis: 'z'; gaya: Pick<ZonaSLD, 'warna' | 'huruf' | 'tebal'> }
+  | { jenis: 'g'; gaya: Pick<GarisBebas, 'warna' | 'putus' | 'ujungAwal' | 'ujungAkhir' | 'tebal' | 'skalaUjung'> }
   | { jenis: 'k'; gaya: Pick<Kabel, 'jenis' | 'duaArah' | 'labelBalik' | 'huruf' | 'ujungAwal' | 'ujungAkhir' | 'tebal' | 'skalaUjung'> };
 
 export function formatDari(d: DokSLD, id: string): Format | null {
@@ -76,6 +82,8 @@ export function formatDari(d: DokSLD, id: string): Format | null {
   if (t) return { jenis: 't', gaya: { ukuran: t.ukuran, warna: t.warna, tebal: t.tebal, lebar: t.lebar } };
   const z = (d.zona ?? []).find(x => x.id === id);
   if (z) return { jenis: 'z', gaya: { warna: z.warna, huruf: z.huruf, tebal: z.tebal } };
+  const g = (d.garisBebas ?? []).find(x => x.id === id);
+  if (g) return { jenis: 'g', gaya: { warna: g.warna, putus: g.putus, ujungAwal: g.ujungAwal, ujungAkhir: g.ujungAkhir, tebal: g.tebal, skalaUjung: g.skalaUjung } };
   const c = d.kabel.find(x => x.id === id);
   if (c) return { jenis: 'k', gaya: { jenis: c.jenis, duaArah: c.duaArah, labelBalik: c.labelBalik, huruf: c.huruf, ujungAwal: c.ujungAwal, ujungAkhir: c.ujungAkhir, tebal: c.tebal, skalaUjung: c.skalaUjung } };
   return null;
@@ -85,6 +93,7 @@ export function terapkanFormat(d: DokSLD, f: Format, id: string): DokSLD {
   if (f.jenis === 'p') return { ...d, perangkat: d.perangkat.map(p => (p.id === id ? { ...p, ...f.gaya } : p)) };
   if (f.jenis === 't') return { ...d, teks: d.teks.map(t => (t.id === id ? { ...t, ...f.gaya } : t)) };
   if (f.jenis === 'z') return { ...d, zona: (d.zona ?? []).map(z => (z.id === id ? { ...z, ...f.gaya } : z)) };
+  if (f.jenis === 'g') return { ...d, garisBebas: (d.garisBebas ?? []).map(g => (g.id === id ? { ...g, ...f.gaya } : g)) };
   return { ...d, kabel: d.kabel.map(c => (c.id === id ? { ...c, ...f.gaya } : c)) };
 }
 
@@ -94,7 +103,7 @@ export function urutkan(d: DokSLD, ids: string[], arah: 'depan' | 'belakang'): D
     const pilih = xs.filter(x => s.has(x.id)), sisa = xs.filter(x => !s.has(x.id));
     return arah === 'depan' ? [...sisa, ...pilih] : [...pilih, ...sisa];
   };
-  return { ...d, perangkat: atur(d.perangkat), teks: atur(d.teks), ...(d.zona ? { zona: atur(d.zona) } : {}) };
+  return { ...d, perangkat: atur(d.perangkat), teks: atur(d.teks), ...(d.zona ? { zona: atur(d.zona) } : {}), ...(d.garisBebas ? { garisBebas: atur(d.garisBebas) } : {}) };
 }
 
 export function samakanUkuran(d: DokSLD, ids: string[], acuan: string | undefined, cara: 'w' | 'h' | 'wh'): DokSLD {
@@ -108,7 +117,8 @@ export function samakanUkuran(d: DokSLD, ids: string[], acuan: string | undefine
 
 export function hapusObjek(d: DokSLD, ids: string[]): DokSLD {
   const s = new Set(ids);
-  let hasil: DokSLD = { ...d, teks: d.teks.filter(t => !s.has(t.id)), zona: (d.zona ?? []).filter(z => !s.has(z.id)), kabel: d.kabel.filter(c => !s.has(c.id)) };
+  let hasil: DokSLD = { ...d, teks: d.teks.filter(t => !s.has(t.id)), zona: (d.zona ?? []).filter(z => !s.has(z.id)), kabel: d.kabel.filter(c => !s.has(c.id)),
+    ...(d.garisBebas ? { garisBebas: d.garisBebas.filter(g => !s.has(g.id)) } : {}) };
   for (const p of d.perangkat) if (s.has(p.id)) hasil = hapusPerangkat(hasil, p.id);
   return hasil;
 }

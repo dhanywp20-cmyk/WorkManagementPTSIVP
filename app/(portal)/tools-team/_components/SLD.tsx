@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ClipboardCheck, CopyPlus, Download, Expand, FileBox, FileDown, FileSpreadsheet, Eraser, Hand, PackagePlus, Paintbrush,
-  Image as IkonGambar, Minimize, MousePointer2, PanelRight, Redo2, RotateCw, Settings2, Spline, SquareDashed, Trash2, Type, Undo2,
+  Image as IkonGambar, Minimize, MousePointer2, MoveUpRight, PanelRight, Redo2, RotateCw, Settings2, Spline, SquareDashed, Trash2, Type, Undo2,
   X, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
@@ -13,7 +13,7 @@ import { LembarBoq } from './sld/LembarBoq';
 import { BilahRuang } from './sld/BilahRuang';
 import { semuaPerangkat } from '@/lib/sld/ruang';
 import { posisiAwal } from '@/lib/sld/pilih';
-import { terkunci } from '@/lib/sld/kelompok';
+import { semuaIdObjek, terkunci } from '@/lib/sld/kelompok';
 import { PengaturanWatermark } from './sld/PengaturanWatermark';
 import { BilahSimpan } from './sld/BilahSimpan';
 import { useSimpanSLD } from './sld/useSimpanSLD';
@@ -48,13 +48,14 @@ type Sheet = 1 | 2 | 3;
 const ALAT: [Alat, typeof Hand, string, string][] = [
   ['pilih', MousePointer2, 'Pilih', 'Pilih: pilih, pindah & atur objek (Esc)'],
   ['geser', Hand, 'Geser', 'Geser tampilan kanvas (tahan Spasi kapan saja)'],
-  ['garis', Spline, 'Garis', 'Garis kabel: klik perangkat asal, titik belok, lalu perangkat tujuan (G)'],
+  ['garis', Spline, 'Kabel', 'Garis kabel: klik perangkat asal, titik belok, lalu perangkat tujuan (G)'],
+  ['panah', MoveUpRight, 'Panah', 'Garis & panah keterangan: seret di mana saja, tidak masuk BOQ / Sheet 2. Shift = lurus (L)'],
   ['teks', Type, 'Teks', 'Teks: klik di diagram untuk menaruh teks (T)'],
   ['area', SquareDashed, 'Area', 'Area: seret untuk menggambar kotak Rack, Wall, Ceiling, ruangan (A)'],
   ['format', Paintbrush, 'Format', 'Kuas format: salin ukuran, huruf, warna & posisi label ke objek sejenis (P)'],
   ['hapus', Eraser, 'Hapus', 'Penghapus: klik objek untuk menghapus (E)'],
 ];
-const PINTAS_ALAT: Record<string, Alat> = { g: 'garis', t: 'teks', a: 'area', p: 'format', e: 'hapus' };
+const PINTAS_ALAT: Record<string, Alat> = { g: 'garis', l: 'panah', t: 'teks', a: 'area', p: 'format', e: 'hapus' };
 
 const LEMBAR = [[1, 'Diagram'], [2, 'Koneksi'], [3, 'BOQ']] as const;
 
@@ -98,7 +99,7 @@ export function SLD() {
       if (x.alat !== 'pilih') return;
       if (ctrl && e.shiftKey && (k === 'f' || k === 'b')) { e.preventDefault(); x.urutkanTerpilih(k === 'f' ? 'depan' : 'belakang'); return; }
       if (ctrl && k === 'c') return;
-      if (ctrl && k === 'a') { e.preventDefault(); x.pilihBanyak([...x.dok.perangkat, ...x.dok.teks, ...(x.dok.zona ?? [])].map(o => o.id)); return; }
+      if (ctrl && k === 'a') { e.preventDefault(); x.pilihBanyak(semuaIdObjek(x.dok)); return; }
       if (ctrl && k === 'd') { e.preventDefault(); x.gandakan(); return; }
       if (ctrl && k === 'g') { e.preventDefault(); x.kelompokkanTerpilih(!e.shiftKey); return; }
       if (ctrl && e.shiftKey && k === 'l') { e.preventDefault(); x.kunciTerpilih(!x.terpilih.every(id => terkunci(x.dok, id))); return; }
