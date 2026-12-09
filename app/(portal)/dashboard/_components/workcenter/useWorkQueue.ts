@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import type { User } from '../shared';
 import { isAdminRole, isTeamMember } from '../widgets/permissions';
 import { hariIni as todayStr, keadaanJadwal, statDari } from '@/lib/checklist/inti';
+import { antreanAssignDesain, selisihHari as daysBetween, tambahHari as addDays, tugasPiket, tugasRequestDesain, tugasReviewInternal } from './tugasLintasMenu';
 
 interface TugasChecklist {
   id: string;
@@ -69,18 +70,6 @@ export interface WorkQueueResult {
 
 const URGENCY_RANK: Record<Urgency, number> = { urgent: 0, pending: 1, upcoming: 2 };
 
-function daysBetween(a: string, b: string): number {
-  const [ay, am, ad] = a.split('-').map(Number);
-  const [by, bm, bd] = b.split('-').map(Number);
-  return Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86400000);
-}
-
-function addDays(base: string, n: number): string {
-  const [y, m, d] = base.split('-').map(Number);
-  const dt = new Date(y, m - 1, d + n);
-  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-}
-
 export function useWorkQueue(user: User): WorkQueueResult {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -97,7 +86,7 @@ export function useWorkQueue(user: User): WorkQueueResult {
 
       try {
         if (isTeamMember(user) || isAdminRole(user)) {
-          const [{ data: rem }, { data: tix }, { data: rep }, { data: locs }] = await Promise.all([
+          const [{ data: rem }, { data: tix }, { data: rep }, { data: locs }, desain, antrean, piket] = await Promise.all([
             supabase.from('reminders')
               .select('id, project_name, due_date, status')
               .eq('assigned_to', user.username).eq('status', 'pending')
@@ -108,7 +97,11 @@ export function useWorkQueue(user: User): WorkQueueResult {
               .order('date', { ascending: true }).limit(20),
             supabase.from('daily_reports').select('id').eq('user_id', user.id).eq('report_date', today).limit(1),
             tugasChecklist(user.id, addDays(today, 3)).catch(() => ({ data: [] as TugasChecklist[] })),
+            tugasRequestDesain(user, today, horizon),
+            antreanAssignDesain(user.id, isAdminRole(user)),
+            tugasPiket(user.id, today, horizon),
           ]);
+          list.push(...desain, ...antrean, ...piket);
 
           for (const r of (rem ?? []) as { id: string; project_name: string; due_date: string }[]) {
             const diff = daysBetween(today, r.due_date);
@@ -152,7 +145,7 @@ export function useWorkQueue(user: User): WorkQueueResult {
             });
           }
         } else {
-          const [{ data: rem }, { data: tix }, { data: projs }] = await Promise.all([
+          const [{ data: rem }, { data: tix }, { data: projs }, review] = await Promise.all([
             supabase.from('reminders')
               .select('id, project_name, due_date, status, rejection_reason, sales_name, created_by')
               .or(`sales_name.eq.${user.full_name},created_by.eq.${user.username}`)
@@ -164,7 +157,9 @@ export function useWorkQueue(user: User): WorkQueueResult {
             supabase.from('checklist_proyek')
               .select('id, nama, status, target_date, sales_name')
               .eq('sales_name', user.full_name).neq('status', 'done').limit(80),
+            tugasReviewInternal(user.id),
           ]);
+          list.push(...review);
 
           for (const r of (rem ?? []) as { id: string; project_name: string; due_date: string | null; status: string; rejection_reason: string | null }[]) {
             if (r.status === 'cancelled' && r.rejection_reason) {
