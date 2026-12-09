@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { PageHeader } from '@/components/shared';
@@ -66,26 +66,35 @@ function ToolsKerjaInner() {
     try { const url = new URL(window.location.href); url.searchParams.set('alat', 'led'); if (sub === 'led') url.searchParams.delete('sub'); else url.searchParams.set('sub', sub); window.history.replaceState(null, '', url); } catch {  }
   };
   useBukaAlat(pilih);
+  const barisAlat = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const b = barisAlat.current;
+    const t = b?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (b && t && b.scrollWidth > b.clientWidth) b.scrollTo({ left: t.offsetLeft - (b.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  }, [aktif, siap]);
 
   if (!siap) return <LoadingScreen message="Memuat AV Solution Tools…" />;
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--latar-halaman, #f1f5f9)' }}>
       <PageHeader icon="🧮" title="AV Solution Tools" subtitle="Kalkulator & desain untuk engineer Audio Visual">
+        <div ref={barisAlat} role="group" aria-label="Pilih alat"
+          className="relative flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto overflow-x-auto sm:overflow-visible sm:flex-wrap py-1 -my-1 gulir-tanpa-bilah">
         {alat.map(a => {
           const on = a.k === aktif;
           return (
             <button key={a.k} type="button" onClick={() => pilih(a.k)} aria-pressed={on} title={a.ket}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[13px] sm:text-sm font-bold transition-all hover:scale-105 ${on ? 'text-white hover:opacity-90' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'}`}
+              className={`flex shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[13px] sm:text-sm font-bold transition-all sm:hover:scale-105 ${on ? 'text-white hover:opacity-90' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'}`}
               style={on ? { background: 'linear-gradient(135deg, var(--merek-utama), var(--merek-utama-2))', boxShadow: '0 4px 14px var(--merek-utama-tembus)' } : undefined}>
               <Ikon nama={a.ikon} ukuran={15} />{a.judul}
             </button>
           );
         })}
         <button type="button" onClick={() => aturPenuh(true)} title="Layar penuh (Esc untuk keluar)" aria-label="Layar penuh"
-          className="grid place-items-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all hover:scale-105">
+          className="grid shrink-0 place-items-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all sm:hover:scale-105">
           <Expand size={16} aria-hidden="true" />
         </button>
+        </div>
       </PageHeader>
       <div className="mx-auto px-3 sm:px-6 py-4 space-y-4">
         <main data-tanpa-miring className="min-w-0">
