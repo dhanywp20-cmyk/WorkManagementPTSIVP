@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { User } from '../shared';
 import { isAdminRole, isTeamMember } from '../widgets/permissions';
@@ -214,15 +214,17 @@ export function useWorkQueue(user: User): WorkQueueResult {
     return () => { alive = false; };
   }, [user.id, user.username, user.full_name]);
 
-  const myAction = items
-    .filter(i => i.urgency === 'urgent' || i.urgency === 'pending')
-    .sort((a, b) => URGENCY_RANK[a.urgency] - URGENCY_RANK[b.urgency] || (a.date ?? '').localeCompare(b.date ?? ''))
-    .slice(0, 8);
-  const today = items.filter(i => i.isToday);
-  const upcoming = items
-    .filter(i => !i.isToday && i.urgency === 'upcoming')
-    .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))
-    .slice(0, 6);
+  const { myAction, today, upcoming } = useMemo(() => ({
+    myAction: items
+      .filter(i => i.urgency === 'urgent' || i.urgency === 'pending')
+      .sort((a, b) => URGENCY_RANK[a.urgency] - URGENCY_RANK[b.urgency] || (a.date ?? '').localeCompare(b.date ?? ''))
+      .slice(0, 8),
+    today: items.filter(i => i.isToday),
+    upcoming: items
+      .filter(i => !i.isToday && i.urgency === 'upcoming')
+      .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))
+      .slice(0, 6),
+  }), [items]);
 
   return { loading, error, myAction, today, upcoming };
 }

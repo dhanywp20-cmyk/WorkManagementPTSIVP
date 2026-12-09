@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { type WidgetProps, AKSEN_UTAMA, BAYANG_UBIN, EmptyState, LABEL_UBIN, Loading, UBIN } from '../widgets/primitives';
 import { isAdminRole, isTeamMember, hasMenu } from '../widgets/permissions';
 import { useWorkQueue, type ActionItem, type Urgency } from './useWorkQueue';
@@ -50,15 +50,20 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
   const [pilihanTab, setPilihanTab] = useState<TabAgenda | null>(null);
   const aktif = pilihanTab ?? tabAwal;
 
+  const ringkasTerkirim = useRef('');
   useEffect(() => {
-    if (loading || error) return;
+    if (loading || error || !onRingkas) return;
     const semua = [...myAction, ...hariIni, ...upcoming];
     const hitung = (k: string) => semua.filter(i => i.menuKey === k).length;
-    onRingkas?.({
+    const ringkas: RingkasAgenda = {
       aksi: myAction.length, hari: hariIni.length, nanti: upcoming.length,
       jadwal: hitung('reminder-schedule'), tiket: hitung('ticket-troubleshooting'), proyek: hitung('project-progress'),
       daftar: [...myAction, ...hariIni].slice(0, 3),
-    });
+    };
+    const kunci = JSON.stringify(ringkas);
+    if (kunci === ringkasTerkirim.current) return;
+    ringkasTerkirim.current = kunci;
+    onRingkas(ringkas);
   }, [loading, error, myAction, hariIni, upcoming, onRingkas]);
 
   const TAB: { k: TabAgenda; label: string; items: ActionItem[]; warna: string }[] = [

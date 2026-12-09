@@ -31,7 +31,6 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     canAccessKPI, learningMenuItems, projectMenuItems, internalMenuItems, showTour, setTourHighlightKey, setTourVisible, sidebarCollapsed,
     setSidebarCollapsed, tourHighlightKey, sedangPindah, namaTujuan, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
   } = useKerangkaPortal();
-  const panelDasbor = showDashboardPanel && currentUser ? currentUser : null;
 
   if (loading) {
     return (
@@ -254,20 +253,20 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
             style={{ ['--warna-pindah' as string]: merek.warnaAksen }}>
             {sedangPindah && <div aria-hidden="true" className="bilah-pindah-menu" />}
             {sedangPindah && <div className="panel-dasbor absolute inset-0 z-[58] overflow-hidden"><PemuatPindahMenu nama={namaTujuan} /></div>}
-            {panelDasbor && (
+            {showDashboardPanel && currentUser ? (
               <div className="panel-dasbor w-full h-full overflow-hidden relative"
                 style={latarDasbor(merek)}>
-                <PermissionAwareDashboard currentUser={panelDasbor} openMenu={openMenuByKey} openUrl={handleNotifNavigate} menuCepat={menuMobile}
+                <PermissionAwareDashboard currentUser={currentUser} openMenu={openMenuByKey} openUrl={handleNotifNavigate} menuCepat={menuMobile}
                   onHubungkanTelegram={() => setShowUserProfile(true)} />
               </div>
-            )}
-            <div ref={setIsiEl} aria-hidden={panelDasbor ? true : undefined} style={panelDasbor ? { display: 'none' } : undefined}
-              className={layarPenuh
+            ) : (
+              <div ref={setIsiEl} className={layarPenuh
                 ? 'isi-portal fixed inset-0 z-300 bg-white overflow-auto'
                 : 'isi-portal w-full h-full overflow-auto relative'}>
-              <BannerLisensi s={lisensi} admin={hasFullAccess(currentUser)} />
-              {children}
-            </div>
+                <BannerLisensi s={lisensi} admin={hasFullAccess(currentUser)} />
+                {children}
+              </div>
+            )}
           </div>
         </div>
       </div>
