@@ -5,12 +5,14 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { FilterLipat } from '@/components/shared/FilterLipat';
 import { useKonteksTicket } from './konteks-ticket';
 import { banyakPilihan, teksPilihan, uraiPilihan } from '@/lib/pilihan-ganda';
+import { TombolEkspor } from '@/components/shared/TombolEkspor';
+import { dataEksporTiket } from './data-ekspor';
 
 export function FilterBar() {
   const k = useKonteksTicket();
   const { teamMembers, currentUser } = k.sesi;
   const { canManageTickets } = k.izin;
-  const { fetchData, loading, uploading, ticketsLoading, filteredTickets } = k.data;
+  const { fetchData, loading, ticketsLoading, filteredTickets, isTicketOverdue } = k.data;
   const {
     searchProject, setSearchProject, searchSalesName, setSearchSalesName, searchProduct, setSearchProduct, setProductFilter, handlerFilter, setHandlerFilter,
     selectedHandlerTeam, filterStatus, setFilterStatus, filterYear, setFilterYear, availableYears, salesDivisionFilter, setSalesDivisionFilter, productFilter
@@ -38,14 +40,8 @@ export function FilterBar() {
             <Ico name="refresh" className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
-          <button onClick={onExport} disabled={uploading}
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold text-white border border-transparent transition-colors disabled:opacity-60 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1"
-            style={{ background: '#be123c' }}>
-            {uploading
-              ? <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              : <Ico name="chart" className="w-3.5 h-3.5" />}
-            Export
-          </button>
+          <TombolEkspor jumlah={filteredTickets.length} excel={onExport} data={() => dataEksporTiket(filteredTickets, isTicketOverdue,
+            [['Project', searchProject], ['Sales', searchSalesName], ['Product', searchProduct], ['Handler', handlerFilter], ['Status', filterStatus === 'All' ? '' : filterStatus]])} />
         </div>
       </div>
 
