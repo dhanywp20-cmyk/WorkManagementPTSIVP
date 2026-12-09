@@ -9,7 +9,7 @@ const pecah = (r: string): [number, number] => {
 const kunciRasio = (r: string): RasioProyektor => (RASIO_PROYEKTOR[r as RasioProyektor] ? (r as RasioProyektor) : '16:9');
 
 /** Proyektor yang sinarnya jatuh ke layar ini (dipakai sebagai acuan panel saat ganti rasio layar). */
-export function proyektorKeLayar(l: Benda, semua: Benda[], ruang: Ruang | null): Benda | null {
+export function proyektorMenujuLayar(l: Benda, semua: Benda[], ruang: Ruang | null): Benda | null {
   if (!ruang) return null;
   for (const p of semua) if (p.jenis === 'proyektor' && sinarProyektor(p, semua, ruang).layar?.id === l.id) return p;
   return null;
@@ -34,6 +34,6 @@ export function gantiRasioLayar(l: Benda, rasio: RasioLayar, panel: RasioProyekt
 }
 
 export const panelUntukLayar = (l: Benda, semua: Benda[], ruang: Ruang | null): RasioProyektor | null => {
-  const p = proyektorKeLayar(l, semua, ruang);
+  const p = proyektorMenujuLayar(l, semua, ruang);
   return p?.resolusiProyektor ? rasioPanelDari(p) : null;
 };
