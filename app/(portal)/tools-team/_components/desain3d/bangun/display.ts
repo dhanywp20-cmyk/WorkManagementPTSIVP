@@ -1,5 +1,5 @@
 import type * as T from 'three';
-import { type Benda, engselProyektor, gulungBadan, lensaDatar, pasangDari, PERMUKAAN_LAYAR, permukaanLayarDari, spekVideowall, terbalikDari, tiltDari } from '../inti';
+import { type Benda, engselProyektor, gulungBadan, lensaDatar, pasangDari, PERMUKAAN_LAYAR, permukaanLayarDari, type SisiVent, spekVideowall, terbalikDari, tiltDari } from '../inti';
 import { teksturGrid } from './tekstur';
 import { batang, blok, diLantai, type Konteks, kotak, mat, papan, pelatAntara, tiangAntara } from './dasar';
 import { teksturBerlubang, teksturGril } from './permukaan';
@@ -188,20 +188,25 @@ export function bangunProyektor({ THREE, g, b, W }: Konteks) {
   const zMuka = b.d / 2;
   g.add(blok(THREE, b.w * 0.84, tb * 0.62, 0.004, Math.min(0.012, tb * 0.2), abu, 0.0015).translateY(kaki + tb * 0.19).translateZ(zMuka + 0.001));
   const gril = new THREE.MeshStandardMaterial({ map: teksturGril(THREE, '#3a3f47', 'rgba(0,0,0,0.9)', 5), roughness: 0.6, metalness: 0.3 });
-  g.add(blok(THREE, b.w * 0.34, tb * 0.44, 0.003, Math.min(0.008, tb * 0.12), gril, 0.001).translateX(-b.w * 0.2).translateY(kaki + tb * 0.28).translateZ(zMuka + 0.004));
-  const [lx, ly] = lensaDatar(b);
-  const rL = Math.min(0.05, tb * 0.36);
-  const laras = new THREE.Mesh(new THREE.CylinderGeometry(rL, rL * 1.08, 0.03, 32), hitamKilap);
-  laras.rotation.x = Math.PI / 2; laras.position.set(lx, ly, zMuka + 0.015); g.add(laras);
-  for (const [dz, rr] of [[0.006, 1.14], [0.024, 1.02]] as const) {
+  const [lx, ly, lzLensa] = lensaDatar(b), xGril = lx > 0 ? -b.w * 0.2 : b.w * 0.2;
+  g.add(blok(THREE, b.w * 0.34, tb * 0.44, 0.003, Math.min(0.008, tb * 0.12), gril, 0.001).translateX(xGril).translateY(kaki + tb * 0.28).translateZ(zMuka + 0.004));
+  const rL = Math.min(tb * 0.36, Math.max(0.05, b.w * 0.09)), pL = Math.round(Math.max(0.012, lzLensa - zMuka - 0.005) * 1e6) / 1e6;
+  const laras = new THREE.Mesh(new THREE.CylinderGeometry(rL, rL * 1.08, pL, 32), hitamKilap);
+  laras.rotation.x = Math.PI / 2; laras.position.set(lx, ly, zMuka + pL / 2); laras.userData.peran = 'laras-lensa'; g.add(laras);
+  for (const [dz, rr] of [[0.006, 1.14], [pL - 0.006, 1.02]] as const) {
     const cincin = new THREE.Mesh(new THREE.TorusGeometry(rL * rr, Math.max(0.002, rL * 0.08), 8, 36), abu);
     cincin.position.set(lx, ly, zMuka + dz); g.add(cincin);
   }
   const kubah = new THREE.Mesh(new THREE.SphereGeometry(rL * 0.82, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), kaca);
-  kubah.rotation.x = Math.PI / 2; kubah.scale.set(1, 0.45, 1); kubah.position.set(lx, ly, zMuka + 0.03); g.add(kubah);
-  for (const sx of [-1, 1]) {
+  kubah.rotation.x = Math.PI / 2; kubah.scale.set(1, 0.45, 1); kubah.position.set(lx, ly, zMuka + pL); g.add(kubah);
+  const sisiVent: SisiVent[] = b.ventBuang || b.ventMasuk
+    ? [...new Set([b.ventBuang, b.ventMasuk])].filter((v): v is SisiVent => !!v && v !== 'depan') : ['kiri', 'kanan'];
+  for (const sisi of sisiVent) {
     for (let i = 0; i < 5; i++) {
-      g.add(kotak(THREE, 0.003, tb * 0.07, b.d * 0.34, hitamKilap, sx * (b.w / 2 + 0.0005), kaki + tb * (0.3 + i * 0.1), -b.d * 0.05));
+      const t = tb * (0.3 + i * 0.1);
+      if (sisi === 'kiri' || sisi === 'kanan') g.add(kotak(THREE, 0.003, tb * 0.07, b.d * 0.34, hitamKilap, (sisi === 'kiri' ? -1 : 1) * (b.w / 2 + 0.0005), kaki + t, -b.d * 0.05));
+      else if (sisi === 'belakang') g.add(kotak(THREE, b.w * 0.34, tb * 0.07, 0.003, hitamKilap, 0, kaki + t, -b.d / 2 - 0.0005));
+      else g.add(kotak(THREE, b.w * 0.34, 0.003, b.d * 0.05, hitamKilap, xGril, sisi === 'atas' ? b.h + 0.0005 : kaki - 0.0005, -b.d * (0.35 - i * 0.08)));
     }
   }
   g.add(papan(THREE, b.w * 0.26, b.d * 0.2, 0.003, 0.01, abu, 0.001).translateX(-b.w * 0.24).translateY(b.h - 0.0005).translateZ(b.d * 0.18));

@@ -98,8 +98,9 @@ export function useAdegan(K: KeadaanDesain) {
   }, [kotakRuang, snap, siap, mesin]);
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;
-    gambarPenggaris(m, penggarisSah(ruang.penggaris), titikUkur, id => setRuang(r => ({ ...r, penggaris: (r.penggaris ?? []).filter(g => g.id !== id) })));
-  }, [ruang.penggaris, titikUkur, siap, mesin, setRuang]);
+    const garis = K.opsiGambar.penggaris ? penggarisSah(ruang.penggaris) : [];
+    gambarPenggaris(m, garis, titikUkur, id => setRuang(r => ({ ...r, penggaris: (r.penggaris ?? []).filter(g => g.id !== id) })));
+  }, [ruang.penggaris, titikUkur, siap, mesin, setRuang, K.opsiGambar.penggaris]);
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;
     const satu = pilih && !pilihLain.length ? benda.find(x => x.id === pilih) ?? null : null;

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { bukaCetak, esc, type Lembar, namaBerkas, unduhKanvasPNG, unduhLembarPNG, unduhUrl } from '../../bersama/cetak';
 import { instalasiDari, LABEL_INSTALASI } from '../inti';
-import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, skalaDenah, svgDenah, formatPanjang, penggarisSah, rincianGaris, type Benda, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
+import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, ARAH_TAMPAK, tampak2D, tampilDi, formatPanjang, penggarisSah, rincianGaris, type Benda, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
 import { denganLegendaSamping, gambarLegendaBaris, htmlLegendaKabel } from '../panel/LegendaKabel';
 import { f } from '../../bersama/ui';
 import { getSession } from '@/lib/auth/sesi';
@@ -12,6 +12,7 @@ import type { useKamera } from '../mesin/useKamera';
 import { ARAH_SUDUT, type Sudut, TAMPAK } from '../mesin/tipe';
 import { gambarLabel } from '../mesin/label';
 import { posisiPas } from '../mesin/kamera';
+import { legendaTampak2D, opsi2DDari, svgTampak2D } from './svgTampak2D';
 
 function useSakelarTersimpan(kunci: string, awal: boolean): [boolean, (v: boolean) => void] {
   const [nilai, setNilai] = useState(() => { try { const v = localStorage.getItem(kunci); return v === null ? awal : v === '1'; } catch { return awal; } });
@@ -55,7 +56,7 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
   };
   const namaGambar = (bagian: string) => namaBerkas(namaDesain || 'Desain AV', bagian);
   const [menuPng, setMenuPng] = useState(false);
-  const [denahCetak, setDenahCetak] = useSakelarTersimpan('wm_desain3d_denah_cetak', false);
+  const [tampak2DCetak, setTampak2DCetak] = useSakelarTersimpan('wm_desain3d_tampak2d_cetak', true);
   const [kabelCetak, setKabelCetak] = useSakelarTersimpan('wm_desain3d_kabel_cetak', true);
   const [rakCetak, setRakCetak] = useSakelarTersimpan('wm_desain3d_rak_cetak', true);
   const [sibukPng, setSibukPng] = useState(false);
@@ -113,7 +114,8 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
     const bentukBidang = (b: Benda) => (b.jenis === 'bidang' && (b.bentukBidang ?? 'datar') !== 'datar' ? ` · jari-jari ${fm(ukuranBidang(b).R)} m, busur ${fm(ukuranBidang(b).busur, 0)}°` : '');
     const cakupanObjek = (o: (typeof disinari)[number]) => (o.tertutup === null ? `Sisi ${o.sisi.join(', ')}`
       : `${fm(o.tertutup * 100, 0)}% tertutup${(o.tumpang ?? 0) > 0.005 ? ` · tumpang (blending) ${fm((o.tumpang ?? 0) * 100, 0)}%` : ''}${o.celah.length ? ` · celah di ${o.celah.join(', ')}` : ''}`);
-    const denah = denahCetak ? denahDari(ruang, benda) : null, ruangGerak = cekRuangGerak(benda, ruang);
+    const ruangGerak = cekRuangGerak(benda, ruang), opsi2D = opsi2DDari(K);
+    const tampak2DSemua = tampak2DCetak ? ARAH_TAMPAK.map(x => ({ x, t: tampak2D(x.v, ruang, benda, b => tampilDi(b, K.sembunyiGolongan)) })) : [];
     const NAMA_TIPE: Record<string, string> = { kotak: 'Speaker box', dinding6: 'Speaker dinding 6"', kolom: 'Portable aktif (kolom)', linearray: 'Line array' };
     return {
       judul: 'Desain 3D Ruang AV',
@@ -128,7 +130,8 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
           }) },
         ...(penggarisSah(ruang.penggaris).length ? [{ judul: 'Garis ukur', jenis: 'tabel' as const, kepala: ['Garis', 'Panjang', 'Jarak datar', 'Beda tinggi'], rataKanan: [1, 2, 3],
           isi: penggarisSah(ruang.penggaris).map((g, i) => { const r = rincianGaris(g); return [`Garis ${i + 1}`, formatPanjang(Math.hypot(r.datar, r.tinggi)), formatPanjang(r.datar), formatPanjang(r.tinggi)]; }) }] : []),
-        ...(denah ? [{ judul: `Denah · skala 1:${skalaDenah(denah)}`, jenis: 'html' as const, html: `<div style="text-align:center">${svgDenah(denah)}</div>` }] : []),
+        ...tampak2DSemua.map(({ x, t }) => ({ judul: `Tampak 2D · ${x.l}`, jenis: 'html' as const,
+          html: `${svgTampak2D(t, opsi2D, '118mm')}<p style="margin:4px 0 0;font-size:10.5px;font-weight:600">${legendaTampak2D(t, opsi2D)}</p>` })),
         ...(ruangGerak.length ? [{ judul: 'Cek ruang gerak', jenis: 'tabel' as const, kepala: ['Catatan'], isi: ruangGerak.map(c => [c.pesan]) }] : []),
         { judul: 'Tampilan desain', jenis: 'html',
           html: `<div class="gambar dua">${foto.map(x => gambar(x.url, x.judul)).join('')}</div>` },
@@ -247,5 +250,5 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
   ].join('\n');
 
   const bomSekarang = () => bomDesain(benda, kabelLengkap());
-  return { bomSekarang, denahCetak, setDenahCetak, kabelCetak, setKabelCetak, rakCetak, setRakCetak, cetak, draftChecklist, unduhBomExcel, unduhDxf, fotoKanvas, jalankanPng, lembar3D, menuPng, namaGambar, pngLembar, ringkasan, setMenuPng, setSibukPng, sibukPng, unduhEmpatTampak, unduhFoto };
+  return { bomSekarang, tampak2DCetak, setTampak2DCetak, kabelCetak, setKabelCetak, rakCetak, setRakCetak, cetak, draftChecklist, unduhBomExcel, unduhDxf, fotoKanvas, jalankanPng, lembar3D, menuPng, namaGambar, pngLembar, ringkasan, setMenuPng, setSibukPng, sibukPng, unduhEmpatTampak, unduhFoto };
 }

@@ -10,12 +10,14 @@ export interface LensaTdc {
    k?: 1;
    d: [number, number];
    ket: string;
+   pr?: number;
 }
 export interface ModelTdc {
   n: string;  kat: number;
    a: RasioProyektor;  r: ResolusiProyektor | null;
    lm: number; lmc?: number;
    c?: number;  as: RasioProyektor[]; l: LensaTdc[];
+   dm?: [number, number, number]; pr?: number;
 }
 export interface KatalogTdc { versi: string; sumber: string; model: ModelTdc[] }
 

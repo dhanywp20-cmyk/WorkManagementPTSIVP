@@ -13,7 +13,7 @@ type Item = [React.ElementType, string, string, () => unknown];
 
 export function MenuEkspor({ a }: { a: AlatDesain }) {
   const { namaDesain, setPesan } = a.K;
-  const { bomSekarang, denahCetak, setDenahCetak, kabelCetak, setKabelCetak, rakCetak, setRakCetak, cetak, draftChecklist, jalankanPng, menuPng, pngLembar, ringkasan, setMenuPng, sibukPng, unduhBomExcel, unduhDxf, unduhEmpatTampak, unduhFoto } = a.ekspor;
+  const { bomSekarang, tampak2DCetak, setTampak2DCetak, kabelCetak, setKabelCetak, rakCetak, setRakCetak, cetak, draftChecklist, jalankanPng, menuPng, pngLembar, ringkasan, setMenuPng, sibukPng, unduhBomExcel, unduhDxf, unduhEmpatTampak, unduhFoto } = a.ekspor;
   const [checklistBuka, setChecklistBuka] = useState(false);
   const salin = async () => {
     try { await navigator.clipboard.writeText(ringkasan()); setPesan('Ringkasan desain tersalin - tempel di WA / penawaran.'); }
@@ -61,7 +61,8 @@ export function MenuEkspor({ a }: { a: AlatDesain }) {
         ))}
         <GarisMenu />
         <div className="px-2.5 py-1.5 space-y-1">
-          <Sakelar label="Denah 2D di Cetak" nilai={denahCetak} onUbah={setDenahCetak} judul="Sertakan denah 2D berskala di Cetak & Lembar lengkap" />
+          <Sakelar label="Tampak 2D (5 sisi) di Cetak" nilai={tampak2DCetak} onUbah={setTampak2DCetak}
+            judul="Sertakan gambar 2D atas, depan, belakang, kiri & kanan di Cetak & Lembar lengkap - isi gambar ikut menu Tampilan (mode 2D)" />
           <Sakelar label="Jadwal kabel di Cetak" nilai={kabelCetak} onUbah={setKabelCetak} judul="Sertakan tabel jadwal kabel (dari, ke, panjang, jalur) di Cetak & Lembar lengkap" />
           <Sakelar label="Rack elevation di Cetak" nilai={rakCetak} onUbah={setRakCetak} judul="Sertakan gambar isi rack per U di Cetak & Lembar lengkap" />
         </div>

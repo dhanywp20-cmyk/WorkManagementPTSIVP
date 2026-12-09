@@ -29,6 +29,7 @@ export type TipeKursi = 'kantor' | 'kelas';
 export type TipeKamera = 'ptz' | 'ptz-ai' | 'xbar';
 export type PasangProyektor = 'plafon' | 'meja';
 export type InstalasiProyektor = 'ceiling' | 'desktop';
+export type SisiVent = 'depan' | 'belakang' | 'kiri' | 'kanan' | 'atas' | 'bawah';
 export type RasioProyektor = '16:9' | '16:10' | '17:9' | '4:3' | '21:9';
 export type ResolusiProyektor = 'XGA' | 'SXGAP' | 'WXGAH' | 'WXGA' | 'FHD' | 'WUXGA' | 'WQXGA' | '4K' | '4KP' | '4KDCI';
 export type TipeSpeaker = 'kotak' | 'dinding6' | 'kolom' | 'linearray';
@@ -87,6 +88,7 @@ export interface Benda {
    tipeKamera?: TipeKamera;
    naik?: boolean;
    pasangProyektor?: PasangProyektor; instalasi?: InstalasiProyektor;
+   lensaGeserX?: number; lensaTinggi?: number; lensaMaju?: number; ventBuang?: SisiVent; ventMasuk?: SisiVent; sumberBadan?: string;
    throwRatio?: number;
    rasioProyektor?: RasioProyektor;
    resolusiProyektor?: ResolusiProyektor;

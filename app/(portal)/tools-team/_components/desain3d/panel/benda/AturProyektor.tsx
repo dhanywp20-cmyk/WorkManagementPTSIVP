@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/ui';
 import {
-  BATAS_B, BATAS_TR, batasShift, bendaBaru, gantiRasioProyektor, isiDariKatalog, isiDariKatalogLain, geserLensaDari, koreksiJarakDari, lumenDari,
+  badanDariKatalog, BATAS_B, BATAS_TR, batasShift, bendaBaru, pasangBadan, SUMBER_LAIN, gantiRasioProyektor, isiDariKatalog, isiDariKatalogLain, geserLensaDari, koreksiJarakDari, lumenDari,
   instalasiBawaan, instalasiDari, type InstalasiProyektor, LABEL_INSTALASI,
   rollDari, offsetLensaDari, type KontenLayar, type PasangProyektor, RASIO_PROYEKTOR, RESOLUSI_PROYEKTOR, type RasioProyektor, type ResolusiProyektor,
   shiftOtomatis, throwRatioDari, warnaSah, warnaSinarProyektor, zoomLensa
@@ -87,8 +87,10 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
             const manual = { koefRasio: undefined, sumberLensa: undefined, modelProduk: undefined };
             return (
               <div className="rounded-xl border border-slate-200 p-2.5 space-y-2 bg-slate-50/60">
-                <PilihPanasonic rasio={b.rasioProyektor} sumber={b.sumberLensa} onPakai={(m, l, r, v) => set(isiDariKatalog(b, m, l, r, v))} />
-                <PilihMerekLain rasio={b.rasioProyektor} sumber={b.sumberLensa} onPakai={(k, m, l, r) => set(isiDariKatalogLain(b, k, m, l, r))} />
+                <PilihPanasonic rasio={b.rasioProyektor} sumber={b.sumberLensa} onPakai={(m, l, r, v) => onUbah(pasangBadan(b, {
+                  ...isiDariKatalog(b, m, l, r, v), ...badanDariKatalog(b, m.dm, l.pr ?? m.pr, `Panasonic TDC ${v} - ${m.n}`) }, c.plafon))} />
+                <PilihMerekLain rasio={b.rasioProyektor} sumber={b.sumberLensa} onPakai={(k, m, l, r) => onUbah(pasangBadan(b, {
+                  ...isiDariKatalogLain(b, k, m, l, r), ...badanDariKatalog(b, m.dm, l.pr ?? m.pr, `${SUMBER_LAIN[k.merek].singkat} ${k.versi} - ${m.n}`) }, c.plafon))} />
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Zoom lensa{b.sumberLensa ? ` · ${b.sumberLensa}` : ''}</p>
                 <div className="grid grid-cols-3 gap-2">
                   <Angka label="TR terlebar" nilai={zMin} step={0.01} onUbah={v => v >= 0.1 && v <= BATAS_TR && set({ ...manual, trMin: r6(v), trMax: Math.max(v, b.trMax ?? zMax), throwRatio: Math.max(v, tr) })} />

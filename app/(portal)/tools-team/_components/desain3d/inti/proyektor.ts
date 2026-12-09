@@ -6,7 +6,8 @@ export function keDunia(b: Benda, [lx, ly, lz]: Titik): Titik {
   const r = (b.rot * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
   return [b.x + lx * c + lz * s, b.elev + ly, b.z - lx * s + lz * c];
 }
-export const lensaDatar = (b: Benda): Titik => [b.w * 0.22, b.h * 0.5, b.d / 2 + 0.035];
+export const LENSA_MAJU_AWAL = 0.035, lensaDatar = (b: Benda): Titik => [
+  Math.max(-b.w / 2, Math.min(b.w / 2, b.lensaGeserX ?? b.w * 0.22)), Math.max(0, Math.min(b.h, b.lensaTinggi ?? b.h * 0.5)), b.d / 2 + Math.max(0, b.lensaMaju ?? LENSA_MAJU_AWAL)];
 export const engselProyektor = (b: Benda): Titik => (b.pasangProyektor === 'meja' ? [0, 0, -b.d / 2 + 0.04] : [0, b.h + 0.04, 0]);
 export const tiltDari = (b: Benda) => Math.max(-90, Math.min(45, b.tilt ?? 0));
 export const rollDari = (b: Pick<Benda, 'roll'>) => { const r = (((((b.roll ?? 0) + 180) % 360) + 360) % 360) - 180; return r === -180 ? 180 : r; };
@@ -20,17 +21,16 @@ export function gulungBadan(b: Pick<Benda, 'roll' | 'w' | 'h' | 'pasangProyektor
   const g = ((rollDari(b) + (fisik && terbalikDari(b) ? 180 : 0)) * Math.PI) / 180, c = Math.cos(g), s = Math.sin(g), separuh = (b.w * Math.abs(s) + b.h * Math.abs(c)) / 2;
   return { g, c, s, y: b.pasangProyektor === 'meja' ? separuh : b.h - separuh };
 }
-export function lensaBadan(b: Benda): Titik {
-  const [x, y, z] = lensaDatar(b), { c, s, y: yc } = gulungBadan(b, true), dy = y - b.h / 2;
-  return [x * c - dy * s, x * s + dy * c + yc, z];
+function gulungTitik(b: Benda, [x, y, z]: Titik): Titik {
+  const { c, s, y: yc } = gulungBadan(b, true), dy = y - b.h / 2; return [x * c - dy * s, x * s + dy * c + yc, z];
 }
+export const lensaBadan = (b: Benda): Titik => gulungTitik(b, lensaDatar(b));
 export function lebarAsliUntuk(p: Benda, w: number, h: number, muat = false) {
   const r = rasioGambarProyektor(p), [a, b] = potretDari(p) ? [h, w / r] : [w, h / r];
   return muat ? Math.min(a, b) : Math.max(a, b);
 }
 export function zoomLensa(b: Benda): [number, number] {
-  const tr = throwRatioDari(b);
-  const lo = Math.max(0.1, b.trMin ?? tr), hi = Math.max(lo, b.trMax ?? tr);
+  const tr = throwRatioDari(b), lo = Math.max(0.1, b.trMin ?? tr), hi = Math.max(lo, b.trMax ?? tr);
   return [Math.min(lo, hi), Math.max(lo, hi)];
 }
 export function arahkanKe(p: Benda, [tx, ty, tz]: Titik): Benda {
@@ -47,6 +47,7 @@ function miringkan(b: Benda, [x, y, z]: Titik): Titik {
   return [x, py + dy * Math.cos(t) + dz * Math.sin(t), pz - dy * Math.sin(t) + dz * Math.cos(t)];
 }
 export const lensaProyektor = (b: Benda): Titik => miringkan(b, lensaBadan(b));
+export const titikBadan = (b: Benda, t: Titik): Titik => miringkan(b, gulungTitik(b, t));
 export function arahProyektor(b: Benda): Titik {
   const r = (b.rot * Math.PI) / 180, t = (tiltDari(b) * Math.PI) / 180;
   return [Math.sin(r) * Math.cos(t), Math.sin(t), Math.cos(r) * Math.cos(t)];

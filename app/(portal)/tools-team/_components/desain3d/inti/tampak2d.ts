@@ -1,4 +1,6 @@
-import { keDunia, sinarProyektor, throwRatioDari } from './proyektor';
+import { lensaFisik, titikVent } from './badanProyektor';
+import { penggarisSah } from './presisi';
+import { keDunia, sinarProyektor, throwRatioDari, titikBadan } from './proyektor';
 import { daftarRuang, ruangDari } from './ruang';
 import type { Benda, Ruang, Titik } from './tipe';
 
@@ -18,6 +20,18 @@ export function ke2D(arah: ArahTampak, [x, y, z]: Titik): T2 {
     case 'kanan': return [z * m, -y * m];
   }
 }
+
+export function ke3D(arah: ArahTampak, [u, v]: T2, dalam: number): Titik {
+  const a = u / 1000, b = v / 1000;
+  switch (arah) {
+    case 'atas': return [a, dalam, b];
+    case 'depan': return [a, -b, dalam];
+    case 'belakang': return [-a, -b, dalam];
+    case 'kiri': return [dalam, -b, -a];
+    case 'kanan': return [dalam, -b, a];
+  }
+}
+export const kedalamanDari = (arah: ArahTampak, [x, y, z]: Titik) => (arah === 'atas' ? y : arah === 'depan' || arah === 'belakang' ? z : x);
 
 export function geserDunia(arah: ArahTampak, du: number, dv: number): { dx: number; dy: number; dz: number } {
   const u = du / 1000, v = dv / 1000;
@@ -54,27 +68,51 @@ export function diDalam(pg: T2[], [x, y]: T2): boolean {
 
 export interface Bentuk2D { id: string; jenis: Benda['jenis']; nama: string; poligon: T2[]; kotak: { u0: number; u1: number; v0: number; v1: number } }
 export interface Sinar2D { id: string; poligon: T2[]; gambar: T2[] }
-export interface Ukur2D { a: T2; b: T2; nilai: number; geser: number; tebal?: boolean }
+export type JenisUkur2D = 'ruang' | 'dinding' | 'throw' | 'gambar' | 'penggaris';
+export interface Ukur2D { a: T2; b: T2; nilai: number; geser: number; tebal?: boolean; jenis?: JenisUkur2D; id?: string }
+export interface Lensa2D { id: string; poligon: T2[] }
+export interface Vent2D { id: string; jenis: 'buang' | 'masuk'; a: T2; b: T2 }
+export interface Label2D { id: string; p: T2; teks: string }
 export interface Tampak2D {
   arah: ArahTampak; ruang: { u0: number; u1: number; v0: number; v1: number }[]; bentuk: Bentuk2D[]; sinar: Sinar2D[]; ukur: Ukur2D[];
+  lensa: Lensa2D[]; vent: Vent2D[]; label: Label2D[]; penggaris: Ukur2D[];
   batas: { u0: number; u1: number; v0: number; v1: number };
 }
 
-function pojokBenda(b: Benda): Titik[] {
-  const t: Titik[] = [];
-  for (const x of [-1, 1]) for (const y of [0, 1]) for (const z of [-1, 1]) t.push(keDunia(b, [(x * b.w) / 2, y * b.h, (z * b.d) / 2]));
+export function pojokBenda(b: Benda): Titik[] {
+  const t: Titik[] = [], proyektor = b.jenis === 'proyektor';
+  for (const x of [-1, 1]) for (const y of [0, 1]) for (const z of [-1, 1]) {
+    const lokal: Titik = [(x * b.w) / 2, y * b.h, (z * b.d) / 2];
+    t.push(keDunia(b, proyektor ? titikBadan(b, lokal) : lokal));
+  }
   return t;
 }
 
-export function tampak2D(arah: ArahTampak, ruang: Ruang, benda: Benda[]): Tampak2D {
+export function tampak2D(arah: ArahTampak, ruang: Ruang, semua: Benda[], tampil: (b: Benda) => boolean = () => true): Tampak2D {
   const P = (t: Titik) => ke2D(arah, t);
+  const benda = semua.filter(tampil);
   const kotakRuang = daftarRuang(ruang).map(k => kotakDari([P([k.x0, 0, 0]), P([k.x0 + k.p, k.t, k.l])]));
   const bentuk: Bentuk2D[] = benda.filter(b => b.jenis !== 'teks' && b.w > 0 && b.d > 0)
     .map(b => { const poligon = hull(pojokBenda(b).map(P)); return { id: b.id, jenis: b.jenis, nama: b.nama, poligon, kotak: kotakDari(poligon) }; })
     .sort((a, b) => luasPoligon(b.poligon) - luasPoligon(a.poligon));
+  const label: Label2D[] = bentuk.filter(x => x.nama && !benda.find(b => b.id === x.id)?.sembunyiLabel)
+    .map(x => ({ id: x.id, teks: x.nama, p: [(x.kotak.u0 + x.kotak.u1) / 2, (x.kotak.v0 + x.kotak.v1) / 2] as T2 }));
+  const lensa: Lensa2D[] = [], vent: Vent2D[] = [];
+  for (const b of benda) {
+    if (b.jenis !== 'proyektor') continue;
+    const l = lensaFisik(b);
+    lensa.push({ id: b.id, poligon: hull([...l.muka, ...l.ujung].map(P)) });
+    const panjang = Math.max(0.15, Math.max(b.w, b.d) * 0.35);
+    for (const [sisi, jenis] of [[b.ventBuang, 'buang'], [b.ventMasuk, 'masuk']] as const) {
+      if (!sisi) continue;
+      const v = titikVent(b, sisi, panjang), a = P(v.pusat), c = P(v.ujung);
+      vent.push(jenis === 'buang' ? { id: b.id, jenis, a, b: c } : { id: b.id, jenis, a: c, b: a });
+    }
+  }
 
   const sinar: Sinar2D[] = [], ukur: Ukur2D[] = [];
   const tambah = (u: Ukur2D) => {
+    if (!Number.isFinite(u.nilai)) return;
     if (u.nilai < 20) return;
     if (ukur.some(x => Math.hypot(x.a[0] - u.a[0], x.a[1] - u.a[1]) + Math.hypot(x.b[0] - u.b[0], x.b[1] - u.b[1]) < 20)) return;
     ukur.push(u);
@@ -83,38 +121,44 @@ export function tampak2D(arah: ArahTampak, ruang: Ruang, benda: Benda[]): Tampak
   const lebarRuang = Math.max(...kotakRuang.map(k => Math.max(k.u1 - k.u0, k.v1 - k.v0)), 1000);
   const jarakUkur = Math.max(250, lebarRuang * 0.05);
   for (const k of kotakRuang) {
-    tambah({ a: [k.u0, k.v0], b: [k.u1, k.v0], nilai: k.u1 - k.u0, geser: -jarakUkur * 1.6, tebal: true });
-    tambah({ a: [k.u1, k.v0], b: [k.u1, k.v1], nilai: k.v1 - k.v0, geser: jarakUkur * 1.6, tebal: true });
+    tambah({ a: [k.u0, k.v0], b: [k.u1, k.v0], nilai: k.u1 - k.u0, geser: -jarakUkur * 1.6, tebal: true, jenis: 'ruang' });
+    tambah({ a: [k.u1, k.v0], b: [k.u1, k.v1], nilai: k.v1 - k.v0, geser: jarakUkur * 1.6, tebal: true, jenis: 'ruang' });
   }
 
   for (const p of benda) {
     if (p.jenis !== 'proyektor') continue;
     const k = kotakRuang[ruangDari(ruang, p.x)] ?? kotakRuang[0];
-    const s = sinarProyektor(p, benda, ruang);
-    const lensa = P(s.asal), gambar = s.sudut.map(P);
-    sinar.push({ id: p.id, poligon: hull([lensa, ...gambar]), gambar });
+    const s = sinarProyektor(p, semua, ruang);
+    const titikLensa = P(s.asal), gambar = s.sudut.map(P);
+    sinar.push({ id: p.id, poligon: hull([titikLensa, ...gambar]), gambar });
     const bk = bentuk.find(x => x.id === p.id)?.kotak;
     if (!bk || !k) continue;
     const cu = (bk.u0 + bk.u1) / 2, cv = (bk.v0 + bk.v1) / 2;
     const kiri = bk.u0 - k.u0, kanan = k.u1 - bk.u1, atas = bk.v0 - k.v0, bawah = k.v1 - bk.v1;
-    if (kiri <= kanan) tambah({ a: [k.u0, cv], b: [bk.u0, cv], nilai: kiri, geser: 0 }); else tambah({ a: [bk.u1, cv], b: [k.u1, cv], nilai: kanan, geser: 0 });
+    const dinding = (u: Omit<Ukur2D, 'geser'>) => tambah({ ...u, geser: 0, jenis: 'dinding' });
+    if (kiri <= kanan) dinding({ a: [k.u0, cv], b: [bk.u0, cv], nilai: kiri }); else dinding({ a: [bk.u1, cv], b: [k.u1, cv], nilai: kanan });
     if (arah === 'atas') {
-      if (atas <= bawah) tambah({ a: [cu, k.v0], b: [cu, bk.v0], nilai: atas, geser: 0 }); else tambah({ a: [cu, bk.v1], b: [cu, k.v1], nilai: bawah, geser: 0 });
+      if (atas <= bawah) dinding({ a: [cu, k.v0], b: [cu, bk.v0], nilai: atas }); else dinding({ a: [cu, bk.v1], b: [cu, k.v1], nilai: bawah });
     } else {
-      tambah({ a: [cu, k.v0], b: [cu, bk.v0], nilai: atas, geser: 0 });
-      tambah({ a: [cu, bk.v1], b: [cu, k.v1], nilai: bawah, geser: 0 });
+      dinding({ a: [cu, k.v0], b: [cu, bk.v0], nilai: atas });
+      dinding({ a: [cu, bk.v1], b: [cu, k.v1], nilai: bawah });
     }
     const pusat = P([(s.sudut[0][0] + s.sudut[2][0]) / 2, (s.sudut[0][1] + s.sudut[2][1]) / 2, (s.sudut[0][2] + s.sudut[2][2]) / 2]);
-    const L2 = Math.hypot(pusat[0] - lensa[0], pusat[1] - lensa[1]);
-    if (L2 > s.jarak * 1000 * 0.97) tambah({ a: lensa, b: pusat, nilai: s.jarak * 1000, geser: 0 });
+    const L2 = Math.hypot(pusat[0] - titikLensa[0], pusat[1] - titikLensa[1]);
+    if (L2 > s.jarak * 1000 * 0.97) tambah({ a: titikLensa, b: pusat, nilai: s.jarak * 1000, geser: 0, jenis: 'throw' });
     const g = kotakDari(gambar);
-    if (g.u1 - g.u0 > 50) tambah({ a: [g.u0, g.v1], b: [g.u1, g.v1], nilai: g.u1 - g.u0, geser: jarakUkur * 0.6 });
-    if (g.v1 - g.v0 > 50) tambah({ a: [g.u1, g.v0], b: [g.u1, g.v1], nilai: g.v1 - g.v0, geser: jarakUkur * 0.6 });
+    if (g.u1 - g.u0 > 50) tambah({ a: [g.u0, g.v1], b: [g.u1, g.v1], nilai: g.u1 - g.u0, geser: jarakUkur * 0.6, jenis: 'gambar' });
+    if (g.v1 - g.v0 > 50) tambah({ a: [g.u1, g.v0], b: [g.u1, g.v1], nilai: g.v1 - g.v0, geser: jarakUkur * 0.6, jenis: 'gambar' });
   }
 
-  const semua = [...kotakRuang.flatMap(k => [[k.u0, k.v0], [k.u1, k.v1]] as T2[]), ...bentuk.flatMap(b => b.poligon), ...sinar.flatMap(s => s.poligon)];
-  const t = jarakUkur * 2.6, kb = semua.length ? kotakDari(semua) : { u0: 0, u1: 1000, v0: 0, v1: 1000 };
-  return { arah, ruang: kotakRuang, bentuk, sinar, ukur, batas: { u0: kb.u0 - t, u1: kb.u1 + t, v0: kb.v0 - t, v1: kb.v1 + t } };
+  const penggaris: Ukur2D[] = penggarisSah(ruang.penggaris).flatMap(x => {
+    const a = P(x.a), b = P(x.b), nilai = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return nilai >= 5 ? [{ a, b, nilai, geser: 0, jenis: 'penggaris' as const, id: x.id }] : [];
+  });
+  const titik = [...kotakRuang.flatMap(k => [[k.u0, k.v0], [k.u1, k.v1]] as T2[]), ...bentuk.flatMap(b => b.poligon), ...sinar.flatMap(s => s.poligon),
+    ...lensa.flatMap(l => l.poligon), ...vent.flatMap(v => [v.a, v.b]), ...penggaris.flatMap(g => [g.a, g.b])];
+  const t = jarakUkur * 2.6, kb = titik.length ? kotakDari(titik) : { u0: 0, u1: 1000, v0: 0, v1: 1000 };
+  return { arah, ruang: kotakRuang, bentuk, sinar, ukur, lensa, vent, label, penggaris, batas: { u0: kb.u0 - t, u1: kb.u1 + t, v0: kb.v0 - t, v1: kb.v1 + t } };
 }
 
 export function kepalaTampak(arah: ArahTampak, benda: Benda[]): { label: string; nilai: string }[] {
