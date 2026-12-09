@@ -61,7 +61,7 @@ seragam (kartu statistik → 4 donat → daftar dengan filter).
   atas & ikon indigo tetap (bukan warna merek), tab aktif Admin biru sedangkan Team indigo, gradasi ujung
   tab tetap putih di mode gelap. ✅ Disamakan dengan `PageHeader` (tab tetap menempel ke header).
 - 🟢 Judul sub-halaman beda ukuran: "Bank Soal" `text-lg`, "Materi" `text-base sm:text-lg`, lainnya
-  `text-base sm:text-xl`. 📝
+  `text-base sm:text-xl`. ✅ Disamakan ke `text-base sm:text-xl`.
 - Berkas: `learning-center/page.tsx:153`, `_components/KepalaTambahSoal.tsx:24`, `MateriPage.tsx:33`.
 
 ### Tech Note R&D
@@ -151,4 +151,4 @@ abu `gray-50/100`, teks `gray-600..900`). Dengan ini komponen lama yang belum di
 2. **`select('*')`**: Learning Center 16, Request Schedule 8, Ticketing 6, Tech Note 5, Piket 5,
    Incentive 4 titik. Mengganti ke kolom eksplisit menghemat egress tapi berisiko memutus field yang
    dipakai; dikerjakan per menu dengan uji.
-3. Ekspor daftar Tech Note & Learning Center, judul sub-halaman Learning Center diseragamkan.
+3. Ekspor daftar Tech Note & Learning Center.

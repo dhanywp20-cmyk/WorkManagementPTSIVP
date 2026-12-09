@@ -30,7 +30,7 @@ export function MateriPage({ user, isAdmin, readOnly = false }: { user: User; is
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 shrink-0"
         style={{ background: '#ffffff', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
         <div className="min-w-0">
-          <h1 className="text-base sm:text-lg sm:leading-7 font-bold text-slate-800 tracking-tight leading-tight"><IkonTeks nama="📚" />Materi Training</h1>
+          <h1 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight"><IkonTeks nama="📚" />Materi Training</h1>
           <p className="text-xs text-slate-500 mt-0.5">
             {isAdmin ? 'Kelola & organisir materi training team' : 'Materi training tersedia untuk dipelajari'}
           </p>

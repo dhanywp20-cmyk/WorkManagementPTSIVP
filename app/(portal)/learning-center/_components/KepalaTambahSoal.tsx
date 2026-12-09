@@ -21,7 +21,7 @@ export function KepalaTambahSoal({ questions, rootFolders, setShowAddManual, set
               <Ikon nama="🧩" ukuran="1em" className="inline-block align-[-0.12em]" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-slate-800 tracking-tight">Bank Soal</h1>
+              <h1 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight">Bank Soal</h1>
               <p className="text-xs text-slate-500">Pilih folder untuk mulai</p>
             </div>
           </div>
