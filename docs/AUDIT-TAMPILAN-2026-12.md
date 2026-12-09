@@ -57,8 +57,9 @@ seragam (kartu statistik → 4 donat → daftar dengan filter).
 - Berkas: `dashboard/_components/beranda/*`, `widgets/*`.
 
 ### Learning Center
-- 🟢 Header modul dibuat sendiri (bukan `PageHeader`) karena memuat tab; di HP subjudulnya hilang.
-  Dibiarkan: tab menempel ke header adalah pola yang disengaja.
+- 🟢 Header modul dibuat sendiri (bukan `PageHeader`) karena memuat tab; di HP subjudulnya hilang, garis
+  atas & ikon indigo tetap (bukan warna merek), tab aktif Admin biru sedangkan Team indigo, gradasi ujung
+  tab tetap putih di mode gelap. ✅ Disamakan dengan `PageHeader` (tab tetap menempel ke header).
 - 🟢 Judul sub-halaman beda ukuran: "Bank Soal" `text-lg`, "Materi" `text-base sm:text-lg`, lainnya
   `text-base sm:text-xl`. 📝
 - Berkas: `learning-center/page.tsx:153`, `_components/KepalaTambahSoal.tsx:24`, `MateriPage.tsx:33`.
