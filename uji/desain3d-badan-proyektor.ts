@@ -69,6 +69,10 @@ cek('Tulisan mati = tanpa angka', penuh.includes('mm</text>') && !tanpaTeks.incl
 cek('Ukuran ruang mati = angka ruang hilang', (tanpaRuang.match(/<text/g) ?? []).length < (penuh.match(/<text/g) ?? []).length);
 cek('kipas mati = tanpa panah', !isiTampak2D(t, 100, false, { ...OPSI_2D_PENUH, kipas: false }).includes('#ea580c'));
 
+const besar = { ...proj, ventBuang: undefined, ventMasuk: undefined, throwRatio: 0.5, trMin: 0.5, trMax: 0.5 }, tDep = tampak2D('depan', r2, [besar]), kr = tDep.ruang[0];
+cek('sinar dipotong di dinding & lantai: tidak keluar kotak ruang', tDep.sinar.length === 1 && tDep.sinar[0].poligon.every(([u, v]) => u >= kr.u0 - 1 && u <= kr.u1 + 1 && v >= kr.v0 - 1 && v <= kr.v1 + 1));
+cek('tampak samping tidak menampilkan sinar ke dinding depan', tampak2D('kiri', r2, [besar]).sinar.length === 0 && tampak2D('kanan', r2, [besar]).sinar.length === 0);
+cek('garis tinggi ruang di luar kotak ruang', tDep.ukur.filter(u => u.jenis === 'ruang' && u.a[0] === u.b[0]).every(u => u.a[0] - u.geser > kr.u1));
 const tAtas = parseInt(tinggiPas(t, 182, 225)), tDepan = parseInt(tinggiPas(tampak2D('depan', r2, [proj, layar]), 182, 225));
 cek('cetak: tinggi gambar ikut bentuk ruang (tampak atas lebih tinggi dari tampak depan, batas 60-225 mm)', tAtas <= 225 && tAtas > tDepan && tDepan >= 60, `${tAtas} / ${tDepan}`);
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);

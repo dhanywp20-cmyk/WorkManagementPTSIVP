@@ -64,7 +64,7 @@ export function isiTampak2D(t: Tampak2D, fs: number, layar = false, o: Opsi2D = 
     s += `<polygon points="${pts(b.poligon)}" fill="${isi}" fill-opacity="${b.jenis === 'proyektor' ? 1 : 0.85}" stroke="${garis}" stroke-width="${sw(0.9)}"${ns}><title>${esc(b.nama)}</title></polygon>`;
   }
   for (const l of t.lensa) s += `<polygon points="${pts(l.poligon)}" fill="#0f172a" stroke="#94a3b8" stroke-width="${sw(0.6)}"${ns}/>`;
-  if (o.sinar) for (const x of t.sinar) s += `<polygon points="${pts(x.gambar)}" fill="none" stroke="#d97706" stroke-width="${sw(1)}"${ns}/>`;
+  if (o.sinar) for (const x of t.sinar) if (x.gambar.length) s += `<polygon points="${pts(x.gambar)}" fill="none" stroke="#d97706" stroke-width="${sw(1)}"${ns}/>`;
   if (o.kipas) for (const v of t.vent) s += panah(v.a, v.b, v.jenis === 'buang' ? WARNA_BUANG : WARNA_MASUK, fs, ns, k);
   if (!o.teks) return s;
   if (o.label) {
