@@ -18,7 +18,7 @@ cek('setiap variabel warna punya pengganti gelap', [...new Set(variabel.map(v =>
 cek('tema dipasang sebelum halaman tergambar (tanpa kedip putih)', SKRIP_TEMA_AWAL.includes(KUNCI_GAYA) && /SKRIP_TEMA_AWAL/.test(readFileSync('app/layout.tsx', 'utf8')) && /tema-gelap\.css/.test(readFileSync('app/layout.tsx', 'utf8')));
 const navHp = readFileSync('app/(portal)/dashboard/_components/NavBawahMobile.tsx', 'utf8'), sidebar = readFileSync('app/(portal)/_kerangka/SidebarPortal.tsx', 'utf8');
 cek('tombol Glass/Matte di nav bawah HP & sidebar desktop; tombol mode gelap sudah tidak ada', /tukarGaya/.test(navHp) && /tukarGaya/.test(sidebar) && !/useTema|tukarTema/.test(navHp + sidebar));
-cek('mode gelap tidak pernah dipasang lagi', !SKRIP_TEMA_AWAL.includes('gelap'));
+cek('mode Dark hanya dipasang setelah masuk (ada sesi) & bukan di halaman publik terang', SKRIP_TEMA_AWAL.includes("else if(sessionStorage.getItem('ivp_user')") && SKRIP_TEMA_AWAL.includes('kelas|checklist|project-progress/share') && SKRIP_TEMA_AWAL.includes("d.classList.add('gelap')"));
 cek('HP: Matte kecuali memilih Glass; desktop: pilihan pengguna, lalu bawaan Admin Panel', SKRIP_TEMA_AWAL.includes(`h?g!=='glass':(g||l.getItem('${KUNCI_GAYA_BAWAAN}'))==='matte'`) && SKRIP_TEMA_AWAL.includes('gaya-matte'));
 const tema = readFileSync('components/shared/Tema.tsx', 'utf8'), apk = readFileSync('android/app/src/main/java/id/ptsivp/workmanagement/MainActivity.java', 'utf8');
 cek('bilah status ikut tampilan: meta theme-color & APK (AndroidApp.warnaBilah)', /theme-color/.test(tema) && /AndroidApp\?\.warnaBilah/.test(tema) && /public void warnaBilah\(String hex\)/.test(apk) && /^#[0-9a-f]{6}$/.test(WARNA_BILAH.matte) && /^#[0-9a-f]{6}$/.test(WARNA_BILAH.glass));
