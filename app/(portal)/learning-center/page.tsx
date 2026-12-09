@@ -146,19 +146,23 @@ function LearningCenter({ currentUser }: { currentUser: User }) {
 }
 
 const GAYA_KEPALA_LC = { background: NETRAL.permukaan, borderBottom: `1px solid ${NETRAL.garis}`, boxShadow: 'inset 0 2px 0 var(--merek-utama)' };
-const GAYA_TAB_AKTIF = { color: 'var(--merek-utama)', borderColor: 'var(--merek-utama)', background: 'var(--merek-utama-tembus)' };
+const GAYA_TAB_AKTIF = {
+  color: 'var(--kc-aksen-2, var(--merek-utama))', borderColor: 'var(--kc-aksen, var(--merek-utama))', background: 'var(--kc-aksen-lembut, var(--merek-utama-tembus))',
+};
 const KELAS_TAB = 'flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm rounded-t-lg border-b-2 transition-all whitespace-nowrap shrink-0';
 const KELAS_TAB_PASIF = 'font-medium text-slate-500 border-transparent hover:text-slate-700 hover:bg-slate-50';
 const KELAS_REFRESH = 'ml-1 mb-1 w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200 shrink-0';
 
 function JudulLC() {
   return (
-    <div className="flex items-center gap-2.5 sm:gap-3 px-4 sm:px-6 pt-2.5 sm:pt-3.5 pb-0">
-      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0"
-        style={{ background: 'var(--merek-utama-tembus)', color: 'var(--merek-utama)', border: '1px solid var(--merek-utama-tembus)' }}><Ikon nama="🎓" ukuran={18} /></div>
-      <div>
-        <h1 className="text-[15px] sm:text-base sm:leading-6 font-bold tracking-tight leading-tight" style={{ color: NETRAL.tinta }}>Learning Center</h1>
-        <p className="text-[11.5px] sm:text-[11px] leading-snug font-medium mt-0.5 sm:mt-0" style={{ color: NETRAL.tinta2 }}>Materi, quiz &amp; perkembangan belajar tim</p>
+    <div className="px-4 sm:px-6 pt-2.5 sm:pt-3.5 pb-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0"
+          style={{ background: 'var(--merek-utama-tembus)', color: 'var(--merek-utama)', border: '1px solid var(--merek-utama-tembus)' }}><Ikon nama="🎓" ukuran={18} /></div>
+        <div>
+          <h1 className="text-[15px] sm:text-base sm:leading-6 font-bold tracking-tight leading-tight" style={{ color: NETRAL.tinta }}>Learning Center</h1>
+          <p className="text-[11.5px] sm:text-[11px] leading-snug font-medium mt-0.5 sm:mt-0" style={{ color: NETRAL.tinta2 }}>Materi, quiz &amp; perkembangan belajar tim</p>
+        </div>
       </div>
     </div>
   );
