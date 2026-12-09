@@ -18,7 +18,6 @@ void main() {
   float hadap = abs(dot(normalize(vNormal), normalize(vLihat)));
   gl_FragColor = vec4(vWarna.rgb, vWarna.a * hadap * hadap);
 }`;
-export const CAHAYA_UDARA = { lensa: 0.12, layar: 0.01, warna: [1, 0.96, 0.88] as const };
 export function bahanSinarUdara(THREE: typeof T) {
   return new THREE.ShaderMaterial({
     vertexShader: SINAR_UDARA_V, fragmentShader: SINAR_UDARA_F,
