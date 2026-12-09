@@ -40,14 +40,24 @@ async function bersihkanLoginLama(supabase: ReturnType<typeof klienCron>) {
   return count ?? 0;
 }
 
+async function bersihkanNotifLama(supabase: ReturnType<typeof klienCron>) {
+  const batas = new Date(Date.now() - 90 * 86_400_000).toISOString();
+  const { count } = await supabase.from('notifications').delete({ count: 'exact' }).eq('is_read', true).lt('created_at', batas);
+  return count ?? 0;
+}
+
 async function jalankanCron() {
   const supabase = klienCron();
   try {
     const hasil = await runEscalation(supabase);
-    const dibersihkan = await bersihkanLoginLama(supabase).catch(() => 0);
-    await catatCron(supabase, 'escalate', true, `${hasil.escalated} ticket dieskalasi · ${dibersihkan} catatan login lama dibersihkan`);
+    const [dibersihkan, notifDibersihkan] = await Promise.all([
+      bersihkanLoginLama(supabase).catch(() => 0),
+      bersihkanNotifLama(supabase).catch(() => 0),
+    ]);
+    await catatCron(supabase, 'escalate', true,
+      `${hasil.escalated} ticket dieskalasi · ${dibersihkan} catatan login lama · ${notifDibersihkan} notifikasi dibaca >90 hari dibersihkan`);
     const alert = await kirimAlertKesehatan(supabase);
-    return { ...hasil, loginDibersihkan: dibersihkan, alertKesehatan: alert };
+    return { ...hasil, loginDibersihkan: dibersihkan, notifDibersihkan, alertKesehatan: alert };
   } catch (e) {
     await catatCron(supabase, 'escalate', false, (e as Error).message ?? 'gagal');
     throw e;
