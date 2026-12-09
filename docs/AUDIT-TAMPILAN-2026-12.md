@@ -83,8 +83,10 @@ seragam (kartu statistik → 4 donat → daftar dengan filter).
 - 🟠 HP: 5 kartu statistik → kartu terakhir sendirian setengah lebar. ✅ (lewat `StatCardGrid`, L4)
 
 ### AV Solution Tools (Desain 3D, LED, Kalkulator AV, SLD, Comparison, Checklist, Pustaka)
-- Sehat di Matte & Dark (kanvas 3D sengaja terang). Tab alat terbungkus rapi di HP.
-- Tidak diubah di PR ini supaya tidak bertabrakan dengan pekerjaan Desain 3D (PR #294).
+- Sehat di Matte & Dark (kanvas 3D sengaja terang).
+- 🟠 Di HP 7 tombol alat terlipat 4 baris (header 192 px). ✅ Jadi satu baris geser, alat aktif di tengah
+  (header ±100 px). Isi alat (termasuk Desain 3D) tidak disentuh.
+- Fitur dasar sudah lengkap di ketujuh alat - lihat "Tahap 4" di bawah.
 
 ### Request Schedule
 - 🔴 Mode gelap: semua baris daftar putih (`--bg-baris: #ffffff` & `#fef2f2` hardcode). ✅
@@ -140,6 +142,39 @@ seragam (kartu statistik → 4 donat → daftar dengan filter).
 Selain perbaikan per berkas, `app/tema-gelap.css` diberi pemetaan untuk gaya inline terang yang paling
 sering dipakai tapi belum tertangani (`#fafafa`, `rgba(248,250,252,…)`, gradien kartu `#fff → #f8fafc`,
 abu `gray-50/100`, teks `gray-600..900`). Dengan ini komponen lama yang belum dipindah ke token tetap gelap.
+
+## Tahap 4 — fitur lintas menu & AV Solution Tools
+
+Prinsip: hanya fitur yang menutup celah nyata, mudah dibaca, dan **tidak menambah data baru** (membaca data
+yang sudah ada dengan kolom terbatas). Semua angka di bawah dicek langsung ke database production (baca saja).
+
+### Sudah lengkap (tidak ditambah agar tidak jadi fitur tanpa makna)
+- AV Tools: simpan / buka (bilah Berkas) di LED, Kalkulator AV (8 sub), Comparison, Checklist; Desain 3D & SLD
+  punya penyimpanan sendiri. Ekspor Salin / Cetak / PNG / **Simpan ke proyek** di 16 kartu hasil Kalkulator AV.
+  Daftar perangkat diteruskan antar alat (Desain 3D, LED, Videowall, SLD → SLD / Checklist Barang). Request
+  Design sudah menautkan Desain 3D, Screen Connection LED & SLD.
+- Notifikasi assign: Ticketing, Request Schedule, Request Design, Comparison (in-app + WA), Form Review,
+  Tech Note, Incentive (in-app). Ekspor ada di keempat menu daftar.
+
+### Dikerjakan
+| Celah | Perbaikan | Data |
+|---|---|---|
+| Agenda Dashboard (Aksi / Hari ini / Nanti) tidak memuat Request Design | Handler: request yang di-assign (terlambat, tenggat ≤5 hari, baru belum dimulai). Admin: jumlah menunggu assign; supervisor: yang dialihkan ke dirinya. Sales internal: request menunggu reviewnya | 2–3 query kecil, `count` tanpa baris |
+| Jadwal piket pribadi tidak muncul di Agenda | "Anda piket hari ini / besok / N hari lagi" (5 hari) | 1 query, ≤6 baris |
+| Briefing pagi tidak menyebut piket | Satu baris "Piket Showroom" untuk PIC hari itu (sendirian hanya push/Telegram, tidak memicu WA baru) | 1 query |
+| Header AV Tools memakan layar HP | Lihat bagian AV Solution Tools | - |
+
+Catatan data: `due_date` request bertipe timestamptz → dikonversi ke tanggal lokal (bukan dipotong UTC); 2 dari 3
+request aktif hanya punya `assign_name` (data lama) → dicocokkan juga lewat nama; handler per ruangan belum pernah
+dipakai (0 data) → tidak dibuatkan query.
+
+### Butuh keputusan pemilik (⏸)
+1. **Notifikasi menu yang belum punya**: Project Progress (anggota lokasi checklist), Piket, Daily Report, Unit
+   Movement = 0 notifikasi. Usul: in-app saja saat seseorang ditambahkan ke lokasi checklist (tanpa WA).
+2. **Notifikasi lama menumpuk**: 1.587 baris, 544 lebih tua dari 90 hari, tanpa pembersihan. Usul: hapus otomatis
+   yang **sudah dibaca** dan > 90 hari (permanen → perlu persetujuan).
+3. Ekspor Ticketing & Request Schedule masih tombol Excel sendiri; Request Design & Review memakai `TombolEkspor`
+   (Excel / Cetak / PNG). Disamakan bila Excel lama tidak punya kolom khusus yang dibutuhkan.
 
 ## Dicatat untuk nanti (📝)
 
