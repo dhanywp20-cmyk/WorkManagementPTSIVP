@@ -169,6 +169,11 @@ async function jalankan() {
     catat(u.full_name, { label: `📝 Daily Report ${labelKemarin} belum diisi`, tanggal: kemarin, terlambat: true, ringan: true });
   }
 
+  const { data: piketHariIni } = await supabase.from('piket_schedules').select('pic, tamu_instansi').eq('day_date', hariIni);
+  for (const p of (piketHariIni ?? []) as { pic: { name?: string } | null; tamu_instansi: string | null }[]) {
+    catat(p.pic?.name, { label: `🏪 Piket Showroom${p.tamu_instansi ? ` · tamu ${p.tamu_instansi}` : ''}`, tanggal: hariIni, terlambat: false, ringan: true });
+  }
+
   const { data: tiketAktif } = await supabase
     .from('tickets')
     .select('project_name, status, assign_name')
