@@ -73,7 +73,7 @@ console.log('\n4. Model 3D badan sama dengan perhitungan lensa');
       let laras: THREE.Mesh | null = null, hub: THREE.Mesh | null = null;
       o.traverse(x => {
         const m = x as THREE.Mesh, gp = (m.geometry as THREE.CylinderGeometry | undefined)?.parameters;
-        if (m.isMesh && m.geometry?.type === 'CylinderGeometry' && gp?.height === 0.03) laras = m;
+        if (m.isMesh && m.userData?.peran === 'laras-lensa') laras = m;
         if (m.isMesh && m.geometry?.type === 'CylinderGeometry' && gp?.radiusTop === 0.045) hub = m;
       });
       const pl = new THREE.Vector3(), ph = new THREE.Vector3();

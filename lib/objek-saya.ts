@@ -25,6 +25,7 @@ const BIDANG: Record<string, Tipe> = {
   kelvin: 'angka', gantungLampu: 'angka', putarModel: 'angka', ukuranFile: 'angka3', satuanModel: 'teks', bentukObjek: 'teks',
   tipePerangkat: 'teks', pakaiDongle: 'bool', teks: 'teks', tinggiHuruf: 'angka', hadapTeks: 'teks', latarTeks: 'warna',
   gridKolom: 'angka', warnaGrid: 'warna', maskBidang: 'bool', tanpaTiang: 'bool', rasioProyektor: 'teks', resolusiProyektor: 'teks', satuanLED: 'teks', unitLED: 'teks', pxUnitX: 'angka', pxUnitY: 'angka',
+  lensaGeserX: 'angka', lensaTinggi: 'angka', lensaMaju: 'angka', ventBuang: 'teks', ventMasuk: 'teks', sumberBadan: 'teks',
   koreksiJarak: 'angka', koreksiJarakTele: 'angka', offsetTetap: 'angka', kontrasAsli: 'angka', shiftAtasMaks: 'angka', shiftBawahMaks: 'angka', shiftHMaks: 'angka', gainLayar: 'angka', permukaanLayar: 'teks', sumberLensa: 'teks',
 };
 const POLA_PILIHAN = /^[a-z0-9:.\- ]{1,40}$/i;
@@ -41,6 +42,7 @@ export function bersihkanAturObjek(x: unknown): Record<string, unknown> {
     else if (tipe === 'angka3' && Array.isArray(v) && v.length === 3 && v.every(n => typeof n === 'number' && Number.isFinite(n))) hasil[k] = v;
     else if (tipe === 'teks' && typeof v === 'string') {
       if (k === 'nama') { if (v.trim()) hasil[k] = v.trim().slice(0, 80); } else if (k === 'teks') hasil[k] = v.slice(0, 300);
+      else if (k === 'sumberBadan') hasil[k] = v.slice(0, 80);
       else if (POLA_PILIHAN.test(v)) hasil[k] = v;
     }
   }

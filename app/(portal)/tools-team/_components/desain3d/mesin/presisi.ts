@@ -80,9 +80,12 @@ export function gambarPenggaris(m: Mesin, daftar: GarisPenggaris[], titikAwal: T
   if (titikAwal) titik(titikAwal);
 }
 
-export function gambarJarakDinding(m: Mesin, b: Benda | null, k: Kotak | null) {
+export function gambarJarakDinding(m: Mesin, daftar: { b: Benda; k: Kotak | null }[]) {
   const g = grup(m, 'presisi-jarak');
-  if (!b || !k || b.jenis === 'teks') return;
+  for (const { b, k } of daftar) if (k && b.jenis !== 'teks') jarakSatuBenda(m, g, b, k);
+}
+
+function jarakSatuBenda(m: Mesin, g: T.Group, b: Benda, k: Kotak) {
   const { THREE } = m;
   const bahan = new THREE.LineDashedMaterial({ color: 0x0369a1, dashSize: 0.06, gapSize: 0.04, depthTest: false });
   const j = jarakKeDinding(b, k), s = sudutTapak(b);
@@ -104,4 +107,5 @@ export function gambarJarakDinding(m: Mesin, b: Benda | null, k: Kotak | null) {
   garis([b.x, y, Math.min(...zs)], [b.x, y, 0], j.depan);
   garis([b.x, y, Math.max(...zs)], [b.x, y, k.l], j.belakang);
   if (b.elev > 0.05) garis([b.x, 0, Math.max(...zs) + 0.01], [b.x, b.elev, Math.max(...zs) + 0.01], b.elev);
+  if (b.elev > 0.3 && k.t - b.elev - b.h > 0.02) garis([b.x, b.elev + b.h, Math.max(...zs) + 0.01], [b.x, k.t, Math.max(...zs) + 0.01], k.t - b.elev - b.h);
 }

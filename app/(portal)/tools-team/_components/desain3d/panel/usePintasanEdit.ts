@@ -1,6 +1,25 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { type Benda, idBaru, type Langkah, selisihLangkah, tampilDi, terapkanLangkah } from '../inti';
+import { type Benda, deteksiTransformasi, idBaru, labelTransformasi, sudutTapak, tampilDi, terapkanTransformasi } from '../inti';
+import { catatSalinan, transformasiTerakhir, usePantauTransformasi } from './transformTerakhir';
+
+const CELAH_DUPLIKAT = 0.1;
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+const muatDi = (bs: Benda[], batas: { x: number; z: number }) => bs.every(b => sudutTapak(b).every(([x, z]) => x > -1e-3 && z > -1e-3 && x < batas.x + 1e-3 && z < batas.z + 1e-3));
+function geserSamping(semua: Benda[], arah: 1 | -1, batas: { x: number; z: number }): Benda[] {
+  if (semua.length === 1) {
+    const [b] = semua, a = (b.rot * Math.PI) / 180, geser = arah * (b.w + CELAH_DUPLIKAT);
+    return [{ ...b, x: r3(Math.min(batas.x, Math.max(0, b.x + Math.cos(a) * geser))), z: r3(Math.min(batas.z, Math.max(0, b.z - Math.sin(a) * geser))) }];
+  }
+  const xs = semua.flatMap(x => sudutTapak(x).map(p => p[0])), geser = arah * (Math.max(...xs) - Math.min(...xs) + CELAH_DUPLIKAT);
+  return semua.map(b => ({ ...b, x: r3(Math.min(batas.x, Math.max(0, b.x + geser))) }));
+}
+function keSamping(semua: Benda[], batas: { x: number; z: number }): Benda[] {
+  const kanan = geserSamping(semua, 1, batas);
+  if (muatDi(kanan, batas)) return kanan;
+  const kiri = geserSamping(semua, -1, batas);
+  return muatDi(kiri, batas) ? kiri : kanan;
+}
 import type { AlatDesain } from './alat';
 
 let papan: Benda[] = [];
@@ -11,7 +30,7 @@ const diIsian = (e: KeyboardEvent) => (e.target as HTMLElement | null)?.closest(
 export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement | null>) {
   const aRef = useRef(a);
   useEffect(() => { aRef.current = a; });
-  const ulang = useRef<{ asal: string[]; salinan: string[] } | null>(null);
+  usePantauTransformasi(a.K.benda);
 
   useEffect(() => {
     const tekan = (e: KeyboardEvent) => {
@@ -23,8 +42,8 @@ export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement
       const ids = terpilih ? [terpilih.id, ...pilihLain] : [];
       const dipilih = benda.filter(b => ids.includes(b.id));
       const pilihBaru = (bs: Benda[]) => setPilihan(bs[0]?.id ?? null, bs.slice(1).map(b => b.id));
-      const salinBenda = (asal: Benda[], ubah: (b: Benda) => Benda) => {
-        const baru = asal.map(b => ({ ...ubah(b), id: idBaru(), terkunci: undefined }));
+      const salinBenda = (asal: Benda[], ubah: (b: Benda, i: number) => Benda) => {
+        const baru = asal.map((b, i) => ({ ...ubah(b, i), id: idBaru(), terkunci: undefined }));
         asal.forEach((b, i) => aksi.salinGambar(b.id, baru[i].id));
         return baru;
       };
@@ -60,26 +79,27 @@ export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement
         e.preventDefault();
         const geser = e.shiftKey ? 0 : 0.5;
         const baru = salinBenda(papan, b => ({ ...b, x: Math.min(batas.x, b.x + geser), z: Math.min(batas.z, b.z + geser) }));
+        catatSalinan(papan, baru, null);
         setBenda(bs => [...bs, ...baru]); pilihBaru(baru);
         return;
       }
       if (k === 'd') {
         if (hanyaLihat || !dipilih.length) return;
         e.preventDefault();
-        const u = ulang.current;
-        let langkah: Langkah | null = null;
-        if (u && u.salinan.length === ids.length && u.salinan.every(id => ids.includes(id))) {
-          const a0 = benda.find(b => b.id === u.asal[0]), s0 = benda.find(b => b.id === u.salinan[0]);
-          if (a0 && s0) langkah = selisihLangkah(a0, s0);
+        const t = transformasiTerakhir();
+        if (t && !t.salin) {
+          const bisa = new Set(dipilih.filter(b => !b.terkunci).map(b => b.id));
+          if (!bisa.size) { setPesan('Benda terkunci - buka kunci dulu untuk mengulang transformasi.'); return; }
+          setBenda(bs => bs.map(b => (bisa.has(b.id) ? terapkanTransformasi(b, t, batas) : b)));
+          setPesan(`Ctrl+D mengulang: ${labelTransformasi(t)}.`);
+          return;
         }
-        const bergerak = !!langkah && (Math.abs(langkah.dx) + Math.abs(langkah.dz) + Math.abs(langkah.dElev) > 0.0005 || langkah.dRot !== 0);
-        const urut = u && bergerak ? u.salinan.map(id => dipilih.find(b => b.id === id)!).filter(Boolean) : dipilih;
-        const baru = bergerak
-          ? salinBenda(urut, b => terapkanLangkah(b, langkah!, batas))
-          : salinBenda(urut, b => ({ ...b, x: Math.min(batas.x, Math.round((b.x + 0.6) * 1000) / 1000) }));
-        ulang.current = { asal: urut.map(b => b.id), salinan: baru.map(b => b.id) };
+        const samping = t ? [] : keSamping(dipilih, batas);
+        const baru = salinBenda(dipilih, (b, i) => (t ? terapkanTransformasi(b, t, batas) : samping[i]));
+        catatSalinan(dipilih, baru, t ?? deteksiTransformasi(dipilih.map((b, i) => [b, { ...baru[i], id: b.id }] as const)));
         setBenda(bs => [...bs, ...baru]); pilihBaru(baru);
-        if (bergerak) setPesan('Ctrl+D mengulang geser / putar terakhir - tekan lagi untuk salinan berikutnya.');
+        setPesan(t ? `Ctrl+D mengulang: ${labelTransformasi(t)}.`
+          : 'Salinan di samping. Geser / putar / skala salinannya, lalu Ctrl+D mengulang jarak, sudut & skala yang sama (seperti Illustrator).');
       }
     };
     window.addEventListener('keydown', tekan);

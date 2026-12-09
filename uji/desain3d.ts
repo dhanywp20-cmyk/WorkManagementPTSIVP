@@ -222,7 +222,7 @@ console.log('\n10. Semua bisa custom: videowall, layar, IFP, rack, pintu, warna'
   cek('videowall custom: resolusi & inci dari isian', sp.resX === 3840 && sp.inci === Math.round(Math.hypot(1, 0.5) / 0.0254), `${sp.inci}`);
   cek('videowall katalog tetap memakai datasheet Philips', dekat(spekVideowall({ vw: '55BDL2105X' }).w, 1.2135) && spekVideowall({}).resX === 1920);
   const r169 = ukuranLayar(100, '16:9'), r1610 = ukuranLayar(100, '16:10'), r219 = ukuranLayar(100, '21:9');
-  cek('rasio 16:10 & 21:9 benar', dekat(r1610.w / r1610.h, 1.6, 0.001) && dekat(r219.w / r219.h, 21 / 9, 0.001) && dekat(r169.w / r169.h, 16 / 9, 0.001));
+  cek('rasio 16:10 & 21:9 (= 64:27 seperti panel proyektor & kalkulator TDC) benar', dekat(r1610.w / r1610.h, 1.6, 0.001) && dekat(r219.w / r219.h, 64 / 27, 0.001) && dekat(r169.w / r169.h, 16 / 9, 0.001));
   cek('rasio rusak jatuh ke 16:9', dekat(ukuranLayar(100, 'abc').w, r169.w));
   const i98 = ukuranIFP(98);
   cek('IFP 98" custom diperkirakan dari diagonal (+bezel)', i98.w > 2.2 && i98.w < 2.25 && dekat(i98.h / (i98.w), (1.2448 + 0.06) / (2.1690 + 0.06), 0.02), `${i98.w} x ${i98.h}`);

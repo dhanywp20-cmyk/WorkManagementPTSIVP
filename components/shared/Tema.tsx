@@ -10,13 +10,13 @@ const LEBAR_HP = '(max-width: 767px)';
 
 export const WARNA_BILAH = { matte: '#0f2559', glass: '#0b1430' } as const;
 
-/* Mode Dark (nilai tersimpan tetap 'glass' supaya pilihan lama pengguna terbawa) = tema-dark.css. Hanya di
-   portal setelah masuk: layar masuk, kelas/kuis online,
-   dan halaman bagikan tetap terang. Sesi portal tersimpan di sessionStorage 'ivp_user' (lib/auth/sesi.ts). */
 const KUNCI_SESI = 'ivp_user';
 const POLA_JALUR_TERANG = '^/(kelas|checklist|project-progress/share)';
 
-export const SKRIP_TEMA_AWAL = `try{var d=document.documentElement,h=matchMedia('${LEBAR_HP}').matches,l=localStorage,g=l.getItem('${KUNCI_GAYA}');if(h?g!=='glass':(g||l.getItem('${KUNCI_GAYA_BAWAAN}'))==='matte')d.classList.add('${KELAS_MATTE}');else if(sessionStorage.getItem('${KUNCI_SESI}')&&!new RegExp('${POLA_JALUR_TERANG}').test(location.pathname)){d.classList.add('${KELAS}');d.style.colorScheme='dark'}}catch(e){}`;
+export const SKRIP_TEMA_AWAL = `try{var d=document.documentElement,h=matchMedia('${LEBAR_HP}').matches,l=localStorage,g=l.getItem('${KUNCI_GAYA}');`
+  + `if(h?g!=='glass':(g||l.getItem('${KUNCI_GAYA_BAWAAN}'))==='matte')d.classList.add('${KELAS_MATTE}');`
+  + `else if(sessionStorage.getItem('${KUNCI_SESI}')&&!new RegExp('${POLA_JALUR_TERANG}').test(location.pathname))`
+  + `{d.classList.add('${KELAS}');d.style.colorScheme='dark'}}catch(e){}`;
 
 const sedangGelap = () => typeof document !== 'undefined' && document.documentElement.classList.contains(KELAS);
 const sedangMatte = () => typeof document !== 'undefined' && document.documentElement.classList.contains(KELAS_MATTE);
@@ -60,7 +60,6 @@ function selaraskan() {
   else { setelBilah(matte); selaraskanGelap(matte); }
 }
 
-/** Dipanggil saat sesi dibuat/dihapus supaya mode Dark ikut menyala/padam. */
 export const EVENT_SESI = 'wm-sesi';
 
 export function kembaliTerang() {

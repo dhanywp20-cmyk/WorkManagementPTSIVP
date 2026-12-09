@@ -1,11 +1,12 @@
 'use client';
 import { useState } from 'react';
 import { Angka, Pilih, Catatan, f } from '../../../bersama/ui';
-import { type Benda, DISPLAY, kedalamanBidang, type KontenLayar, PERMUKAAN_LAYAR, type PermukaanLayar, permukaanLayarDari, ubahLebarBidang, warnaSah } from '../../inti';
+import { type Benda, DISPLAY, kedalamanBidang, pasangBadan, type KontenLayar, PERMUKAAN_LAYAR, type PermukaanLayar, permukaanLayarDari, ubahLebarBidang, warnaSah } from '../../inti';
 import { Ikon } from '@/components/shared/Ikon';
 import type { KonteksAtur } from './konteks';
 import { Bagian } from './TabAtur';
 import { PosisiProyektor } from './PosisiProyektor';
+import { BadanProyektor } from './BadanProyektor';
 
 const WARNA_AWAL: Partial<Record<Benda['jenis'], string>> = {
   videowall: '#0a0a0a', led: '#1f2937', layar: '#111827', ifp: '#1f2937', tv: '#111111', meja: '#6c452b', kursi: '#30353d',
@@ -21,8 +22,9 @@ const BAGIAN_WARNA: Partial<Record<Benda['jenis'], string>> = {
 export function BagianUmum({ c }: { c: KonteksAtur }) {
   const { UKURAN_DARI_PILIHAN, b, batas, bawaan, bedaBawaan, bundar, formProduk, label, mm, onGambar, onSimpanProduk, plafon, set, setFormProduk, setUkuran } = c;
   const bidangLengkung = b.jenis === 'bidang' && (b.bentukBidang ?? 'datar') !== 'datar';
-  const setLebarTinggi = (x: Partial<Benda>) => (b.jenis === 'led' || b.jenis === 'bidang' ? setUkuran(b.jenis === 'bidang' && x.w !== undefined ? ubahLebarBidang(b, x.w) : x) : set(x));
   const proyektor = b.jenis === 'proyektor';
+  const setBadan = (x: Partial<Benda>) => (proyektor ? c.onUbah(pasangBadan(b, { ...x, sumberBadan: 'isi manual (specsheet)' }, plafon)) : set(x));
+  const setLebarTinggi = (x: Partial<Benda>) => (b.jenis === 'led' || b.jenis === 'bidang' ? setUkuran(b.jenis === 'bidang' && x.w !== undefined ? ubahLebarBidang(b, x.w) : x) : setBadan(x));
   const [tahanPlafon, setTahanPlafon] = useState<{ id: string; teks: string } | null>(null);
   const ubahElev = (v: number) => {
     if (v < 0) return;
@@ -60,7 +62,7 @@ export function BagianUmum({ c }: { c: KonteksAtur }) {
           <Angka label="Tinggi (mm)" nilai={mm(b.h)} step={1} onUbah={v => v >= 2 && v <= 15000 && setLebarTinggi({ h: v / 1000 })} />
           {!bundar && (
             <Angka label={b.jenis === 'meja' ? 'Panjang (mm)' : bidangLengkung ? 'Kedalaman (mm)' : 'Tebal (mm)'} nilai={mm(b.d)} step={1}
-              onUbah={v => v >= 2 && v <= 30000 && (bidangLengkung ? setUkuran(kedalamanBidang(b, v / 1000)) : set({ d: v / 1000 }))} />
+              onUbah={v => v >= 2 && v <= 30000 && (bidangLengkung ? setUkuran(kedalamanBidang(b, v / 1000)) : setBadan({ d: v / 1000 }))} />
           )}
         </div>
         {bawaan && bedaBawaan && (
@@ -76,6 +78,7 @@ export function BagianUmum({ c }: { c: KonteksAtur }) {
         </Catatan>
       </div>
       )}
+      {proyektor && <BadanProyektor c={c} />}
       </Bagian>
 
       <Bagian tab="posisi">

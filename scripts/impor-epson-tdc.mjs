@@ -93,6 +93,17 @@ const daftarOpsi = new Map(oll.map(x => [x.code, x.lenses]));
 const specOpsi = new Map(ols.map(x => [x.id, x]));
 const specTetap = new Map(pls.map(x => [x.code, x]));
 
+function dimensiBadan(p) {
+  const urai = (t) => (String(t ?? '').match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const n = urai(p.dimension), m = urai(p.maxDimension);
+  if (n.length < 3 || n.some(v => !(v > 20 && v < 3000))) return {};
+  const tukar = n[1] > n[2] && n[0] !== n[2];
+  const dm = tukar ? [n[0], n[2], n[1]] : n.slice(0, 3);
+  const dMaks = m.length >= 3 ? (tukar ? m[1] : m[2]) : 0;
+  const pr = dMaks - dm[2];
+  return { dm: dm.map(v => bulat(v, 1)), ...(pr > 0 && pr < 400 ? { pr: bulat(pr, 1) } : {}) };
+}
+
 const hasil = [], terlihat = new Set();
 for (const p of ps) {
   if (terlihat.has(p.name)) continue;
@@ -141,7 +152,7 @@ for (const p of ps) {
   const kontras = angka(String(p.contrast ?? '').split(':')[0]);
   hasil.push({
     n: p.name, kat: GRUP[p.category] ?? 1, a: native, r: res, lm: angka(p.whiteNormal),
-    ...(kontras > 1 ? { c: kontras } : {}), as: [...new Set(lensa.flatMap(l => Object.keys(l.ar)))], l: lensa,
+    ...(kontras > 1 ? { c: kontras } : {}), as: [...new Set(lensa.flatMap(l => Object.keys(l.ar)))], l: lensa, ...dimensiBadan(p),
   });
 }
 hasil.sort((x, y) => x.n.localeCompare(y.n));

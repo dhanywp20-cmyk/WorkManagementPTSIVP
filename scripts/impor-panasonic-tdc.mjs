@@ -69,6 +69,18 @@ const angka = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; }
 const bulat = (v, d = 6) => Math.round(v * 10 ** d) / 10 ** d;
 const nilaiB = (v, tanda) => (tanda === 'minus' ? -angka(v) : angka(v));
 
+function dimensiBadan(teks) {
+  const n = (String(teks ?? '').replace(/[([].*$/s, '').match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map(x => Number(x.replace(/,/g, '')));
+  return n.length >= 3 && n.slice(0, 3).every(v => v > 20 && v < 3000) ? { dm: n.slice(0, 3).map(v => bulat(v, 1)) } : {};
+}
+function tonjolLensa(l, tk) {
+  const a = angka(String(l.Protrudes ?? '').replace(/[^\d.]/g, ''));
+  if (a > 0 && a < 1000) return a;
+  const m = String(tk.LensProtrudes ?? '').split('<br>').find(x => x.includes(l.LensName));
+  const b = angka((m ?? '').match(/^\s*([\d.]+)\s*mm/)?.[1]);
+  return b > 0 && b < 1000 ? b : 0;
+}
+
 const hasil = [];
 for (const m of model) {
   const nama = idKeNama.get(m.id);
@@ -104,12 +116,13 @@ for (const m of model) {
     lensa.push({
       n: l.LensName, z: tetap ? 0 : 1, ar, pg, off: bulat(angka(l.LensShiftOffsetV), 4),
       ...(khusus ? { k: 1 } : {}), d: [dMin, dMaks], ket: String(l.ThrowRatio ?? '').replace(/<br>/g, ' · ').slice(0, 200),
+      ...(tonjolLensa(l, tk) ? { pr: bulat(tonjolLensa(l, tk), 1) } : {}),
     });
   }
   if (!lensa.length) continue;
   hasil.push({
     n: nama, kat: kategori.get(nama) ?? 0, a: native, r: resolusiDari(asp[0].AspectRatioName), lm: lmBiasa || 0,
-    ...(lmPusat ? { lmc: lmPusat } : {}), ...(kontras > 1 ? { c: kontras } : {}), as: aspek, l: lensa,
+    ...(lmPusat ? { lmc: lmPusat } : {}), ...(kontras > 1 ? { c: kontras } : {}), as: aspek, l: lensa, ...dimensiBadan(tk.Dimensions),
   });
 }
 hasil.sort((x, y) => (x.kat === 7) - (y.kat === 7) || x.n.localeCompare(y.n));

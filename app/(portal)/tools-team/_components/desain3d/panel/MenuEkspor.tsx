@@ -4,17 +4,19 @@ import { useState } from 'react';
 import {
   Box, Camera, ClipboardCheck, ClipboardCopy, Download, DraftingCompass, FileImage, FileSpreadsheet, Grid2x2, ListChecks, Map as Denah, PanelLeft, Printer, RectangleHorizontal,
 } from 'lucide-react';
-import { GarisMenu, ItemMenu, JudulMenu, Menu, Sakelar } from '../../bersama/MenuBilah';
+import { GarisMenu, ItemMenu, JudulMenu, Menu } from '../../bersama/MenuBilah';
 import { ModalChecklistBom } from './ModalChecklistBom';
 import { kirimKeAlat } from '../../bersama/antarAlat';
 import type { AlatDesain } from './alat';
+import { ModalIsiCetak } from './ModalIsiCetak';
 
 type Item = [React.ElementType, string, string, () => unknown];
 
 export function MenuEkspor({ a }: { a: AlatDesain }) {
   const { namaDesain, setPesan } = a.K;
-  const { bomSekarang, denahCetak, setDenahCetak, kabelCetak, setKabelCetak, rakCetak, setRakCetak, cetak, draftChecklist, jalankanPng, menuPng, pngLembar, ringkasan, setMenuPng, sibukPng, unduhBomExcel, unduhDxf, unduhEmpatTampak, unduhFoto } = a.ekspor;
-  const [checklistBuka, setChecklistBuka] = useState(false);
+  const { isiFoto, setIsiFoto, isiBagian, setIsiBagian, bomSekarang, cetak, draftChecklist, jalankanPng, menuPng, pngLembar, ringkasan, setMenuPng, sibukPng, unduhBomExcel, unduhDxf, unduhEmpatTampak, unduhFoto } = a.ekspor;
+  const [checklistBuka, setChecklistBuka] = useState(false), [aturCetak, setAturCetak] = useState(false);
+  const bukaAturCetak = () => { setMenuPng(false); setAturCetak(true); };
   const salin = async () => {
     try { await navigator.clipboard.writeText(ringkasan()); setPesan('Ringkasan desain tersalin - tempel di WA / penawaran.'); }
     catch { setPesan('Gagal menyalin - izinkan akses clipboard di peramban.'); }
@@ -28,16 +30,16 @@ export function MenuEkspor({ a }: { a: AlatDesain }) {
     if (!n) setPesan('BOM masih kosong - tambahkan perangkat ke ruang dulu.');
   };
   const kelompok: { judul: string; ket?: string; item: Item[] }[] = [
-    { judul: 'Gambar PNG', ket: 'Label yang sedang tampil ikut tergambar. Resolusi 2× layar.', item: [
+    { judul: 'Gambar PNG', ket: 'Isi foto (label, ukuran, sinar) ikut pilihan di "Cetak lembar A4…". Resolusi 2× layar.', item: [
       [Camera, 'Tampilan sekarang', 'Sudut kamera saat ini', () => unduhFoto('sekarang', 'tampilan')],
       [Denah, 'Denah dari atas', 'Tata letak & ukuran', () => unduhFoto('atas', 'denah')],
       [RectangleHorizontal, 'Tampak depan', 'Menghadap dinding depan', () => unduhFoto('depan', 'tampak depan')],
       [PanelLeft, 'Tampak samping', 'Dari sisi kanan ruang', () => unduhFoto('kiri', 'tampak samping')],
       [Grid2x2, '4 tampak dalam 1 gambar', 'Perspektif, denah, depan, samping', unduhEmpatTampak],
-      [FileImage, 'Lembar lengkap', 'Sama dengan Cetak, sebagai gambar', () => jalankanPng(pngLembar)],
+      [FileImage, 'Lembar cetak sebagai gambar', 'Isi sama dengan Cetak', () => jalankanPng(pngLembar)],
     ] },
     { judul: 'Dokumen', item: [
-      [Printer, 'Cetak lembar A4', 'Gambar, daftar perangkat, catatan', cetak],
+      [Printer, 'Cetak lembar A4…', 'Pilih isi: Ringkas untuk klien atau Lengkap untuk tim teknis', bukaAturCetak],
       [DraftingCompass, 'Denah CAD (.dxf)', 'AutoCAD · ukuran mm, per lapis', unduhDxf],
       [FileSpreadsheet, 'BOM Excel (.xlsx)', 'Perangkat, aksesori, isi rack, kabel', unduhBomExcel],
       [ListChecks, 'Jadikan checklist proyek', 'Checklist instalasi di Project Progress', () => setChecklistBuka(true)],
@@ -59,13 +61,9 @@ export function MenuEkspor({ a }: { a: AlatDesain }) {
             {k.item.map(([Ikon, l, ket, aksi]) => <ItemMenu key={l} ikon={Ikon} label={l} judul={ket} onClick={() => void aksi()} />)}
           </div>
         ))}
-        <GarisMenu />
-        <div className="px-2.5 py-1.5 space-y-1">
-          <Sakelar label="Denah 2D di Cetak" nilai={denahCetak} onUbah={setDenahCetak} judul="Sertakan denah 2D berskala di Cetak & Lembar lengkap" />
-          <Sakelar label="Jadwal kabel di Cetak" nilai={kabelCetak} onUbah={setKabelCetak} judul="Sertakan tabel jadwal kabel (dari, ke, panjang, jalur) di Cetak & Lembar lengkap" />
-          <Sakelar label="Rack elevation di Cetak" nilai={rakCetak} onUbah={setRakCetak} judul="Sertakan gambar isi rack per U di Cetak & Lembar lengkap" />
-        </div>
       </Menu>
+      {aturCetak && <ModalIsiCetak isiBagian={isiBagian} setIsiBagian={setIsiBagian} isiFoto={isiFoto} setIsiFoto={setIsiFoto} onTutup={() => setAturCetak(false)}
+        onCetak={() => { setAturCetak(false); cetak(); }} onPng={() => { setAturCetak(false); void jalankanPng(pngLembar); }} />}
       {checklistBuka && <ModalChecklistBom judulAwal={namaDesain || 'Ruang AV'} buatDraft={draftChecklist} onTutup={() => setChecklistBuka(false)} />}
     </>
   );

@@ -61,7 +61,7 @@ const sinar = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/s
 const udara = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/sinarUdara.ts', 'utf8');
 cek('cahaya di udara putih lembut (bukan kipas kaca berwarna): additive, memudar dari lensa ke layar, tepi frustum melembut',
   /blending: THREE\.AdditiveBlending, toneMapped: false/.test(udara) && /vWarna\.a \* hadap \* hadap/.test(udara) && /nyata \? bahanSinarUdara\(THREE\)/.test(sinar)
-  && /CAHAYA_UDARA = \{ lensa: 0\.12, layar: 0\.01/.test(udara));
+  && /volumeSinar\(\[ujung\.x, ujung\.y, ujung\.z\]/.test(sinar));
 cek('tanpa garis rusuk berwarna di mode sinar nyata', !/pojokG/.test(sinar));
 cek('mode penanda (sinar nyata mati) tetap kerucut berwarna per proyektor', /0\.45 \* redam, warna\.r, warna\.g, warna\.b, 0\.08 \* redam/.test(sinar));
 
