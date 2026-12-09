@@ -99,6 +99,25 @@ export function daftarSn(sn: string | undefined): string[] {
   return hasil;
 }
 
+export type SnGanda = { sn: string; lain: string[] }[];
+
+export function snGanda(items: ItemBarang[]): Map<string, SnGanda> {
+  const pemilik = new Map<string, { sn: string; d: ItemBarang[] }>();
+  for (const it of items) {
+    if (it.grup) continue;
+    for (const sn of daftarSn(it.sn)) {
+      const k = sn.toUpperCase(), x = pemilik.get(k);
+      if (!x) pemilik.set(k, { sn, d: [it] }); else if (!x.d.includes(it)) x.d.push(it);
+    }
+  }
+  const hasil = new Map<string, SnGanda>();
+  for (const { sn, d } of pemilik.values()) {
+    if (d.length < 2) continue;
+    for (const it of d) hasil.set(it.id, [...(hasil.get(it.id) ?? []), { sn, lain: d.filter(o => o !== it).map(o => o.nama.trim() || 'tanpa nama') }]);
+  }
+  return hasil;
+}
+
 export function ringkas(items: ItemBarang[]) {
   let total = 0, ok = 0, tidak = 0, kurang = 0;
   for (const it of items) {

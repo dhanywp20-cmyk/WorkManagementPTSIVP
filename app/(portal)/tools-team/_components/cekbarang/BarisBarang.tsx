@@ -1,7 +1,7 @@
 'use client';
 import { memo, useState } from 'react';
 import { Camera, Check, ChevronDown, Trash2, X } from 'lucide-react';
-import { daftarSn, type ItemBarang, selisihTerima, type StatusCek } from '@/lib/checklist/barang';
+import { daftarSn, type ItemBarang, selisihTerima, type SnGanda, type StatusCek } from '@/lib/checklist/barang';
 import { DetailTerima } from './DetailTerima';
 
 const kelasIsian = 'min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-base sm:text-[13px] text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-200 focus:border-blue-400';
@@ -15,8 +15,8 @@ function Lencana({ teks, nada }: { teks: string; nada: 'baik' | 'buruk' | 'awas'
   return <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-px text-[11px] font-semibold tabular-nums ring-1 ring-inset ${warna}`}>{teks}</span>;
 }
 
-export const BarisBarang = memo(function BarisBarang({ it, no, ubah, foto = TANPA_FOTO, onUbah, onHapus, onFoto, onHapusFoto }: {
-  it: ItemBarang; no: number; ubah: boolean; foto?: string[];
+export const BarisBarang = memo(function BarisBarang({ it, no, ubah, foto = TANPA_FOTO, ganda, onUbah, onHapus, onFoto, onHapusFoto }: {
+  it: ItemBarang; no: number; ubah: boolean; foto?: string[]; ganda?: SnGanda;
   onUbah: (id: string, p: Partial<ItemBarang>) => void; onHapus: (id: string) => void;
   onFoto: (id: string, f: File[]) => void; onHapusFoto: (id: string, i: number) => void;
 }) {
@@ -69,6 +69,7 @@ export const BarisBarang = memo(function BarisBarang({ it, no, ubah, foto = TANP
                 ? <Lencana teks={`Terima ${selisih.diterima} / ${selisih.dipesan}`} nada={selisih.kurang > 0 ? 'buruk' : selisih.kurang < 0 ? 'awas' : 'baik'} />
                 : it.diterima?.trim() && <Lencana teks={`Terima ${it.diterima.trim()}`} nada="netral" />}
               {jumlahSn > 0 && <Lencana teks={`SN ${jumlahSn}`} nada="netral" />}
+              {!!ganda?.length && <Lencana teks={`${ganda.length} SN ganda`} nada="buruk" />}
               {foto.length > 0 && <Lencana teks={`${foto.length} foto`} nada="netral" />}
             </>
           ) : <span className="inline-flex items-center gap-1"><Camera size={13} /> Qty terima · SN · foto</span>}
@@ -89,7 +90,7 @@ export const BarisBarang = memo(function BarisBarang({ it, no, ubah, foto = TANP
       <input value={it.ket} onChange={e => onUbah(it.id, { ket: e.target.value })} aria-label={`Keterangan ${it.nama}`}
         placeholder={it.status === 'tidak' ? 'Kenapa? (kurang 1, rusak, ...)' : 'Keterangan'}
         className={`${kelasIsian} col-start-2 col-span-2 sm:col-start-auto sm:col-span-1 w-full ${it.status === 'tidak' && !it.ket ? 'border-rose-200' : ''}`} />
-      {detail && <DetailTerima it={it} foto={foto} onUbah={onUbah} onFoto={onFoto} onHapusFoto={onHapusFoto} />}
+      {detail && <DetailTerima it={it} foto={foto} ganda={ganda} onUbah={onUbah} onFoto={onFoto} onHapusFoto={onHapusFoto} />}
     </li>
   );
 });

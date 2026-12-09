@@ -4,7 +4,7 @@ import { CheckCheck, FileDown, FileSpreadsheet, Pencil, Plus, RotateCcw, Search,
 import { getSession } from '@/lib/auth/sesi';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
 import {
-  bacaDraf, dokBaru, type DokChecklist, type ItemBarang, itemBaru, MAKS_ITEM, MAKS_PENANDA, type Penanda, ringkas, selisihTerima,
+  bacaDraf, dokBaru, type DokChecklist, type ItemBarang, itemBaru, MAKS_ITEM, MAKS_PENANDA, type Penanda, ringkas, selisihTerima, snGanda,
 } from '@/lib/checklist/barang';
 import { Catatan, Kartu, kelasInput, Nilai, Segmen } from './bersama/ui';
 import { BarisBarang, GRID_CEK } from './cekbarang/BarisBarang';
@@ -85,6 +85,7 @@ export function ChecklistBarang() {
     setUbah(false); setCari(''); setSaring('semua'); setPesan(null);
   });
   const r = useMemo(() => ringkas(d.items), [d.items]);
+  const ganda = useMemo(() => snGanda(d.items), [d.items]);
   const nomor = useMemo(() => {
     const m = new Map<string, number>();
     let n = 0;
@@ -261,7 +262,7 @@ export function ChecklistBarang() {
               {tampil.length ? (
                 <ul className="divide-y divide-slate-100">
                   {tampil.map(it => (
-                    <BarisBarang key={it.id} it={it} no={nomor.get(it.id) ?? 0} ubah={ubah} foto={foto.foto[it.id]}
+                    <BarisBarang key={it.id} it={it} no={nomor.get(it.id) ?? 0} ubah={ubah} foto={foto.foto[it.id]} ganda={ganda.get(it.id)}
                       onUbah={ubahItem} onHapus={hapusItem} onFoto={foto.tambah} onHapusFoto={foto.hapus} />
                   ))}
                 </ul>
