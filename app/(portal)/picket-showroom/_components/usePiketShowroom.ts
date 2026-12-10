@@ -1,7 +1,7 @@
 'use client';
 
 import { denganNilai, useDaftarPilihan, produkSpesifik } from '@/lib/daftar-pilihan';
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { getSession } from '@/lib/auth/sesi';
@@ -51,60 +51,93 @@ export function usePiketShowroom() {
   const beritahu=(type:'success'|'error',msg:string)=>{ setToast({type,msg}); setTimeout(()=>setToast(null),3200); };
   const wk=toKey(weekStart);
 
+  const [profilSiap,setProfilSiap]=useState(false);
   useEffect(()=>{
-    const u=getSession<{username?:string}>(); if(!u) return;
+    const u=getSession<{username?:string}>();
+    if(!u){ setProfilSiap(true); return; }
     setCurrentUser(u as unknown as UserRow);
-    if(!u.username) return;
+    if(!u.username){ setProfilSiap(true); return; }
     supabase.from('users').select('piket_akses,piket_ubah,access_level,role,team_type').eq('username',u.username).single()
       .then(({data}:{data:{piket_akses:string|null;piket_ubah:boolean|null;access_level:string|null;role:string|null;team_type:string|null}|null})=>{
         if(data) setCurrentUser((prev: any) =>prev?{...prev,...data}:prev);
-      });
+        setProfilSiap(true);
+      }, ()=>setProfilSiap(true));
   },[]);
   const isAdmin=hasFullAccess(currentUser);
   const bolehIsi=bisaIsiKegiatan(currentUser);
 
-  const fetchData=useCallback(async()=>{
-    setLoading(true);
-    setFetchError(null);
-    const wk2=toKey(addDays(weekStart,7));
-    try {
-      let kgQ = supabase.from('piket_tamu_detail').select('*').order('created_at');
-      if (!bisaLihatSemuaTamu(currentUser)) {
-        const lingkup = await hitungLingkupProject(currentUser as never);
-        const batas = filterLingkup(lingkup, 'nama_sales', 'sales_division', { sertakanTanpaPemilik: true });
-        if (batas) kgQ = kgQ.or(batas);
-      }
+  const penggunaRef=useRef<any>(null);
+  penggunaRef.current=currentUser;
+  const kunciPengguna=profilSiap?JSON.stringify([currentUser?.id,currentUser?.username,currentUser?.role,currentUser?.access_level,currentUser?.team_type,currentUser?.piket_akses,currentUser?.sales_division,currentUser?.is_internal_sales]):'';
+  const mingguRef=useRef(weekStart);
+  mingguRef.current=weekStart;
 
-      const[wRes,aRes,uRes,kgRes,plRes]=await Promise.all([
-        supabase.from('piket_schedules').select('*').in('week_start',[wk,wk2]).order('day_date'),
-        supabase.from('piket_schedules').select('id,day_date,week_start,day_of_week,pic,pic_ivp_name,pic_ump_name,pic_mvi_name,pic_ivp_id,pic_ump_id,pic_mvi_id'),
-        supabase.from('users').select('id,full_name,username,team_type,role').in('team_type',namaKelompokPTS()).order('full_name'),
-        kgQ,
-        supabase.from('piket_produk_lain').select('kegiatan_id,nama,watt'),
-      ]);
-      const firstErr = wRes.error || aRes.error || uRes.error || kgRes.error;
-      if (firstErr) { setFetchError(firstErr.message); setLoading(false); return; }
-      if(wRes.data)setRows(wRes.data as PiketRow[]);
-      if(aRes.data)setAllRows(aRes.data as PiketRow[]);
-      if(uRes.data)setPtUsers(uRes.data.filter((u)=>u.role!=='admin'&&u.role!=='superadmin') as UserRow[]);
-      if(kgRes.data){
-        const plByKg:Record<string,{nama:string;watt:number}[]>={};
-        (plRes.data||[]).forEach((pl)=>{if(!pl.kegiatan_id)return;(plByKg[pl.kegiatan_id]=plByKg[pl.kegiatan_id]||[]).push({nama:pl.nama||'',watt:pl.watt||0});});
-        setKegiatanList((kgRes.data as KegiatanEntry[]).map(k=>({...k,produk_lain:plByKg[k.id||'']||[]})));
-      }
-      const hRes = await supabase.from('picket_holidays').select('date');
-      if (hRes.data) setHolidays(hRes.data.map((h) => h.date));
-    } catch (err) {
-      setFetchError(pesanGalat(err) ?? 'Gagal memuat data');
+  const muatMinggu=useCallback(async()=>{
+    const ws=mingguRef.current;
+    const r=await supabase.from('piket_schedules').select('*').in('week_start',[toKey(ws),toKey(addDays(ws,7))]).order('day_date');
+    if(r.error) throw r.error;
+    if(toKey(mingguRef.current)===toKey(ws)) setRows((r.data||[]) as PiketRow[]);
+  },[]);
+
+  const muatRiwayat=useCallback(async()=>{
+    const[aRes,hRes]=await Promise.all([
+      supabase.from('piket_schedules').select('id,day_date,week_start,day_of_week,pic,pic_ivp_name,pic_ump_name,pic_mvi_name,pic_ivp_id,pic_ump_id,pic_mvi_id'),
+      supabase.from('picket_holidays').select('date'),
+    ]);
+    if(aRes.error) throw aRes.error;
+    setAllRows((aRes.data||[]) as PiketRow[]);
+    if(hRes.data) setHolidays(hRes.data.map((h)=>h.date));
+  },[]);
+
+  const muatTamu=useCallback(async()=>{
+    const u=penggunaRef.current;
+    let kgQ = supabase.from('piket_tamu_detail').select('*').order('created_at');
+    if (!bisaLihatSemuaTamu(u)) {
+      const lingkup = await hitungLingkupProject(u as never);
+      const batas = filterLingkup(lingkup, 'nama_sales', 'sales_division', { sertakanTanpaPemilik: true });
+      if (batas) kgQ = kgQ.or(batas);
     }
-    setLoading(false);
-  },[weekStart,currentUser]);
+    const[kgRes,plRes]=await Promise.all([kgQ, supabase.from('piket_produk_lain').select('kegiatan_id,nama,watt')]);
+    if(kgRes.error) throw kgRes.error;
+    const plByKg:Record<string,{nama:string;watt:number}[]>={};
+    (plRes.data||[]).forEach((pl)=>{if(!pl.kegiatan_id)return;(plByKg[pl.kegiatan_id]=plByKg[pl.kegiatan_id]||[]).push({nama:pl.nama||'',watt:pl.watt||0});});
+    setKegiatanList((kgRes.data as KegiatanEntry[]).map(k=>({...k,produk_lain:plByKg[k.id||'']||[]})));
+  },[]);
 
-  useEffect(()=>{fetchData();},[fetchData]);
+  const muatPengguna=useCallback(async()=>{
+    const uRes=await supabase.from('users').select('id,full_name,username,team_type,role').in('team_type',namaKelompokPTS()).order('full_name');
+    if(uRes.error) throw uRes.error;
+    setPtUsers((uRes.data||[]).filter((u)=>u.role!=='admin'&&u.role!=='superadmin') as UserRow[]);
+  },[]);
+
+  const jalankan=useCallback(async(tugas:(()=>Promise<void>)[],tampilMemuat:boolean)=>{
+    if(tampilMemuat) setLoading(true);
+    setFetchError(null);
+    try { await Promise.all(tugas.map(t=>t())); }
+    catch (err) { setFetchError(pesanGalat(err) ?? 'Gagal memuat data'); }
+    if(tampilMemuat) setLoading(false);
+  },[]);
+
+  const fetchData=useCallback(()=>jalankan([muatMinggu,muatRiwayat,muatTamu,muatPengguna],false),[jalankan,muatMinggu,muatRiwayat,muatTamu,muatPengguna]);
+
+  const sudahMuatRef=useRef('');
   useEffect(()=>{
-    const ch=supabase.channel('piket-rt').on('postgres_changes',{event:'*',schema:'public',table:'piket_schedules'},()=>{setTimeout(fetchData,300);}).on('postgres_changes',{event:'*',schema:'public',table:'piket_tamu_detail'},()=>{setTimeout(fetchData,300);}).subscribe();
-    return()=>{supabase.removeChannel(ch);};
-  },[fetchData]);
+    if(!kunciPengguna) return;
+    if(sudahMuatRef.current===kunciPengguna){ void jalankan([muatMinggu],false); return; }
+    sudahMuatRef.current=kunciPengguna;
+    void jalankan([muatMinggu,muatRiwayat,muatTamu,muatPengguna],true);
+  },[kunciPengguna,weekStart,jalankan,muatMinggu,muatRiwayat,muatTamu,muatPengguna]);
+
+  useEffect(()=>{
+    if(!kunciPengguna) return;
+    const tunda:Record<string,ReturnType<typeof setTimeout>|undefined>={};
+    const nanti=(k:string,tugas:(()=>Promise<void>)[])=>{ clearTimeout(tunda[k]); tunda[k]=setTimeout(()=>{ void jalankan(tugas,false); },600); };
+    const ch=supabase.channel('piket-rt')
+      .on('postgres_changes',{event:'*',schema:'public',table:'piket_schedules'},()=>nanti('jadwal',[muatMinggu,muatRiwayat]))
+      .on('postgres_changes',{event:'*',schema:'public',table:'piket_tamu_detail'},()=>nanti('tamu',[muatTamu]))
+      .subscribe();
+    return()=>{ Object.values(tunda).forEach(t=>clearTimeout(t)); supabase.removeChannel(ch); };
+  },[kunciPengguna,jalankan,muatMinggu,muatRiwayat,muatTamu]);
 
   const currMondayKey=toKey(getMonday(new Date()));
   const isCurrWeek=wk===currMondayKey||toKey(addDays(weekStart,7))===currMondayKey;
