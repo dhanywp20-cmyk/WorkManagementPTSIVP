@@ -137,9 +137,9 @@ console.log('\n4. Tepi cahaya & Mask ke bidang');
   cek('zona blending dipotong halus: bingkai lawan + sudut datang kedua lensa (COS_MIN)',
     /cos\(A\.O\) - COS_MIN, cos\(B\.O\) - COS_MIN/.test(readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/blending.ts', 'utf8')));
   cek('Mask ke bidang: hanya cahaya di layar / bidang yang digambar', /const bolehId = \(id: string \| null\) => !diBenda\(id\) && \(!mask \|\| diBidang\(id\)\)/.test(sinar));
-  cek('semua template kecuali simulator: sinar nyata tanpa Mask (cahaya lewat tepi layar tetap jatuh ke dinding / lantai)',
-    KATEGORI_RUANG.filter(k => k.id !== 'simulator').every(k => proyektorDi(templateRuang(k.id).benda).every(p => !p.maskBidang)));
-  cek('simulator 225°: semua proyektor Mask (warping & masking software simulator)', proyektorDi(templateRuang('simulator').benda).every(p => p.maskBidang));
+  cek('semua template termasuk simulator 225° (Opsi 2, 3, 4): sinar nyata tanpa Mask - cahaya lewat tepi layar tetap jatuh ke dinding / lantai, tidak disembunyikan',
+    KATEGORI_RUANG.every(k => proyektorDi(templateRuang(k.id).benda).every(p => !p.maskBidang))
+    && [1, 2, 3].every(o => proyektorDi(templateRuang('simulator', o).benda).every(p => !p.maskBidang)));
   cek('terang cahaya per titik mengikuti jarak² & sudut datang (bukan warna rata di semua permukaan)',
     /return Math\.max\(0\.05, cosT\) \/ \(cosA \*\* 3 \* d2\);/.test(sinar) && /vertexColors: true, opacity: bg\.opasitas/.test(sinar) && /q\.map\(x => faktor\(x\.p, x\.n\)\)/.test(sinar));
   const mesin = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/useMesin.ts', 'utf8');

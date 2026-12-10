@@ -211,6 +211,10 @@ diambil per model dari `lib/data/badan-proyektor.json` (gambar dimensi & buku pe
   (13,3% terlihat pilot). P1 (layar kiri) digeser **31,7 cm ke kiri** ke arah layarnya - tinggi, jarak & titik
   bidik tetap. Semua 5 proyektor 0% bayangan, layar tertutup 100%, blending 32,4%. Rentang aman geseran 19-47 cm,
   jadi dipilih tengahnya agar tahan toleransi pasang.
+- **Cahaya nyata di simulator** (permintaan pemilik): template Opsi 2, 3 & 4 tidak lagi menyalakan "Mask ke bidang".
+  Cahaya yang lewat tepi layar bola kini tampak jatuh ke dinding & lantai, tidak dipotong di bibir layar. Mask tetap ada
+  sebagai pilihan per proyektor (simulasi masking media server). Desain tim "Simulator Pesawat 225° · Opsi 2" di server
+  diganti lewat menu Simpan sebagai / ganti jadi **v3** (badan brosur, P1 digeser, tanpa Mask); v1 & v2 tetap di riwayat.
 - Uji: `uji/desain3d-badan-resmi.ts` (30), `uji/desain3d-bayangan-proyektor.ts` (47).
 
 ## Dicatat untuk nanti (📝)

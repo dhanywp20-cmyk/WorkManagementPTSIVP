@@ -82,7 +82,7 @@ function simulatorBola(s: SimulatorBola): { nama: string; ruang: Ruang; benda: B
     return [cx + R * Math.cos(e) * Math.sin(a), mata + R * Math.sin(e), pusatZ - R * Math.cos(e) * Math.cos(a)];
   };
   const proj: Benda[] = s.susunan.map(([dx, y, dz, az, el, letak], i) =>
-    ({ ...proyektorKe(k, [cx + dx, y, pusatZ + dz], titik(az, el), s.lensa, s.lensa.trMin, `${s.model} ${i + 1} (${letak})`, s.badan), maskBidang: true }));
+    proyektorKe(k, [cx + dx, y, pusatZ + dz], titik(az, el), s.lensa, s.lensa.trMin, `${s.model} ${i + 1} (${letak})`, s.badan));
   if (s.cermin) for (let i = 1; i < proj.length; i += 2) proj[i] = cerminProyektor(proj[i - 1], proj[i], cx);
   return { nama: `Simulator pesawat 225° · ${s.opsi}`, ruang, benda: [bidang, pesawat, ...proj, bendaBaru('rak', k, { rakU: 12, tipeRak: 'tertutup', ...isiRakTemplate('mapping') })] };
 }
