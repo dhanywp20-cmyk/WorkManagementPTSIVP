@@ -3,6 +3,8 @@
 import { StarRating, ModalPortal } from '@/components/shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { ReviewForm, formatDatetime } from './shared';
+import { bukaCetak, namaBerkas, unduhLembarPNG } from '@/lib/lembar-cetak';
+import { lembarReview } from '@/lib/review/lembar-review';
 
 export interface ModalDetailReviewProps {
   bolehEditReview: (r: ReviewForm) => boolean;
@@ -199,6 +201,16 @@ export function ModalDetailReview({ bolehEditReview, detailReview, isAdmin, open
                     Hapus
                   </button>
                 )}
+                <button type="button" onClick={() => bukaCetak(lembarReview(detailReview))}
+                  title={detailReview.review_category === 'BAST' ? 'Cetak Berita Acara Serah Terima (A4) dengan kolom tanda tangan' : 'Cetak lembar review (A4)'}
+                  className="tombol-kedua px-4 py-3 rounded-kontrol font-bold text-sm flex items-center gap-1.5">
+                  <Ikon nama="🖨" ukuran="1em" className="inline-block align-[-0.12em]" />{detailReview.review_category === 'BAST' ? 'Cetak BAST' : 'Cetak'}
+                </button>
+                <button type="button" onClick={() => void unduhLembarPNG(lembarReview(detailReview), namaBerkas(detailReview.review_category === 'BAST' ? 'BAST' : 'Review Demo', detailReview.project_name))}
+                  title="Unduh lembar sebagai gambar PNG" aria-label="Unduh PNG"
+                  className="tombol-kedua px-3 py-3 rounded-kontrol font-bold text-sm">
+                  <Ikon nama="🖼" ukuran="1em" className="inline-block align-[-0.12em]" />
+                </button>
                 <button onClick={() => setDetailReview(null)}
                   className="tombol-kedua px-5 py-3 rounded-kontrol font-bold text-sm">
                   Tutup
