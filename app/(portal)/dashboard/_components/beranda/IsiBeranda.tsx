@@ -26,9 +26,6 @@ export interface OpsiBeranda {
 
 type Sorotan = { kunci: string; nilai: number; teks: string; warna: string; menu: string };
 
-/** Satu baris kisi 12 kolom. Kartu yang disembunyikan/tidak berhak dilewati, sisanya melebar proporsional
- *  (susunBaris) sehingga tidak ada kartu sempit yang kosong melompong di samping kartu lebar.
- *  --kol-md: lebar di layar sedang (2 kartu = setengah-setengah, 1 kartu = penuh). */
 function Baris({ item, kelas = '' }: { item: { kunci: string; lebar: number; ada: boolean; ikut?: boolean; render: () => React.ReactNode }[]; kelas?: string }) {
   const aktif = item.filter(x => x.ada);
   if (!aktif.length) return null;
@@ -192,7 +189,7 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
                   ))}
                 </div>
               )}
-              <div className="bb-statistik-mini mt-3">
+              <div className="bb-statistik-mini mt-auto">
                 <span><b>{kpi?.piket.weekFilled ?? 0}/{kpi?.piket.weekTotal ?? 0}</b> hari terisi minggu ini</span>
                 <span><b>{kpi?.piket.kegiatanToday ?? 0}</b> tamu hari ini</span>
               </div>

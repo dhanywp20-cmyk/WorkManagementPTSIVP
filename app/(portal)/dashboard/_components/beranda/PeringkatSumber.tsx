@@ -17,8 +17,6 @@ const DIMENSI: { kunci: KunciDimensi; label: string }[] = [
 
 const MAKS_BARIS = 8;
 
-/** Satu tiket sering memuat beberapa produk ("Philips, Wyrestorm, Cue System"): dipecah per produk supaya
- *  peringkat menunjukkan produk mana yang paling sering terlibat, bukan kombinasi teks yang unik-unik. */
 function pecahProduk(data: { product: string; count: number }[]): Baris[] {
   const peta = new Map<string, { label: string; nilai: number }>();
   for (const d of data) {

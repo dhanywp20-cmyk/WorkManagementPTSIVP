@@ -15,7 +15,6 @@ const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
 type Buka = (key: string) => void;
 type Sel = { d: number };
 
-/** Semua antrean keputusan (approval tiket + antrean modul lain), terbanyak dulu. */
 export function daftarAntrean(kpi: KPIData | null, s: SorotanModul): BarisAntrean[] {
   return [{ kunci: 'tiket', label: 'Tiket menunggu approval', jumlah: kpi?.tickets.waitingApproval ?? 0, menu: 'ticket-troubleshooting' }, ...s.antrean]
     .filter(a => a.jumlah > 0).sort((a, b) => b.jumlah - a.jumlah);

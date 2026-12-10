@@ -6,7 +6,6 @@ import { Angka, IkonPanah } from './grafik';
 
 export const MERAH = '#dc2626';
 
-/** Bayangan kartu + urutan animasi muncul. Lebar kolom diatur pembungkus `.bb-sel` (lihat Baris di IsiBeranda). */
 export const gayaSel = (d: number) => ({ boxShadow: BAYANG_UBIN, ['--d' as string]: d }) as React.CSSProperties;
 
 export function KepalaKartu({ judul, sisi, onBuka }: { judul: string; sisi?: React.ReactNode; onBuka?: () => void }) {
@@ -23,7 +22,6 @@ export function KepalaKartu({ judul, sisi, onBuka }: { judul: string; sisi?: Rea
   );
 }
 
-/** Kartu umum di baris dashboard: judul, kalimat inti (satu kalimat yang langsung menjawab), lalu isi. */
 export function Kartu({ judul, d = 0, onBuka, sisi, kalimat, kelas = '', children }: {
   judul: string; d?: number; kelas?: string; onBuka?: () => void; sisi?: React.ReactNode; kalimat?: React.ReactNode; children?: React.ReactNode;
 }) {
@@ -36,7 +34,6 @@ export function Kartu({ judul, d = 0, onBuka, sisi, kalimat, kelas = '', childre
   );
 }
 
-/** Ubin angka di baris KPI: tinggi seragam, angka besar, keterangan di bawah selalu menempel ke dasar kartu. */
 export function KartuAngka({ d, judul, nilai, satuan, kanan, warnaNilai, onBuka, children }: {
   d: number; judul: string; nilai: number; satuan?: string; kanan?: React.ReactNode; warnaNilai?: string; onBuka?: () => void; children?: React.ReactNode;
 }) {
