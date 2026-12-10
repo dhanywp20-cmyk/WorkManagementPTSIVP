@@ -128,7 +128,7 @@ function lembar1(m: MasukanVsdx, media: Media): Halaman {
         const l = lokal(t);
         return `<Row T='LineTo' IX='${j + 2}'><Cell N='X' V='${f(l.x)}'/><Cell N='Y' V='${f(l.y)}'/></Row>`;
       }).join('');
-      const label = i === 0 ? teksLabel(c, g.kode) : '';
+      const label = i === 0 ? teksLabel(c) : '';
       const lp = lokal(g.label);
       const lw = INCI(g.lebarLabel), lh = INCI(LABEL_GARIS.tinggi * g.huruf);
       const glue = (n: number, k: number) => `PAR(PNT(Sheet.${n}!Connections.X${k + 1},Sheet.${n}!Connections.Y${k + 1}))`;

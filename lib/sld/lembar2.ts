@@ -126,7 +126,7 @@ export function halamanLembar2(d: DokSLD): { halaman: Prim[][]; info: InfoLembar
     let yG = 14.06, yC = 14.06;
     if (n === 0 || sisaK.length) {
       const k = tabel(10, 18, KOLOM_KONEKSI, sisaK);
-      o.push(judulSeksi(10, 14.06, n === 0 ? 'DAFTAR KONEKSI (K = sinyal / kontrol, P = catu daya) - nomor K = label kabel di sheet 1' : `DAFTAR KONEKSI${LANJUT}`), ...k.prim);
+      o.push(judulSeksi(10, 14.06, n === 0 ? 'DAFTAR KONEKSI (K = sinyal / kontrol, P = catu daya)' : `DAFTAR KONEKSI${LANJUT}`), ...k.prim);
       sisaK = sisaK.slice(k.muat); yG = k.bawah + 8.06;
     }
     if (!sisaK.length && (n === 0 || sisaG.length)) {
