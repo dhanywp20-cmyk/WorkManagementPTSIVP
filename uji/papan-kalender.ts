@@ -1,6 +1,7 @@
 import { kelompokkanKolom, sisaHari, teksSisa, teksUmur, umurMs } from '../lib/papan';
 import { cariBentrok, menitDari, orangJadwal, selBulan, urutJam } from '../lib/jadwal/kalender';
 import { buatIcs, buatIcsBanyak } from '../lib/ics';
+import { KOLOM_TICKET } from '../app/(portal)/ticketing/_components/kolom-papan';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {
@@ -47,6 +48,9 @@ const a1 = { uid: 'x1', judul: 'Demo - A', tanggal: '2026-12-11', jam: '09:00' }
 const banyak = buatIcsBanyak([a1, a2], t);
 cek('ics banyak: satu VCALENDAR, dua VEVENT', banyak.split('BEGIN:VCALENDAR').length === 2 && banyak.split('BEGIN:VEVENT').length === 3 && banyak.endsWith('END:VCALENDAR\r\n'));
 cek('ics tunggal tetap sama dengan versi banyak berisi satu', buatIcs(a1, t) === buatIcsBanyak([a1], t));
+
+const kolTicket = kelompokkanKolom(['Overdue', 'Pending Action', 'Cancelled', 'Solved'].map(s => ({ s })), x => x.s, KOLOM_TICKET);
+cek('ticket: status Overdue punya kolom sendiri, tanpa kolom Lainnya', !kolTicket.some(k => k.k === 'lain') && kolTicket.find(k => k.k === 'Overdue')?.isi.length === 1);
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);

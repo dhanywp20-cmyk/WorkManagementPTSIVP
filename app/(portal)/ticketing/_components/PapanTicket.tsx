@@ -1,20 +1,11 @@
 'use client';
 import { useMemo } from 'react';
 import { ChipPapan, KartuPapan, PapanKanban } from '@/components/shared/PapanKanban';
-import { kelompokkanKolom, teksUmur, umurMs, type DefKolom } from '@/lib/papan';
+import { kelompokkanKolom, teksUmur, umurMs } from '@/lib/papan';
+import { KOLOM_TICKET } from './kolom-papan';
 import { useKonteksTicket } from './konteks-ticket';
 import type { Ticket } from './shared';
 import { TicketListBody } from './TicketListBody';
-
-export const KOLOM_TICKET: DefKolom[] = [
-  { k: 'Waiting Approval', judul: 'Menunggu approval', warna: '#f97316' },
-  { k: 'Pending', judul: 'Pending', warna: '#f59e0b', cocok: ['Pending', 'Pending Action', 'Waiting PO from Sales'] },
-  { k: 'Call', judul: 'Call', warna: '#0ea5e9' },
-  { k: 'Onsite', judul: 'Onsite', warna: '#a855f7' },
-  { k: 'In Progress', judul: 'In Progress', warna: '#3b82f6' },
-  { k: 'Solved', judul: 'Solved', warna: '#10b981' },
-  { k: 'Rejected', judul: 'Ditolak', warna: '#ef4444', cocok: ['Rejected', 'Cancelled'] },
-];
 
 const BOBOT: Record<string, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 };
 const WARNA_PRIORITAS = { Critical: 'merah', High: 'kuning', Medium: 'biru', Low: 'slate' } as const;

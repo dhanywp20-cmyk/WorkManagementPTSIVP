@@ -4,7 +4,7 @@ import { daftarLabel, htmlLabel, isiQr } from '../lib/checklist/label-qr';
 import { skorBanding, terbaikBanding, barisBanding } from '../lib/pustaka-banding';
 import { jenisPustaka, type EntriPustaka } from '../lib/pustaka';
 import { hitungProyeksi } from '../lib/av/proyeksi-cepat';
-import { buangBarisSama, hitungUnggul, jumlahBarisSama } from '../lib/perbandingan/rapikan';
+import { buangBarisSama, hitungUnggul, jumlahBarisSama, labelProduk } from '../lib/perbandingan/rapikan';
 import type { KartuBanding } from '../lib/perbandingan/inti';
 
 let lulus = 0, gagal = 0;
@@ -77,6 +77,8 @@ const kb = { produk: [{ merek: 'A' }, { merek: 'B' }], bagian: [
 ] } as unknown as KartuBanding;
 const rapi = buangBarisSama(kb);
 cek('rapikan: baris sama dibuang, bagian kosong ikut hilang', jumlahBarisSama(kb) === 2 && rapi.bagian.length === 1 && rapi.bagian[0].baris.length === 1 && hitungUnggul(kb).join() === '1,0');
+const kembar = { ...kb, produk: [{ merek: 'Newline', nama: 'TT-6526QELT' }, { merek: 'Newline', nama: 'TT-6523QA' }] } as unknown as KartuBanding;
+cek('rapikan: merek sama -> label pakai nama model', labelProduk(kembar).join() === 'TT-6526QELT,TT-6523QA' && labelProduk(kb).join() === 'A,B');
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);

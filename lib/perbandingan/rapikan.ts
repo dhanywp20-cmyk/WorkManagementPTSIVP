@@ -13,3 +13,6 @@ export function buangBarisSama(k: KartuBanding): KartuBanding {
 
 export const hitungUnggul = (k: KartuBanding): number[] =>
   k.produk.map((_, i) => k.bagian.reduce((n, g) => n + g.baris.filter(b => b.nilai[i]?.unggul).length, 0));
+
+export const labelProduk = (k: KartuBanding): string[] =>
+  k.produk.map(p => (p.merek && k.produk.filter(x => x.merek === p.merek).length === 1 ? p.merek : p.nama || p.merek));
