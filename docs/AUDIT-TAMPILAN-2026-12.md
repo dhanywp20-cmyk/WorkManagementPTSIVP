@@ -215,6 +215,10 @@ diambil per model dari `lib/data/badan-proyektor.json` (gambar dimensi & buku pe
   Cahaya yang lewat tepi layar bola kini tampak jatuh ke dinding & lantai, tidak dipotong di bibir layar. Mask tetap ada
   sebagai pilihan per proyektor (simulasi masking media server). Desain tim "Simulator Pesawat 225° · Opsi 2" di server
   diganti lewat menu Simpan sebagai / ganti jadi **v3** (badan brosur, P1 digeser, tanpa Mask); v1 & v2 tetap di riwayat.
+  Desain server Opsi 3 (v3), Opsi 4 (v3) & kedua Opsi 4 Rev (v3 Admin, v4 Ferdinan) juga dimatikan Mask-nya lewat
+  aplikasi. Saat dibuka, aplikasi membalik badan proyektor lama ke pasang Ceiling dan menggeser badannya 10-16 cm agar
+  titik lensa, pusat optik & arah sinar tetap sama persis (dicek); gambar di layar tidak berubah. Opsi 1 & "Layar 225°
+  6 proyektor" masih ber-Mask (belum diminta).
 - Uji: `uji/desain3d-badan-resmi.ts` (30), `uji/desain3d-bayangan-proyektor.ts` (47).
 
 ## Dicatat untuk nanti (📝)
