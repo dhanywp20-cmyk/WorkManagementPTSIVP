@@ -3,7 +3,9 @@
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { ListEmptyState, ErrorState } from '@/components/shared';
 import { bisaDiklik } from '@/components/shared/bisaDiklik';
-import { TechNoteFolder, TechNote, formatDateShort } from './shared';
+import { TechNoteFolder, TechNote, formatDateShort, STATUS_CONFIG } from './shared';
+import { TombolEkspor } from '@/components/shared/TombolEkspor';
+import type { Ekspor } from '@/lib/ekspor-tabel';
 import React from 'react';
 import type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
 import { Avatar, FolderSidebar, Spinner, StatusBadge, TechNoteKPISummary, hrefAman } from './bagian-tech-note';
@@ -82,6 +84,7 @@ export function IsiTechNote({ canManage, currentUser, fetchError, fetchNotes, fi
                   <option value="revision">Perlu Revisi</option>
                   <option value="rejected">Ditolak</option>
                 </select>
+                <TombolEkspor label={false} jumlah={filtered.length} data={() => dataEksporTechNote(filtered, folders, year, [['Cari', search], ['Status', filterStatus === 'all' ? '' : filterStatus], ['Folder', folders.find(f => f.id === selectedFolder)?.name ?? '']])} />
               </div>
             </div>
 
@@ -149,4 +152,23 @@ export function IsiTechNote({ canManage, currentUser, fetchError, fetchNotes, fi
       </div>
     </>
   );
+}
+
+function dataEksporTechNote(baris: TechNote[], folders: TechNoteFolder[], tahun: number | string, filter: [string, string][]): Ekspor<TechNote> {
+  const namaFolder = new Map(folders.map(f => [f.id, f.name]));
+  return {
+    judul: `Daftar Tech Note ${tahun}`, menu: 'Tech Note', warna: ['#e11d48', '#be123c'], baris,
+    filter: filter.filter(([, v]) => v),
+    kolom: [
+      { judul: 'Tanggal', ambil: t => formatDateShort(t.submitted_at) },
+      { judul: 'Judul', ambil: t => t.title },
+      { judul: 'Produk', ambil: t => t.product },
+      { judul: 'Folder', ambil: t => namaFolder.get(t.folder_id) ?? '' },
+      { judul: 'Penulis', ambil: t => t.author_name },
+      { judul: 'Status', ambil: t => STATUS_CONFIG[t.status]?.label ?? t.status },
+      { judul: 'Tag', ambil: t => (t.tags ?? []).join(', ') },
+      { judul: 'Direview oleh', ambil: t => t.reviewed_by_name ?? '' },
+      { judul: 'Link', ambil: t => t.one_drive_link, hanyaExcel: true },
+    ],
+  };
 }
