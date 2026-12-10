@@ -10,6 +10,7 @@ import { createNotification } from '@/lib/notifications';
 import { usePersetujuanAdmin } from './usePersetujuanAdmin';
 import { useTinjauInternal } from './useTinjauInternal';
 import { useRequestJadwal } from './useRequestJadwal';
+import { saudaraBatch } from './olah-data';
 
 export interface AlurPersetujuanKonteks {
   adminRejectReason: string;
@@ -72,8 +73,7 @@ export function useAlurPersetujuan(k: AlurPersetujuanKonteks) {
 
   const openSupervisorAssign = (r: Reminder, group: Reminder[]) => {
     setSupervisorAssignTarget(r);
-    // Tanpa batch_id = tiket berdiri sendiri; null === null jangan dianggap satu batch.
-    setSupervisorAssignBatchSiblings(r.batch_id ? group.filter(gr => gr.id !== r.id && gr.batch_id === r.batch_id && !gr.assigned_to) : []);
+    setSupervisorAssignBatchSiblings(saudaraBatch(r, group));
     setSupervisorAssignTo('');
   };
 

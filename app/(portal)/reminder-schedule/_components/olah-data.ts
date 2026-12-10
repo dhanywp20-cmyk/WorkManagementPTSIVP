@@ -1,5 +1,10 @@
 import { PIE_COLORS } from './shared';
 
+export function saudaraBatch<T extends { id: string; batch_id?: string | null; assigned_to?: string | null }>(r: T, daftar: T[]): T[] {
+  if (!r.batch_id) return [];
+  return daftar.filter(x => x.id !== r.id && x.batch_id === r.batch_id && !x.assigned_to);
+}
+
 export function kelompokkanReminder<T extends { batch_id?: string | null; project_name?: string | null; title?: string | null; category?: string | null; due_date: string; due_time?: string | null }>(daftar: T[]): T[][] {
   const map = new Map<string, T[]>();
   for (const r of daftar) {
