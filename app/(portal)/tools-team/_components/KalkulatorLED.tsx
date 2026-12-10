@@ -12,6 +12,7 @@ import { PanggungLED } from './led/panggung/PanggungLED';
 import { KartuHasil } from './led/panel/KartuHasil';
 import { KartuHardware } from './led/panel/KartuHardware';
 import { KartuBom } from './led/panel/KartuBom';
+import { KartuLogistik } from './led/panel/KartuLogistik';
 import { CatatanLED } from './led/panel/CatatanLED';
 import { useKeadaanLED } from './led/useKeadaanLED';
 import { useEksporLED } from './led/useEksporLED';
@@ -45,6 +46,7 @@ export function KalkulatorLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
         <div className="space-y-4 min-w-0 xl:col-start-1 xl:row-start-2">
           <KartuHasil a={a} />
           <KartuHardware a={a} />
+          <KartuLogistik a={a} />
           <KartuBom a={a} />
           <CatatanLED a={a} />
         </div>

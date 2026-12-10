@@ -1,13 +1,11 @@
 'use client';
-import { appBaseUrl } from '@/lib/app-url';
 import { useRouter } from 'next/navigation';
 import { SectionHeaderSmall, InfoRow, Username, ModalPortal, TombolSetujui, TombolTolak, TombolTugaskan } from '@/components/shared';
 import { PriorityBadge, StatusBadge, CategoryBadge } from './Badges';
 import { ModePenyelesaianPanel } from './ModePenyelesaianPanel';
 import { Reminder, REVIEW_TRIGGER_CATEGORIES, INCENTIVE_TRIGGER_CATEGORIES, REPEAT_OPTIONS, formatDate, cleanRequestNotes } from './shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { buatIcs } from '@/lib/ics';
-import { unduhUrl } from '@/lib/lembar-cetak';
+import { unduhIcsJadwal } from './ics-jadwal';
 import { hasFullAccess } from '@/lib/constants';
 import { useKonteksJadwal } from './konteks-jadwal';
 import { SeksiPelaksanaan } from './SeksiPelaksanaan';
@@ -119,17 +117,7 @@ export function ReminderDetailPopup({ detailReminder }: { detailReminder: Remind
               )}
               {detailReminder.status !== 'cancelled' && detailReminder.due_date && (
                 <button title="Tambah ke kalender (.ics)" aria-label="Tambah ke kalender"
-                  onClick={() => {
-                    const r = detailReminder;
-                    const ics = buatIcs({
-                      uid: r.id, judul: `${r.category} - ${r.project_name}`, tanggal: r.due_date, jam: r.due_time,
-                      lokasi: r.address, url: `${appBaseUrl()}/reminder-schedule?open=${encodeURIComponent(r.id)}`,
-                      keterangan: [r.assign_name && `PTS: ${r.assign_name}`, r.sales_name && `Sales: ${r.sales_name}`, r.pic_name && `PIC: ${r.pic_name}${r.pic_phone ? ` (${r.pic_phone})` : ''}`, r.description].filter(Boolean).join('\n'),
-                    });
-                    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-                    unduhUrl(url, `${(r.project_name || 'jadwal').replace(/[\\/:*?"<>|]+/g, '').slice(0, 60)}.ics`);
-                    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-                  }}
+                  onClick={() => unduhIcsJadwal([detailReminder], detailReminder.project_name || 'jadwal')}
                   className="flex items-center justify-center w-9 h-9 rounded-lg text-sm border border-slate-200 bg-white text-slate-700 transition-all hover:bg-slate-50">
                   <Ikon nama="🗓" ukuran={16} />
                 </button>

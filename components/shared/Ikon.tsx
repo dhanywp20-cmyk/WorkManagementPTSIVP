@@ -12,6 +12,7 @@ import {
   PenLine, Settings, Play, Pause, AlarmClock, Keyboard, Info, Banknote, Theater, Drama, CalendarCheck,
   MessageSquare, Inbox, Presentation, Shuffle, Plug, Zap, Lightbulb, Undo2, Timer, Bot, Hash, Download,
   Flag, Mail, Eye, Image, Cloud, PartyPopper, Landmark, Paperclip, Laptop, SkipForward, Dices, Scale,
+  Thermometer, SunMedium, Flame, Wifi, Divide, Square, ArrowLeftRight, Waves,
 } from 'lucide-react';
 
 const PETA: Record<string, LucideIcon> = {
@@ -36,6 +37,7 @@ const PETA: Record<string, LucideIcon> = {
   '⏱': Timer, '🤖': Bot, '🔢': Hash, '⬇': Download, '🎌': Flag, '📩': Mail, '🌏': Globe, '👁': Eye,
   '🖼': Image, '☁': Cloud, '🕘': Clock, '🎉': PartyPopper, '🏘': Building2, '🏛': Landmark, '🖐': Hand,
   '📎': Paperclip, '💻': Laptop, '⏭': SkipForward, '🎲': Dices, '🗒': FileText, '📃': FileText, '🧾': FileText, '💬': MessageSquare, '📥': Inbox, '🎤': Presentation, '🎬': Theater, '⚖': Scale,
+  '📏': Ruler, '⬛': Square, '🌡': Thermometer, '🔆': SunMedium, '🔥': Flame, '📶': Wifi, '➗': Divide, '🧵': Cable, '🔁': ArrowLeftRight, '🌊': Waves,
 };
 
 function kunci(emoji: string): string {

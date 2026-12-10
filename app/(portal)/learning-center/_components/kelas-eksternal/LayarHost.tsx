@@ -15,6 +15,7 @@ import {
   BilahSoal, BilahWaktu, HitungMundur, LatarKuis, LogoEvent, PILIHAN_KUIS, Podium, WARNA_PILIHAN,
   formatPoin, ukuranTeks, useDetak, useJamServer, type TemaKuis,
 } from '@/components/kuis-live/tema';
+import { tabTampak } from '@/lib/tab-tampak';
 
 const LEBAR = 1280;
 const TINGGI = 720;
@@ -79,7 +80,7 @@ export function LayarHost({ kelas, onTutup, onHasil }: { kelas: KelasEksternal; 
   const tahapServer = host?.tahap;
   useEffect(() => {
     const jeda = tahapServer === 'selesai' ? 10_000 : 3000;
-    const t = window.setInterval(() => void muat(), jeda);
+    const t = window.setInterval(() => { if (tabTampak()) void muat(); }, jeda);
     return () => window.clearInterval(t);
   }, [tahapServer, muat]);
 

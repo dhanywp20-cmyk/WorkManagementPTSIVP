@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { User, ProjectRequest, ProjectMessage } from '../shared';
+import { tabTampak } from '@/lib/tab-tampak';
 
 export interface EfekHalamanRequestKonteks {
   activeRequestIdRef: import("react").RefObject<string | null>;
@@ -90,7 +91,7 @@ export function useEfekHalamanRequest(k: EfekHalamanRequestKonteks) {
       .subscribe();
 
     const pollInterval = setInterval(async () => {
-      if (activeRequestIdRef.current !== reqId) return;
+      if (activeRequestIdRef.current !== reqId || !tabTampak()) return;
       const { data } = await supabase.from('project_messages').select('id,request_id,sender_id,sender_name,sender_role,message,created_at').eq('request_id', reqId).order('created_at', { ascending: true });
       if (data && activeRequestIdRef.current === reqId) {
         setMessages(prev => { if (data.length === prev.length) return prev; return data as ProjectMessage[]; });

@@ -185,8 +185,20 @@ berguna (bukan sekadar simpan / buka). Semua dihitung di browser - tanpa tabel a
 | Checklist Barang | Aplikasi penerimaan barang gudang | **Pindai SN dengan kamera** (BarcodeDetector, mis. Chrome Android) & lencana **SN ganda** antar barang | `uji/checklist-sn-ganda.ts` (7) |
 | Desain 3D | SketchUp (Scenes) | **Pandangan tersimpan**: sudut kamera bernama, terbang, perbarui, hapus; ikut simpan server / .glb / undo | `uji/desain3d-pandangan.ts` (8) |
 | Kalkulator AV | Kalkulator lensa Axis / Hikvision / IPVM | Sub baru **Kamera**: FOV, px/m, tingkat DORI IEC 62676-4 (25 / 62,5 / 125 / 250 px/m), jarak maks wide & tele, jarak agar meja masuk | `uji/av-kamera.ts` (12) |
-| LED Configurator | NovaStar / configurator pabrikan | Sudah setara: jarak pandang, BTU, MCB & fase, kabel data, pola uji PNG, multi screen, BOM - tidak ditambah | - |
-| Comparison | Situs perbandingan spesifikasi | Sudah setara: sorot unggul, ringkasan, bukti brosur, PDF / PPTX - tidak ditambah | - |
+| LED Configurator | Kalkulator rental LED (ROE / Absen) | Kartu **Logistik & rigging**: spare, jumlah flight case, berat kirim, hanging bar / ground base, titik gantung, beban per titik, saran chain hoist 250-2.000 kg, beban per kolom | `uji/alat-kembaran.ts` |
+| Comparison | Situs perbandingan spesifikasi | Hitungan **Unggul per merek** di bilah pratinjau & **Rapikan baris sama** (buang spesifikasi yang nilainya identik di semua produk, dengan konfirmasi) | `uji/alat-kembaran.ts` |
+| Kalkulator AV | Extron / Kramer toolbelt | Sub baru **Konversi Satuan** (13 grup): panjang, luas, berat, suhu, lux ⇄ fc, nits ⇄ fL, W ⇄ BTU/h ⇄ PK, Mbps ⇄ MB/s ⇄ GB/jam, dBu ⇄ dBV ⇄ Vrms ⇄ Watt@Ω, rasio ⇄ dB, dB SPL ⇄ Pa, frekuensi ⇄ panjang gelombang, AWG ⇄ mm²; tidak disimpan ke server | `uji/alat-kembaran.ts` |
+| Pustaka | versus.com / ProjectorCentral | Banding: tanda **✓ Terbaik** per spesifikasi terukur (↑/↓) & lencana **Unggul di N**; baris proyektor: tombol **Hitung** (jarak lempar wide-tele, ukuran gambar dari jarak, nits/fL, lens shift dalam meter) | `uji/alat-kembaran.ts` |
+| Checklist Barang | Snipe-IT / aplikasi label aset | **Label QR**: A4 24 / 40 label atau printer termal 50 × 30 mm, semua / hanya ber-SN, satu label per unit sesuai Qty; QR berisi nama, spek, SN, no. dokumen, project | `uji/alat-kembaran.ts` |
+
+### Menu kerja: tampilan baru (Desember 2026, lanjutan)
+| Menu | Kembaran | Ditambah | Uji |
+|---|---|---|---|
+| Ticket Troubleshooting | Jira / Linear board | Tombol **Daftar \| Papan**: Kanban per status, umur tiket, Overdue & prioritas di kartu, klik = detail | `uji/papan-kalender.ts` |
+| Request Design Project | Trello | Tombol **Daftar \| Papan**: kolom status, tenggat (telat / hari ini / besok), jumlah pesan baru, kebutuhan | `uji/papan-kalender.ts` |
+| Request Schedule | Google Calendar / Cal.com | Tombol **Daftar \| Kalender**: grid bulan, tanda **bentrok** (orang sama, hari sama, jam < 90 menit), unduh **.ics sebulan** | `uji/papan-kalender.ts` |
+
+Semua tampilan dihitung dari data yang sudah dimuat (tanpa query tambahan); pilihan tampilan disimpan di browser.
 
 ### Desain 3D: data fisik proyektor dari brosur (koreksi pemilik)
 Temuan: semua proyektor memakai satu nilai lensa (+0,22 × lebar), jadi PT-VMZ7ST tampil dengan lensa di kiri
@@ -223,11 +235,9 @@ diambil per model dari `lib/data/badan-proyektor.json` (gambar dimensi & buku pe
 
 ## Dicatat untuk nanti (📝)
 
-1. **Polling berkala** (aturan hemat egress): Ticketing (`useEfekLiveTicketing.ts:63`), panel notifikasi
-   (`modal-notifikasi.tsx:105`, 2 menit), Request Design (`useEfekHalamanRequest.ts:92`), KPI
-   (`DashboardKPI.tsx:110`, 3 menit), Kelas Eksternal LC (`KelasEksternalPage.tsx:71`, 10 detik). Perlu
-   ditinjau apakah bisa diganti Realtime / segarkan saat tab kembali aktif. Mengubah alur data → perlu
-   persetujuan pemilik.
+1. ✅ **Polling berkala** (aturan hemat egress): Ticketing, panel notifikasi, KPI & Analytics sudah berhenti saat
+   tab tersembunyi. Desember 2026: chat Request Design, Kelas Eksternal, Layar Host & ruang tunggu kelas ikut
+   dilewati saat tab tersembunyi (`lib/tab-tampak.ts`).
 2. **`select('*')`**: Learning Center 16, Request Schedule 8, Ticketing 6, Tech Note 5, Piket 5,
    Incentive 4 titik. Mengganti ke kolom eksplisit menghemat egress tapi berisiko memutus field yang
    dipakai; dikerjakan per menu dengan uji.

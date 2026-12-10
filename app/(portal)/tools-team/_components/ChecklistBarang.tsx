@@ -12,6 +12,7 @@ import { PadTtd } from './cekbarang/PadTtd';
 import { FormTambah } from './cekbarang/FormTambah';
 import { type Impor, PratinjauImpor } from './cekbarang/PratinjauImpor';
 import { useFotoCek } from './cekbarang/useFotoCek';
+import { TombolLabelQr } from './cekbarang/LabelQr';
 import { useTitipan } from './bersama/antarAlat';
 import { imporBerkas, unduhExcelHasil, unduhPdfChecklist, unduhTemplate } from './cekbarang/berkas';
 import { isPimpinan } from '@/lib/pimpinan';
@@ -193,6 +194,7 @@ export function ChecklistBarang() {
             onClick={async () => { setSibuk('template'); try { await unduhTemplate(); } catch { setPesan({ t: 'Template gagal dibuat - periksa koneksi.', galat: true }); } finally { setSibuk(''); } }}>
             <FileSpreadsheet size={15} /> Template Excel
           </button>
+          <TombolLabelQr d={d} kelas={kelasTombol} />
         </div>
       }>
         <input ref={inputBerkas} type="file" accept={TERIMA} className="hidden" onChange={e => void bacaBerkas(e.target.files?.[0])} />

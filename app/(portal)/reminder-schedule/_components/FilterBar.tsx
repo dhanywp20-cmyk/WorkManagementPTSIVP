@@ -6,6 +6,7 @@ import { STATUS_CONFIG, formatDate } from './shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { FilterLipat } from '@/components/shared/FilterLipat';
 import { TombolEkspor } from '@/components/shared/TombolEkspor';
+import { NILAI_DAFTAR_KALENDER, OPSI_DAFTAR_KALENDER, PilihTampilan, useTampilan } from '@/components/shared/PilihTampilan';
 import { dataEksporJadwal } from './data-ekspor';
 
 export function FilterBar({
@@ -56,12 +57,14 @@ export function FilterBar({
   setSelectedCalDay: (v: string | null) => void;
   productFilter: string | null;
 }) {
+  const [mode, setMode] = useTampilan('jadwal', NILAI_DAFTAR_KALENDER, 'daftar');
   return (
     <>
       <div className="flex flex-wrap items-center justify-between px-3 py-2 sm:px-5 sm:py-3.5 border-b border-gray-100">
         <div className="flex items-center gap-3">
           <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Schedule List</span>
           <span className="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full">{filteredReminders.length}</span>
+          <PilihTampilan label="Tampilan jadwal" nilai={mode} opsi={OPSI_DAFTAR_KALENDER} onPilih={setMode} />
         </div>
         <div className="flex items-center gap-2">
           {(isAdmin || isManager) && (
