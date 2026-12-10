@@ -10,6 +10,7 @@ import type { CSSProperties } from 'react';
 import { ViewIconBtn, RescheduleIconBtn, ApproveIconBtn, DeleteIconBtn, ActionGroup, Paginasi } from '@/components/shared';
 import { StatusBadge } from './Badges';
 import { REVIEW_TRIGGER_CATEGORIES, INCENTIVE_TRIGGER_CATEGORIES, CATEGORY_CONFIG, formatDatetime, isDueToday, layakIncentive, diluarIncentive } from './shared';
+import { saudaraBatch, menungguSupervisor } from './olah-data';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 
 export interface TabelJadwalProps {
@@ -268,7 +269,7 @@ export function TabelJadwal({
                       <>
                         <ApproveIconBtn onClick={() => {
                           setApproveTarget(group[0]);
-                          setApproveBatchSiblings(group.filter(gr => gr.id !== group[0].id && gr.batch_id === group[0].batch_id && !gr.assigned_to));
+                          setApproveBatchSiblings(saudaraBatch(group[0], group));
                           setApproveAssignTo('');
                           setApproveDate(group[0].due_date);
                           setApproveTime(group[0].due_time);
@@ -279,9 +280,10 @@ export function TabelJadwal({
                         </button>
                       </>
                     )}
-                    {currentUser?.id === group[0].assigned_supervisor_id && group[0].routing_status === 'supervisor_assign' && (
-                      <ApproveIconBtn onClick={() => openSupervisorAssign(group[0], group)} title="Tugaskan Tim" pulse />
-                    )}
+                    {(() => {
+                      const tunggu = menungguSupervisor(group, currentUser?.id);
+                      return tunggu && <ApproveIconBtn onClick={() => openSupervisorAssign(tunggu, group)} title="Tugaskan Tim" pulse />;
+                    })()}
                     {(isAdmin || isManager) && layakIncentive(group[0]) && (
                       <button aria-label={`Sync ${group[0].project_name} ke Incentive PTS`}
                         onClick={() => syncKeIncentive(group[0])} disabled={syncing === group[0].id}

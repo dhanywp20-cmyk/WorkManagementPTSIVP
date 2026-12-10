@@ -8,6 +8,7 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { unduhIcsJadwal } from './ics-jadwal';
 import { hasFullAccess } from '@/lib/constants';
 import { useKonteksJadwal } from './konteks-jadwal';
+import { saudaraBatch } from './olah-data';
 import { SeksiPelaksanaan } from './SeksiPelaksanaan';
 import { RiwayatJadwal } from './RiwayatJadwal';
 import { EditJadwalCepat } from './EditJadwalCepat';
@@ -94,12 +95,12 @@ export function ReminderDetailPopup({ detailReminder }: { detailReminder: Remind
               )}
               {canApproveAssign && !detailReminder.assigned_to && detailReminder.notes?.includes('[REQUEST SALES]') && (detailReminder.routing_status !== 'internal_review' || bolehLewatiReview) && (
                 <>
-                  <TombolSetujui ukuran="kecil" onClick={() => { setApproveTarget(detailReminder); setApproveBatchSiblings(detailReminder.batch_id ? reminders.filter(gr => gr.id !== detailReminder.id && gr.batch_id === detailReminder.batch_id && !gr.assigned_to) : []); setApproveAssignTo(''); setApproveDate(detailReminder.due_date); setApproveTime(detailReminder.due_time); }}>Setujui &amp; Tugaskan</TombolSetujui>
+                  <TombolSetujui ukuran="kecil" onClick={() => { setApproveTarget(detailReminder); setApproveBatchSiblings(saudaraBatch(detailReminder, reminders)); setApproveAssignTo(''); setApproveDate(detailReminder.due_date); setApproveTime(detailReminder.due_time); }}>Setujui &amp; Tugaskan</TombolSetujui>
                   <TombolTolak ukuran="kecil" onClick={() => handleAdminReject(detailReminder)} />
                 </>
               )}
               {currentUser?.id === detailReminder.assigned_supervisor_id && detailReminder.routing_status === 'supervisor_assign' && (
-                <TombolTugaskan ukuran="kecil" onClick={() => openSupervisorAssign(detailReminder, [detailReminder, ...reminders.filter(gr => gr.id !== detailReminder.id && gr.batch_id === detailReminder.batch_id)])}>Tugaskan Tim</TombolTugaskan>
+                <TombolTugaskan ukuran="kecil" onClick={() => openSupervisorAssign(detailReminder, reminders)}>Tugaskan Tim</TombolTugaskan>
               )}
               {bolehEditReminder(detailReminder) && detailReminder.status !== 'done' && (
                 <button onClick={() => { setRescheduleTarget(detailReminder); }}
