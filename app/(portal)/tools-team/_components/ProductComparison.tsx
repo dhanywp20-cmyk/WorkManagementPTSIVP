@@ -1,8 +1,9 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { ConfirmDialog, type ConfirmState, ModalTolak, TombolSetujui, TombolTolak } from '@/components/shared';
-import { CheckCheck, Send, ShieldCheck } from 'lucide-react';
+import { CheckCheck, Eraser, Send, ShieldCheck, Trophy } from 'lucide-react';
 import { type Bahasa, jumlahCek, type KartuBanding, loloskanSemua } from '@/lib/perbandingan/inti';
+import { buangBarisSama, hitungUnggul, jumlahBarisSama } from '@/lib/perbandingan/rapikan';
 import { type CaraSusun, PanelBuat } from './perbandingan/PanelBuat';
 import { PratinjauKartu } from './perbandingan/PratinjauKartu';
 import { DaftarPengajuan } from './perbandingan/DaftarPengajuan';
@@ -58,6 +59,8 @@ export function ProductComparison() {
     terapkan: x => { if (!sahBanding(x)) return false; setKartu(x.kartu); setBahasa(x.bahasa); setMode({ jenis: 'baru' }); setTab('buat'); return true; },
   });
   const cek = kartu ? jumlahCek(kartu) : 0;
+  const sama = kartu ? jumlahBarisSama(kartu) : 0;
+  const unggul = kartu ? hitungUnggul(kartu) : [];
   const jalankan = async (id: string, f: () => Promise<void | string>) => {
     setKerja(id); setPesan(null);
     try { const t = await f(); if (t) setPesan({ t }); } catch (e) { setPesan({ t: (e as Error).message, galat: true }); } finally { setKerja(null); }
@@ -133,6 +136,19 @@ export function ProductComparison() {
                   <button type="button" onClick={() => setKonfirmasi({ message: `Loloskan ${cek} nilai yang ditandai "cek" apa adanya?`, confirmLabel: 'Loloskan semua', onConfirm: () => setKartu(k => (k ? loloskanSemua(k) : k)) })}
                     title="Terima semua nilai bertanda cek sekaligus (berisi teks = disebut brosur, kosong = tidak dipublikasikan)"
                     className={`${tombol} text-amber-900 border border-amber-300 bg-amber-50 hover:bg-amber-100`}><CheckCheck size={15} /> Loloskan semua</button>
+                )}
+                {unggul.some(Boolean) && (
+                  <span className="inline-flex flex-wrap items-center gap-1.5 text-[12px] font-semibold text-slate-600" title="Jumlah baris yang ditandai unggul (✓) per produk">
+                    <Trophy size={14} className="text-emerald-600" aria-hidden="true" />
+                    {kartu.produk.map((pr, i) => (
+                      <span key={i} className={`rounded-full px-2 py-0.5 ${i === 0 ? 'bg-rose-50 text-rose-800' : 'bg-slate-100 text-slate-700'}`}>{pr.merek || pr.nama}: {unggul[i]}</span>
+                    ))}
+                  </span>
+                )}
+                {sama > 0 && mode.jenis !== 'lihat' && (
+                  <button type="button" title="Spesifikasi yang nilainya persis sama di semua produk tidak membedakan - buang agar kartu lebih ringkas"
+                    onClick={() => setKonfirmasi({ message: `Buang ${sama} baris yang nilainya sama di semua produk?`, confirmLabel: 'Buang', onConfirm: () => setKartu(k => (k ? buangBarisSama(k) : k)) })}
+                    className={`${tombol} border border-slate-200 text-slate-700 hover:bg-slate-50`}><Eraser size={15} /> Rapikan {sama} baris sama</button>
                 )}
                 {mode.jenis === 'baru' && <button type="button" onClick={() => berkas.baru?.()} className={`${tombol} text-slate-600 hover:bg-slate-100`}>Ulangi</button>}
                 {mode.jenis !== 'baru' && <button type="button" onClick={() => { setKartu(null); keTab(mode.jenis === 'lihat' ? mode.asal : 'pengajuan'); setMode({ jenis: 'baru' }); }} className={`${tombol} text-slate-600 hover:bg-slate-100`}>Kembali</button>}

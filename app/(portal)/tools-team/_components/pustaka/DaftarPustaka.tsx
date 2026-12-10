@@ -10,6 +10,7 @@ import { BandingPustaka } from './BandingPustaka';
 import { ImporPustaka } from './ImporPustaka';
 import { hapusEntri, usePustaka } from './usePustaka';
 import { SaringPustaka } from './SaringPustaka';
+import { HitungProyeksi } from './HitungProyeksi';
 import { type Saring, SARING_KOSONG, saringEntri, type Urutan, urutBerikut, urutkanEntri } from '@/lib/pustaka-saring';
 
 const tampil = (e: EntriPustaka, k: string, jenis: JenisPustaka) => tampilBidang(e, jenis.bidang.find(x => x.k === k)!);
@@ -131,7 +132,10 @@ export function DaftarPustaka({ jenis }: { jenis: JenisPustaka }) {
                         className="mt-0.5 h-4 w-4 rounded border-slate-300 disabled:opacity-40" />
                     </td>
                   )}
-                  <td className="px-3 py-2 font-semibold text-slate-800">{e.nama}{teksDari(e, 'catatan') && <span className="block text-[11.5px] font-normal text-slate-500">{teksDari(e, 'catatan')}</span>}</td>
+                  <td className="px-3 py-2 font-semibold text-slate-800">
+                    <span className="flex items-start justify-between gap-2">{e.nama}{jenis.v === 'proyektor' && <HitungProyeksi e={e} />}</span>
+                    {teksDari(e, 'catatan') && <span className="block text-[11.5px] font-normal text-slate-500">{teksDari(e, 'catatan')}</span>}
+                  </td>
                   {kolom.map(b => <td key={b.k} className="px-3 py-2 tabular-nums whitespace-nowrap">{tampil(e, b.k, jenis)}</td>)}
                   <td className="px-3 py-2 text-slate-500 whitespace-nowrap">{e.diubah_oleh_nama ?? '—'}</td>
                   {bolehAtur && (

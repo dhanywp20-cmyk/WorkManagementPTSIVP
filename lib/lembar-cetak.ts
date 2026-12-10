@@ -200,6 +200,14 @@ export function siapkanCetak(): { isi: (l: Lembar) => void; batal: () => void } 
   };
 }
 
+export function siapkanCetakHtml(): { isi: (html: string) => void; batal: () => void } {
+  const w = (jendelaAndroid() ?? window).open('', '_blank');
+  return {
+    isi: html => { if (w) { w.document.write(html); w.document.close(); setTimeout(() => w.print(), 500); } },
+    batal: () => { try { w?.close(); } catch {  } },
+  };
+}
+
 export function bukaCetak(l: Lembar): void {
   siapkanCetak().isi(l);
 }

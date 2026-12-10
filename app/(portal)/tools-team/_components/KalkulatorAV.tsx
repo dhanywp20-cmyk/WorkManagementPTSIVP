@@ -8,6 +8,7 @@ import { KalkulatorKamera } from './av/KalkulatorKamera';
 import { KalkulatorProyektor } from './av/KalkulatorProyektor';
 import { KalkulatorRak } from './av/KalkulatorRak';
 import { KalkulatorSinyal } from './av/KalkulatorSinyal';
+import { KalkulatorKonversi } from './av/KalkulatorKonversi';
 import { Ikon } from '@/components/shared/Ikon';
 import { useState } from 'react';
 import { RuangBerkas } from './bersama/berkas/isian';
@@ -25,6 +26,7 @@ const SUB_AV = [
   { k: 'rak', judul: 'Rak', ikon: '🗄', C: KalkulatorRak },
   { k: 'poe', judul: 'PoE', ikon: '🔌', C: KalkulatorPoE },
   { k: 'kamera', judul: 'Kamera', ikon: '📷', C: KalkulatorKamera },
+  { k: 'konversi', judul: 'Konversi Satuan', ikon: '🔁', C: KalkulatorKonversi },
 ] as const;
 
 export function KalkulatorAV() {
@@ -45,7 +47,11 @@ export function KalkulatorAV() {
           );
         })}
       </div>
-      {SUB_AV.filter(x => dibuka.includes(x.k)).map(x => <section key={x.k} hidden={x.k !== aktif} aria-label={x.judul}><RuangBerkas alat={`av-${x.k}`} jenis={x.judul}><x.C /></RuangBerkas></section>)}
+      {SUB_AV.filter(x => dibuka.includes(x.k)).map(x => (
+        <section key={x.k} hidden={x.k !== aktif} aria-label={x.judul}>
+          {x.k === 'konversi' ? <x.C /> : <RuangBerkas alat={`av-${x.k}`} jenis={x.judul}><x.C /></RuangBerkas>}
+        </section>
+      ))}
     </div>
   );
 }
