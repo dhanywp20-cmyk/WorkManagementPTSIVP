@@ -1,0 +1,60 @@
+{
+  "versi": "2026-12",
+  "keterangan": "Data fisik proyektor dari gambar dimensi & buku petunjuk resmi pabrikan, per model. dm = lebar, tinggi (tanpa kaki), panjang badan tanpa tonjolan (mm). lensa = [x, y] mm: x = sumbu lensa dari tengah lebar badan dilihat dari depan (- kiri, + kanan), y = dari dasar badan. maju = tonjolan ujung lensa dari muka badan (mm); kosong = ikut lensa terpilih di katalog. Sisi intake/exhaust dilihat dari depan (menghadap lensa).",
+  "model": [
+    {
+      "merek": "Panasonic",
+      "model": ["PT-VMZ7ST", "PT-VMZ6ST"],
+      "dm": [414, 120, 424],
+      "lensa": [-88, 64],
+      "maju": 0,
+      "masuk": "kiri",
+      "buang": "kanan",
+      "sumber": "Gambar dimensi Panasonic PT-VMZ7ST/VMZ6ST (Mar 2025) & manual hal. 29",
+      "url": "https://docs.connect.panasonic.com/projector/products/vmz7st/resources/"
+    },
+    {
+      "merek": "Panasonic",
+      "model": ["PT-MZ882", "PT-MZ782", "PT-MZ682", "PT-MZ882L", "PT-MZ782L", "PT-MZ682L"],
+      "dm": [561, 190, 437],
+      "lensa": [0.5, 87],
+      "masuk": "depan",
+      "buang": "belakang",
+      "sumber": "Gambar dimensi Panasonic PT-MZ882 Series (Mar 2024) & manual hal. 30-31",
+      "url": "https://docs.connect.panasonic.com/projector/products/mz882/resources/"
+    },
+    {
+      "merek": "Panasonic",
+      "model": ["PT-VMZ71", "PT-VMZ61", "PT-VMW61", "PT-VMZ51", "PT-VMW51"],
+      "dm": [399, 115, 348],
+      "lensa": [-95.5, 64],
+      "maju": 1,
+      "masuk": "kiri",
+      "buang": "kanan",
+      "sumber": "Gambar dimensi Panasonic PT-VMZ71 Series (Jan 2022) & manual hal. 29",
+      "url": "https://docs.connect.panasonic.com/projector/products/vmz71/resources/"
+    },
+    {
+      "merek": "Panasonic",
+      "model": ["PT-TMZ400"],
+      "dm": [349, 88, 370],
+      "lensa": [-57.5, 48],
+      "maju": 0,
+      "masuk": "kiri",
+      "buang": "kanan",
+      "sumber": "Gambar dimensi Panasonic PT-TMZ400 Series (Sep 2022) & manual hal. 28",
+      "url": "https://docs.connect.panasonic.com/projector/products/tmz400/resources/"
+    },
+    {
+      "merek": "Vivitek",
+      "model": ["DH2360Z-ST", "DH2361Z-ST", "DW2350Z-ST"],
+      "dm": [354, 124, 294],
+      "lensa": [89.5, 71],
+      "maju": 0,
+      "masuk": "kanan",
+      "buang": "kiri",
+      "sumber": "Manual Vivitek D2000Z hal. 9-10 & 48 (lensa diukur dari gambar resmi)",
+      "url": "https://www.vivitekcorp.com/product_details/7B8136adC1B2"
+    }
+  ]
+}

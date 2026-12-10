@@ -1,3 +1,4 @@
+import type { SisiVent } from '@/lib/av/badan-proyektor';
 import type { PerangkatRak } from './rak';
 import type { Kontur } from '../impor/kontur';
 import type { Satuan } from '../impor/berkas3d';
@@ -29,7 +30,7 @@ export type TipeKursi = 'kantor' | 'kelas';
 export type TipeKamera = 'ptz' | 'ptz-ai' | 'xbar';
 export type PasangProyektor = 'plafon' | 'meja';
 export type InstalasiProyektor = 'ceiling' | 'desktop';
-export type SisiVent = 'depan' | 'belakang' | 'kiri' | 'kanan' | 'atas' | 'bawah';
+export type { SisiVent };
 export type RasioProyektor = '16:9' | '16:10' | '17:9' | '4:3' | '21:9';
 export type ResolusiProyektor = 'XGA' | 'SXGAP' | 'WXGAH' | 'WXGA' | 'FHD' | 'WUXGA' | 'WQXGA' | '4K' | '4KP' | '4KDCI';
 export type TipeSpeaker = 'kotak' | 'dinding6' | 'kolom' | 'linearray';

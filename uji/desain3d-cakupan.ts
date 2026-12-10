@@ -52,7 +52,9 @@ for (const id of ['mapping-lengkung', 'mapping-cembung', 'simulator'] as const) 
     cek(`immersive: ${s} tertutup dari lantai sampai plafon (${pr(c.tertutup)})`, c.tertutup >= 0.99, c.celah.join('/'));
   }
   const lantai = proj.filter(p => (p.tilt ?? 0) === -90);
-  cek('immersive: lantai 6 × 6 m cukup SATU ET-ELU20 tegak ke bawah', lantai.length === 1 && cakupanProyektor(lantai, permukaanRuang(k, 'lantai')).tertutup >= 0.99);
+  const satu = cakupanProyektor(lantai.slice(0, 1), permukaanRuang(k, 'lantai')).tertutup;
+  cek(`immersive: lantai 6 × 6 m perlu 2 × ET-ELU20 blending - badan asli & tonjolan lensa 275 mm, satu unit hanya ${pr(satu)}`,
+    lantai.length === 2 && satu < 0.95 && cakupanProyektor(lantai, permukaanRuang(k, 'lantai')).tertutup >= 0.99 && lantai.every(p => p.elev + p.h <= t.ruang.t));
 }
 {
   const t = templateRuang('simulator'), proj = proyektorDi(t.benda), bidang = t.benda.find(b => b.jenis === 'bidang')!;

@@ -1,6 +1,6 @@
 'use client';
 import { Angka, Catatan, Pilih } from '../../../bersama/ui';
-import { type Benda, lensaDatar, pasangBadan, SISI_VENT, type SisiVent, tonjolLensa } from '../../inti';
+import { type Benda, fisikResmi, lensaDatar, pasangBadan, resmiUntuk, SISI_VENT, type SisiVent, tonjolLensa } from '../../inti';
 import type { KonteksAtur } from './konteks';
 
 const OPSI_VENT: { v: SisiVent | ''; l: string }[] = [{ v: '', l: 'Belum diisi' }, ...SISI_VENT];
@@ -8,7 +8,9 @@ const OPSI_VENT: { v: SisiVent | ''; l: string }[] = [{ v: '', l: 'Belum diisi' 
 export function BadanProyektor({ c }: { c: KonteksAtur }) {
   const { b, onUbah, plafon, label, mm } = c;
   const ubah = (x: Partial<Benda>) => onUbah(pasangBadan(b, x, plafon));
-  const [lx, ly] = lensaDatar(b);
+  const [lx, ly] = lensaDatar(b), resmi = resmiUntuk(b), fisik = resmi && fisikResmi(resmi, b.lensaMaju !== undefined ? b.lensaMaju * 1000 : undefined);
+  const beda = !!fisik && (['w', 'h', 'd', 'lensaGeserX', 'lensaTinggi', 'ventMasuk', 'ventBuang'] as const).some(k => b[k] !== fisik[k]);
+  const tebakan = !resmi && (b.lensaGeserX === undefined || !b.ventMasuk || !b.ventBuang);
   return (
     <div className="space-y-2">
       <span className={label}>Badan proyektor · lensa & kipas</span>
@@ -20,6 +22,18 @@ export function BadanProyektor({ c }: { c: KonteksAtur }) {
             Vivitek tidak menyertakan dimensi di simulatornya.
           </p>
         )}
+      {resmi && (
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11.5px] leading-snug text-emerald-800">
+          Letak lensa, intake & exhaust dari pustaka brosur: <a href={resmi.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{resmi.sumber}</a>.
+          {beda && <button type="button" onClick={() => fisik && ubah(fisik)} className="ml-1 rounded-md bg-emerald-600 px-2 py-0.5 font-semibold text-white hover:bg-emerald-700">Terapkan data brosur</button>}
+        </div>
+      )}
+      {tebakan && (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11.5px] leading-snug text-amber-800">
+          Model ini belum ada di pustaka brosur: letak lensa masih perkiraan & intake / exhaust belum pasti. Isi di bawah dari gambar dimensi specsheet,
+          atau tambahkan modelnya di Pustaka › Proyektor (bagian Badan fisik) agar dipakai tim.
+        </p>
+      )}
       <div className="grid grid-cols-3 gap-2">
         <Angka label="Lensa dari tengah (mm)" nilai={mm(lx)} step={1} min={-mm(b.w / 2)}
           onUbah={v => Math.abs(v) <= mm(b.w / 2) && ubah({ lensaGeserX: v / 1000 })} />

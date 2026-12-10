@@ -63,7 +63,13 @@ cek('mata pilot tepat di pusat bola (± 1 cm) & sinar 80° ke atas dari mata ken
 cek('5 × PT-MZ882 + ET-ELW22, semua Mask & melayang tanpa tiang, di bawah plafon 4 m',
   proj2.length === 5 && proj2.every(p => /ELW22/.test(p.nama) && p.maskBidang && p.tanpaTiang && p.elev + p.h < t2.ruang.t) && t2.ruang.t === 4);
 for (const h of bayanganProyektor(t2.benda, { mata: mata2 })) {
-  const antar = h.terhalang.filter(x => proj2.some(p => p.nama === x.nama)).reduce((s, x) => s + x.porsi, 0);
+  const antar = h.terhalang.filter(x => proj2.some(p => p.nama === x.nama)).reduce((s, x) => s + x.porsi, 0), p1 = / 1 \(/.test(h.nama);
+  if (p1) {
+    const oleh = h.terhalang.filter(x => proj2.some(p => p.nama === x.nama)).map(x => x.nama.replace(/^.* (\d) \(.*$/, 'P$1'));
+    cek(`${h.nama}: badan asli PT-MZ882 (561 × 190 × 437 mm) P2/P3 menghalangi ${persen(antar)} sinar P1 - temuan nyata Opsi 2, Opsi 3 bebas bayangan`,
+      antar > 0.05 && antar < 0.3 && oleh.includes('P2') && h.balikLayar === 0);
+    continue;
+  }
   cek(`${h.nama}: ${persen(h.keLayar)} sampai di layar; bayangan proyektor lain ${persen(antar)}, punggung layar ${persen(h.balikLayar)}, terlihat pilot ${persen(h.terlihatPilot)}`,
     antar === 0 && h.balikLayar === 0 && h.terlihatPilot === 0 && h.keLayar > 0.95);
 }

@@ -149,7 +149,7 @@ Prinsip: hanya fitur yang menutup celah nyata, mudah dibaca, dan **tidak menamba
 yang sudah ada dengan kolom terbatas). Semua angka di bawah dicek langsung ke database production (baca saja).
 
 ### Sudah lengkap (tidak ditambah agar tidak jadi fitur tanpa makna)
-- AV Tools: simpan / buka (bilah Berkas) di LED, Kalkulator AV (8 sub), Comparison, Checklist; Desain 3D & SLD
+- AV Tools: simpan / buka (bilah Berkas) di LED, Kalkulator AV (9 sub), Comparison, Checklist; Desain 3D & SLD
   punya penyimpanan sendiri. Ekspor Salin / Cetak / PNG / **Simpan ke proyek** di 16 kartu hasil Kalkulator AV.
   Daftar perangkat diteruskan antar alat (Desain 3D, LED, Videowall, SLD → SLD / Checklist Barang). Request
   Design sudah menautkan Desain 3D, Screen Connection LED & SLD.
@@ -168,13 +168,46 @@ Catatan data: `due_date` request bertipe timestamptz → dikonversi ke tanggal l
 request aktif hanya punya `assign_name` (data lama) → dicocokkan juga lewat nama; handler per ruangan belum pernah
 dipakai (0 data) → tidak dibuatkan query.
 
-### Butuh keputusan pemilik (⏸)
-1. **Notifikasi menu yang belum punya**: Project Progress (anggota lokasi checklist), Piket, Daily Report, Unit
-   Movement = 0 notifikasi. Usul: in-app saja saat seseorang ditambahkan ke lokasi checklist (tanpa WA).
-2. **Notifikasi lama menumpuk**: 1.587 baris, 544 lebih tua dari 90 hari, tanpa pembersihan. Usul: hapus otomatis
-   yang **sudah dibaca** dan > 90 hari (permanen → perlu persetujuan).
-3. Ekspor Ticketing & Request Schedule masih tombol Excel sendiri; Request Design & Review memakai `TombolEkspor`
-   (Excel / Cetak / PNG). Disamakan bila Excel lama tidak punya kolom khusus yang dibutuhkan.
+### Keputusan pemilik (sudah dikerjakan)
+1. **Notifikasi Unit Movement**: admin dapat notifikasi in-app + push saat unit masuk / keluar dicatat. ✅
+2. **Notifikasi lama**: cron harian menghapus notifikasi yang **sudah dibaca** dan > 90 hari (544 baris saat dicek). ✅
+3. **Ekspor Ticketing & Request Schedule** memakai `TombolEkspor` (Excel / Cetak / PNG) seperti menu lain; Excel
+   lama (lembar dashboard & log aktivitas Ticketing) tetap dipakai untuk tombol Excel. ✅
+
+### AV Solution Tools vs aplikasi kembarannya
+Arahan pemilik: tiap alat dibandingkan dengan aplikasi sejenis di luar sana, lalu ditambah alat yang benar-benar
+berguna (bukan sekadar simpan / buka). Semua dihitung di browser - tanpa tabel atau query baru.
+
+| Alat | Kembaran | Celah yang ditutup | Uji |
+|---|---|---|---|
+| SLD | Microsoft Visio | Alat **Panah** (L): garis & panah keterangan bebas - ujung panah / titik / dua arah, warna, tebal, putus-putus, Shift = 0° / 45° / 90°; ikut PDF / PNG / Excel / .vsdx, tidak masuk BOQ | `uji/sld-garis-bebas.ts` (18) |
+| Pustaka | Database ProjectorCentral | Urut per kolom (naik / turun / asli) & saring rentang spesifikasi; proyektor: **Cocok throw ratio** | `uji/pustaka-saring.ts` (9) |
+| Checklist Barang | Aplikasi penerimaan barang gudang | **Pindai SN dengan kamera** (BarcodeDetector, mis. Chrome Android) & lencana **SN ganda** antar barang | `uji/checklist-sn-ganda.ts` (7) |
+| Desain 3D | SketchUp (Scenes) | **Pandangan tersimpan**: sudut kamera bernama, terbang, perbarui, hapus; ikut simpan server / .glb / undo | `uji/desain3d-pandangan.ts` (8) |
+| Kalkulator AV | Kalkulator lensa Axis / Hikvision / IPVM | Sub baru **Kamera**: FOV, px/m, tingkat DORI IEC 62676-4 (25 / 62,5 / 125 / 250 px/m), jarak maks wide & tele, jarak agar meja masuk | `uji/av-kamera.ts` (12) |
+| LED Configurator | NovaStar / configurator pabrikan | Sudah setara: jarak pandang, BTU, MCB & fase, kabel data, pola uji PNG, multi screen, BOM - tidak ditambah | - |
+| Comparison | Situs perbandingan spesifikasi | Sudah setara: sorot unggul, ringkasan, bukti brosur, PDF / PPTX - tidak ditambah | - |
+
+### Desain 3D: data fisik proyektor dari brosur (koreksi pemilik)
+Temuan: semua proyektor memakai satu nilai lensa (+0,22 × lebar), jadi PT-VMZ7ST tampil dengan lensa di kiri
+dilihat dari belakang, padahal di gambar resmi lensanya di kanan saat instal desktop. Sekarang data fisik
+diambil per model dari `lib/data/badan-proyektor.json` (gambar dimensi & buku petunjuk pabrikan):
+
+| Model | Badan (mm) | Sumbu lensa dari tengah, dilihat dari depan | Intake / exhaust |
+|---|---|---|---|
+| PT-VMZ7ST / VMZ6ST | 414 × 120 × 424 | 88 kiri, tinggi 64 | kiri (sisi lensa) / kanan |
+| PT-MZ882 Series | 561 × 190 × 437 | tengah, tinggi 87 | depan / belakang |
+| PT-VMZ71 Series | 399 × 115 × 348 | 95,5 kiri, tinggi 64 | kiri / kanan |
+| PT-TMZ400 | 349 × 88 × 370 | 57,5 kiri, tinggi 48 | kiri / kanan |
+| Vivitek DH2360Z-ST / DH2361Z-ST / DW2350Z-ST | 354 × 124 × 294 | 89,5 **kanan**, tinggi 71 (diukur dari gambar manual) | kanan (sisi lensa) / kiri |
+
+- Mode ceiling membalik badan, jadi lensa & vent ikut pindah sisi.
+- Model di luar daftar: Pustaka › Proyektor punya isian **Badan fisik** (lebar / tinggi / panjang, sumbu lensa,
+  intake, exhaust) dan panel badan di Desain 3D tetap bisa diisi manual.
+- Desain lama: tombol **Terapkan data brosur** muncul bila isian badan beda dari pustaka.
+- Template ikut badan asli: tata letak tim tidak digeser. Imersif lantai jadi **2 unit** PT-MZ882 + ET-ELU20, karena
+  1 unit dengan tonjolan lensa asli 275 mm tidak menutup lantai 6 × 6 m tanpa menembus plafon.
+- Uji: `uji/desain3d-badan-resmi.ts` (30).
 
 ## Dicatat untuk nanti (📝)
 
@@ -187,3 +220,7 @@ dipakai (0 data) → tidak dibuatkan query.
    Incentive 4 titik. Mengganti ke kolom eksplisit menghemat egress tapi berisiko memutus field yang
    dipakai; dikerjakan per menu dengan uji.
 3. Ekspor daftar Tech Note & Learning Center.
+4. **Template simulator Opsi 2**: dengan badan asli PT-MZ882 (561 × 190 × 437 mm), P2 & P3 menghalangi ±16%
+   sinar P1. Perlu keputusan pemilik apakah tata letak Opsi 2 digeser (Opsi 3 & 4 bebas bayangan).
+5. Pustaka brosur belum ada: PT-LMX460 (halaman resmi tidak ditemukan) & Epson. Pergeseran lensa horizontal
+   PT-VMZ7ST di data lensa 35% vs spesifikasi ±20% perlu dicek ulang.

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Modal } from '@/components/shared/Modal';
 import { type Bidang, type EntriPustaka, type JenisPustaka, periksaEntri } from '@/lib/pustaka';
 import { simpanEntri } from './usePustaka';
@@ -53,7 +53,12 @@ export function FormEntri({ jenis, entri, onTutup }: { jenis: JenisPustaka; entr
           <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">{jenis.kelompok === 'artikel' ? 'Judul' : 'Nama / model'} *</span>
           <input value={nama} onChange={e => setNama(e.target.value)} className={kelas} maxLength={120} />
         </label>
-        {jenis.bidang.map(b => <Isian key={b.k} b={b} nilai={data[b.k] ?? ''} onUbah={v => setData(d => ({ ...d, [b.k]: v }))} />)}
+        {jenis.bidang.map((b, i) => (
+          <Fragment key={b.k}>
+            {b.grup && b.grup !== jenis.bidang[i - 1]?.grup && <p className="sm:col-span-2 border-t border-slate-200 pt-3 text-[12px] font-semibold text-slate-700">{b.grup}</p>}
+            <Isian b={b} nilai={data[b.k] ?? ''} onUbah={v => setData(d => ({ ...d, [b.k]: v }))} />
+          </Fragment>
+        ))}
       </div>
       {galat && <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-[12.5px] font-semibold text-rose-700">{galat}</p>}
     </Modal>
