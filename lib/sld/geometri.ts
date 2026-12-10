@@ -103,10 +103,7 @@ function rute(a: Titik, sa: Sisi, b: Titik, sb: Sisi, tengahMentah?: number, bat
   return datar(sa) ? [a, { x: b.x, y: a.y }, b] : [a, { x: a.x, y: b.y }, b];
 }
 
-export function teksLabel(c: Kabel, kode: string) {
-  const isi = (c.teksGaris || c.media).trim();
-  return isi ? `${kode} · ${isi}` : kode;
-}
+export const teksLabel = (c: Kabel): string => (c.teksGaris || c.media).trim();
 
 function letakLabel(titik: Titik[], lebar: number, balik: boolean, f = 1): Titik {
   let terbaik = 0, panjang = -1;
@@ -180,7 +177,7 @@ export function geometri(d: DokSLD): GeoKabel[] {
       return { titik: ruteHindar(a, sa, b, sb, semua, batas) ?? r, awal: i === 0 };
     });
     const k = kode.get(c.id)!;
-    const f = hurufKabel(c, d), lebar = lebarTeks(teksLabel(c, k), LABEL_GARIS.ukuran * f, true) + 1.2 * f;
+    const f = hurufKabel(c, d), lebar = lebarTeks(teksLabel(c), LABEL_GARIS.ukuran * f, true) + 1.2 * f;
     hasil.push({ id: c.id, kode: k, garis: garisList, label: letakLabel(garisList[0].titik, lebar, c.labelBalik, f), lebarLabel: lebar, huruf: f });
   }
   return hasil;

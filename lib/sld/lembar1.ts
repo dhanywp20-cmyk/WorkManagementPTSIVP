@@ -68,9 +68,9 @@ export function svgKabel(d: DokSLD, geo: GeoKabel[]): { garis: string; label: st
       const ujung = keduaUjung(gr.titik, ujungAwal(c, gr.awal), ujungAkhir(c), s.warna, tebal, skalaUjung(c));
       g.push(`<path d="${jalurBulat(ujung.titik, SUDUT_GARIS, lompat?.(k.id))}" fill="none" stroke="${s.warna}" stroke-width="${tebal}" stroke-linejoin="round"${dash}/>${ujung.svg}`);
     }
-    const tl = LABEL_GARIS.tinggi * k.huruf;
-    l.push(`<rect x="${n(k.label.x - k.lebarLabel / 2)}" y="${n(k.label.y - tl / 2)}" width="${n(k.lebarLabel)}" height="${n(tl)}" fill="${WARNA.putih}"/>`
-      + teks(k.label.x, k.label.y, teksLabel(c, k.kode), { ukuran: LABEL_GARIS.ukuran * k.huruf, warna: s.warna, tebal: true, tengah: true, pusatV: true }));
+    const tl = LABEL_GARIS.tinggi * k.huruf, isi = teksLabel(c);
+    if (isi) l.push(`<rect x="${n(k.label.x - k.lebarLabel / 2)}" y="${n(k.label.y - tl / 2)}" width="${n(k.lebarLabel)}" height="${n(tl)}" fill="${WARNA.putih}"/>`
+      + teks(k.label.x, k.label.y, isi, { ukuran: LABEL_GARIS.ukuran * k.huruf, warna: s.warna, tebal: true, tengah: true, pusatV: true }));
   }
   return { garis: g.join(''), label: l.join('') };
 }
