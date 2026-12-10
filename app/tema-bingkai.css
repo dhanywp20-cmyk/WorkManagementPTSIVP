@@ -355,7 +355,7 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
 :root .kerangka-bingkai .bb-aksi { border-radius: 999px; }
 
 /* Kartu sorotan: kartu angka pertama berwarna aksen padat (spesifisitas di atas aturan kartu). */
-:root .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child {
+:root .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child {
   background-color: var(--kc-aksen) !important;
   background-image: linear-gradient(150deg, var(--kc-aksen-terang), var(--kc-aksen) 50%, color-mix(in srgb, var(--kc-aksen) 78%, #000)) !important;
   border-color: color-mix(in srgb, var(--kc-aksen) 78%, #000) !important; color: #fff;
@@ -363,7 +363,7 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
   --color-slate-500: rgba(255, 255, 255, .85); --color-slate-700: rgba(255, 255, 255, .92); --color-slate-900: #fff;
   --color-slate-100: rgba(255, 255, 255, .18); --aksen-ubin: #fff; --gb-e8edf3: rgba(255, 255, 255, .25);
 }
-:root .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child :is(.text-\[30px\], .bb-catatan, h3) { color: #fff !important; }
+:root .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child :is(.text-\[30px\], .bb-angka-besar, .bb-catatan, h3) { color: #fff !important; }
 
 /* ── HP (< 768px): isi tidak terpotong, tombol seragam & nyaman disentuh ──
    - Kepala modul ikut tergulir (tidak menempel) supaya tab yang membungkus tidak memakan layar.
