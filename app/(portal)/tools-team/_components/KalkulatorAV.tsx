@@ -9,6 +9,8 @@ import { KalkulatorProyektor } from './av/KalkulatorProyektor';
 import { KalkulatorRak } from './av/KalkulatorRak';
 import { KalkulatorSinyal } from './av/KalkulatorSinyal';
 import { KalkulatorKonversi } from './av/KalkulatorKonversi';
+import { KalkulatorKonduit } from './av/KalkulatorKonduit';
+import { KalkulatorMikrofon } from './av/KalkulatorMikrofon';
 import { Ikon } from '@/components/shared/Ikon';
 import { useState } from 'react';
 import { RuangBerkas } from './bersama/berkas/isian';
@@ -25,7 +27,9 @@ const SUB_AV = [
   { k: 'daya', judul: 'Daya & Panas', ikon: '⚡', C: KalkulatorDaya },
   { k: 'rak', judul: 'Rak', ikon: '🗄', C: KalkulatorRak },
   { k: 'poe', judul: 'PoE', ikon: '🔌', C: KalkulatorPoE },
+  { k: 'mikrofon', judul: 'Mikrofon', ikon: '🎙', C: KalkulatorMikrofon },
   { k: 'kamera', judul: 'Kamera', ikon: '📷', C: KalkulatorKamera },
+  { k: 'konduit', judul: 'Pipa & Tray Kabel', ikon: '🧵', C: KalkulatorKonduit },
   { k: 'konversi', judul: 'Konversi Satuan', ikon: '🔁', C: KalkulatorKonversi },
 ] as const;
 
