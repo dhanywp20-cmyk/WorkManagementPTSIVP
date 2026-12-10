@@ -19,7 +19,7 @@ import { BilahSimpan } from './sld/BilahSimpan';
 import { useSimpanSLD } from './sld/useSimpanSLD';
 import { gambarDariClipboard, kompresGambar } from './sld/gambar';
 import { GarisMenu, ItemMenu, JudulMenu, kelasIkon, Menu, Pemisah, Sakelar, Segmen, TombolIkon } from './bersama/MenuBilah';
-import { MenuSusun } from './sld/MenuSusun';
+import { BilahSusun } from './sld/BilahSusun';
 import { Sheet2 } from './sld/Sheet2';
 import { CariGanti } from './sld/CariGanti';
 import { KanvasSLD } from './sld/KanvasSLD';
@@ -259,7 +259,6 @@ export function SLD() {
           <TombolIkon ikon={CopyPlus} label="Duplikat (Ctrl+D - tekan lagi mengulang geseran terakhir)" onClick={() => { a.gandakan(); }} disabled={!bisaSalin} />
           <TombolIkon ikon={RotateCw} label="Putar 90° (R)" onClick={() => putar(90)} disabled={!bisaPutar} />
           <TombolIkon ikon={Trash2} label="Hapus (Delete)" onClick={hapusPilihan} disabled={!kanvas || !a.terpilih.length} className="hover:!bg-rose-50 hover:!text-rose-700" />
-          <MenuSusun a={a} kanvas={kanvas} onPesan={t => setPesan({ t })} />
           <div className="ml-auto flex flex-wrap items-center justify-end gap-0.5">
             <CariGanti a={a} buka={cariBuka} onBuka={setCariBuka} onPilih={() => { setSheet(1); setPanelBuka(true); }} />
             <Pemisah />
@@ -322,6 +321,7 @@ export function SLD() {
             </Menu>
           </div>
         </div>
+        {kanvas && <BilahSusun a={a} onPesan={t => setPesan({ t })} />}
         <BilahRuang a={a} konfirmasi={setKonfirmasi} kanan={(
           <div className="flex rounded-lg bg-slate-100 p-0.5" role="tablist" aria-label="Lembar">
             {LEMBAR.map(([n, l]) => {

@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
-import { Copy, FlipHorizontal2, FlipVertical2, Image as IkonFoto, ImagePlus, Plug, RotateCcw, RotateCw, Ruler, Tag, Trash2, Type, Users } from 'lucide-react';
+import { Copy, FlipHorizontal2, FlipVertical2, Image as IkonFoto, ImagePlus, Plug, Replace, RotateCcw, RotateCw, Ruler, Tag, Trash2, Type, Users } from 'lucide-react';
 import { kotakTampak, sudutSah } from '@/lib/sld/geometri';
 import { DAFTAR_IKON } from '@/lib/sld/ikon';
 import { FOTO_PRODUK } from '@/lib/sld/foto-produk';
@@ -13,6 +13,7 @@ import { IsianHurufLabel } from './IsianHuruf';
 import { PilihPosisiLabel } from './PanelPilihan';
 import { PilihModel } from './PilihModel';
 import { AmbilBrosur } from './AmbilBrosur';
+import { GantiPerangkat } from './GantiPerangkat';
 import { kompresGambar } from './gambar';
 import { Angka, Area, Isian, IsianLebarBungkus, kelasKecil, kelasTombol, Teks } from './isian';
 import { MiniIkon } from './PanelKatalog';
@@ -34,6 +35,7 @@ export function PropertiPerangkat({ a, p, tim }: { a: KeadaanSLD; p: Perangkat; 
   const berkas = useRef<HTMLInputElement>(null);
   const [galat, setGalat] = useState('');
   const [sibuk, setSibuk] = useState(false);
+  const [gantiBuka, setGantiBuka] = useState(false);
   const [grup, setGrupState] = useState<Grup>(grupAwal);
   const setGrup = (g: Grup) => { setGrupState(g); try { localStorage.setItem(KUNCI_GRUP, g); } catch { return; } };
   const lain = a.dok.perangkat.filter(x => x.id !== p.id);
@@ -64,6 +66,11 @@ export function PropertiPerangkat({ a, p, tim }: { a: KeadaanSLD; p: Perangkat; 
           <button type="button" className={`${kelasTombol} !px-2.5 text-rose-700`} onClick={() => a.hapus({ jenis: 'p', id: p.id })} aria-label="Hapus perangkat" title="Hapus"><Trash2 size={15} /></button>
         </div>
       </div>
+
+      {gantiBuka ? <GantiPerangkat a={a} p={p} tim={tim} onTutup={() => setGantiBuka(false)} /> : (
+        <button type="button" onClick={() => setGantiBuka(true)} title="Ganti tipe / unit perangkat ini - posisi & kabel tetap"
+          className={`${kelasTombol} w-full !py-1.5 !border-blue-200 !bg-blue-50 !text-blue-700 hover:!bg-blue-100`}><Replace size={15} /> Ganti unit (replace)</button>
+      )}
 
       <div className="grid grid-cols-5 gap-0.5 rounded-xl bg-slate-100 p-0.5" role="tablist" aria-label="Grup pengaturan perangkat">
         {GRUP.map(([g, l, Ikon]) => (
