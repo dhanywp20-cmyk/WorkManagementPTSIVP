@@ -2,10 +2,10 @@
 import { denganNilai } from '@/lib/daftar-pilihan';
 import { banyakPilihan, tukarPilihanTeks, uraiPilihan } from '@/lib/pilihan-ganda';
 
-import { Suspense, type CSSProperties } from 'react';
+import { Suspense, useState, type CSSProperties } from 'react';
 import { isPimpinan } from '@/lib/pimpinan';
 import { MiniPieChart, ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup, PageHeader, ErrorState, MobileListCard, MobileCardBadge, ListEmptyState, StatCard, ModalPortal, Paginasi } from '@/components/shared';
-import { splitTypeLines, fmtDate } from './_components/shared';
+import { splitTypeLines, fmtDate, bisaDicatatKembali, type MovementLog } from './_components/shared';
 import { ViewModal } from './_components/ViewModal';
 import { AddEditModal } from './_components/AddEditModal';
 import { Ikon } from '@/components/shared/Ikon';
@@ -22,6 +22,13 @@ function UnitMovementPageInner() {
     searchQuery, setSearchQuery, daftarEvent, filterYear, setFilterYear, availableYears, exportToExcel, hal,
     logs,
   } = useUnitMovement();
+  const [kembaliLog, setKembaliLog] = useState<MovementLog | null>(null);
+  const tombolKembali = (log: MovementLog) => canAddLog && bolehEditLog(log) && bisaDicatatKembali(log) ? (
+    <button type="button" onClick={() => setKembaliLog(log)} title="Catat barang kembali (buat log Masuk & tutup pinjaman)" aria-label="Catat barang kembali"
+      className="h-7 px-2 rounded-lg flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap">
+      <Ikon nama="📥" ukuran="1em" className="inline-block align-[-0.12em]" />Kembali
+    </button>
+  ) : null;
 
   if (!appReady) return <LoadingScreen message="Memuat Unit Movement Log…" />;
 
@@ -46,6 +53,9 @@ function UnitMovementPageInner() {
       {editLog!==undefined&&<AddEditModal log={editLog} currentUser={currentUser!} teamMembers={teamMembers}
         onClose={()=>setEditLog(undefined)}
         onSave={()=>{setEditLog(undefined);fetchLogs();notify('success',editLog?'Log diperbarui!':'Log ditambahkan!');}}/>}
+      {kembaliLog&&<AddEditModal kembaliDari={kembaliLog} currentUser={currentUser!} teamMembers={teamMembers}
+        onClose={()=>setKembaliLog(null)}
+        onSave={()=>{setKembaliLog(null);fetchLogs();notify('success','Barang dicatat kembali & pinjaman ditutup!');}}/>}
       {deleteConfirm&&(
       <ModalPortal>
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-1100 flex items-center justify-center p-4" style={{background:'rgba(0,0,0,0.6)',backdropFilter:'blur(6px)'}}>
@@ -147,6 +157,7 @@ function UnitMovementPageInner() {
                             <ActionGroup>
                               <ViewIconBtn onClick={()=>setViewLog(loan)} label="Lihat" />
                               {bolehEditLog(loan) && <EditIconBtn onClick={()=>setEditLog(loan)} />}
+                              {tombolKembali(loan)}
                               {!isPimpinan(currentUser) && (
                                 <button onClick={()=>handleMarkReturned(loan)} title="Tandai barang sudah kembali"
                                   className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white transition-all hover:opacity-90"
@@ -253,6 +264,7 @@ function UnitMovementPageInner() {
                   actions={<>
                     <ViewIconBtn onClick={() => setViewLog(log)} label="Lihat" />
                     {bolehEditLog(log) && <EditIconBtn onClick={() => setEditLog(log)} />}
+                    {tombolKembali(log)}
                     {isAdmin && <DeleteIconBtn onClick={() => setDeleteConfirm(log)} />}
                   </>}
                 />
@@ -335,6 +347,7 @@ function UnitMovementPageInner() {
                         <ActionGroup>
                           <ViewIconBtn onClick={()=>setViewLog(log)} label="Lihat" />
                           {bolehEditLog(log) && <EditIconBtn onClick={()=>setEditLog(log)} />}
+                          {tombolKembali(log)}
                           {isAdmin && <DeleteIconBtn onClick={()=>setDeleteConfirm(log)} />}
                         </ActionGroup>
                       </td>

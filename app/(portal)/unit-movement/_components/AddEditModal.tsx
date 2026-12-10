@@ -2,7 +2,7 @@
 import { denganNilai, useDaftarPilihan } from '@/lib/daftar-pilihan';
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { User, MovementLog, KONDISI_BARANG_LIST, KondisiBarang, uploadFiles, splitTypeLines, fmtDate } from './shared';
+import { User, MovementLog, KONDISI_BARANG_LIST, KondisiBarang, uploadFiles, splitTypeLines, fmtDate, adalahPinjaman } from './shared';
 import { MultiFileField } from './MultiFileField';
 import { UrlListField } from './UrlListField';
 import { ModalPortal } from '@/components/shared';
@@ -10,12 +10,19 @@ import { IkonTeks } from '@/components/shared/Ikon';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
 import { createNotificationForAdmins } from '@/lib/notifications';
 
-export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }: {
-  log?:MovementLog|null; currentUser:User; teamMembers:string[]; onClose:()=>void; onSave:()=>void;
+export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClose, onSave }: {
+  log?:MovementLog|null; kembaliDari?:MovementLog|null; currentUser:User; teamMembers:string[]; onClose:()=>void; onSave:()=>void;
 }) {
   const daftarEvent = useDaftarPilihan('unit-event');
   const isEdit = !!log;
-  const [form, setForm] = useState({
+  const asal = kembaliDari ?? null;
+  const [form, setForm] = useState(asal ? {
+    tanggal: tanggalLokal(), status_barang: 'Masuk' as 'Masuk'|'Keluar',
+    nama_pts: asal.nama_pts ?? '', nama_luar: asal.nama_luar ?? '', event: asal.event ?? 'Project',
+    project_name: asal.project_name ?? '', type_barang: asal.type_barang ?? '', serial_number: asal.serial_number ?? '',
+    catatan: `Kembali dari keluar ${fmtDate(asal.tanggal)}`, foto_surat_url: '', foto_barang_url: '',
+    kondisi_barang: (asal.kondisi_barang ?? 'Baik') as KondisiBarang, expected_return_date: '',
+  } : {
     tanggal:              log?.tanggal?.split('T')[0] ?? tanggalLokal(),
     status_barang:        (log?.status_barang ?? 'Keluar') as 'Masuk'|'Keluar',
     nama_pts:             log?.nama_pts      ?? '',
@@ -67,10 +74,15 @@ export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }:
         created_by: currentUser.username,
         kondisi_barang: form.kondisi_barang || null,
         expected_return_date: (!isMasuk && form.expected_return_date) ? form.expected_return_date : null,
+        ...(asal ? { checkout_reference_id: asal.id } : {}),
       };
       if (isEdit) { const {error:e}=await supabase.from('movement_logs').update(payload).eq('id',log!.id); if(e)throw e; }
       else {
         const {data:baru,error:e}=await supabase.from('movement_logs').insert([payload]).select('id').single(); if(e)throw e;
+        if (asal) {
+          const {data:ditutup,error:eKembali}=await supabase.from('movement_logs').update({return_confirmed:true}).eq('id',asal.id).select('id');
+          if (eKembali || !ditutup?.length) throw new Error(`log masuk tersimpan, tetapi status pinjaman belum berubah${eKembali ? `: ${eKembali.message}` : ' (hanya pembuat log atau admin yang boleh menutup pinjaman)'}`);
+        }
         const unit = splitTypeLines(form.type_barang)[0] ?? form.type_barang;
         void createNotificationForAdmins({
           type: 'system', title: `📦 Unit ${isMasuk ? 'masuk' : 'keluar'}: ${form.project_name}`,
@@ -88,8 +100,11 @@ export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }:
       <div className="w-full max-w-lg max-h-full overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 sticky top-0 bg-white z-10 rounded-t-2xl">
           <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{background:'linear-gradient(135deg,#f59e0b,#d97706)'}}>{isEdit?'✏️':'➕'}</span>
-            <h2 className="font-bold text-gray-900">{isEdit?'Edit Movement Log':'Tambah Movement Log'}</h2>
+            <span className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{background:'linear-gradient(135deg,#f59e0b,#d97706)'}}>{isEdit?'✏️':asal?'📥':'➕'}</span>
+            <div>
+              <h2 className="font-bold text-gray-900">{isEdit?'Edit Movement Log':asal?'Catat Barang Kembali':'Tambah Movement Log'}</h2>
+              {asal && <p className="text-[11.5px] text-gray-500">Keluar {fmtDate(asal.tanggal)} · {asal.project_name || '-'} — log Masuk ditautkan & pinjaman ditandai kembali.</p>}
+            </div>
           </div>
           <button aria-label="Tutup" onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">✕</button>
         </div>
@@ -163,9 +178,15 @@ export function AddEditModal({ log, currentUser, teamMembers, onClose, onSave }:
               <input id="f-unit-movement-components-addeditmodal-8" type="date" className={inp} value={form.expected_return_date}
                 onChange={e=>set('expected_return_date',e.target.value)}
                 min={form.tanggal}/>
-              <p className="text-[11px] text-amber-700 mt-1 font-medium">
-                <IkonTeks nama="ℹ" />Isi untuk memantau barang yang belum kembali (Open Loan alert)
-              </p>
+              {adalahPinjaman(form.event) && !form.expected_return_date ? (
+                <p className="text-[11px] text-red-700 mt-1 font-semibold">
+                  <IkonTeks nama="⚠" />Event {form.event} biasanya pinjaman — isi tanggal kembali supaya muncul di pengingat Open Loan &amp; Dashboard.
+                </p>
+              ) : (
+                <p className="text-[11px] text-amber-700 mt-1 font-medium">
+                  <IkonTeks nama="ℹ" />Isi untuk memantau barang yang belum kembali (Open Loan alert)
+                </p>
+              )}
             </div>
           )}
 
