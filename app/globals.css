@@ -734,6 +734,54 @@
 .bb-samping:hover :is(.bb-isi-ubin, [role="tabpanel"])::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); }
 .bb-bento .flex-col.gap-\[7px\] { justify-content: space-between; }
 .bb-kisi-lain { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+/* ── Dashboard v3: kisi proporsional ───────────────────────────────────────────────────────────────
+   Kartu di bawah ringkasan atas: baris kartu 12 kolom (.bb-baris > .bb-sel). Lebar tiap .bb-sel
+   dihitung di IsiBeranda (susunBaris): kartu yang disembunyikan tidak meninggalkan lubang, dan tiap
+   baris selalu penuh. Kartu di dalam .bb-sel mengisi tinggi baris sehingga tepi bawah kartu sejajar. */
+.bb-bawah { margin-top: 4px; }
+.bb-baris { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: stretch; }
+.bb-sel { grid-column: span var(--kol, 12); display: flex; flex-direction: column; min-width: 0; }
+.bb-sel > * { flex: 1 1 auto; min-height: 0; }
+/* Piket di samping kartu tinggi: baris petugas tidak ikut melar, statistik menempel di dasar kartu. */
+.bb-sel .bb-sel-piket .bb-piket-baris { flex: 0 0 auto; min-height: 40px; }
+/* Pie tunggal (mis. Tech Note tidak berhak dilihat) memenuhi kartu, bukan setengah. */
+.bb-sel .bb-pie-kisi:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+
+.bb-kepala-kartu { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-bottom: 10px; }
+.bb-tombol-buka { width: 26px; height: 26px; margin-right: -4px; flex-shrink: 0; display: grid; place-items: center; border-radius: 8px; color: #64748b; transition: background-color .15s ease, color .15s ease; }
+.bb-tombol-buka:hover { background: var(--gb-f1f5f9, #f1f5f9); color: var(--gt-0f172a, #0f172a); }
+.bb-angka-besar { font-size: 32px; font-weight: 900; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--gt-0f172a, #0f172a); }
+.bb-kalimat { margin: 0 0 12px; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--gt-1e293b, #1e293b); }
+.bb-statistik-mini { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--gg-f1f5f9, #f1f5f9); font-size: 11.5px; color: #64748b; min-width: 0; }
+.bb-statistik-mini.bb-statistik-atas { padding-top: 0; margin-top: 0; margin-bottom: 12px; border-top: 0; }
+.bb-statistik-mini b { font-weight: 700; color: var(--gt-0f172a, #0f172a); font-variant-numeric: tabular-nums; }
+
+/* Baris "Perlu perhatian": tiap hal mendesak jadi chip yang bisa diklik langsung ke menunya. */
+
+/* Peringkat sumber tiket: bilah horizontal berurutan (menggantikan donat 80+ irisan yang tak terbaca). */
+.bb-peringkat-wadah { container-type: inline-size; }
+.bb-peringkat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 4px 32px; margin: 0; padding: 0; list-style: none; }
+.bb-peringkat-semua { grid-template-rows: none; grid-auto-flow: row; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
+.bb-peringkat-baris { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 3px 8px; padding: 5px 0; }
+.bb-peringkat-no { font-size: 11px; font-weight: 700; color: #94a3b8; text-align: right; font-variant-numeric: tabular-nums; }
+.bb-peringkat-nama { font-size: 12.5px; font-weight: 600; color: var(--gt-1e293b, #1e293b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-peringkat-angka { font-size: 12.5px; font-weight: 700; color: var(--gt-0f172a, #0f172a); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bb-peringkat-angka small { margin-left: 6px; font-size: 11px; font-weight: 500; color: #94a3b8; }
+.bb-peringkat-bilah { grid-column: 2 / -1; height: 6px; border-radius: 99px; background: var(--gb-e8edf3, #e8edf3); overflow: hidden; }
+.bb-peringkat-bilah i { display: block; height: 100%; border-radius: 99px; transform-origin: 0 50%; animation: bbTumbuhX .9s var(--bb-halus) .15s backwards; }
+@container (max-width: 520px) {
+  .bb-peringkat { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+}
+@container (max-width: 1060px) {
+  .bb-sel { grid-column: span var(--kol-md, 12); }
+}
+@container (max-width: 640px) {
+  .bb-sel { grid-column: span 12; }
+}
+@container (max-width: 420px) {
+  .bb-angka-besar { font-size: 28px; }
+}
 .bb-catatan { margin: 8px 0 0; font-size: 11.5px; font-weight: 500; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bb-panah { flex-shrink: 0; transition: transform .3s var(--bb-pegas); }
 button:hover > .bb-panah { transform: translate(1px, -1px); }
