@@ -31,6 +31,11 @@ cek('tema aksen biru hanya aktif di html.gaya-matte', /tema-aksen-biru\.css/.tes
 cek('selalu Light Mode: tidak mengikuti mode gelap sistem', !/prefers-color-scheme/.test(gelap + global));
 cek('masuk & keluar akun selalu kembali ke Light Mode', /kembaliTerang\(\)/.test((readFileSync('app/(portal)/_kerangka/LayarMasuk.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useLayarMasuk.ts', 'utf8'))) && /kembaliTerang\(\)/.test((readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8'))));
 cek('baris CSS tidak melebihi 300 karakter', gelap.split('\n').every(b => b.length <= 300));
+const dwp = readFileSync('app/tema-dwp.css', 'utf8');
+const aturanDwp = dwp.replace(/\/\*[\s\S]*?\*\//g, '').split('}').map(b => b.split('{')[0].trim()).filter(Boolean);
+cek('karakter DWP dipasang terakhir & hanya di Matte terang', /tema-dwp\.css';\s*import type/.test(readFileSync('app/layout.tsx', 'utf8'))
+  && aturanDwp.length > 3 && aturanDwp.every(s => s.replace(/\([^)]*\)/g, '()').split(',').every(x => x.trim().startsWith('html.gaya-matte:not() '))));
+cek('tombol utama Matte ikut biru logo (warna Admin Tampilan Matte), bukan rose', /--merek-utama: var\(--dwp-biru\)/.test(dwp) && /--dwp-biru: var\(--merek-matte/.test(dwp));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

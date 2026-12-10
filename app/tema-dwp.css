@@ -1,0 +1,46 @@
+/* ── Karakter DWP (logo pita biru → cyan, tulisan navy) — hanya mode Matte terang ─────────────────────
+   Logo DWP: pita membulat bergradasi biru (#1565d8) ke cyan (#22c3e6), titik cyan, teks "Work" navy (#0b2a5b).
+   Sebelumnya tombol utama, tab aktif, paginasi & pemuat di mode Matte memakai --merek-utama (bawaan rose
+   #e11d48), padahal bingkai & ikon sudah biru: dua warna merek bertabrakan di satu layar.
+   - --merek-utama ditulis inline di <html> (lib/merek/inti.ts), jadi ditimpa di <body>: variabel diwariskan
+     ke semua isi halaman, termasuk modal (portal ke body). Login (sebelum bingkai) tetap pakai warna login.
+   - Biru tetap dari Admin Panel > Tampilan Matte (--merek-matte); cyan dicampurkan untuk sisi kanan pita.
+   - Glass & gelap tidak tersentuh. Warna merah untuk galat / hapus tetap merah (kelas rose/red Tailwind). */
+
+html.gaya-matte:not(.gelap) body {
+  --dwp-navy: #0b2a5b;
+  --dwp-biru: var(--merek-matte, #2563eb);
+  --dwp-cyan: #16b4dc;
+  --dwp-pita: linear-gradient(135deg, var(--dwp-biru) 0%, color-mix(in srgb, var(--dwp-biru) 55%, var(--dwp-cyan)) 100%);
+  --merek-utama: var(--dwp-biru);
+  --merek-utama-2: color-mix(in srgb, var(--dwp-biru) 58%, #0891b2);
+  --merek-utama-tembus: color-mix(in srgb, var(--dwp-biru) 12%, transparent);
+}
+
+/* Kepala setiap menu: garis pita tipis di tepi atas + ikon modul berisi pita (seperti tanda logo). */
+html.gaya-matte:not(.gelap) .kerangka-bingkai .kepala-modul {
+  background:
+    linear-gradient(90deg, var(--dwp-biru), var(--dwp-cyan)) top left / 100% 2px no-repeat,
+    var(--kc-permukaan) !important;
+}
+html.gaya-matte:not(.gelap) .kerangka-bingkai .kepala-modul > div > div:first-child > div.rounded-xl:first-child {
+  background: var(--dwp-pita) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--dwp-biru) 55%, transparent);
+}
+
+/* Judul menu memakai navy logo. */
+html.gaya-matte:not(.gelap) .kerangka-bingkai .kepala-modul h1 { color: var(--dwp-navy) !important; }
+
+/* Tab / pilihan aktif biru polos di AV Solution Tools (bg-blue-700) ikut pita, supaya seirama dengan tab alat di atasnya. */
+html.gaya-matte:not(.gelap) .kerangka-bingkai [role="tablist"] > button[aria-selected="true"].bg-blue-700 {
+  background: var(--dwp-pita) !important;
+  border-color: transparent !important;
+}
+
+/* Fokus keyboard: cincin biru logo, terlihat di atas kartu putih. */
+html.gaya-matte:not(.gelap) .kerangka-bingkai :is(button, a, [role="tab"]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dwp-biru) 70%, var(--dwp-cyan));
+  outline-offset: 2px;
+}
