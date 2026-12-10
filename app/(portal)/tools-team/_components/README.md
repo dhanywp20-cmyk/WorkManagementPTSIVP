@@ -131,7 +131,9 @@ menyimpan URL itu (lolos fotoSah), jadi tampil sama di semua akun.
 ## av/ — Kalkulator AV
 
 `KalkulatorLayar`, `KalkulatorDisplay`, `KalkulatorProyektor`, `KalkulatorSinyal`, `KalkulatorAudio`, `KalkulatorDaya`,
-`KalkulatorRak`, `KalkulatorPoE`, `KalkulatorKamera` (FOV & DORI IEC 62676-4, rumus `lib/av/kamera.ts`, uji `uji/av-kamera.ts`)
+`KalkulatorRak`, `KalkulatorPoE`, `KalkulatorKamera` (FOV & DORI IEC 62676-4, rumus `lib/av/kamera.ts`, uji `uji/av-kamera.ts`),
+`KalkulatorMikrofon` (cakupan mic plafon / meja + denah, NOM; `lib/av/mikrofon.ts`), `KalkulatorKonduit` (isi pipa EMT / tray menurut
+NEC Bab 9; `lib/av/konduit.ts`; keduanya diuji `uji/av-konduit-mikrofon.ts`), `KalkulatorKonversi`
 (satu berkas per kalkulator) + `lembar.ts` (lembar cetak bersama).
 
 ## Pola yang dipakai semua alat
