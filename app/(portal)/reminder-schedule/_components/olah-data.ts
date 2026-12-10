@@ -5,6 +5,11 @@ export function saudaraBatch<T extends { id: string; batch_id?: string | null; a
   return daftar.filter(x => x.id !== r.id && x.batch_id === r.batch_id && !x.assigned_to);
 }
 
+export function menungguSupervisor<T extends { routing_status?: string | null; assigned_supervisor_id?: string | null }>(group: T[], userId?: string | null): T | undefined {
+  if (!userId) return undefined;
+  return group.find(x => x.routing_status === 'supervisor_assign' && x.assigned_supervisor_id === userId);
+}
+
 export function kelompokkanReminder<T extends { batch_id?: string | null; project_name?: string | null; title?: string | null; category?: string | null; due_date: string; due_time?: string | null }>(daftar: T[]): T[][] {
   const map = new Map<string, T[]>();
   for (const r of daftar) {

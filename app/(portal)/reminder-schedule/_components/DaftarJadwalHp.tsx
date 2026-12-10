@@ -7,7 +7,7 @@ import type { TeamUser } from '@/lib/jadwal/tampilan';
 import { ViewIconBtn, RescheduleIconBtn, ApproveIconBtn, DeleteIconBtn, MobileListCard, MobileCardBadge, Paginasi } from '@/components/shared';
 import { StatusBadge } from './Badges';
 import { CATEGORY_CONFIG, isDueToday, layakIncentive, diluarIncentive } from './shared';
-import { saudaraBatch } from './olah-data';
+import { saudaraBatch, menungguSupervisor } from './olah-data';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 
 export interface DaftarJadwalHpProps {
@@ -123,9 +123,10 @@ export function DaftarJadwalHp({
                   </button>
                 </>
               )}
-              {currentUser?.id === r.assigned_supervisor_id && r.routing_status === 'supervisor_assign' && (
-                <ApproveIconBtn onClick={() => openSupervisorAssign(r, group)} title="Tugaskan Tim" pulse />
-              )}
+              {(() => {
+                const tunggu = menungguSupervisor(group, currentUser?.id);
+                return tunggu && <ApproveIconBtn onClick={() => openSupervisorAssign(tunggu, group)} title="Tugaskan Tim" pulse />;
+              })()}
               {(isAdmin || isManager) && layakIncentive(r) && (
                 <button aria-label={`Sync ${r.project_name} ke Incentive PTS`}
                   onClick={() => syncKeIncentive(r)} disabled={syncing === r.id}
