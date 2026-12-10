@@ -5,7 +5,8 @@ import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { User, RoomDetail, BrandPicMapping } from '../shared';
 import { RoomSection, type InitialFormType } from '../Modals';
 import { BagianPerangkatRuangan } from './BagianPerangkatRuangan';
-import { PilihanYaTidak } from '../InputPilihan';
+import { CheckGroup, KolomTeks, PilihanYaTidak } from '../InputPilihan';
+import { PERAN_INTERNAL } from '@/lib/peran';
 
 export interface FormRuanganUtamaProps {
   activeRoomIdx: number;
@@ -31,7 +32,10 @@ export interface FormRuanganUtamaProps {
   toggleArr: (arr: string[], val: string) => string[];
 }
 
-export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqRoomMap, brandPicMappings, currentUser, form, roomPhotoMap, rooms, setActiveRoomIdx, setBoqFormFile, setBoqRoomMap, setForm, setRoomPhotoMap, setRooms, setSurveyPhotos, setSurveyPhotosPreviews, surveyPhotoRef, surveyPhotos, surveyPhotosPreviews, toggleArr }: FormRuanganUtamaProps) {
+export function FormRuanganUtama({
+  activeRoomIdx, boqFormFile, boqRoom1Ref, boqRoomMap, brandPicMappings, currentUser, form, roomPhotoMap, rooms, setActiveRoomIdx, setBoqFormFile,
+  setBoqRoomMap, setForm, setRoomPhotoMap, setRooms, setSurveyPhotos, setSurveyPhotosPreviews, surveyPhotoRef, surveyPhotos, surveyPhotosPreviews, toggleArr,
+}: FormRuanganUtamaProps) {
   const merekDisplay = useDaftarPilihan('merek-display');
   const merekMiddleware = useDaftarPilihan('merek-middleware');
   return (
@@ -63,19 +67,7 @@ export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqR
             placeholder="Other kebutuhan..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-teal-400 bg-white outline-hidden" />
         </div>
 
-        <div className="mb-4">
-          <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Solution Product *</label>
-          <div className="flex flex-wrap gap-2">
-            {['Videowall','Signage Display','Videotron','Projector','Kiosk','IFP'].map(opt => {
-              const active = form.solution_product.includes(opt);
-              return <button aria-pressed={active} key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, solution_product: active ? prev.solution_product.filter(x=>x!==opt) : [...prev.solution_product,opt] }))}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
-                <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center shrink-0 ${active ? 'border-teal-500 bg-teal-500' : 'border-gray-400'}`}>{active && <svg aria-hidden="true" focusable="false" className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}</div>
-                {opt}
-              </button>;
-            })}
-          </div>
-        </div>
+        <CheckGroup label="Solution Product *" options={['Videowall','Signage Display','Videotron','Projector','Kiosk','IFP']} value={form.solution_product} onChange={v => setForm(prev => ({ ...prev, solution_product: v }))} />
         <div className="mb-4">
           <input value={form.solution_other} onChange={e => setForm(prev => ({ ...prev, solution_other: e.target.value }))}
             placeholder="Other solution..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-teal-400 bg-white outline-hidden" />
@@ -138,43 +130,33 @@ export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqR
                 })}
               </div>
             </div>
-            <div className="mb-4">
-              <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Jaringan / CMS</label>
-              <div className="flex flex-wrap gap-2">
-                {['Cloud','Onpremise','USB'].map(opt => {
-                  const active = form.jaringan_cms.includes(opt);
-                  return <button aria-pressed={active} key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, jaringan_cms: active ? prev.jaringan_cms.filter(x=>x!==opt) : [...prev.jaringan_cms,opt] }))}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
-                    <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center shrink-0 ${active ? 'border-teal-500 bg-teal-500' : 'border-gray-400'}`}>{active && <svg aria-hidden="true" focusable="false" className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}</div>
-                    {opt}
-                  </button>;
-                })}
-              </div>
-            </div>
+            <CheckGroup label="Jaringan / CMS" options={['Cloud','Onpremise','USB']} value={form.jaringan_cms} onChange={v => setForm(prev => ({ ...prev, jaringan_cms: v }))} />
             <div className="grid grid-cols-2 gap-3">
-              <div><label htmlFor="f-form-require-project-components-modals-22" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Input</label><input id="f-form-require-project-components-modals-22" value={form.jumlah_input} onChange={e => setForm(prev => ({...prev, jumlah_input: e.target.value}))} placeholder="e.g. 4" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
-              <div><label htmlFor="f-form-require-project-components-modals-23" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Output</label><input id="f-form-require-project-components-modals-23" value={form.jumlah_output} onChange={e => setForm(prev => ({...prev, jumlah_output: e.target.value}))} placeholder="e.g. 2" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
+              <KolomTeks label="Jumlah Input" value={form.jumlah_input} onChange={v => setForm(prev => ({ ...prev, jumlah_input: v }))} placeholder="e.g. 4" />
+              <KolomTeks label="Jumlah Output" value={form.jumlah_output} onChange={v => setForm(prev => ({ ...prev, jumlah_output: v }))} placeholder="e.g. 2" />
             </div>
           </div>
         )}
 
         <div className="mb-4 pt-2 border-t border-gray-100">
-          <div className="mb-4">
-            <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Source</label>
-            <div className="flex flex-wrap gap-2">
-              {['PC / Mini PC','Laptop','URL Dashboard','NVR CCTV','Media Player','IPTV','Set Top Box'].map(opt => {
-                const active = form.source.includes(opt);
-                return <button aria-pressed={active} key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, source: active ? prev.source.filter(x=>x!==opt) : [...prev.source,opt] }))}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
-                  <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center shrink-0 ${active ? 'border-teal-500 bg-teal-500' : 'border-gray-400'}`}>{active && <svg aria-hidden="true" focusable="false" className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}</div>
-                  {opt}
-                </button>;
-              })}
-            </div>
-          </div>
+          <CheckGroup label="Source" options={['PC / Mini PC','Laptop','URL Dashboard','NVR CCTV','Media Player','IPTV','Set Top Box']} value={form.source} onChange={v => setForm(prev => ({ ...prev, source: v }))} />
           <div className="flex gap-3 mb-3">
-            {form.source.includes('Laptop') && <div className="flex-1 min-w-0"><label htmlFor="f-form-require-project-components-modals-24" className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1">Qty Laptop</label><input id="f-form-require-project-components-modals-24" type="number" min="1" value={(form).source_laptop_qty||''} onChange={e=>setForm(prev=>({...prev, source_laptop_qty:e.target.value}))} placeholder="1" className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm bg-amber-50 outline-hidden focus:border-amber-400"/></div>}
-            {form.source.includes('PC / Mini PC') && <div className="flex-1 min-w-0"><label htmlFor="f-form-require-project-components-modals-25" className="block text-[11px] font-bold text-blue-600 uppercase tracking-widest mb-1">Qty PC</label><input id="f-form-require-project-components-modals-25" type="number" min="1" value={(form).source_pc_qty||''} onChange={e=>setForm(prev=>({...prev, source_pc_qty:e.target.value}))} placeholder="1" className="w-full border border-blue-200 rounded-lg px-3 py-2 text-sm bg-blue-50 outline-hidden focus:border-blue-400"/></div>}
+            {form.source.includes('Laptop') && (
+              <div className="flex-1 min-w-0">
+                <label htmlFor="f-form-require-project-components-modals-24" className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1">Qty Laptop</label>
+                <input id="f-form-require-project-components-modals-24" type="number" min="1" value={form.source_laptop_qty || ''} placeholder="1"
+                  onChange={e => setForm(prev => ({ ...prev, source_laptop_qty: e.target.value }))}
+                  className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm bg-amber-50 outline-hidden focus:border-amber-400" />
+              </div>
+            )}
+            {form.source.includes('PC / Mini PC') && (
+              <div className="flex-1 min-w-0">
+                <label htmlFor="f-form-require-project-components-modals-25" className="block text-[11px] font-bold text-blue-600 uppercase tracking-widest mb-1">Qty PC</label>
+                <input id="f-form-require-project-components-modals-25" type="number" min="1" value={form.source_pc_qty || ''} placeholder="1"
+                  onChange={e => setForm(prev => ({ ...prev, source_pc_qty: e.target.value }))}
+                  className="w-full border border-blue-200 rounded-lg px-3 py-2 text-sm bg-blue-50 outline-hidden focus:border-blue-400" />
+              </div>
+            )}
           </div>
           <input value={form.source_other} onChange={e => setForm(prev => ({ ...prev, source_other: e.target.value }))}
             placeholder="Other source..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400" />
@@ -184,40 +166,16 @@ export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqR
         <div>
           <PilihanYaTidak label="Camera Conference" value={form.camera_conference} onChange={v => setForm(prev => ({ ...prev, camera_conference: v }))} />
           {form.camera_conference === 'Yes' && <div className="ml-4 mb-4 space-y-3 border-l-2 border-teal-200 pl-4">
-            <div><label htmlFor="f-form-require-project-components-modals-26" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Camera</label><input id="f-form-require-project-components-modals-26" value={form.camera_jumlah} onChange={e => setForm(prev => ({ ...prev, camera_jumlah: e.target.value }))} placeholder="e.g. 2 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
-            <div className="mb-4">
-              <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Tipe Tracking</label>
-              <div className="flex flex-wrap gap-2">
-                {['Auto Tracking','Manual PTZ','Fixed'].map(opt => {
-                  const active = form.camera_tracking.includes(opt);
-                  return <button aria-pressed={active} key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, camera_tracking: active ? prev.camera_tracking.filter(x=>x!==opt) : [...prev.camera_tracking,opt] }))}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
-                    <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center shrink-0 ${active ? 'border-teal-500 bg-teal-500' : 'border-gray-400'}`}>{active && <svg aria-hidden="true" focusable="false" className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}</div>
-                    {opt}
-                  </button>;
-                })}
-              </div>
-            </div>
+            <KolomTeks label="Jumlah Camera" value={form.camera_jumlah} onChange={v => setForm(prev => ({ ...prev, camera_jumlah: v }))} placeholder="e.g. 2 unit" />
+            <CheckGroup label="Tipe Tracking" options={['Auto Tracking','Manual PTZ','Fixed']} value={form.camera_tracking} onChange={v => setForm(prev => ({ ...prev, camera_tracking: v }))} />
           </div>}
         </div>
 
         <div>
           <PilihanYaTidak label="Audio System" value={form.audio_system} onChange={v => setForm(prev => ({ ...prev, audio_system: v }))} />
           {form.audio_system === 'Yes' && <div className="ml-4 mb-4 space-y-3 border-l-2 border-teal-200 pl-4">
-            <div><label htmlFor="f-form-require-project-components-modals-27" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Mixer / DSP</label><input id="f-form-require-project-components-modals-27" value={form.audio_mixer} onChange={e => setForm(prev => ({ ...prev, audio_mixer: e.target.value }))} placeholder="e.g. Yamaha QL1, QSC, etc." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
-            <div className="mb-4">
-              <label className="block text-xs font-bold text-gray-600 tracking-widest uppercase mb-2">Audio Detail</label>
-              <div className="flex flex-wrap gap-2">
-                {['Speaker Ceiling','Speaker Line Array','Subwoofer','Microphone','Amplifier'].map(opt => {
-                  const active = form.audio_detail.includes(opt);
-                  return <button aria-pressed={active} key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, audio_detail: active ? prev.audio_detail.filter(x=>x!==opt) : [...prev.audio_detail,opt] }))}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
-                    <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center shrink-0 ${active ? 'border-teal-500 bg-teal-500' : 'border-gray-400'}`}>{active && <svg aria-hidden="true" focusable="false" className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}</div>
-                    {opt}
-                  </button>;
-                })}
-              </div>
-            </div>
+            <KolomTeks label="Mixer / DSP" value={form.audio_mixer} onChange={v => setForm(prev => ({ ...prev, audio_mixer: v }))} placeholder="e.g. Yamaha QL1, QSC, etc." />
+            <CheckGroup label="Audio Detail" options={['Speaker Ceiling','Speaker Line Array','Subwoofer','Microphone','Amplifier']} value={form.audio_detail} onChange={v => setForm(prev => ({ ...prev, audio_detail: v }))} />
           </div>}
         </div>
         </div>
@@ -225,23 +183,31 @@ export function FormRuanganUtama({ activeRoomIdx, boqFormFile, boqRoom1Ref, boqR
         <div className="mb-4 pt-2 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
           <div>
             <PilihanYaTidak label="Wallplate Input" value={form.wallplate_input} onChange={v => setForm(prev => ({ ...prev, wallplate_input: v }))} />
-            {form.wallplate_input === 'Yes' && <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4"><label htmlFor="f-form-require-project-components-modals-28" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Wallplate</label><input id="f-form-require-project-components-modals-28" value={form.wallplate_jumlah} onChange={e => setForm(prev => ({ ...prev, wallplate_jumlah: e.target.value }))} placeholder="e.g. 3 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>}
+            {form.wallplate_input === 'Yes' && (
+              <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4">
+                <KolomTeks label="Jumlah Wallplate" value={form.wallplate_jumlah} onChange={v => setForm(prev => ({ ...prev, wallplate_jumlah: v }))} placeholder="e.g. 3 unit" />
+              </div>
+            )}
           </div>
           <div>
             <PilihanYaTidak label="Tabletop Input" value={form.tabletop_input} onChange={v => setForm(prev => ({ ...prev, tabletop_input: v }))} />
-            {form.tabletop_input === 'Yes' && <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4"><label htmlFor="f-form-require-project-components-modals-29" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Tabletop</label><input id="f-form-require-project-components-modals-29" value={form.tabletop_jumlah} onChange={e => setForm(prev => ({ ...prev, tabletop_jumlah: e.target.value }))} placeholder="e.g. 2 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>}
+            {form.tabletop_input === 'Yes' && (
+              <div className="ml-4 border-l-2 border-teal-200 pl-4 mb-4">
+                <KolomTeks label="Jumlah Tabletop" value={form.tabletop_jumlah} onChange={v => setForm(prev => ({ ...prev, tabletop_jumlah: v }))} placeholder="e.g. 2 unit" />
+              </div>
+            )}
           </div>
         </div>
 
         <BagianPerangkatRuangan setForm={setForm} form={form} />
 
         <div className="mb-4 pt-2 border-t border-gray-100 space-y-3">
-          <div><label htmlFor="f-form-require-project-components-modals-30" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Ukuran Ruangan (P×L×T)</label><input id="f-form-require-project-components-modals-30" value={form.ukuran_ruangan} onChange={e=>setForm(p=>({...p,ukuran_ruangan:e.target.value}))} placeholder="e.g. 8m×6m×3m" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
-          <div><label htmlFor="f-form-require-project-components-modals-31" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Suggest Tampilan (W×H)</label><input id="f-form-require-project-components-modals-31" value={form.suggest_tampilan} onChange={e=>setForm(p=>({...p,suggest_tampilan:e.target.value}))} placeholder="e.g. 1920×1080 atau 4K" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400"/></div>
-          <div><label htmlFor="f-form-require-project-components-modals-32" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Keterangan Lain</label><textarea id="f-form-require-project-components-modals-32" value={form.keterangan_lain} onChange={e=>setForm(p=>({...p,keterangan_lain:e.target.value}))} rows={2} placeholder="Info tambahan..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400 resize-none"/></div>
+          <KolomTeks label="Ukuran Ruangan (P×L×T)" value={form.ukuran_ruangan} onChange={v => setForm(prev => ({ ...prev, ukuran_ruangan: v }))} placeholder="e.g. 8m×6m×3m" />
+          <KolomTeks label="Suggest Tampilan (W×H)" value={form.suggest_tampilan} onChange={v => setForm(prev => ({ ...prev, suggest_tampilan: v }))} placeholder="e.g. 1920×1080 atau 4K" />
+          <KolomTeks label="Keterangan Lain" value={form.keterangan_lain} onChange={v => setForm(prev => ({ ...prev, keterangan_lain: v }))} placeholder="Info tambahan..." baris={2} />
         </div>
 
-        {!['admin','superadmin','team_pts','team'].includes((currentUser?.role || '').toLowerCase().trim()) && (
+        {!PERAN_INTERNAL.includes((currentUser?.role || '').toLowerCase().trim()) && (
           <div className="pt-2 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label htmlFor="f-form-require-project-components-modals-33" className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-2"><IkonTeks nama="📸" />Foto Survey Ruangan Ini</label>

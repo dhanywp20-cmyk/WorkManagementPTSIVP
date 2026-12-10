@@ -1,6 +1,6 @@
+import { esc } from '@/lib/teks-aman';
 import { ARAH_TAMPAK, type T2, type Tampak2D, type Ukur2D } from '../inti';
 
-const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
 const pts = (pg: T2[]) => pg.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
 export const angkaMm = (v: number) => `${Math.round(v).toLocaleString('id-ID')} mm`;
 

@@ -1,3 +1,4 @@
+import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
 import { esc } from '@/lib/lembar-cetak';
 import { type KotakLayar, type Panggung, SILUET, TINGGI_ORANG, teksUkur, VB_W } from './geometri';
 
@@ -6,7 +7,7 @@ export interface OpsiGambar { penggaris: boolean; satuan: 'm' | 'ft'; konten: Ko
 export interface LabelLangkah { x: number; y: number; nilai: string; sub: string }
 
 const n = (v: number) => Math.round(v * 10) / 10;
-const HURUF = 'Segoe UI, Inter, Arial, sans-serif';
+const HURUF = HURUF_GAMBAR;
 const garis = (x1: number, y1: number, x2: number, y2: number) => `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
 
 function garisUkur(x1: number, y1: number, x2: number, y2: number) {

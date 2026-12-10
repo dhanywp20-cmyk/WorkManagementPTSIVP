@@ -1,3 +1,4 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
 
 import { SISI_VENT } from '@/lib/av/badan-proyektor';
 
@@ -90,7 +91,7 @@ export const KUNCI_MENU_PUSTAKA = 'tools-pustaka';
 export function bolehLihatPustaka(u: { role?: string | null; allowed_menus?: string[] | null; pimpinan?: boolean | null } | null | undefined): boolean {
   if (!u) return false;
   const r = (u.role ?? '').toLowerCase();
-  if (['admin', 'superadmin', 'team', 'team_pts'].includes(r) || u.pimpinan) return true;
+  if (PERAN_INTERNAL.includes(r) || u.pimpinan) return true;
   return Array.isArray(u.allowed_menus) && u.allowed_menus.includes(KUNCI_MENU_PUSTAKA);
 }
 export const jenisPustaka = (v: string) => JENIS_PUSTAKA.find(j => j.v === v);

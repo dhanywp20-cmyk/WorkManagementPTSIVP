@@ -1,3 +1,4 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
 
 export const MIN_PRODUK = 2, MAKS_PRODUK = 4;
 export const MAKS_BYTE_BERKAS = 25_000_000, MAKS_BYTE_TOTAL = 60_000_000;
@@ -36,7 +37,7 @@ export const teksNilai = (n: NilaiSpek, b: Bahasa) =>
 export function bolehPerbandingan(u: { role?: string | null; allowed_menus?: string[] | null; pimpinan?: boolean | null } | null | undefined): boolean {
   if (!u) return false;
   const r = (u.role ?? '').toLowerCase();
-  if (['admin', 'superadmin', 'team', 'team_pts'].includes(r) || u.pimpinan) return true;
+  if (PERAN_INTERNAL.includes(r) || u.pimpinan) return true;
   return Array.isArray(u.allowed_menus) && u.allowed_menus.includes('tools-team');
 }
 

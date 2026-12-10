@@ -1,3 +1,4 @@
+import { PERAN_ADMIN, PERAN_INTERNAL } from '@/lib/peran';
 export const KUNCI_ATURAN_PERBANDINGAN = 'tools.perbandingan';
 
 export interface AturanPerbandingan {
@@ -16,8 +17,8 @@ export const JABATAN_PILIHAN = ['Staff', 'Supervisor', 'Manager', 'Deputy Genera
 
 export const ATURAN_BAWAAN: AturanPerbandingan = {
   wajibVerifikasi: true,
-  langsungRole: ['admin', 'superadmin', 'team', 'team_pts'],
-  verifikatorRole: ['admin', 'superadmin'],
+  langsungRole: [...PERAN_INTERNAL],
+  verifikatorRole: [...PERAN_ADMIN],
   verifikatorTim: ['Team PTS IVP', 'Team PTS MVI'],
   verifikatorJabatan: ['Supervisor', 'Manager', 'Deputy General Manager', 'General Manager', 'Direktur'],
   lolosSemua: true,

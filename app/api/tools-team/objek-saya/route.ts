@@ -1,3 +1,4 @@
+import { POLA_ID } from '@/lib/id-sah';
 import type { TablesInsert } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
@@ -9,7 +10,6 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const TABEL = 'tools_objek_saya';
-const POLA_ID = /^[0-9a-f-]{36}$/i;
 const KOLOM_DAFTAR = 'id, nama, ket, jenis, atur, ukuran_model, updated_at';
 const gagal = (alasan: string, status = 400) => NextResponse.json({ ok: false, alasan }, { status });
 type Db = ReturnType<typeof getAdminClient>;

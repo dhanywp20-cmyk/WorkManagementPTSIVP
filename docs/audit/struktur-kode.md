@@ -340,3 +340,22 @@ Diverifikasi di browser (WebGL swiftshader), build main vs perubahan:
     pilih benda;
   - tangkapan layar hanya berbeda derau render: sekitar 1% piksel, tanpa piksel yang berbeda warna nyata.
 
+
+## 11. Fase 5 — Desember 2026: memusatkan data & bantuan yang tersebar
+
+Ukur ulang (`daftarBerkas` + `ukurIsi` dari `scripts/ukur-struktur.mjs`): **1.307 berkas, 140.794 baris**, berkas
+≥ 600 baris **0** (November: 25), terbesar 400 baris, God line **261 di 116 berkas** (November: 396 di 146).
+Berkas raksasa sudah tidak ada; yang tersisa adalah **data & bantuan yang ditulis ulang di banyak tempat**.
+
+| Ditulis ulang | Tempat | Sekarang satu sumber |
+|---|---|---|
+| Pola UUID `POLA_ID` | 11 route API Tools Team + `request-desain/lampiran-server` | `lib/id-sah.ts` |
+| `esc` (escape HTML / XML) | 7 berkas, 3 varian (sebagian tidak meng-escape `'`) | `lib/teks-aman.ts` (varian lengkap); `lembar-cetak` & `sld/teks` mengekspor ulang |
+| Daftar peran internal `admin / superadmin / team / team_pts` | 9 berkas | `lib/peran.ts` (`PERAN_INTERNAL`, `PERAN_ADMIN`); `PERAN_PTS` di `tools-team` jadi alias |
+| Huruf gambar SVG `Segoe UI, Inter, Arial` | 7 gambar Kalkulator AV & LED | `lib/gambar-bersama.ts` (`HURUF_GAMBAR`) |
+| `muatGambar` (Image → Promise) | 4 berkas | `lib/gambar-bersama.ts` (pesan galat tetap per pemakai) |
+| Grup centang & isian berlabel Form Request | `FormRuanganUtama.tsx` menyalin `CheckGroup` 5× dan label + input 11× | `CheckGroup` & `KolomTeks` di `InputPilihan.tsx`; id label pakai `useId` |
+
+Perilaku sama: isi daftar & regex identik, `includes` tidak bergantung urutan, `esc` lengkap juga sah di SVG / XML
+Visio (`&#39;`). Diuji: `uji-semua` (kecuali `perbandingan-pptx` karena `pptxgenjs` tidak terpasang di laptop), `tsc`,
+ESLint berkas yang diubah, `uji/struktur-kode.mjs`.

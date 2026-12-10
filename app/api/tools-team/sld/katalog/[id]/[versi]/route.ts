@@ -1,3 +1,4 @@
+import { POLA_ID } from '@/lib/id-sah';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { getAdminClient } from '@/lib/supabase-admin';
@@ -6,7 +7,6 @@ import { urlFotoTim } from '@/lib/sld/katalog-tim';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const POLA_ID = /^[0-9a-f-]{36}$/i;
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string; versi: string }> }) {
   const jaga = await pastikanMasuk(req);

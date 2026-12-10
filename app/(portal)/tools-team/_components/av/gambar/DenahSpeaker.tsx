@@ -1,7 +1,8 @@
 'use client';
+import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
 import { f } from '../../bersama/ui';
 
-const HURUF = 'Segoe UI, Inter, Arial, sans-serif';
+const HURUF = HURUF_GAMBAR;
 const W = 720, H = 300, M = 34;
 
 export function DenahSpeaker({ panjangM, lebarM, kolom, baris, diameterM }: { panjangM: number; lebarM: number; kolom: number; baris: number; diameterM: number }) {

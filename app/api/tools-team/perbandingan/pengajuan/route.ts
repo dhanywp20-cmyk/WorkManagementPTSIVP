@@ -1,3 +1,4 @@
+import { POLA_ID } from '@/lib/id-sah';
 import type { Json, TablesUpdate } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import '@/lib/wa/server';
@@ -12,7 +13,6 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const TABEL = 'tools_perbandingan';
-const POLA_ID = /^[0-9a-f-]{36}$/i;
 const URL_MENU = '/tools-team?alat=banding';
 const gagal = (alasan: string, status = 400) => NextResponse.json({ ok: false, alasan }, { status });
 type Db = ReturnType<typeof getAdminClient>;

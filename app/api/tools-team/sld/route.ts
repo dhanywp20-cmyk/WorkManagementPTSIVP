@@ -1,3 +1,4 @@
+import { POLA_ID } from '@/lib/id-sah';
 import type { Json } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
@@ -12,7 +13,6 @@ export const dynamic = 'force-dynamic';
 
 const TABEL = 'tools_sld';
 const VERSI = 'tools_sld_versi';
-const POLA_ID = /^[0-9a-f-]{36}$/i;
 const MAKS_BYTE = 400_000;
 const SIMPAN_VERSI = 20;
 const PER_HALAMAN = 20;

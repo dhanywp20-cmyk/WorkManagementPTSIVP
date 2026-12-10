@@ -1,3 +1,4 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { UserLengkap } from '@/lib/ai-server';
 import type { Cakupan } from '@/lib/integrasi/token';
@@ -41,7 +42,7 @@ export function adalahAtasan(u: UserLengkap): boolean {
 }
 
 export const peranDari = (u: { role?: string | null }) => (u.role ?? '').toLowerCase().trim();
-export const adalahPTS = (u: { role?: string | null }) => ['admin', 'superadmin', 'team', 'team_pts'].includes(peranDari(u));
+export const adalahPTS = (u: { role?: string | null }) => PERAN_INTERNAL.includes(peranDari(u));
 
 export interface AkunTambahan {
   pimpinan: boolean;

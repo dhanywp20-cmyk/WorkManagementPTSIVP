@@ -1,3 +1,4 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
 import type { ModulLED, Hardware, BrandLED } from '@/lib/av/hitung';
 import { bersihkanIsiRak } from '@/lib/av/perangkat-rak';
 import { bacaKoefRasio, bacaPoligonShift } from '@/lib/pustaka';
@@ -179,7 +180,7 @@ export function statusRuangan(req: { status: string; rooms?: { status?: string }
   return req.rooms?.[roomIdx - 1]?.status ?? req.status;
 }
 
-export const PERAN_PTS = ['admin', 'superadmin', 'team_pts', 'team'];
+export const PERAN_PTS = PERAN_INTERNAL;
 
 export function bolehUbahTautan(role: string | null | undefined, status: string): { ok: true } | { ok: false; alasan: string } {
   if (!PERAN_PTS.includes((role ?? '').toLowerCase())) return { ok: false, alasan: 'Hanya tim PTS yang bisa menautkan Design 3D.' };

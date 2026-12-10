@@ -1,3 +1,4 @@
+import { POLA_ID } from '@/lib/id-sah';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { getAdminClient } from '@/lib/supabase-admin';
@@ -10,7 +11,6 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const TABEL = 'tools_pustaka';
-const POLA_ID = /^[0-9a-f-]{36}$/i;
 const MAKS_ENTRI = 2000;
 const gagal = (alasan: string, status = 400) => NextResponse.json({ ok: false, alasan }, { status });
 type Db = ReturnType<typeof getAdminClient>;

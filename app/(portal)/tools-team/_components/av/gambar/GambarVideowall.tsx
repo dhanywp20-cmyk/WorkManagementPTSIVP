@@ -1,7 +1,8 @@
 'use client';
+import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
 import { f } from '../../bersama/ui';
 
-const HURUF = 'Segoe UI, Inter, Arial, sans-serif';
+const HURUF = HURUF_GAMBAR;
 const W = 720, H = 300, KIRI = 30, KANAN = 90, ATAS = 44, BAWAH = 22;
 
 function Ukur({ x1, y1, x2, y2, teks, putar }: { x1: number; y1: number; x2: number; y2: number; teks: string; putar?: boolean }) {

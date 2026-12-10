@@ -1,7 +1,8 @@
 'use client';
+import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
 import { f } from '../../bersama/ui';
 
-const HURUF = 'Segoe UI, Inter, Arial, sans-serif';
+const HURUF = HURUF_GAMBAR;
 const W = 720, H = 230, KIRI = 62, KANAN = 30, ATAS = 28, BAWAH = 44;
 
 export function GambarLempar({ tinggiM, bawahM, dekatM, jauhM, lensaRendahM, lensaTinggiM, plafon }: {

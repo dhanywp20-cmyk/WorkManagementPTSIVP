@@ -1,3 +1,4 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
 
 import { NextRequest } from 'next/server';
 import crypto from 'crypto';
@@ -58,7 +59,7 @@ export async function pastikanAdmin(req: NextRequest): Promise<HasilPenjaga> {
   return masuk;
 }
 
-const PERAN_SEMUA_MENU = ['admin', 'superadmin', 'team', 'team_pts'];
+const PERAN_SEMUA_MENU = PERAN_INTERNAL;
 
 export async function pastikanMenu(req: NextRequest, kunci: string): Promise<HasilPenjaga> {
   const masuk = await pastikanMasuk(req);

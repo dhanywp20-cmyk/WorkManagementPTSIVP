@@ -1,3 +1,4 @@
+import { esc } from '@/lib/teks-aman';
 import { bersihkanDok } from '@/lib/sld/dok';
 import { barisPerangkat, type BarisPerangkat } from '@/lib/sld/turunan';
 import { jumlahRuang, namaRuangKe, semuaRuang } from '@/lib/sld/ruang';
@@ -51,7 +52,6 @@ export function dokTautanSld(requestId: string, t: Pick<TautanSld, 'id' | 'versi
 export const ringkasanSld = (d: DokSLD): BarisPerangkat[] => semuaRuang(d).flatMap((r, i) =>
   barisPerangkat(r).map(b => (jumlahRuang(d) > 1 ? { ...b, kategori: `${namaRuangKe(d, i)} · ${b.kategori}` } : b)));
 
-const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
 export interface IsiSeksiSld { t: TautanSld; dok: DokSLD | null; gambar?: string }
 

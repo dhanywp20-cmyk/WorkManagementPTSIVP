@@ -1,7 +1,8 @@
 'use client';
+import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
 import type { ItemRak } from '@/lib/av/audio-jaringan';
 
-const HURUF = 'Segoe UI, Inter, Arial, sans-serif';
+const HURUF = HURUF_GAMBAR;
 const TINGGI_U = 13, LEBAR = 230, REL = 22, ATAS = 12;
 const WARNA = ['#1e3a8a', '#0f766e', '#7c2d12', '#4c1d95', '#334155', '#155e75', '#713f12'];
 
