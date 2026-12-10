@@ -1,5 +1,6 @@
 'use client';
 import type { CSSProperties } from 'react';
+import { hitungSla, type HasilSla } from '@/lib/tiket/sla';
 import { useRouter } from 'next/navigation';
 import {
   ListEmptyState, ErrorState, MobileListCard, MobileCardBadge, Paginasi,
@@ -10,6 +11,15 @@ import { formatDateTime, statusColors, TAHUN_TERBARU } from './shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { useKonteksTicket } from './konteks-ticket';
 import { tukarPilihanTeks, uraiPilihan } from '@/lib/pilihan-ganda';
+
+
+const WARNA_SLA: Record<HasilSla['tingkat'], string> = {
+  aman: 'bg-emerald-50 text-emerald-700',
+  hampir: 'bg-amber-100 text-amber-800',
+  lewat: 'bg-red-100 text-red-700',
+};
+const judulSla = (t: { priority?: string | null }, sla: HasilSla) =>
+  `Prioritas ${t.priority ?? 'Medium'}: respons maksimal ${sla.batasJam} jam sejak aktivitas terakhir`;
 
 export function TicketListBody() {
   const k = useKonteksTicket();
@@ -84,6 +94,7 @@ export function TicketListBody() {
                     {ticket.status === "Solved" ? "⚠️ Overdue" : "🚨 Overdue"}
                   </MobileCardBadge>
                 )}
+                {(() => { const sla = hitungSla(ticket); return sla && <MobileCardBadge className={WARNA_SLA[sla.tingkat]}><span title={judulSla(ticket, sla)}>⏱ {sla.label}</span></MobileCardBadge>; })()}
               </>}
               fields={[
                 { label: "Issue",   value: ticket.issue_case },
@@ -243,6 +254,7 @@ export function TicketListBody() {
                     <div className="flex flex-col gap-1 items-start max-w-full">
                       <span className={`inline-block max-w-full px-1.5 py-0.5 text-[11px] font-bold leading-tight ${ticket.status === "Waiting Approval" ? statusColors["Waiting Approval"] : statusColors[ticket.status] || statusColors["Pending"]}`}>{ticket.status === "Waiting Approval" ? "⏳ Waiting Approval" : ticket.status}</span>
                       {overdue && <span className={`inline-block max-w-full px-1.5 py-0.5 text-[11px] font-bold leading-tight ${ticket.status === "Solved" ? "bg-purple-100 text-purple-800" : statusColors["Overdue"]}`}>{ticket.status === "Solved" ? "⚠️ Solved Overdue" : "🚨 Overdue"}</span>}
+                      {(() => { const sla = hitungSla(ticket); return sla && <span title={judulSla(ticket, sla)} className={`inline-block max-w-full px-1.5 py-0.5 rounded-sm text-[11px] font-bold leading-tight whitespace-nowrap ${WARNA_SLA[sla.tingkat]}`}>⏱ {sla.label}</span>; })()}
                       {ticket.services_status && <span className={`inline-block max-w-full px-1.5 py-0.5 text-[11px] font-bold leading-tight ${statusColors[ticket.services_status]}`}>Svc: {ticket.services_status}</span>}
                       {ticket.status === "Onsite" && (
                         <button

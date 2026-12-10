@@ -6,16 +6,12 @@ import { appLink } from '@/lib/app-url';
 import { catatCron } from '@/lib/cron-catat';
 import { kirimAlertKesehatan } from '@/lib/kesehatan/server';
 import { pesanGalat } from '@/lib/galat/pesan';
+import { SLA_JAM, SLA_JAM_BAWAAN, STATUS_DIPANTAU_SLA } from '@/lib/tiket/sla';
 
 export const dynamic = 'force-dynamic';
 
-const ESCALATION_HOURS: Record<string, number> = {
-  Critical : 4,
-  High     : 12,
-  Medium   : 24,
-  Low      : 48,
-};
-const DEFAULT_HOURS = 24;
+const ESCALATION_HOURS = SLA_JAM;
+const DEFAULT_HOURS = SLA_JAM_BAWAAN;
 
 function isAuthorized(request: NextRequest): boolean {
   const secret = process.env.CRON_SECRET;
@@ -69,7 +65,7 @@ async function runEscalation(supabase: ReturnType<typeof klienCron>) {
   const { data: tickets } = await supabase
     .from('tickets')
     .select('id, project_name, issue_case, assign_name, status, priority, created_at, escalation_notified_at, activity_logs(created_at)')
-    .in('status', ['Pending', 'Call', 'Onsite', 'In Progress', 'Waiting sparepart', 'Waiting PO from Sales', 'Submit RMA']);
+    .in('status', STATUS_DIPANTAU_SLA);
 
   if (!tickets?.length) return { escalated: 0 };
 
