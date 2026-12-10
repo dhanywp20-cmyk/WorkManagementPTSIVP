@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { bagianBoq, type BarisBoq, CSS_BOQ, GAYA_BOQ, htmlGambarBoq, infoBoq, judulBoq, type KolomEditBoq, KOLOM_BOQ, LEBAR_BOQ, lebarPx, ptPx } from '@/lib/sld/boq';
+import { bagianBoq, bagianKabelBoq, type BarisBoq, CSS_BOQ, GAYA_BOQ, htmlGambarBoq, infoBoq, judulBoq, type KolomEditBoq, KOLOM_BOQ, LEBAR_BOQ, lebarPx, ptPx } from '@/lib/sld/boq';
 import type { KeadaanSLD } from './useKeadaanSLD';
 
 const CSS_ISI = `.boq-isi{display:block;width:100%;min-height:${ptPx(GAYA_BOQ.tinggiBaris) - 4}px;border:0;margin:0;padding:0;background:transparent;font:inherit;color:inherit;`
@@ -18,6 +18,7 @@ function Isian({ a, r, k, placeholder }: { a: KeadaanSLD; r: BarisBoq; k: KolomE
 
 export function LembarBoq({ a }: { a: KeadaanSLD }) {
   const bagian = useMemo(() => bagianBoq(a.proyek), [a.proyek]);
+  const kabel = useMemo(() => bagianKabelBoq(a.proyek), [a.proyek]);
   const wadah = useRef<HTMLDivElement>(null);
   const [lebar, setLebar] = useState(1200);
   useEffect(() => {
@@ -33,6 +34,7 @@ export function LembarBoq({ a }: { a: KeadaanSLD }) {
       <p className="rounded-lg bg-blue-50 border border-blue-200 px-3 py-2 text-[12.5px] text-blue-900">
         Klik sel <b>Kategori</b>, <b>Merek</b>, <b>Model</b>, <b>Spesifikasi Singkat</b> atau <b>Fungsi di Solusi</b> untuk mengisi / menyesuaikan.
         Kategori, merek &amp; model terisi otomatis dari perangkat di Sheet 1; perubahan di sini hanya untuk BOQ. <b>Harga</b> sengaja kosong untuk diisi sales.
+        Seksi <b>Kabel</b> muncul otomatis bila panjang kabel diisi di Properti kabel (qty = total meter, dibulatkan ke atas).
       </p>
       <div ref={wadah} className="overflow-auto rounded-xl border border-slate-200 bg-slate-100 p-4 max-h-[78vh]" style={{ colorScheme: 'light' }}>
         <style>{CSS_BOQ + CSS_ISI}</style>
@@ -65,6 +67,17 @@ export function LembarBoq({ a }: { a: KeadaanSLD }) {
                 {!bg.baris.length && <tr><td colSpan={KOLOM_BOQ.length} style={{ height: 'auto', color: '#64748b' }}>Belum ada perangkat di ruangan ini.</td></tr>}
               </tbody>
             ))}
+            {kabel && (
+              <tbody>
+                <tr><td className="seksi" colSpan={KOLOM_BOQ.length}>{kabel.judul}</td></tr>
+                {kabel.baris.map(r => (
+                  <tr key={r.no} className="kabel">
+                    <td className="c">{r.no}</td><td /><td>{r.kategori}</td><td>{r.merek}</td><td className="b">{r.model}</td><td>{r.spek}</td><td />
+                    <td className="qty">{r.qty}</td><td className="c">{r.satuan}</td><td className="harga" /><td className="total">-</td>
+                  </tr>
+                ))}
+              </tbody>
+            )}
           </table>
         </div>
       </div>

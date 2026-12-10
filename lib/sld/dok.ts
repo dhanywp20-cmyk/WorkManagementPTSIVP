@@ -4,6 +4,7 @@ import { rasioDinding } from './dinding';
 import { URUTAN_JENIS } from './gaya';
 import { sudutSah } from './geometri';
 import { bersihkanGayaUjung } from './ujung-garis';
+import { panjangKabelSah } from './panjang-kabel';
 import { bersihkanKelompok } from './kelompok';
 import { GAYA_ZONA, TEBAL_ZONA } from './zona';
 import { PANJANG_MIN_GARIS } from './garis-bebas';
@@ -69,7 +70,8 @@ const SISI: PilihSisi[] = ['auto', 'kiri', 'kanan', 'atas', 'bawah'];
 
 function bersihkanUjung(v: unknown): Ujung {
   const u = (v ?? {}) as Record<string, unknown>;
-  return { p: teks(u.p, 40), nama: teks(u.nama, 120), port: teks(u.port, 120), sisi: SISI.includes(u.sisi as PilihSisi) ? (u.sisi as PilihSisi) : 'auto' };
+  const panjang = panjangKabelSah(u.panjang);
+  return { p: teks(u.p, 40), nama: teks(u.nama, 120), port: teks(u.port, 120), sisi: SISI.includes(u.sisi as PilihSisi) ? (u.sisi as PilihSisi) : 'auto', ...(panjang ? { panjang } : {}) };
 }
 
 export function bersihkanGambarSLD(v: unknown): string | undefined {

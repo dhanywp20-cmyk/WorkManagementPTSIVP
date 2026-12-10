@@ -33,7 +33,7 @@ export interface Perangkat {
   kunci?: boolean;
 }
 
-export interface Ujung { p: string; nama: string; port: string; sisi: PilihSisi }
+export interface Ujung { p: string; nama: string; port: string; sisi: PilihSisi; panjang?: number }
 
 export type JenisUjung = 'tidak' | 'panah' | 'terbuka' | 'titik' | 'lingkaran' | 'berlian' | 'garis';
 
