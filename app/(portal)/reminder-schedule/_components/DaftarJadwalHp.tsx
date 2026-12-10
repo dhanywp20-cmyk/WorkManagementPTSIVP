@@ -113,7 +113,7 @@ export function DaftarJadwalHp({
                 <>
                   <ApproveIconBtn onClick={() => {
                     setApproveTarget(r);
-                    setApproveBatchSiblings(group.filter(gr => gr.id !== r.id && gr.batch_id === r.batch_id && !gr.assigned_to));
+                    setApproveBatchSiblings(r.batch_id ? group.filter(gr => gr.id !== r.id && gr.batch_id === r.batch_id && !gr.assigned_to) : []);
                     setApproveAssignTo(''); setApproveDate(r.due_date); setApproveTime(r.due_time);
                   }} title="Setujui & Tugaskan" pulse />
                   <button aria-label="Tolak" onClick={() => handleAdminReject(r)} title="Tolak"

@@ -101,7 +101,7 @@ export function ReminderDetailPopup({ detailReminder }: { detailReminder: Remind
                 </>
               )}
               {currentUser?.id === detailReminder.assigned_supervisor_id && detailReminder.routing_status === 'supervisor_assign' && (
-                <TombolTugaskan ukuran="kecil" onClick={() => openSupervisorAssign(detailReminder, [detailReminder, ...reminders.filter(gr => gr.id !== detailReminder.id && gr.batch_id === detailReminder.batch_id)])}>Tugaskan Tim</TombolTugaskan>
+                <TombolTugaskan ukuran="kecil" onClick={() => openSupervisorAssign(detailReminder, detailReminder.batch_id ? [detailReminder, ...reminders.filter(gr => gr.id !== detailReminder.id && gr.batch_id === detailReminder.batch_id)] : [detailReminder])}>Tugaskan Tim</TombolTugaskan>
               )}
               {bolehEditReminder(detailReminder) && detailReminder.status !== 'done' && (
                 <button onClick={() => { setRescheduleTarget(detailReminder); }}

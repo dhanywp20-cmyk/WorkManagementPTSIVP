@@ -268,7 +268,7 @@ export function TabelJadwal({
                       <>
                         <ApproveIconBtn onClick={() => {
                           setApproveTarget(group[0]);
-                          setApproveBatchSiblings(group.filter(gr => gr.id !== group[0].id && gr.batch_id === group[0].batch_id && !gr.assigned_to));
+                          setApproveBatchSiblings(group[0].batch_id ? group.filter(gr => gr.id !== group[0].id && gr.batch_id === group[0].batch_id && !gr.assigned_to) : []);
                           setApproveAssignTo('');
                           setApproveDate(group[0].due_date);
                           setApproveTime(group[0].due_time);

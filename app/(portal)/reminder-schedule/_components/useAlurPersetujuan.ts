@@ -72,7 +72,8 @@ export function useAlurPersetujuan(k: AlurPersetujuanKonteks) {
 
   const openSupervisorAssign = (r: Reminder, group: Reminder[]) => {
     setSupervisorAssignTarget(r);
-    setSupervisorAssignBatchSiblings(group.filter(gr => gr.id !== r.id && gr.batch_id === r.batch_id && !gr.assigned_to));
+    // Tanpa batch_id = tiket berdiri sendiri; null === null jangan dianggap satu batch.
+    setSupervisorAssignBatchSiblings(r.batch_id ? group.filter(gr => gr.id !== r.id && gr.batch_id === r.batch_id && !gr.assigned_to) : []);
     setSupervisorAssignTo('');
   };
 
