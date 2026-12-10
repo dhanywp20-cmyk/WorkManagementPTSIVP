@@ -7,6 +7,8 @@ import { IkonTeks } from '@/components/shared/Ikon';
 import { DaftarRequest } from '../DaftarRequest';
 import { useKonteksRequest } from '../konteks-request';
 import { dataEksporRequest } from '../ekspor-request';
+import { PapanRequest } from '../PapanRequest';
+import { NILAI_DAFTAR_PAPAN, OPSI_DAFTAR_PAPAN, PilihTampilan, useTampilan } from '@/components/shared/PilihTampilan';
 
 export function KontenHalamanRequest() {
   const k = useKonteksRequest();
@@ -19,6 +21,7 @@ export function KontenHalamanRequest() {
     setFilterHandler, setFilterKebutuhan, setFilterMonth, setFilterStatus, setFilterYear, setSearchQuery, setSearchSales
   } = k.filter;
   const { bulkDeleting, selectMode, selectedIds, setBulkConfirm, setSelectMode, setSelectedIds } = k.pilih;
+  const [tampilan, setTampilan] = useTampilan('request-design', NILAI_DAFTAR_PAPAN, 'daftar');
   return (
     <>
       <div className="flex-1 overflow-y-auto mx-auto w-full px-5 py-5 space-y-4">
@@ -75,8 +78,9 @@ export function KontenHalamanRequest() {
 
           <div className="flex flex-wrap items-center justify-between px-3 py-2 sm:px-6 sm:py-4" style={{ borderBottom: '1px solid rgba(0,0,0,0.07)' }}>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Ticket List</span>
+              <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Request List</span>
               <span className="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full">{loading ? '…' : filteredRequests.length}</span>
+              <PilihTampilan label="Tampilan request" nilai={tampilan} opsi={OPSI_DAFTAR_PAPAN} onPilih={setTampilan} />
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">
               <TombolEkspor jumlah={filteredRequests.length} data={() => dataEksporRequest(filteredRequests, [['Project', searchQuery], ['Sales', searchSales],
@@ -147,7 +151,7 @@ export function KontenHalamanRequest() {
                 className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{ background: 'rgba(220,38,38,0.12)', color: '#dc2626', border: '1px solid rgba(220,38,38,0.25)' }}><IkonTeks nama="🗑" />Reset Semua</button>
             </div>
           )}
-          <DaftarRequest />
+          {tampilan === 'papan' ? <PapanRequest /> : <DaftarRequest />}
         </div>
       </div>
     </>

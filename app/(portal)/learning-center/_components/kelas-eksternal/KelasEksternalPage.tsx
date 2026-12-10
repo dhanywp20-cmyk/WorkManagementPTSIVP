@@ -11,6 +11,7 @@ import { FormKelas } from './FormKelas';
 import { HasilKelas } from './HasilKelas';
 import { LayarHost, masukLayarPenuh } from './LayarHost';
 import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { tabTampak } from '@/lib/tab-tampak';
 
 type Baris = KelasEksternal & StatusLive & { jumlahPeserta: number; jumlahSelesai: number; rataRata: number | null };
 
@@ -68,7 +69,7 @@ export function KelasEksternalPage() {
   const adaMenunggu = (daftar ?? []).some(k => k.mode_mulai === 'admin' && !k.dimulai_pada && k.aktif);
   useEffect(() => {
     if (!adaMenunggu) return;
-    const t = window.setInterval(() => { void muat(); }, 10_000);
+    const t = window.setInterval(() => { if (tabTampak()) void muat(); }, 10_000);
     return () => window.clearInterval(t);
   }, [adaMenunggu, muat]);
 

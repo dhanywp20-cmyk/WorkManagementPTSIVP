@@ -42,21 +42,32 @@ const hariBerikut = (tanggal: string) => {
   return `${t.getUTCFullYear()}${dua(t.getUTCMonth() + 1)}${dua(t.getUTCDate())}`;
 };
 
-export function buatIcs(a: AcaraKalender, sekarang = new Date()): string {
+const stempelUtc = (t: Date) =>
+  `${t.getUTCFullYear()}${dua(t.getUTCMonth() + 1)}${dua(t.getUTCDate())}T${dua(t.getUTCHours())}${dua(t.getUTCMinutes())}${dua(t.getUTCSeconds())}Z`;
+
+function barisAcara(a: AcaraKalender, stempel: string): string[] {
   const jamSah = !!a.jam && /^\d{1,2}:\d{2}/.test(a.jam);
-  const stempel = `${sekarang.getUTCFullYear()}${dua(sekarang.getUTCMonth() + 1)}${dua(sekarang.getUTCDate())}T${dua(sekarang.getUTCHours())}${dua(sekarang.getUTCMinutes())}${dua(sekarang.getUTCSeconds())}Z`;
   const waktu = jamSah
     ? [`DTSTART:${utcDariWib(a.tanggal, a.jam!)}`, `DTEND:${utcDariWib(a.tanggal, a.jam!, a.durasi ?? 120)}`]
     : [`DTSTART;VALUE=DATE:${a.tanggal.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${hariBerikut(a.tanggal)}`];
-  const baris = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PTS IVP//Work Management//ID', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+  return [
     'BEGIN:VEVENT', `UID:${a.uid}@work-management-ptsivp`, `DTSTAMP:${stempel}`, ...waktu,
     `SUMMARY:${escIcs(a.judul)}`,
     ...(a.lokasi ? [`LOCATION:${escIcs(a.lokasi)}`] : []),
     ...(a.keterangan ? [`DESCRIPTION:${escIcs(a.keterangan)}`] : []),
     ...(a.url ? [`URL:${a.url}`] : []),
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escIcs(a.judul)}`, 'TRIGGER:-PT1H', 'END:VALARM',
-    'END:VEVENT', 'END:VCALENDAR',
+    'END:VEVENT',
+  ];
+}
+
+export function buatIcsBanyak(daftar: AcaraKalender[], sekarang = new Date()): string {
+  const stempel = stempelUtc(sekarang);
+  const baris = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PTS IVP//Work Management//ID', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    ...daftar.flatMap(a => barisAcara(a, stempel)), 'END:VCALENDAR',
   ];
   return baris.map(lipat).join('\r\n') + '\r\n';
 }
+
+export const buatIcs = (a: AcaraKalender, sekarang = new Date()): string => buatIcsBanyak([a], sekarang);

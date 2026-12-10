@@ -10,6 +10,7 @@ import { adalahLive, hapusDraf, panggilKelas, simpanTokenPeserta, type Hasil, ty
 import { KuisLive } from './_bagian/KuisLive';
 import { LayarQuiz } from './_bagian/LayarQuiz';
 import { PutaranMemuat } from '@/components/shared/LoadingScreen';
+import { tabTampak } from '@/lib/tab-tampak';
 
 const CEK_MULAI_MS = 4000;
 
@@ -53,6 +54,7 @@ export default function HalamanKelas() {
   useEffect(() => {
     if (!menungguDiRuang) return;
     const t = window.setInterval(async () => {
+      if (!tabTampak()) return;
       const r = await panggilKelas<InfoKelas>(token);
       if (!r.ok) return;
       setInfo(r.data);

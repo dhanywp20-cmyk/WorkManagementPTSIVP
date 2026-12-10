@@ -7,6 +7,7 @@ import { useKonteksTicket } from './konteks-ticket';
 import { banyakPilihan, teksPilihan, uraiPilihan } from '@/lib/pilihan-ganda';
 import { TombolEkspor } from '@/components/shared/TombolEkspor';
 import { dataEksporTiket } from './data-ekspor';
+import { NILAI_DAFTAR_PAPAN, OPSI_DAFTAR_PAPAN, PilihTampilan, useTampilan } from '@/components/shared/PilihTampilan';
 
 export function FilterBar() {
   const k = useKonteksTicket();
@@ -19,12 +20,14 @@ export function FilterBar() {
   } = k.filter;
   const { selectMode, setSelectMode, setSelectedIds, selectedIds, bulkDeleting, setBulkConfirm } = k.pilih;
   const { jalankanEksporExcel: onExport } = k.aksi;
+  const [tampilan, setTampilan] = useTampilan('ticketing', NILAI_DAFTAR_PAPAN, 'daftar');
   return (
     <>
       <div className="flex flex-wrap items-center justify-between px-3 py-2 sm:px-6 sm:py-4 border-b" style={{ borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
         <div className="flex items-center gap-3">
           <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Ticket List</span>
           <span className="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full">{ticketsLoading ? "..." : filteredTickets.length}</span>
+          <PilihTampilan label="Tampilan ticket" nilai={tampilan} opsi={OPSI_DAFTAR_PAPAN} onPilih={setTampilan} />
         </div>
         <div className="flex items-center gap-2 mt-2 sm:mt-0">
           {canManageTickets && (

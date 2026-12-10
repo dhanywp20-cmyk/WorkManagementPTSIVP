@@ -5,6 +5,8 @@ import { FilterBar } from './FilterBar';
 import { ReminderListBody } from './ReminderListBody';
 import { useKonteksJadwal } from './konteks-jadwal';
 import { MiniCalendar } from './MiniCalendar';
+import { KalenderJadwal } from './KalenderJadwal';
+import { NILAI_DAFTAR_KALENDER, useTampilan } from '@/components/shared/PilihTampilan';
 
 export function IsiJadwal() {
   const k = useKonteksJadwal();
@@ -19,6 +21,7 @@ export function IsiJadwal() {
   const { calOnlyDay, calendarMonth, setCalOnlyDay, setCalendarMonth, view } = k.tampilan;
   const { bulkDeleting, selectMode, selectedIds, setBulkConfirm, setSelectMode, setSelectedIds } = k.pilih;
   const { handleExportExcel } = k.aksi;
+  const [mode] = useTampilan('jadwal', NILAI_DAFTAR_KALENDER, 'daftar');
   return (
     <>
       <div className="flex-1 overflow-y-auto mx-auto w-full px-2.5 py-3 space-y-3 sm:px-5 sm:py-5 sm:space-y-4">
@@ -87,10 +90,10 @@ export function IsiJadwal() {
                   productFilter={productFilter}
                 />
 
-                <ReminderListBody />
+                {mode === 'kalender' ? <KalenderJadwal /> : <ReminderListBody />}
               </div>
 
-              {!isGuest && (
+              {!isGuest && mode !== 'kalender' && (
                 <div className="hidden xl:block shrink-0">
                   <MiniCalendar
                     reminders={reminders}
