@@ -26,7 +26,8 @@ export function KartuBom({ a }: { a: AlatLED }) {
           <Angka label="Kabel LAN ke layar" nilai={bom.panjangLAN} satuan="m" onUbah={v => v >= 1 && setBom({ ...bom, panjangLAN: v })} />
           <Angka label="PPN" nilai={bom.ppn} satuan="%" onUbah={v => v >= 0 && v <= 30 && setBom({ ...bom, ppn: v })} />
         </div>
-        <TabelBom baris={barisBom} harga={harga} setHarga={setHarga} ppn={bom.ppn} nilai={nilaiPenawaran} />
+        <TabelBom baris={barisBom} harga={harga} setHarga={setHarga} ppn={bom.ppn} nilai={nilaiPenawaran}
+          judulExcel={[adaHarga ? 'Penawaran LED' : 'BOM LED', labelLED, project].filter(Boolean).join(' - ')} filterExcel={[['Project', project], ['Customer', customer], ['Layar', labelLED]]} />
         <KirimAlat sumber="BOM LED Configurator" project={project} sld={keSld}
           checklist={() => barisBom.filter(b => b.qty > 0).map(b => ({ nama: b.item, qty: b.qty, satuan: b.satuan, ket: b.ket }))} />
         <Catatan>Receiving card & port dari Screen Connection, sirkuit & MCB dari Power Connection. Isi harga satuan untuk membuat lembar penawaran (harga ikut tersimpan bersama hitungan{hanyaLihat ? '' : ' saat Simpan'}).</Catatan>

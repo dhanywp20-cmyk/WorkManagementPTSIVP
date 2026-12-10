@@ -1,15 +1,41 @@
 'use client';
 import type React from 'react';
+import { useState } from 'react';
 import type { BarisBOM } from '@/lib/av/hitung-bom';
+import { type BarisBomExcel, dataEksporBom } from '@/lib/av/bom-excel';
+import { type Ekspor, eksporExcel } from '@/lib/ekspor-tabel';
+import { Ikon } from '@/components/shared/Ikon';
 import { rupiah } from './cetak';
 
-export function TabelBom({ baris, harga, setHarga, ppn, nilai }: {
+function TombolExcelBom({ data }: { data: () => Ekspor<BarisBomExcel> }) {
+  const [sibuk, setSibuk] = useState(false);
+  const [galat, setGalat] = useState('');
+  const unduh = async () => {
+    setSibuk(true); setGalat('');
+    try { await eksporExcel(data()); } catch (x) { setGalat(x instanceof Error ? x.message : 'Gagal mengekspor.'); }
+    setSibuk(false);
+  };
+  return (
+    <div className="flex items-center justify-end gap-2 mb-2 print:hidden">
+      {galat && <span role="status" className="text-[11px] font-semibold text-rose-700">{galat}</span>}
+      <button type="button" onClick={() => void unduh()} disabled={sibuk} title="Unduh BOM sebagai Excel (.xlsx): angka tetap angka, bisa dijumlah ulang"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+        <Ikon nama="📊" ukuran={14} />{sibuk ? 'Menyiapkan…' : 'Excel'}
+      </button>
+    </div>
+  );
+}
+
+export function TabelBom({ baris, harga, setHarga, ppn, nilai, judulExcel, filterExcel }: {
   baris: BarisBOM[]; harga: Record<string, number>;
   setHarga: React.Dispatch<React.SetStateAction<Record<string, number>>>;
   ppn: number; nilai: { subtotal: number; ppn: number; total: number };
+  judulExcel?: string; filterExcel?: [string, string][];
 }) {
   const adaHarga = baris.some(b => (harga[b.kunci] ?? 0) > 0);
   return (
+    <>
+    {judulExcel && baris.some(b => b.qty > 0) && <TombolExcelBom data={() => dataEksporBom(judulExcel, baris, harga, ppn, nilai, filterExcel)} />}
     <div className="overflow-x-auto -mx-1">
       <table className="w-full text-[12.5px] min-w-[560px]">
         <thead className="text-slate-600 bg-slate-50">
@@ -43,6 +69,7 @@ export function TabelBom({ baris, harga, setHarga, ppn, nilai }: {
         )}
       </table>
     </div>
+    </>
   );
 }
 
