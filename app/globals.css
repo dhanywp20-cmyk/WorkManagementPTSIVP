@@ -736,22 +736,13 @@
 .bb-kisi-lain { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 
 /* ── Dashboard v3: kisi proporsional ───────────────────────────────────────────────────────────────
-   Baris KPI (ubin angka sama tinggi) → baris kartu 12 kolom (.bb-baris > .bb-sel). Lebar tiap .bb-sel
+   Kartu di bawah ringkasan atas: baris kartu 12 kolom (.bb-baris > .bb-sel). Lebar tiap .bb-sel
    dihitung di IsiBeranda (susunBaris): kartu yang disembunyikan tidak meninggalkan lubang, dan tiap
    baris selalu penuh. Kartu di dalam .bb-sel mengisi tinggi baris sehingga tepi bawah kartu sejajar. */
-.bb-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.bb-kpi > .bb-sel-angka { grid-column: auto; min-height: 164px; }
+.bb-bawah { margin-top: 4px; }
 .bb-baris { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: stretch; }
-.bb-baris-tinggi { min-height: 350px; }
 .bb-sel { grid-column: span var(--kol, 12); display: flex; flex-direction: column; min-width: 0; }
 .bb-sel > * { flex: 1 1 auto; min-height: 0; }
-/* Agenda mengikuti tinggi grafik di sebelahnya (tidak ikut menentukan tinggi baris), isinya menggulir. */
-.bb-sel-ikut { height: 0; min-height: 100%; }
-.bb-agenda { display: flex; flex-direction: column; }
-.bb-agenda > * { flex: 1 1 auto; min-height: 0; height: 100%; }
-.bb-agenda :is(.bb-isi-ubin, [role="tabpanel"]) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.bb-sel-tim > .rounded-2xl { height: 100%; }
-.bb-sel-grafik .bb-grafik { min-height: 220px; }
 /* Piket di samping kartu tinggi: baris petugas tidak ikut melar, statistik menempel di dasar kartu. */
 .bb-sel .bb-sel-piket .bb-piket-baris { flex: 0 0 auto; min-height: 40px; }
 /* Pie tunggal (mis. Tech Note tidak berhak dilihat) memenuhi kartu, bukan setengah. */
@@ -767,14 +758,6 @@
 .bb-statistik-mini b { font-weight: 700; color: var(--gt-0f172a, #0f172a); font-variant-numeric: tabular-nums; }
 
 /* Baris "Perlu perhatian": tiap hal mendesak jadi chip yang bisa diklik langsung ke menunya. */
-.bb-sorotan { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.bb-sorotan-judul { margin-right: 2px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
-.bb-sorot { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 4px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--gt-334155, #334155);
-  background: color-mix(in srgb, var(--warna) 8%, var(--gb-ffffff, #fff)); border: 1px solid color-mix(in srgb, var(--warna) 28%, transparent); transition: background-color .15s ease, transform .2s var(--bb-pegas); }
-.bb-sorot b { min-width: 20px; height: 20px; padding: 0 6px; display: grid; place-items: center; border-radius: 99px; background: var(--warna); color: #fff; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.bb-sorot:not(:disabled):hover { background: color-mix(in srgb, var(--warna) 15%, var(--gb-ffffff, #fff)); transform: translateY(-1px); }
-.bb-sorotan-aman { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #047857; }
-.bb-sorotan-aman i { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
 
 /* Peringkat sumber tiket: bilah horizontal berurutan (menggantikan donat 80+ irisan yang tak terbaca). */
 .bb-peringkat-wadah { container-type: inline-size; }
@@ -792,18 +775,11 @@
 }
 @container (max-width: 1060px) {
   .bb-sel { grid-column: span var(--kol-md, 12); }
-  .bb-baris-tinggi { min-height: 340px; }
 }
 @container (max-width: 640px) {
   .bb-sel { grid-column: span 12; }
-  .bb-sel-ikut { height: auto; min-height: 0; }
-  .bb-baris-tinggi { min-height: 0; }
-  .bb-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bb-kpi > .bb-sel-angka { min-height: 0; }
-  .bb-agenda :is(.bb-isi-ubin, [role="tabpanel"]) { max-height: 420px; }
 }
 @container (max-width: 420px) {
-  .bb-kpi { grid-template-columns: minmax(0, 1fr); }
   .bb-angka-besar { font-size: 28px; }
 }
 .bb-catatan { margin: 8px 0 0; font-size: 11.5px; font-weight: 500; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -40,10 +40,10 @@ html:not(.gaya-matte):not(.gelap) .kerangka-bingkai :is(.bb-baris-judul, .bb-fok
 /* ══ Kartu sorotan (angka pertama Dashboard, mis. "Tiket Selesai"): diredam di semua mode ═══════════════
    Bukan lagi blok aksen padat: tint aksen lembut + garis aksen, teks kembali gelap.
    --ks-aksen: merah di Glass, Warna Tema (biru) di Matte. */
-html:not(.gaya-matte) .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka { --ks-aksen: var(--kg-merah, #dc2626); }
-html.gaya-matte .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka { --ks-aksen: var(--kc-aksen); }
+html:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--kg-merah, #dc2626); }
+html.gaya-matte .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--kc-aksen); }
 
-html .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
+html .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
   background-color: #fff !important;
   background-image: linear-gradient(160deg, color-mix(in srgb, var(--ks-aksen) 11%, #fff) 0%, color-mix(in srgb, var(--ks-aksen) 3%, #fff) 70%) !important;
   border-color: color-mix(in srgb, var(--ks-aksen) 30%, #fff) !important;
@@ -53,15 +53,15 @@ html .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.roun
   --gb-e8edf3: color-mix(in srgb, var(--ks-aksen) 14%, #fff);
   --aksen-ubin: var(--ks-aksen);
 }
-html .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) h3:not(.x) { color: color-mix(in srgb, var(--ks-aksen) 70%, #1f1c19) !important; }
-html .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) :is(.text-\[30px\], .bb-angka-besar) { color: var(--kc-tinta) !important; }
-html .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-catatan { color: var(--kc-tinta-2) !important; }
+html .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) h3:not(.x) { color: color-mix(in srgb, var(--ks-aksen) 70%, #1f1c19) !important; }
+html .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .text-\[30px\] { color: var(--kc-tinta) !important; }
+html .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-catatan { color: var(--kc-tinta-2) !important; }
 
 /* Mode gelap (HP): tint aksen di atas permukaan gelap. */
-html.gelap .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
+html.gelap .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
   background-color: var(--kc-permukaan) !important;
   background-image: linear-gradient(160deg, color-mix(in srgb, var(--ks-aksen) 22%, transparent) 0%, color-mix(in srgb, var(--ks-aksen) 6%, transparent) 70%) !important;
   border-color: color-mix(in srgb, var(--ks-aksen) 40%, var(--kc-garis)) !important;
   --gb-e8edf3: color-mix(in srgb, var(--ks-aksen) 25%, var(--kc-permukaan));
 }
-html.gelap .kerangka-bingkai .panel-dasbor :is(.bb-kiri, .bb-kpi) > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) h3:not(.x) { color: color-mix(in srgb, var(--ks-aksen) 55%, #fff) !important; }
+html.gelap .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) h3:not(.x) { color: color-mix(in srgb, var(--ks-aksen) 55%, #fff) !important; }

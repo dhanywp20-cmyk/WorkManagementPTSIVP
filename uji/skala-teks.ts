@@ -38,7 +38,8 @@ cek('garis rambut <= 2px & nilai calc/var dibiarkan', ubahRuang('1px') === null 
 const css = readFileSync('app/globals.css', 'utf8');
 cek('skala ruang 0.8 di desktop, 0.9 di HP (tombol tetap mudah disentuh)', /--skala-ruang: 0\.8;/.test(css) && /max-width: 640px\)[\s\S]{0,80}--skala-ruang: 0\.9;/.test(css));
 const beranda = readFileSync('app/(portal)/dashboard/_components/beranda/IsiBeranda.tsx', 'utf8');
-cek('Agenda Saya mengikuti tinggi grafik alur kerja; Daily Report Tim di baris berikutnya (8 kolom)', /kunci: 'agenda', lebar: 4, ada: [^\n]*ikut: true/.test(beranda) && /kunci: 'daily-report-tim', lebar: 8/.test(beranda) && !/kartuTim/.test(beranda));
+cek('Susunan atas tetap: Tiket selesai 2 | Jadwal tim 2 | Terlambat 2 | Alur kerja 4 | Piket 2 (kisi 6)', /\{ kunci: 'tiket-selesai', lebar: 2 \}, \{ kunci: 'jadwal-tim', lebar: 2 \}, \{ kunci: 'terlambat', lebar: 2 \},\s*\{ kunci: 'alur-kerja', lebar: 4 \}, \{ kunci: 'piket', lebar: 2 \}/.test(beranda));
+cek('Daily Report Tim di kolom kanan setelah Agenda Saya (susunan atas tetap)', /bb-samping bb-naik[\s\S]*bb-samping bb-samping-tim/.test(beranda) && !/kartuTim/.test(beranda));
 cek('Agenda & Daily Report Tim setinggi kolom kiri (tanpa celah kosong)', /\.bb-utama:has\(> \.bb-kiri\) > \.bb-samping \{ min-height: 100%; \}/.test(css) && /\.bb-samping-tim \.bb-isi-ubin \{ overflow-y: auto;/.test(css));
 cek('HP: kolom samping turun jadi satu kolom', /:has\(> \.bb-samping-tim:nth-child\(3\)\) \{ grid-template-columns: minmax\(0, 1fr\); \}/.test(css));
 console.log('\nLogin: teks besar & jelas');
@@ -54,12 +55,12 @@ cek('Tren tiket: teks grafik ukuran piksel tetap (viewBox = lebar asli, bukan di
 cek('Tren tiket: label nilai teratas tidak terpotong', /Math\.max\(11, Y\(/.test(grafik) && /pt = 24/.test(grafik));
 const bento = readFileSync('app/(portal)/dashboard/_components/beranda/RincianBento.tsx', 'utf8');
 cek('Sumber tiket 8 | Unit pinjaman 4 dalam satu baris', /kunci: 'sumber-tiket', lebar: 8[\s\S]*kunci: 'unit-di-luar', lebar: 4/.test(beranda));
-cek('Menunggu keputusan jadi ubin di baris KPI', /<UbinMenunggu /.test(beranda) && /export function UbinMenunggu/.test(bento) && /\.bb-kpi \{ display: grid;/.test(css));
+cek('Menunggu keputusan di baris bawah (3 kolom) bersama Project, Nilai Sales & Pembelajaran', /<UbinMenunggu /.test(beranda) && /export function UbinMenunggu/.test(bento) && /kunci: 'menunggu-keputusan', lebar: 3/.test(beranda));
 const pie = readFileSync('app/(portal)/dashboard/_components/beranda/PieSumber.tsx', 'utf8');
 const peringkat = readFileSync('app/(portal)/dashboard/_components/beranda/PeringkatSumber.tsx', 'utf8');
 cek('Sumber tiket = peringkat bilah 4 dimensi (Produk, Divisi, Handler, Status), produk gabungan dipecah', ['Produk', 'Divisi', 'Handler', 'Status'].every(k => peringkat.includes(`label: '${k}'`)) && /function pecahProduk/.test(peringkat) && /<PeringkatSumber /.test(bento));
 cek('Sumber tiket: tab dimensi tanpa panah, daftar bisa dibuka semua', /role="tab"/.test(peringkat) && /Lihat semua/.test(peringkat) && !/bb-pie-panah/.test(css + pie));
-cek('Pembelajaran tim = MiniPieChart (Quiz & Tech Note), sejajar dengan Nilai dari Sales', /export function PiePembelajaran/.test(pie) && /<PiePembelajaran /.test(bento) && /kunci: 'nilai-sales', lebar: 4[\s\S]*kunci: 'pembelajaran', lebar: 4/.test(beranda));
+cek('Pembelajaran tim = MiniPieChart (Quiz & Tech Note), di kanan Nilai dari Sales', /export function PiePembelajaran/.test(pie) && /<PiePembelajaran /.test(bento) && /kunci: 'nilai-sales', lebar: 3[\s\S]*kunci: 'pembelajaran', lebar: 3/.test(beranda));
 cek('plugin bertanda PostCSS', (skalaTeks as { postcss?: boolean }).postcss === true);
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);

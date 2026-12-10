@@ -120,7 +120,12 @@ export function KartuTiketTerlama({ d, kpi, openMenu }: Sel & { kpi: KPIData | n
 export function KartuProyek({ d, s, openMenu }: Sel & { s: SorotanModul; openMenu: Buka }) {
   return (
     <Kartu judul="Project Progress" d={d} onBuka={() => openMenu('project-progress')}
-      sisi={<span className="text-[11px] font-semibold text-slate-500">Target terdekat</span>}>
+      sisi={<span className="text-[11px] font-semibold text-slate-500">Target terdekat</span>}
+      kalimat={s.loading || s.proyek.length === 0 ? undefined : (() => {
+        const kendala = s.proyek.reduce((n, p) => n + p.kendala, 0);
+        const rata = s.proyek.reduce((n, p) => n + p.persen, 0) / s.proyek.length;
+        return <>{s.proyek.length} proyek terdekat, rata-rata {fmtId(rata, 0)}% selesai{kendala > 0 ? <> · <span style={{ color: MERAH }}>{kendala} kendala</span></> : ' · tanpa kendala'}.</>;
+      })()}>
       <div className="flex flex-col">
         {s.loading ? <span className="bb-kerangka w-full h-12" aria-hidden="true" />
           : s.proyek.length === 0 ? <Kosong teks="Belum ada proyek berjalan." />
@@ -141,7 +146,8 @@ export function KartuNilaiSales({ d, s, openMenu }: Sel & { s: SorotanModul; ope
   const r = s.review;
   if (!r) return null;
   return (
-    <Kartu judul="Nilai dari Sales" d={d} onBuka={() => openMenu('form-bast')}>
+    <Kartu judul="Nilai dari Sales" d={d} onBuka={() => openMenu('form-bast')}
+      kalimat={r.jumlah === 0 ? undefined : <>Rata-rata {fmtId(r.rata)} dari 5 — {r.rata >= 4.5 ? 'sangat memuaskan' : r.rata >= 4 ? 'memuaskan' : r.rata >= 3 ? 'cukup, perlu dijaga' : 'perlu perbaikan'}.</>}>
       {r.jumlah === 0 ? <Kosong teks="Belum ada review." /> : (
         <>
           <div className="flex items-baseline gap-1.5 mb-2.5">
