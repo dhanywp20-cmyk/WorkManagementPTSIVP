@@ -207,7 +207,11 @@ diambil per model dari `lib/data/badan-proyektor.json` (gambar dimensi & buku pe
 - Desain lama: tombol **Terapkan data brosur** muncul bila isian badan beda dari pustaka.
 - Template ikut badan asli: tata letak tim tidak digeser. Imersif lantai jadi **2 unit** PT-MZ882 + ET-ELU20, karena
   1 unit dengan tonjolan lensa asli 275 mm tidak menutup lantai 6 × 6 m tanpa menembus plafon.
-- Uji: `uji/desain3d-badan-resmi.ts` (30).
+- **Simulator Opsi 2** (keputusan pemilik): dengan badan asli PT-MZ882, P2 & P3 menghalangi 15,7% sinar P1
+  (13,3% terlihat pilot). P1 (layar kiri) digeser **31,7 cm ke kiri** ke arah layarnya - tinggi, jarak & titik
+  bidik tetap. Semua 5 proyektor 0% bayangan, layar tertutup 100%, blending 32,4%. Rentang aman geseran 19-47 cm,
+  jadi dipilih tengahnya agar tahan toleransi pasang.
+- Uji: `uji/desain3d-badan-resmi.ts` (30), `uji/desain3d-bayangan-proyektor.ts` (47).
 
 ## Dicatat untuk nanti (📝)
 
@@ -220,7 +224,5 @@ diambil per model dari `lib/data/badan-proyektor.json` (gambar dimensi & buku pe
    Incentive 4 titik. Mengganti ke kolom eksplisit menghemat egress tapi berisiko memutus field yang
    dipakai; dikerjakan per menu dengan uji.
 3. Ekspor daftar Tech Note & Learning Center.
-4. **Template simulator Opsi 2**: dengan badan asli PT-MZ882 (561 × 190 × 437 mm), P2 & P3 menghalangi ±16%
-   sinar P1. Perlu keputusan pemilik apakah tata letak Opsi 2 digeser (Opsi 3 & 4 bebas bayangan).
-5. Pustaka brosur belum ada: PT-LMX460 (halaman resmi tidak ditemukan) & Epson. Pergeseran lensa horizontal
+4. Pustaka brosur belum ada: PT-LMX460 (halaman resmi tidak ditemukan) & Epson. Pergeseran lensa horizontal
    PT-VMZ7ST di data lensa 35% vs spesifikasi ±20% perlu dicek ulang.

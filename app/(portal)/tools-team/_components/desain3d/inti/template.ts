@@ -58,7 +58,7 @@ const silang = (kiri: Baris[]): Baris[] => kiri.flatMap(([dx, y, dz, az, el, ke]
   [[dx, y, dz, az, el, `bibir kiri → kanan ${ke}`], [-dx, y, dz, -az, el, `bibir kanan → kiri ${ke}`]]);
 const SIMULATOR_BOLA: SimulatorBola[] = [
   { opsi: 'Opsi 2', model: 'PT-MZ882 + ET-ELW22', lensa: LENSA_MZ882.ELW22, susunan: [
-    [0.017, 2.443, 1.475, -94.294, -8.375, 'layar kiri'], [0, 2.295, 0.734, 0.5, -2.814, 'layar tengah'], [-0.017, 1.95, 1.455, 94.794, -8.375, 'layar kanan'],
+    [-0.3, 2.443, 1.475, -94.294, -8.375, 'layar kiri'], [0, 2.295, 0.734, 0.5, -2.814, 'layar tengah'], [-0.017, 1.95, 1.455, 94.794, -8.375, 'layar kanan'],
     [0.526, 3.171, 1.349, -62.373, 40.217, 'atas kiri'], [-0.526, 3.171, 1.349, 62.373, 40.217, 'atas kanan'],
   ] },
   { opsi: 'Opsi 3', model: 'PT-MZ882 + ET-ELW22', lensa: LENSA_MZ882.ELW22, susunan: silang([
