@@ -1,6 +1,6 @@
 'use client';
 import {
-  BoxSelect, Eraser, FolderOpen, HardDriveDownload, HardDriveUpload, House, Keyboard, LayoutTemplate, ListTree, Expand, Minimize, MousePointer2, Plus, Redo2,
+  Box, BoxSelect, Eraser, FolderOpen, HardDriveDownload, HardDriveUpload, House, Keyboard, LayoutTemplate, ListTree, Expand, Minimize, MousePointer2, Plus, Redo2,
   PenTool, Ruler, Save, SaveAll, Type, Undo2, X,
 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
@@ -20,7 +20,8 @@ const ALAT: [AlatAktif, typeof MousePointer2, string, string][] = [
   ['banyak', BoxSelect, 'Pilih banyak', 'Pilih banyak - klik beberapa benda (atau Shift / Ctrl + klik)'],
   ['ukur', Ruler, 'Penggaris', 'Penggaris - ukur jarak dua titik (M)'],
 ];
-const SUDUT = [['3d', '3D', 'Perspektif 3D'], ['atas', 'Atas', 'Denah dari atas'], ['kursi', 'Dari kursi', 'Sudut pandang penonton']] as const;
+const MODE = [['3d', '3D', 'Tampilan 3D perspektif', Box], ['2d', '2D', 'Mode 2D: denah & tampak samping tiap dinding yang ditembak proyektor, dengan garis ukur', PenTool]] as const;
+const SUDUT = [['atas', 'Atas', 'Kamera 3D dari atas'], ['kursi', 'Dari kursi', 'Kamera 3D dari kursi penonton']] as const;
 const KAMERA = { '3d': 'iso', atas: 'atas', kursi: 'kursi' } as const;
 
 function StatusUkur({ a, onSelesai }: { a: AlatDesain; onSelesai: () => void }) {
@@ -89,9 +90,10 @@ export function BilahAlat({ a }: { a: AlatDesain }) {
           <TombolIkon ikon={ListTree} label="Daftar benda (L): cari, pilih, sembunyikan, isolasi kelompok" teks="Benda" teksKelas="hidden xl:inline" lencana={benda.length}
             aktif={daftarKanvas} onClick={() => setDaftarKanvas(!daftarKanvas)} />
           <Pemisah />
-          <Segmen label="Sudut pandang" nilai={a.K.mode2D ? ('' as typeof tampilan) : tampilan} opsi={SUDUT} onPilih={v => { a.K.setMode2D(null); a.kamera.pilihSudut(KAMERA[v]); }} />
-          <TombolIkon ikon={PenTool} label="Mode 2D: denah & tampak samping tiap dinding yang ditembak proyektor, dengan garis ukur" teks="2D"
-            aktif={!!a.K.mode2D} onClick={() => a.K.setMode2D(a.K.mode2D ? null : 'atas')} />
+          <Segmen label="Mode tampilan" nilai={a.K.mode2D ? '2d' : '3d'} opsi={MODE} onPilih={v => {
+            if (v === '2d') { if (!a.K.mode2D) a.K.setMode2D('atas'); } else if (a.K.mode2D) a.K.setMode2D(null); else a.kamera.pilihSudut(KAMERA['3d']);
+          }} />
+          <Segmen label="Sudut pandang 3D" nilai={(a.K.mode2D ? '' : tampilan) as typeof tampilan} opsi={SUDUT} onPilih={v => { a.K.setMode2D(null); a.kamera.pilihSudut(KAMERA[v]); }} />
           <Pemisah className="max-sm:hidden" />
           <span tabIndex={0} className={`${kelasIkon} cursor-help max-sm:!hidden`} aria-label={`Pintasan & kontrol: ${BANTUAN_KONTROL}`} title={BANTUAN_KONTROL}><Keyboard size={16} /></span>
           <TombolIkon ikon={layarPenuh ? Minimize : Expand} label={layarPenuh ? 'Keluar layar penuh (Esc)' : 'Layar penuh'} aktif={layarPenuh} onClick={() => setLayarPenuh(!layarPenuh)} />

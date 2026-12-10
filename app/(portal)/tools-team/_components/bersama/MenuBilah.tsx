@@ -94,14 +94,14 @@ export function GarisMenu() {
 }
 
 export function Segmen<T extends string | number | boolean>({ nilai, opsi, onPilih, label }: {
-  nilai: T; opsi: readonly (readonly [T, string, string?])[]; onPilih: (v: T) => void; label: string;
+  nilai: T; opsi: readonly (readonly [T, string, string?, React.ElementType?])[]; onPilih: (v: T) => void; label: string;
 }) {
   return (
     <div className="flex rounded-lg bg-slate-100 p-0.5" role="radiogroup" aria-label={label}>
-      {opsi.map(([v, l, t]) => (
+      {opsi.map(([v, l, t, Ik]) => (
         <button key={String(v)} type="button" role="radio" aria-checked={nilai === v} title={t} onClick={() => onPilih(v)}
-          className={`flex-1 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] font-bold transition-colors duration-150 ${
-            nilai === v ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>{l}</button>
+          className={`flex-1 inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] font-bold transition-colors duration-150 ${
+            nilai === v ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>{Ik && <Ik size={14} strokeWidth={2} aria-hidden="true" />}{l}</button>
       ))}
     </div>
   );
