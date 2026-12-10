@@ -62,10 +62,11 @@ export function useUnitMovement() {
   useEffect(()=>{
     if (!isLoggedIn||!appReady) return;
     fetchLogs(); fetchTeamMembers();
+    let tunda: ReturnType<typeof setTimeout> | undefined;
     const ch = supabase.channel('movement-rt')
-      .on('postgres_changes',{event:'*',schema:'public',table:'movement_logs'},()=>fetchLogs())
+      .on('postgres_changes',{event:'*',schema:'public',table:'movement_logs'},()=>{ clearTimeout(tunda); tunda = setTimeout(()=>fetchLogs(), 800); })
       .subscribe();
-    return ()=>{ supabase.removeChannel(ch); };
+    return ()=>{ clearTimeout(tunda); supabase.removeChannel(ch); };
   },[isLoggedIn, appReady]);
 
   const fetchLogs = async () => {

@@ -19,6 +19,16 @@ export interface MovementLog {
   checkout_reference_id?: string;
 }
 
+const POLA_PINJAMAN = /demo|r ?& ?d|service|servis|nitip|event|showroom|troubleshoot|pinjam/i;
+
+export function adalahPinjaman(event: string | null | undefined): boolean {
+  return POLA_PINJAMAN.test(event ?? '');
+}
+
+export function bisaDicatatKembali(log: MovementLog): boolean {
+  return log.status_barang === 'Keluar' && !log.return_confirmed && (adalahPinjaman(log.event) || !!log.expected_return_date);
+}
+
 export const KONDISI_BARANG_LIST = ['Baik', 'Perlu Service', 'Rusak'] as const;
 export type KondisiBarang = typeof KONDISI_BARANG_LIST[number];
 
