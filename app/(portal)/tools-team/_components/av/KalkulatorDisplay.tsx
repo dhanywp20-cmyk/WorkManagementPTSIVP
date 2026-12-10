@@ -241,7 +241,8 @@ export function KalkulatorDisplay() {
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-3">
           <Angka label="PPN" nilai={ppn} satuan="%" onUbah={v => v >= 0 && v <= 30 && setPpn(v)} />
         </div>
-        <TabelBom baris={barisBom} harga={harga} setHarga={setHarga} ppn={ppn} nilai={nilai} />
+        <TabelBom baris={barisBom} harga={harga} setHarga={setHarga} ppn={ppn} nilai={nilai}
+          judulExcel={[nama, project].filter(Boolean).join(' - ')} filterExcel={[['Project', project], ['Customer', customer]]} />
         <KirimAlat sumber={`BOM ${judulAlat}`} project={project}
           checklist={() => barisBom.filter(b => b.qty > 0).map(b => ({ nama: b.item, qty: b.qty, satuan: b.satuan, ket: b.ket }))}
           sld={() => barisBom.filter(b => b.qty > 0 && PERANGKAT_SLD.has(b.kunci)).map(b => (b.kunci === 'panel'
