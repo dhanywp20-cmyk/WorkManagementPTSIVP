@@ -11,6 +11,7 @@ import { PropertiPerangkat } from './PropertiPerangkat';
 import { PropertiTeks } from './PropertiTeks';
 import type { KatalogTim } from './useKatalogTim';
 import { PanelBanyak, PropertiZona } from './PanelPilihan';
+import { PropertiGarisBebas } from './PropertiGarisBebas';
 import { kabelYatim } from '@/lib/sld/dok';
 import type { KeadaanSLD } from './useKeadaanSLD';
 
@@ -42,6 +43,7 @@ export function PanelSamping({ a, onTutup, tim }: { a: KeadaanSLD; onTutup?: () 
   const c = a.pilih?.jenis === 'k' ? a.dok.kabel.find(x => x.id === a.pilih!.id) : undefined;
   const tk = a.pilih?.jenis === 't' ? a.dok.teks.find(x => x.id === a.pilih!.id) : undefined;
   const zn = a.pilih?.jenis === 'z' ? a.dok.zona?.find(x => x.id === a.pilih!.id) : undefined;
+  const gb = a.pilih?.jenis === 'g' ? a.dok.garisBebas?.find(x => x.id === a.pilih!.id) : undefined;
   const yatim = kabelYatim(a.dok).length;
   const lokal = fotoLokal(a.dok);
   const salahQty = qtyDiNama(a.dok);
@@ -72,7 +74,8 @@ export function PanelSamping({ a, onTutup, tim }: { a: KeadaanSLD; onTutup?: () 
           </button>
         )}
       </div>
-      {aktif === 'properti' && (a.terpilih.length > 1 ? <PanelBanyak a={a} /> : zn ? <PropertiZona key={zn.id} a={a} z={zn} /> : p ? <PropertiPerangkat key={p.id} a={a} p={p} tim={tim} /> : c ? <PropertiKabel key={c.id} a={a} c={c} /> : tk ? <PropertiTeks key={tk.id} a={a} t={tk} /> : (
+      {aktif === 'properti' && (a.terpilih.length > 1 ? <PanelBanyak a={a} /> : gb ? <PropertiGarisBebas key={gb.id} a={a} g={gb} />
+        : zn ? <PropertiZona key={zn.id} a={a} z={zn} /> : p ? <PropertiPerangkat key={p.id} a={a} p={p} tim={tim} /> : c ? <PropertiKabel key={c.id} a={a} c={c} /> : tk ? <PropertiTeks key={tk.id} a={a} t={tk} /> : (
         <div className="text-[13px] text-slate-600 space-y-2">
           <p>Klik perangkat atau garis kabel di diagram untuk mengubahnya.</p>
           <ul className="list-disc pl-5 space-y-1 text-slate-500">

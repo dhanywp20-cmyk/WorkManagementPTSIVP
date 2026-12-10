@@ -1,3 +1,4 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
 
 export interface PenggunaPiket {
   role?: string | null;
@@ -24,7 +25,7 @@ function peran(u: PenggunaPiket | null | undefined): string {
 }
 
 export function adalahPTS(u: PenggunaPiket | null | undefined): boolean {
-  return ['admin', 'superadmin', 'team', 'team_pts'].includes(peran(u));
+  return PERAN_INTERNAL.includes(peran(u));
 }
 
 export function bisaLihatSemuaTamu(u: PenggunaPiket | null | undefined): boolean {

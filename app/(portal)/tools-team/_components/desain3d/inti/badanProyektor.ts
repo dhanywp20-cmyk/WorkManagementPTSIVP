@@ -1,17 +1,26 @@
+import { badanResmi, type BadanResmi } from '@/lib/av/badan-proyektor';
 import { keDunia, LENSA_MAJU_AWAL, lensaDatar, titikBadan } from './proyektor';
 import type { Benda, SisiVent, Titik } from './tipe';
 
-export const SISI_VENT: { v: SisiVent; l: string }[] = [
-  { v: 'depan', l: 'Depan (sisi lensa)' }, { v: 'belakang', l: 'Belakang' }, { v: 'kiri', l: 'Kiri' },
-  { v: 'kanan', l: 'Kanan' }, { v: 'atas', l: 'Atas' }, { v: 'bawah', l: 'Bawah' },
-];
+export { BADAN_RESMI, badanResmi, type BadanResmi, SISI_VENT } from '@/lib/av/badan-proyektor';
 export const BADAN_AWAL = { plafon: { w: 0.44, h: 0.14, d: 0.36 }, meja: { w: 0.3, h: 0.09, d: 0.23 } } as const;
 
 const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 const SPEK_KOSONG = { lensaGeserX: undefined, lensaTinggi: undefined, ventBuang: undefined, ventMasuk: undefined };
 
-export function badanDariKatalog(p: Benda, dm: readonly number[] | undefined, pr: number | undefined, sumber: string): Partial<Benda> {
-  const sama = p.sumberBadan === sumber;
+export function fisikResmi(r: BadanResmi, pr?: number): Partial<Benda> {
+  const maju = r.maju ?? pr;
+  return {
+    w: r.dm[0] / 1000, h: r.dm[1] / 1000, d: r.dm[2] / 1000, lensaGeserX: r.lensa[0] / 1000, lensaTinggi: r.lensa[1] / 1000,
+    lensaMaju: maju !== undefined && maju >= 0 ? maju / 1000 : undefined, ventMasuk: r.masuk, ventBuang: r.buang,
+  };
+}
+
+export const resmiUntuk = (b: Pick<Benda, 'sumberBadan' | 'modelProduk' | 'nama'>) => badanResmi(b.sumberBadan, b.modelProduk, b.nama);
+
+export function badanDariKatalog(p: Benda, dm: readonly number[] | undefined, pr: number | undefined, sumber: string, model?: string): Partial<Benda> {
+  const sama = p.sumberBadan === sumber, resmi = badanResmi(model);
+  if (resmi) return sama ? { lensaMaju: (resmi.maju ?? pr) !== undefined ? (resmi.maju ?? pr)! / 1000 : undefined } : { ...fisikResmi(resmi, pr), sumberBadan: sumber };
   if (!dm || dm.length < 3 || dm.some(v => !(v > 0))) {
     return { ...BADAN_AWAL[p.pasangProyektor === 'meja' ? 'meja' : 'plafon'], ...SPEK_KOSONG, lensaMaju: undefined, sumberBadan: undefined };
   }

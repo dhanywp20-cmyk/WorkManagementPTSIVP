@@ -121,9 +121,9 @@ export function TabelKinerjaHandler({ SortIcon, filterTeam, handleSort, loading,
                   <tr key={m.id}
                     onClick={() => setDrillMember(m)}
                     className="cursor-pointer transition-colors group"
-                    style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa' }}
-                    onMouseEnter={e => (e.currentTarget.style.background = '#e0f2fe')}
-                    onMouseLeave={e => (e.currentTarget.style.background = idx % 2 === 0 ? '#fff' : '#fafafa')}>
+                    style={{ background: idx % 2 === 0 ? 'var(--permukaan)' : 'var(--permukaan-redam)' }}
+                    onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-sky-100, #e0f2fe)')}
+                    onMouseLeave={e => (e.currentTarget.style.background = idx % 2 === 0 ? 'var(--permukaan)' : 'var(--permukaan-redam)')}>
 
                     <td className="px-3 py-3">
                       <div className="flex items-center gap-2">

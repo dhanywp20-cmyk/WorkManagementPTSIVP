@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { muatUser, klienSebagaiUser } from '@/lib/ai-server';
+import { POLA_ID } from '@/lib/id-sah';
 
-export const POLA_ID = /^[0-9a-f-]{36}$/i;
+export { POLA_ID };
 export const gagal = (alasan: string, status = 400) => NextResponse.json({ ok: false, alasan }, { status });
 
 export type Req = { id: string; project_name: string; room_name: string | null; status: string; rooms: { room_name?: string; status?: string }[] | null };

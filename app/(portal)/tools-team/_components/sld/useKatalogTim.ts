@@ -1,4 +1,5 @@
 'use client';
+import { muatGambar as muatGambarDasar } from '@/lib/gambar-bersama';
 import { useCallback, useEffect, useState } from 'react';
 import { bersihkanItemTim, MAKS_FOTO_TIM, SISI_FOTO_TIM, type IsiItemTim, type ItemTim } from '@/lib/sld/katalog-tim';
 import { templatIkon } from '@/lib/sld/katalog';
@@ -9,14 +10,7 @@ const API = '/api/tools-team/sld/katalog';
 export interface FotoTim { dataUrl: string; rasio: number }
 export interface FormTim { item?: ItemTim; isi: IsiItemTim; sumberFoto?: string }
 
-function muatGambar(src: string): Promise<HTMLImageElement> {
-  return new Promise((ok, gagal) => {
-    const img = new Image();
-    img.onload = () => ok(img);
-    img.onerror = () => gagal(new Error('Foto tidak bisa dibaca. Gunakan PNG atau JPG.'));
-    img.src = src;
-  });
-}
+const muatGambar = (src: string) => muatGambarDasar(src, 'Foto tidak bisa dibaca. Gunakan PNG atau JPG.');
 
 export async function fotoUntukTim(sumber: Blob | string): Promise<FotoTim> {
   if (typeof sumber !== 'string' && !/^image\//.test(sumber.type)) throw new Error('Pilih berkas gambar (PNG / JPG).');

@@ -74,9 +74,9 @@ function UnitMovementPageInner() {
         )}
       </PageHeader>
 
-      <div className="flex-1 overflow-y-auto mx-auto px-6 py-6 space-y-6 w-full">
+      <div className="flex-1 overflow-y-auto mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 w-full">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4 animate-slide-up anim-d80">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1 animate-slide-up anim-d80">
           {[
             { label:'Total Log',     value:filteredLogs.length, sub:'Semua catatan', accent:'#4f46e5' },
             { label:'Barang Masuk',  value:filteredLogs.filter(l=>l.status_barang==='Masuk').length,  sub:'Diterima', accent:'#047857' },

@@ -2,7 +2,7 @@
 import type { CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  ListEmptyState, ErrorState, MobileListCard, MobileCardBadge,
+  ListEmptyState, ErrorState, MobileListCard, MobileCardBadge, Paginasi,
   ViewIconBtn, DeleteIconBtn, FlowchartIconBtn, PrintIconBtn, ApproveIconBtn, ReopenIconBtn, OverdueIconBtn,
 } from '@/components/shared';
 import { Ico } from './Ico';
@@ -16,7 +16,7 @@ export function TicketListBody() {
   const { teamMembers, currentUserTeamType } = k.sesi;
   const { bolehUpdateTicket, canApproveAssign, canManageTickets } = k.izin;
   const {
-    fetchError, setFetchError, fetchData, ticketsLoading, filteredTickets, paginatedTickets, tickets, isTicketOverdue, getOverdueSetting, getWarrantyInfo,
+    fetchError, setFetchError, fetchData, ticketsLoading, filteredTickets, paginatedTickets, isTicketOverdue, getOverdueSetting, getWarrantyInfo,
     ticketListRef
   } = k.data;
   const {
@@ -112,18 +112,7 @@ export function TicketListBody() {
             />
           );
         })}
-        <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 bg-white/90">
-          <span className="text-xs text-gray-500">{filteredTickets.length} tiket</span>
-          {totalPages > 1 && (
-            <div className="flex items-center gap-2">
-              <button onClick={() => setCurrentPage(p => Math.max(1, p-1))} disabled={currentPage===1}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 disabled:opacity-30">‹ Prev</button>
-              <span className="text-xs text-gray-500 font-medium">{currentPage}/{totalPages}</span>
-              <button onClick={() => setCurrentPage(p => Math.min(totalPages, p+1))} disabled={currentPage===totalPages}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 disabled:opacity-30">Next ›</button>
-            </div>
-          )}
-        </div>
+        <Paginasi halaman={currentPage} setHalaman={setCurrentPage} totalHalaman={Math.max(1, totalPages)} mulai={(currentPage - 1) * ITEMS_PER_PAGE} total={filteredTickets.length} perHalaman={ITEMS_PER_PAGE} satuan="ticket" />
       </div>
 
       <div className="hidden md:block overflow-x-auto bg-slate-100/60 px-3 pb-2">
@@ -171,7 +160,7 @@ export function TicketListBody() {
                 <tr key={ticket.id} className="stagger-item"
                   style={{
                     '--aksen-baris': isActiveOverdue ? '#f87171' : isSolvedOverdue ? '#c4b5fd' : '#cbd5e1',
-                    '--bg-baris': isActiveOverdue ? '#fef2f2' : isSolvedOverdue ? 'rgba(250,245,255,0.9)' : '#ffffff',
+                    '--bg-baris': isActiveOverdue ? 'var(--color-red-50, #fef2f2)' : isSolvedOverdue ? 'var(--color-purple-50, #faf5ff)' : 'var(--permukaan)',
                     '--bg-baris-sorot': isActiveOverdue ? '#fee2e2' : isSolvedOverdue ? '#f5f3ff' : '#fff5f5',
                   } as CSSProperties}>
                   <td className="px-2 py-3 align-middle text-center" onClick={e => e.stopPropagation()}>
@@ -295,40 +284,7 @@ export function TicketListBody() {
             })}
           </tbody>
         </table>
-        <div className="flex items-center justify-between px-5 py-3 border-t border-gray-200 flex-wrap gap-2" style={{ background: "rgba(255,255,255,0.97)" }}>
-          <span className="text-xs text-gray-500">{filteredTickets.length} ticket{filteredTickets.length !== 1 ? "s" : ""} ditemukan</span>
-          {totalPages > 1 && (
-            <div className="flex items-center gap-1.5">
-              <button aria-label="Awal" onClick={() => setCurrentPage(1)} disabled={currentPage === 1}
-                className="px-2 py-1 rounded-lg text-xs font-bold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all" title="First page">«</button>
-              <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all">‹ Prev</button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                  let page: number;
-                  if (totalPages <= 5) page = i + 1;
-                  else if (currentPage <= 3) page = i + 1;
-                  else if (currentPage >= totalPages - 2) page = totalPages - 4 + i;
-                  else page = currentPage - 2 + i;
-                  return (
-                    <button key={page} onClick={() => setCurrentPage(page)}
-                      className={`w-7 h-7 rounded-lg text-xs font-bold transition-all ${currentPage === page ? 'text-white border-0' : 'border border-gray-200 text-gray-500 hover:bg-gray-50'}`}
-                      style={currentPage === page ? { background: 'linear-gradient(135deg, var(--merek-utama), var(--merek-utama-2))' } : {}}>
-                      {page}
-                    </button>
-                  );
-                })}
-              </div>
-              <button onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all">Next ›</button>
-              <button aria-label="Akhir" onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages}
-                className="px-2 py-1 rounded-lg text-xs font-bold border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-all" title="Last page">»</button>
-            </div>
-          )}
-          <span className="text-xs text-gray-500">
-            {filteredTickets.length > 0 ? `${(currentPage - 1) * ITEMS_PER_PAGE + 1}–${Math.min(currentPage * ITEMS_PER_PAGE, filteredTickets.length)}` : "0"} of {tickets.length}
-          </span>
-        </div>
+        <Paginasi halaman={currentPage} setHalaman={setCurrentPage} totalHalaman={Math.max(1, totalPages)} mulai={(currentPage - 1) * ITEMS_PER_PAGE} total={filteredTickets.length} perHalaman={ITEMS_PER_PAGE} satuan="ticket" />
       </div>
     </>
   );

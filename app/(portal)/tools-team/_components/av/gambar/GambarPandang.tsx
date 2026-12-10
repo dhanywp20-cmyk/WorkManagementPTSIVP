@@ -1,8 +1,9 @@
 'use client';
+import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
 import { f } from '../../bersama/ui';
 
 const W = 720, H = 200, KIRI = 54, KANAN = 22, ATAS = 24, BAWAH = 46;
-const HURUF = 'Segoe UI, Inter, Arial, sans-serif';
+const HURUF = HURUF_GAMBAR;
 const ZONA = [
   { k: 4, l: 'Detail 4H', warna: '#16a34a' },
   { k: 6, l: 'Analitis 6H', warna: '#2563eb' },

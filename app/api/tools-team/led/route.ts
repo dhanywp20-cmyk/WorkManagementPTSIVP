@@ -1,3 +1,4 @@
+import { POLA_ID } from '@/lib/id-sah';
 import type { Json } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
@@ -10,7 +11,6 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const TABEL = 'tools_led_simpan';
-const POLA_ID = /^[0-9a-f-]{36}$/i;
 const gagal = (alasan: string, status = 400) => NextResponse.json({ ok: false, alasan }, { status });
 
 type Db = ReturnType<typeof getAdminClient>;

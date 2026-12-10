@@ -75,7 +75,7 @@ cek('rack masuk kategori Rack & jaringan', crBom.find(r => r.item === 'Rack 42U'
 cek('isi rack template ditandai saran & tanpa amplifier di control room', crBom.filter(r => r.item === 'UPS').every(r => /saran isi template/.test(r.catatan)) && !crBom.some(r => r.item === 'Power amplifier'));
 cek('rack tambahan pengguna ditandai contoh', bomDesain([bendaBaru('rak', kotakUji)], []).some(r => /contoh isi bawaan/.test(r.catatan)));
 const imBom = bomTemplate('immersive').filter(r => r.kategori === 'Display');
-cek('proyektor sama model jadi satu baris (PT-MZ882 + ET-ELU20 × 5)', imBom.length === 1 && imBom[0].item === 'Panasonic PT-MZ882 + ET-ELU20' && imBom[0].jumlah === 5);
+cek('proyektor sama model jadi satu baris (PT-MZ882 + ET-ELU20 × 6)', imBom.length === 1 && imBom[0].item === 'Panasonic PT-MZ882 + ET-ELU20' && imBom[0].jumlah === 6);
 cek('catatan proyektor memuat lumen & throw ratio', /8\.200 lm · TR 0,34-0,36/.test(imBom[0].catatan));
 const auBom = bomTemplate('auditorium');
 cek('line array dihitung per modul', auBom.find(r => r.item === 'Line array kiri')?.jumlah === 8 && auBom.find(r => r.item === 'Line array kiri')?.satuan === 'modul');

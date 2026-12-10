@@ -1,3 +1,4 @@
+import { esc } from '@/lib/teks-aman';
 import type { Benda } from './tipe';
 import { PERANGKAT_RAK, isiRakBawaan, type PerangkatRak } from '@/lib/av/perangkat-rak';
 
@@ -32,7 +33,6 @@ export const isiRakTemplate = (kunci: keyof typeof ISI_TEMPLATE): Pick<Benda, 'i
   isiRak: ISI_TEMPLATE[kunci].map(([jenis, u, nama]) => ({ jenis, u, nama: nama ?? PERANGKAT_RAK[jenis].label })), isiSaran: true,
 });
 
-const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export function svgElevasiRak(b: Pick<Benda, 'rakU' | 'isiRak' | 'nama'>, judul = true): string {
   const s = susunRak(b);

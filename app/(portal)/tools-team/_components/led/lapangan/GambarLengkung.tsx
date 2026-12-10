@@ -1,9 +1,10 @@
 'use client';
+import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
 import { f } from '../../bersama/ui';
 
 const RAD = Math.PI / 180;
 const W = 560, H = 200, PAD_X = 40, ATAS = 26, BAWAH = 58;
-const HURUF = 'Segoe UI, Inter, Arial, sans-serif';
+const HURUF = HURUF_GAMBAR;
 
 export function GambarLengkung({ kolom, lebarUnitM, sudut, arah, taliM, kedalamanM }: {
   kolom: number; lebarUnitM: number; sudut: number; arah: 'cekung' | 'cembung'; taliM: number; kedalamanM: number;

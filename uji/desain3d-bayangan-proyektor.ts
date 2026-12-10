@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import {
   arahkanKe, bayanganProyektor, type Benda, bendaBaru, bomDesain, cakupanProyektor, cekRuangGerak, daftarRuang, dalamPesawatAcuan, KATEGORI_RUANG, mataPilot, permukaanBenda,
-  type Ruang, tandaBentuk, templateRuang, bolaBidang, celahTepi, lensaDari, arahSinar,
+  type Ruang, tandaBentuk, templateRuang, bolaBidang, celahTepi, lensaDari, arahSinar, keDunia, lensaProyektor,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
 
 let lulus = 0, gagal = 0;
@@ -60,8 +60,10 @@ const proj2 = t2.benda.filter(b => b.jenis === 'proyektor'), P2 = permukaanBenda
 cek('layar bola lebar 4 m (Ø 4 m), tinggi 3 m, busur 225°, atas 90° (menutup sampai puncak)', bidang2.w === 4 && bidang2.jariBidang === 2 && bidang2.h === 3 && bidang2.busur === 225 && bidang2.atasBola === 90);
 cek('mata pilot tepat di pusat bola (± 1 cm) & sinar 80° ke atas dari mata kena layar (atas tertutup)',
   Math.hypot(mata2[0] - bidang2.x, mata2[1] - (bidang2.elev + bl2.yP), mata2[2] - (bidang2.z + bl2.zP)) < 0.01 && Math.abs((P2.kena(mata2, [0, Math.sin(1.4), -Math.cos(1.4)]) ?? 0) - 2) < 0.01);
-cek('5 × PT-MZ882 + ET-ELW22, semua Mask & melayang tanpa tiang, di bawah plafon 4 m',
-  proj2.length === 5 && proj2.every(p => /ELW22/.test(p.nama) && p.maskBidang && p.tanpaTiang && p.elev + p.h < t2.ruang.t) && t2.ruang.t === 4);
+cek('5 × PT-MZ882 + ET-ELW22, sinar nyata tanpa Mask & melayang tanpa tiang, di bawah plafon 4 m',
+  proj2.length === 5 && proj2.every(p => /ELW22/.test(p.nama) && !p.maskBidang && p.tanpaTiang && p.elev + p.h < t2.ruang.t) && t2.ruang.t === 4);
+cek('P1 (layar kiri) digeser 31,7 cm ke kiri, ke arah layarnya: badan asli P2 & P3 (561 × 190 × 437 mm) keluar dari sinar P1',
+  Math.abs(keDunia(proj2[0], lensaProyektor(proj2[0]))[0] - (bidang2.x - 0.3)) < 0.005 && Math.abs(keDunia(proj2[0], lensaProyektor(proj2[0]))[1] - 2.443) < 0.005);
 for (const h of bayanganProyektor(t2.benda, { mata: mata2 })) {
   const antar = h.terhalang.filter(x => proj2.some(p => p.nama === x.nama)).reduce((s, x) => s + x.porsi, 0);
   cek(`${h.nama}: ${persen(h.keLayar)} sampai di layar; bayangan proyektor lain ${persen(antar)}, punggung layar ${persen(h.balikLayar)}, terlihat pilot ${persen(h.terlihatPilot)}`,
@@ -91,8 +93,8 @@ for (const [opsi, model, cocok] of [[2, 'PT-MZ882 + ET-ELW22', /ELW22/], [3, 'PT
   }));
   const keBibir = Lx.map(l => Math.min(...bibir.map(t => Math.hypot(l.O[0] - t[0], l.O[1] - t[1], l.O[2] - t[2]))));
   const keLuar = Lx.map(l => Math.hypot(l.O[0] - C[0], l.O[1] - C[1], l.O[2] - C[2]) - R);
-  cek(`${tx.nama}: 4 × ${model}, Mask & melayang; lensa ${Math.min(...keLuar).toFixed(2)}-${Math.max(...keLuar).toFixed(2)} m di luar bola, ≤ ${Math.max(...keBibir).toFixed(2)} m dari bibir bukaan`,
-    px.length === 4 && px.every(p => cocok.test(p.nama) && cocok.test(p.modelProduk ?? '') && p.maskBidang && p.tanpaTiang && p.elev + p.h < tx.ruang.t)
+  cek(`${tx.nama}: 4 × ${model}, tanpa Mask & melayang; lensa ${Math.min(...keLuar).toFixed(2)}-${Math.max(...keLuar).toFixed(2)} m di luar bola, ≤ ${Math.max(...keBibir).toFixed(2)} m dari bibir bukaan`,
+    px.length === 4 && px.every(p => cocok.test(p.nama) && cocok.test(p.modelProduk ?? '') && !p.maskBidang && p.tanpaTiang && p.elev + p.h < tx.ruang.t)
     && keLuar.every(d => d >= 0.1) && keBibir.every(d => d <= 0.7) && px.every(p => (p.throwRatio ?? 0) > 0.8));
   const tengah = bx.x, sasaran = Lx.map(l => { const r = arahSinar(l, 0, 0), t = Px.kena(l.O, r) ?? 0; return [l.O[0] + r[0] * t, l.O[1] + r[1] * t]; });
   const putar = (a: number) => { const m = ((a % 360) + 360) % 360; return Math.min(m, 360 - m); };

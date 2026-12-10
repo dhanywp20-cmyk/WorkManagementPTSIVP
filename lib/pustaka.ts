@@ -1,16 +1,31 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
+
+import { SISI_VENT } from '@/lib/av/badan-proyektor';
 
 export type TipeBidang = 'teks' | 'angka' | 'pilih' | 'panjang';
 export interface Bidang {
   k: string; l: string; tipe: TipeBidang;
   satuan?: string; wajib?: boolean; min?: number; maks?: number;
   opsi?: { v: string; l: string }[];
-  kolom?: boolean;
+  kolom?: boolean; grup?: string;
 }
 export type KelompokPustaka = 'produk' | 'data' | 'artikel';
 export interface JenisPustaka { v: string; l: string; ikon: string; kelompok: KelompokPustaka; ket: string; bidang: Bidang[] }
 
 const MEREK: Bidang = { k: 'merek', l: 'Merek', tipe: 'teks', kolom: true };
 const CATATAN: Bidang = { k: 'catatan', l: 'Catatan', tipe: 'panjang' };
+const FISIK = 'Badan fisik - dari gambar dimensi brosur, dilihat dari depan (menghadap lensa)';
+const SISI = SISI_VENT.map(s => ({ v: s.v, l: s.l }));
+const BADAN_FISIK: Bidang[] = [
+  { k: 'lebarBadan', l: 'Lebar badan', tipe: 'angka', satuan: 'mm', min: 50, maks: 3000, grup: FISIK },
+  { k: 'tinggiBadan', l: 'Tinggi badan tanpa kaki', tipe: 'angka', satuan: 'mm', min: 30, maks: 3000, grup: FISIK },
+  { k: 'dalamBadan', l: 'Panjang badan tanpa tonjolan', tipe: 'angka', satuan: 'mm', min: 50, maks: 3000, grup: FISIK },
+  { k: 'lensaX', l: 'Sumbu lensa dari tengah lebar (− kiri, + kanan)', tipe: 'angka', satuan: 'mm', min: -1500, maks: 1500, grup: FISIK },
+  { k: 'lensaY', l: 'Tinggi sumbu lensa dari dasar badan', tipe: 'angka', satuan: 'mm', min: 0, maks: 3000, grup: FISIK },
+  { k: 'lensaMaju', l: 'Tonjolan lensa dari muka badan', tipe: 'angka', satuan: 'mm', min: 0, maks: 1000, grup: FISIK },
+  { k: 'intake', l: 'Intake (udara masuk)', tipe: 'pilih', opsi: SISI, grup: FISIK },
+  { k: 'exhaust', l: 'Exhaust (udara panas keluar)', tipe: 'pilih', opsi: SISI, grup: FISIK },
+];
 const RESOLUSI: Bidang = { k: 'resolusi', l: 'Resolusi', tipe: 'pilih', kolom: true, opsi: [
   { v: 'XGA', l: 'XGA 1024×768 (4:3)' }, { v: 'WXGA', l: 'WXGA 1280×800' }, { v: 'FHD', l: 'Full HD 1920×1080' }, { v: 'WUXGA', l: 'WUXGA 1920×1200' }, { v: '4K', l: '4K UHD 3840×2160' },
   { v: '4KDCI', l: 'Native 4K 4096×2160 (17:9)' },
@@ -30,7 +45,7 @@ export const JENIS_PUSTAKA: JenisPustaka[] = [
     { k: 'koreksiJarakTele', l: 'Koreksi jarak b tele (kosong = sama dengan wide)', tipe: 'angka', satuan: 'm', min: -1, maks: 1 },
     { k: 'kontras', l: 'Kontras asli (full on / full off)', tipe: 'angka', satuan: ': 1', min: 100, maks: 100000000 },
     { k: 'sumber', l: 'Sumber cahaya', tipe: 'pilih', opsi: [{ v: 'laser', l: 'Laser' }, { v: 'lampu', l: 'Lampu' }, { v: 'led', l: 'LED' }] },
-    { k: 'watt', l: 'Daya', tipe: 'angka', satuan: 'W', min: 0, maks: 10000 }, CATATAN] },
+    { k: 'watt', l: 'Daya', tipe: 'angka', satuan: 'W', min: 0, maks: 10000 }, ...BADAN_FISIK, CATATAN] },
   { v: 'speaker', l: 'Speaker', ikon: '🔊', kelompok: 'produk', ket: 'Dipakai Kalkulator AV › Audio (sensitivitas, sudut, tap line).', bidang: [
     MEREK, { k: 'tipe', l: 'Tipe', tipe: 'pilih', kolom: true, opsi: [{ v: 'plafon', l: 'Plafon' }, { v: 'dinding', l: 'Dinding / box' }, { v: 'kolom', l: 'Kolom' }, { v: 'line-array', l: 'Line array' }, { v: 'subwoofer', l: 'Subwoofer' }] },
     { k: 'sensitivitas', l: 'Sensitivitas (1 W/1 m)', tipe: 'angka', satuan: 'dB', min: 70, maks: 120, wajib: true, kolom: true },
@@ -76,7 +91,7 @@ export const KUNCI_MENU_PUSTAKA = 'tools-pustaka';
 export function bolehLihatPustaka(u: { role?: string | null; allowed_menus?: string[] | null; pimpinan?: boolean | null } | null | undefined): boolean {
   if (!u) return false;
   const r = (u.role ?? '').toLowerCase();
-  if (['admin', 'superadmin', 'team', 'team_pts'].includes(r) || u.pimpinan) return true;
+  if (PERAN_INTERNAL.includes(r) || u.pimpinan) return true;
   return Array.isArray(u.allowed_menus) && u.allowed_menus.includes(KUNCI_MENU_PUSTAKA);
 }
 export const jenisPustaka = (v: string) => JENIS_PUSTAKA.find(j => j.v === v);
@@ -118,6 +133,9 @@ export function periksaEntri(jenis: unknown, nama: unknown, data: unknown):
       hasil[b.k] = String(v).slice(0, b.tipe === 'panjang' ? MAKS_PANJANG : MAKS_TEKS);
     }
   }
+  const lx = hasil.lensaX, lw = hasil.lebarBadan, ly = hasil.lensaY, lh = hasil.tinggiBadan;
+  if (typeof lx === 'number' && typeof lw === 'number' && Math.abs(lx) > lw / 2) return { ok: false, alasan: 'Sumbu lensa dari tengah melebihi separuh lebar badan.' };
+  if (typeof ly === 'number' && typeof lh === 'number' && ly > lh) return { ok: false, alasan: 'Tinggi sumbu lensa melebihi tinggi badan.' };
   return { ok: true, jenis: j.v, nama: n, data: hasil };
 }
 

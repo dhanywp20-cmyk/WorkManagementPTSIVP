@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { isPimpinan, muatIdPimpinan } from '@/lib/pimpinan';
 import { ViewIconBtn, DeleteIconBtn, type ConfirmState } from '@/components/shared';
 import { hasFullAccess } from '@/lib/constants';
+import { PERAN_INTERNAL } from '@/lib/peran';
 import { User, ProjectRequest, RoomDetail, BrandPicMapping, ProjectMessage, ProjectAttachment, getRoomAssignName, type KategoriLampiran } from './shared';
 import { InitialFormType } from './Modals';
 import { muatTautanDesain3D, type TautanDesain3D, type IzinRuang } from './desain-3d-request';
@@ -170,7 +171,7 @@ export function useHalamanRequest(k: HalamanRequestKonteks) {
   const [editNewRoomIds, setEditNewRoomIds] = useState<string[]>([]);
 
   const role = currentUser.role?.toLowerCase().trim() ?? '';
-  const isPTS = ['admin', 'superadmin', 'team_pts', 'team'].includes(role);
+  const isPTS = PERAN_INTERNAL.includes(role);
   const pimpinan = isPimpinan(currentUser);
   const isTeamPTS = role === 'team_pts' || role === 'team';
   const isSuperAdmin = role === 'superadmin';

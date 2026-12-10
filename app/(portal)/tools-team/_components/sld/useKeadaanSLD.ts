@@ -3,7 +3,7 @@ import { type SetStateAction, useCallback, useEffect, useMemo, useRef, useState 
 import { getSession } from '@/lib/auth/sesi';
 import { contohVoiceKamar } from '@/lib/sld/contoh';
 import {
-  bersihkanDok, dokBaru, hapusFotoLokal, hapusPerangkat, hurufSah, idBaru, kabelBaru, kabelYatim, pasangFoto, zonaBaru, perangkatBaru, petaFoto, tanpaFoto, teksBaru, ubahKertas, ujungBaru,
+  bersihkanDok, dokBaru, garisBebasBaru, hapusFotoLokal, hurufSah, idBaru, kabelBaru, kabelYatim, pasangFoto, zonaBaru, perangkatBaru, petaFoto, tanpaFoto, teksBaru, ubahKertas, ujungBaru,
 } from '@/lib/sld/dok';
 import { rasioDinding } from '@/lib/sld/dinding';
 import { dokRuang, duplikatRuang, gabungRuang, hapusRuang, jumlahRuang, namaiRuang, semuaPerangkat, tambahRuang } from '@/lib/sld/ruang';
@@ -13,12 +13,12 @@ import { cariTemplat } from '@/lib/sld/katalog';
 import { perangkatDariTim, segarkanFotoTim as segarkanFotoTimDok, type ItemTim } from '@/lib/sld/katalog-tim';
 import { isiPreset, presetKabel } from '@/lib/sld/preset-kabel';
 import { periksaDok } from '@/lib/sld/turunan';
-import { type Format, hapusObjek, type Klip, type Rata, ratakan, salinObjek, samakanUkuran, tempelKlip, geserObjek, terapkanFormat, urutkan } from '@/lib/sld/pilih';
+import { type Format, hapusObjek, type Klip, klipKosong, type Rata, ratakan, salinObjek, samakanUkuran, tempelKlip, geserObjek, terapkanFormat, urutkan } from '@/lib/sld/pilih';
 import { gantiTeks } from '@/lib/sld/cari';
 import { aturKunci, kelompokkan, perluasGrup, pisahkan } from '@/lib/sld/kelompok';
 import { type Arah, type CaraSambung, geserUlang, hubungkanBanyak, tambahTerhubung } from '@/lib/sld/sambung-cepat';
 import {
-  AREA, areaDok, type BlokJudul, type DokSLD, type IsiBoqItem, type Kabel, type Kertas, MAKS_KABEL, MAKS_PERANGKAT, MAKS_TEKS, MAKS_ZONA, type Perangkat, type PosisiLabel, type TeksBebas, type Titik, UKURAN_MIN, type ZonaSLD,
+  AREA, areaDok, type BlokJudul, type DokSLD, type GarisBebas, type IsiBoqItem, MAKS_GARIS_BEBAS, type Kabel, type Kertas, MAKS_KABEL, MAKS_PERANGKAT, MAKS_TEKS, MAKS_ZONA, type Perangkat, type PosisiLabel, type TeksBebas, type Titik, UKURAN_MIN, type ZonaSLD,
 } from '@/lib/sld/tipe';
 import { useRiwayat } from '../bersama/riwayat';
 import {
@@ -30,8 +30,8 @@ const KUNCI = 'tools-team-sld-v1';
 const KUNCI_PRESET = 'tools-team-sld-kabel';
 const TEKS_DINDING = ['nama', 'model', 'ket', 'subGambar', 'ikon'];
 
-export type Alat = 'pilih' | 'geser' | 'garis' | 'teks' | 'area' | 'format' | 'hapus';
-export type Pilihan = { jenis: 'p' | 'k' | 't' | 'z'; id: string } | null;
+export type Alat = 'pilih' | 'geser' | 'garis' | 'panah' | 'teks' | 'area' | 'format' | 'hapus';
+export type Pilihan = { jenis: 'p' | 'k' | 't' | 'z' | 'g'; id: string } | null;
 const KUNCI_KLIP = 'tools-team-sld-klip';
 
 const namaPengguna = () => {
@@ -211,6 +211,7 @@ export function useKeadaanSLD() {
     if (d.perangkat.some(p => p.id === id)) return { jenis: 'p', id };
     if (d.teks.some(t => t.id === id)) return { jenis: 't', id };
     if ((d.zona ?? []).some(z => z.id === id)) return { jenis: 'z', id };
+    if ((d.garisBebas ?? []).some(g => g.id === id)) return { jenis: 'g', id };
     return d.kabel.some(c => c.id === id) ? { jenis: 'k', id } : null;
   }, []);
   const pilihBanyak = useCallback((ids: string[], mentah = false) => {
@@ -229,7 +230,7 @@ export function useKeadaanSLD() {
   const klip = useRef<Klip | null>(null);
   const salin = useCallback(() => {
     const k = salinObjek(dokRef.current, terpilihRef.current);
-    if (!k.perangkat.length && !k.teks.length && !k.zona.length) return false;
+    if (klipKosong(k)) return false;
     klip.current = k;
     try { localStorage.setItem(KUNCI_KLIP, JSON.stringify({ ...k, perangkat: k.perangkat.map(p => ({ ...p, gambar: undefined })) })); } catch {  }
     return true;
@@ -237,18 +238,18 @@ export function useKeadaanSLD() {
   const tempel = useCallback(() => {
     let k = klip.current;
     if (!k) { try { k = JSON.parse(localStorage.getItem(KUNCI_KLIP) ?? 'null') as Klip | null; } catch { k = null; } }
-    if (!k || (!k.perangkat?.length && !k.teks?.length && !k.zona?.length)) return false;
-    const h = tempelKlip(dokRef.current, { perangkat: k.perangkat ?? [], kabel: k.kabel ?? [], teks: k.teks ?? [], zona: k.zona ?? [] });
+    if (!k || klipKosong(k)) return false;
+    const h = tempelKlip(dokRef.current, { perangkat: k.perangkat ?? [], kabel: k.kabel ?? [], teks: k.teks ?? [], zona: k.zona ?? [], garis: k.garis ?? [] });
     setDok(h.dok); dokRef.current = h.dok; pilihBanyak(h.ids);
     return true;
   }, [setDok, pilihBanyak]);
   const ulangDup = useRef<{ asal: string[]; salinan: string[] } | null>(null);
   const gandakan = useCallback((ids?: string[], geser?: Titik) => {
     const d = dokRef.current, sumber = ids ?? terpilihRef.current, k = salinObjek(d, sumber);
-    if (!k.perangkat.length && !k.teks.length && !k.zona.length) return null;
+    if (klipKosong(k)) return null;
     if (d.perangkat.length + k.perangkat.length > MAKS_PERANGKAT || d.teks.length + k.teks.length > MAKS_TEKS) return null;
     const h = tempelKlip(d, k, geser ?? geserUlang(d, ulangDup.current, sumber));
-    ulangDup.current = { asal: [...k.perangkat, ...k.teks, ...k.zona].map(o => o.id), salinan: h.ids };
+    ulangDup.current = { asal: [...k.perangkat, ...k.teks, ...k.zona, ...(k.garis ?? [])].map(o => o.id), salinan: h.ids };
     setDok(h.dok); dokRef.current = h.dok; pilihBanyak(h.ids);
     return h;
   }, [setDok, pilihBanyak]);
@@ -286,11 +287,17 @@ export function useKeadaanSLD() {
     setPilih({ jenis: 'z', id: z.id });
   }, [setDok]);
   const ubahZona = useCallback((id: string, p: Partial<ZonaSLD>) => setDok(d => ({ ...d, zona: (d.zona ?? []).map(z => (z.id === id ? { ...z, ...p } : z)) })), [setDok]);
+  const tambahGarisBebas = useCallback((dari: Titik, ke: Titik, gaya?: Partial<GarisBebas>) => {
+    const g = { ...garisBebasBaru(dari, ke), ...gaya };
+    setDok(d => ((d.garisBebas?.length ?? 0) >= MAKS_GARIS_BEBAS ? d : { ...d, garisBebas: [...(d.garisBebas ?? []), g] }));
+    setPilih({ jenis: 'g', id: g.id });
+  }, [setDok]);
+  const ubahGarisBebas = useCallback((id: string, p: Partial<GarisBebas>) => setDok(d => ({ ...d, garisBebas: (d.garisBebas ?? []).map(g => (g.id === id ? { ...g, ...p } : g)) })), [setDok]);
   const bersihkanKabelYatim = useCallback(() => setDok(d => { const y = new Set(kabelYatim(d).map(c => c.id)); return { ...d, kabel: d.kabel.filter(c => !y.has(c.id)) }; }), [setDok]);
 
   const hapus = useCallback((p: Pilihan) => {
     if (!p) return;
-    setDok(d => (p.jenis === 'p' ? hapusPerangkat(d, p.id) : p.jenis === 'z' ? { ...d, zona: (d.zona ?? []).filter(z => z.id !== p.id) } : p.jenis === 't' ? { ...d, teks: d.teks.filter(t => t.id !== p.id) } : { ...d, kabel: d.kabel.filter(c => c.id !== p.id) }));
+    setDok(d => hapusObjek(d, [p.id]));
     setPilih(null);
   }, [setDok]);
 
@@ -354,7 +361,8 @@ export function useKeadaanSLD() {
   return {
     dok, setDok, proyek, ruangAktif: aktif, pilihRuang, tambahRuangBaru, duplikatRuangKe, qtyDariNama, rapikanSemuaLabel, hapusRuangKe, namaiRuangKe, siap, pilih, setPilih, geo, temuan, riwayat, galatSimpan, galeri, tambahGaleri, hapusGaleri, pasangFotoKe, logo, setLogo, setWatermark,
     ubahBlok, ubahPerangkat, putarPerangkat, balikPerangkat, ubahKabel, tambahTeks, ubahTeks, duplikatTeks, terpilih, pilihBanyak, togglePilih, geserGrup, salin, tempel, gandakan, hubungkanTerpilih, tambahCepat, kelompokkanTerpilih, kunciTerpilih, hapusTerpilih, ratakanTerpilih,
-    aturLabelDi, aturLebarLabel, aturModel, tambahZona, ubahZona, bersihkanKabelYatim, aturKertas, aturSheet2, aturHurufDok, ubahBoq, tambahPerangkat, tambahObjekTim, segarkanFotoTim, hapusSemuaFotoLokal, duplikat, hubungkan, kabelBebas, geserKabel, hapus, muat, baru, contoh,
+    aturLabelDi, aturLebarLabel, aturModel, tambahZona, ubahZona, tambahGarisBebas, ubahGarisBebas,
+    bersihkanKabelYatim, aturKertas, aturSheet2, aturHurufDok, ubahBoq, tambahPerangkat, tambahObjekTim, segarkanFotoTim, hapusSemuaFotoLokal, duplikat, hubungkan, kabelBebas, geserKabel, hapus, muat, baru, contoh,
     presetTerakhir, setPresetTerakhir, kabelBaruId, setKabelBaruId, gambarKabel, setGambarKabel, alat, setAlat, terapkanFormatKe, urutkanTerpilih, samakanUkuranTerpilih, gantiSemua, aturLompat,
   };
 }

@@ -1,18 +1,12 @@
 'use client';
+import { muatGambar as muatGambarDasar } from '@/lib/gambar-bersama';
 import type { Potong } from '@/lib/sld/bom';
 import { MAKS_BYTE_GAMBAR_SLD } from '@/lib/sld/tipe';
 
 const MAKS_SISI = 640;
 export interface FotoSiap { dataUrl: string; rasio: number }
 
-function muatGambar(url: string): Promise<HTMLImageElement> {
-  return new Promise((ok, gagal) => {
-    const img = new Image();
-    img.onload = () => ok(img);
-    img.onerror = () => gagal(new Error('Gambar tidak bisa dibaca. Gunakan PNG atau JPG.'));
-    img.src = url;
-  });
-}
+const muatGambar = (url: string) => muatGambarDasar(url, 'Gambar tidak bisa dibaca. Gunakan PNG atau JPG.');
 
 const adaTransparan = (c: CanvasRenderingContext2D, w: number, h: number) => {
   const d = c.getImageData(0, 0, w, h).data;

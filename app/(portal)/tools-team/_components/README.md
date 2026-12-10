@@ -7,7 +7,7 @@ Menu **Tools Team** (`app/tools-team/page.tsx`) berisi tiga alat. Tiap alat puny
 _components/
   Desain3D.tsx       kerangka Desain 3D Ruang AV        → desain3d/  (lihat desain3d/README.md)
   KalkulatorLED.tsx  kerangka LED Configurator        → led/
-  KalkulatorAV.tsx   kerangka Kalkulator AV (5 sub)     → av/
+  KalkulatorAV.tsx   kerangka Kalkulator AV (9 sub)     → av/
   SLD.tsx            kerangka Single Line Diagram       → sld/ (logika murni lib/sld/, diuji uji/sld.ts)
   ChecklistBarang.tsx kerangka Checklist Barang         → cekbarang/ (impor Excel / PDF, PDF hasil + tanda tangan;
                      logika murni lib/checklist/barang.ts, diuji uji/checklist-barang.ts)
@@ -95,6 +95,8 @@ lib/sld/
                 contoh.ts  contoh Voice Kamar Pasien
   pilih.ts      pilih banyak (kotak seret), geser grup, salin / tempel (kabel antar item ikut, id baru), ratakan, jepret garis panduan
   rapikan.ts    jumlah di nama ("x 4") jadi Qty, label tertimpa kabel / perangkat dipindah otomatis
+  garis-bebas.ts  garis & panah keterangan (alat Panah, L): bebas di mana saja, ujung panah / warna / tebal / putus-putus,
+                ikut PDF, PNG & Visio, tidak masuk BOQ / Sheet 2 - uji/sld-garis-bebas.ts
   zona.ts       area kotak putus-putus berlabel (Rack / Wall / Ceiling / ruangan), ukuran huruf & tebal garis bisa diatur - sheet 1 & Visio, tidak masuk BOQ
   bom.ts        baca BOM .xlsx (baris + foto kolom Gambar + crop Excel)  zip.ts  baca / tulis ZIP tanpa dependensi
   ekspor.ts     (browser) SVG per sheet + foto tersemat, .vsdx, PNG, berkas paket - dipakai juga Request Design
@@ -128,7 +130,8 @@ menyimpan URL itu (lolos fotoSah), jadi tampil sama di semua akun.
 
 ## av/ — Kalkulator AV
 
-`KalkulatorLayar`, `KalkulatorProyektor`, `KalkulatorSinyal`, `KalkulatorAudio`, `KalkulatorDaya`
+`KalkulatorLayar`, `KalkulatorDisplay`, `KalkulatorProyektor`, `KalkulatorSinyal`, `KalkulatorAudio`, `KalkulatorDaya`,
+`KalkulatorRak`, `KalkulatorPoE`, `KalkulatorKamera` (FOV & DORI IEC 62676-4, rumus `lib/av/kamera.ts`, uji `uji/av-kamera.ts`)
 (satu berkas per kalkulator) + `lembar.ts` (lembar cetak bersama).
 
 ## Pola yang dipakai semua alat

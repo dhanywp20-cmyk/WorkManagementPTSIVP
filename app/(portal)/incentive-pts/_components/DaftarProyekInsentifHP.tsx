@@ -77,7 +77,7 @@ export function DaftarProyekInsentifHP() {
             />
           );
         })}
-        <Paginasi {...hal} satuan="project" warna="#4f46e5" />
+        <Paginasi {...hal} satuan="project" />
       </div>
     </>
   );

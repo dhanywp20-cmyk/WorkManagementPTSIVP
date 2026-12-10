@@ -11,6 +11,9 @@ import { jumlahRuang, namaRuangKe, semuaPerangkat, semuaRuang } from './ruang';
 import type { GambarExcel } from './excel';
 import type { DokSLD } from './tipe';
 import { buatVsdx, type GambarVsdx } from './vsdx';
+import { muatGambar as muatGambarDasar } from '../gambar-bersama';
+
+const muatGambar = (src: string) => muatGambarDasar(src, 'Gambar gagal dimuat.');
 
 export interface OpsiEkspor { logo?: string | null; simple?: boolean; sheet2?: boolean; sheet3?: boolean }
 export const pakaiSheet2 = (o: OpsiEkspor) => !o.simple && o.sheet2 !== false;
@@ -56,13 +59,6 @@ function dariDataUrl(url: string): GambarVsdx {
   for (let i = 0; i < biner.length; i++) b[i] = biner.charCodeAt(i);
   return { isi: b, jpeg: /image\/jpe?g/.test(kepala) };
 }
-
-const muatGambar = (src: string) => new Promise<HTMLImageElement>((ok, gagal) => {
-  const img = new Image();
-  img.onload = () => ok(img);
-  img.onerror = () => gagal(new Error('Gambar gagal dimuat.'));
-  img.src = src;
-});
 
 async function kePng(url: string): Promise<GambarVsdx> {
   if (/^data:image\/(png|jpe?g);base64,/.test(url)) return dariDataUrl(url);

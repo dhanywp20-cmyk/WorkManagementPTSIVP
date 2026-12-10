@@ -35,13 +35,13 @@ export function FilterProyekInsentif() {
             {bisaInput(currentUser) && (<>
               <select aria-label="Tahun Export Summary" value={summaryExportYear ?? ''}
                 onChange={e => setSummaryExportYear(e.target.value === '' ? null : Number(e.target.value))}
-                className="px-2.5 py-1.5 rounded-lg text-xs bg-emerald-50 border border-emerald-200 text-emerald-700 outline-hidden">
+                className="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 outline-hidden focus:ring-2 focus:ring-rose-400">
                 <option value="">Semua Tahun</option>
                 {bastYearsProjects.map(y => <option key={y} value={y}>Tahun {y}</option>)}
               </select>
               <button onClick={handleExportSummary} disabled={exporting}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 disabled:opacity-50 flex items-center gap-1.5">
-                {exporting ? <div className="w-3 h-3 border-2 border-emerald-400/30 border-t-emerald-500 rounded-full animate-spin" /> : '📊'} Export Summary
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                {exporting ? <div className="w-3 h-3 border-2 border-slate-300 border-t-slate-600 rounded-full animate-spin" /> : '📊'} Export Summary
               </button>
             </>)}
             {bisaKonfig(currentUser) && filterBastYear != null && kandidatBulkGenerate(filterBastYear).length > 0 && (

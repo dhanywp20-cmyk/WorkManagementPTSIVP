@@ -1,4 +1,4 @@
-export const ALAT_FILE = ['av-layar', 'av-display', 'av-proyektor', 'av-sinyal', 'av-audio', 'av-daya', 'av-rak', 'av-poe', 'cekbarang', 'banding'] as const;
+export const ALAT_FILE = ['av-layar', 'av-display', 'av-proyektor', 'av-sinyal', 'av-audio', 'av-daya', 'av-rak', 'av-poe', 'av-kamera', 'cekbarang', 'banding'] as const;
 export type AlatFile = (typeof ALAT_FILE)[number];
 
 export const MAKS_BYTE_FILE = 1_500_000;

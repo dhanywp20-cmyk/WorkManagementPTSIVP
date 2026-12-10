@@ -1,3 +1,4 @@
+import { esc } from '@/lib/teks-aman';
 export type JenisKonektor =
   | 'rj45' | 'rj45-neutrik' | 'opt' | 'hdmi' | 'dvi' | 'dp' | 'bnc' | 'usb-a' | 'usb-b' | 'audio' | 'serial' | 'sensor' | 'lan' | 'ir' | 'ac';
 
@@ -176,7 +177,6 @@ export const jumlahLanPanel = (p: PanelController) =>
 
 export interface TandaPort { warna: string; label: string; cadangan?: boolean }
 
-const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const HURUF = 'font-family="Segoe UI,Arial"';
 const LEBAR: Record<JenisKonektor, number> = {
   rj45: 22, 'rj45-neutrik': 26, opt: 22, hdmi: 30, dvi: 50, dp: 28, bnc: 22, 'usb-a': 22, 'usb-b': 18, audio: 18, serial: 26, sensor: 18, lan: 22, ir: 16, ac: 40,

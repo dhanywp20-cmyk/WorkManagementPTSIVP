@@ -5,6 +5,8 @@ import type { Reminder, Status } from './shared';
 import { STATUS_CONFIG, formatDate } from './shared';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { FilterLipat } from '@/components/shared/FilterLipat';
+import { TombolEkspor } from '@/components/shared/TombolEkspor';
+import { dataEksporJadwal } from './data-ekspor';
 
 export function FilterBar({
   filteredReminders, isAdmin, isManager,
@@ -73,11 +75,8 @@ export function FilterBar({
             <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
             Refresh
           </button>
-          <button onClick={handleExportExcel} disabled={filteredReminders.length === 0}
-            className="tombol-utama flex items-center gap-1.5 px-3 py-1.5 rounded-kontrol text-xs font-semibold transition-all hover:scale-105 disabled:opacity-40">
-            <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Export Excel
-          </button>
+          <TombolEkspor jumlah={filteredReminders.length} excel={handleExportExcel} data={() => dataEksporJadwal(filteredReminders,
+            [['Project', searchProject], ['Sales', searchSales], ['Product', searchProduct], ['Handler', searchTeamHandler], ['Status', filterStatus === 'all' ? '' : teksPilihan(filterStatus, 'all')], ['Kategori', filterCategory === 'all' ? '' : filterCategory]])} />
         </div>
       </div>
 

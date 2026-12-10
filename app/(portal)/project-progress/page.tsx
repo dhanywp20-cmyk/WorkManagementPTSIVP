@@ -159,7 +159,7 @@ export default function ProjectProgressPage() {
         subtitle="Checklist pekerjaan per proyek & lokasi · tim mencentang langsung dari lapangan">
         {admin && !proyekId && halaman === 'proyek' && (
           <button onClick={() => setBaruBuka(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12.5px] font-bold text-white" style={{ background: TEMA.warna }}>
+            className="tombol-utama inline-flex items-center gap-1.5 px-4 py-2 rounded-kontrol text-sm font-bold transition-all">
             <Plus size={15} /> Proyek baru
           </button>
         )}

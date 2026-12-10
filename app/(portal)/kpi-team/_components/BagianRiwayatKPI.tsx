@@ -68,10 +68,10 @@ export function BagianRiwayatKPI({ expandedSnapshot, kpiSnapshots, kpiYear, setE
                       const sc  = (v: number) => v >= 80 ? '#10b981' : v >= 60 ? '#f59e0b' : '#ef4444';
                       return (
                         <tr key={m.id} className="cursor-pointer transition-colors"
-                          style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa' }}
+                          style={{ background: idx % 2 === 0 ? 'var(--permukaan)' : 'var(--permukaan-redam)' }}
                           onClick={() => setSelectedSnapMember(m.id + '__' + snap.id)}
-                          onMouseEnter={e => (e.currentTarget.style.background = '#e0f2fe')}
-                          onMouseLeave={e => (e.currentTarget.style.background = idx % 2 === 0 ? '#fff' : '#fafafa')}>
+                          onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-sky-100, #e0f2fe)')}
+                          onMouseLeave={e => (e.currentTarget.style.background = idx % 2 === 0 ? 'var(--permukaan)' : 'var(--permukaan-redam)')}>
                           <td className="px-3 py-2.5">
                             <div className="flex items-center gap-2">
                               <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black text-white shrink-0"
@@ -134,10 +134,10 @@ export function BagianRiwayatKPI({ expandedSnapshot, kpiSnapshots, kpiYear, setE
                   const c   = avg >= 85 ? '#10b981' : avg >= 70 ? '#3b82f6' : avg >= 50 ? '#f59e0b' : '#ef4444';
                   return (
                     <tr key={snap.id} className="cursor-pointer transition-colors"
-                      style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa' }}
+                      style={{ background: idx % 2 === 0 ? 'var(--permukaan)' : 'var(--permukaan-redam)' }}
                       onClick={() => setExpandedSnapshot(snap.id)}
-                      onMouseEnter={e => (e.currentTarget.style.background = '#e0f2fe')}
-                      onMouseLeave={e => (e.currentTarget.style.background = idx % 2 === 0 ? '#fff' : '#fafafa')}>
+                      onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-sky-100, #e0f2fe)')}
+                      onMouseLeave={e => (e.currentTarget.style.background = idx % 2 === 0 ? 'var(--permukaan)' : 'var(--permukaan-redam)')}>
                       <td className="px-4 py-3">
                         <div className="font-semibold text-slate-700">{snap.period_label}</div>
                         <div className="text-[10px] text-slate-500">{snap.period === '1y' ? '1 Tahun' : '6 Bulan'}</div>

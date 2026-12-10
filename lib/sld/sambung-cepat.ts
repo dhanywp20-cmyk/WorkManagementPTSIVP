@@ -57,7 +57,7 @@ export function tambahTerhubung(d: DokSLD, id: string, arah: Arah, isi: Partial<
 }
 
 export function posisiObjek(d: DokSLD, id: string): Titik | null {
-  const o = d.perangkat.find(p => p.id === id) ?? d.teks.find(t => t.id === id) ?? (d.zona ?? []).find(z => z.id === id);
+  const o = d.perangkat.find(p => p.id === id) ?? d.teks.find(t => t.id === id) ?? (d.zona ?? []).find(z => z.id === id) ?? (d.garisBebas ?? []).find(g => g.id === id);
   return o ? { x: o.x, y: o.y } : null;
 }
 

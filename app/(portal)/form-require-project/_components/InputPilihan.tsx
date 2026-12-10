@@ -12,7 +12,7 @@ export const CheckGroup = ({ label, options, value, onChange }: { label: string;
       {options.map(opt => {
         const checked = value.includes(opt);
         return (
-          <button key={opt} type="button" onClick={() => onChange(toggleArr(value, opt))}
+          <button key={opt} type="button" aria-pressed={checked} onClick={() => onChange(toggleArr(value, opt))}
             className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${checked ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
             <div className={`w-4 h-4 rounded-sm border-2 flex items-center justify-center shrink-0 transition-all ${checked ? 'border-teal-500 bg-teal-500' : 'border-gray-400'}`}>
               {checked && <svg aria-hidden="true" focusable="false" className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}
@@ -24,6 +24,20 @@ export const CheckGroup = ({ label, options, value, onChange }: { label: string;
     </div>
   </div>
 );
+
+const KELAS_KOLOM = 'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400';
+
+export function KolomTeks({ label, value, onChange, placeholder, baris }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; baris?: number }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">{label}</label>
+      {baris
+        ? <textarea id={id} value={value} onChange={e => onChange(e.target.value)} rows={baris} placeholder={placeholder} className={`${KELAS_KOLOM} resize-none`} />
+        : <input id={id} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className={KELAS_KOLOM} />}
+    </div>
+  );
+}
 
 export function PilihanYaTidak({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const id = useId();

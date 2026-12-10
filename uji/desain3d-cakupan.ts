@@ -52,7 +52,9 @@ for (const id of ['mapping-lengkung', 'mapping-cembung', 'simulator'] as const) 
     cek(`immersive: ${s} tertutup dari lantai sampai plafon (${pr(c.tertutup)})`, c.tertutup >= 0.99, c.celah.join('/'));
   }
   const lantai = proj.filter(p => (p.tilt ?? 0) === -90);
-  cek('immersive: lantai 6 × 6 m cukup SATU ET-ELU20 tegak ke bawah', lantai.length === 1 && cakupanProyektor(lantai, permukaanRuang(k, 'lantai')).tertutup >= 0.99);
+  const satu = cakupanProyektor(lantai.slice(0, 1), permukaanRuang(k, 'lantai')).tertutup;
+  cek(`immersive: lantai 6 × 6 m perlu 2 × ET-ELU20 blending - badan asli & tonjolan lensa 275 mm, satu unit hanya ${pr(satu)}`,
+    lantai.length === 2 && satu < 0.95 && cakupanProyektor(lantai, permukaanRuang(k, 'lantai')).tertutup >= 0.99 && lantai.every(p => p.elev + p.h <= t.ruang.t));
 }
 {
   const t = templateRuang('simulator'), proj = proyektorDi(t.benda), bidang = t.benda.find(b => b.jenis === 'bidang')!;
@@ -135,9 +137,9 @@ console.log('\n4. Tepi cahaya & Mask ke bidang');
   cek('zona blending dipotong halus: bingkai lawan + sudut datang kedua lensa (COS_MIN)',
     /cos\(A\.O\) - COS_MIN, cos\(B\.O\) - COS_MIN/.test(readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/blending.ts', 'utf8')));
   cek('Mask ke bidang: hanya cahaya di layar / bidang yang digambar', /const bolehId = \(id: string \| null\) => !diBenda\(id\) && \(!mask \|\| diBidang\(id\)\)/.test(sinar));
-  cek('semua template kecuali simulator: sinar nyata tanpa Mask (cahaya lewat tepi layar tetap jatuh ke dinding / lantai)',
-    KATEGORI_RUANG.filter(k => k.id !== 'simulator').every(k => proyektorDi(templateRuang(k.id).benda).every(p => !p.maskBidang)));
-  cek('simulator 225°: semua proyektor Mask (warping & masking software simulator)', proyektorDi(templateRuang('simulator').benda).every(p => p.maskBidang));
+  cek('semua template termasuk simulator 225° (Opsi 2, 3, 4): sinar nyata tanpa Mask - cahaya lewat tepi layar tetap jatuh ke dinding / lantai, tidak disembunyikan',
+    KATEGORI_RUANG.every(k => proyektorDi(templateRuang(k.id).benda).every(p => !p.maskBidang))
+    && [1, 2, 3].every(o => proyektorDi(templateRuang('simulator', o).benda).every(p => !p.maskBidang)));
   cek('terang cahaya per titik mengikuti jarak² & sudut datang (bukan warna rata di semua permukaan)',
     /return Math\.max\(0\.05, cosT\) \/ \(cosA \*\* 3 \* d2\);/.test(sinar) && /vertexColors: true, opacity: bg\.opasitas/.test(sinar) && /q\.map\(x => faktor\(x\.p, x\.n\)\)/.test(sinar));
   const mesin = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/useMesin.ts', 'utf8');

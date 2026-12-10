@@ -1,4 +1,5 @@
 import { ukuranDariDiagonal } from '@/lib/av/hitung';
+import { sisiVentSah } from '@/lib/av/badan-proyektor';
 import { angkaDari, bacaPoligonShift, type EntriPustaka, teksDari } from '@/lib/pustaka';
 import { PANEL_VW_AWAL } from './produk';
 import { throwRatioDari } from './proyektor';
@@ -37,7 +38,12 @@ export function isiDariPustaka(b: Benda, e: EntriPustaka): Partial<Benda> | null
       poligonShift: bacaPoligonShift(teksDari(e, 'poligonShift')),
       ...(ada('offsetTetap') ? { offsetLensa: angka('offsetTetap', 100), geserLensaH: 0 } : {}),
     };
-    return { nama, ...(lumen > 0 ? { lumen } : {}), ...(trMin > 0 ? { trMin, trMax, throwRatio: bulat(tr, 6) } : {}), ...(rasioProyektor ? { rasioProyektor, resolusiProyektor } : { resolusiProyektor: undefined }), ...lensa };
+    const mm = (k: string) => (ada(k) ? bulat(angkaDari(e, k) / 1000, 4) : undefined), [w, h, d] = [mm('lebarBadan'), mm('tinggiBadan'), mm('dalamBadan')];
+    const fisik: Partial<Benda> = {
+      ...(w && h && d ? { w, h, d, sumberBadan: `Pustaka - ${nama}`.slice(0, 80) } : {}), lensaGeserX: mm('lensaX'), lensaTinggi: mm('lensaY'), lensaMaju: mm('lensaMaju'),
+      ventMasuk: sisiVentSah(e.data.intake), ventBuang: sisiVentSah(e.data.exhaust),
+    };
+    return { nama, ...fisik, ...(lumen > 0 ? { lumen } : {}), ...(trMin > 0 ? { trMin, trMax, throwRatio: bulat(tr, 6) } : {}), ...(rasioProyektor ? { rasioProyektor, resolusiProyektor } : { resolusiProyektor: undefined }), ...lensa };
   }
   if (b.jenis === 'videowall') {
     const u = ukuranDariDiagonal(angkaDari(e, 'diagonal'));

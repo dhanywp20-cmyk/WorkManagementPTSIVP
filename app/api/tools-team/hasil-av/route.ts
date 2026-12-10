@@ -1,3 +1,4 @@
+import { POLA_ID } from '@/lib/id-sah';
 import type { TablesInsert } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { ambilAkun, bolehLihatProyek, galat, NO_STORE, type Db } from '@/lib/checklist/server';
@@ -8,7 +9,6 @@ import { periksaHasilAV } from '@/lib/av/hasil';
 export const dynamic = 'force-dynamic';
 
 const TABEL = 'tools_av_hasil';
-const POLA_ID = /^[0-9a-f-]{36}$/i;
 const KOLOM = 'id,proyek_id,judul,catatan,ringkasan,lembar,dibuat_oleh,dibuat_oleh_nama,created_at';
 
 export async function GET(req: NextRequest) {

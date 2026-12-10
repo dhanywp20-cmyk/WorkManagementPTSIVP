@@ -2,6 +2,7 @@
 import { Maximize2, Move, Rotate3d, RotateCcw, RotateCw, Video, ZoomIn, ZoomOut } from 'lucide-react';
 import { grupNavMendatar, tombolSudut } from './gaya';
 import { TombolNav } from './TombolNav';
+import { PandanganTersimpan } from './PandanganTersimpan';
 import type { AlatDesain } from './alat';
 
 export function NavKamera({ a }: { a: AlatDesain }) {
@@ -21,7 +22,7 @@ export function NavKamera({ a }: { a: AlatDesain }) {
             <TombolNav judul="Perkecil" onClick={() => zoom(1.4)}><ZoomOut size={16} /></TombolNav>
           </span>
           <TombolNav judul="Tampilkan seluruh ruangan" onClick={() => pasKeLayar()}><Maximize2 size={16} /></TombolNav>
-          <TombolNav judul="Kamera: putar 45°, menghadap dinding, fokus ruang" aktif={menuSudut} onClick={() => setMenuSudut(v => !v)}><Video size={16} /></TombolNav>
+          <TombolNav judul="Kamera: putar 45°, menghadap dinding, fokus ruang, pandangan tersimpan" aktif={menuSudut} onClick={() => setMenuSudut(v => !v)}><Video size={16} /></TombolNav>
         </div>
       </div>
       {menuSudut && (
@@ -40,6 +41,7 @@ export function NavKamera({ a }: { a: AlatDesain }) {
                   className={`${tombolSudut(sudutRef.current === v)} capitalize`}>{v}</button>
               ))}
             </div>
+            <PandanganTersimpan a={a} tutup={() => setMenuSudut(false)} />
             {duaRuang && (
               <>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mt-2 mb-1.5">Fokus</p>

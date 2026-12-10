@@ -179,7 +179,9 @@ function PiketShowroomPageInner() {
                       const countdownBadge=todayRow?null:diffDays===1?{label:'BESOK',color:'#b45309'}:diffDays>1&&diffDays<=9?{label:`${diffDays} hr lagi`,color:'#64748b'}:null;
                       return kgToShow.map((kg,kgIdx)=>(
                         <tr key={`${row.id}-${kgIdx}`} className="stagger-item transition-all duration-150"
-                          style={{borderBottom:kgIdx===kgToShow.length-1?(todayRow?'2px solid #16a34a60':isHoliday?'2px solid #fca5a580':'2px solid #cbd5e1'):'1px solid #e2e8f0',background:isHoliday?'rgba(254,226,226,0.45)':todayRow?'rgba(22,163,74,0.10)':isVirtual?'rgba(148,163,184,0.04)':idx%2===0?'rgba(255,255,255,1)':'rgba(219,234,254,0.38)'}}>
+                          style={{borderBottom:kgIdx===kgToShow.length-1?(todayRow?'2px solid #16a34a60':isHoliday?'2px solid #fca5a580':'2px solid #cbd5e1'):'1px solid #e2e8f0',
+                            background:isHoliday?'color-mix(in srgb, var(--color-red-100, #fee2e2) 45%, transparent)':todayRow?'rgba(22,163,74,0.10)':isVirtual?'rgba(148,163,184,0.04)'
+                              :idx%2===0?'var(--permukaan)':'color-mix(in srgb, var(--color-blue-100, #dbeafe) 38%, transparent)'}}>
                           {kgIdx===0&&(
                             <>
                               <td className="px-3 py-3 text-gray-500 text-xs align-middle" rowSpan={kgToShow.length} style={{borderRight:'1px solid #cbd5e1',verticalAlign:'middle'}}>{idx+1}</td>

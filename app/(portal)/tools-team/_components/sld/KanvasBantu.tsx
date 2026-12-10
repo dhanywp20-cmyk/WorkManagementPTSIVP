@@ -19,6 +19,8 @@ export type Seret =
   | { mode: 'sudut'; id: string; awal: Titik[]; k: number }
   | { mode: 'putar'; id: string; cx: number; cy: number }
   | { mode: 'zonaBaru'; dari: Titik; ke: Titik }
+  | { mode: 'garisBaru'; dari: Titik; ke: Titik }
+  | { mode: 'ujungGaris'; id: string; ujung: 'a' | 'b' }
   | { mode: 'geser'; x: number; y: number; sl: number; st: number }
   ;
 
@@ -26,6 +28,7 @@ const PETUNJUK: Record<string, string> = {
   geser: 'Seret kanvas untuk menggeser tampilan. Tahan Spasi kapan saja untuk geser sementara, Ctrl + scroll untuk zoom.',
   teks: 'Klik di diagram untuk menaruh teks.',
   area: 'Seret untuk menggambar area (Rack, Wall, ruangan). Klik saja = ukuran bawaan.',
+  panah: 'Seret untuk menggambar garis / panah keterangan (tidak masuk BOQ & Sheet 2). Shift = lurus 0° / 45° / 90°.',
   hapus: 'Klik perangkat, kabel, teks atau area untuk menghapusnya. Ctrl+Z untuk membatalkan.',
 };
 

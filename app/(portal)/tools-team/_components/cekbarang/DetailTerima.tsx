@@ -1,7 +1,8 @@
 'use client';
-import { useRef, useState } from 'react';
-import { Camera, ChevronLeft, ChevronRight, Minus, Plus, Trash2, X } from 'lucide-react';
-import { angkaQty, daftarSn, type ItemBarang, selisihTerima } from '@/lib/checklist/barang';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Camera, ChevronLeft, ChevronRight, Minus, Plus, ScanLine, Trash2, X } from 'lucide-react';
+import { angkaQty, daftarSn, type ItemBarang, selisihTerima, type SnGanda } from '@/lib/checklist/barang';
+import { bisaPindai, PindaiSn } from './PindaiSn';
 import { TipBantuan } from '../bersama/ui';
 import { MAKS_FOTO } from './foto-cek';
 
@@ -37,12 +38,22 @@ function LihatFoto({ foto, awal, nama, onTutup, onHapus }: { foto: string[]; awa
   );
 }
 
-export function DetailTerima({ it, foto, onUbah, onFoto, onHapusFoto }: {
-  it: ItemBarang; foto: string[];
+export function DetailTerima({ it, foto, ganda, onUbah, onFoto, onHapusFoto }: {
+  it: ItemBarang; foto: string[]; ganda?: SnGanda;
   onUbah: (id: string, p: Partial<ItemBarang>) => void; onFoto: (id: string, f: File[]) => void; onHapusFoto: (id: string, i: number) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [lihat, setLihat] = useState<number | null>(null);
+  const [pindai, setPindai] = useState(false);
+  const [kamera] = useState(bisaPindai);
+  const snKini = useRef(it.sn);
+  useEffect(() => { snKini.current = it.sn; }, [it.sn]);
+  const tambahSn = useCallback((v: string) => {
+    if (daftarSn(snKini.current).some(x => x.toUpperCase() === v.toUpperCase())) return;
+    const lama = (snKini.current ?? '').replace(/\s+$/, '');
+    snKini.current = (lama ? `${lama}\n${v}` : v).slice(0, 4000);
+    onUbah(it.id, { sn: snKini.current });
+  }, [it.id, onUbah]);
   const s = selisihTerima(it), sn = daftarSn(it.sn), terima = angkaQty(it.diterima);
   const batasSn = s ? s.diterima : angkaQty(it.qty);
   const geser = (d: number) => onUbah(it.id, { diterima: String(Math.max(0, Math.round(((terima ?? 0) + d) * 1000) / 1000)) });
@@ -79,6 +90,14 @@ export function DetailTerima({ it, foto, onUbah, onFoto, onHapusFoto }: {
         </p>
         <textarea value={it.sn ?? ''} onChange={e => onUbah(it.id, { sn: e.target.value.slice(0, 4000) })} rows={3} spellCheck={false}
           placeholder="Ketik / scan SN, satu per baris" aria-label={`Serial number ${it.nama}`} className={`${kelasIsian} w-full resize-y font-mono sm:text-[12.5px]`} />
+        {kamera && (
+          <button type="button" onClick={() => setPindai(true)} className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[12px] font-semibold text-slate-700 hover:bg-slate-50">
+            <ScanLine size={14} /> Pindai dengan kamera
+          </button>
+        )}
+        {ganda?.map(g => (
+          <p key={g.sn} className="mt-1 text-[12px] font-semibold text-rose-700 wrap-break-word">SN {g.sn} juga tercatat di {g.lain.join(', ')}.</p>
+        ))}
         {batasSn !== null && sn.length > batasSn && <p className="mt-1 text-[12px] font-semibold text-amber-700">Jumlah SN melebihi qty {s ? 'diterima' : 'dipesan'}.</p>}
       </section>
 
@@ -110,6 +129,7 @@ export function DetailTerima({ it, foto, onUbah, onFoto, onHapusFoto }: {
           onChange={e => { const f = Array.from(e.target.files ?? []); e.target.value = ''; if (f.length) onFoto(it.id, f); }} />
       </section>
 
+      {pindai && <PindaiSn nama={it.nama || 'barang'} onDapat={tambahSn} onTutup={() => setPindai(false)} />}
       {lihat !== null && <LihatFoto foto={foto} awal={lihat} nama={it.nama} onTutup={() => setLihat(null)} onHapus={i => onHapusFoto(it.id, i)} />}
     </div>
   );

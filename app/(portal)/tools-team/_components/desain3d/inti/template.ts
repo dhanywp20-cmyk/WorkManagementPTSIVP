@@ -1,7 +1,7 @@
 import { bendaBaru, contohAwal, setRuangKelas } from './katalog';
 import { BADAN_VMZ7ST, LENSA_MZ882, LENSA_VMZ7ST, type LensaPanasonic, lensaMZ882 } from './lensaPanasonic';
 import { bolaBidang, lengkungDari, PESAWAT_ACUAN, terapkanUkuran } from './produk';
-import { arahkanKe, keDunia, lensaProyektor } from './proyektor';
+import { arahkanKe, keDunia, lensaProyektor, titikBadan } from './proyektor';
 import { isiRakTemplate } from './rak';
 import { daftarRuang } from './ruang';
 import type { Benda, Kotak, Ruang, Titik } from './tipe';
@@ -16,7 +16,7 @@ export const KATEGORI_RUANG: { id: KategoriRuang; judul: string; ket: string; ik
   { id: 'mapping-lengkung', judul: 'Mapping - layar cekung', ket: 'Screen melengkung ke dalam + 3 proyektor blending, media server di rack; bentuk & warna bisa diganti', ikon: '🌙' },
   { id: 'mapping-cembung', judul: 'Mapping - layar cembung', ket: 'Screen melengkung keluar + 2 proyektor blending, media server di rack; bentuk & warna bisa diganti', ikon: '🏛️' },
   { id: 'mapping-objek', judul: 'Mapping - objek upload', ket: 'Alas di tengah + 3 proyektor; impor objek .glb lalu cek sinarnya', ikon: '🧩' },
-  { id: 'immersive', judul: 'Immersive room', ket: 'Proyeksi 4 dinding + lantai: 5 × Panasonic PT-MZ882 + ET-ELU20, rack di ruang teknis (bisa ditambah)', ikon: '🌐' },
+  { id: 'immersive', judul: 'Immersive room', ket: 'Proyeksi 4 dinding + lantai: 6 × Panasonic PT-MZ882 + ET-ELU20 (4 dinding, 2 lantai blending), rack di ruang teknis (bisa ditambah)', ikon: '🌐' },
   { id: 'simulator', judul: 'Simulator pesawat 225°', ket: 'Layar bola 225° Ø 4 m × tinggi 3 m (atas tertutup), pusat bola = mata pilot di pesawat 3 m + 4 × PT-MZ882 + ET-ELW22 melayang di bibir layar, simetris & menyilang (tanpa bayangan; warping & mask), media server di rack', ikon: '✈️' },
 ];
 
@@ -24,13 +24,16 @@ const ABU_DINDING = '#9ca3af', ABU_LANTAI = '#6b7280';
 
 function proyektorKe(k: Kotak, lensa: Titik, target: Titik, ln: LensaPanasonic, tr: number, nama: string, badan?: Partial<Benda>): Benda {
   const p0 = bendaBaru('proyektor', k, { pasangProyektor: 'plafon', instalasi: 'desktop' });
-  let p: Benda = { ...p0, ...lensaMZ882(ln, tr, badan), x: lensa[0], z: lensa[2], elev: lensa[1] - p0.h / 2, offsetLensa: 0, nama };
+  let acuan: Benda = { ...p0, x: lensa[0], z: lensa[2], elev: lensa[1] - p0.h / 2 };
   for (let i = 0; i < 4; i++) {
-    p = arahkanKe(p, target);
-    const l = keDunia(p, lensaProyektor(p));
-    p = { ...p, x: p.x + lensa[0] - l[0], z: p.z + lensa[2] - l[2], elev: p.elev + lensa[1] - l[1] };
+    acuan = arahkanKe(acuan, target);
+    const a = keDunia(acuan, lensaProyektor(acuan));
+    acuan = { ...acuan, x: acuan.x + lensa[0] - a[0], z: acuan.z + lensa[2] - a[2], elev: acuan.elev + lensa[1] - a[1] };
   }
-  p = arahkanKe(p, target);
+  acuan = arahkanKe(acuan, target);
+  let p: Benda = { ...p0, ...lensaMZ882(ln, tr, badan), x: lensa[0], z: lensa[2], elev: lensa[1] - p0.h / 2, offsetLensa: 0, nama, rot: acuan.rot, tilt: acuan.tilt };
+  const l = keDunia(p, lensaProyektor(p));
+  p = { ...p, x: p.x + lensa[0] - l[0], z: p.z + lensa[2] - l[2], elev: p.elev + lensa[1] - l[1] };
   return { ...p, x: Math.round(p.x * 1000) / 1000, z: Math.round(p.z * 1000) / 1000, elev: Math.round(p.elev * 1000) / 1000 };
 }
 
@@ -55,7 +58,7 @@ const silang = (kiri: Baris[]): Baris[] => kiri.flatMap(([dx, y, dz, az, el, ke]
   [[dx, y, dz, az, el, `bibir kiri → kanan ${ke}`], [-dx, y, dz, -az, el, `bibir kanan → kiri ${ke}`]]);
 const SIMULATOR_BOLA: SimulatorBola[] = [
   { opsi: 'Opsi 2', model: 'PT-MZ882 + ET-ELW22', lensa: LENSA_MZ882.ELW22, susunan: [
-    [0.017, 2.443, 1.475, -94.294, -8.375, 'layar kiri'], [0, 2.295, 0.734, 0.5, -2.814, 'layar tengah'], [-0.017, 1.95, 1.455, 94.794, -8.375, 'layar kanan'],
+    [-0.3, 2.443, 1.475, -94.294, -8.375, 'layar kiri'], [0, 2.295, 0.734, 0.5, -2.814, 'layar tengah'], [-0.017, 1.95, 1.455, 94.794, -8.375, 'layar kanan'],
     [0.526, 3.171, 1.349, -62.373, 40.217, 'atas kiri'], [-0.526, 3.171, 1.349, 62.373, 40.217, 'atas kanan'],
   ] },
   { opsi: 'Opsi 3', model: 'PT-MZ882 + ET-ELW22', lensa: LENSA_MZ882.ELW22, susunan: silang([
@@ -79,7 +82,7 @@ function simulatorBola(s: SimulatorBola): { nama: string; ruang: Ruang; benda: B
     return [cx + R * Math.cos(e) * Math.sin(a), mata + R * Math.sin(e), pusatZ - R * Math.cos(e) * Math.cos(a)];
   };
   const proj: Benda[] = s.susunan.map(([dx, y, dz, az, el, letak], i) =>
-    ({ ...proyektorKe(k, [cx + dx, y, pusatZ + dz], titik(az, el), s.lensa, s.lensa.trMin, `${s.model} ${i + 1} (${letak})`, s.badan), maskBidang: true }));
+    proyektorKe(k, [cx + dx, y, pusatZ + dz], titik(az, el), s.lensa, s.lensa.trMin, `${s.model} ${i + 1} (${letak})`, s.badan));
   if (s.cermin) for (let i = 1; i < proj.length; i += 2) proj[i] = cerminProyektor(proj[i - 1], proj[i], cx);
   return { nama: `Simulator pesawat 225° · ${s.opsi}`, ruang, benda: [bidang, pesawat, ...proj, bendaBaru('rak', k, { rakU: 12, tipeRak: 'tertutup', ...isiRakTemplate('mapping') })] };
 }
@@ -168,19 +171,21 @@ function templateDasar(id: KategoriRuang): { nama: string; ruang: Ruang; benda: 
       const l = keDunia(p0, lensaProyektor(p0));
       return { ...p0, x: Math.round((x - l[0]) * 1000) / 1000, z: Math.round((z - l[2]) * 1000) / 1000 };
     };
-    const tinggiBadan = bendaBaru('proyektor', k, { pasangProyektor: 'plafon' }).h;
-    const JARAK = 2.05, elev = ruang.t - tinggiBadan - 0.02;
+    const contoh = { ...bendaBaru('proyektor', k, { pasangProyektor: 'plafon' }), ...lensaMZ882(ELU, ELU.trMin) } as Benda;
+    const JARAK = 2.05, elev = r3(ruang.t - contoh.h - 0.02), datar = { ...contoh, elev, rot: 0, tilt: 0 };
     const tinggiGambar = (JARAK + ELU.koreksiJarak) / ELU.trMin / 1.6;
-    const offset = Math.round(((elev + tinggiBadan / 2 - ruang.t / 2) / tinggiGambar) * 1000) / 1000;
+    const offset = Math.round(((keDunia(datar, lensaProyektor(datar))[1] - ruang.t / 2) / tinggiGambar) * 1000) / 1000;
+    const puncak = (p: Benda) => Math.max(...[-1, 1].flatMap(x => [0, 1].flatMap(y => [-1, 1].map(z => keDunia(p, titikBadan(p, [(x * p.w) / 2, y * p.h, (z * p.d) / 2]))[1]))));
     const dinding = (rot: number, x: number, z: number, nama: string) =>
       diLensa({ elev, rot, tilt: 0, offsetLensa: offset, nama: `PT-MZ882 ${nama}` }, x, z);
-    const lantai0 = diLensa({ elev: 3.3, rot: 180, tilt: -90, offsetLensa: 0, nama: 'PT-MZ882 lantai' }, 3, 3);
-    const tinggiLensa = keDunia(lantai0, lensaProyektor(lantai0))[1];
-    const trLantai = Math.round(Math.min(ELU.trMax, Math.max(ELU.trMin, (tinggiLensa + ELU.koreksiJarak) / (6.06 * 1.6))) * 10000) / 10000;
+    const lantai = (z: number, nama: string) => {
+      const g = diLensa({ elev: 0, rot: 180, tilt: -90, offsetLensa: 0, throwRatio: ELU.trMax, nama: `PT-MZ882 lantai ${nama}` }, 3, z);
+      return { ...g, elev: r3(ruang.t - 0.02 - puncak(g)) };
+    };
     const hasil: Benda[] = [
       dinding(180, 3, JARAK, 'dinding depan'), dinding(0, 3, ruang.l - JARAK, 'dinding belakang'),
       dinding(270, JARAK, 3, 'dinding kiri'), dinding(90, ruang.p - JARAK, 3, 'dinding kanan'),
-      { ...lantai0, throwRatio: trLantai },
+      lantai(1.5, 'depan'), lantai(ruang.l - 1.5, 'belakang'),
     ];
     hasil.forEach((p, i) => { p.nama = `${p.nama} ${i + 1}`; });
     const rakTeknis = bendaBaru('rak', daftarRuang(ruang)[1], { rakU: 12, tipeRak: 'tertutup', ...isiRakTemplate('mapping') });

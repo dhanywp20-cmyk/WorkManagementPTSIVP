@@ -1,6 +1,9 @@
+import { esc } from './teks-aman';
+import { muatGambar as muatGambarDasar } from './gambar-bersama';
 
-export const esc = (v: unknown) =>
-  String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const muatGambar = (src: string) => muatGambarDasar(src, 'Gambar tidak bisa dimuat');
+
+export { esc };
 
 export function escObjek<T>(o: T, dalam = 0): T {
   if (typeof o === 'string') return esc(o) as unknown as T;
@@ -211,12 +214,6 @@ export function unduhUrl(url: string, nama: string) {
   a.href = url; a.download = nama;
   document.body.appendChild(a); a.click(); a.remove();
 }
-
-const muatGambar = (src: string) => new Promise<HTMLImageElement>((ok, gagal) => {
-  const img = new Image();
-  img.onload = () => ok(img); img.onerror = () => gagal(new Error('Gambar tidak bisa dimuat'));
-  img.src = src;
-});
 
 export function unduhKanvasPNG(c: HTMLCanvasElement, nama: string): Promise<void> {
   return new Promise((ok, gagal) => c.toBlob(b => {

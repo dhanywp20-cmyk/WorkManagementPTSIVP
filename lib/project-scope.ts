@@ -1,3 +1,4 @@
+import { PERAN_INTERNAL } from '@/lib/peran';
 import { supabase } from './supabase';
 
 export interface PenggunaLingkup {
@@ -18,7 +19,7 @@ export interface LingkupProject {
 
 function adalahPTS(u: PenggunaLingkup): boolean {
   const r = (u.role ?? '').toLowerCase();
-  return ['admin', 'superadmin', 'team', 'team_pts'].includes(r);
+  return PERAN_INTERNAL.includes(r);
 }
 
 const TANPA_LINGKUP = '__tanpa_lingkup__';

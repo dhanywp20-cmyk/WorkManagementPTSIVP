@@ -100,7 +100,7 @@ export function TabelJadwal({
                 className="cursor-pointer"
                 style={{
                   '--aksen-baris': today ? '#f87171' : '#cbd5e1',
-                  '--bg-baris': today ? '#fef2f2' : '#ffffff',
+                  '--bg-baris': today ? 'var(--color-red-50, #fef2f2)' : 'var(--permukaan)',
                   '--bg-baris-sorot': today ? '#fee2e2' : '#fff5f5',
                 } as CSSProperties}
                 >

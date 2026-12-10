@@ -293,7 +293,7 @@ export default function SummaryProjectPage() {
                 </div>
 
                 <div className="hidden md:block overflow-x-auto bg-slate-100/60 px-3 pb-2">
-                  <table className="w-full tabel-kartu" style={{ tableLayout: 'fixed' }}>
+                  <table className="w-full tabel-kartu" style={{ tableLayout: 'fixed', minWidth: '1180px' }}>
                     <colgroup>
                       <col style={{ width: '44px' }} />
                       <col style={{ width: '92px' }} />
@@ -372,7 +372,7 @@ export default function SummaryProjectPage() {
                   </table>
                 </div>
 
-                <Paginasi {...hal} satuan="project" warna={THEME.color} />
+                <Paginasi {...hal} satuan="project" />
               </div>
             )}
           </div>

@@ -27,7 +27,7 @@ export const TH: React.CSSProperties = {
   padding: '10px 14px', textAlign: 'left' as const, fontSize: '11px',
   fontWeight: 700, color: '#64748b', textTransform: 'uppercase' as const,
   letterSpacing: '0.06em', whiteSpace: 'nowrap' as const,
-  background: 'rgba(248,250,252,0.97)', borderBottom: '2px solid rgba(0,0,0,0.07)',
+  background: 'var(--permukaan-redam)', borderBottom: '2px solid var(--garis)',
   borderRight: '1px solid rgba(0,0,0,0.06)',
 };
 export const TD: React.CSSProperties = {

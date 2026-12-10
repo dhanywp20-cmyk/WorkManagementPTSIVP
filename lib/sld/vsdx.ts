@@ -5,7 +5,7 @@ import { halamanLembar2 } from './lembar2';
 import type { Prim } from './primitif';
 import { lebarTeks, satuBaris } from './teks';
 import { type DokSLD, halamanDok, HALAMAN, type Titik } from './tipe';
-import { aturTinggiHalaman, bentukPrim, bentukTeksBebas, bentukZona, f, geomKotak, INCI, pisahTeks, sel, teksRun, vy, xe } from './vsdx-bentuk';
+import { aturTinggiHalaman, bentukGarisBebas, bentukPrim, bentukTeksBebas, bentukZona, f, geomKotak, INCI, pisahTeks, sel, teksRun, vy, xe } from './vsdx-bentuk';
 import { STYLE_DASAR } from './vsdx-gaya';
 import { panahVisio, skalaUjung, tebalKabel, ujungAkhir, ujungAwal, ukuranPanahVisio } from './ujung-garis';
 import { tulisZip } from './zip';
@@ -158,6 +158,7 @@ function lembar1(m: MasukanVsdx, media: Media): Halaman {
     });
   }
   for (const t of d.teks ?? []) h.bentuk.push(bentukTeksBebas(t, h.baru()));
+  for (const g of d.garisBebas ?? []) h.bentuk.push(bentukGarisBebas(g, h.baru()));
   if (d.watermark !== false) watermark(h, media, m.watermark, halamanDok(d).h);
   return h;
 }

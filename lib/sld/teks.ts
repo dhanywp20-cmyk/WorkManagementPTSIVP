@@ -1,7 +1,7 @@
 import { HURUF } from './gaya';
+import { esc } from '../teks-aman';
 
-export const esc = (v: unknown) =>
-  String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export { esc };
 
 export const satuBaris = (s: string) => String(s ?? '').replace(/\s*\n\s*/g, ' ').trim();
 
