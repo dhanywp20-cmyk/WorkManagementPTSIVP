@@ -1,12 +1,14 @@
 'use client';
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type React from 'react';
 import { Image as IkonGambar, Minus, PersonStanding, Plus, RotateCcw, Ruler } from 'lucide-react';
 import { f } from '../../bersama/ui';
 import { RUANG_AWAL } from '../ruang';
 import type { AlatLED } from '../panel/alat';
 import { GambarPanggung, type KontenPanggung, type OpsiGambar } from './GambarPanggung';
-import { susunPanggung, teksUkur, VB_W } from './geometri';
+import { susunPanggung, teksUkur } from './geometri';
+
+const LEBAR_KOMPAK = 640;
 
 function TombolAlat({ label, aktif, onKlik, children }: { label: string; aktif?: boolean; onKlik: () => void; children: React.ReactNode }) {
   return (
@@ -19,13 +21,13 @@ function TombolAlat({ label, aktif, onKlik, children }: { label: string; aktif?:
   );
 }
 
-function Langkah({ x, y, vbH, nilai, sub, onKurang, onTambah, judul }: {
-  x: number; y: number; vbH: number; nilai: string; sub: string; onKurang: () => void; onTambah: () => void; judul: string;
+function Langkah({ letak, nilai, sub, onKurang, onTambah, judul }: {
+  letak?: React.CSSProperties; nilai: string; sub: string; onKurang: () => void; onTambah: () => void; judul: string;
 }) {
-  const kelas = 'grid place-items-center w-7 h-full text-slate-600 hover:bg-slate-100 hover:text-blue-700 disabled:opacity-40';
+  const kelas = `grid place-items-center ${letak ? 'w-7' : 'w-10'} h-full text-slate-600 hover:bg-slate-100 hover:text-blue-700 disabled:opacity-40`;
   return (
-    <div className="absolute -translate-x-1/2 -translate-y-1/2 flex items-stretch h-9 rounded-lg border border-slate-300 bg-white shadow-sm"
-      style={{ left: `${(x / VB_W) * 100}%`, top: `${(y / vbH) * 100}%` }} role="group" aria-label={judul}>
+    <div className={`${letak ? 'absolute -translate-x-1/2 -translate-y-1/2 h-9' : 'h-11'} flex items-stretch rounded-lg border border-slate-300 bg-white shadow-sm`}
+      style={letak} role="group" aria-label={judul}>
       <button type="button" onClick={onKurang} aria-label={`Kurangi ${judul}`} className={`${kelas} rounded-l-lg`}><Minus size={13} /></button>
       <span className="flex flex-col justify-center px-1.5 text-center min-w-[64px]">
         <span className="text-[12.5px] font-bold text-slate-900 tabular-nums leading-tight">{nilai}</span>
@@ -46,8 +48,22 @@ function Statistik({ label, nilai, ket }: { label: string; nilai: React.ReactNod
   );
 }
 
+function useKompak(ref: React.RefObject<HTMLElement | null>) {
+  const [kompak, setKompak] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setKompak(e.contentRect.width < LEBAR_KOMPAK));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return kompak;
+}
+
 export function PanggungLED({ a }: { a: AlatLED }) {
   const K = a.K;
+  const bingkai = useRef<HTMLElement>(null);
+  const kompak = useKompak(bingkai);
   const { baris, h, kolom, layarTurunan, mode, multi, namaLayar, namaUnit, ruang, u } = K;
   const [o, setO] = useState<OpsiGambar>({ penggaris: true, satuan: 'm', konten: 'contoh', orang: true });
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -55,7 +71,7 @@ export function PanggungLED({ a }: { a: AlatLED }) {
     { nama: namaLayar || 'Screen 1', lebar: h.lebarM, tinggi: h.tinggiM, kolom, baris },
     ...layarTurunan.map(x => ({ nama: x.l.nama, lebar: x.h.lebarM, tinggi: x.h.tinggiM, kolom: x.kolom, baris: x.baris })),
   ], [namaLayar, h.lebarM, h.tinggiM, kolom, baris, layarTurunan]);
-  const p = useMemo(() => susunPanggung(layar, ruang), [layar, ruang]);
+  const p = useMemo(() => susunPanggung(layar, ruang, kompak), [layar, ruang, kompak]);
   const k = p.kotak[0];
 
   const ubahKolom = (d: number) => {
@@ -71,9 +87,18 @@ export function PanggungLED({ a }: { a: AlatLED }) {
   };
   const ubahO = (x: Partial<OpsiGambar>) => setO(v => ({ ...v, ...x }));
   const kontenBerikut: KontenPanggung = o.konten === 'contoh' ? 'grid' : 'contoh';
+  const letak = (x: number, y: number): React.CSSProperties | undefined => (kompak ? undefined : { left: `${(x / p.vbW) * 100}%`, top: `${(y / p.vbH) * 100}%` });
+  const kontrol = o.penggaris && (
+    <>
+      <Langkah judul="kolom (lebar layar)" letak={letak(k.x + k.w / 2, p.garisAtas)} nilai={teksUkur(h.lebarM, o.satuan)} sub={`${kolom} kolom`}
+        onKurang={() => ubahKolom(-1)} onTambah={() => ubahKolom(1)} />
+      <Langkah judul="baris (tinggi layar)" letak={letak(p.xTinggi, k.y + k.h / 2)} nilai={teksUkur(h.tinggiM, o.satuan)} sub={`${baris} baris`}
+        onKurang={() => ubahBaris(-1)} onTambah={() => ubahBaris(1)} />
+    </>
+  );
 
   return (
-    <section className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+    <section ref={bingkai} className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
       <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4">
         <div className="flex items-start gap-1">
           <TombolAlat label="Reset" onKlik={reset}><RotateCcw size={16} /></TombolAlat>
@@ -90,19 +115,13 @@ export function PanggungLED({ a }: { a: AlatLED }) {
           <p className="text-[12px] text-slate-600">{h.jumlahCab} {namaUnit} · {u.w}×{u.h} mm</p>
         </div>
       </div>
-      <div className="overflow-x-auto">
-        <div className="relative min-w-[640px] mx-auto" style={{ aspectRatio: `${VB_W} / ${Math.round(p.vbH)}` }}>
+      <div className={kompak ? '' : 'overflow-x-auto'}>
+        <div className={`relative mx-auto ${kompak ? 'mt-2' : 'min-w-[640px]'}`} style={{ aspectRatio: `${p.vbW} / ${Math.round(p.vbH)}` }}>
           <GambarPanggung p={p} o={o} id={id} diagonal={`${f(h.diagonalInci, 0)} inci`} multi={multi} />
-          {o.penggaris && (
-            <>
-              <Langkah judul="kolom (lebar layar)" x={k.x + k.w / 2} y={p.garisAtas} vbH={p.vbH} nilai={teksUkur(h.lebarM, o.satuan)} sub={`${kolom} kolom`}
-                onKurang={() => ubahKolom(-1)} onTambah={() => ubahKolom(1)} />
-              <Langkah judul="baris (tinggi layar)" x={p.kananDinding + 46} y={k.y + k.h / 2} vbH={p.vbH} nilai={teksUkur(h.tinggiM, o.satuan)} sub={`${baris} baris`}
-                onKurang={() => ubahBaris(-1)} onTambah={() => ubahBaris(1)} />
-            </>
-          )}
+          {!kompak && kontrol}
         </div>
       </div>
+      {kompak && kontrol && <div className="flex flex-wrap justify-center gap-2 px-3 pb-3">{kontrol}</div>}
       <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-slate-100 border-t border-slate-100 bg-slate-50/60">
         <Statistik label="Resolusi" nilai={`${h.resX} × ${h.resY}`} ket={`${f(h.totalPx / 1e6, 2)} MP`} />
         <Statistik label="Rasio" nilai={h.rasioTerdekat} ket={`tepat ${h.rasio}`} />
