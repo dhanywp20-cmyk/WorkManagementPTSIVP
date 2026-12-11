@@ -14,6 +14,9 @@ import { IsiBeranda } from '../beranda/IsiBeranda';
 import { useDasborWidget } from '../beranda/useDasborWidget';
 import { useSkalaMuat, type OpsiSkalaMuat } from '../beranda/useSkalaMuat';
 import { KepalaSuperApp } from '../beranda/KepalaSuperApp';
+import { RingkasanSales } from '../ringkasan/RingkasanSales';
+import { hasSalesAnalyticsData } from './SalesAnalyticsWidget';
+import { canAccessAnalytics } from './permissions';
 import type { MenuNav } from '../nav-bawah';
 
 const SIZE_SPAN: Record<string, string> = {
@@ -28,10 +31,13 @@ const MUAT_BERANDA: OpsiSkalaMuat = {
   sasaran: w => w.querySelector('.bb-beranda .bb-kinerja')?.closest<HTMLElement>('.bb-baris') ?? w.querySelector<HTMLElement>('.bb-beranda .bb-utama'),
 };
 
-function TabHalaman({ tab, aktif, onPilih }: {
-  tab: { kunci: AnalyticsTab; label: string; ikon: string; badge?: number }[];
-  aktif: AnalyticsTab;
-  onPilih: (t: AnalyticsTab) => void;
+type Tampilan = 'beranda' | 'ringkasan';
+const KUNCI_TAMPILAN = 'dasbor-tampilan-sales';
+
+function TabHalaman<K extends string>({ tab, aktif, onPilih }: {
+  tab: { kunci: K; label: string; ikon: string; badge?: number }[];
+  aktif: K;
+  onPilih: (t: K) => void;
 }) {
   const wadah = useRef<HTMLDivElement>(null);
   const [geser, setGeser] = useState<{ left: number; width: number } | null>(null);
@@ -73,6 +79,16 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const [tab, setTab] = useState<AnalyticsTab>('kpi');
   const [hitung, setHitung] = useState({ totalAlerts: 0, auditCount: 0 });
   const [ringkasAgenda, setRingkasAgenda] = useState<RingkasAgenda | null>(null);
+  const [tampilan, setTampilan] = useState<Tampilan>('beranda');
+  const adaRingkasan = !canAccessAnalytics(currentUser) && hasSalesAnalyticsData(currentUser);
+
+  useEffect(() => {
+    try { if (localStorage.getItem(KUNCI_TAMPILAN) === 'ringkasan') setTampilan('ringkasan'); } catch {  }
+  }, []);
+  const pilihTampilan = (t: Tampilan) => {
+    setTampilan(t);
+    try { localStorage.setItem(KUNCI_TAMPILAN, t); } catch {  }
+  };
 
   useEffect(() => {
     let batal = false;
@@ -122,7 +138,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
         <KepalaSuperApp judul={judulSapaan} inisial={(firstName.charAt(0) || 'U').toUpperCase()} menu={menuCepat}
           adaAgenda={!!panel} ringkas={ringkasAgenda} openMenu={openMenu} />
       )}
-      <header ref={kepalaRef} className={`dasbor-kepala sticky top-0 z-40 ${superApp && !adaAnalytics ? 'hidden md:block' : ''}`}
+      <header ref={kepalaRef} className={`dasbor-kepala sticky top-0 z-40 ${superApp && !adaAnalytics && !adaRingkasan ? 'hidden md:block' : ''}`}
         style={{ background: 'rgba(255,255,255,0.96)', borderBottom: '1px solid #e2e8f0', backdropFilter: 'blur(16px)' }}>
         <div className="mx-auto px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-3 flex-wrap">
           <div className={`min-w-0 ${superApp ? 'hidden md:block' : ''}`}>
@@ -134,6 +150,12 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
               { kunci: 'kpi', label: 'Analytics', ikon: '📊' },
               { kunci: 'audit', label: 'Audit Log', ikon: '📋', badge: hitung.auditCount },
               ...(hasFullAccess(currentUser) ? [{ kunci: 'pemakaian' as const, label: 'Pemakaian', ikon: '👥' }] : []),
+            ]} />
+          )}
+          {adaRingkasan && (
+            <TabHalaman aktif={tampilan} onPilih={pilihTampilan} tab={[
+              { kunci: 'beranda', label: 'Beranda', ikon: '🏠' },
+              { kunci: 'ringkasan', label: 'Ringkasan', ikon: '📊' },
             ]} />
           )}
         </div>
@@ -173,6 +195,8 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
               panelSamping: panel,
               rincianAtas: monitor ? <monitor.Component user={currentUser} openMenu={openMenu} openUrl={openUrl} /> : undefined,
             }} />} />
+        ) : adaRingkasan && tampilan === 'ringkasan' ? (
+          <RingkasanSales user={currentUser} openMenu={openMenu} />
         ) : (
           <>
             {ringkasAgenda && (
