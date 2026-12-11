@@ -6,9 +6,6 @@ import { Ikon } from '@/components/shared/Ikon';
 
 interface IsiProps { hari: HariMinggu[]; hariIni: string; loading: boolean }
 
-const TD = 'h-[42px] px-3 align-middle whitespace-nowrap';
-const TH = 'h-9 px-3 text-left align-middle whitespace-nowrap text-[11px] font-semibold uppercase tracking-wide text-slate-500';
-
 const namaTim = (a: AcaraMinggu) => (a.tim.length ? a.tim.join(', ') : 'Belum ditugaskan');
 const judulTim = (a: AcaraMinggu) => [...a.tim, ...a.installer.map(n => `Installer: ${n}`)].join(', ') || undefined;
 
@@ -39,45 +36,43 @@ function Lokasi({ a }: { a: AcaraMinggu }) {
   );
 }
 
-export function TabelJadwalMinggu({ hari, hariIni, loading }: IsiProps) {
+function KartuAcara({ a }: { a: AcaraMinggu }) {
   return (
-    <table className="bb-jm-tabel w-full table-fixed border-collapse text-[12.5px]">
-      <thead className="bg-slate-50 border-y border-slate-100">
-        <tr>
-          <th className={`${TH} w-[72px] !pl-5`}>Hari</th><th className={`${TH} w-[60px]`}>Jam</th><th className={`${TH} w-[22%]`}>Customer</th>
-          <th className={`${TH} w-[15%]`}>Kegiatan</th><th className={`${TH} w-[20%]`}>Lokasi</th><th className={TH}>Tim PTS</th>
-          <th className={`${TH} w-[96px] !pr-5 text-right`}>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        {hari.flatMap(h => {
-          const kini = h.tanggal === hariIni;
-          const sorot = kini ? 'bg-teal-50' : '';
-          const sel = (n: number) => (
-            <td rowSpan={n} className={`${TD} !pl-5 font-bold ${kini ? 'text-teal-800 shadow-[inset_3px_0_0_#0d9488]' : 'text-slate-500'}`} title={kini ? 'Hari ini' : undefined}>{h.label}</td>
-          );
-          if (h.acara.length === 0) {
-            return [(
-              <tr key={h.tanggal} className={`border-t border-slate-100 first:border-t-0 ${sorot}`}>
-                {sel(1)}
-                <td colSpan={6} className={`${TD} !pr-5 text-slate-400`}>{loading ? '…' : 'Tidak ada jadwal'}</td>
-              </tr>
-            )];
-          }
-          return h.acara.map((a, i) => (
-            <tr key={a.kunci} className={`border-t border-slate-100 ${i === 0 ? 'first:border-t-0' : ''} ${sorot}`}>
-              {i === 0 && sel(h.acara.length)}
-              <td className={`${TD} font-semibold tabular-nums text-slate-900`}>{a.jam || '—'}</td>
-              <td className={TD}><span className="block truncate font-semibold text-slate-900" title={a.customer}>{a.customer}</span></td>
-              <td className={TD}><span className="block truncate text-slate-500" title={a.kegiatan}>{a.kegiatan}</span></td>
-              <td className={TD}><Lokasi a={a} /></td>
-              <td className={TD}><Tim a={a} /></td>
-              <td className={`${TD} !pr-5 text-right`}><Status selesai={a.selesai} /></td>
-            </tr>
-          ));
-        })}
-      </tbody>
-    </table>
+    <div className={`grid gap-0.5 min-w-0 rounded-[10px] border border-slate-200 border-l-[3px] bg-white px-2.5 py-2 ${a.selesai ? 'border-l-green-500' : 'border-l-sky-500'}`}>
+      <div className="flex items-center justify-between gap-1.5">
+        <span className="font-bold tabular-nums text-slate-900">{a.jam || '—'}</span>
+        <Status selesai={a.selesai} />
+      </div>
+      <p className="font-bold leading-snug text-slate-900 line-clamp-2" title={a.customer}>{a.customer}</p>
+      <p className="text-[12px] text-slate-500 truncate" title={a.kegiatan}>{a.kegiatan}</p>
+      <Lokasi a={a} />
+      <Tim a={a} />
+    </div>
+  );
+}
+
+export function KalenderMinggu({ hari, hariIni, loading }: IsiProps) {
+  return (
+    <div className="bb-jm-kalender border-t border-slate-100" style={{ gridTemplateColumns: `repeat(${hari.length}, minmax(0, 1fr))` }}>
+      {hari.map((h, i) => {
+        const kini = h.tanggal === hariIni;
+        const [nama, tgl] = h.label.split(' ');
+        return (
+          <div key={h.tanggal} className={`min-w-0 flex flex-col ${i > 0 ? 'border-l border-slate-100' : ''} ${kini ? 'bg-teal-50' : ''}`}>
+            <div className={`flex items-baseline gap-1.5 px-3 py-2.5 border-b border-slate-100 ${kini ? 'shadow-[inset_0_3px_0_#0d9488]' : ''}`}>
+              <span className={`text-[11px] font-bold uppercase tracking-wide ${kini ? 'text-teal-700' : 'text-slate-500'}`}>{nama}</span>
+              <span className={`text-[18px] font-extrabold leading-none ${kini ? 'text-teal-800' : 'text-slate-900'}`}>{tgl}</span>
+              {kini && <span className="ml-auto text-[10.5px] font-bold text-teal-700">Hari ini</span>}
+            </div>
+            <div className="flex-1 grid content-start gap-2 p-2.5 min-h-[112px] text-[12.5px]">
+              {h.acara.length === 0
+                ? <span className="px-0.5 py-1 text-[12px] text-slate-300">{loading ? '…' : 'Tidak ada jadwal'}</span>
+                : h.acara.map(a => <KartuAcara key={a.kunci} a={a} />)}
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

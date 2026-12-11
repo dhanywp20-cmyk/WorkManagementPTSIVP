@@ -8,7 +8,7 @@ import { fmtTanggal, jumlahAcara, susunJadwalMinggu, type BarisJadwalMinggu } fr
 import { UBIN, BAYANG_UBIN, LABEL_UBIN, AKSEN_UTAMA } from '@/components/shared/ubin';
 import { rentangMinggu, tanggalWIB } from './daftar-tim';
 import type { WidgetProps } from './primitives';
-import { DaftarJadwalHp, TabelJadwalMinggu } from './JadwalMingguIsi';
+import { DaftarJadwalHp, KalenderMinggu } from './JadwalMingguIsi';
 
 const UMUR = 60_000;
 
@@ -62,7 +62,7 @@ export const JadwalMingguWidget: React.FC<WidgetProps> = ({ user, openMenu }) =>
         </button>
       </div>
 
-      <TabelJadwalMinggu hari={hari} hariIni={hariIni} loading={loading} />
+      <KalenderMinggu hari={hari} hariIni={hariIni} loading={loading} />
       <DaftarJadwalHp hari={hari} hariIni={hariIni} loading={loading} />
       {!loading && jumlah === 0 && (
         <div className="px-5 py-3 border-t border-slate-100">
