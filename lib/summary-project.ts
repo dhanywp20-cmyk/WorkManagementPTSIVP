@@ -11,6 +11,7 @@ export type ModulTerpeta = Exclude<SourceModule, 'form_reviews'>;
 export interface ReminderRingkas {
   id: string; project_name: string; category: string; mode_penyelesaian: string | null;
   due_date: string; bast_date: string | null; status: string; assign_name: string; address: string | null;
+  batch_id?: string | null;
 }
 export interface TicketRingkas {
   id: string; project_name: string; issue_case: string; description: string | null;
@@ -81,7 +82,7 @@ export async function cariProjectUntukPilih(kata: string, kecuali?: string): Pro
 }
 
 const KOLOM_DETAIL: Record<SourceModule, string> = {
-  reminders: 'id, project_name, category, mode_penyelesaian, due_date, bast_date, status, assign_name, address',
+  reminders: 'id, project_name, category, mode_penyelesaian, due_date, bast_date, status, assign_name, address, batch_id',
   tickets: 'id, project_name, issue_case, description, status, date, assign_name',
   project_requests: 'id, project_name, status, requester_name, due_date, assigned_handler, created_at',
   form_reviews: 'id, project_name, reminder_id, review_category, guest_fullname, grade_product_knowledge, grade_training_customer, grade_product_knowledge_bast, created_at',
@@ -203,11 +204,11 @@ export function abaikanRecord(records: RecordKunci[], oleh: string) {
   return simpanLinks(records, null, 'ignored', oleh, 'ditandai tanpa project');
 }
 
-export async function pindahkanLink(linkId: string, projectId: string, oleh: string): Promise<void> {
+export async function pindahkanLink(linkId: string | string[], projectId: string, oleh: string): Promise<void> {
   const { error } = await supabase.from('project_source_links').update({
     project_id: projectId, mapping_type: 'manual', confidence: null,
     match_reason: 'dipindah admin', mapped_by: oleh, mapped_at: new Date().toISOString(),
-  }).eq('id', linkId);
+  }).in('id', ([] as string[]).concat(linkId));
   if (error) throw new Error(error.message);
 }
 
@@ -227,8 +228,8 @@ export async function ambilKandidatDuplikat(ambang = 0.5): Promise<KandidatDupli
   return (data ?? []) as KandidatDuplikat[];
 }
 
-export async function lepasLink(linkId: string): Promise<void> {
-  const { error } = await supabase.from('project_source_links').delete().eq('id', linkId);
+export async function lepasLink(linkId: string | string[]): Promise<void> {
+  const { error } = await supabase.from('project_source_links').delete().in('id', ([] as string[]).concat(linkId));
   if (error) throw new Error(error.message);
 }
 

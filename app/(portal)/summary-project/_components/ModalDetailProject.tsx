@@ -7,8 +7,8 @@ import {
   type LingkupProject, type RingkasanProject, type DetailProject,
 } from '@/lib/summary-project';
 import { PilihProject } from './PilihProject';
-import { TIPE_CFG, STATUS_PROJECT, fmtTgl, warnaStatus, type AktivitasTipe } from './tampilan';
-import { bangunLinimasa, diMasaDepan, LABEL_TANGGAL, saringLinimasa, type SaringLinimasa } from './linimasa';
+import { TIPE_CFG, STATUS_PROJECT, fmtRentang, warnaStatus, type AktivitasTipe } from './tampilan';
+import { bangunLinimasa, diMasaDepan, sedangBerjalan, LABEL_TANGGAL, saringLinimasa, type SaringLinimasa } from './linimasa';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { TombolEkspor } from '@/components/shared/TombolEkspor';
 import { InlineSpinner } from '@/components/shared/LoadingScreen';
@@ -148,7 +148,7 @@ export function ModalDetailProject({ project, lingkup, isAdmin, currentUserName,
               judul: `${project.code} ${project.name}`, menu: 'Summary Project', warna: ['#4f46e5', '#6366f1'], baris: linimasa,
               filter: [['Customer', project.customer], ['Lokasi', project.location], ['Sales', project.sales_name]],
               kolom: [
-                { judul: 'Tanggal', ambil: a => fmtTgl(a.tanggal) }, { judul: 'Jenis', ambil: a => TIPE_CFG[a.tipe].pendek },
+                { judul: 'Tanggal', ambil: a => fmtRentang(a) }, { judul: 'Jenis', ambil: a => TIPE_CFG[a.tipe].pendek },
                 { judul: 'Aktivitas', ambil: a => a.judul }, { judul: 'Keterangan', ambil: a => a.meta }, { judul: 'Status', ambil: a => a.labelStatus },
               ],
             })} />
@@ -198,6 +198,7 @@ export function ModalDetailProject({ project, lingkup, isAdmin, currentUserName,
               {tampil.map(a => {
                 const cfg = TIPE_CFG[a.tipe];
                 const mendatang = diMasaDepan(a.tanggal);
+                const berjalan = !a.terlambat && a.terbuka && sedangBerjalan(a);
                 return (
                   <div key={a.id} className="relative">
                     <span className="absolute -left-5 top-1 w-3 h-3 rounded-full border-2 border-white shadow-xs"
@@ -205,8 +206,9 @@ export function ModalDetailProject({ project, lingkup, isAdmin, currentUserName,
                     <p className="text-[11px] font-black tracking-wider" style={{ color: cfg.color }}><Ikon nama={cfg.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {cfg.label}</p>
                     <p className="text-sm font-bold text-gray-800 mt-0.5">{a.judul}</p>
                     <p className="text-[11px] text-gray-500 mt-0.5">
-                      <span className="font-semibold text-gray-600">{LABEL_TANGGAL[a.tipe]} {fmtTgl(a.tanggal)}</span>
+                      <span className="font-semibold text-gray-600">{LABEL_TANGGAL[a.tipe]} {fmtRentang(a)}</span>
                       {mendatang && <span className="ml-1 font-bold text-cyan-700">(akan datang)</span>}
+                      {berjalan && <span className="ml-1 font-bold text-cyan-700">(sedang berjalan)</span>}
                       {a.meta && <> · {a.meta}</>}
                     </p>
                     <div className="flex items-center gap-3 mt-1.5 flex-wrap">
@@ -228,7 +230,7 @@ export function ModalDetailProject({ project, lingkup, isAdmin, currentUserName,
                               message: 'Lepas record ini dari project?',
                               description: 'Record kembali ke antrean Mapping Center. Datanya sendiri tidak dihapus.',
                               danger: true, confirmLabel: 'Lepas',
-                              onConfirm: () => jalankan(() => lepasLink(a.linkId!), 'Record dilepas dari project.'),
+                              onConfirm: () => jalankan(() => lepasLink(a.linkIds?.length ? a.linkIds : a.linkId!), 'Record dilepas dari project.'),
                             })}
                             className="text-[11px] font-bold text-gray-500 hover:text-red-500 hover:underline">Lepas</button>
                         </>
@@ -237,7 +239,7 @@ export function ModalDetailProject({ project, lingkup, isAdmin, currentUserName,
                     {pindahId && pindahId === a.linkId && (
                       <div className="mt-2 max-w-md rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
                         <PilihProject kecuali={project.project_id} sibuk={sibuk}
-                          onPilih={p => jalankan(() => pindahkanLink(a.linkId!, p.project_id, currentUserName), `Dipindah ke ${p.code}.`)} />
+                          onPilih={p => jalankan(() => pindahkanLink(a.linkIds?.length ? a.linkIds : a.linkId!, p.project_id, currentUserName), `Dipindah ke ${p.code}.`)} />
                       </div>
                     )}
                   </div>

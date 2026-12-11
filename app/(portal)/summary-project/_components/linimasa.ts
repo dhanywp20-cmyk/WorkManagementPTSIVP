@@ -19,16 +19,23 @@ const SELESAI: Record<Exclude<AktivitasTipe, 'review'>, string[]> = {
 export interface Aktivitas {
   id: string; tipe: AktivitasTipe;
    tanggal: string | null;
+   /** Jadwal multi-hari (1 batch): hari terakhir & jumlah harinya. Tetap 1 aktivitas. */
+   tanggalAkhir?: string; jumlahHari?: number;
   judul: string; meta: string;
    status?: string; labelStatus?: string;
    terbuka: boolean;
    terlambat: boolean;
   href: string;
    linkId?: string;
+   /** Semua link record di aktivitas ini (jadwal multi-hari = 1 link per hari). */
+   linkIds?: string[];
 }
 
 export const hariIni = (now = new Date()) =>
   `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+export const sedangBerjalan = (a: Pick<Aktivitas, 'tanggal' | 'tanggalAkhir'>, now = new Date()) =>
+  !!a.tanggal && !!a.tanggalAkhir && a.tanggal.slice(0, 10) <= hariIni(now) && a.tanggalAkhir.slice(0, 10) >= hariIni(now);
 
 export const diMasaDepan = (tgl: string | null | undefined, now = new Date()) => !!tgl && tgl.slice(0, 10) > hariIni(now);
 
@@ -37,15 +44,27 @@ const sebelumHariIni = (tgl: string | null | undefined, now: Date) => !!tgl && t
 export function bangunLinimasa(detail: DetailProject, now = new Date()): Aktivitas[] {
   const list: Aktivitas[] = [];
   const link = (m: SourceModule, id: string) => detail.linkId[`${m}:${id}`];
+  const grupJadwal = new Map<string, typeof detail.reminders>();
   detail.reminders.forEach(r => {
-    const terbuka = !SELESAI.schedule.includes(r.status);
+    const kunci = r.batch_id ? `b:${r.batch_id}` : `r:${r.id}`;
+    grupJadwal.set(kunci, [...(grupJadwal.get(kunci) ?? []), r]);
+  });
+  grupJadwal.forEach(grup => {
+    const urut = [...grup].sort((a, b) => (a.due_date || '').localeCompare(b.due_date || ''));
+    const r = urut[0];
+    const akhir = urut[urut.length - 1].due_date;
+    const jumlahHari = new Set(urut.map(x => x.due_date?.slice(0, 10)).filter(Boolean)).size;
+    const wakil = urut.find(x => !SELESAI.schedule.includes(x.status)) ?? r;
+    const terbuka = !SELESAI.schedule.includes(wakil.status);
+    const linkIds = urut.map(x => link('reminders', x.id)).filter((x): x is string => !!x);
     list.push({
       id: `r-${r.id}`, tipe: 'schedule', tanggal: r.due_date,
+      tanggalAkhir: jumlahHari > 1 ? akhir : undefined, jumlahHari,
       judul: `${r.category} · ${r.mode_penyelesaian === 'remote' ? 'Remote' : 'Onsite'}`,
       meta: [r.assign_name, r.address].filter(Boolean).join(' · '),
-      status: r.status, labelStatus: LABEL_STATUS.schedule[r.status] ?? r.status,
-      terbuka, terlambat: terbuka && sebelumHariIni(r.due_date, now),
-      href: `/reminder-schedule?open=${r.id}`, linkId: link('reminders', r.id),
+      status: wakil.status, labelStatus: LABEL_STATUS.schedule[wakil.status] ?? wakil.status,
+      terbuka, terlambat: terbuka && sebelumHariIni(akhir, now),
+      href: `/reminder-schedule?open=${r.id}`, linkId: linkIds[0], linkIds,
     });
   });
   detail.tickets.forEach(t => {
