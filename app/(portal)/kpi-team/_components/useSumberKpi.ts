@@ -12,6 +12,7 @@ import { ambilRekapLCTahunan, REKAP_LC_KOSONG } from '@/lib/kuis/kpi-lc-tahunan'
 import { ingat } from '@/lib/cache-singkat';
 import { saringSumberKPI, type SumberKPI } from '@/lib/kpi-sumber';
 import { ambilLCPeriode, LC_PERIODE_KOSONG } from '@/lib/kuis/kpi-lc-periode';
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
 export interface SumberKpiKonteks {
   scopeReady: boolean;
@@ -56,7 +57,7 @@ export function useSumberKpi(k: SumberKpiKonteks) {
       supabase.from('activity_logs').select('id,ticket_id,handler_name,created_at')
         .in('handler_name', mNames).gte('created_at', start).lte('created_at', endFull)
         .order('created_at', { ascending: true }),
-      supabase.from('reminders').select('id,assign_name,status,due_date,created_at')
+      supabase.from('reminders').select('id,assign_name,status,due_date,created_at,batch_id')
         .in('assign_name', mNames).gte('created_at', start).lte('created_at', endFull),
       supabase.from('piket_schedules').select('pic,pic_ivp_name,pic_ump_name,pic_mvi_name,pic_ivp_id,pic_ump_id,pic_mvi_id,day_date')
         .gte('day_date', start).lte('day_date', end),
@@ -103,7 +104,7 @@ export function useSumberKpi(k: SumberKpiKonteks) {
         return acc + Math.max(0, d);
       }, 0);
 
-      const myRem  = reminders.filter((r) => r.assign_name === name);
+      const myRem  = satuPerJadwal(reminders.filter((r) => r.assign_name === name));
       const remDone = myRem.filter((r) => r.status === 'done').length;
 
       const myLC     = lcPeriode[uid] ?? LC_PERIODE_KOSONG;

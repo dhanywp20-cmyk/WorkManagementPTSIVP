@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { statDari } from '@/lib/checklist/inti';
 import { hasFullAccess } from '@/lib/constants';
 import { hasMenu } from '../widgets/permissions';
+import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 import type { User } from '../shared';
 
 export interface BarisProyek { id: string; nama: string; target: string; kendala: number; persen: number }
@@ -109,7 +110,7 @@ export function useSorotanModul(user: User): SorotanModul {
     (async () => {
       const [proyek, jadwal, desain, approvalNote, disetujuiNote, koreksi, akun, unit, review] = await Promise.all([
         boleh('project-progress') ? muatProyek().catch(() => []) : Promise.resolve([]),
-        pengelola ? hitung(supabase.from('reminders').select('id', { count: 'exact', head: true }).eq('assigned_to', '').eq('status', 'pending').ilike('notes', '%[REQUEST SALES]%')) : null,
+        pengelola ? hitungRequestSalesTertunda() : null,
         pengelola ? hitung(supabase.from('project_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending')) : null,
         pengelola ? hitung(supabase.from('tech_notes').select('id', { count: 'exact', head: true }).eq('status', 'pending')) : null,
         boleh('tech-note') ? hitung(supabase.from('tech_notes').select('id', { count: 'exact', head: true }).eq('status', 'approved').gte('created_at', tahun)) : null,

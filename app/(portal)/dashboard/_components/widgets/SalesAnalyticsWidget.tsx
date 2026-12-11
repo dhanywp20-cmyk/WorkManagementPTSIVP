@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { hasMenu } from './permissions';
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 import { type WidgetProps, WidgetCard, Loading, QuickActionChip } from './primitives';
 
 interface SalesAnalytics {
@@ -48,12 +49,12 @@ export const SalesAnalyticsWidget: React.FC<WidgetProps> = ({ user, openMenu, op
     (async () => {
       try {
         const [remRes, prRes, rvRes, tkRes] = await Promise.all([
-          showSchedule ? supabase.from('reminders').select('status').or(`sales_name.eq.${user.full_name},created_by.eq.${user.username}`) : Promise.resolve({ data: [] }),
+          showSchedule ? supabase.from('reminders').select('id,status,batch_id').or(`sales_name.eq.${user.full_name},created_by.eq.${user.username}`) : Promise.resolve({ data: [] }),
           showProject  ? supabase.from('project_requests').select('status').or(`requester_id.eq.${user.id},ivp_assignee.eq.${user.full_name}`) : Promise.resolve({ data: [] }),
           showReview   ? supabase.from('form_reviews').select('review_category').or(`guest_username.eq.${user.username},sales_name.eq.${user.full_name}`) : Promise.resolve({ data: [] }),
           showTicket   ? supabase.from('tickets').select('status').or(`created_by.eq.${user.username},sales_name.eq.${user.full_name}`) : Promise.resolve({ data: [] }),
         ]);
-        const rem = (remRes.data ?? []) as { status: string }[];
+        const rem = satuPerJadwal((remRes.data ?? []) as { id: string; status: string; batch_id: string | null }[]);
         const pr  = (prRes.data ?? []) as { status: string }[];
         const rv  = (rvRes.data ?? []) as { review_category: string }[];
         const tk  = (tkRes.data ?? []) as { status: string }[];

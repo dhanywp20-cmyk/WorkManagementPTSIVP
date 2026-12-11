@@ -4,6 +4,7 @@ import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { jatahAI, klienSebagaiUser, muatUser, panggilGemini, type IsiGemini, type UserLengkap } from '@/lib/ai-server';
 import { PANDUAN, cariPanduan, panduanTeks } from '@/lib/panduan';
 import { cariSolusiSerupa } from '@/lib/solusi-serupa';
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -96,7 +97,7 @@ async function jalankanAlat(nama: string, a: Record<string, unknown>, db: Supaba
       const dari = tglSah(a.dari) ?? (a.terlambat ? '2000-01-01' : hariIniWIB());
       const sampai = tglSah(a.sampai) ?? (a.terlambat ? hariIniWIB(-1) : hariIniWIB(7));
       let q = db.from('reminders')
-        .select('project_name, category, due_date, due_time, assign_name, status, address, sales_name')
+        .select('id, batch_id, project_name, category, due_date, due_time, assign_name, status, address, sales_name')
         .not('is_deleted', 'is', true).gte('due_date', dari).lte('due_date', sampai)
         .order('due_date').limit(BARIS);
       if (a.terlambat) q = q.not('status', 'in', '("done","cancelled")');
@@ -106,7 +107,9 @@ async function jalankanAlat(nama: string, a: Record<string, unknown>, db: Supaba
       const k = bersih(a.kata);
       if (k) q = q.or(`project_name.ilike.%${k}%,address.ilike.%${k}%`);
       const { data, error } = await q;
-      return error ? { galat: error.message } : { rentang: `${dari} s/d ${sampai}`, jumlah: data?.length ?? 0, jadwal: data };
+      if (error) return { galat: error.message };
+      const jadwal = satuPerJadwal((data ?? []) as { id: string; batch_id: string | null; due_date: string }[]);
+      return { rentang: `${dari} s/d ${sampai}`, jumlah: jadwal.length, jadwal };
     }
     case 'progres_project': {
       const k = bersih(a.kata);

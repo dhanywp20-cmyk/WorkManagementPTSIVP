@@ -17,7 +17,7 @@ export interface User {
 }
 
 export interface TicketRow   { id: string; project_name: string; assign_name: string; status: string; date: string; created_at: string; }
-export interface ReminderRow { id: string; project_name: string; notes: string; due_date: string; status: string; assign_name: string; assigned_to: string; category: string; created_at: string; }
+export interface ReminderRow { id: string; project_name: string; notes: string; due_date: string; status: string; assign_name: string; assigned_to: string; category: string; created_at: string; batch_id?: string | null; }
 export interface ProjectRow  { id: string; project_name: string; sales_name: string; status: string; created_at: string; }
 
 export interface AuditRow {

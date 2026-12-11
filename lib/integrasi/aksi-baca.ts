@@ -2,6 +2,7 @@ import { hakAtas, muatChecklist } from '@/lib/checklist/server';
 import { BARIS, adalahAtasan, bersih, gagal, hariIniWIB, idSah, tglSah, type HasilAksi, type KonteksAksi } from '@/lib/integrasi/bantu';
 
 import { STATUS_DESAIN, statusResmi, akunChecklist } from '@/lib/integrasi/aksi-dasar';
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
 export function profil({ u, cakupan }: KonteksAksi): HasilAksi {
   return { ok: true, nama: u.full_name ?? u.username, username: u.username, peran: u.role, jabatan: u.jabatan,
@@ -17,8 +18,10 @@ export async function ringkasan({ db, u }: KonteksAksi): Promise<HasilAksi> {
       .not('is_deleted', 'is', true).not('status', 'in', '("Solved","Rejected")')),
     hitung(db.from('reminders').select('id', { count: 'exact', head: true }).eq('assign_name', nm)
       .not('is_deleted', 'is', true).eq('due_date', hari)),
-    hitung(db.from('reminders').select('id', { count: 'exact', head: true }).eq('assign_name', nm)
-      .not('is_deleted', 'is', true).lt('due_date', hari).not('status', 'in', '("done","cancelled")')),
+    Promise.resolve(db.from('reminders').select('id, batch_id, due_date').eq('assign_name', nm)
+      .not('is_deleted', 'is', true).not('status', 'in', '("done","cancelled")'))
+      .then(r => satuPerJadwal((r.data ?? []) as { id: string; batch_id: string | null; due_date: string }[])
+        .filter(j => (j.tanggal_akhir ?? j.due_date) < hari).length),
     db.from('daily_reports').select('id').eq('user_id', u.id).eq('report_date', hari).maybeSingle(),
   ]);
   return { ok: true, tanggal: hari, tiket_aktif_saya: tiketAktif, jadwal_hari_ini_saya: jadwalHariIni,
@@ -58,7 +61,7 @@ export async function jadwalCari(a: Record<string, unknown>, { db, u }: KonteksA
   const dari = tglSah(a.dari) ?? (a.terlambat ? '2000-01-01' : hariIniWIB());
   const sampai = tglSah(a.sampai) ?? (a.terlambat ? hariIniWIB(-1) : hariIniWIB(7));
   let q = db.from('reminders')
-    .select('id, project_name, category, due_date, due_time, assign_name, status, address, sales_name, product, ticket_id')
+    .select('id, batch_id, project_name, category, due_date, due_time, assign_name, status, address, sales_name, product, ticket_id')
     .not('is_deleted', 'is', true).gte('due_date', dari).lte('due_date', sampai).order('due_date').limit(BARIS);
   if (a.terlambat) q = q.not('status', 'in', '("done","cancelled")');
   if (a.saya) q = q.eq('assign_name', u.full_name ?? '');
@@ -67,7 +70,9 @@ export async function jadwalCari(a: Record<string, unknown>, { db, u }: KonteksA
   const k = bersih(a.kata);
   if (k) q = q.or(`project_name.ilike.%${k}%,address.ilike.%${k}%`);
   const { data, error } = await q;
-  return error ? gagal(error.message) : { ok: true, rentang: `${dari} s/d ${sampai}`, jumlah: data?.length ?? 0, jadwal: data ?? [] };
+  if (error) return gagal(error.message);
+  const jadwal = satuPerJadwal((data ?? []) as { id: string; batch_id: string | null; due_date: string }[]);
+  return { ok: true, rentang: `${dari} s/d ${sampai}`, jumlah: jadwal.length, jadwal };
 }
 
 export async function progresProject(a: Record<string, unknown>, { db, u }: KonteksAksi): Promise<HasilAksi> {

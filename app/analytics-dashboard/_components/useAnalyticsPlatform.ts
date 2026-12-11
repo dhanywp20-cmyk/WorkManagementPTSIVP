@@ -7,6 +7,7 @@ import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
 import { hasFullAccess } from '@/lib/constants';
 import type { User, Tab, Stats, AuditRow, TicketRow, ReminderRow, ProjectRow } from './AnalyticsPlatform';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
 export interface AnalyticsPlatformKonteks {
   injectedUser: User | undefined;
@@ -55,7 +56,7 @@ export function useAnalyticsPlatform(k: AnalyticsPlatformKonteks) {
     try {
       const [tRes, rRes, pRes, uRes] = await Promise.all([
         supabase.from('tickets').select('id,project_name,assign_name,status,date,created_at').not('status','eq','Solved').order('created_at',{ascending:false}).limit(100),
-        supabase.from('reminders').select('id,project_name,notes,due_date,status,assign_name,assigned_to,category,created_at').not('status','in','("done","cancelled")').order('created_at',{ascending:false}).limit(100),
+        supabase.from('reminders').select('id,project_name,notes,due_date,status,assign_name,assigned_to,category,created_at,batch_id').not('status','in','("done","cancelled")').order('created_at',{ascending:false}).limit(100),
         supabase.from('project_requests').select('id,project_name,sales_name,status,created_at').in('status',['pending','approved','in_progress']).order('created_at',{ascending:false}).limit(30),
         supabase.from('users').select('id',{count:'exact',head:true}).eq('team_type','Pending Approval'),
       ]);
@@ -64,13 +65,14 @@ export function useAnalyticsPlatform(k: AnalyticsPlatformKonteks) {
       const projects  = (pRes.data ?? []) as ProjectRow[];
       const overdueTickets   = tickets.filter(t => t.status === 'Overdue');
       const openTickets      = tickets.filter(t => !['Solved','Overdue'].includes(t.status));
-      const pendingReminders = reminders.filter(r => !r.assigned_to || r.assigned_to === '');
+      const jadwalUnik       = satuPerJadwal(reminders);
+      const pendingReminders = jadwalUnik.filter(r => !r.assigned_to || r.assigned_to === '');
       const pendingProjects  = projects.filter(p => p.status === 'pending');
       const myTickets        = tickets.filter(t => t.assign_name === user.full_name && t.status !== 'Solved');
       const myToday          = reminders.filter(r => r.assign_name === user.full_name && r.due_date === today);
       const activity = [
         ...tickets.slice(0,4).map(t => ({ id:t.id, label:t.project_name, sub:`🎫 ${t.assign_name} · ${t.status}`, time:t.created_at, dot:'#dc2626' })),
-        ...reminders.filter(r=>r.assign_name).slice(0,4).map(r => ({ id:r.id, label:r.project_name, sub:`📅 ${r.category} · ${r.assign_name}`, time:r.created_at, dot:'#2563eb' })),
+        ...jadwalUnik.filter(r=>r.assign_name).slice(0,4).map(r => ({ id:r.id, label:r.project_name, sub:`📅 ${r.category} · ${r.assign_name}`, time:r.created_at, dot:'#2563eb' })),
       ].sort((a,b) => new Date(b.time).getTime()-new Date(a.time).getTime()).slice(0,8);
       setStats({
         ticketOpen: openTickets.length, ticketOverdue: overdueTickets.length,
