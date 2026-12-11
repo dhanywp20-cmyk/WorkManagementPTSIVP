@@ -18,8 +18,15 @@ export function useAksiMassalJadwal(k: AksiMassalJadwalKonteks) {
   const { filteredReminders, notify, selectedIds, setBulkConfirm, setBulkDeleting, setReminders, setSelectMode, setSelectedIds } = k;
   const jalankanBulkDelete = async () => {
     setBulkConfirm(false); setBulkDeleting(true);
-    const { error } = await supabase.from('reminders').delete().in('id', Array.from(selectedIds));
-    if (!error) { setReminders(p => p.filter(r => !selectedIds.has(r.id))); setSelectedIds(new Set()); setSelectMode(false); }
+    // Jadwal multi-hari: semua hari sebatch ikut terhapus, termasuk hari yang tersembunyi oleh filter.
+    const ids = Array.from(selectedIds);
+    const batch = [...new Set(filteredReminders.filter(r => selectedIds.has(r.id) && r.batch_id).map(r => r.batch_id as string))];
+    let { error } = await supabase.from('reminders').delete().in('id', ids);
+    if (!error && batch.length) ({ error } = await supabase.from('reminders').delete().in('batch_id', batch));
+    if (!error) {
+      setReminders(p => p.filter(r => !selectedIds.has(r.id) && !(r.batch_id && batch.includes(r.batch_id))));
+      setSelectedIds(new Set()); setSelectMode(false);
+    }
     else notify('error', 'Gagal: ' + error.message);
     setBulkDeleting(false);
   };

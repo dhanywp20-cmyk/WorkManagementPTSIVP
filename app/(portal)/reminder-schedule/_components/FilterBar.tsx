@@ -8,6 +8,7 @@ import { FilterLipat } from '@/components/shared/FilterLipat';
 import { TombolEkspor } from '@/components/shared/TombolEkspor';
 import { NILAI_DAFTAR_KALENDER, OPSI_DAFTAR_KALENDER, PilihTampilan, useTampilan } from '@/components/shared/PilihTampilan';
 import { dataEksporJadwal } from './data-ekspor';
+import { jumlahJadwal } from './olah-data';
 
 export function FilterBar({
   filteredReminders, isAdmin, isManager,
@@ -58,12 +59,13 @@ export function FilterBar({
   productFilter: string | null;
 }) {
   const [mode, setMode] = useTampilan('jadwal', NILAI_DAFTAR_KALENDER, 'daftar');
+  const jumlahDipilih = jumlahJadwal(filteredReminders.filter(r => selectedIds.has(r.id)));
   return (
     <>
       <div className="flex flex-wrap items-center justify-between px-3 py-2 sm:px-5 sm:py-3.5 border-b border-gray-100">
         <div className="flex items-center gap-3">
           <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Schedule List</span>
-          <span className="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full">{filteredReminders.length}</span>
+          <span className="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full" title="Jadwal multi-hari dihitung 1">{jumlahJadwal(filteredReminders)}</span>
           <PilihTampilan label="Tampilan jadwal" nilai={mode} opsi={OPSI_DAFTAR_KALENDER} onPilih={setMode} />
         </div>
         <div className="flex items-center gap-2">
@@ -150,12 +152,12 @@ export function FilterBar({
 
       {selectMode && (isAdmin || isManager) && selectedIds.size > 0 && (
         <div className="px-3 py-1.5 sm:px-5 sm:py-2.5 flex items-center justify-between border-b border-gray-200" style={{ background: 'rgba(220,38,38,0.07)' }}>
-          <span className="text-sm font-bold text-red-700">{selectedIds.size} jadwal dipilih</span>
+          <span className="text-sm font-bold text-red-700">{jumlahDipilih} jadwal dipilih</span>
           <div className="flex items-center gap-2">
             <button onClick={() => setSelectedIds(new Set())} className="text-xs text-gray-500 px-3 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-50">Batal Pilih</button>
             <button onClick={() => setBulkConfirm(true)} disabled={bulkDeleting}
               className="tombol-bahaya text-xs font-bold px-4 py-1.5 rounded-kontrol disabled:opacity-50 flex items-center gap-1">
-              {bulkDeleting ? '⏳ Menghapus...' : `🗑️ Hapus ${selectedIds.size}`}
+              {bulkDeleting ? '⏳ Menghapus...' : `🗑️ Hapus ${jumlahDipilih}`}
             </button>
           </div>
         </div>

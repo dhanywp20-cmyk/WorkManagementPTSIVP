@@ -58,15 +58,23 @@ export function useAksiStatus(k: AksiStatusKonteks) {
   const { bastDate, controllerBrand, currentUser, deleteTarget, detailReminder, displayType, fetchRemindersQuiet, guestUsers, installerDaerah, installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl, pendingStatus, reminders, requiresControllerAuto, requiresMiddleware, setBastDate, setControllerBrand, setDeleteConfirmText, setDeleteTarget, setDetailReminder, setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian, setPendingPhotoUrl, setPendingStatus, setRequiresControllerAuto, setRequiresMiddleware, setResendingFormReview, setSavingMode, setShowDeleteModal, setShowModeModal, setStatusPhoto, setStatusPhotoPreview, setUpdatingStatus, statusPhoto } = k;
   const handleDelete = async () => {
     if (!deleteTarget) return;
-    const { error } = await supabase.from('reminders').delete().eq('id', deleteTarget.id);
+    // Jadwal multi-hari = beberapa baris dengan batch_id sama: semua harinya ikut terhapus.
+    const hapus = supabase.from('reminders').delete();
+    const { data: terhapus, error } = await (deleteTarget.batch_id
+      ? hapus.eq('batch_id', deleteTarget.batch_id)
+      : hapus.eq('id', deleteTarget.id)).select('id, due_date');
     if (error) { notify('error', 'Gagal menghapus: ' + error.message); return; }
+    const hari = ((terhapus ?? []) as { due_date: string }[]).map(x => x.due_date).sort();
+    if (!hari.length) { notify('error', 'Jadwal tidak terhapus - Anda tidak punya akses menghapus jadwal ini.'); return; }
     logAudit({
       user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '',
       action: 'delete', module: 'reminder',
       target_id: deleteTarget.id, target_name: deleteTarget.project_name,
-      notes: `Dihapus — jadwal ${formatDate(deleteTarget.due_date)}, status ${deleteTarget.status}`,
+      notes: hari.length > 1
+        ? `Dihapus — jadwal ${hari.length} hari (${formatDate(hari[0])} s/d ${formatDate(hari[hari.length - 1])}), status ${deleteTarget.status}`
+        : `Dihapus — jadwal ${formatDate(deleteTarget.due_date)}, status ${deleteTarget.status}`,
     }).catch(() => {});
-    notify('success', 'Reminder dihapus.');
+    notify('success', hari.length > 1 ? `Jadwal dihapus (${hari.length} hari).` : 'Reminder dihapus.');
     setDetailReminder(null);
     setShowDeleteModal(false);
     setDeleteTarget(null);

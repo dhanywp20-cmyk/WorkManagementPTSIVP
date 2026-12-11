@@ -47,7 +47,7 @@ export function KonfirmasiApproveInternal({
 }
 
 export function ModalHapus({
-  showDeleteModal, deleteTarget, deleteConfirmText, setDeleteConfirmText, setShowDeleteModal, setDeleteTarget, handleDelete,
+  showDeleteModal, deleteTarget, deleteConfirmText, setDeleteConfirmText, setShowDeleteModal, setDeleteTarget, handleDelete, reminders = [],
 }: {
   showDeleteModal: boolean;
   deleteTarget: Reminder | null;
@@ -56,8 +56,13 @@ export function ModalHapus({
   setShowDeleteModal: (v: boolean) => void;
   setDeleteTarget: (r: Reminder | null) => void;
   handleDelete: () => void;
+  /** Untuk menghitung hari lain sebatch yang ikut terhapus. */
+  reminders?: Reminder[];
 }) {
   if (!(showDeleteModal && deleteTarget)) return null;
+  const hari = deleteTarget.batch_id
+    ? [...new Set(reminders.filter(r => r.batch_id === deleteTarget.batch_id).map(r => r.due_date))].sort()
+    : [];
   const batal = () => { setShowDeleteModal(false); setDeleteTarget(null); setDeleteConfirmText(''); };
   return (
     <Modal buka onTutup={batal} judul="Hapus Reminder" keterangan={`${deleteTarget.project_name} · ${deleteTarget.category}`} lapisan="atas" tutupDiLuar={false}
@@ -67,6 +72,12 @@ export function ModalHapus({
       </>}>
       <div className="space-y-4">
         <KotakInfo nada="bahaya"><strong>Tindakan ini tidak dapat dibatalkan.</strong> Reminder ini dihapus permanen dari database.</KotakInfo>
+        {hari.length > 1 && (
+          <KotakInfo nada="bahaya">
+            Jadwal ini berlangsung <strong>{hari.length} hari</strong> ({formatDate(hari[0])} s/d {formatDate(hari[hari.length - 1])}).
+            Semua harinya ikut terhapus sekaligus.
+          </KotakInfo>
+        )}
         <div>
           <label htmlFor="f-reminder-schedule-components-popupringkas-1" className="block text-xs font-bold text-slate-700 mb-1.5">
             Ketik <span className="font-mono bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded-sm">HAPUS</span> untuk konfirmasi
