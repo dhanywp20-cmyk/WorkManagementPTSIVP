@@ -120,7 +120,7 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
   const adaKiri = Object.keys(kol).length > 0;
 
   return (
-    <div>
+    <div className="bb-beranda">
       <div className="bb-baris-judul bb-naik">
         {ada('ringkasan') ? (
           <p className="flex items-center gap-2 min-w-0 text-[13px] font-semibold text-slate-700">
