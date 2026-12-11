@@ -44,8 +44,8 @@ cek('tidak ada tab Ringkasan (satu menu Beranda)', !/Ringkasan/.test(dasbor));
 
 console.log('\n5. Susunan Beranda rapat');
 const css = readFileSync('app/globals.css', 'utf8');
-cek('Agenda di samping kartu teratas, bukan kolom kanan memanjang', /<div className="bb-utama bb-atas">[\s\S]*<atas\.Component[\s\S]*<aside className="bb-samping bb-naik">\{panel\}<\/aside>\}\s*<\/div>\s*\{sisaUtama\.map/.test(dasbor));
-cek('Agenda setinggi kartu teratas (tinggi 0 + min 100%)', /\.bb-utama\.bb-atas > \.bb-samping \{ height: 0; min-height: max\(100%, 210px\); \}/.test(css));
+cek('Agenda di kanan setinggi kartu utama; Piket/Learning/Quiz lebar penuh di bawah', /<div className="bb-utama bb-atas">[\s\S]*widgetUtama\.map[\s\S]*<aside className="bb-samping bb-naik">\{panel\}<\/aside>\}\s*<\/div>\s*\{widgetKisi\.length > 0/.test(dasbor));
+cek('Agenda setinggi kartu utama (tinggi 0 + min 100%)', /\.bb-utama\.bb-atas > \.bb-samping \{ height: 0; min-height: max\(100%, 210px\); \}/.test(css));
 cek('tabel jadwal satu baris per jadwal di laptop (Customer & Kegiatan kolom sendiri)', /<span>Customer<\/span><span>Kegiatan<\/span>/.test(kartu) && /md:col-span-6/.test(kartu));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);

@@ -11,7 +11,7 @@ import { rentangMinggu, tanggalWIB } from './daftar-tim';
 import type { WidgetProps } from './primitives';
 
 const UMUR = 60_000;
-const KOLOM = 'grid grid-cols-[52px_minmax(0,1fr)] md:grid-cols-[60px_44px_minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_16px] gap-x-3';
+const KOLOM = 'grid grid-cols-[52px_minmax(0,1fr)] md:grid-cols-[64px_48px_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_20px] gap-x-4';
 const SEL = 'col-start-2 md:col-start-auto min-w-0';
 
 function useJadwalMinggu(user: WidgetProps['user'], mulai: string, akhir: string) {
@@ -64,10 +64,10 @@ export const JadwalMingguWidget: React.FC<WidgetProps> = ({ user, openMenu }) =>
         </button>
       </div>
 
-      <div className={`${KOLOM} hidden md:grid px-5 py-1.5 bg-slate-50 border-y border-slate-100 text-[11px] font-semibold uppercase tracking-wide text-slate-500`} aria-hidden="true">
+      <div className={`${KOLOM} hidden md:grid px-5 py-2 bg-slate-50 border-y border-slate-100 text-[11px] font-semibold uppercase tracking-wide text-slate-500`} aria-hidden="true">
         <span>Hari</span><span>Jam</span><span>Customer</span><span>Kegiatan</span><span>Lokasi</span><span>Tim PTS</span><span />
       </div>
-      <ul className="px-3 py-1 text-[12.5px]">
+      <ul className="px-3 py-1 text-[12.5px] divide-y divide-slate-100">
         {hari.map(h => {
           const kini = h.tanggal === hariIni;
           const sorot = kini ? 'bg-teal-50 shadow-[inset_3px_0_0_#0d9488]' : '';
@@ -80,16 +80,16 @@ export const JadwalMingguWidget: React.FC<WidgetProps> = ({ user, openMenu }) =>
           );
           if (h.acara.length === 0) {
             return (
-              <li key={h.tanggal} className={`${KOLOM} items-center px-2 py-1 rounded-lg ${sorot}`}>
+              <li key={h.tanggal} className={`${KOLOM} items-center px-2 py-2 ${sorot}`}>
                 {label}
                 <span className={`${SEL} md:col-span-6 text-slate-400`}>{loading ? '…' : 'Tidak ada jadwal'}</span>
               </li>
             );
           }
           return (
-            <li key={h.tanggal} className={`rounded-lg ${sorot}`}>
+            <li key={h.tanggal} className={sorot}>
               {h.acara.map((a, i) => (
-                <div key={a.kunci} className={`${KOLOM} px-2 py-1.5 gap-y-0.5 items-start md:items-center ${i > 0 ? 'border-t border-slate-100' : ''}`}>
+                <div key={a.kunci} className={`${KOLOM} px-2 py-2.5 gap-y-0.5 items-start md:items-center ${i > 0 ? 'border-t border-slate-100' : ''}`}>
                   <span className="row-span-6 md:row-span-1">{i === 0 ? label : ''}</span>
                   <span className={`${SEL} font-semibold tabular-nums text-slate-900`}>
                     {a.jam || '—'}
