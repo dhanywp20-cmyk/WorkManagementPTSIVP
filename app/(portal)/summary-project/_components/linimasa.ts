@@ -19,7 +19,6 @@ const SELESAI: Record<Exclude<AktivitasTipe, 'review'>, string[]> = {
 export interface Aktivitas {
   id: string; tipe: AktivitasTipe;
    tanggal: string | null;
-   /** Jadwal multi-hari (1 batch): hari terakhir & jumlah harinya. Tetap 1 aktivitas. */
    tanggalAkhir?: string; jumlahHari?: number;
   judul: string; meta: string;
    status?: string; labelStatus?: string;
@@ -27,7 +26,6 @@ export interface Aktivitas {
    terlambat: boolean;
   href: string;
    linkId?: string;
-   /** Semua link record di aktivitas ini (jadwal multi-hari = 1 link per hari). */
    linkIds?: string[];
 }
 

@@ -5,7 +5,6 @@ export function saudaraBatch<T extends { id: string; batch_id?: string | null; a
   return daftar.filter(x => x.id !== r.id && x.batch_id === r.batch_id && !x.assigned_to);
 }
 
-/** 1 jadwal = 1 batch: jadwal multi-hari disimpan 1 baris per hari dengan batch_id sama. */
 export const kunciJadwal = (r: { id: string; batch_id?: string | null }) => r.batch_id ? `b:${r.batch_id}` : `r:${r.id}`;
 export const jumlahJadwal = (daftar: { id: string; batch_id?: string | null }[]) => new Set(daftar.map(kunciJadwal)).size;
 

@@ -58,7 +58,6 @@ export function useAksiStatus(k: AksiStatusKonteks) {
   const { bastDate, controllerBrand, currentUser, deleteTarget, detailReminder, displayType, fetchRemindersQuiet, guestUsers, installerDaerah, installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl, pendingStatus, reminders, requiresControllerAuto, requiresMiddleware, setBastDate, setControllerBrand, setDeleteConfirmText, setDeleteTarget, setDetailReminder, setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian, setPendingPhotoUrl, setPendingStatus, setRequiresControllerAuto, setRequiresMiddleware, setResendingFormReview, setSavingMode, setShowDeleteModal, setShowModeModal, setStatusPhoto, setStatusPhotoPreview, setUpdatingStatus, statusPhoto } = k;
   const handleDelete = async () => {
     if (!deleteTarget) return;
-    // Jadwal multi-hari = beberapa baris dengan batch_id sama: semua harinya ikut terhapus.
     const hapus = supabase.from('reminders').delete();
     const { data: terhapus, error } = await (deleteTarget.batch_id
       ? hapus.eq('batch_id', deleteTarget.batch_id)

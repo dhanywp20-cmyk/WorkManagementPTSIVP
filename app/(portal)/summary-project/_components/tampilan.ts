@@ -27,7 +27,6 @@ export function fmtTgl(s: string | null): string {
   return new Date(s).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-/** Tanggal aktivitas; jadwal multi-hari jadi rentang "05 Des – 14 Des 2026 (8 hari)". */
 export function fmtRentang(a: { tanggal: string | null; tanggalAkhir?: string; jumlahHari?: number }): string {
   if (!a.tanggal || !a.tanggalAkhir) return fmtTgl(a.tanggal);
   const awal = new Date(a.tanggal), akhir = new Date(a.tanggalAkhir);

@@ -56,7 +56,6 @@ export function ModalHapus({
   setShowDeleteModal: (v: boolean) => void;
   setDeleteTarget: (r: Reminder | null) => void;
   handleDelete: () => void;
-  /** Untuk menghitung hari lain sebatch yang ikut terhapus. */
   reminders?: Reminder[];
 }) {
   if (!(showDeleteModal && deleteTarget)) return null;
