@@ -20,7 +20,7 @@ cek('tidak ada kartu selebar 0', Object.values(acak).every(v => v >= 1));
 console.log('\nPengaturan');
 cek('nilai rusak -> bawaan (semua tampil, latar redup)', JSON.stringify(rapikanDasbor('rusak')) === JSON.stringify({ sembunyi: [], latarRedup: true }));
 cek('kunci tak dikenal & ganda dibuang', JSON.stringify(rapikanDasbor({ sembunyi: ['piket', 'piket', 'hapus-db', 3], latarRedup: false }).sembunyi) === '["piket"]');
-cek('16 widget terdaftar, kunci unik', DAFTAR_WIDGET.length === 16 && new Set(DAFTAR_WIDGET.map(w => w.kunci)).size === 16);
+cek('17 widget terdaftar, kunci unik', DAFTAR_WIDGET.length === 17 && new Set(DAFTAR_WIDGET.map(w => w.kunci)).size === 17);
 
 console.log('\nTerpasang di dashboard');
 const isi = readFileSync('app/(portal)/dashboard/_components/beranda/IsiBeranda.tsx', 'utf8') + readFileSync('app/(portal)/dashboard/_components/beranda/RincianBento.tsx', 'utf8');
