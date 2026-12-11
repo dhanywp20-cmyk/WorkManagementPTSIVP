@@ -30,6 +30,21 @@
     opacity: 1;
     color: #9ca3af;
   }
+  /* iOS Safari memberi input tanggal/jam lebar minimum bawaan, sehingga menembus kolom grid dan menimpa isian sebelahnya. */
+  input:is([type='date'], [type='datetime-local'], [type='time'], [type='month'], [type='week']) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  @supports (-webkit-touch-callout: none) {
+    input:is([type='date'], [type='datetime-local'], [type='time'], [type='month'], [type='week']) {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input:is([type='date'], [type='datetime-local'], [type='time'], [type='month'], [type='week'])::-webkit-date-and-time-value {
+      min-height: 1.5em;
+      text-align: left;
+    }
+  }
 }
 
 /*
