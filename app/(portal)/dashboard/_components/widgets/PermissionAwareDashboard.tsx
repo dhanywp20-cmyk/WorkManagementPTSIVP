@@ -183,20 +183,24 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
                 {ringkasAgenda.nanti > 0 && ` · ${ringkasAgenda.nanti} agenda mendatang`}
               </p>
             )}
-            <div className="bb-utama">
-              <div className="grid grid-cols-1 gap-3 md:gap-4 content-start min-w-0">
-                {widgetUtama.map(w => <w.Component key={w.id} user={currentUser} openMenu={openMenu} openUrl={openUrl} />)}
-                {widgetKisi.length > 0 && (
-                  <div className="bb-kisi-lain">
-                    {widgetKisi.map(w => (
-                      <div key={w.id} className={SIZE_SPAN[w.size] ?? ''}>
-                        <w.Component user={currentUser} openMenu={openMenu} openUrl={openUrl} />
-                      </div>
-                    ))}
+            <div className="bb-tumpuk">
+              <div className="bb-utama bb-atas">
+                {widgetUtama.length > 0 && (
+                  <div className="grid grid-cols-1 gap-3 md:gap-4 content-start min-w-0">
+                    {widgetUtama.map(w => <w.Component key={w.id} user={currentUser} openMenu={openMenu} openUrl={openUrl} />)}
                   </div>
                 )}
+                {panel && <aside className="bb-samping bb-naik">{panel}</aside>}
               </div>
-              {panel && <aside className="bb-samping bb-naik">{panel}</aside>}
+              {widgetKisi.length > 0 && (
+                <div className="bb-kisi-lain">
+                  {widgetKisi.map(w => (
+                    <div key={w.id} className={SIZE_SPAN[w.size] ?? ''}>
+                      <w.Component user={currentUser} openMenu={openMenu} openUrl={openUrl} />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </>
         )}
