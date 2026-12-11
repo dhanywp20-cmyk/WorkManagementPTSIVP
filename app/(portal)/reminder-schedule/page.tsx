@@ -17,6 +17,7 @@ import { KepalaJadwal } from './_components/KepalaJadwal';
 import { KonteksJadwal } from './_components/konteks-jadwal';
 import { GayaJadwal } from './_components/GayaJadwal';
 import { useHalamanJadwal } from './_components/useHalamanJadwal';
+import { jumlahJadwal } from './_components/olah-data';
 
 function ReminderSchedulePageInner() {
   const {
@@ -149,11 +150,12 @@ function ReminderSchedulePageInner() {
           setShowDeleteModal={setShowDeleteModal}
           setDeleteTarget={setDeleteTarget}
           handleDelete={handleDelete}
+          reminders={reminders}
         />
 
       {bulkConfirm && (
         <BulkDeleteConfirmModal
-          jumlah={selectedIds.size}
+          jumlah={jumlahJadwal(reminders.filter(r => selectedIds.has(r.id)))}
           onCancel={() => setBulkConfirm(false)}
           onConfirm={jalankanBulkDelete}
         />

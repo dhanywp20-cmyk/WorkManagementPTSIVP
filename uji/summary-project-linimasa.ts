@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
+import { fmtRentang } from '../app/(portal)/summary-project/_components/tampilan';
 import type { DetailProject } from '../lib/summary-project';
-import { bangunLinimasa, diMasaDepan, LABEL_STATUS, saringLinimasa } from '../app/(portal)/summary-project/_components/linimasa';
+import { bangunLinimasa, diMasaDepan, sedangBerjalan, LABEL_STATUS, saringLinimasa } from '../app/(portal)/summary-project/_components/linimasa';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {
@@ -73,6 +74,29 @@ cek('konteks project di alamat (?project=) & dibuka lagi saat kembali', /searchP
 cek('detail: galat kueri tidak lagi tampil sebagai "belum ada aktivitas"', /<ErrorState message=\{galat\} onRetry=/.test(mod) && (lib.match(/if \(error\) throw new Error\(error\.message\)/g) ?? []).length >= 2 && /if \(galatLink\) throw/.test(lib));
 cek('detail: record di luar akses dijelaskan (tidakTampil)', /detail\.tidakTampil > 0/.test(mod) && /tidakTampil: Math\.max\(0, terhubung - terlihat\)/.test(lib));
 cek('detail: tanggal Design & Form Review ikut dimuat', /assigned_handler, created_at'/.test(lib) && /grade_product_knowledge_bast, created_at'/.test(lib));
+
+console.log('\n5. Jadwal multi-hari (1 batch) = 1 aktivitas');
+const hariBatch = ['2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-14'];
+const detailBatch: DetailProject = {
+  reminders: [
+    ...hariBatch.map((d, i) => ({ id: `b${i}`, project_name: 'KKP', category: 'Konfigurasi', mode_penyelesaian: 'onsite', due_date: d, bast_date: null, status: 'pending', assign_name: 'Ferdinan', address: 'site', batch_id: 'B1' })),
+    { id: 's1', project_name: 'KKP', category: 'Survey', mode_penyelesaian: 'onsite', due_date: '2026-12-01', bast_date: null, status: 'pending', assign_name: 'Andi', address: null, batch_id: null },
+  ],
+  tickets: [], requests: [], reviews: [],
+  linkId: Object.fromEntries(hariBatch.map((_, i) => [`reminders:b${i}`, `LB${i}`])), tidakTampil: 0,
+};
+const nowB = new Date(2026, 11, 11, 10);
+const LB = bangunLinimasa(detailBatch, nowB);
+const batch = LB.find(a => a.id === 'r-b0')!;
+cek('8 hari 1 batch + 1 jadwal lepas = 2 aktivitas (bukan 9)', LB.length === 2, String(LB.length));
+cek('rentang 05 - 14 Des, 8 hari', batch.tanggal === '2026-12-05' && batch.tanggalAkhir === '2026-12-14' && batch.jumlahHari === 8);
+cek('teks tanggal rentang', fmtRentang(batch).includes('(8 hari)') && fmtRentang(batch).includes('–'), fmtRentang(batch));
+cek('hari ini di dalam rentang: sedang berjalan, bukan terlambat', sedangBerjalan(batch, nowB) && batch.terbuka && !batch.terlambat);
+cek('lewat hari terakhir & masih Pending = terlambat', bangunLinimasa(detailBatch, new Date(2026, 11, 15, 10)).find(a => a.id === 'r-b0')!.terlambat);
+cek('Pindah / Lepas membawa semua 8 link', batch.linkIds?.length === 8 && batch.linkId === 'LB0');
+cek('jadwal tanpa batch tetap 1 hari, tanpa rentang', LB.find(a => a.id === 'r-s1')!.tanggalAkhir === undefined && fmtRentang(LB.find(a => a.id === 'r-s1')!) === fmtRentang({ tanggal: '2026-12-01' }));
+const mig = readFileSync('supabase/migrations/087_summary_project_jadwal_per_batch.sql', 'utf8');
+cek('view: schedule_count per batch & tetap security_invoker', /count\(DISTINCT COALESCE\(r\.batch_id, r\.id\)\)/.test(mig) && /security_invoker = true/.test(mig));
 
 console.log(`\n${lulus}/${lulus + gagal} lulus`);
 process.exit(gagal ? 1 : 0);

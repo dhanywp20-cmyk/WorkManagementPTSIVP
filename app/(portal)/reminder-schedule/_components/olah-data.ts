@@ -5,6 +5,9 @@ export function saudaraBatch<T extends { id: string; batch_id?: string | null; a
   return daftar.filter(x => x.id !== r.id && x.batch_id === r.batch_id && !x.assigned_to);
 }
 
+export const kunciJadwal = (r: { id: string; batch_id?: string | null }) => r.batch_id ? `b:${r.batch_id}` : `r:${r.id}`;
+export const jumlahJadwal = (daftar: { id: string; batch_id?: string | null }[]) => new Set(daftar.map(kunciJadwal)).size;
+
 export function menungguSupervisor<T extends { routing_status?: string | null; assigned_supervisor_id?: string | null }>(group: T[], userId?: string | null): T | undefined {
   if (!userId) return undefined;
   return group.find(x => x.routing_status === 'supervisor_assign' && x.assigned_supervisor_id === userId);
