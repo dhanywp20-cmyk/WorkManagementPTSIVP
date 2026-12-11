@@ -12,7 +12,7 @@ import { hasFullAccess } from '@/lib/constants';
 import PanelAgenda, { type RingkasAgenda } from '../workcenter/PanelAgenda';
 import { IsiBeranda } from '../beranda/IsiBeranda';
 import { useDasborWidget } from '../beranda/useDasborWidget';
-import { useSkalaMuat } from '../beranda/useSkalaMuat';
+import { useSkalaMuat, type OpsiSkalaMuat } from '../beranda/useSkalaMuat';
 import { KepalaSuperApp } from '../beranda/KepalaSuperApp';
 import type { MenuNav } from '../nav-bawah';
 
@@ -20,6 +20,12 @@ const SIZE_SPAN: Record<string, string> = {
   lg: 'sm:col-span-2 lg:col-span-2',
   md: '',
   sm: '',
+};
+
+const MUAT_BERANDA: OpsiSkalaMuat = {
+  min: 0.6,
+  tinggiMin: 480,
+  sasaran: w => w.querySelector('.bb-beranda .bb-kinerja')?.closest<HTMLElement>('.bb-baris') ?? w.querySelector<HTMLElement>('.bb-beranda .bb-utama'),
 };
 
 function TabHalaman({ tab, aktif, onPilih }: {
@@ -103,7 +109,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
 
   const superApp = !!menuCepat;
   const judulSapaan = firstName ? `${sapaan}, ${firstName}` : sapaan;
-  const skala = useSkalaMuat(!adaAnalytics, akarRef, kepalaRef, wadahRef);
+  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? MUAT_BERANDA : undefined);
 
   const panel = adaAgenda && !widgetDasbor.sembunyi.includes('agenda')
     ? <PanelAgenda user={currentUser} openMenu={openMenu} openUrl={openUrl} onRingkas={setRingkasAgenda} />

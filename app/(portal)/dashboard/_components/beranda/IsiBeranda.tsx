@@ -12,6 +12,8 @@ import {
 import { useSorotanModul } from './useSorotanModul';
 import { Angka, Bilah, GrafikKolom, IkonPanah, fmtId } from './grafik';
 import { KartuJadwalTim } from './KartuJadwalTim';
+import { KartuKinerjaTim } from './KartuKinerjaTim';
+import { hasMenu } from '../widgets/permissions';
 import { DAFTAR_PERIODE, hitungJadwal, hitungTiket, rentangPeriode, tanggalLokal, type KunciPeriode } from './periode';
 import { susunBaris, tampil, type KunciWidget } from '@/lib/dasbor-widget';
 import { useDasborWidget } from './useDasborWidget';
@@ -26,7 +28,7 @@ export interface OpsiBeranda {
   rincianAtas?: React.ReactNode;
 }
 
-function Baris({ item }: { item: { kunci: string; lebar: number; ada: boolean; aksen: string; render: () => React.ReactNode }[] }) {
+function Baris({ item }: { item: { kunci: string; lebar: number; lebarMd?: number; ada: boolean; aksen: string; render: () => React.ReactNode }[] }) {
   const aktif = item.filter(x => x.ada);
   if (!aktif.length) return null;
   const kol = susunBaris(aktif.map(x => ({ kunci: x.kunci, lebar: x.lebar })), 12);
@@ -35,7 +37,7 @@ function Baris({ item }: { item: { kunci: string; lebar: number; ada: boolean; a
     <div className="bb-baris">
       {aktif.map(x => (
         <div key={x.kunci} className="bb-sel" data-aksen={x.aksen}
-          style={{ ['--kol' as string]: kol[x.kunci], ['--kol-md' as string]: kolMd(kol[x.kunci]) } as React.CSSProperties}>
+          style={{ ['--kol' as string]: kol[x.kunci], ['--kol-md' as string]: x.lebarMd ?? kolMd(kol[x.kunci]) } as React.CSSProperties}>
           {x.render()}
         </div>
       ))}
@@ -87,6 +89,7 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
   const s = useSorotanModul(user);
   const ada = (k: KunciWidget) => tampil(w, k);
   const adaDailyReport = !!rincianAtas && ada('daily-report-tim');
+  const adaKinerja = !!rincianAtas && ada('kinerja-tim');
 
   const hariIni = tanggalLokal(new Date());
   const { mulai, akhir } = useMemo(() => rentangPeriode(periode, kpi?.deret), [periode, kpi]);
@@ -117,7 +120,7 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
   const adaKiri = Object.keys(kol).length > 0;
 
   return (
-    <div>
+    <div className="bb-beranda">
       <div className="bb-baris-judul bb-naik">
         {ada('ringkasan') ? (
           <p className="flex items-center gap-2 min-w-0 text-[13px] font-semibold text-slate-700">
@@ -190,10 +193,17 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
         </div>}
 
         {panelSamping && ada('agenda') && <aside className="bb-samping bb-naik" data-aksen="utama" style={{ ['--d' as string]: 2 } as React.CSSProperties}>{panelSamping}</aside>}
-        {adaDailyReport && <aside className="bb-samping bb-samping-tim bb-naik min-w-0" data-aksen="hijau" style={{ ['--d' as string]: 3 } as React.CSSProperties}>{rincianAtas}</aside>}
       </div>
 
       <div className="bb-bawah">
+        <Baris item={[
+          { kunci: 'daily-report-tim', lebar: 3, lebarMd: 12, aksen: 'hijau', ada: adaDailyReport, render: () => <div className="bb-naik bb-lapor-tim" style={{ ['--d' as string]: 5 } as React.CSSProperties}>{rincianAtas}</div> },
+          {
+            kunci: 'kinerja-tim', lebar: 9, lebarMd: 12, aksen: 'utama', ada: adaKinerja,
+            render: () => <KartuKinerjaTim d={6} kpi={kpi} tim={tim} scope={scope} mulai={mulai} akhir={akhir} hariIni={hariIni} kataPeriode={kataPeriode}
+              onBuka={() => openMenu(hasMenu(user, 'kpi-team') ? 'kpi-team' : 'daily-report')} />,
+          },
+        ]} />
         <Baris item={[
           { kunci: 'tren-tiket', lebar: 8, aksen: 'utama', ada: ada('tren-tiket'), render: () => <KartuTren d={5} kpi={kpi} /> },
           { kunci: 'tiket-terlama', lebar: 4, aksen: 'merah', ada: ada('tiket-terlama'), render: () => <KartuTiketTerlama d={6} kpi={kpi} openMenu={openMenu} /> },
