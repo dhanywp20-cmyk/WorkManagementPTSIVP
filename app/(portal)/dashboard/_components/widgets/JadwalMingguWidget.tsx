@@ -13,6 +13,7 @@ import type { WidgetProps } from './primitives';
 const UMUR = 60_000;
 const KOLOM = 'grid grid-cols-[52px_minmax(0,1fr)] md:grid-cols-[64px_48px_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_20px] gap-x-4';
 const SEL = 'col-start-2 md:col-start-auto min-w-0';
+const BARIS = 'px-5 py-2 md:min-h-[42px] items-start md:items-center';
 
 function useJadwalMinggu(user: WidgetProps['user'], mulai: string, akhir: string) {
   const [hasil, setHasil] = useState<{ kunci: string; data: BarisJadwalMinggu[] } | null>(null);
@@ -65,9 +66,9 @@ export const JadwalMingguWidget: React.FC<WidgetProps> = ({ user, openMenu }) =>
       </div>
 
       <div className={`${KOLOM} hidden md:grid px-5 py-2 bg-slate-50 border-y border-slate-100 text-[11px] font-semibold uppercase tracking-wide text-slate-500`} aria-hidden="true">
-        <span>Hari</span><span>Jam</span><span>Customer</span><span>Kegiatan</span><span>Lokasi</span><span>Tim PTS</span><span />
+        <span>Hari</span><span>Jam</span><span>Customer</span><span>Kegiatan</span><span className="pl-[19px]">Lokasi</span><span className="pl-[19px]">Tim PTS</span><span />
       </div>
-      <ul className="px-3 py-1 text-[12.5px] divide-y divide-slate-100">
+      <ul className="text-[12.5px] divide-y divide-slate-100">
         {hari.map(h => {
           const kini = h.tanggal === hariIni;
           const sorot = kini ? 'bg-teal-50 shadow-[inset_3px_0_0_#0d9488]' : '';
@@ -80,7 +81,7 @@ export const JadwalMingguWidget: React.FC<WidgetProps> = ({ user, openMenu }) =>
           );
           if (h.acara.length === 0) {
             return (
-              <li key={h.tanggal} className={`${KOLOM} items-center px-2 py-2 ${sorot}`}>
+              <li key={h.tanggal} className={`${KOLOM} ${BARIS} ${sorot}`}>
                 {label}
                 <span className={`${SEL} md:col-span-6 text-slate-400`}>{loading ? '…' : 'Tidak ada jadwal'}</span>
               </li>
@@ -89,14 +90,14 @@ export const JadwalMingguWidget: React.FC<WidgetProps> = ({ user, openMenu }) =>
           return (
             <li key={h.tanggal} className={sorot}>
               {h.acara.map((a, i) => (
-                <div key={a.kunci} className={`${KOLOM} px-2 py-2.5 gap-y-0.5 items-start md:items-center ${i > 0 ? 'border-t border-slate-100' : ''}`}>
+                <div key={a.kunci} className={`${KOLOM} ${BARIS} gap-y-0.5 ${i > 0 ? 'border-t border-slate-100' : ''}`}>
                   <span className="row-span-6 md:row-span-1">{i === 0 ? label : ''}</span>
                   <span className={`${SEL} font-semibold tabular-nums text-slate-900`}>
                     {a.jam || '—'}
                     {a.selesai && <span className="md:hidden ml-2 text-[11.5px] font-bold text-green-700">✓ Selesai</span>}
                   </span>
                   <span className={`${SEL} font-semibold text-slate-900 truncate`} title={a.customer}>{a.customer}</span>
-                  <span className={`${SEL} text-[12px] text-slate-500 truncate`} title={a.kegiatan}>{a.kegiatan}</span>
+                  <span className={`${SEL} text-slate-500 truncate`} title={a.kegiatan}>{a.kegiatan}</span>
                   <span className={`${SEL} flex items-center gap-1.5 text-slate-700`} title={a.alamat || undefined}>
                     <Ikon nama="📍" ukuran={13} className="shrink-0 text-slate-400" />
                     <span className="truncate">{a.lokasi || 'Lokasi belum diisi'}</span>
