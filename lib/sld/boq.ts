@@ -2,7 +2,9 @@ import { isiIkon, viewBoxIkon } from './ikon';
 import { dokRuang, jumlahRuang, namaRuangKe } from './ruang';
 import { esc } from './teks';
 import type { DokSLD, IsiBoqItem, Perangkat } from './tipe';
-import { judulKartu, kelompokNo, kunciModel, kunciNama, namaKelompok } from './turunan';
+import { barisKoneksi, judulKartu, kelompokNo, kunciModel, kunciNama, namaKelompok } from './turunan';
+import { GAYA_KABEL } from './gaya';
+import { rekapKabel, teksMeter } from './panjang-kabel';
 
 export type IsiBoq = IsiBoqItem;
 export type KolomEditBoq = keyof IsiBoqItem;
@@ -18,7 +20,7 @@ export const KOLOM_BOQ = [
 
 export const GAYA_BOQ = {
   huruf: 'Arial', navy: '1F3864', seksi: 'D9E2F3', harga: 'FFF2CC', garis: 'BFBFBF', biru: '0000FF', hitam: '000000', putih: 'FFFFFF',
-  ukuran: 10, ukuranJudul: 14, tinggiJudul: 18, tinggiKepala: 30, tinggiBaris: 84, gambar: { w: 160, h: 100, x: 10, y: 5 },
+  ukuran: 10, ukuranJudul: 14, tinggiJudul: 18, tinggiKepala: 30, tinggiBaris: 84, tinggiKabel: 30, gambar: { w: 160, h: 100, x: 10, y: 5 },
 } as const;
 
 export const SEKSI_BOQ = 'A. PERANGKAT UTAMA (sesuai daftar)';
@@ -61,6 +63,22 @@ export function bagianBoq(d: DokSLD): BagianBoq[] {
   }));
 }
 
+export interface BarisBoqKabel { no: string; kategori: string; merek: string; model: string; spek: string; qty: number; satuan: string }
+export interface BagianBoqKabel { judul: string; baris: BarisBoqKabel[] }
+
+export function bagianKabelBoq(d: DokSLD): BagianBoqKabel | null {
+  const n = jumlahRuang(d);
+  const rekap = rekapKabel(Array.from({ length: n }, (_, i) => barisKoneksi(dokRuang(d, i))).flat()).filter(r => r.meter > 0);
+  if (!rekap.length) return null;
+  return {
+    judul: `${String.fromCharCode(65 + n)}. KABEL (total panjang dari Daftar Koneksi)`,
+    baris: rekap.map((r, i) => ({
+      no: String(i + 1), kategori: GAYA_KABEL[r.jenis].label, merek: SESUAI_PENGADAAN, model: r.kabel, satuan: 'm', qty: Math.ceil(r.meter),
+      spek: `Total ${teksMeter(r.meter)} dari ${r.koneksi - r.tanpaPanjang} koneksi${r.tanpaPanjang ? `; ${r.tanpaPanjang} koneksi belum diukur` : ''}`,
+    })),
+  };
+}
+
 export const judulBoq = (d: DokSLD) => ['BILL OF MATERIALS', [d.blok.proyek, d.blok.lokasi].filter(Boolean).join(' ').toUpperCase()].filter(Boolean).join(' - ');
 export const teksRoom = (d: DokSLD) => (jumlahRuang(d) > 1 ? Array.from({ length: jumlahRuang(d) }, (_, i) => namaRuangKe(d, i)).join(', ') : d.namaRuang?.trim() || d.blok.lingkup);
 export const infoBoq = (d: DokSLD): [string, string][] => [['Proyek', d.blok.ringkas || d.blok.proyek], ['Room', teksRoom(d)], ['Disusun oleh', d.blok.dibuat]];
@@ -77,7 +95,8 @@ export const CSS_BOQ = `.boq{font-family:${G.huruf},Helvetica,sans-serif;color:#
   + `.boq-tabel td.c{text-align:center}.boq-tabel td.b{font-weight:700}.boq-tabel td.qty{color:#${G.biru};text-align:center}`
   + `.boq-tabel td.harga{background:#${G.harga};color:#${G.biru}}.boq-tabel td.total{text-align:right}.boq-tabel td.gbr{padding:${G.gambar.y}px 0 0 ${G.gambar.x}px}`
   + `.boq-gbr{display:block;width:${G.gambar.w}px;height:${G.gambar.h}px;object-fit:contain}`
-  + '.boq-tabel thead{display:table-header-group}.boq-tabel tr{break-inside:avoid;page-break-inside:avoid}';
+  + '.boq-tabel thead{display:table-header-group}.boq-tabel tr{break-inside:avoid;page-break-inside:avoid}'
+  + `.boq-tabel tr.kabel td{height:${px(G.tinggiKabel)}px}`;
 
 export function htmlGambarBoq(p: Perangkat): string {
   const src = p.gambar ?? p.foto;
@@ -93,7 +112,11 @@ export function htmlBoq(d: DokSLD): string {
   const baris = (r: BarisBoq) => `<tr><td class="c">${esc(r.no)}</td><td class="gbr">${htmlGambarBoq(r.contoh)}</td><td>${esc(r.kategori)}</td><td>${esc(r.merek)}</td>`
     + `<td class="b">${esc(r.model)}</td><td>${esc(r.spek)}</td><td>${esc(r.fungsi)}</td><td class="qty">${r.qty}</td><td class="c">${esc(r.satuan)}</td>`
     + '<td class="harga"></td><td class="total">-</td></tr>';
-  const isi = bagianBoq(d).map(b => `<tr><td class="seksi" colspan="${KOLOM_BOQ.length}">${esc(b.judul)}</td></tr>${b.baris.map(baris).join('')}`).join('');
+  const kabel = bagianKabelBoq(d);
+  const barisKabel = (r: BarisBoqKabel) => `<tr class="kabel"><td class="c">${esc(r.no)}</td><td></td><td>${esc(r.kategori)}</td><td>${esc(r.merek)}</td>`
+    + `<td class="b">${esc(r.model)}</td><td>${esc(r.spek)}</td><td></td><td class="qty">${r.qty}</td><td class="c">${esc(r.satuan)}</td><td class="harga"></td><td class="total">-</td></tr>`;
+  const isi = bagianBoq(d).map(b => `<tr><td class="seksi" colspan="${KOLOM_BOQ.length}">${esc(b.judul)}</td></tr>${b.baris.map(baris).join('')}`).join('')
+    + (kabel ? `<tr><td class="seksi" colspan="${KOLOM_BOQ.length}">${esc(kabel.judul)}</td></tr>${kabel.baris.map(barisKabel).join('')}` : '');
   return `<div class="boq"><div class="boq-judul">${esc(judulBoq(d))}</div><table class="boq-info">${info}</table>`
     + `<table class="boq-tabel">${kolomBoqHtml()}${kepalaBoqHtml()}<tbody>${isi}</tbody></table></div>`;
 }

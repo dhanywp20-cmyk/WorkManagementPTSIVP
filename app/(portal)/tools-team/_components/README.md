@@ -89,6 +89,8 @@ lib/sld/
   teks-bebas.ts teks bebas di sheet 1 (baris, warna, tebal, putar)
   ruang.ts      proyek multi ruangan (tampilan per ruangan, tambah / hapus / ganti nama)
   boq.ts        sheet 3 BOQ: baris, gaya & HTML      excel.ts  buku Excel sheet 1 (gambar), sheet 2 (tabel), sheet 3 (BOQ)
+  panjang-kabel.ts  panjang kabel per tujuan (Ujung.panjang, meter): kolom Panjang di Daftar Koneksi, tabel REKAP KABEL (Sheet 2,
+                hanya bila ada panjang) & seksi "KABEL" di BOQ (qty = total meter dibulatkan ke atas) - uji/sld-panjang-kabel.ts
   dinding.ts    videowall & LED dari foto asli: susunan "4 x 3" / ukuran "6 x 2 m" / "8 x 4 kabinet" dibaca dari nama & keterangan,
                 konten otomatis per panel ber-bezel (videowall) atau satu gambar layar penuh tanpa garis (LED), perspektif seperti foto acuan
   dok.ts        buat / bersihkan dokumen, tanpaFoto / pasangFoto, hapusPerangkat (kabelnya ikut, cabang bus dirapikan), kabelYatim

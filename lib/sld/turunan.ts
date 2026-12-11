@@ -4,9 +4,10 @@ import { IKON_DINDING } from './dinding';
 import { FOTO_PRODUK } from './foto-produk';
 import { kodeKabel, tergambar } from './geometri';
 import { KATALOG } from './katalog';
+import { panjangKabelSah, rekapKabel, teksMeter } from './panjang-kabel';
 import type { DokSLD, JenisKabel, Kabel, Perangkat, Ujung } from './tipe';
 
-export interface BarisKoneksi { id: string; kode: string; dari: string; ke: string; media: string; fungsi: string; catatan: string }
+export interface BarisKoneksi { id: string; kode: string; dari: string; ke: string; media: string; fungsi: string; catatan: string; jenis: JenisKabel; meter: number; panjang: string }
 export interface BarisPerangkat { no: string; kategori: string; model: string; qty: string }
 export interface KartuGambar { no: string; judul: string; sub: string; contoh: Perangkat }
 
@@ -41,9 +42,12 @@ export function barisKoneksi(d: DokSLD): BarisKoneksi[] {
     return tujuan.map((u, i) => ({
       id: c.id, kode: tujuan.length > 1 ? `${k}.${i + 1}` : k, dari: namaUjung(c.dari, peta), ke: namaUjung(u, peta),
       media: c.media, fungsi: c.fungsi.trim() || fungsiOtomatis(c), catatan: c.catatan,
+      jenis: c.jenis, meter: panjangKabelSah(u.panjang) ?? 0, panjang: teksMeter(panjangKabelSah(u.panjang) ?? 0),
     }));
   });
 }
+
+export const rekapKoneksi = (d: DokSLD) => rekapKabel(barisKoneksi(d));
 
 const angkaNo = (no: string) => { const x = parseFloat(no); return Number.isFinite(x) ? x : Infinity; };
 
