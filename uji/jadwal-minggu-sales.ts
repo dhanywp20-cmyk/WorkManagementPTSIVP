@@ -38,7 +38,8 @@ const w = readFileSync('app/(portal)/dashboard/_components/widgets/Widgets.tsx',
 cek('kartu hanya untuk akun tanpa Analytics & punya menu Request Schedule', /id: 'jadwal-minggu',\s+permission: \(u\) => !canAccessAnalytics\(u\) && hasMenu\(u, 'reminder-schedule'\), priority: 0\.6, size: 'full'/.test(w));
 const kartu = readFileSync('app/(portal)/dashboard/_components/widgets/JadwalMingguWidget.tsx', 'utf8');
 cek('hemat egress: hanya minggu terpilih, kolom dipilih, dibatasi, di-cache', /\.gte\('due_date', mulai\)\.lte\('due_date', akhir\)/.test(kartu) && !/select\('\*'\)/.test(kartu) && /\.limit\(200\)/.test(kartu) && /ingat\(kunci/.test(kartu));
-cek('kolom Lokasi & Tim PTS tampil', />Lokasi</.test(kartu) && />Tim PTS</.test(kartu));
+const isi = readFileSync('app/(portal)/dashboard/_components/widgets/JadwalMingguIsi.tsx', 'utf8');
+cek('kolom Lokasi & Tim PTS tampil', />Lokasi</.test(isi) && />Tim PTS</.test(isi));
 const dasbor = readFileSync('app/(portal)/dashboard/_components/widgets/PermissionAwareDashboard.tsx', 'utf8');
 cek('tidak ada tab Ringkasan (satu menu Beranda)', !/Ringkasan/.test(dasbor));
 
@@ -46,7 +47,9 @@ console.log('\n5. Susunan Beranda rapat');
 const css = readFileSync('app/globals.css', 'utf8');
 cek('Agenda di kanan setinggi kartu utama; Piket/Learning/Quiz lebar penuh di bawah', /<div className="bb-utama bb-atas">[\s\S]*widgetUtama\.map[\s\S]*<aside className="bb-samping bb-naik">\{panel\}<\/aside>\}\s*<\/div>\s*\{widgetKisi\.length > 0/.test(dasbor));
 cek('Agenda setinggi kartu utama (tinggi 0 + min 100%)', /\.bb-utama\.bb-atas > \.bb-samping \{ height: 0; min-height: max\(100%, 210px\); \}/.test(css));
-cek('tabel jadwal satu baris per jadwal di laptop (Customer & Kegiatan kolom sendiri)', /<span>Customer<\/span><span>Kegiatan<\/span>/.test(kartu) && /md:col-span-6/.test(kartu));
+cek('laptop: tabel asli lebar tetap (table-fixed), Tim PTS mengisi sisa, Status di kanan', /<table className="bb-jm-tabel w-full table-fixed/.test(isi) && /w-\[22%\]`\}>Customer<\/th>/.test(isi) && /<th className=\{TH\}>Tim PTS<\/th>/.test(isi) && /text-right`\}>Status<\/th>/.test(isi));
+cek('laptop: semua baris sama tinggi, jarak kiri-kanan sama, hari dengan beberapa jadwal digabung (rowSpan)', /h-\[42px\]/.test(isi) && /rowSpan=\{n\}/.test(isi) && !/first:pl-5/.test(isi));
+cek('kartu sempit & HP: daftar bertumpuk (container query pada lebar kartu)', /<ul className="bb-jm-hp/.test(isi) && /bb-jm`/.test(kartu) && /@container jadwal-minggu \(min-width: 860px\)/.test(css));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

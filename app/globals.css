@@ -970,6 +970,13 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
 .bb-tumpuk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
 .bb-muat > .bb-wadah > .bb-tumpuk { margin-bottom: 0; }
 @media (min-width: 1024px) and (min-height: 600px) { .bb-muat .bb-tumpuk { gap: 14px; } }
+/* Jadwal minggu ini: tabel bila kartu cukup lebar (lebar kartu, bukan layar); kartu sempit & HP memakai daftar bertumpuk. */
+.bb-jm { container: jadwal-minggu / inline-size; }
+.bb-jm-tabel { display: none; }
+@container jadwal-minggu (min-width: 860px) {
+  .bb-jm-tabel { display: table; }
+  .bb-jm-hp { display: none; }
+}
 @container (min-width: 801px) {
   .bb-utama.bb-atas:has(> .bb-samping) { grid-template-columns: minmax(0, 1fr) 300px; }
   .bb-utama.bb-atas > .bb-samping { height: 0; min-height: max(100%, 210px); }
