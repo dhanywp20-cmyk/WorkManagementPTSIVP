@@ -3,7 +3,7 @@ import type { Tables } from '@/types/database';
 export interface SumberKPI {
   tickets: Pick<Tables<'tickets'>, 'id' | 'assign_name' | 'status' | 'date' | 'created_at'>[];
   actLogs: Pick<Tables<'activity_logs'>, 'id' | 'ticket_id' | 'handler_name' | 'created_at'>[];
-  reminders: Pick<Tables<'reminders'>, 'id' | 'assign_name' | 'status' | 'due_date' | 'created_at'>[];
+  reminders: Pick<Tables<'reminders'>, 'id' | 'assign_name' | 'status' | 'due_date' | 'created_at' | 'batch_id'>[];
   piketRows: Pick<Tables<'piket_schedules'>, 'pic' | 'pic_ivp_name' | 'pic_ump_name' | 'pic_mvi_name' | 'pic_ivp_id' | 'pic_ump_id' | 'pic_mvi_id' | 'day_date'>[];
   formReviews: Pick<Tables<'form_reviews'>, 'id' | 'assign_name' | 'grade_product_knowledge' | 'grade_training_customer' | 'grade_product_knowledge_bast' | 'created_at'>[];
   techNotes: Pick<Tables<'tech_notes'>, 'id' | 'author_id' | 'status' | 'reviewed_at'>[];

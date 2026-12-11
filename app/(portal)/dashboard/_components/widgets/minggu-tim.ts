@@ -44,9 +44,12 @@ export function useMingguTim(geser: number): MingguTim {
         ]);
         const jadwalPer: Record<string, string[]> = {};
         const aktif = new Set<string>();
+        const batchTercatat = new Set<string>();
         [...(rems ?? [])].sort((a, b) => a.due_date.localeCompare(b.due_date)).forEach((r) => {
           if (!r.assigned_to) return;
-          (jadwalPer[r.assigned_to] ??= []).push(r.project_name || 'Jadwal');
+          const kb = r.batch_id ? `${r.assigned_to}|${r.batch_id}` : '';
+          if (!kb || !batchTercatat.has(kb)) (jadwalPer[r.assigned_to] ??= []).push(r.project_name || 'Jadwal');
+          if (kb) batchTercatat.add(kb);
           aktif.add(`${r.assigned_to}|${r.due_date}`);
         });
         [...((logs ?? []) as Log[]), ...((isu ?? []) as Log[])].forEach((l) => {

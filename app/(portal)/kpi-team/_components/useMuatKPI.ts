@@ -5,6 +5,7 @@ import { CATEGORY_COLORS, PiketPic, STATUS_COLORS, computeCascadedPiketToday, ge
 import { lingkupSaya, namaKelompokPTS } from '@/lib/kelompok/inti';
 import { supabase } from '@/lib/supabase';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { satuPerJadwal, jumlahJadwal } from '@/lib/jadwal/sebatch';
 import type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
 import { KPIData, Scope } from './DashboardKPI-tipe';
 
@@ -49,7 +50,7 @@ export function useMuatKPI(k: MuatKPIKonteks) {
         await Promise.all([
           scopeNama(supabase.from('tickets').select('id,project_name,status,assign_name,sales_division,date,created_at,product')),
           supabase.from('activity_logs').select('id,ticket_id,new_status,created_at,handler_name').order('created_at',{ascending:false}).limit(500),
-          scopeNama(supabase.from('reminders').select('id,project_name,assign_name,assigned_to,status,category,due_date,due_time,product')),
+          scopeNama(supabase.from('reminders').select('id,project_name,assign_name,assigned_to,status,category,due_date,due_time,product,batch_id')),
           supabase.from('picket_holidays').select('date'),
           supabase.from('piket_schedules').select('id,day_date,pic_ivp_name,pic_ump_name,pic_mvi_name').gte('day_date', getMonday()).lte('day_date', todayStr()).order('day_date'),
           supabase.from('piket_tamu_detail').select('id,created_at').gte('created_at', today),
@@ -118,12 +119,13 @@ export function useMuatKPI(k: MuatKPIKonteks) {
       );
 
       const catMap: Record<string,number> = {};
-      reminders.forEach((r) =>{ catMap[r.category]=(catMap[r.category]||0)+1; });
+      const jadwalUnik = satuPerJadwal(reminders);
+      jadwalUnik.forEach((r) =>{ catMap[r.category]=(catMap[r.category]||0)+1; });
       const byCategory = Object.entries(catMap).map(([cat,count])=>({ cat,count,color:CATEGORY_COLORS[cat]??'#94a3b8' })).sort((a,b)=>b.count-a.count);
-      const dueSoon     = reminders.filter((r) =>r.status==='pending'&&r.due_date>=today&&r.due_date<=oneWeekStr).length;
-      const overdueCount= reminders.filter((r) =>r.status==='pending'&&r.due_date<today).length;
+      const dueSoon     = jumlahJadwal(reminders.filter((r) =>r.status==='pending'&&r.due_date>=today&&r.due_date<=oneWeekStr));
+      const overdueCount= jadwalUnik.filter((r) =>r.status==='pending'&&(r.tanggal_akhir??r.due_date)<today).length;
       const reminderProdMap: Record<string, Record<string,number>> = {};
-      reminders.forEach((r) =>{ 
+      jadwalUnik.forEach((r) =>{ 
         if(r.product) {
           if(!reminderProdMap[r.product]) reminderProdMap[r.product]={};
           reminderProdMap[r.product][r.category||'Lainnya']=(reminderProdMap[r.product][r.category||'Lainnya']||0)+1;
@@ -180,11 +182,11 @@ export function useMuatKPI(k: MuatKPIKonteks) {
         tiketTua,
         deret:{
           tiket:tickets.map((t) =>({ t:tglLokal(t.created_at), s:t.status as string, h:(t.assign_name as string) || undefined })),
-          jadwal:reminders.map((r) =>({ t:r.due_date as string, s:r.status as string, h:(r.assigned_to as string) || undefined })),
+          jadwal:reminders.map((r) =>({ t:r.due_date as string, s:r.status as string, h:(r.assigned_to as string) || undefined, b:(r.batch_id as string) || undefined })),
         },
         quizPerAnggota,
         tickets:{ total:tickets.length,open,solved,waitingApproval,byHandler,byStatus,byDivision,byProduct,resolvedToday,avgResolutionDays,monthlyTickets },
-        reminders:{ total:reminders.length,pending:reminders.filter((r) =>r.status==='pending').length,done:reminders.filter((r) =>r.status==='done').length,dueSoon,byCategory,byProduct:remindersByProduct,overdueCount },
+        reminders:{ total:jadwalUnik.length,pending:jadwalUnik.filter((r) =>r.status==='pending').length,done:jadwalUnik.filter((r) =>r.status==='done').length,dueSoon,byCategory,byProduct:remindersByProduct,overdueCount },
         piket:{ todayIVP:piketToday?.pic_ivp_name??null,todayUMP:piketToday?.pic_ump_name??null,todayMvi:piketToday?.pic_mvi_name??null,weekFilled,weekTotal:weekWorkDays,kegiatanToday:kegiatan.length },
         units:{ totalLogs:movements.length,keluarThisMonth:movements.filter((m)=>m.status_barang==='Keluar').length,masukThisMonth:movements.filter((m)=>m.status_barang==='Masuk').length },
         users:{ total:users.length,byRole:Object.entries(roleMap).map(([role,count])=>({role,count})) },

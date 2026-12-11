@@ -1,6 +1,6 @@
 export interface DeretKPI {
   tiket: { t: string; s: string; h?: string }[];
-  jadwal: { t: string; s: string; h?: string }[];
+  jadwal: { t: string; s: string; h?: string; b?: string }[];
 }
 
 export interface JadwalTim { id: string; proyek: string; kategori: string; pic: string; jam: string; selesai: boolean }

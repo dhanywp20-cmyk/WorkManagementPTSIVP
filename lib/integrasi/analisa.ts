@@ -1,5 +1,6 @@
 import { BARIS, adalahAtasan, gagal, hariIniWIB, type HasilAksi, type KonteksAksi } from '@/lib/integrasi/bantu';
 import { terlihatTeamPTS } from '@/lib/integrasi/menu-desain';
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
 type Baris = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === 'string' ? v : v === null || v === undefined ? '' : String(v));
@@ -83,15 +84,25 @@ export async function analisa(a: Record<string, unknown>, k: KonteksAksi): Promi
   }
 
   if (mau('jadwal')) {
-    const kolom = 'id, project_name, category, due_date, status, assign_name';
+    const kolom = 'id, batch_id, project_name, category, due_date, status, assign_name';
     const [periodeQ, telatQ] = await Promise.all([
       db.from('reminders').select(kolom).not('is_deleted', 'is', true).gte('due_date', per.dari).lte('due_date', per.sampai).limit(MAKS),
       db.from('reminders').select(kolom).not('is_deleted', 'is', true).lt('due_date', hari)
         .not('status', 'in', '("done","cancelled")').order('due_date').limit(MAKS),
     ]);
     if (periodeQ.error) return gagal(periodeQ.error.message);
-    const jp = cek('jadwal periode', periodeQ.data), tl = cek('jadwal terlambat', telatQ.data);
-    const jatuhTempo = jp.filter(j => str(j.due_date) <= hari && j.status !== 'cancelled');
+    type BarisJadwal = Baris & { id: string; batch_id: string | null; due_date: string };
+    const jp = satuPerJadwal(cek('jadwal periode', periodeQ.data) as BarisJadwal[]);
+    const tlSemua = satuPerJadwal(cek('jadwal terlambat', telatQ.data) as BarisJadwal[]);
+    const batchTelat = [...new Set(tlSemua.map(j => j.batch_id).filter((b): b is string => !!b))];
+    const masihBerjalan = new Set<string>();
+    if (batchTelat.length) {
+      const { data: lanjut } = await db.from('reminders').select('batch_id').in('batch_id', batchTelat)
+        .gte('due_date', hari).not('is_deleted', 'is', true).not('status', 'in', '("done","cancelled")');
+      for (const r of (lanjut ?? []) as { batch_id: string | null }[]) if (r.batch_id) masihBerjalan.add(r.batch_id);
+    }
+    const tl = tlSemua.filter(j => !j.batch_id || !masihBerjalan.has(j.batch_id));
+    const jatuhTempo = jp.filter(j => str(j.tanggal_akhir ?? j.due_date) <= hari && j.status !== 'cancelled');
     const selesai = jatuhTempo.filter(j => j.status === 'done').length;
     hasil.jadwal = {
       periode_total: jp.length, per_kategori: hitungPer(jp, 'category'), per_status: hitungPer(jp, 'status'),
@@ -99,7 +110,7 @@ export async function analisa(a: Record<string, unknown>, k: KonteksAksi): Promi
       persen_selesai: jatuhTempo.length ? Math.round((selesai / jatuhTempo.length) * 100) : null,
       terlambat_belum_selesai: tl.length, terlambat_per_handler: teratas(hitungPer(tl, 'assign_name')),
       terlambat_tertua: tl.slice(0, 5).map(j => ({ id: j.id, project: j.project_name, kategori: j.category, tanggal: j.due_date,
-        handler: j.assign_name || null, telat_hari: umurHari(str(j.due_date)) })),
+        handler: j.assign_name || null, telat_hari: umurHari(str(j.tanggal_akhir ?? j.due_date)), jumlah_hari: j.jumlah_hari })),
     };
     if (tl.length) temuan.unshift(`${tl.length} jadwal terlambat belum selesai, paling lama ${tl[0].project_name} (${tl[0].category}) tanggal ${tl[0].due_date}.`);
     if (jatuhTempo.length >= 5 && selesai / jatuhTempo.length < 0.8) {

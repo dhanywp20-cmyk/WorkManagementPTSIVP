@@ -103,9 +103,23 @@ export function hitungKinerja(o: {
     if (r.s === 'Overdue') v.telat += 1;
     tiketPer.set(k, v);
   }
-  const jadwalTelat = new Map<string, number>();
+  const akhirBatch = new Map<string, string>();
   for (const r of o.deret?.jadwal ?? []) {
-    if (!r.h || !r.t || r.t < o.mulai || r.t > o.akhir || r.s === 'cancelled' || r.s === 'done' || r.t >= o.hariIni) continue;
+    if (!r.h || !r.b || !r.t) continue;
+    const kb = `${kunci(r.h)}|${r.b}`;
+    if ((akhirBatch.get(kb) ?? '') < r.t) akhirBatch.set(kb, r.t);
+  }
+  const jadwalTelat = new Map<string, number>();
+  const sudahDihitung = new Set<string>();
+  for (const r of o.deret?.jadwal ?? []) {
+    if (!r.h || !r.t || r.s === 'cancelled' || r.s === 'done') continue;
+    const kb = r.b ? `${kunci(r.h)}|${r.b}` : '';
+    const t = (kb && akhirBatch.get(kb)) || r.t;
+    if (t < o.mulai || t > o.akhir || t >= o.hariIni) continue;
+    if (kb) {
+      if (sudahDihitung.has(kb)) continue;
+      sudahDihitung.add(kb);
+    }
     jadwalTelat.set(kunci(r.h), (jadwalTelat.get(kunci(r.h)) ?? 0) + 1);
   }
   const lapor = new Set(o.minggu.lapor);

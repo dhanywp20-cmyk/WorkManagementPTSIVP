@@ -34,7 +34,7 @@ export function rentangMinggu(geserMinggu = 0): { mulai: string; akhir: string }
 }
 
 export const ambilJadwalMinggu = (mulai: string, akhir: string, umur = UMUR_HARIAN) => ingat(`daily-tim:jadwal:${mulai}`, () => supabase.from('reminders')
-  .select('assigned_to, due_date, status, project_name').gte('due_date', mulai).lte('due_date', akhir).neq('status', 'cancelled'), umur);
+  .select('assigned_to, due_date, status, project_name, batch_id').gte('due_date', mulai).lte('due_date', akhir).neq('status', 'cancelled'), umur);
 
 const masuk = (peta: Map<string, Set<string>>, kunci: string | null | undefined, isi: string) => {
   if (!kunci) return;
@@ -77,9 +77,12 @@ export function useDaftarTim(): DaftarTim {
         const jadwalBy: Record<string, string[]> = {};
         const activeBy: Record<string, number> = {};
         const mingguBy: Record<string, number> = {};
+        const batchTerhitung = new Set<string>();
         (rems ?? []).forEach((r) => {
           if (!r.assigned_to) return;
-          mingguBy[r.assigned_to] = (mingguBy[r.assigned_to] ?? 0) + 1;
+          const kb = r.batch_id ? `${r.assigned_to}|${r.batch_id}` : '';
+          if (!kb || !batchTerhitung.has(kb)) mingguBy[r.assigned_to] = (mingguBy[r.assigned_to] ?? 0) + 1;
+          if (kb) batchTerhitung.add(kb);
           if (r.due_date !== today) return;
           (jadwalBy[r.assigned_to] ??= []).push(r.project_name || 'Jadwal');
           if (r.status !== 'done') activeBy[r.assigned_to] = (activeBy[r.assigned_to] ?? 0) + 1;

@@ -9,6 +9,7 @@ import { catatCron } from '@/lib/cron-catat';
 import { itemTahapTertahan, type BarisTahap } from '@/lib/eskalasi-tahap';
 import { KUNCI_BRIEFING, rapikanBriefing } from '@/lib/briefing-pagi';
 import { kirimAlertKesehatan } from '@/lib/kesehatan/server';
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
 export const dynamic = 'force-dynamic';
 
@@ -106,19 +107,27 @@ async function jalankan() {
 
   const { data: reminders } = await supabase
     .from('reminders')
-    .select('project_name, address, assign_name, due_date, status, category')
+    .select('id, batch_id, project_name, address, assign_name, due_date, status, category')
     .lte('due_date', batas)
     .not('status', 'in', '("done","cancelled")');
 
-  for (const r of (reminders ?? []) as {
-    project_name: string | null; address: string | null;
+  const barisJadwal = (reminders ?? []) as {
+    id: string; batch_id: string | null; project_name: string | null; address: string | null;
     assign_name: string | null; due_date: string; category: string | null;
-  }[]) {
-    catat(r.assign_name, {
-      label: `🗓️ ${r.project_name ?? '-'}${r.address ? ` · ${r.address}` : ''} (${r.category ?? '-'})`,
-      tanggal: r.due_date,
-      terlambat: r.due_date < hariIni,
-    });
+  }[];
+  const jadwalPerOrang = new Map<string, typeof barisJadwal>();
+  for (const r of barisJadwal) {
+    const k = r.assign_name ?? '';
+    jadwalPerOrang.set(k, [...(jadwalPerOrang.get(k) ?? []), r]);
+  }
+  for (const daftar of jadwalPerOrang.values()) {
+    for (const r of satuPerJadwal(daftar)) {
+      catat(r.assign_name, {
+        label: `🗓️ ${r.project_name ?? '-'}${r.address ? ` · ${r.address}` : ''} (${r.category ?? '-'})${r.jumlah_hari > 1 ? ` · ${r.jumlah_hari} hari` : ''}`,
+        tanggal: r.due_date,
+        terlambat: (r.tanggal_akhir ?? r.due_date) < hariIni,
+      });
+    }
   }
 
   const batasApproval = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
@@ -199,14 +208,14 @@ async function jalankan() {
   const TAHAP = '("internal_review","admin_review","supervisor_assign")';
   const kolomTahap = 'project_name, routing_status, status, internal_sales_id, internal_sales_id_2, assigned_supervisor_id, created_at';
   const [{ data: rTahap }, { data: pTahap }, { data: tTahap }] = await Promise.all([
-    supabase.from('reminders').select(`${kolomTahap}, updated_at`).filter('routing_status', 'in', TAHAP).not('is_deleted', 'is', true),
+    supabase.from('reminders').select(`${kolomTahap}, updated_at, id, batch_id`).filter('routing_status', 'in', TAHAP).not('is_deleted', 'is', true),
     supabase.from('project_requests').select(kolomTahap).filter('routing_status', 'in', TAHAP),
     supabase.from('tickets').select(`${kolomTahap}, updated_at`).filter('routing_status', 'in', '("internal_review","supervisor_assign")').not('is_deleted', 'is', true),
   ]);
   type RT = Omit<BarisTahap, 'sumber' | 'sejak'> & { created_at: string; updated_at?: string | null };
   const kebaris = (sumber: BarisTahap['sumber']) => (r: RT): BarisTahap => ({ ...r, sumber, sejak: r.updated_at ?? r.created_at });
   const tertahan = itemTahapTertahan([
-    ...((rTahap ?? []) as RT[]).map(kebaris('Jadwal')),
+    ...satuPerJadwal((rTahap ?? []) as (RT & { id: string; batch_id: string | null })[]).map(kebaris('Jadwal')),
     ...((pTahap ?? []) as RT[]).map(kebaris('Design')),
     ...((tTahap ?? []) as RT[]).map(kebaris('Ticket')),
   ], Date.now());
@@ -234,7 +243,7 @@ async function jalankan() {
     const [{ data: tDibuat }, { data: tSelesai }, { data: rLewat }, { data: drMinggu }] = await Promise.all([
       supabase.from('tickets').select('id').gte('created_at', sejak).not('is_deleted', 'is', true),
       supabase.from('tickets').select('id').eq('status', 'Solved').gte('updated_at', sejak),
-      supabase.from('reminders').select('id').lt('due_date', hariIni).not('status', 'in', '("done","cancelled")').not('is_deleted', 'is', true),
+      supabase.from('reminders').select('id, batch_id, due_date').not('status', 'in', '("done","cancelled")').not('is_deleted', 'is', true),
       supabase.from('daily_reports').select('user_id, report_date').gte('report_date', sejak).lt('report_date', hariIni),
     ]);
     const hariKerja: string[] = [];
@@ -252,7 +261,7 @@ async function jalankan() {
     const insight =
       `*Insight mingguan (7 hari terakhir)*\n` +
       `• Tiket baru: ${(tDibuat ?? []).length} · Solved: ${(tSelesai ?? []).length}\n` +
-      `• Jadwal lewat tenggat & belum selesai: ${(rLewat ?? []).length}\n` +
+      `• Jadwal lewat tenggat & belum selesai: ${satuPerJadwal((rLewat ?? []) as { id: string; batch_id: string | null; due_date: string }[]).filter(r => (r.tanggal_akhir ?? r.due_date) < hariIni).length}\n` +
       (saklar.pengingatDailyReport
         ? `• Pengisian Daily Report: ${target ? Math.round((terisi / target) * 100) : 0}% (${terisi}/${target})` +
           (palingKurang.length ? `\n• Paling banyak belum isi: ${palingKurang.map(p => `${p.nama} (${p.kurang} hari)`).join(', ')}` : '')

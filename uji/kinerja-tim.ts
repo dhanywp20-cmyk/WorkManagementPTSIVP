@@ -64,6 +64,16 @@ cek('minggu lain tanpa jadwal: "Tanpa jadwal"', ambil(tanpa, 'u1').tugas.teks ==
 cek('skor quiz per orang & rata-rata tim', a.quiz?.rata === 92 && b.quiz === null && r.total.quizRata === 81);
 cek('inisial dua huruf', inisial('Andi Saputra') === 'AS' && inisial('Budi') === 'BU' && inisial(' ') === '?');
 
+console.log('\nJadwal multi-hari (1 batch) = 1 jadwal');
+const anggotaB: AnggotaRingkas[] = [{ id: 'u9', username: 'dodi', name: 'Dodi', jadwal: [], tiket: [] }];
+const berjalan = hitungKinerja({ ...dasar, anggota: anggotaB, mingguIni: true, deret: { tiket: [], jadwal: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12'].map(t => ({ t, s: 'pending', h: 'dodi', b: 'B1' })) } });
+cek('5 hari masih berjalan (hari terakhir belum lewat) = tidak terlambat', ambil(berjalan, 'u9').terlambatJadwal === 0);
+const lewat = hitungKinerja({ ...dasar, anggota: anggotaB, mingguIni: true, deret: { tiket: [], jadwal: ['2026-12-07', '2026-12-08', '2026-12-09'].map(t => ({ t, s: 'pending', h: 'dodi', b: 'B2' })) } });
+cek('3 hari sudah lewat & belum selesai = 1 terlambat (bukan 3)', ambil(lewat, 'u9').terlambatJadwal === 1);
+const mingguTim = readFileSync('app/(portal)/dashboard/_components/widgets/minggu-tim.ts', 'utf8');
+const daftarTim = readFileSync('app/(portal)/dashboard/_components/widgets/daftar-tim.ts', 'utf8');
+cek('jadwal minggu & nama proyek 1 kali per batch', /batchTercatat/.test(mingguTim) && /batchTerhitung/.test(daftarTim) && /project_name, batch_id'\)/.test(daftarTim));
+
 console.log('\nSupervisor PTS hanya melihat anggotanya');
 const sup = hitungKinerja({ ...dasar, mingguIni: true, quiz: undefined, saring: ['citra dewi'] });
 cek('hanya anggota dalam daftar', sup.baris.length === 1 && sup.baris[0].id === 'u3' && sup.total.quizRata === null);

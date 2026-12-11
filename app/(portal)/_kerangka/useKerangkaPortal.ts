@@ -15,6 +15,7 @@ import { catatPemakaian } from '@/lib/pemakaian';
 import { pasangMiring3D } from '@/lib/miring3d';
 import { useLisensi } from '@/components/shared/Lisensi';
 import { menuBoleh } from '@/lib/lisensi/inti';
+import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 
 export function useKerangkaPortal() {
   const router = useRouter();
@@ -316,14 +317,10 @@ export function useKerangkaPortal() {
         supabase.from('users')
           .select('id', { count: 'exact', head: true })
           .eq('team_type', 'Pending Approval'),
-        supabase.from('reminders')
-          .select('id', { count: 'exact', head: true })
-          .eq('assigned_to', '')
-          .eq('status', 'pending')
-          .ilike('notes', '%[REQUEST SALES]%'),
-      ]).then(([userRes, reminderRes]) => {
+        hitungRequestSalesTertunda(),
+      ]).then(([userRes, jumlahRequest]) => {
         setPendingUsers((userRes).count ?? 0);
-        setPendingRequests((reminderRes).count ?? 0);
+        setPendingRequests(jumlahRequest ?? 0);
       });
     };
 
