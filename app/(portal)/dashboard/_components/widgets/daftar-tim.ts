@@ -16,22 +16,25 @@ export interface Anggota {
 export interface DaftarTim {
   loading: boolean;
   rows: Anggota[];
-  atasan: Record<string, { nama: string; jabatan: string }>;
   minggu: { mulai: string; akhir: string };
   tanggal: string;
 }
 
-const UMUR_HARIAN = 60_000;
+export const UMUR_HARIAN = 60_000;
 const URUTAN: Record<StatusLapor, number> = { kosong: 0, otomatis: 1, manual: 2 };
 
 const JAM_GANTI_HARI = 6;
 const GESER_KERJA = (7 - JAM_GANTI_HARI) * 3600_000;
-const tanggalWIB = (geser = 0) => new Date(Date.now() + GESER_KERJA + geser * 86_400_000).toISOString().slice(0, 10);
+export const tanggalWIB = (geser = 0) => new Date(Date.now() + GESER_KERJA + geser * 86_400_000).toISOString().slice(0, 10);
 
-export function rentangMinggu(): { mulai: string; akhir: string } {
+export function rentangMinggu(geserMinggu = 0): { mulai: string; akhir: string } {
   const keSenin = (new Date(Date.now() + GESER_KERJA).getUTCDay() + 6) % 7;
-  return { mulai: tanggalWIB(-keSenin), akhir: tanggalWIB(6 - keSenin) };
+  const awal = geserMinggu * 7 - keSenin;
+  return { mulai: tanggalWIB(awal), akhir: tanggalWIB(awal + 6) };
 }
+
+export const ambilJadwalMinggu = (mulai: string, akhir: string, umur = UMUR_HARIAN) => ingat(`daily-tim:jadwal:${mulai}`, () => supabase.from('reminders')
+  .select('assigned_to, due_date, status, project_name, batch_id').gte('due_date', mulai).lte('due_date', akhir).neq('status', 'cancelled'), umur);
 
 const masuk = (peta: Map<string, Set<string>>, kunci: string | null | undefined, isi: string) => {
   if (!kunci) return;
@@ -42,7 +45,7 @@ const masuk = (peta: Map<string, Set<string>>, kunci: string | null | undefined,
 type Log = { ticket_id: string | null; handler_username: string | null };
 
 export function useDaftarTim(): DaftarTim {
-  const [hasil, setHasil] = useState<DaftarTim>({ loading: true, rows: [], atasan: {}, minggu: rentangMinggu(), tanggal: tanggalWIB() });
+  const [hasil, setHasil] = useState<DaftarTim>({ loading: true, rows: [], minggu: rentangMinggu(), tanggal: tanggalWIB() });
 
   useEffect(() => {
     let alive = true;
@@ -56,17 +59,16 @@ export function useDaftarTim(): DaftarTim {
           ingat('users:team-pts-aktif', () => supabase.from('users').select('id, username, full_name, team_type, jabatan, atasan_id, tanggal_nonaktif').eq('role', 'team')
             .in('team_type', [...ASSIGNABLE_PTS_TEAMS])),
           ingat(`daily-tim:lapor:${today}`, () => supabase.from('daily_reports').select('user_id').eq('report_date', today), UMUR_HARIAN),
-          ingat(`daily-tim:jadwal:${minggu.mulai}`, () => supabase.from('reminders').select('assigned_to, due_date, status, project_name')
-            .gte('due_date', minggu.mulai).lte('due_date', minggu.akhir).neq('status', 'cancelled'), UMUR_HARIAN),
+          ambilJadwalMinggu(minggu.mulai, minggu.akhir),
           ingat(`daily-tim:tiket:${today}`, () => supabase.from('activity_logs').select('ticket_id, handler_username').gte('created_at', awal).lte('created_at', ujung), UMUR_HARIAN),
           ingat(`daily-tim:isu:${today}`, () => supabase.from('ticket_issue_logs').select('ticket_id, handler_username').gte('created_at', awal).lte('created_at', ujung), UMUR_HARIAN),
         ]);
 
         const semuaLog = [...((logs ?? []) as Log[]), ...((isu ?? []) as Log[])].filter(l => l.ticket_id);
-        const idTiket = Array.from(new Set(semuaLog.map(l => l.ticket_id as string)));
+        const idTiket = Array.from(new Set(semuaLog.map(l => l.ticket_id as string))).sort();
         const namaTiket: Record<string, string> = {};
         if (idTiket.length) {
-          const { data: tk } = await supabase.from('tickets').select('id, project_name').in('id', idTiket);
+          const { data: tk } = await ingat(`daily-tim:nama:${idTiket.join(',')}`, () => supabase.from('tickets').select('id, project_name').in('id', idTiket), UMUR_HARIAN);
           (tk ?? []).forEach((t) => { namaTiket[t.id] = t.project_name ?? 'Tiket'; });
         }
         const tiketBy = new Map<string, Set<string>>();
@@ -75,9 +77,12 @@ export function useDaftarTim(): DaftarTim {
         const jadwalBy: Record<string, string[]> = {};
         const activeBy: Record<string, number> = {};
         const mingguBy: Record<string, number> = {};
+        const batchTerhitung = new Set<string>();
         (rems ?? []).forEach((r) => {
           if (!r.assigned_to) return;
-          mingguBy[r.assigned_to] = (mingguBy[r.assigned_to] ?? 0) + 1;
+          const kb = r.batch_id ? `${r.assigned_to}|${r.batch_id}` : '';
+          if (!kb || !batchTerhitung.has(kb)) mingguBy[r.assigned_to] = (mingguBy[r.assigned_to] ?? 0) + 1;
+          if (kb) batchTerhitung.add(kb);
           if (r.due_date !== today) return;
           (jadwalBy[r.assigned_to] ??= []).push(r.project_name || 'Jadwal');
           if (r.status !== 'done') activeBy[r.assigned_to] = (activeBy[r.assigned_to] ?? 0) + 1;
@@ -100,13 +105,7 @@ export function useDaftarTim(): DaftarTim {
           })
           .sort((a: Anggota, b: Anggota) => URUTAN[a.status] - URUTAN[b.status] || b.active - a.active);
 
-        const idAtasan = Array.from(new Set(rows.map(m => m.atasanId).filter(Boolean))) as string[];
-        const atasan: DaftarTim['atasan'] = {};
-        if (idAtasan.length) {
-          const { data: bos } = await ingat(`users:atasan:${[...idAtasan].sort().join(',')}`, () => supabase.from('users').select('id, full_name, jabatan').in('id', idAtasan));
-          (bos ?? []).forEach((b) => { atasan[b.id] = { nama: b.full_name ?? '—', jabatan: b.jabatan ?? '' }; });
-        }
-        if (alive) setHasil({ loading: false, rows, atasan, minggu, tanggal: today });
+        if (alive) setHasil({ loading: false, rows, minggu, tanggal: today });
       } catch {
         if (alive) setHasil(h => ({ ...h, loading: false }));
       }

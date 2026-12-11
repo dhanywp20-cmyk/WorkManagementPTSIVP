@@ -50,7 +50,7 @@ export function useMuatKPI(k: MuatKPIKonteks) {
         await Promise.all([
           scopeNama(supabase.from('tickets').select('id,project_name,status,assign_name,sales_division,date,created_at,product')),
           supabase.from('activity_logs').select('id,ticket_id,new_status,created_at,handler_name').order('created_at',{ascending:false}).limit(500),
-          scopeNama(supabase.from('reminders').select('id,project_name,assign_name,status,category,due_date,due_time,product,batch_id')),
+          scopeNama(supabase.from('reminders').select('id,project_name,assign_name,assigned_to,status,category,due_date,due_time,product,batch_id')),
           supabase.from('picket_holidays').select('date'),
           supabase.from('piket_schedules').select('id,day_date,pic_ivp_name,pic_ump_name,pic_mvi_name').gte('day_date', getMonday()).lte('day_date', todayStr()).order('day_date'),
           supabase.from('piket_tamu_detail').select('id,created_at').gte('created_at', today),
@@ -147,6 +147,9 @@ export function useMuatKPI(k: MuatKPIKonteks) {
       const lcParticipants = new Set(lcAttempts.map((a) => a.user_id as string).filter(Boolean)).size;
       const lcScores = lcAttempts.filter((a) => a.score != null).map((a) => a.score as number);
       const lcAvgScore = lcScores.length ? Math.round(lcScores.reduce((a:number,b:number)=>a+b,0)/lcScores.length) : 0;
+      const skorPer: Record<string, number[]> = {};
+      lcAttempts.forEach((a) => { if (a.user_id && a.score != null) (skorPer[a.user_id as string] ??= []).push(a.score as number); });
+      const quizPerAnggota = Object.fromEntries(Object.entries(skorPer).map(([id, s]) => [id, { rata: Math.round(s.reduce((x, y) => x + y, 0) / s.length), n: s.length }]));
 
       const tglLokal = (iso: string) => {
         const d = new Date(iso);
@@ -178,9 +181,10 @@ export function useMuatKPI(k: MuatKPIKonteks) {
         bebanHari,
         tiketTua,
         deret:{
-          tiket:tickets.map((t) =>({ t:tglLokal(t.created_at), s:t.status as string })),
-          jadwal:reminders.map((r) =>({ t:r.due_date as string, s:r.status as string })),
+          tiket:tickets.map((t) =>({ t:tglLokal(t.created_at), s:t.status as string, h:(t.assign_name as string) || undefined })),
+          jadwal:reminders.map((r) =>({ t:r.due_date as string, s:r.status as string, h:(r.assigned_to as string) || undefined, b:(r.batch_id as string) || undefined })),
         },
+        quizPerAnggota,
         tickets:{ total:tickets.length,open,solved,waitingApproval,byHandler,byStatus,byDivision,byProduct,resolvedToday,avgResolutionDays,monthlyTickets },
         reminders:{ total:jadwalUnik.length,pending:jadwalUnik.filter((r) =>r.status==='pending').length,done:jadwalUnik.filter((r) =>r.status==='done').length,dueSoon,byCategory,byProduct:remindersByProduct,overdueCount },
         piket:{ todayIVP:piketToday?.pic_ivp_name??null,todayUMP:piketToday?.pic_ump_name??null,todayMvi:piketToday?.pic_mvi_name??null,weekFilled,weekTotal:weekWorkDays,kegiatanToday:kegiatan.length },
