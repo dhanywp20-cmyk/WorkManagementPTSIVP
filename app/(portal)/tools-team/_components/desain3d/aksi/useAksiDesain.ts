@@ -1,7 +1,7 @@
 'use client';
 import { type Benda, bendaBaru, rapikanMuat, BISA_PASANG, type Bukaan, BUKAAN_AWAL, CELAH_PASANG, daftarRuang, idBaru, type ItemKatalog, KATEGORI_RUANG, type KategoriRuang, type Kotak, layarTerdekat, MAKS_RUANG, panjangDinding, pasangDari, proyektorKeLayar, pusatkanIsi, type Ruang, ruangDari, type RuangSambung, salinIsi, salinKeRuang, sambungan, sambunganKe, sesuaikanUkuranRuang, setRuangKelas, type SisiDinding, sisiLuar, type SumbuPusat, tempatTeksBebas, templateRuang, tinggiAlasDi } from '../inti';
 import type { KeadaanDesain } from '../useKeadaanDesain';
-import { R2_AWAL, RUANG_AWAL } from '../useKeadaanDesain';
+import { ambilKunci, R2_AWAL, RUANG_AWAL } from '../useKeadaanDesain';
 import type { Sisi } from '../mesin/tipe';
 import { daftarkanTekstur } from '../simpan/teksturRuang';
 import { muatGambarLayar } from '../simpan/aset';
@@ -34,6 +34,28 @@ export function useAksiDesain(K: KeadaanDesain) {
     setPesan(kustom ? `Template ${kat?.judul} (default dari Admin) dipasang - atur sesuai kebutuhan.` : id === 'mapping-objek'
       ? 'Template Mapping objek dipasang. Tambah → Objek dari luar: impor berkas 3D (SketchUp .dae/.obj/.stl, .glb, .fbx) atau buat dari gambar, letakkan di atas alas - sinar proyektor langsung jatuh di permukaannya.'
       : `Template ${kat?.judul} dipasang - atur sesuai kebutuhan.`);
+  };
+  const desainBaru = () => {
+    if (!K.adaPerubahan) { desainBaruYa(); return; }
+    setKonfirmasi({
+      message: 'Mulai desain baru?', confirmLabel: 'Mulai baru', danger: true,
+      description: 'Perubahan yang belum disimpan akan hilang. Kanvas diganti ruang kosong 8 × 6 × 3 m.',
+      onConfirm: desainBaruYa,
+    });
+  };
+  const desainBaruYa = () => {
+    const nama = 'Desain baru', r: Ruang = { ...RUANG_AWAL }, kosong: Benda[] = [];
+    ruangRef.current = r;
+    setRuang(r); setBenda(kosong); setNamaDesain(nama);
+    setAsal({ jenis: 'baru' }); setDasar(ambilKunci(r, kosong, nama));
+    K.riwayat.mulaiBaru({ ruang: r, benda: kosong });
+    setDesainAktif(null); setLihatVersi(null); setPilih(null); setFokusRuang('semua'); setTargetRuang('0'); setModal(null);
+    pasSetelahTemplate.current = true;
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.has('desain')) { u.searchParams.delete('desain'); u.searchParams.delete('versi'); window.history.replaceState(window.history.state, '', u); }
+    } catch {  }
+    setPesan('Desain baru dibuat: ruang kosong 8 × 6 × 3 m. Atur ukuran di Ruangan, lalu Tambah benda.');
   };
   const tambahSetKelas = () => {
     const k = kotakRuang[Number(targetRuang)] ?? kotakRuang[0];
@@ -188,5 +210,5 @@ export function useAksiDesain(K: KeadaanDesain) {
     setPesan(`Isi ruang dipusatkan (${sumbu === 'x' ? 'kiri-kanan' : sumbu === 'z' ? 'depan-belakang' : 'kiri-kanan & depan-belakang'}). Undo bila perlu.`);
   };
 
-  return { duplikat, hapusRuangTerakhir, pasangKategori, pasangKategoriYa, pasangSambungan, pusatkan, salinGambar, salinIsiRuang, salinKeRuangLain, tambah, tambahBukaan, tambahRuang, tambahSetKelas, tempel, ubahBukaan, ubahSambungan, ubahUkuran, unggahGambar };
+  return { desainBaru, duplikat, hapusRuangTerakhir, pasangKategori, pasangKategoriYa, pasangSambungan, pusatkan, salinGambar, salinIsiRuang, salinKeRuangLain, tambah, tambahBukaan, tambahRuang, tambahSetKelas, tempel, ubahBukaan, ubahSambungan, ubahUkuran, unggahGambar };
 }

@@ -1,6 +1,6 @@
 'use client';
 import {
-  Box, BoxSelect, Eraser, FolderOpen, HardDriveDownload, HardDriveUpload, House, Keyboard, LayoutTemplate, ListTree, Expand, Minimize, MousePointer2, Plus, Redo2,
+  Box, BoxSelect, Eraser, FilePlus2, FolderOpen, HardDriveDownload, HardDriveUpload, House, Keyboard, LayoutTemplate, ListTree, Expand, Minimize, MousePointer2, Plus, Redo2,
   PenTool, Ruler, Save, SaveAll, Type, Undo2, X,
 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
@@ -61,14 +61,15 @@ export function BilahAlat({ a }: { a: AlatDesain }) {
     <section ref={akar} aria-label="Toolbar Desain 3D" className="relative z-40 bg-white border-b border-slate-200 divide-y divide-slate-100">
       <div className="flex flex-wrap items-center gap-0.5 px-1.5 py-1">
         <Menu label="Menu file" teks="File" lebar="w-64">
+          {!hanyaLihat && <ItemMenu ikon={FilePlus2} label="Baru (ruang kosong)" judul="Mulai desain baru: ruang kosong 8 × 6 × 3 m" onClick={a.aksi.desainBaru} />}
+          <ItemMenu ikon={LayoutTemplate} label={hanyaLihat ? 'Template kategori ruangan' : 'Baru dari template kategori...'} onClick={() => { if (sisi !== 'kategori') bukaSisi('kategori'); }} />
+          <GarisMenu />
           <ItemMenu ikon={FolderOpen} label="Buka desain..." onClick={() => setModal('buka')} />
           <ItemMenu ikon={HardDriveUpload} label="Buka dari laptop (.glb)" onClick={() => inputLaptop.current?.click()} />
           <GarisMenu />
           {!hanyaLihat && <ItemMenu ikon={Save} label="Simpan" pintas="Ctrl+S" onClick={() => void a.simpan.simpanCepat()} />}
           {!hanyaLihat && <ItemMenu ikon={SaveAll} label="Simpan sebagai / ganti..." pintas="Ctrl+Shift+S" onClick={() => setModal('simpan')} />}
           <ItemMenu ikon={HardDriveDownload} label="Simpan ke laptop (.glb)" onClick={() => void a.simpan.unduhGLB()} />
-          <GarisMenu />
-          <ItemMenu ikon={LayoutTemplate} label="Template kategori ruangan" onClick={() => bukaSisi('kategori')} />
         </Menu>
         {!hanyaLihat && (
           <button type="button" onClick={() => void a.simpan.simpanCepat()} disabled={a.K.sibukSimpan}
