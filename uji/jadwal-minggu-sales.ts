@@ -42,5 +42,11 @@ cek('kolom Lokasi & Tim PTS tampil', />Lokasi</.test(kartu) && />Tim PTS</.test(
 const dasbor = readFileSync('app/(portal)/dashboard/_components/widgets/PermissionAwareDashboard.tsx', 'utf8');
 cek('tidak ada tab Ringkasan (satu menu Beranda)', !/Ringkasan/.test(dasbor));
 
+console.log('\n5. Susunan Beranda rapat');
+const css = readFileSync('app/globals.css', 'utf8');
+cek('Agenda di samping kartu teratas, bukan kolom kanan memanjang', /<div className="bb-utama bb-atas">[\s\S]*<atas\.Component[\s\S]*<aside className="bb-samping bb-naik">\{panel\}<\/aside>\}\s*<\/div>\s*\{sisaUtama\.map/.test(dasbor));
+cek('Agenda setinggi kartu teratas (tinggi 0 + min 100%)', /\.bb-utama\.bb-atas > \.bb-samping \{ height: 0; min-height: max\(100%, 210px\); \}/.test(css));
+cek('tabel jadwal satu baris per jadwal di laptop (Customer & Kegiatan kolom sendiri)', /<span>Customer<\/span><span>Kegiatan<\/span>/.test(kartu) && /md:col-span-6/.test(kartu));
+
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

@@ -964,6 +964,17 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
   .bb-samping { order: -1; height: auto; min-height: 0; }
   .bb-utama:has(> .bb-kiri) > .bb-samping { min-height: 0; }
 }
+
+/* Beranda tanpa Analytics (guest/sales): Agenda di samping kartu teratas saja, setinggi kartu itu; kartu lain
+   memakai lebar penuh sehingga tidak ada kolom kanan kosong yang memanjang. */
+.bb-tumpuk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.bb-muat > .bb-wadah > .bb-tumpuk { margin-bottom: 0; }
+@media (min-width: 1024px) and (min-height: 600px) { .bb-muat .bb-tumpuk { gap: 14px; } }
+@container (min-width: 801px) {
+  .bb-utama.bb-atas:has(> .bb-samping) { grid-template-columns: minmax(0, 1fr) 300px; }
+  .bb-utama.bb-atas > .bb-samping { height: 0; min-height: max(100%, 210px); }
+  .bb-utama.bb-atas > .bb-samping:only-child { grid-column: 1 / -1; }
+}
 @container (max-width: 560px) {
   .bb-baris-judul { padding: 10px; }
   .bb-periode { width: 100%; }
