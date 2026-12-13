@@ -44,6 +44,11 @@ export async function GET(req: NextRequest) {
   const { db, u, aturan } = a;
   const verifikator = bolehVerifikasi(u, aturan);
   const peran = { verifikator, langsung: bolehLangsungUnduh(u, aturan), lolosSemua: aturan.lolosSemua };
+  if (req.nextUrl.searchParams.get('hitung') === '1') {
+    if (!verifikator) return NextResponse.json({ ok: true, menunggu: null });
+    const { count } = await db.from(TABEL).select('id', { count: 'exact', head: true }).eq('status', 'menunggu');
+    return NextResponse.json({ ok: true, menunggu: count ?? 0 });
+  }
   const id = req.nextUrl.searchParams.get('id');
   if (id) {
     if (!POLA_ID.test(id)) return gagal('ID tidak sah.');
