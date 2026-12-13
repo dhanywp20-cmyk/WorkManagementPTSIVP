@@ -127,7 +127,7 @@ export const SalesAnalyticsWidget: React.FC<WidgetProps> = ({ user, openMenu, op
             )}
           </div>
           {adaQuickAction && (
-            <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-100">
+            <div className="hidden md:flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-100">
               {showSchedule && (
                 <QuickActionChip label="Request Schedule" icon="🗓️" warna="#0891b2"
                   onClick={() => openUrl('/reminder-schedule?buat=1', 'Request Schedule')} />
