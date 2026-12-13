@@ -987,6 +987,17 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
 .bb-muat > .bb-wadah > .bb-tumpuk { margin-bottom: 0; }
 @media (min-width: 1024px) and (min-height: 600px) { .bb-muat .bb-tumpuk { gap: 14px; } }
 /* Jadwal minggu ini: kalender per hari bila kartu cukup lebar (lebar kartu, bukan layar); kartu sempit & HP memakai daftar bertumpuk. */
+.bb-stat { background: var(--gb-ffffff, #fff); border: 1px solid rgba(15, 23, 42, .10); box-shadow: 0 1px 2px rgba(15, 23, 42, .06); transition: border-color .15s ease, box-shadow .15s ease; }
+.bb-stat:hover { border-color: rgba(15, 23, 42, .22); box-shadow: 0 2px 8px rgba(15, 23, 42, .08); }
+.bb-stat[data-perhatian="kuning"] { border-color: rgba(217, 119, 6, .45); background-image: linear-gradient(180deg, rgba(245, 158, 11, .09), transparent 70%); }
+.bb-stat[data-perhatian="merah"] { border-color: rgba(220, 38, 38, .45); background-image: linear-gradient(180deg, rgba(239, 68, 68, .08), transparent 70%); }
+.bb-stat-pil { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; line-height: 16px; white-space: nowrap; }
+.bb-stat-pil i { width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
+.bb-stat-pil[data-nada="kuning"] { background: rgba(245, 158, 11, .16); color: #b45309; }
+.bb-stat-pil[data-nada="merah"] { background: rgba(239, 68, 68, .14); color: #b91c1c; }
+.bb-stat-pil[data-nada="hijau"] { background: rgba(16, 185, 129, .12); color: #047857; }
+.bb-stat-sorot > div:first-child { color: #b45309; }
+.bb-stat[data-perhatian="merah"] .bb-stat-sorot > div:first-child { color: #b91c1c; }
 .bb-jm { container: jadwal-minggu / inline-size; }
 .bb-jm-kalender { display: none; }
 @container jadwal-minggu (min-width: 860px) {
