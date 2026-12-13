@@ -14,5 +14,8 @@ cek('tidak ada yang terbuka = ✓ Beres (hijau)', /data-nada="hijau">✓ Beres/.
 cek('gaya: bingkai & warna lembut per tingkat, tanpa warna mentah inline di kotak', /\.bb-stat\[data-perhatian="kuning"\] \{[^}]*border-color/.test(css) && /\.bb-stat\[data-perhatian="merah"\]/.test(css) && !/style=\{\{ background: '#ffffff'/.test(w));
 cek('tanpa query tambahan (hemat egress)', (w.match(/supabase\.from\(/g) ?? []).length === 4);
 
+const chip = readFileSync('components/shared/ChipVersi.tsx', 'utf8');
+cek('chip versi hanya menampilkan versi, tanpa kode commit', /v\{VERSI\}/.test(chip) && !/KOMIT/.test(chip));
+
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);
