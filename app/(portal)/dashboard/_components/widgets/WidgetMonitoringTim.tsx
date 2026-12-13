@@ -49,10 +49,10 @@ export const TeamMonitoringWidget: React.FC<WidgetProps> = ({ openMenu }) => {
             ) : (
               <>
                 <p className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: WARNA_STATUS.kosong }}>Belum isi & tanpa aktivitas ({belum.length})</p>
-                <div className="grid">
+                <div className="grid bb-lapor-daftar">
                   {belum.map(m => (
                     <button key={m.id} type="button" onClick={() => openMenu('daily-report')}
-                      className="flex items-center gap-1.5 py-1 px-1.5 -mx-1.5 hover:bg-slate-50 rounded-md transition-colors text-left">
+                      className="flex items-center gap-1.5 min-w-0 py-1 px-1.5 -mx-1.5 hover:bg-slate-50 rounded-md transition-colors text-left">
                       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: WARNA_STATUS.kosong }} />
                       <span className="text-[13px] font-semibold text-slate-700 leading-snug truncate">{m.name}</span>
                     </button>

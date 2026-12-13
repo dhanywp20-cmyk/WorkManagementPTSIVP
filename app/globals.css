@@ -773,7 +773,11 @@
 /* Daily Report Tim (kiri) + Kinerja anggota tim (kanan): satu baris, tinggi sama. */
 .bb-lapor-tim { display: flex; flex-direction: column; min-width: 0; }
 .bb-lapor-tim > * { flex: 1 1 auto; min-height: 0; }
-.bb-lapor-tim .bb-isi-ubin { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.bb-lapor-tim .bb-isi-ubin { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.bb-lapor-tim .bb-isi-ubin::-webkit-scrollbar-thumb { background: transparent; }
+.bb-lapor-tim:hover .bb-isi-ubin { scrollbar-color: rgba(99, 102, 241, 0.3) transparent; }
+.bb-lapor-tim:hover .bb-isi-ubin::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); }
+.bb-lapor-daftar { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: 14px; }
 @container (min-width: 1061px) {
   .bb-baris:has(.bb-kinerja) .bb-lapor-tim { contain: size; }
 }

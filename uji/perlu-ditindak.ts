@@ -24,6 +24,7 @@ cek('menu yang kosong dirangkum satu teks', /menu lain tanpa antrean/.test(bar) 
 cek('klik item membuka menunya', /onClick=\{\(\) => a\.menu && openMenu\(a\.menu\)\}/.test(bar));
 cek('kartu Menunggu keputusan memakai daftar yang sama', /export function daftarAntrean\(s: SorotanModul\)/.test(bento) && /daftarAntrean\(s\)/.test(isi));
 cek('gaya corporate: titik kecil, angka tabular, garis tipis pemisah', /\.bb-tindak-item i \{[^}]*width: 7px/.test(css) && /\.bb-tindak-item b \{[^}]*tabular-nums/.test(css) && /border-left: 1px solid/.test(css));
+cek('Daily Report Tim: tanpa scrollbar horizontal, bilah gulir hanya saat hover, nama 2 kolom', /\.bb-lapor-tim \.bb-isi-ubin \{ overflow-x: hidden;[^}]*scrollbar-color: transparent transparent; \}/.test(css) && /\.bb-lapor-tim:hover \.bb-isi-ubin \{ scrollbar-color/.test(css) && /\.bb-lapor-daftar \{ grid-template-columns: repeat\(auto-fill, minmax\(150px, 1fr\)\)/.test(css) && /grid bb-lapor-daftar/.test(baca('app/(portal)/dashboard/_components/widgets/WidgetMonitoringTim.tsx')));
 cek('hitungan badge request jadwal tetap sama dengan sidebar', /hitungRequestSalesTertunda\(\)/.test(sorotan));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
