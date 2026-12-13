@@ -1,14 +1,12 @@
 'use client';
 import type { RingkasAgenda } from '../workcenter/PanelAgenda';
 import type { Urgency } from '../workcenter/useWorkQueue';
-import { bagiNav, bukaAkunMobile, type MenuNav } from '../nav-bawah';
-import { IkonNav } from '../ubin-menu';
+import { bukaAkunMobile, type MenuNav } from '../nav-bawah';
 import { bukaCari, bukaNotif, useJumlahNotif } from '../sinyal-hp';
 import { NAVY, EMAS } from '../tema-hp';
 import { LogoMerek } from '@/components/shared';
 import { useMerek } from '@/lib/merek/inti';
 
-const MAKS_MODUL = 4;
 const TEKS_REDUP = '#4a5872';
 const GARIS = '#dde3ec';
 const WARNA_TITIK: Record<Urgency, string> = { urgent: '#b42318', pending: '#b45309', upcoming: NAVY };
@@ -18,20 +16,6 @@ const lihatAgenda = () => document.querySelector('.bb-samping')?.scrollIntoView(
 
 function Judul({ children }: { children: string }) {
   return <h2 className="m-0 text-[11px] font-bold tracking-[0.08em]" style={{ color: TEKS_REDUP }}>{children}</h2>;
-}
-
-function UbinModul({ m, onPilih }: { m: Pick<MenuNav, 'key' | 'label' | 'pendek' | 'ikon' | 'badge'>; onPilih: () => void }) {
-  return (
-    <button type="button" onClick={onPilih} aria-label={m.badge ? `${m.label}, ${m.badge} baru` : m.label}
-      className="flex items-center gap-[10px] h-[48px] px-[12px] rounded-[10px] bg-white text-left text-[14px] font-semibold text-slate-900 min-w-0 active:bg-slate-50"
-      style={{ border: `1px solid ${GARIS}` }}>
-      <span className="shrink-0" style={{ color: NAVY }}><IkonNav ikon={m.ikon} ukuran={20} /></span>
-      <span className="flex-1 truncate">{m.pendek ?? m.label}</span>
-      {!!m.badge && m.badge > 0 && (
-        <span className="min-w-[18px] h-[18px] px-[5px] rounded-full bg-red-700 text-white text-[10px] font-bold flex items-center justify-center tabular-nums">{m.badge > 99 ? '99+' : m.badge}</span>
-      )}
-    </button>
-  );
 }
 
 export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openMenu }: {
@@ -44,9 +28,7 @@ export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openM
 }) {
   const merek = useMerek();
   const notif = useJumlahNotif();
-  const { tetap, semua } = bagiNav(menu);
-  const modul = semua.filter(m => !tetap.includes(m)).slice(0, MAKS_MODUL);
-  const cariMenu = (key: string) => semua.find(m => m.key === key);
+  const cariMenu = (key: string) => menu.find(m => m.key === key);
 
   return (
     <section className="kepala-superapp md:hidden" aria-label="Beranda" style={{ background: '#eef1f6' }}>
@@ -88,15 +70,6 @@ export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openM
       </div>
 
       <div className="px-[16px] pt-[16px] pb-[8px] flex flex-col gap-[18px]">
-        {modul.length > 0 && (
-          <nav aria-label="Modul" className="flex flex-col gap-[8px]">
-            <Judul>MODUL LAIN</Judul>
-            <div className="grid grid-cols-2 gap-[8px]">
-              {modul.map(m => <UbinModul key={m.key} m={m} onPilih={m.onPilih} />)}
-            </div>
-          </nav>
-        )}
-
         {adaAgenda && (
           <div className="flex flex-col gap-[8px]">
             <div className="flex items-center justify-between">
