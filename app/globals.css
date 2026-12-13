@@ -719,7 +719,7 @@
 /* Baris temuan + periode */
 .bb-baris-judul { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--gb-ffffff, #fff); border: 1px solid rgba(226, 232, 240, .8); }
 .bb-periode { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
-.bb-tindak { display: flex; flex: 1 1 auto; align-items: center; flex-wrap: wrap; row-gap: 6px; min-width: 0; }
+.bb-tindak { display: flex; flex: 1 1 auto; align-items: baseline; flex-wrap: wrap; row-gap: 6px; min-width: 0; }
 .bb-tindak-judul { padding-right: 14px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748b; white-space: nowrap; }
 .bb-tindak-item, .bb-tindak-sisa { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 14px; border-left: 1px solid rgba(203, 213, 225, .8); white-space: nowrap; }
 .bb-tindak-item { font-size: 12.5px; font-weight: 500; color: var(--gt-334155, #334155); text-align: left; }
