@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useImporObjek } from './impor/useImporObjek';
-import { analisisDari, type Benda, type CahayaDiPermukaan, contohAwal, daftarRuang, golonganDipakai, jalurKabel, type OpsiKelas, type Titik, type Ruang, ruangDari, tinggiAlasDi, type Blending } from './inti';
+import { analisisDari, type Benda, type CahayaDiPermukaan, contohAwal, daftarRuang, golonganDipakai, jalurKabel, type OpsiKelas, type Titik, type ProyeksiLayar, type Ruang, ruangDari, tinggiAlasDi, type Blending } from './inti';
 import { useRiwayat } from '../bersama/riwayat';
 import { useLayarPenuhAlat } from '../bersama/layarPenuh';
 import type { ConfirmState } from '@/components/shared/ConfirmDialog';
@@ -37,6 +37,9 @@ export const R2_AWAL = { aktif: true, p: 6, l: 6, t: 3, lantai: 'karpet' as cons
 export const ambilKunci = (r: Ruang, b: Benda[], n: string) => JSON.stringify({ r, b, n });
 
 export type KeadaanDesain = ReturnType<typeof useKeadaanDesain>;
+
+/** Penggaris 3D: `cari` = titik yang akan dipasang (untuk pratinjau & klik), `klik` = pasang titik itu. */
+export type AlatUkur3D = { awal: Titik | null; cari: (kena: Titik, kursor: [number, number], proyeksi: ProyeksiLayar) => { t: Titik; magnet: boolean }; klik: (t: Titik) => void };
 
 export function useKeadaanDesain() {
   const [ingatanAwal] = useState(bacaIngatanAwal);
@@ -103,7 +106,7 @@ export function useKeadaanDesain() {
   const [versiTekstur, setVersiTekstur] = useState(0);
   const [alatKanvas, setAlatKanvas] = useState<'pilih' | 'ukur'>('pilih');
   const [titikUkur, setTitikUkur] = useState<Titik | null>(null);
-  const klikUkurRef = useRef<((p: Titik) => void) | null>(null);
+  const klikUkurRef = useRef<AlatUkur3D | null>(null);
   const snapRef = useRef(snap); snapRef.current = snap;
   const sumbuGeserRef = useRef<'x' | 'z'>('x');
   const [sembunyiGolongan, setSembunyiGolongan] = useState<string[]>([]);

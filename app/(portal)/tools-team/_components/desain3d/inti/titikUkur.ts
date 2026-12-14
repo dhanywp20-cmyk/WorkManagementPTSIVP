@@ -1,4 +1,6 @@
 import { keDunia, sinarProyektor } from './proyektor';
+import { daftarRuang } from './ruang';
+import { pojokBenda } from './tampak2d';
 import type { Benda, Ruang, Titik } from './tipe';
 
 export const MAGNET_UKUR = 0.15;
@@ -25,4 +27,31 @@ export function magnetUkur(p: Titik, titik: Titik[], radius = MAGNET_UKUR): Titi
     if (j <= jarak) { jarak = j; terbaik = t; }
   }
   return terbaik ? [Math.round(terbaik[0] * 1e4) / 1e4, Math.round(terbaik[1] * 1e4) / 1e4, Math.round(terbaik[2] * 1e4) / 1e4] : null;
+}
+
+export const MAGNET_UKUR_PX = 14;
+export const bulatMm = (t: Titik): Titik => [Math.round(t[0] * 1000) / 1000, Math.round(t[1] * 1000) / 1000, Math.round(t[2] * 1000) / 1000];
+
+/** Semua titik tempel penggaris: titik penting proyektor/layar, sudut benda yang tampil & sudut ruangan. */
+export function titikMagnetUkur(benda: Benda[], ruang: Ruang): Titik[] {
+  const ruangan = daftarRuang(ruang).flatMap(k => [0, k.t].flatMap(y => [[k.x0, y, 0], [k.x0 + k.p, y, 0], [k.x0, y, k.l], [k.x0 + k.p, y, k.l]] as Titik[]));
+  return [...titikPentingUkur(benda, ruang), ...benda.flatMap(pojokBenda), ...ruangan];
+}
+
+export type ProyeksiLayar = (t: Titik) => { px: [number, number]; jarak: number } | null;
+
+/**
+ * Penggaris 3D: tempel ke titik penting hanya bila dekat kursor di LAYAR (piksel, ikut zoom)
+ * dan tidak tersembunyi di belakang permukaan yang ditunjuk. Selain itu pakai titik kena apa adanya (presisi 1 mm).
+ */
+export function titikUkur3D(kena: Titik, kursor: [number, number], titik: Titik[], proyeksi: ProyeksiLayar, radiusPx = MAGNET_UKUR_PX): { t: Titik; magnet: boolean } {
+  const dKena = proyeksi(kena)?.jarak ?? Infinity;
+  let terbaik: Titik | null = null, jarak = radiusPx;
+  for (const t of titik) {
+    const p = proyeksi(t);
+    if (!p || p.jarak > dKena * 1.03 + 0.02) continue;
+    const j = Math.hypot(p.px[0] - kursor[0], p.px[1] - kursor[1]);
+    if (j <= jarak) { jarak = j; terbaik = t; }
+  }
+  return terbaik ? { t: bulatMm(terbaik), magnet: true } : { t: bulatMm(kena), magnet: false };
 }

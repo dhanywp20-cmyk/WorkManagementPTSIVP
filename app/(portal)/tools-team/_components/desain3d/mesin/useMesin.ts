@@ -12,6 +12,7 @@ import { batasDunia, terbangKe } from './kamera';
 import { hindariTumpuk } from './label';
 import { pasangPatchProyektor } from './proyektorNyata';
 import { buatPenjagaBayangan } from './bayanganHemat';
+import { gambarPratinjauUkur } from './presisi';
 
 export function useMesin(K: KeadaanDesain) {
   const { bukaAtur, bendaRef, dariToggle, gambarLayar, klikUkurRef, sembunyiRef, snapRef, sumbuGeserRef, mesin, modeBanyakRef, modeSeret, pilihLainRef, pilihRef, ruangRef, setBenda, setGalat, setPilih, setPilihLain, setSiap, siap, wadahRef } = K;
@@ -159,18 +160,52 @@ export function useMesin(K: KeadaanDesain) {
         let turunDi: { x: number; y: number } | null = null;
         let ketukLalu: { t: number; x: number; y: number } | null = null;
         const turun = (e: PointerEvent) => { turunDi = { x: e.clientX, y: e.clientY }; };
+        // Penggaris 3D: titik dicari di layar (magnet dalam piksel, ikut zoom), pratinjau = titik yang dipasang saat klik.
+        const vP = new THREE.Vector3();
+        const cariUkur = (cx: number, cy: number) => {
+          const alat = klikUkurRef.current; if (!alat) return null;
+          const r = renderer.domElement.getBoundingClientRect();
+          ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+          ray.setFromCamera(ptr, kamera);
+          const p = kenaPermukaan(ray, [...grupBenda.children, ...grupRuang.children])?.point;
+          if (!p) return null;
+          const kursor: [number, number] = [cx - r.left, cy - r.top];
+          return alat.cari([p.x, p.y, p.z], kursor, t => {
+            vP.set(...t);
+            const jarak = vP.distanceTo(kamera.position);
+            vP.project(kamera);
+            if (vP.z > 1 || vP.z < -1) return null;
+            return { px: [((vP.x + 1) / 2) * r.width, ((1 - vP.y) / 2) * r.height], jarak };
+          });
+        };
+        let adaPratinjau = false, framePratinjau = 0, kursorUkur: { x: number; y: number } | null = null;
+        const pratinjauUkur = () => {
+          framePratinjau = 0;
+          const m = mesin.current; if (!m) return;
+          const alat = klikUkurRef.current, h = alat && kursorUkur ? cariUkur(kursorUkur.x, kursorUkur.y) : null;
+          if (!h && !adaPratinjau) return;
+          gambarPratinjauUkur(m, alat?.awal ?? null, h?.t ?? null, !!h?.magnet);
+          adaPratinjau = !!h;
+        };
+        const gerakUkur = (e: PointerEvent) => {
+          kursorUkur = klikUkurRef.current && !e.buttons ? { x: e.clientX, y: e.clientY } : null;
+          if ((kursorUkur || adaPratinjau) && !framePratinjau) framePratinjau = requestAnimationFrame(pratinjauUkur);
+        };
+        const keluarUkur = () => { kursorUkur = null; if (adaPratinjau && !framePratinjau) framePratinjau = requestAnimationFrame(pratinjauUkur); };
         const naik = (e: PointerEvent) => {
           const diam = !!turunDi && Math.hypot(e.clientX - turunDi.x, e.clientY - turunDi.y) <= 5;
           turunDi = null;
           if (!diam || (!klikUkurRef.current && (gizmo as unknown as { dragging: boolean }).dragging)) return;
+          if (klikUkurRef.current) {
+            const h = cariUkur(e.clientX, e.clientY);
+            if (h) klikUkurRef.current.klik(h.t);
+            kursorUkur = { x: e.clientX, y: e.clientY };
+            if (!framePratinjau) framePratinjau = requestAnimationFrame(() => requestAnimationFrame(pratinjauUkur));
+            return;
+          }
           const r = renderer.domElement.getBoundingClientRect();
           ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
           ray.setFromCamera(ptr, kamera);
-          if (klikUkurRef.current) {
-            const p = kenaPermukaan(ray, [...grupBenda.children, ...grupRuang.children])?.point;
-            if (p) klikUkurRef.current([p.x, p.y, p.z]);
-            return;
-          }
           const kena = kenaPermukaan(ray, grupBenda.children);
           let o: T.Object3D | null = kena?.object ?? null;
           while (o && !o.userData.id) o = o.parent;
@@ -198,6 +233,8 @@ export function useMesin(K: KeadaanDesain) {
         };
         renderer.domElement.addEventListener('pointerdown', turun);
         renderer.domElement.addEventListener('pointerup', naik);
+        renderer.domElement.addEventListener('pointermove', gerakUkur);
+        renderer.domElement.addEventListener('pointerleave', keluarUkur);
 
         let jalan = true;
         const vT = new THREE.Vector3(), vS = new THREE.Vector3(), sf = new THREE.Spherical();
@@ -231,7 +268,7 @@ export function useMesin(K: KeadaanDesain) {
         putar();
         setSiap(true);
         bersihkan = () => {
-          jalan = false; ro.disconnect();
+          jalan = false; ro.disconnect(); cancelAnimationFrame(framePratinjau);
           try { gizmo.detach(); (gizmo as unknown as { disconnect?: () => void }).disconnect?.(); } catch {  }
           try { orbit.dispose(); } catch {  }
           pmrem.dispose();
