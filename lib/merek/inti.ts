@@ -106,11 +106,28 @@ export function latarDasbor(m: Merek): CSSProperties {
     : { background: 'var(--halaman)' };
 }
 
-/** Tirai warna login di atas foto: atas pekat, tengah lebih tembus, bawah paling pekat. */
+/** Campur dua warna hex (t = porsi warna b, 0–1). */
+function campurHex(a: string, b: string, t: number): string {
+  const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+  const k = (geser: number) => Math.round(((x >> geser) & 255) * (1 - t) + ((y >> geser) & 255) * t);
+  return '#' + [16, 8, 0].map(g => k(g).toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Tirai panel kiri login di atas foto: gradasi diagonal warna dasar -> campuran aksen -> dasar gelap,
+ * ditambah cahaya warna aksen di pojok kiri atas & kanan bawah. Kepekatan mengikuti tembusLogin.
+ */
 export function gradasiPanelLogin(m: Merek): string {
   const a = angkaTembus(m.tembusLogin, 0.82);
   const dasar = hexAtau(m.warnaLogin, MEREK_BAWAAN.warnaLogin);
-  return `linear-gradient(180deg, ${warnaTembus(dasar, a)}, ${warnaTembus(dasar, Math.max(0, a - 0.2))} 40%, ${warnaTembus(dasar, Math.min(1, a + 0.13))})`;
+  const aksen = hexAtau(m.warnaLogin2, MEREK_BAWAAN.warnaLogin2);
+  const tengah = campurHex(dasar, aksen, 0.35);
+  const gelap = campurHex(dasar, '#000000', 0.35);
+  return [
+    `radial-gradient(70% 55% at 0% 0%, ${warnaTembus(aksen, Math.min(0.55, a * 0.6))}, transparent 70%)`,
+    `radial-gradient(60% 50% at 100% 100%, ${warnaTembus(aksen, Math.min(0.35, a * 0.4))}, transparent 70%)`,
+    `linear-gradient(160deg, ${warnaTembus(dasar, a)} 0%, ${warnaTembus(tengah, Math.max(0, a - 0.18))} 45%, ${warnaTembus(gelap, Math.min(1, a + 0.12))} 100%)`,
+  ].join(', ');
 }
 
 /** Variabel CSS halaman login & sapaan sesudah login (warna diatur admin di Pengaturan Merek). */

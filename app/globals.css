@@ -403,11 +403,13 @@ html.gaya-matte:not(.gelap) {
   position: relative; overflow: hidden;
   background-color: var(--lm-navy-2);
   background-image:
-    linear-gradient(165deg, color-mix(in srgb, var(--lm-navy, #0b1f4a) 88%, transparent), color-mix(in srgb, var(--lm-navy-2) 94%, transparent)),
+    radial-gradient(900px 620px at 100% 0%, color-mix(in srgb, var(--login-aksen, #2563eb) 30%, transparent), transparent 65%),
+    radial-gradient(700px 520px at 60% 110%, color-mix(in srgb, var(--login-aksen, #2563eb) 18%, transparent), transparent 62%),
+    linear-gradient(165deg, color-mix(in srgb, var(--lm-navy, #0b1f4a) 90%, transparent), color-mix(in srgb, var(--lm-navy-2) 96%, transparent)),
     var(--gambar-login);
   background-size: cover; background-position: center;
 }
-.lm-kiri { position: relative; overflow: hidden; flex: 0 0 56%; min-height: 100dvh; color: #fff; animation: lmBukaFoto 1.1s cubic-bezier(.7, 0, .2, 1) both; }
+.lm-kiri { position: relative; overflow: hidden; flex: 0 0 56%; min-height: 100dvh; color: #fff; box-shadow: 1px 0 0 rgba(255, 255, 255, .08), 30px 0 60px -20px rgba(0, 0, 0, .45); z-index: 1; animation: lmBukaFoto 1.1s cubic-bezier(.7, 0, .2, 1) both; }
 .lm-foto { position: absolute; inset: 0; background: var(--gambar-login) center / cover no-repeat; animation: lmZoom 28s ease-in-out infinite alternate; }
 .lm-tirai { position: absolute; inset: 0; background: var(--lm-tirai); }
 .lm-kiri-isi { position: relative; height: 100%; min-height: 100dvh; box-sizing: border-box; padding: 44px 52px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
@@ -455,21 +457,15 @@ html.gaya-matte:not(.gelap) {
 .lm-lain > span:first-child { margin-right: 4px; }
 .lm-lain-chip { padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .08); font-weight: 600; color: rgba(255, 255, 255, .86); }
 
+/* Sisi kanan tanpa bingkai: kartu login putih langsung di atas latar warna login. */
 .lm-kanan { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 24px 16px 72px; }
-@media (min-width: 1024px) {
-  .lm-kanan {
-    margin: 16px 16px 16px 0; border-radius: 28px; padding: 40px 48px 72px;
-    background: radial-gradient(70% 50% at 100% 0%, color-mix(in srgb, var(--login-aksen) 10%, transparent), transparent 70%), linear-gradient(180deg, #f7f9fd, #eaf0f9);
-    box-shadow: 0 30px 60px -30px rgba(2, 8, 30, .55), inset 0 0 0 1px rgba(255, 255, 255, .55);
-  }
-}
+@media (min-width: 1024px) { .lm-kanan { padding: 40px 48px 72px; } }
 .lm-kaki { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: rgba(255, 255, 255, .6); }
-@media (min-width: 1024px) { .lm-kaki { color: #64748b; } }
 
 .lm-kartu {
   --kaca-aksen: var(--login-aksen); --kaca-aksen-2: var(--login-aksen-2);
   position: relative; overflow: hidden; border-radius: 22px; background: #fff;
-  box-shadow: 0 0 0 1px #e1e8f3, 0 50px 90px -40px rgba(15, 35, 80, .5);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 40px 90px -30px rgba(0, 0, 0, .65), 0 0 80px -30px color-mix(in srgb, var(--login-aksen) 60%, transparent);
 }
 .lm-kartu:not(.max-w-2xl) { max-width: 440px; }
 .lm-kartu-kepala {
