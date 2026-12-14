@@ -3,14 +3,20 @@ import { Maximize, Printer, Ruler, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type Benda, bulatkanKe, daftarPandang2D, daftarRuang, deteksiTransformasi, diDalam, gambar2D, geserDunia, idBaru, jepitProyektor, kedalamanDari,
-  ke2D, ke3D, kepalaTampak, MAKS_PENGGARIS, pojokBenda, proyektorPandang, type T2, tampilDi, type Titik, titikPentingUkur, togglePilih,
+  ke2D, ke3D, kepalaTampak, MAKS_PENGGARIS, proyektorPandang, type T2, tampilDi, type Titik, titikMagnetUkur, togglePilih,
 } from '../inti';
 import { htmlCetakTampak2D, isiTampak2D, opsi2DDari, WARNA_PENGGARIS } from '../ekspor/svgTampak2D';
 import type { AlatDesain } from './alat';
 import { catatSalinan } from './transformTerakhir';
 
 type Seret = { jenis: 'benda' | 'kanvas'; x0: number; y0: number; dx: number; dy: number; ids: string[]; ox0: number; oy0: number; salin: boolean };
-const HURUF_PX = 12, MAGNET_PX = 12;
+const HURUF_PX = 12, MAGNET_PX = 12, TEPI_PX = 8;
+
+function diRuas(p: T2, a: T2, b: T2): T2 {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+  const k = l2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)) : 0;
+  return [a[0] + k * dx, a[1] + k * dy];
+}
 const TOMBOL = 'h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border shadow-sm text-[12.5px] font-bold';
 
 export function Tampak2D({ a }: { a: AlatDesain }) {
@@ -25,6 +31,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
   const [view, setView] = useState({ s: 0.05, ox: 0, oy: 0 });
   const [seret, setSeret] = useState<Seret | null>(null);
   const [kursor, setKursor] = useState<T2 | null>(null);
+  const [lurus, setLurus] = useState(false);
   const o = opsi2DDari(K);
 
   const pindah = useCallback((b: Benda, dxPx: number, dyPx: number, s: number): Benda => {
@@ -70,30 +77,44 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
 
   const magnet = useMemo(() => {
     if (!ukurAktif) return [];
-    const diGambar = new Set(t.bentuk.map(b => b.id)), terlihat = benda.filter(b => tampil(b) && diGambar.has(b.id));
-    const ruangan = daftarRuang(ruang).flatMap(k => [0, k.t].flatMap(y => [[k.x0, y, 0], [k.x0 + k.p, y, 0], [k.x0, y, k.l], [k.x0 + k.p, y, k.l]] as Titik[]));
-    return [...titikPentingUkur(terlihat, ruang), ...terlihat.flatMap(pojokBenda), ...ruangan];
+    const diGambar = new Set(t.bentuk.map(b => b.id));
+    return titikMagnetUkur(benda.filter(b => tampil(b) && diGambar.has(b.id)), ruang);
   }, [ukurAktif, benda, ruang, tampil, t]);
+  const tepi = useMemo(() => {
+    if (!ukurAktif) return [] as [T2, T2][];
+    const ruas = (pg: T2[]) => pg.map((p, i) => [p, pg[(i + 1) % pg.length]] as [T2, T2]);
+    return [...t.bentuk.flatMap(b => ruas(b.poligon)), ...t.ruang.flatMap(k => ruas([[k.u0, k.v0], [k.u1, k.v0], [k.u1, k.v1], [k.u0, k.v1]]))];
+  }, [ukurAktif, t]);
 
   const keMm = (e: React.PointerEvent): T2 => {
     const r = wadah.current!.getBoundingClientRect();
     return [(e.clientX - r.left - view.ox) / view.s, (e.clientY - r.top - view.oy) / view.s];
   };
-  const titikUkurDari = (p: T2): { t: Titik; magnet: boolean } => {
+  const titikUkurDari = (p: T2, lurusKah = lurus): { t: Titik; magnet: boolean } => {
+    const lk = daftarRuang(ruang)[0];
+    const tengah = arah === 'atas' ? 0 : arah === 'depan' || arah === 'belakang' ? (lk?.l ?? 0) / 2 : (lk ? lk.x0 + lk.p / 2 : 0);
+    const dalam = titikUkur ? kedalamanDari(arah, titikUkur) : tengah;
+    const awal = titikUkur ? ke2D(arah, titikUkur) : null;
+    const kunci = (q: T2): T2 => (lurusKah && awal ? (Math.abs(q[0] - awal[0]) >= Math.abs(q[1] - awal[1]) ? [q[0], awal[1]] : [awal[0], q[1]]) : q);
+    const bulat = (q: T2): T2 => [Math.round(q[0]), Math.round(q[1])];
     let terbaik: Titik | null = null, jarak = MAGNET_PX / view.s;
     for (const m of magnet) {
       const q = ke2D(arah, m), j = Math.hypot(q[0] - p[0], q[1] - p[1]);
       if (j <= jarak) { jarak = j; terbaik = m; }
     }
-    if (terbaik) return { t: terbaik, magnet: true };
-    const lk = daftarRuang(ruang)[0];
-    const tengah = arah === 'atas' ? 0 : arah === 'depan' || arah === 'belakang' ? (lk?.l ?? 0) / 2 : (lk ? lk.x0 + lk.p / 2 : 0);
-    const langkah = snap.aktif ? snap.langkah * 1000 : 1;
-    const q: T2 = [Math.round(p[0] / langkah) * langkah, Math.round(p[1] / langkah) * langkah];
-    return { t: ke3D(arah, q, titikUkur ? kedalamanDari(arah, titikUkur) : tengah), magnet: false };
+    if (terbaik) {
+      if (!lurusKah || !awal) return { t: terbaik, magnet: true };
+      return { t: ke3D(arah, bulat(kunci(ke2D(arah, terbaik))), dalam), magnet: true };
+    }
+    let dekat: T2 | null = null; jarak = TEPI_PX / view.s;
+    for (const [a, b] of tepi) {
+      const q = diRuas(p, a, b), j = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (j <= jarak) { jarak = j; dekat = q; }
+    }
+    return { t: ke3D(arah, bulat(kunci(dekat ?? p)), dalam), magnet: !!dekat };
   };
-  const klikUkur = (p: T2) => {
-    const { t: titik } = titikUkurDari(p);
+  const klikUkur = (p: T2, lurusKah: boolean) => {
+    const { t: titik } = titikUkurDari(p, lurusKah);
     if (!titikUkur) { setTitikUkur(titik); return; }
     setTitikUkur(null);
     const [u0, v0] = ke2D(arah, titikUkur), [u1, v1] = ke2D(arah, titik);
@@ -106,7 +127,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     if (e.button !== 0) return;
     const p = keMm(e);
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
-    if (ukurAktif) { klikUkur(p); setSeret(kanvas(e)); return; }
+    if (ukurAktif) { setSeret(kanvas(e)); return; }
     const kena = [...t.bentuk].reverse().find(b => diDalam(b.poligon, p));
     if (!kena) { setSeret(kanvas(e)); return; }
     const tambah = e.shiftKey || e.ctrlKey || e.metaKey;
@@ -120,7 +141,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     if (!hanyaLihat && ids.includes(kena.id)) setSeret({ ...kanvas(e), jenis: 'benda', ids, salin: e.altKey });
   };
   const gerak = (e: React.PointerEvent) => {
-    if (ukurAktif) setKursor(keMm(e));
+    if (ukurAktif) { setKursor(keMm(e)); setLurus(e.shiftKey); }
     if (!seret) return;
     const dx = e.clientX - seret.x0, dy = e.clientY - seret.y0;
     if (seret.jenis === 'benda') { setSeret({ ...seret, dx, dy, salin: seret.salin || e.altKey }); return; }
@@ -137,7 +158,9 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
   const naik = (e: React.PointerEvent) => {
     if (!seret) return;
     const dx = e.clientX - seret.x0, dy = e.clientY - seret.y0, jauh = Math.hypot(dx, dy);
-    if (!ukurAktif && seret.jenis === 'kanvas' && jauh <= 3 && !seret.dx && !seret.dy) { setPilih(null); setPilihLain([]); }
+    const klik = seret.jenis === 'kanvas' && jauh <= 3 && !seret.dx && !seret.dy;
+    if (ukurAktif && klik) klikUkur(keMm(e), e.shiftKey);
+    if (!ukurAktif && klik) { setPilih(null); setPilihLain([]); }
     if (seret.jenis === 'benda' && jauh > 2) {
       const { ids } = seret, s = view.s;
       if (seret.salin || e.altKey) salinKe(ids, dx, dy, s);
@@ -162,6 +185,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
   const pratinjau = titikUkur && kursorMagnet ? [ke2D(arah, titikUkur), ke2D(arah, kursorMagnet.t)] as const : null;
   const [px, py] = pratinjau ? keLayar(pratinjau[1]) : [0, 0];
   const titikMagnet = kursorMagnet?.magnet ? keLayar(ke2D(arah, kursorMagnet.t)) : null;
+  const titikBebas = kursorMagnet && !kursorMagnet.magnet ? keLayar(ke2D(arah, kursorMagnet.t)) : null;
   return (
     <div ref={wadah} className="absolute inset-0 z-[25] bg-slate-100 select-none" aria-label="Mode 2D">
       <svg className={`absolute inset-0 w-full h-full ${ukurAktif ? 'cursor-crosshair' : seret?.jenis === 'kanvas' && (seret.dx || seret.dy) ? 'cursor-grabbing' : 'cursor-default'}`}
@@ -176,6 +200,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
           )}
         </g>
         {titikMagnet && <circle cx={titikMagnet[0]} cy={titikMagnet[1]} r={6} fill="none" stroke={WARNA_PENGGARIS} strokeWidth={2} />}
+        {titikBebas && <circle cx={titikBebas[0]} cy={titikBebas[1]} r={2.5} fill={WARNA_PENGGARIS} />}
         {pratinjau && (
           <text x={px + 10} y={py - 10} fontSize={13} fontWeight={700} fill={WARNA_PENGGARIS} stroke="#fff" strokeWidth={3} paintOrder="stroke">
             {Math.round(Math.hypot(pratinjau[1][0] - pratinjau[0][0], pratinjau[1][1] - pratinjau[0][1])).toLocaleString('id-ID')} mm
@@ -211,7 +236,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
       </div>
       <p className="pointer-events-none absolute left-2 bottom-2 rounded-md bg-white/90 px-2 py-1 text-[11.5px] text-slate-600 shadow-sm">
         {ukurAktif
-          ? 'Penggaris: klik titik awal & akhir (menempel ke sudut benda, lensa, tepi gambar) · × = hapus garis · Esc / M = selesai'
+          ? 'Penggaris: klik titik awal & akhir (menempel ke sudut & tepi benda, lensa, tepi gambar; selain itu presisi 1 mm) · Shift = lurus datar / tegak · seret = geser kanvas · × = hapus garis · Esc / M = selesai'
           : 'Klik pilih · seret = geser · Alt + seret = salin · Ctrl+D = ulangi geser / putar / skala / salin terakhir · Ctrl+C / V · M = penggaris · roda = zoom'}
       </p>
     </div>
