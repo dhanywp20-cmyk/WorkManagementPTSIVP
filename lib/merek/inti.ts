@@ -106,17 +106,12 @@ export function latarDasbor(m: Merek): CSSProperties {
     : { background: 'var(--halaman)' };
 }
 
-/** Campur dua warna hex (t = porsi warna b, 0–1). */
 function campurHex(a: string, b: string, t: number): string {
   const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
   const k = (geser: number) => Math.round(((x >> geser) & 255) * (1 - t) + ((y >> geser) & 255) * t);
   return '#' + [16, 8, 0].map(g => k(g).toString(16).padStart(2, '0')).join('');
 }
 
-/**
- * Tirai panel kiri login di atas foto: gradasi diagonal warna dasar -> campuran aksen -> dasar gelap,
- * ditambah cahaya warna aksen di pojok kiri atas & kanan bawah. Kepekatan mengikuti tembusLogin.
- */
 export function gradasiPanelLogin(m: Merek): string {
   const a = angkaTembus(m.tembusLogin, 0.82);
   const dasar = hexAtau(m.warnaLogin, MEREK_BAWAAN.warnaLogin);
@@ -130,7 +125,6 @@ export function gradasiPanelLogin(m: Merek): string {
   ].join(', ');
 }
 
-/** Variabel CSS halaman login & sapaan sesudah login (warna diatur admin di Pengaturan Merek). */
 export function varLogin(m: Merek): CSSProperties {
   const dasar = hexAtau(m.warnaLogin, MEREK_BAWAAN.warnaLogin);
   const aksen = hexAtau(m.warnaLogin2, MEREK_BAWAAN.warnaLogin2);
@@ -142,12 +136,10 @@ export function varLogin(m: Merek): CSSProperties {
   } as CSSProperties;
 }
 
-/** "a\nb" -> ["a","b"]; pemisah bisa baris baru atau karakter lain. */
 export function daftarTeks(nilai: string, pemisah: string | RegExp = /\r?\n/): string[] {
   return (nilai ?? '').split(pemisah).map(x => x.trim()).filter(x => x && x !== '-');
 }
 
-/** Baris "ikon | Judul | Keterangan" -> [ikon, judul, keterangan]. */
 export function daftarModulLogin(m: Merek): [string, string, string][] {
   return daftarTeks(m.modulLogin).map(baris => {
     const [a = '', b = '', c = ''] = baris.split('|').map(x => x.trim());
@@ -155,13 +147,11 @@ export function daftarModulLogin(m: Merek): [string, string, string][] {
   });
 }
 
-/** Ganti {nama} dengan nama pengguna; tanpa nama, ", {nama}" ikut dibuang. */
 export function isiNama(teks: string, nama: string): string {
   const n = (nama ?? '').trim();
   return n ? teks.replace(/\{nama\}/g, n) : teks.replace(/[,\s]*\{nama\}/g, '').trim();
 }
 
-/** Salam sesuai jam: pagi (04–10), siang (11–14), sore (15–17), malam. */
 export function salamWaktu(m: Merek, jam = new Date().getHours()): string {
   const s = daftarTeks(m.salamWaktuLogin, '|');
   const i = jam >= 4 && jam < 11 ? 0 : jam < 15 && jam >= 11 ? 1 : jam < 18 && jam >= 15 ? 2 : 3;

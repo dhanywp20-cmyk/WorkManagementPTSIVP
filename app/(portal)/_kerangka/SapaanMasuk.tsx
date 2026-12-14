@@ -4,12 +4,6 @@ import { createPortal } from 'react-dom';
 import { LogoMerek } from '@/components/shared';
 import { useMerek, varLogin, salamWaktu, isiNama } from '@/lib/merek/inti';
 
-/**
- * Sapaan sesudah login berhasil (semua teks & warna dari Pengaturan Merek).
- * "tampil" = di layar login: latar memudar ke warna login, logo + salam + nama + garis progres muncul bertahap.
- * "pamit"  = saat dashboard muncul: sapaan yang sama memudar & sedikit membesar, dashboard muncul di baliknya.
- * Dirender ke <body> supaya tidak ikut ter-skala/buram oleh animasi kemunculan dashboard.
- */
 export function SapaanMasuk({ mode, nama }: { mode: 'tampil' | 'pamit'; nama: string }) {
   const merek = useMerek();
   if (typeof document === 'undefined') return null;

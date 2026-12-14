@@ -30,16 +30,17 @@ cek('layar memuat tanpa kartu & tertunda 200 ms', /animation: 'fadeIn 400ms ease
 console.log('\n3. Animasi sukses login');
 cek('animasi lama (bongkar / koper / clip-path) hilang', !/lc-bongkar|lc-dasbor-muncul|lcDasborMuncul|lcBongkar/.test(css + masuk + portal));
 const durasi = Number(/window\.setTimeout\(onSelesai, pakaiAnimasi \? (\d+) : 0\)/.exec(masuk)?.[1] ?? 0);
-const mudar = /\.lc-masuk-pudar \{ animation: lcMasukPudar (\d+)ms ease-in (\d+)ms forwards; \}/.exec(css);
-cek('onSelesai tepat di akhir pemudaran halaman login', !!mudar && durasi === Number(mudar[1]) + Number(mudar[2]));
-cek('total <= 1000 ms (dulu 1500)', durasi > 0 && durasi <= 1000);
-cek('sapaan memakai nama depan', /setNamaSapa\(/.test(masuk) && /Selamat datang\{namaSapa/.test(masuk));
+const bar = /\.lm-sapa-tampil \.lm-sapa-bar > span \{ animation: lmIsiBar ([\d.]+)s [^}]*? ([\d.]+)s both; \}/.exec(css);
+cek('onSelesai sesudah garis progres sapaan penuh', !!bar && durasi >= (Number(bar[1]) + Number(bar[2])) * 1000);
+cek('total sapaan <= 3000 ms', durasi > 0 && durasi <= 3000);
+cek('sapaan memakai nama depan', /setNamaSapa\(/.test(masuk) && /isiNama\(merek\.sapaanLogin, namaSapa\)/.test(masuk) && /<SapaanMasuk mode="tampil" nama=\{namaSapa\} \/>/.test(masuk));
+cek('sapaan juga tampil saat dashboard dibuka lalu memudar', /<SapaanMasuk mode="pamit"/.test(portal));
 cek('overlay sukses di dalam kartu (tinggi tidak berubah)', /lc-sukses absolute inset-0/.test(masuk));
 const dasbor = /\.lc-dasbor-pudar \{[^}]*\}\s*@keyframes lcDasborPudar \{[^}]*\}/.exec(css)?.[0] ?? '';
 cek('dashboard hanya opacity (tanpa transform/clip-path di akar)', dasbor !== '' && !/transform|clip-path|scale|translate/.test(dasbor));
-cek('gerak dikurangi: semua animasi baru dimatikan', /prefers-reduced-motion: reduce\)[\s\S]*\.lc-sukses,[\s\S]*\.lc-masuk-pudar,[\s\S]*\.lc-dasbor-pudar \{ animation: none; \}/.test(css));
+cek('gerak dikurangi: semua animasi baru dimatikan', /prefers-reduced-motion: reduce\)[\s\S]*\.lc-sukses,[\s\S]*\.lc-dasbor-pudar \{ animation: none; \}/.test(css) && /prefers-reduced-motion: reduce\) \{\s*\.lm-sapa \{ display: none; \}/.test(css));
 cek('gerak dikurangi: centang langsung penuh', /\.lc-sukses-centang \{ animation: none; stroke-dashoffset: 0; \}/.test(css));
-cek('dashboard memakai kelas pudar & dilepas lagi', (portal.match(/lc-dasbor-pudar/g) ?? []).length === 2 && /setDasborMuncul\(false\), 520\)/.test(portal));
+cek('dashboard memakai kelas pudar & dilepas lagi', (portal.match(/lc-dasbor-pudar/g) ?? []).length === 2 && /setDasborMuncul\(false\), 1200\)/.test(portal));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

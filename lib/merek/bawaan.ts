@@ -23,32 +23,23 @@ export interface Merek {
   gambarLatarMatte: string;
 
   gambarLatar: string;
-  /** Warna dasar (navy) tirai foto & latar halaman login. */
   warnaLogin: string;
-  /** Warna aksen login: judul baris kedua, langkah alur, tombol, tautan. */
   warnaLogin2: string;
-  /** Kepekatan tirai warna di atas foto panel kiri (0–1). */
   tembusLogin: string;
-  /** Label kecil di atas judul besar. */
   judulLogin: string;
   judulBesarLogin: string;
   judulBesarLogin2: string;
   subjudulLogin: string;
   judulAlurLogin: string;
-  /** Satu langkah per baris. */
   alurLogin: string;
-  /** Satu modul per baris: "ikon | Judul | Keterangan". */
   modulLogin: string;
   labelModulLainLogin: string;
-  /** Dipisah koma. */
   modulLainLogin: string;
   kepalaKartuLogin: string;
   judulKartuLogin: string;
   subjudulKartuLogin: string;
   tombolLogin: string;
-  /** Empat salam sesuai waktu, dipisah "|": pagi | siang | sore | malam. */
   salamWaktuLogin: string;
-  /** {nama} diganti nama depan pengguna. */
   sapaanLogin: string;
   subSapaanLogin: string;
 }

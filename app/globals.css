@@ -621,12 +621,9 @@ html.gaya-matte:not(.gelap) .kaca-tombol {
 .lc-sukses-teks { animation: lcSuksesNaik 320ms cubic-bezier(.22, 1, .36, 1) 240ms both; }
 @keyframes lcSuksesNaik { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-.lc-masuk-pudar { animation: lcMasukPudar 260ms ease-in 640ms forwards; }
-@keyframes lcMasukPudar { to { opacity: 0; } }
-
-/* Dashboard muncul di balik sapaan yang memudar: dari sedikit lebih kecil, lembut. */
+/* Dashboard muncul di balik sapaan yang memudar. Hanya opacity: transform di akar dashboard menggeser elemen position: fixed. */
 .lc-dasbor-pudar { animation: lcDasborPudar .9s cubic-bezier(.22, 1, .36, 1) .15s backwards; }
-@keyframes lcDasborPudar { from { opacity: 0; transform: scale(.985); } }
+@keyframes lcDasborPudar { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .lc-kartu-masuk,
@@ -634,7 +631,6 @@ html.gaya-matte:not(.gelap) .kaca-tombol {
   .lc-tukar-masuk,
   .lc-sukses,
   .lc-sukses-teks,
-  .lc-masuk-pudar,
   .lc-dasbor-pudar { animation: none; }
   .lc-sukses-lingkar,
   .lc-sukses-centang { animation: none; stroke-dashoffset: 0; }
