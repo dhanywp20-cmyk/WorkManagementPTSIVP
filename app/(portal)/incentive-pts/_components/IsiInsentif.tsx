@@ -3,6 +3,7 @@
 import { IkonTeks } from '@/components/shared/Ikon';
 import { formatRupiah } from './calc';
 import { FilterProyekInsentif } from './FilterProyekInsentif';
+import { RingkasanProyekInsentif } from './RingkasanProyekInsentif';
 import { DaftarProyekInsentifHP } from './DaftarProyekInsentifHP';
 import { TabelProyekInsentif } from './TabelProyekInsentif';
 import { TabJadwalTranche } from './TabJadwalTranche';
@@ -65,6 +66,7 @@ export function IsiInsentif() {
               )}
             </div>
           )}
+          <RingkasanProyekInsentif />
           <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
             <FilterProyekInsentif />
             <DaftarProyekInsentifHP />

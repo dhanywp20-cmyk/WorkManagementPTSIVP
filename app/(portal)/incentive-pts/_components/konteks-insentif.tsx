@@ -34,6 +34,9 @@ export interface NilaiKonteksInsentif {
     filterBrand: import('./filter-proyek').FilterBrand;
     filterMode: import('./filter-proyek').FilterMode;
     filterTahunProyek: number | null;
+    filterStatus: import('./filter-proyek').FilterStatus;
+    setFilterStatus: (v: import('./filter-proyek').FilterStatus) => void;
+    pieProyek: ReturnType<typeof import('./filter-proyek').ringkasanPie>;
     filteredProjects: IncentiveProjectRow[];
     hal: import("@/components/shared/Paginasi").HasilPaginasi<IncentiveProjectRow>;
     kandidatBulkGenerate: (tahun: number) => IncentiveProjectRow[];

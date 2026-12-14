@@ -29,7 +29,7 @@ import { useTahapanInsentif } from './_components/useTahapanInsentif';
 import { IsiInsentif } from './_components/IsiInsentif';
 import { KonteksInsentif, type NilaiKonteksInsentif } from './_components/konteks-insentif';
 import { LoadingScreen } from '@/components/shared/LoadingScreen';
-import { cocokBrand, cocokMode, tahunProyek, type FilterBrand, type FilterMode } from './_components/filter-proyek';
+import { lolosFilter, ringkasanPie, statusInsentif, tahunProyek, type FilterBrand, type FilterMode, type FilterStatus, type StatusInsentif } from './_components/filter-proyek';
 
 export default function IncentivePTSPage() {
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
@@ -73,6 +73,7 @@ export default function IncentivePTSPage() {
   const [filterBrand, setFilterBrand] = useState<FilterBrand>('');
   const [filterMode, setFilterMode] = useState<FilterMode>('');
   const [filterTahunProyek, setFilterTahunProyek] = useState<number | null>(null);
+  const [filterStatus, setFilterStatus] = useState<FilterStatus>('');
   const [bulkGenerateConfirm, setBulkGenerateConfirm] = useState<IncentiveProjectRow[] | null>(null);
   const [bulkGenerating, setBulkGenerating] = useState(false);
   const [bulkGenerateResult, setBulkGenerateResult] =
@@ -138,15 +139,23 @@ export default function IncentivePTSPage() {
     if (uid && findUpline(picId, 'Manager', orgListAll, tglAcuan)?.id === uid) return true;
     return false;
   };
-  const filteredProjects = projects.filter(p =>
+  const tahapanPerProyek = new Map<string, { status: string }[]>();
+  for (const t of tranches) tahapanPerProyek.set(t.project_id, [...(tahapanPerProyek.get(t.project_id) ?? []), t]);
+  const statusCache = new Map<string, StatusInsentif>();
+  const statusDari = (p: IncentiveProjectRow): StatusInsentif => {
+    let s = statusCache.get(p.id);
+    if (!s) { s = statusInsentif(p, tahapanPerProyek.get(p.id) ?? []); statusCache.set(p.id, s); }
+    return s;
+  };
+  const filterRingkas = { brand: filterBrand, mode: filterMode, tahun: filterTahunProyek, status: filterStatus };
+  const proyekDasar = projects.filter(p =>
     (!searchProject || p.project_name.toLowerCase().includes(searchProject.toLowerCase()) || (p.assign_name || '').toLowerCase().includes(searchProject.toLowerCase()))
   ).filter(p => canSeeAll || userInProject(p))
     .filter(p => bolehLihatBrand(currentUser?.incentive_brand_scope, p.brand))
     .filter(p => filterBastYear == null
-      || (p.bast_date && new Date(p.bast_date).getFullYear() === filterBastYear))
-    .filter(p => cocokBrand(p.brand, filterBrand))
-    .filter(p => cocokMode(p.mode_penyelesaian, filterMode))
-    .filter(p => filterTahunProyek == null || tahunProyek(p) === filterTahunProyek);
+      || (p.bast_date && new Date(p.bast_date).getFullYear() === filterBastYear));
+  const filteredProjects = proyekDasar.filter(p => lolosFilter(p, filterRingkas, statusDari(p)));
+  const pieProyek = ringkasanPie(proyekDasar, filterRingkas, statusDari);
   const tahunProyekTersedia = [...new Set(
     projects.map(tahunProyek).filter((y): y is number => y != null),
   )].sort((a, b) => b - a);
@@ -199,7 +208,7 @@ export default function IncentivePTSPage() {
     sesi: { allUsers, currentUser, loading, notify, tab, tahunAktif, thCls },
     izin: { bolehHapus },
     saya: { exportingSaya, handleExportInsentifSaya, myPaidInsentif, myPendingInsentif, myProjectCount, mySplitsInYear, myTotalInsentif },
-    proyek: { bastYearsProjects, brandEditFor, filterBastYear, filterBrand, filterMode, filterTahunProyek, filteredProjects, hal, kandidatBulkGenerate, kandidatGabung, pilihHapus, searchProject, setBrandEditFor,
+    proyek: { bastYearsProjects, brandEditFor, filterBastYear, filterBrand, filterMode, filterStatus, filterTahunProyek, filteredProjects, pieProyek, setFilterStatus, hal, kandidatBulkGenerate, kandidatGabung, pilihHapus, searchProject, setBrandEditFor,
       setBulkGenerateConfirm, setFilterBastYear, setFilterBrand, setFilterMode, setFilterTahunProyek, setKonfirmGabung, tahunProyekTersedia, setPilihHapus, setSearchProject, togglePilih },
     tahapan: { allSplits, filteredTranches, konfirmasiMarkPaid, lateTickets, markingPaid, muatUlangLampiran, setBatalBatch, setBatchConfirm, setBatchYear, setFilterYear, setKetikBatalBatch, skema, totalPool,
       tranches, uniqueYears },

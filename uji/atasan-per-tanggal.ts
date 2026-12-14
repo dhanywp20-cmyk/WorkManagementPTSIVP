@@ -1,6 +1,7 @@
 // Staff yang dipindah tim: proyek lama tetap milik atasan pada saat proyek berjalan.
 import { findUpline, atasanPada, tanggalAcuanProyek, type OrgUser } from '@/app/(portal)/incentive-pts/_components/calc';
-import { cocokBrand, cocokMode, tahunProyek } from '@/app/(portal)/incentive-pts/_components/filter-proyek';
+import { cocokBrand, cocokMode, tahunProyek, statusInsentif, ringkasanPie, lolosFilter } from '@/app/(portal)/incentive-pts/_components/filter-proyek';
+import type { IncentiveProjectRow } from '@/app/(portal)/incentive-pts/_components/calc-tipe';
 
 let gagal = 0;
 const cek = (judul: string, dapat: unknown, harap: unknown) => {
@@ -36,5 +37,26 @@ cek('filter MVI ikut Kedua Brand', [cocokBrand('MVI', 'MVI'), cocokBrand('BOTH',
 cek('filter brand kosong', [cocokBrand(null, 'kosong'), cocokBrand('IVP', 'kosong')], [true, false]);
 cek('filter remote/onsite', [cocokMode('remote', 'remote'), cocokMode('onsite', 'remote'), cocokMode(null, 'kosong'), cocokMode('onsite', '')], [true, false, true, true]);
 cek('tahun project dari jadwal', tahunProyek({ due_date: '2025-12-20', bast_date: '2026-01-05' }), 2025);
+
+const proyek = [
+  { id: 'a', brand: 'IVP', mode_penyelesaian: 'onsite', due_date: '2026-03-01', bast_date: '2026-03-05', incentive_value: 0 },
+  { id: 'b', brand: 'MVI', mode_penyelesaian: 'remote', due_date: '2026-04-01', bast_date: null, incentive_value: 500 },
+  { id: 'c', brand: 'IVP', mode_penyelesaian: 'remote', due_date: '2025-11-01', bast_date: '2025-11-03', incentive_value: 900 },
+  { id: 'd', brand: null, mode_penyelesaian: null, due_date: '2026-05-01', bast_date: null, incentive_value: 100 },
+] as unknown as IncentiveProjectRow[];
+const tahapan: Record<string, { status: string }[]> = { c: [{ status: 'pending' }, { status: 'paid' }], d: [{ status: 'paid' }] };
+const stDari = (p: IncentiveProjectRow) => statusInsentif(p, tahapan[p.id] ?? []);
+cek('status insentif', proyek.map(stDari), ['nominal', 'tahapan', 'berjalan', 'selesai']);
+
+const tanpaFilter = ringkasanPie(proyek, { brand: '', mode: '', tahun: null, status: '' }, stDari);
+const ringkas = (x: { label: string; value: number }[]) => x.map(i => `${i.label}=${i.value}`);
+cek('pie brand', ringkas(tanpaFilter.brand), ['IVP=2', 'MVI=1', 'Brand belum diisi=1']);
+cek('pie mode', ringkas(tanpaFilter.mode), ['Onsite=1', 'Remote=2', 'Mode belum diisi=1']);
+cek('pie tahun terbaru dulu', ringkas(tanpaFilter.tahun), ['Tahun 2026=3', 'Tahun 2025=1']);
+
+const pilihIvp = ringkasanPie(proyek, { brand: 'IVP', mode: '', tahun: null, status: '' }, stDari);
+cek('pie brand tidak menyaring dirinya sendiri', ringkas(pilihIvp.brand), ringkas(tanpaFilter.brand));
+cek('pie lain ikut filter brand', ringkas(pilihIvp.mode), ['Onsite=1', 'Remote=1']);
+cek('lolosFilter gabungan', proyek.filter(p => lolosFilter(p, { brand: 'IVP', mode: 'remote', tahun: 2025, status: '' }, stDari(p))).map(p => p.id), ['c']);
 
 process.exit(gagal ? 1 : 0);

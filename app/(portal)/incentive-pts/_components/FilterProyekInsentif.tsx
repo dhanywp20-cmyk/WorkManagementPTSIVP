@@ -4,7 +4,7 @@ import { bisaKonfig, bisaInput } from './aturan-halaman';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { formatRupiah } from './calc';
 import { useKonteksInsentif } from './konteks-insentif';
-import type { FilterBrand, FilterMode } from './filter-proyek';
+import { LABEL_STATUS, type FilterBrand, type FilterMode, type FilterStatus, type StatusInsentif } from './filter-proyek';
 
 export function FilterProyekInsentif() {
   const k = useKonteksInsentif();
@@ -13,12 +13,12 @@ export function FilterProyekInsentif() {
   const {
     bastYearsProjects, filterBastYear, filteredProjects, kandidatBulkGenerate, kandidatGabung, pilihHapus, searchProject, setBulkGenerateConfirm,
     setFilterBastYear, setKonfirmGabung, setPilihHapus, setSearchProject,
-    filterBrand, filterMode, filterTahunProyek, setFilterBrand, setFilterMode, setFilterTahunProyek, tahunProyekTersedia,
+    filterBrand, filterMode, filterStatus, filterTahunProyek, setFilterBrand, setFilterMode, setFilterStatus, setFilterTahunProyek, tahunProyekTersedia,
   } = k.proyek;
   const pilihCls = 'px-3 py-2 rounded-lg text-sm outline-hidden bg-gray-50 border border-gray-200 text-gray-700 focus:ring-2 focus:ring-rose-400';
-  const adaFilter = !!searchProject || filterBastYear != null || filterTahunProyek != null || !!filterBrand || !!filterMode;
+  const adaFilter = !!searchProject || filterBastYear != null || filterTahunProyek != null || !!filterBrand || !!filterMode || !!filterStatus;
   const resetFilter = () => {
-    setSearchProject(''); setFilterBastYear(null); setFilterTahunProyek(null); setFilterBrand(''); setFilterMode('');
+    setSearchProject(''); setFilterBastYear(null); setFilterTahunProyek(null); setFilterBrand(''); setFilterMode(''); setFilterStatus('');
   };
   const { exporting, handleExportSummary, setSummaryExportYear, summaryExportYear } = k.ekspor;
   const { mintaKonfirmasiHapus } = k.aksi;
@@ -58,6 +58,14 @@ export function FilterProyekInsentif() {
             <option value="onsite">Onsite</option>
             <option value="kosong">Mode belum diisi</option>
           </select>
+          {bisaInput(currentUser) && (
+            <select aria-label="Filter Status Insentif" value={filterStatus}
+              onChange={e => setFilterStatus(e.target.value as FilterStatus)}
+              className={pilihCls}>
+              <option value="">Semua Status</option>
+              {(Object.keys(LABEL_STATUS) as StatusInsentif[]).map(s => <option key={s} value={s}>{LABEL_STATUS[s]}</option>)}
+            </select>
+          )}
           {adaFilter && (
             <button type="button" onClick={resetFilter}
               className="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">
