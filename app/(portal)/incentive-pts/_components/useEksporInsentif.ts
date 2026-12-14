@@ -7,7 +7,7 @@ import { type CurrentUser } from './aturan-halaman';
 export interface EksporInsentifKonteks {
   allUsers: CurrentUser[];
   currentUser: CurrentUser | null;
-  filterBastYear: number | null;
+  labelTahun: string;
   mySplitsInYear: IncentiveSplit[];
   notify: (type: "success" | "error", msg: string) => void;
   projects: IncentiveProjectRow[];
@@ -20,7 +20,7 @@ export interface EksporInsentifKonteks {
 }
 
 export function useEksporInsentif(k: EksporInsentifKonteks) {
-  const { allUsers, currentUser, filterBastYear, mySplitsInYear, notify, projects, setExporting, setExportingSaya, summaryExportYear, tahunAktif, trancheById, tranches } = k;
+  const { allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, summaryExportYear, tahunAktif, trancheById, tranches } = k;
   const siapkanDataExport = async () => {
     const mgr = await managerUtama();
     const managerUserId = (mgr?.id || '') as string;
@@ -59,7 +59,7 @@ export function useEksporInsentif(k: EksporInsentifKonteks) {
         trancheById,
         projectById,
         userName: currentUser.full_name || currentUser.username || 'Saya',
-        year: filterBastYear,
+        keterangan: labelTahun,
       });
       notify('success', 'Export Insentif Saya berhasil!');
     } catch (err: unknown) { notify('error', 'Export gagal: ' + (err as Error).message); }

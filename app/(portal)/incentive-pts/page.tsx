@@ -29,7 +29,7 @@ import { useTahapanInsentif } from './_components/useTahapanInsentif';
 import { IsiInsentif } from './_components/IsiInsentif';
 import { KonteksInsentif, type NilaiKonteksInsentif } from './_components/konteks-insentif';
 import { LoadingScreen } from '@/components/shared/LoadingScreen';
-import { lolosFilter, ringkasanPie, statusInsentif, tahunProyek, type FilterBrand, type FilterMode, type FilterStatus, type StatusInsentif } from './_components/filter-proyek';
+import { FILTER_KOSONG, labelTahunFilter, lolosFilter, ringkasanPie, statusInsentif, tahunProyek, type FilterProyek, type StatusInsentif } from './_components/filter-proyek';
 
 export default function IncentivePTSPage() {
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
@@ -69,15 +69,11 @@ export default function IncentivePTSPage() {
   const [showGenerateModal, setShowGenerateModal] = useState(false);
   const [generateProject, setGenerateProject] = useState<IncentiveProjectRow | null>(null);
 
-  const [filterBastYear, setFilterBastYear] = useState<number | null>(null);
-  const [filterBrand, setFilterBrand] = useState<FilterBrand>('');
-  const [filterMode, setFilterMode] = useState<FilterMode>('');
-  const [filterTahunProyek, setFilterTahunProyek] = useState<number | null>(null);
-  const [filterStatus, setFilterStatus] = useState<FilterStatus>('');
+  const [filterProyek, setFilterProyek] = useState<FilterProyek>(FILTER_KOSONG);
   const [bulkGenerateConfirm, setBulkGenerateConfirm] = useState<IncentiveProjectRow[] | null>(null);
   const [bulkGenerating, setBulkGenerating] = useState(false);
   const [bulkGenerateResult, setBulkGenerateResult] =
-    useState<{ tahun: number; berhasil: string[]; gagal: { nama: string; alasan: string }[]; dilewati: string[] } | null>(null);
+    useState<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string }[]; dilewati: string[] } | null>(null);
   const [summaryExportYear, setSummaryExportYear] = useState<number | null>(null);
 
   const [batalBatch, setBatalBatch] = useState<number | null>(null);
@@ -147,18 +143,14 @@ export default function IncentivePTSPage() {
     if (!s) { s = statusInsentif(p, tahapanPerProyek.get(p.id) ?? []); statusCache.set(p.id, s); }
     return s;
   };
-  const filterRingkas = { brand: filterBrand, mode: filterMode, tahun: filterTahunProyek, status: filterStatus };
   const proyekDasar = projects.filter(p =>
     (!searchProject || p.project_name.toLowerCase().includes(searchProject.toLowerCase()) || (p.assign_name || '').toLowerCase().includes(searchProject.toLowerCase()))
   ).filter(p => canSeeAll || userInProject(p))
-    .filter(p => bolehLihatBrand(currentUser?.incentive_brand_scope, p.brand))
-    .filter(p => filterBastYear == null
-      || (p.bast_date && new Date(p.bast_date).getFullYear() === filterBastYear));
-  const filteredProjects = proyekDasar.filter(p => lolosFilter(p, filterRingkas, statusDari(p)));
-  const pieProyek = ringkasanPie(proyekDasar, filterRingkas, statusDari);
-  const tahunProyekTersedia = [...new Set(
-    projects.map(tahunProyek).filter((y): y is number => y != null),
-  )].sort((a, b) => b - a);
+    .filter(p => bolehLihatBrand(currentUser?.incentive_brand_scope, p.brand));
+  const filteredProjects = proyekDasar.filter(p => lolosFilter(p, filterProyek, statusDari(p)));
+  const pieProyek = ringkasanPie(proyekDasar, filterProyek, statusDari);
+  const labelTahun = labelTahunFilter(filterProyek.tahun);
+  const tahunProyekById = new Map(projects.map(p => [p.id, tahunProyek(p)]));
   const bastYearsProjects = [...new Set(
     projects.filter(p => p.bast_date).map(p => new Date(p.bast_date as string).getFullYear()),
   )].sort((a, b) => b - a);
@@ -167,9 +159,8 @@ export default function IncentivePTSPage() {
   const mySplitsInYear = currentUser
     ? allSplits.filter(s => {
         if (s.user_id !== currentUser.id) return false;
-        if (filterBastYear == null) return true;
-        const tr = s.tranche_id ? trancheById.get(s.tranche_id) : null;
-        return tr ? tr.payment_year === filterBastYear : false;
+        if (!filterProyek.tahun.length) return true;
+        return filterProyek.tahun.includes(tahunProyekById.get(s.project_id) ?? -1);
       })
     : [];
   const myTotalInsentif = mySplitsInYear.reduce((sum, s) => sum + (s.amount || 0), 0);
@@ -189,9 +180,9 @@ export default function IncentivePTSPage() {
   const pendingNominal = projects.filter(p => !(p.incentive_value || 0)).length;
   const pendingTranche = tranches.filter(t => t.status === 'pending').length;
 
-  const { handleSaveNominal, handleGenerateTranches, kandidatBulkGenerate, jalankanBulkGenerate, handleBatchProcess, jalankanBatalBatch, jalankanHapusTahapan } = useTahapanInsentif({ batalBatch, batchYear, bulkGenerateConfirm, currentUser, filterBastYear, filteredProjects, generateProject, hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches });
+  const { handleSaveNominal, handleGenerateTranches, kandidatBulkGenerate, jalankanBulkGenerate, handleBatchProcess, jalankanBatalBatch, jalankanHapusTahapan } = useTahapanInsentif({ batalBatch, batchYear, bulkGenerateConfirm, currentUser, filteredProjects, generateProject, labelTahun, hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches });
 
-  const { handleExportSummary, handleExportInsentifSaya, handleExportBatch } = useEksporInsentif({ allUsers, currentUser, filterBastYear, mySplitsInYear, notify, projects, setExporting, setExportingSaya, summaryExportYear, tahunAktif, trancheById, tranches });
+  const { handleExportSummary, handleExportInsentifSaya, handleExportBatch } = useEksporInsentif({ allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, summaryExportYear, tahunAktif, trancheById, tranches });
 
   const { konfirmasiMarkPaid, cariUser, setCariUser, handleSetBrandScope, handleSetAkses, handleSetProjectBrand } = usePengaturanInsentif({ currentUser, detailProject, loadAll, notify, openProjectDetail, setAllUsers, setConfirmState, setMarkingPaid, setProjects });
 
@@ -208,8 +199,8 @@ export default function IncentivePTSPage() {
     sesi: { allUsers, currentUser, loading, notify, tab, tahunAktif, thCls },
     izin: { bolehHapus },
     saya: { exportingSaya, handleExportInsentifSaya, myPaidInsentif, myPendingInsentif, myProjectCount, mySplitsInYear, myTotalInsentif },
-    proyek: { bastYearsProjects, brandEditFor, filterBastYear, filterBrand, filterMode, filterStatus, filterTahunProyek, filteredProjects, pieProyek, setFilterStatus, hal, kandidatBulkGenerate, kandidatGabung, pilihHapus, searchProject, setBrandEditFor,
-      setBulkGenerateConfirm, setFilterBastYear, setFilterBrand, setFilterMode, setFilterTahunProyek, setKonfirmGabung, tahunProyekTersedia, setPilihHapus, setSearchProject, togglePilih },
+    proyek: { bastYearsProjects, brandEditFor, filterProyek, filteredProjects, labelTahun, pieProyek, setFilterProyek, hal, kandidatBulkGenerate, kandidatGabung, pilihHapus, searchProject, setBrandEditFor,
+      setBulkGenerateConfirm, setKonfirmGabung, setPilihHapus, setSearchProject, togglePilih },
     tahapan: { allSplits, filteredTranches, konfirmasiMarkPaid, lateTickets, markingPaid, muatUlangLampiran, setBatalBatch, setBatchConfirm, setBatchYear, setFilterYear, setKetikBatalBatch, skema, totalPool,
       tranches, uniqueYears },
     akses: { cariUser, handleSetAkses, handleSetBrandScope, setCariUser, muatUlang: loadAll },
@@ -270,7 +261,7 @@ export default function IncentivePTSPage() {
       />
 
       <ModalKonfirmGenerateMassal
-        bulkGenerateConfirm={bulkGenerateConfirm} bulkGenerating={bulkGenerating} filterBastYear={filterBastYear} jalankanBulkGenerate={jalankanBulkGenerate} setBulkGenerateConfirm={setBulkGenerateConfirm}
+        bulkGenerateConfirm={bulkGenerateConfirm} bulkGenerating={bulkGenerating} labelTahun={labelTahun} jalankanBulkGenerate={jalankanBulkGenerate} setBulkGenerateConfirm={setBulkGenerateConfirm}
       />
 
       <ModalHasilGenerateMassal

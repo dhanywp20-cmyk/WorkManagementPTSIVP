@@ -12,7 +12,7 @@ export interface TahapanInsentifKonteks {
   batchYear: number;
   bulkGenerateConfirm: IncentiveProjectRow[] | null;
   currentUser: CurrentUser | null;
-  filterBastYear: number | null;
+  labelTahun: string;
   filteredProjects: IncentiveProjectRow[];
   generateProject: IncentiveProjectRow | null;
   hapusTahapan: IncentiveProjectRow | null;
@@ -25,7 +25,7 @@ export interface TahapanInsentifKonteks {
   setBatchConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
   setBatchProcessing: import("react").Dispatch<import("react").SetStateAction<boolean>>;
   setBulkGenerateConfirm: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[] | null>>;
-  setBulkGenerateResult: import("react").Dispatch<import("react").SetStateAction<{ tahun: number; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
+  setBulkGenerateResult: import("react").Dispatch<import("react").SetStateAction<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
   setBulkGenerating: import("react").Dispatch<import("react").SetStateAction<boolean>>;
   setGenerateProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
   setGenerating: import("react").Dispatch<import("react").SetStateAction<boolean>>;
@@ -43,7 +43,7 @@ export interface TahapanInsentifKonteks {
 }
 
 export function useTahapanInsentif(k: TahapanInsentifKonteks) {
-  const { batalBatch, batchYear, bulkGenerateConfirm, currentUser, filterBastYear, filteredProjects, generateProject, hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches } = k;
+  const { batalBatch, batchYear, bulkGenerateConfirm, currentUser, filteredProjects, generateProject, labelTahun, hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches } = k;
   const handleSaveNominal = async () => {
     if (!nominalProject) return;
     if (!nominalValue || Number(nominalValue) <= 0) { notify('error', 'Nominal incentive harus > 0'); return; }
@@ -102,18 +102,18 @@ export function useTahapanInsentif(k: TahapanInsentifKonteks) {
     loadAll();
   };
 
-  const kandidatBulkGenerate = (tahun: number): IncentiveProjectRow[] => {
+  const kandidatBulkGenerate = (): IncentiveProjectRow[] => {
     const punyaTahapan = new Set(tranches.map(t => t.project_id));
     return filteredProjects.filter(p =>
-      p.bast_date && new Date(p.bast_date).getFullYear() === tahun
+      p.bast_date
       && (p.incentive_value || 0) > 0
       && !punyaTahapan.has(p.id));
   };
 
   const jalankanBulkGenerate = async () => {
-    if (!bulkGenerateConfirm || !bulkGenerateConfirm.length || !skema || filterBastYear == null) return;
+    if (!bulkGenerateConfirm || !bulkGenerateConfirm.length || !skema) return;
     setBulkGenerating(true);
-    const tahun = filterBastYear;
+    const tahun = labelTahun;
     const ids = bulkGenerateConfirm.map(p => p.id);
     const { data: sudahAdaRows } = await supabase
       .from('incentive_tranches').select('project_id').in('project_id', ids);
@@ -133,7 +133,7 @@ export function useTahapanInsentif(k: TahapanInsentifKonteks) {
         action: 'create', module: 'incentive-pts',
         target_id: p.id, target_name: p.project_name,
         new_value: 'tahapan dibuat',
-        notes: `Dibuat lewat Generate Tahapan Massal · Tahun BAST ${tahun}`,
+        notes: `Dibuat lewat Generate Tahapan Massal · ${tahun}`,
       });
     }
     setBulkGenerateResult({ tahun, berhasil, gagal, dilewati });
