@@ -6,16 +6,16 @@ import { IncentiveProjectRow, formatRupiah } from './calc';
 export interface ModalKonfirmGenerateMassalProps {
   bulkGenerateConfirm: IncentiveProjectRow[] | null;
   bulkGenerating: boolean;
-  filterBastYear: number | null;
+  labelTahun: string;
   jalankanBulkGenerate: () => Promise<void>;
   setBulkGenerateConfirm: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[] | null>>;
 }
 
-export function ModalKonfirmGenerateMassal({ bulkGenerateConfirm, bulkGenerating, filterBastYear, jalankanBulkGenerate, setBulkGenerateConfirm }: ModalKonfirmGenerateMassalProps) {
+export function ModalKonfirmGenerateMassal({ bulkGenerateConfirm, bulkGenerating, labelTahun, jalankanBulkGenerate, setBulkGenerateConfirm }: ModalKonfirmGenerateMassalProps) {
   if (!bulkGenerateConfirm) return null;
   const tutup = () => { if (!bulkGenerating) setBulkGenerateConfirm(null); };
   return (
-    <Modal buka onTutup={tutup} judul={`Generate Tahapan untuk ${bulkGenerateConfirm.length} project - Tahun BAST ${filterBastYear}?`}
+    <Modal buka onTutup={tutup} judul={`Generate Tahapan untuk ${bulkGenerateConfirm.length} project · ${labelTahun}?`}
       footer={<>
         <TombolModal onClick={tutup} disabled={bulkGenerating}>Batal</TombolModal>
         <TombolModal jenis="utama" onClick={() => { void jalankanBulkGenerate(); }} disabled={bulkGenerating}>{bulkGenerating ? 'Memproses...' : `Generate ${bulkGenerateConfirm.length} Tahapan`}</TombolModal>

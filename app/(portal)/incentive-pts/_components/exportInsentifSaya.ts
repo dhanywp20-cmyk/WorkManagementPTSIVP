@@ -9,7 +9,7 @@ export interface DataExportInsentifSaya {
   trancheById: Map<string, IncentiveTranche>;
   projectById: Map<string, IncentiveProjectRow>;
   userName: string;
-  year?: number | null;
+  keterangan?: string;
 }
 
 const ROLE_LABEL: Record<string, string> = {
@@ -21,7 +21,7 @@ const STATUS_LABEL: Record<string, string> = {
 const RUPIAH_FMT = '#,##0;(#,##0);"-"';
 
 export async function exportInsentifSaya(data: DataExportInsentifSaya) {
-  const { splits, trancheById, projectById, userName, year } = data;
+  const { splits, trancheById, projectById, userName, keterangan } = data;
 
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Work Management PTS IVP';
@@ -30,7 +30,7 @@ export async function exportInsentifSaya(data: DataExportInsentifSaya) {
 
   ws.mergeCells('A1:F1');
   const cTitle = ws.getCell('A1');
-  cTitle.value = `Insentif Saya — ${userName}${year != null ? ` (Tahun BAST ${year})` : ' (Semua Tahun)'}`;
+  cTitle.value = `Insentif Saya — ${userName}${keterangan && keterangan !== 'semua tahun' ? ` (${keterangan})` : ' (Semua Tahun)'}`;
   cTitle.font = { bold: true, size: 13, name: 'Arial' };
   cTitle.alignment = { horizontal: 'center', vertical: 'middle' };
   ws.getRow(1).height = 22;
@@ -99,6 +99,6 @@ export async function exportInsentifSaya(data: DataExportInsentifSaya) {
   }
 
   const buf = await wb.xlsx.writeBuffer();
-  const namaFile = `Insentif Saya - ${userName}${year != null ? ` - ${year}` : ''}.xlsx`;
+  const namaFile = `Insentif Saya - ${userName}${keterangan && keterangan !== 'semua tahun' ? ` - ${keterangan}` : ''}.xlsx`;
   saveAs(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), namaFile);
 }

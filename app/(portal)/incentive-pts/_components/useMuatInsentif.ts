@@ -1,6 +1,10 @@
 'use client';
 
-import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, fetchIncentiveProjects, fetchTranches, fetchVisibleSplits, fetchSupportFromTickets, jendelaSupportTahap, fetchLateTickets, findUpline, resolveUserId, OrgUser, ambilSkema, type SkemaInsentif } from './calc';
+import {
+  IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, fetchIncentiveProjects, fetchTranches, fetchVisibleSplits,
+  fetchSupportFromTickets, jendelaSupportTahap, fetchLateTickets, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek,
+  tempelRiwayatAtasan, ambilSkema, type SkemaInsentif,
+} from './calc';
 import { supabase } from '@/lib/supabase';
 import { type CurrentUser } from './aturan-halaman';
 
@@ -41,7 +45,8 @@ export function useMuatInsentif(k: MuatInsentifKonteks) {
     ]);
     if (usersRes.data) {
       const atasanMap = new Map<string, string | null>((orgRes.data ?? []).map((r: { id: string; atasan_id: string | null }) => [r.id, r.atasan_id]));
-      setAllUsers((usersRes.data as CurrentUser[]).map(u => ({ ...u, atasan_id: atasanMap.get(u.id as string) ?? null })));
+      const dasar = (usersRes.data as CurrentUser[]).map(u => ({ ...u, atasan_id: atasanMap.get(u.id as string) ?? null }));
+      setAllUsers(await tempelRiwayatAtasan(dasar) as CurrentUser[]);
     }
     if (ptsTeamRes.data) setPtsTeamMappings(ptsTeamRes.data as { staff_user_id: string; supervisor_user_id: string }[]);
     const { data: trouble } = await supabase.from('reminders').select('project_name, assigned_to, assign_name').eq('category', 'Troubleshooting').eq('status', 'done');
@@ -70,8 +75,9 @@ export function useMuatInsentif(k: MuatInsentifKonteks) {
     const rapikan = (v: string) => (v ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
     const orgList = allUsers as unknown as OrgUser[];
     const picIdDetail = resolveUserId((p.pic_id || p.assigned_to) as string, p.assign_name, orgList);
-    const supDetail = findUpline(picIdDetail, 'Supervisor', orgList);
-    const mgrDetail = findUpline(picIdDetail, 'Manager', orgList);
+    const tglAcuan = tanggalAcuanProyek(p);
+    const supDetail = findUpline(picIdDetail, 'Supervisor', orgList, tglAcuan);
+    const mgrDetail = findUpline(picIdDetail, 'Manager', orgList, tglAcuan);
     const picPenunjuk = new Set([
       p.assign_name, p.assigned_to, p.pic_id, picIdDetail,
       supDetail?.id, supDetail?.full_name,

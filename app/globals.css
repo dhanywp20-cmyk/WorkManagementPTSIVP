@@ -882,6 +882,17 @@ html.gaya-matte:not(.gelap) .kaca-tombol {
 /* Baris temuan + periode */
 .bb-baris-judul { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--gb-ffffff, #fff); border: 1px solid rgba(226, 232, 240, .8); }
 .bb-periode { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.bb-tindak { display: flex; flex: 1 1 auto; align-items: baseline; flex-wrap: wrap; row-gap: 6px; min-width: 0; }
+.bb-tindak-judul { padding-right: 14px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748b; white-space: nowrap; }
+.bb-tindak-item, .bb-tindak-sisa { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 14px; border-left: 1px solid rgba(203, 213, 225, .8); white-space: nowrap; }
+.bb-tindak-item { font-size: 12.5px; font-weight: 500; color: var(--gt-334155, #334155); text-align: left; }
+.bb-tindak-item:not(:disabled):hover span { text-decoration: underline; text-underline-offset: 3px; }
+.bb-tindak-item i { flex-shrink: 0; align-self: center; width: 7px; height: 7px; border-radius: 99px; background: #d97706; }
+.bb-tindak-item b { font-size: 13.5px; font-weight: 700; color: var(--gt-0f172a, #0f172a); font-variant-numeric: tabular-nums; }
+.bb-tindak-item em { font-style: normal; font-size: 11.5px; font-weight: 600; color: #b45309; }
+.bb-tindak-item[data-nada="merah"] i { background: #dc2626; }
+.bb-tindak-item[data-nada="merah"] em { color: #dc2626; }
+.bb-tindak-sisa { font-size: 12px; color: #94a3b8; cursor: default; }
 .bb-segmen { display: inline-flex; gap: 2px; max-width: 100%; padding: 3px; border-radius: 10px; background: var(--gb-e8edf3, #e8edf3); overflow-x: auto; scrollbar-width: none; }
 .gulir-tanpa-bilah { scrollbar-width: none; }
 .gulir-tanpa-bilah::-webkit-scrollbar { display: none; }
@@ -925,7 +936,11 @@ html.gaya-matte:not(.gelap) .kaca-tombol {
 /* Daily Report Tim (kiri) + Kinerja anggota tim (kanan): satu baris, tinggi sama. */
 .bb-lapor-tim { display: flex; flex-direction: column; min-width: 0; }
 .bb-lapor-tim > * { flex: 1 1 auto; min-height: 0; }
-.bb-lapor-tim .bb-isi-ubin { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.bb-lapor-tim .bb-isi-ubin { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.bb-lapor-tim .bb-isi-ubin::-webkit-scrollbar-thumb { background: transparent; }
+.bb-lapor-tim:hover .bb-isi-ubin { scrollbar-color: rgba(99, 102, 241, 0.3) transparent; }
+.bb-lapor-tim:hover .bb-isi-ubin::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); }
+.bb-lapor-daftar { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: 14px; }
 @container (min-width: 1061px) {
   .bb-baris:has(.bb-kinerja) .bb-lapor-tim { contain: size; }
 }
@@ -1068,6 +1083,7 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
 .bb-antre b { flex-shrink: 0; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; }
 .bb-antre-ada, .bb-antre-dua b { color: var(--gt-0f172a, #0f172a); }
 .bb-antre-dua b.text-red-600 { color: #dc2626; }
+.bb-antre b.bb-antre-merah { color: #dc2626; }
 .bb-pie-wadah { container-type: inline-size; }
 .bb-pie-kisi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .bb-pie-sel { min-width: 0; container-type: inline-size; }
@@ -1127,8 +1143,39 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
   .bb-samping { order: -1; height: auto; min-height: 0; }
   .bb-utama:has(> .bb-kiri) > .bb-samping { min-height: 0; }
 }
+
+/* Beranda tanpa Analytics (guest/sales): Agenda di kanan setinggi kartu utama (Analytics Saya + Jadwal minggu
+   ini); Piket, Learning & Quiz di bawahnya memakai lebar penuh. */
+.bb-tumpuk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.bb-muat > .bb-wadah > .bb-tumpuk { margin-bottom: 0; }
+@media (min-width: 1024px) and (min-height: 600px) { .bb-muat .bb-tumpuk { gap: 14px; } }
+/* Jadwal minggu ini: kalender per hari bila kartu cukup lebar (lebar kartu, bukan layar); kartu sempit & HP memakai daftar bertumpuk. */
+.bb-stat { background: var(--gb-ffffff, #fff); border: 1px solid rgba(15, 23, 42, .10); box-shadow: 0 1px 2px rgba(15, 23, 42, .06); transition: border-color .15s ease, box-shadow .15s ease; }
+.bb-stat:hover { border-color: rgba(15, 23, 42, .22); box-shadow: 0 2px 8px rgba(15, 23, 42, .08); }
+.bb-stat[data-perhatian="kuning"] { border-color: rgba(217, 119, 6, .45); background-image: linear-gradient(180deg, rgba(245, 158, 11, .09), transparent 70%); }
+.bb-stat[data-perhatian="merah"] { border-color: rgba(220, 38, 38, .45); background-image: linear-gradient(180deg, rgba(239, 68, 68, .08), transparent 70%); }
+.bb-stat-pil { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; line-height: 16px; white-space: nowrap; }
+.bb-stat-pil i { width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
+.bb-stat-pil[data-nada="kuning"] { background: rgba(245, 158, 11, .16); color: #b45309; }
+.bb-stat-pil[data-nada="merah"] { background: rgba(239, 68, 68, .14); color: #b91c1c; }
+.bb-stat-pil[data-nada="hijau"] { background: rgba(16, 185, 129, .12); color: #047857; }
+.bb-stat-sorot > div:first-child { color: #b45309; }
+.bb-stat[data-perhatian="merah"] .bb-stat-sorot > div:first-child { color: #b91c1c; }
+.bb-jm { container: jadwal-minggu / inline-size; }
+.bb-jm-kalender { display: none; }
+@container jadwal-minggu (min-width: 860px) {
+  .bb-jm-kalender { display: grid; }
+  .bb-jm-hp { display: none; }
+}
+@container (min-width: 801px) {
+  .bb-utama.bb-atas:has(> .bb-samping) { grid-template-columns: minmax(0, 1fr) 300px; }
+  .bb-utama.bb-atas > .bb-samping { height: 0; min-height: max(100%, 210px); }
+  .bb-utama.bb-atas > .bb-samping:only-child { grid-column: 1 / -1; }
+}
 @container (max-width: 560px) {
   .bb-baris-judul { padding: 10px; }
+  .bb-tindak-judul { width: 100%; }
+  .bb-tindak-item, .bb-tindak-sisa { padding: 2px 12px 2px 0; border-left: 0; }
   .bb-periode { width: 100%; }
   .bb-periode > .bb-segmen { display: flex; width: 100%; }
   .bb-periode > .bb-segmen button { flex: 1 0 auto; padding: 5px 4px; font-size: 11.5px; }

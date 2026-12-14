@@ -109,3 +109,22 @@ function jarakSatuBenda(m: Mesin, g: T.Group, b: Benda, k: Kotak) {
   if (b.elev > 0.05) garis([b.x, 0, Math.max(...zs) + 0.01], [b.x, b.elev, Math.max(...zs) + 0.01], b.elev);
   if (b.elev > 0.3 && k.t - b.elev - b.h > 0.02) garis([b.x, b.elev + b.h, Math.max(...zs) + 0.01], [b.x, k.t, Math.max(...zs) + 0.01], k.t - b.elev - b.h);
 }
+
+export function gambarPratinjauUkur(m: Mesin, awal: Titik | null, titik: Titik | null, magnet: boolean) {
+  const g = grup(m, 'presisi-pratinjau-ukur');
+  if (!titik) return;
+  const { THREE } = m;
+  const bahan = new THREE.MeshBasicMaterial({ color: magnet ? 0x2563eb : 0xdc2626, depthTest: false, transparent: true, opacity: 0.9 });
+  const s = new THREE.Mesh(new THREE.SphereGeometry(magnet ? 0.03 : 0.022, 12, 8), bahan);
+  s.position.set(...titik); s.renderOrder = 6; g.add(s);
+  if (!awal) return;
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...awal), new THREE.Vector3(...titik)]);
+  const l = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: 0xdc2626, dashSize: 0.05, gapSize: 0.03, depthTest: false }));
+  l.computeLineDistances(); l.renderOrder = 6; g.add(l);
+  const el = document.createElement('div');
+  el.style.cssText = 'padding:1px 6px;border-radius:6px;background:#fff;color:#dc2626;border:1.5px solid #dc2626;font:700 11.5px system-ui,sans-serif;white-space:nowrap;pointer-events:none';
+  el.textContent = formatPanjang(Math.hypot(titik[0] - awal[0], titik[1] - awal[1], titik[2] - awal[2]));
+  const lb = new m.CSS2DObject(el);
+  lb.position.set((awal[0] + titik[0]) / 2, (awal[1] + titik[1]) / 2, (awal[2] + titik[2]) / 2);
+  g.add(lb);
+}

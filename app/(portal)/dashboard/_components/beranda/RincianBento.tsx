@@ -15,9 +15,8 @@ const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
 type Buka = (key: string) => void;
 type Sel = { d: number };
 
-export function daftarAntrean(kpi: KPIData | null, s: SorotanModul): BarisAntrean[] {
-  return [{ kunci: 'tiket', label: 'Tiket menunggu approval', jumlah: kpi?.tickets.waitingApproval ?? 0, menu: 'ticket-troubleshooting' }, ...s.antrean]
-    .filter(a => a.jumlah > 0).sort((a, b) => b.jumlah - a.jumlah);
+export function daftarAntrean(s: SorotanModul): BarisAntrean[] {
+  return s.antrean.filter(a => a.jumlah > 0).sort((a, b) => Number(!!b.mendesak) - Number(!!a.mendesak) || b.jumlah - a.jumlah);
 }
 
 const ANTREAN_TAMPIL = 3;
@@ -26,13 +25,13 @@ export function UbinMenunggu({ d, antrean, openMenu }: Sel & { antrean: BarisAnt
   const total = antrean.reduce((n, a) => n + a.jumlah, 0);
   const tampil = antrean.slice(0, ANTREAN_TAMPIL);
   return (
-    <KartuAngka d={d} judul="Menunggu keputusan" nilai={total} satuan={total ? 'hal perlu diputuskan' : 'semua beres'} warnaNilai={total ? '#b45309' : undefined}>
-      {total === 0 ? <p className="bb-catatan text-emerald-700">✓ Tidak ada approval yang tertunda.</p> : (
+    <KartuAngka d={d} judul="Menunggu keputusan" nilai={total} satuan={total ? 'hal perlu ditindak' : 'semua beres'} warnaNilai={total ? '#b45309' : undefined}>
+      {total === 0 ? <p className="bb-catatan text-emerald-700">✓ Tidak ada antrean yang tertunda.</p> : (
         <div className="flex flex-col -mb-1">
           {tampil.map(a => (
             <button key={a.kunci} type="button" disabled={!a.menu} onClick={() => a.menu && openMenu(a.menu)} className="bb-antre">
               <span className="truncate">{a.label}</span>
-              <b className="bb-antre-ada">{a.jumlah}</b>
+              <b className={a.mendesak ? 'bb-antre-ada bb-antre-merah' : 'bb-antre-ada'} title={a.detail}>{a.jumlah}</b>
             </button>
           ))}
           {antrean.length > ANTREAN_TAMPIL && <p className="bb-catatan mt-1">+{antrean.length - ANTREAN_TAMPIL} antrean lain</p>}

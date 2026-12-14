@@ -10,6 +10,7 @@ import {
   UbinMenunggu, daftarAntrean,
 } from './RincianBento';
 import { useSorotanModul } from './useSorotanModul';
+import { BarisTindak, susunTindak } from './BarisTindak';
 import { Angka, Bilah, GrafikKolom, IkonPanah, fmtId } from './grafik';
 import { KartuJadwalTim } from './KartuJadwalTim';
 import { KartuKinerjaTim } from './KartuKinerjaTim';
@@ -102,13 +103,13 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
   const fmtRentang = (s: string, tahun = false) => new Date(`${s}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', ...(tahun ? { year: 'numeric' } : {}) });
   const kataPeriode = DAFTAR_PERIODE.find(p => p.kunci === periode)?.label.toLowerCase() ?? '';
 
-  const temuan = !kpi ? null : [
-    !ada('terlambat') && terlambat > 0 ? `${terlambat} pekerjaan terlambat` : '',
-    !adaDailyReport && !tim.loading && belumLapor > 0 ? `${belumLapor} anggota tanpa Daily Report & aktivitas` : '',
-    kpi.reminders.dueSoon > 0 ? `${kpi.reminders.dueSoon} jadwal jatuh tempo 7 hari ke depan` : '',
-  ].filter(Boolean).join(' · ') || 'Tidak ada hal mendesak di luar kartu di bawah';
+  const tindak = !kpi || s.loading ? null : susunTindak(s.antrean, {
+    terlambat: ada('terlambat') ? 0 : terlambat,
+    jatuhTempo: kpi.reminders.dueSoon,
+    belumLapor: adaDailyReport || tim.loading ? 0 : belumLapor,
+  });
 
-  const antrean = daftarAntrean(kpi, s);
+  const antrean = daftarAntrean(s);
   const dataSeri = seri === 'tiket' ? tiket : jadwal;
   const akhirPekan = [0, 6].includes(new Date().getDay());
   const piket = [{ tim: 'IVP', nama: kpi?.piket.todayIVP }, { tim: 'UMP', nama: kpi?.piket.todayUMP }, { tim: 'MVI', nama: kpi?.piket.todayMvi }];
@@ -122,12 +123,8 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
   return (
     <div className="bb-beranda">
       <div className="bb-baris-judul bb-naik">
-        {ada('ringkasan') ? (
-          <p className="flex items-center gap-2 min-w-0 text-[13px] font-semibold text-slate-700">
-            <span aria-hidden="true" className="w-2 h-2 rounded-full shrink-0" style={{ background: terlambat > 0 ? MERAH : '#16a34a' }} />
-            {temuan ?? <span className="bb-kerangka w-64" aria-hidden="true" />}
-          </p>
-        ) : <span />}
+        {ada('ringkasan') ? <BarisTindak item={tindak} openMenu={openMenu} />
+          : <span />}
         <div className="bb-periode">
           <span className="text-[12px] font-medium text-slate-500 tabular-nums whitespace-nowrap">{fmtRentang(mulai)} – {fmtRentang(akhir, true)}</span>
           <div className="bb-segmen" role="group" aria-label="Periode ringkasan">

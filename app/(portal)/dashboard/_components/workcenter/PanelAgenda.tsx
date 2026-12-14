@@ -122,7 +122,7 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
       </div>
 
       {aksiCepat.length > 0 && (
-        <div className="grid grid-cols-2 gap-1.5 pt-3 mt-3 border-t border-slate-100 shrink-0">
+        <div className="hidden md:grid grid-cols-2 gap-1.5 pt-3 mt-3 border-t border-slate-100 shrink-0">
           {aksiCepat.map(a => (
             <button key={a.key} type="button" className="bb-aksi"
               onClick={() => (a.url ? openUrl(a.url, a.judul ?? a.label) : openMenu(a.key))}>

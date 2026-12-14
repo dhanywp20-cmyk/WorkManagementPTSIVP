@@ -6,10 +6,12 @@ import { statDari } from '@/lib/checklist/inti';
 import { hasFullAccess } from '@/lib/constants';
 import { hasMenu } from '../widgets/permissions';
 import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
+import { bolehPerbandingan } from '@/lib/perbandingan/inti';
+import { ingat } from '@/lib/cache-singkat';
 import type { User } from '../shared';
 
 export interface BarisProyek { id: string; nama: string; target: string; kendala: number; persen: number }
-export interface BarisAntrean { kunci: string; label: string; jumlah: number; menu: string }
+export interface BarisAntrean { kunci: string; label: string; jumlah: number; menu: string; detail?: string; mendesak?: boolean }
 export interface BarisUnit { id: string; barang: string; proyek: string; pic: string; hariLewat: number; kembali: string }
 export interface RingkasReview { rata: number; jumlah: number; terendahNama: string; terendahNilai: number }
 
@@ -98,6 +100,29 @@ async function muatReview(): Promise<RingkasReview | null> {
   return { rata: nilai.reduce((a, b) => a + b.skor, 0) / nilai.length, jumlah: nilai.length, terendahNama: terendah.nama, terendahNilai: terendah.skor };
 }
 
+async function muatTiket(namaHandler: string | null): Promise<{ jumlah: number; overdue: number } | null> {
+  const dasar = () => {
+    const q = supabase.from('tickets').select('id', { count: 'exact', head: true }).not('is_deleted', 'is', true);
+    return namaHandler ? q.eq('assign_name', namaHandler) : q;
+  };
+  const [jumlah, overdue] = await Promise.all([
+    hitung(dasar().not('status', 'in', '("Solved","Cancelled")')),
+    hitung(dasar().eq('status', 'Overdue')),
+  ]);
+  return jumlah === null ? null : { jumlah, overdue: overdue ?? 0 };
+}
+
+async function hitungPerbandingan(): Promise<number | null> {
+  try {
+    const r = await fetch('/api/tools-team/perbandingan/pengajuan?hitung=1', { credentials: 'include', cache: 'no-store' });
+    if (!r.ok) return null;
+    const j = await r.json() as { menunggu?: number | null };
+    return typeof j.menunggu === 'number' ? j.menunggu : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useSorotanModul(user: User): SorotanModul {
   const [hasil, setHasil] = useState<SorotanModul>(KOSONG);
   const kunci = JSON.stringify([user.id, user.role, user.allowed_menus, user.access_level]);
@@ -107,26 +132,35 @@ export function useSorotanModul(user: User): SorotanModul {
     const boleh = (menu: string) => hasFullAccess(user) || hasMenu(user, menu);
     const pengelola = hasFullAccess(user) || ['admin', 'superadmin'].includes((user.role ?? '').toLowerCase());
     const tahun = `${new Date().getFullYear()}-01-01`;
+    const tim = !pengelola && (user.role ?? '').toLowerCase() === 'team';
+    const catatan = () => supabase.from('tech_notes').select('id', { count: 'exact', head: true });
+    const muat = () => Promise.all([
+      boleh('project-progress') ? muatProyek().catch(() => []) : Promise.resolve([]),
+      pengelola ? hitungRequestSalesTertunda() : null,
+      pengelola ? hitung(supabase.from('project_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending').not('is_deleted', 'is', true)) : null,
+      pengelola ? hitung(catatan().eq('status', 'pending')) : null,
+      boleh('tech-note') ? hitung(catatan().eq('status', 'approved').gte('created_at', tahun)) : null,
+      pengelola ? hitung(supabase.from('lc_quiz_attempts').select('id', { count: 'exact', head: true }).eq('is_submitted', true).eq('grading_status', 'pending_review')) : null,
+      pengelola ? hitung(supabase.from('users').select('id', { count: 'exact', head: true }).eq('team_type', 'Pending Approval')) : null,
+      boleh('unit-movement') ? muatUnit().catch(() => null) : Promise.resolve(null),
+      boleh('form-bast') ? muatReview().catch(() => null) : Promise.resolve(null),
+      boleh('ticket-troubleshooting') ? muatTiket(tim ? user.full_name : null).catch(() => null) : null,
+      tim && boleh('tech-note') ? hitung(catatan().eq('author_id', user.id).eq('status', 'revision')) : null,
+      bolehPerbandingan(user) ? hitungPerbandingan() : null,
+    ]);
     (async () => {
-      const [proyek, jadwal, desain, approvalNote, disetujuiNote, koreksi, akun, unit, review] = await Promise.all([
-        boleh('project-progress') ? muatProyek().catch(() => []) : Promise.resolve([]),
-        pengelola ? hitungRequestSalesTertunda() : null,
-        pengelola ? hitung(supabase.from('project_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending')) : null,
-        pengelola ? hitung(supabase.from('tech_notes').select('id', { count: 'exact', head: true }).eq('status', 'pending')) : null,
-        boleh('tech-note') ? hitung(supabase.from('tech_notes').select('id', { count: 'exact', head: true }).eq('status', 'approved').gte('created_at', tahun)) : null,
-        pengelola ? hitung(supabase.from('lc_quiz_attempts').select('id', { count: 'exact', head: true }).eq('is_submitted', true).eq('grading_status', 'pending_review')) : null,
-        pengelola ? hitung(supabase.from('users').select('id', { count: 'exact', head: true }).eq('team_type', 'Pending Approval')) : null,
-        boleh('unit-movement') ? muatUnit().catch(() => null) : Promise.resolve(null),
-        boleh('form-bast') ? muatReview().catch(() => null) : Promise.resolve(null),
-      ]);
+      const [proyek, jadwal, desain, approvalNote, disetujuiNote, koreksi, akun, unit, review, tiket, revisiNote, banding] = await ingat(`sorotan:${kunci}`, muat, 60_000);
       if (!alive) return;
-      const antrean: BarisAntrean[] = [
+      const antrean: BarisAntrean[] = ([
+        tiket && { kunci: 'tiket', label: tim ? 'Ticket saya terbuka' : 'Ticket terbuka', jumlah: tiket.jumlah, menu: 'ticket-troubleshooting', detail: tiket.overdue ? `${tiket.overdue} overdue` : undefined, mendesak: tiket.overdue > 0 },
         { kunci: 'jadwal', label: 'Request jadwal belum di-assign', jumlah: jadwal, menu: 'reminder-schedule' },
-        { kunci: 'desain', label: 'Request design menunggu', jumlah: desain, menu: 'request-design-project' },
-        { kunci: 'note', label: 'Tech Note menunggu approval', jumlah: approvalNote, menu: 'tech-note' },
+        { kunci: 'desain', label: 'Request Design menunggu', jumlah: desain, menu: 'request-design-project' },
+        { kunci: 'note', label: 'Tech Note perlu review', jumlah: approvalNote, menu: 'tech-note' },
+        { kunci: 'revisi-note', label: 'Tech Note saya perlu revisi', jumlah: revisiNote, menu: 'tech-note' },
+        { kunci: 'banding', label: 'Perbandingan perlu verifikasi', jumlah: banding, menu: 'tools-team' },
         { kunci: 'koreksi', label: 'Jawaban quiz perlu dikoreksi', jumlah: koreksi, menu: 'learning-center' },
         { kunci: 'akun', label: 'Akun baru menunggu aktivasi', jumlah: akun, menu: '' },
-      ].filter((a): a is BarisAntrean => a.jumlah !== null);
+      ] as (Omit<BarisAntrean, 'jumlah'> & { jumlah: number | null } | null)[]).filter((a): a is BarisAntrean => !!a && a.jumlah !== null);
       setHasil({
         loading: false, proyek, antrean, unit, review,
         techNote: disetujuiNote === null ? null : { menunggu: approvalNote ?? 0, disetujui: disetujuiNote },

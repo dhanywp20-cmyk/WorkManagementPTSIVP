@@ -14,6 +14,7 @@ import { isPimpinan } from '@/lib/pimpinan';
 import { ambilPeringkatSaya, type HasilPeringkat } from '@/lib/kuis/peringkat';
 import { PopupJawabanQuiz } from './PopupJawabanQuiz';
 import { SalesAnalyticsWidget, hasSalesAnalyticsData } from './SalesAnalyticsWidget';
+import { JadwalMingguWidget } from './JadwalMingguWidget';
 
 import {
   type WidgetProps, type WidgetSize, type WidgetDef,
@@ -237,6 +238,7 @@ const ShowroomWidget: React.FC<WidgetProps> = ({ openMenu }) => {
 export const WIDGETS: WidgetDef[] = [
   { id: 'work-queue',     permission: (u) => !isPimpinan(u), priority: 0,   size: 'full', Component: PanelAgenda },
   { id: 'sales-analytics', permission: (u) => !canAccessAnalytics(u) && hasSalesAnalyticsData(u), priority: 0.5, size: 'full', Component: SalesAnalyticsWidget },
+  { id: 'jadwal-minggu',  permission: (u) => !canAccessAnalytics(u) && hasMenu(u, 'reminder-schedule'), priority: 0.6, size: 'full', Component: JadwalMingguWidget },
   { id: 'team-monitoring', permission: canSeeTeamMonitoring, priority: 1, size: 'full', Component: TeamMonitoringWidget },
   { id: 'analytics',       permission: canAccessAnalytics,   priority: 2, size: 'full', Component: AnalyticsNativeWidget },
   { id: 'showroom',        permission: (u) => !canAccessAnalytics(u),               priority: 6, size: 'md', Component: ShowroomWidget },

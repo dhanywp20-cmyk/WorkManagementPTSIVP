@@ -2,7 +2,7 @@
 
 import { ModalPortal } from '@/components/shared';
 import { bisaKonfig, bisaInput, type CurrentUser } from './aturan-halaman';
-import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser, type SkemaInsentif, formatRupiah, formatPct, ROLE_LABELS, TRANCHE_STATUS } from './calc';
+import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek, type SkemaInsentif, formatRupiah, formatPct, ROLE_LABELS, TRANCHE_STATUS } from './calc';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { PemuatTeks } from '@/components/shared/LoadingScreen';
 
@@ -84,8 +84,9 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                 const isEstimate = pool <= 0 || !detailProject.mode_penyelesaian;
                 const orgList = allUsers as unknown as OrgUser[];
                 const picId = resolveUserId((detailProject.pic_id || detailProject.assigned_to) as string, detailProject.assign_name, orgList);
-                const mgrUp = findUpline(picId, 'Manager', orgList);
-                const supUp = findUpline(picId, 'Supervisor', orgList);
+                const tglAcuan = tanggalAcuanProyek(detailProject);
+                const mgrUp = findUpline(picId, 'Manager', orgList, tglAcuan);
+                const supUp = findUpline(picId, 'Supervisor', orgList, tglAcuan);
                 const dbPtsMap = ptsTeamMappings.find(m => m.staff_user_id === detailProject.assigned_to);
                 const mgrUser = mgrUp
                   ? allUsers.find(u => u.id === mgrUp.id)
