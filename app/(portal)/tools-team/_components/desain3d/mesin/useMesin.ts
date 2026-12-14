@@ -160,7 +160,6 @@ export function useMesin(K: KeadaanDesain) {
         let turunDi: { x: number; y: number } | null = null;
         let ketukLalu: { t: number; x: number; y: number } | null = null;
         const turun = (e: PointerEvent) => { turunDi = { x: e.clientX, y: e.clientY }; };
-        // Penggaris 3D: titik dicari di layar (magnet dalam piksel, ikut zoom), pratinjau = titik yang dipasang saat klik.
         const vP = new THREE.Vector3();
         const cariUkur = (cx: number, cy: number) => {
           const alat = klikUkurRef.current; if (!alat) return null;

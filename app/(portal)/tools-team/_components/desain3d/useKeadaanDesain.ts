@@ -38,7 +38,6 @@ export const ambilKunci = (r: Ruang, b: Benda[], n: string) => JSON.stringify({ 
 
 export type KeadaanDesain = ReturnType<typeof useKeadaanDesain>;
 
-/** Penggaris 3D: `cari` = titik yang akan dipasang (untuk pratinjau & klik), `klik` = pasang titik itu. */
 export type AlatUkur3D = { awal: Titik | null; cari: (kena: Titik, kursor: [number, number], proyeksi: ProyeksiLayar) => { t: Titik; magnet: boolean }; klik: (t: Titik) => void };
 
 export function useKeadaanDesain() {

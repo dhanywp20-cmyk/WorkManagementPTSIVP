@@ -110,7 +110,6 @@ function jarakSatuBenda(m: Mesin, g: T.Group, b: Benda, k: Kotak) {
   if (b.elev > 0.3 && k.t - b.elev - b.h > 0.02) garis([b.x, b.elev + b.h, Math.max(...zs) + 0.01], [b.x, k.t, Math.max(...zs) + 0.01], k.t - b.elev - b.h);
 }
 
-/** Pratinjau penggaris 3D saat kursor bergerak: titik yang AKAN dipasang (cincin bila menempel), garis putus & panjang dari titik pertama. */
 export function gambarPratinjauUkur(m: Mesin, awal: Titik | null, titik: Titik | null, magnet: boolean) {
   const g = grup(m, 'presisi-pratinjau-ukur');
   if (!titik) return;

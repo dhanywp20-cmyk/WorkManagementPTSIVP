@@ -12,7 +12,6 @@ import { catatSalinan } from './transformTerakhir';
 type Seret = { jenis: 'benda' | 'kanvas'; x0: number; y0: number; dx: number; dy: number; ids: string[]; ox0: number; oy0: number; salin: boolean };
 const HURUF_PX = 12, MAGNET_PX = 12, TEPI_PX = 8;
 
-/** Titik terdekat pada ruas a-b dari p. */
 function diRuas(p: T2, a: T2, b: T2): T2 {
   const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
   const k = l2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)) : 0;
@@ -81,7 +80,6 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     const diGambar = new Set(t.bentuk.map(b => b.id));
     return titikMagnetUkur(benda.filter(b => tampil(b) && diGambar.has(b.id)), ruang);
   }, [ukurAktif, benda, ruang, tampil, t]);
-  // Tepi benda & ruangan (2D): penggaris menempel ke garis tepi supaya ukuran ke sisi benda presisi.
   const tepi = useMemo(() => {
     if (!ukurAktif) return [] as [T2, T2][];
     const ruas = (pg: T2[]) => pg.map((p, i) => [p, pg[(i + 1) % pg.length]] as [T2, T2]);
@@ -92,7 +90,6 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     const r = wadah.current!.getBoundingClientRect();
     return [(e.clientX - r.left - view.ox) / view.s, (e.clientY - r.top - view.oy) / view.s];
   };
-  /** Titik penggaris: sudut / titik penting (magnet) → tepi benda → bebas presisi 1 mm. Shift = lurus datar / tegak dari titik pertama. */
   const titikUkurDari = (p: T2, lurusKah = lurus): { t: Titik; magnet: boolean } => {
     const lk = daftarRuang(ruang)[0];
     const tengah = arah === 'atas' ? 0 : arah === 'depan' || arah === 'belakang' ? (lk?.l ?? 0) / 2 : (lk ? lk.x0 + lk.p / 2 : 0);
@@ -162,7 +159,6 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     if (!seret) return;
     const dx = e.clientX - seret.x0, dy = e.clientY - seret.y0, jauh = Math.hypot(dx, dy);
     const klik = seret.jenis === 'kanvas' && jauh <= 3 && !seret.dx && !seret.dy;
-    // Penggaris: titik dipasang saat tombol dilepas tanpa digeser, jadi geser kanvas tidak ikut memasang titik.
     if (ukurAktif && klik) klikUkur(keMm(e), e.shiftKey);
     if (!ukurAktif && klik) { setPilih(null); setPilihLain([]); }
     if (seret.jenis === 'benda' && jauh > 2) {
