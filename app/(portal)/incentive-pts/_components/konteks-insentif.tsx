@@ -31,6 +31,9 @@ export interface NilaiKonteksInsentif {
     bastYearsProjects: number[];
     brandEditFor: string | null;
     filterBastYear: number | null;
+    filterBrand: import('./filter-proyek').FilterBrand;
+    filterMode: import('./filter-proyek').FilterMode;
+    filterTahunProyek: number | null;
     filteredProjects: IncentiveProjectRow[];
     hal: import("@/components/shared/Paginasi").HasilPaginasi<IncentiveProjectRow>;
     kandidatBulkGenerate: (tahun: number) => IncentiveProjectRow[];
@@ -40,6 +43,10 @@ export interface NilaiKonteksInsentif {
     setBrandEditFor: import("react").Dispatch<import("react").SetStateAction<string | null>>;
     setBulkGenerateConfirm: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[] | null>>;
     setFilterBastYear: import("react").Dispatch<import("react").SetStateAction<number | null>>;
+    setFilterBrand: (v: import('./filter-proyek').FilterBrand) => void;
+    setFilterMode: (v: import('./filter-proyek').FilterMode) => void;
+    setFilterTahunProyek: (v: number | null) => void;
+    tahunProyekTersedia: number[];
     setKonfirmGabung: import("react").Dispatch<import("react").SetStateAction<KandidatGabung | null>>;
     setPilihHapus: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
     setSearchProject: import("react").Dispatch<import("react").SetStateAction<string>>;
@@ -67,6 +74,7 @@ export interface NilaiKonteksInsentif {
     handleSetAkses: (userId: string, nilai: TingkatAkses) => Promise<void>;
     handleSetBrandScope: (userId: string, scope: string | null) => Promise<void>;
     setCariUser: import("react").Dispatch<import("react").SetStateAction<string>>;
+    muatUlang: () => Promise<void>;
   };
   ekspor: {
     exporting: boolean;

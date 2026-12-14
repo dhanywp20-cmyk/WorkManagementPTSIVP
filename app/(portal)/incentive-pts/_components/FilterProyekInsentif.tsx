@@ -4,6 +4,7 @@ import { bisaKonfig, bisaInput } from './aturan-halaman';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { formatRupiah } from './calc';
 import { useKonteksInsentif } from './konteks-insentif';
+import type { FilterBrand, FilterMode } from './filter-proyek';
 
 export function FilterProyekInsentif() {
   const k = useKonteksInsentif();
@@ -11,8 +12,14 @@ export function FilterProyekInsentif() {
   const { bolehHapus } = k.izin;
   const {
     bastYearsProjects, filterBastYear, filteredProjects, kandidatBulkGenerate, kandidatGabung, pilihHapus, searchProject, setBulkGenerateConfirm,
-    setFilterBastYear, setKonfirmGabung, setPilihHapus, setSearchProject
+    setFilterBastYear, setKonfirmGabung, setPilihHapus, setSearchProject,
+    filterBrand, filterMode, filterTahunProyek, setFilterBrand, setFilterMode, setFilterTahunProyek, tahunProyekTersedia,
   } = k.proyek;
+  const pilihCls = 'px-3 py-2 rounded-lg text-sm outline-hidden bg-gray-50 border border-gray-200 text-gray-700 focus:ring-2 focus:ring-rose-400';
+  const adaFilter = !!searchProject || filterBastYear != null || filterTahunProyek != null || !!filterBrand || !!filterMode;
+  const resetFilter = () => {
+    setSearchProject(''); setFilterBastYear(null); setFilterTahunProyek(null); setFilterBrand(''); setFilterMode('');
+  };
   const { exporting, handleExportSummary, setSummaryExportYear, summaryExportYear } = k.ekspor;
   const { mintaKonfirmasiHapus } = k.aksi;
   return (
@@ -28,6 +35,35 @@ export function FilterProyekInsentif() {
             <option value="">Semua Tahun BAST</option>
             {bastYearsProjects.map(y => <option key={y} value={y}>Tahun BAST {y}</option>)}
           </select>
+          <select aria-label="Filter Tahun Project" value={filterTahunProyek ?? ''}
+            onChange={e => setFilterTahunProyek(e.target.value === '' ? null : Number(e.target.value))}
+            className={pilihCls}>
+            <option value="">Semua Tahun Project</option>
+            {tahunProyekTersedia.map(y => <option key={y} value={y}>Tahun Project {y}</option>)}
+          </select>
+          <select aria-label="Filter Brand" value={filterBrand}
+            onChange={e => setFilterBrand(e.target.value as FilterBrand)}
+            className={pilihCls}>
+            <option value="">Semua Brand</option>
+            <option value="MVI">MVI</option>
+            <option value="IVP">IVP</option>
+            <option value="BOTH">Kedua Brand</option>
+            <option value="kosong">Brand belum diisi</option>
+          </select>
+          <select aria-label="Filter Remote / Onsite" value={filterMode}
+            onChange={e => setFilterMode(e.target.value as FilterMode)}
+            className={pilihCls}>
+            <option value="">Remote &amp; Onsite</option>
+            <option value="remote">Remote</option>
+            <option value="onsite">Onsite</option>
+            <option value="kosong">Mode belum diisi</option>
+          </select>
+          {adaFilter && (
+            <button type="button" onClick={resetFilter}
+              className="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">
+              Reset filter
+            </button>
+          )}
           <div className="flex items-center gap-2 flex-wrap">
             {bisaInput(currentUser) && (
               <span className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200"><IkonTeks nama="✏" />Kamu bisa input nominal</span>

@@ -1,6 +1,6 @@
 'use client';
 import {
-  IncentiveProjectRow, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser,
+  IncentiveProjectRow, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek,
   type SkemaInsentif,
 } from './calc';
 import { nonaktifPada, tanggalJatuhTempo } from '@/lib/incentive/redistribusi';
@@ -29,8 +29,9 @@ export function siapkanDataSummary({ projects, supportsMap, orgList, managerUser
   const daftarProyek: Proyek[] = projects.map(p => {
     const projectSupports = supportsMap.get(p.project_name) || [];
     const picId = resolveUserId((p.pic_id || p.assigned_to) as string, p.assign_name, orgList);
-    const supUp = findUpline(picId, 'Supervisor', orgList);
-    const mgrUp = findUpline(picId, 'Manager', orgList);
+    const tglAcuan = tanggalAcuanProyek(p);
+    const supUp = findUpline(picId, 'Supervisor', orgList, tglAcuan);
+    const mgrUp = findUpline(picId, 'Manager', orgList, tglAcuan);
     const supervisorId   = (supUp?.id        || '') as string;
     const supervisorName = (supUp?.full_name || 'Supervisor') as string;
     const projManagerId   = mgrUp?.id || managerUserId;

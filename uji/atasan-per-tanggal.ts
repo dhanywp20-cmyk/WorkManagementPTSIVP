@@ -1,0 +1,40 @@
+// Staff yang dipindah tim: proyek lama tetap milik atasan pada saat proyek berjalan.
+import { findUpline, atasanPada, tanggalAcuanProyek, type OrgUser } from '@/app/(portal)/incentive-pts/_components/calc';
+import { cocokBrand, cocokMode, tahunProyek } from '@/app/(portal)/incentive-pts/_components/filter-proyek';
+
+let gagal = 0;
+const cek = (judul: string, dapat: unknown, harap: unknown) => {
+  const ok = JSON.stringify(dapat) === JSON.stringify(harap);
+  if (!ok) gagal++;
+  console.log(`${ok ? 'ok   ' : 'GAGAL'} ${judul}${ok ? '' : ` - dapat ${JSON.stringify(dapat)}, harap ${JSON.stringify(harap)}`}`);
+};
+
+const users: OrgUser[] = [
+  { id: 'mgr', full_name: 'Manager', jabatan: 'Manager', atasan_id: null },
+  { id: 'yoga', full_name: 'Yoga', jabatan: 'Supervisor', atasan_id: 'mgr' },
+  { id: 'taufik', full_name: 'Taufik', jabatan: 'Supervisor', atasan_id: 'mgr' },
+  {
+    id: 'deni', full_name: 'Deni', jabatan: 'Staff', atasan_id: 'taufik',
+    riwayat_atasan: [
+      { atasan_id: 'yoga', berlaku_dari: null, berlaku_sampai: '2026-09-30' },
+      { atasan_id: 'taufik', berlaku_dari: '2026-10-01', berlaku_sampai: null },
+    ],
+  },
+  { id: 'farhan', full_name: 'Farhan', jabatan: 'Staff', atasan_id: 'yoga' },
+];
+
+cek('proyek sebelum pindah -> atasan lama', findUpline('deni', 'Supervisor', users, '2026-08-15')?.id, 'yoga');
+cek('hari terakhir di tim lama', findUpline('deni', 'Supervisor', users, '2026-09-30')?.id, 'yoga');
+cek('hari pertama di tim baru', findUpline('deni', 'Supervisor', users, '2026-10-01')?.id, 'taufik');
+cek('tanpa tanggal -> atasan sekarang', findUpline('deni', 'Supervisor', users)?.id, 'taufik');
+cek('manager tetap ketemu lewat atasan lama', findUpline('deni', 'Manager', users, '2026-08-15')?.id, 'mgr');
+cek('user tanpa riwayat -> atasan_id', atasanPada(users[4], '2026-01-01'), 'yoga');
+cek('acuan = BAST', tanggalAcuanProyek({ bast_date: '2026-07-05', due_date: '2026-06-01' }), '2026-07-05');
+cek('acuan = jadwal bila BAST kosong', tanggalAcuanProyek({ bast_date: null, due_date: '2026-06-01T09:00:00' }), '2026-06-01');
+
+cek('filter MVI ikut Kedua Brand', [cocokBrand('MVI', 'MVI'), cocokBrand('BOTH', 'MVI'), cocokBrand('IVP', 'MVI')], [true, true, false]);
+cek('filter brand kosong', [cocokBrand(null, 'kosong'), cocokBrand('IVP', 'kosong')], [true, false]);
+cek('filter remote/onsite', [cocokMode('remote', 'remote'), cocokMode('onsite', 'remote'), cocokMode(null, 'kosong'), cocokMode('onsite', '')], [true, false, true, true]);
+cek('tahun project dari jadwal', tahunProyek({ due_date: '2025-12-20', bast_date: '2026-01-05' }), 2025);
+
+process.exit(gagal ? 1 : 0);

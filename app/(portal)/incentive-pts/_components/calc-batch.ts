@@ -7,7 +7,7 @@ import { namaKelompokPTS } from '@/lib/kelompok/inti';
 import { createNotification } from '@/lib/notifications';
 import { supabase } from '@/lib/supabase';
 import { formatRupiah } from './calc-format';
-import { UUID_RE, calculateIncentiveSplits, fetchOrgUsers, findUpline, generateTranches, resolveUserId, validateSplitTotal } from './calc-pembagian';
+import { UUID_RE, calculateIncentiveSplits, fetchOrgUsers, findUpline, generateTranches, resolveUserId, tanggalAcuanProyek, validateSplitTotal } from './calc-pembagian';
 import { fetchSupportFromTickets, idTiketLampiranTahap, jendelaSupportTahap } from './calc-support';
 import { IncentiveProjectRow, SplitResult } from './calc-tipe';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
@@ -84,8 +84,9 @@ export async function processYearlyBatch(processingYear: number, managerUserId: 
     if (!project.mode_penyelesaian) { errors.push(`Project "${project.project_name}": mode_penyelesaian kosong`); continue; }
 
     const picId = resolveUserId(project.pic_id || project.assigned_to, project.assign_name, orgUsers);
-    const supUp = findUpline(picId, 'Supervisor', orgUsers);
-    const mgrUp = findUpline(picId, 'Manager', orgUsers);
+    const tglAcuan = tanggalAcuanProyek(project);
+    const supUp = findUpline(picId, 'Supervisor', orgUsers, tglAcuan);
+    const mgrUp = findUpline(picId, 'Manager', orgUsers, tglAcuan);
     const ptsMap = (ptsTeamData as PtsMap[] | null)?.find(m => m.staff_user_id === project.assigned_to);
     const supervisorUserId   = supUp?.id || ptsMap?.supervisor_user_id || '';
     const supervisorUserName = supUp?.full_name || ptsMap?.supervisor?.full_name || 'Supervisor';
