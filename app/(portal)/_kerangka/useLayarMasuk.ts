@@ -118,7 +118,8 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
     setMasukBerhasil(true);
     const pakaiAnimasi = typeof window !== 'undefined'
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(onSelesai, pakaiAnimasi ? 900 : 0);
+    // Kartu centang → sapaan (SapaanMasuk) muncul di atas login, lalu dashboard dibuka sementara sapaan memudar.
+    window.setTimeout(onSelesai, pakaiAnimasi ? 2600 : 0);
   };
 
   const handleForgotRequest = async () => {

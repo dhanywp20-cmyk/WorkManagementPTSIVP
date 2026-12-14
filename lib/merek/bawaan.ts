@@ -23,12 +23,34 @@ export interface Merek {
   gambarLatarMatte: string;
 
   gambarLatar: string;
+  /** Warna dasar (navy) tirai foto & latar halaman login. */
   warnaLogin: string;
+  /** Warna aksen login: judul baris kedua, langkah alur, tombol, tautan. */
   warnaLogin2: string;
+  /** Kepekatan tirai warna di atas foto panel kiri (0–1). */
   tembusLogin: string;
-  tembusKanan: string;
+  /** Label kecil di atas judul besar. */
   judulLogin: string;
+  judulBesarLogin: string;
+  judulBesarLogin2: string;
   subjudulLogin: string;
+  judulAlurLogin: string;
+  /** Satu langkah per baris. */
+  alurLogin: string;
+  /** Satu modul per baris: "ikon | Judul | Keterangan". */
+  modulLogin: string;
+  labelModulLainLogin: string;
+  /** Dipisah koma. */
+  modulLainLogin: string;
+  kepalaKartuLogin: string;
+  judulKartuLogin: string;
+  subjudulKartuLogin: string;
+  tombolLogin: string;
+  /** Empat salam sesuai waktu, dipisah "|": pagi | siang | sore | malam. */
+  salamWaktuLogin: string;
+  /** {nama} diganti nama depan pengguna. */
+  sapaanLogin: string;
+  subSapaanLogin: string;
 }
 
 export const MEREK_BAWAAN: Merek = {
@@ -55,17 +77,37 @@ export const MEREK_BAWAAN: Merek = {
   gambarLatarMatte: '',
 
   gambarLatar: '/IVP_Background.png',
-  warnaLogin: '#be123c',
-  warnaLogin2: '#881337',
-  tembusLogin: '0.84',
-  tembusKanan: '0.55',
+  warnaLogin: '#0b1f4a',
+  warnaLogin2: '#2563eb',
+  tembusLogin: '0.82',
   judulLogin: 'Portal Manajemen Kerja Tim PTS',
-  subjudulLogin: 'Request schedule, ticket troubleshooting, design project & piket showroom — dalam satu platform yang rapi.',
+  judulBesarLogin: 'Dari request sampai beres,',
+  judulBesarLogin2: 'semua lewat sini.',
+  subjudulLogin: 'Catat request, atur jadwal, kerjakan bareng tim, lalu laporkan — semuanya tanpa pindah-pindah aplikasi.',
+  judulAlurLogin: 'Alur kerja di portal',
+  alurLogin: 'Request masuk\nDijadwalkan\nDikerjakan tim\nLaporan & BAST',
+  modulLogin: [
+    '🗓️ | Request Schedule | Atur jadwal kunjungan & pekerjaan tim',
+    '🎫 | Ticket Troubleshooting | Lapor kendala, pantau sampai tuntas',
+    '🏗️ | Design Project | Permintaan desain project dari Sales',
+    '🧮 | AV Solution Tools | LED configurator, kalkulator AV & single line diagram',
+  ].join('\n'),
+  labelModulLainLogin: 'Juga di portal:',
+  modulLainLogin: 'Daily Report, Project Progress, Learning Center, KPI Team',
+  kepalaKartuLogin: 'Akses khusus tim PTS & mitra internal',
+  judulKartuLogin: 'Selamat Datang',
+  subjudulKartuLogin: 'Masuk ke akun Anda untuk melanjutkan',
+  tombolLogin: 'Masuk ke Portal',
+  salamWaktuLogin: 'Selamat pagi | Selamat siang | Selamat sore | Selamat malam',
+  sapaanLogin: 'Selamat datang kembali, {nama}',
+  subSapaanLogin: 'Menyiapkan dashboard Anda…',
 };
 
 export const FIELD_LOGIN = [
-  'gambarLatar', 'warnaLogin', 'warnaLogin2', 'tembusLogin', 'tembusKanan',
-  'judulLogin', 'subjudulLogin',
+  'gambarLatar', 'warnaLogin', 'warnaLogin2', 'tembusLogin',
+  'judulLogin', 'judulBesarLogin', 'judulBesarLogin2', 'subjudulLogin', 'judulAlurLogin', 'alurLogin',
+  'modulLogin', 'labelModulLainLogin', 'modulLainLogin', 'kepalaKartuLogin', 'judulKartuLogin',
+  'subjudulKartuLogin', 'tombolLogin', 'salamWaktuLogin', 'sapaanLogin', 'subSapaanLogin',
 ] as const satisfies readonly (keyof Merek)[];
 
 export const KUNCI_MEREK = 'merek';

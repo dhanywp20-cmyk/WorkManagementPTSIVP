@@ -106,9 +106,49 @@ export function latarDasbor(m: Merek): CSSProperties {
     : { background: 'var(--halaman)' };
 }
 
+/** Tirai warna login di atas foto: atas pekat, tengah lebih tembus, bawah paling pekat. */
 export function gradasiPanelLogin(m: Merek): string {
-  const a = angkaTembus(m.tembusLogin, 0.84);
-  return `linear-gradient(135deg, ${warnaTembus(m.warnaLogin, Math.min(1, a - 0.02))}, ${warnaTembus(m.warnaLogin2, Math.min(1, a + 0.02))})`;
+  const a = angkaTembus(m.tembusLogin, 0.82);
+  const dasar = hexAtau(m.warnaLogin, MEREK_BAWAAN.warnaLogin);
+  return `linear-gradient(180deg, ${warnaTembus(dasar, a)}, ${warnaTembus(dasar, Math.max(0, a - 0.2))} 40%, ${warnaTembus(dasar, Math.min(1, a + 0.13))})`;
+}
+
+/** Variabel CSS halaman login & sapaan sesudah login (warna diatur admin di Pengaturan Merek). */
+export function varLogin(m: Merek): CSSProperties {
+  const dasar = hexAtau(m.warnaLogin, MEREK_BAWAAN.warnaLogin);
+  const aksen = hexAtau(m.warnaLogin2, MEREK_BAWAAN.warnaLogin2);
+  return {
+    '--lm-navy': dasar,
+    '--login-aksen': aksen,
+    '--login-aksen-2': `color-mix(in srgb, ${aksen} 62%, #0a1633)`,
+    '--lm-tirai': gradasiPanelLogin(m),
+  } as CSSProperties;
+}
+
+/** "a\nb" -> ["a","b"]; pemisah bisa baris baru atau karakter lain. */
+export function daftarTeks(nilai: string, pemisah: string | RegExp = /\r?\n/): string[] {
+  return (nilai ?? '').split(pemisah).map(x => x.trim()).filter(x => x && x !== '-');
+}
+
+/** Baris "ikon | Judul | Keterangan" -> [ikon, judul, keterangan]. */
+export function daftarModulLogin(m: Merek): [string, string, string][] {
+  return daftarTeks(m.modulLogin).map(baris => {
+    const [a = '', b = '', c = ''] = baris.split('|').map(x => x.trim());
+    return b ? [a, b, c] : ['', a, c];
+  });
+}
+
+/** Ganti {nama} dengan nama pengguna; tanpa nama, ", {nama}" ikut dibuang. */
+export function isiNama(teks: string, nama: string): string {
+  const n = (nama ?? '').trim();
+  return n ? teks.replace(/\{nama\}/g, n) : teks.replace(/[,\s]*\{nama\}/g, '').trim();
+}
+
+/** Salam sesuai jam: pagi (04–10), siang (11–14), sore (15–17), malam. */
+export function salamWaktu(m: Merek, jam = new Date().getHours()): string {
+  const s = daftarTeks(m.salamWaktuLogin, '|');
+  const i = jam >= 4 && jam < 11 ? 0 : jam < 15 && jam >= 11 ? 1 : jam < 18 && jam >= 15 ? 2 : 3;
+  return s[i] ?? s[0] ?? '';
 }
 
 export function rapikanDivisi(isi: unknown): string[] {

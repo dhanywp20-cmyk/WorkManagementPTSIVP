@@ -11,6 +11,7 @@ import { NavBawahMobile, IKON_AKUN } from '../dashboard/_components/NavBawahMobi
 import { LABEL_PENDEK, PINTASAN_REQUEST, bukaAkunMobile, type MenuNav } from '../dashboard/_components/nav-bawah';
 import { AsistenPlatform } from '../dashboard/_components/AsistenPlatform';
 import { LayarMasuk } from './LayarMasuk';
+import { SapaanMasuk } from './SapaanMasuk';
 import { SidebarPortal } from './SidebarPortal';
 import { MENU_ICONS, IKON_BERANDA } from './daftar-menu';
 import { latarDasbor } from '@/lib/merek/inti';
@@ -176,6 +177,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     <>
       {showAdminPanel && <AdminPanelModal initialTab={adminPanelTab} onClose={() => setShowAdminPanel(false)} />}
       {showUserProfile && currentUser && <UserProfileModal currentUser={currentUser} onClose={() => setShowUserProfile(false)} />}
+      {dasborMuncul && <SapaanMasuk mode="pamit" nama={((currentUser?.full_name as string | undefined) ?? '').trim().split(/\s+/)[0] ?? ''} />}
     </>
   );
 

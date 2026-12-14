@@ -1,11 +1,13 @@
 'use client';
+import type React from 'react';
 import type { User } from '../dashboard/_components/shared';
 import { JABATAN_LIST, JABATAN_CONFIG } from '../dashboard/_components/shared';
-import { gradasiPanelLogin, angkaTembus } from '@/lib/merek/inti';
 import { ModalPortal, LogoMerek, ChipVersi } from '@/components/shared';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { LangkahDuaFaktor } from './LangkahDuaFaktor';
 import { useLayarMasuk } from './useLayarMasuk';
+import { varLogin, daftarTeks, daftarModulLogin, isiNama } from '@/lib/merek/inti';
+import { SapaanMasuk } from './SapaanMasuk';
 
 export function LayarMasuk({ onMasuk, onSelesai }: {
   onMasuk: (pengguna: User, dbToken: string | null) => void;
@@ -20,67 +22,110 @@ export function LayarMasuk({ onMasuk, onSelesai }: {
     handleForgotRequest, forgotLoading, forgotMaskedPhone, forgotOtp, setForgotOtp, forgotNewPwd, setForgotNewPwd, forgotConfirmPwd,
     setForgotConfirmPwd, handleForgotVerify,
   } = useLayarMasuk({ onMasuk, onSelesai });
+  const gayaLogin = varLogin(merek);
+  const alurKerja = daftarTeks(merek.alurLogin);
+  const modulLogin = daftarModulLogin(merek);
+  const modulLain = daftarTeks(merek.modulLainLogin, ',');
+  const judulKartu = (showRegister ? 'Buat Akun Baru' : merek.judulKartuLogin).trim();
+  const pisahJudul = judulKartu.lastIndexOf(' ');
 
     return (
       <>
-      <div className={`${masukBerhasil ? 'lc-masuk-pudar' : ''} layar-masuk skala-asli flex bg-cover bg-center bg-fixed`} style={{ minHeight: '100dvh', backgroundImage: `url(${merek.gambarLatar})` }}>
-        <div className={`hidden lg:flex lg:w-1/2 relative flex-col justify-between p-12 text-white overflow-hidden`}
-          style={{ background: gradasiPanelLogin(merek) }}>
-          <div className="flex items-center gap-2.5">
-            <LogoMerek ukuran="lg" gaya="tembus" />
-            <span className="text-lg font-bold tracking-tight">{merek.namaPlatform} <span className="font-normal text-white/75">· {merek.namaPortal}</span></span>
-          </div>
-          <div className="max-w-md">
-            <h1 className="text-4xl font-black leading-tight mb-4">{merek.judulLogin}</h1>
-            <p className="text-white/85 text-base leading-relaxed mb-8">{merek.subjudulLogin}</p>
-            <div className="flex flex-wrap gap-2.5">
-              {[['🗓️', 'Request Schedule'], ['🎫', 'Ticket Troubleshooting'], ['🏗️', 'Design Project'], ['🏪', 'Piket Showroom']].map(([ic, l]) => (
-                <span key={l} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/12 backdrop-blur-sm text-sm font-semibold border border-white/15">{ic} {l}</span>
-              ))}
+      <div className={`layar-masuk skala-asli flex ${masukBerhasil ? 'lm-berangkat' : ''}`} style={{ ...gayaLogin, minHeight: '100dvh', '--gambar-login': `url(${merek.gambarLatar})` } as React.CSSProperties}>
+        <section className="lm-kiri hidden lg:block">
+          <div aria-hidden="true" className="lm-foto" />
+          <div aria-hidden="true" className="lm-tirai" />
+          <div className="lm-kiri-isi">
+            <div className="lm-merek flex items-center gap-3">
+              <LogoMerek ukuran="lg" gaya="tembus" />
+              <span className="flex flex-col gap-0.5 leading-tight">
+                <span className="text-lg font-bold tracking-tight">{merek.namaPlatform}</span>
+                <span className="text-xs tracking-[0.08em] uppercase text-white/70">{merek.namaPortal} · {merek.namaPerusahaan}</span>
+              </span>
+            </div>
+            <div className="lm-kepala">
+              <p className="lm-mata">{merek.judulLogin}</p>
+              <h1 className="lm-judul">
+                {merek.judulBesarLogin && <span className="lm-baris"><span>{merek.judulBesarLogin}</span></span>}
+                {merek.judulBesarLogin2 && <span className="lm-baris"><span className="lm-judul-aksen">{merek.judulBesarLogin2}</span></span>}
+              </h1>
+              <p className="lm-sub">{merek.subjudulLogin}</p>
+            </div>
+            <div className="lm-info">
+              {alurKerja.length > 0 && (
+              <div className="lm-alur">
+                <p className="lm-alur-label">{merek.judulAlurLogin}</p>
+                <div className="lm-alur-jalur">
+                  <span aria-hidden="true" className="lm-alur-garis" />
+                  <span aria-hidden="true" className="lm-alur-isi" />
+                  <ol style={{ gridTemplateColumns: `repeat(${alurKerja.length}, minmax(0, 1fr))` }}>
+                    {alurKerja.map((l, i) => (
+                      <li key={l} style={{ '--i': i } as React.CSSProperties}>
+                        <span className="lm-titik">{i + 1}</span>
+                        <span className="lm-alur-teks">{l}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+              )}
+              {modulLogin.length > 0 && (
+              <ul className="lm-modul">
+                {modulLogin.map(([ic, judul, ket], i) => (
+                  <li key={judul} style={{ '--i': i } as React.CSSProperties}>
+                    {ic && <span className="lm-modul-ikon"><Ikon nama={ic} ukuran={18} /></span>}
+                    <span className="min-w-0">
+                      <span className="lm-modul-judul">{judul}</span>
+                      {ket && <span className="lm-modul-ket">{ket}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              )}
+              {modulLain.length > 0 && (
+              <div className="lm-lain">
+                {merek.labelModulLainLogin && <span>{merek.labelModulLainLogin}</span>}
+                {modulLain.map(m => <span key={m} className="lm-lain-chip">{m}</span>)}
+              </div>
+              )}
             </div>
           </div>
-          <div className="flex items-center gap-3 flex-wrap">
-            <p className="text-white/55 text-xs">
-              © {new Date().getFullYear()} {merek.namaPerusahaan}
-              {merek.kredit && <span className="text-white/40"> · {merek.kredit}</span>}
-            </p>
-            <ChipVersi gaya="terang" />
-          </div>
-        </div>
+        </section>
 
-        <div className={`relative overflow-hidden flex-1 flex items-center justify-center p-4 sm:p-8`}
-          style={{ background: `rgba(255,255,255,${angkaTembus(merek.tembusKanan, 0.55)})` }}>
+        <section className="lm-kanan">
           <div
             key={putaranAnim}
             className={`lc-kartu ${
               animKartu === 'masuk' ? 'lc-kartu-masuk'
                 : animKartu === 'tukarKeluar' ? 'lc-tukar-keluar' : 'lc-tukar-masuk'
-            } kaca-login w-full ${showRegister ? 'max-w-2xl' : 'max-w-md'} p-6 pt-8 sm:p-9 sm:pt-11`}
+            } lm-kartu w-full ${showRegister ? 'max-w-2xl' : ''}`}
           >
-            <span aria-hidden="true" className="kaca-latar" />
-            <span aria-hidden="true" className="kaca-serpih kaca-serpih-atas" />
-            <span aria-hidden="true" className="kaca-serpih kaca-serpih-bawah" />
+            <div className="lm-kartu-kepala">
+              <svg aria-hidden="true" focusable="false" className="lm-kartu-ikon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              <span>{merek.kepalaKartuLogin}</span>
+            </div>
+            <div className="lm-kartu-isi relative">
             {masukBerhasil && (
-              <div className="lc-sukses absolute inset-0 z-10 kaca-isi flex flex-col items-center justify-center text-center px-6" role="status" aria-live="polite">
+              <div className="lc-sukses absolute inset-0 z-10 bg-white flex flex-col items-center justify-center text-center px-6" role="status" aria-live="polite">
                 <svg viewBox="0 0 52 52" width="80" height="80" aria-hidden="true" focusable="false">
-                  <circle cx="26" cy="26" r="23" fill="none" stroke={merek.warnaUtama} strokeWidth="3" strokeLinecap="round" className="lc-sukses-lingkar" />
-                  <path d="M15 27l8 8 14-16" fill="none" stroke={merek.warnaUtama} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="lc-sukses-centang" />
+                  <circle cx="26" cy="26" r="23" fill="none" style={{ stroke: 'var(--login-aksen)' }} strokeWidth="3" strokeLinecap="round" className="lc-sukses-lingkar" />
+                  <path d="M15 27l8 8 14-16" fill="none" style={{ stroke: 'var(--login-aksen)' }} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="lc-sukses-centang" />
                 </svg>
                 <p className="lc-sukses-teks mt-5 text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">
-                  Selamat datang{namaSapa ? `, ${namaSapa}` : ''}
+                  {isiNama(merek.sapaanLogin, namaSapa)}
                 </p>
-                <p className="lc-sukses-teks mt-1 text-sm text-slate-500" style={{ animationDelay: '380ms' }}>Menyiapkan portal…</p>
+                <p className="lc-sukses-teks mt-1 text-sm text-slate-500" style={{ animationDelay: '380ms' }}>{merek.subSapaanLogin}</p>
               </div>
             )}
-            <div className="mb-8">
+            <div className="mb-7">
               <div className="flex lg:hidden items-center gap-2.5 mb-6">
                 <LogoMerek ukuran="lg" />
                 <span className="text-lg font-bold text-slate-800">{merek.namaPlatform} <span className="text-slate-500 font-normal">· {merek.namaPortal}</span></span>
               </div>
               <h2 className="text-xl sm:text-3xl font-bold text-slate-800 tracking-tight">
-                {showRegister ? 'Buat Akun ' : 'Selamat '}<span className="kaca-judul-aksen">{showRegister ? 'Baru' : 'Datang'}</span>
+                {pisahJudul > 0 ? <>{judulKartu.slice(0, pisahJudul + 1)}<span className="kaca-judul-aksen">{judulKartu.slice(pisahJudul + 1)}</span></> : <span className="kaca-judul-aksen">{judulKartu}</span>}
               </h2>
-              <p className="text-slate-500 text-sm mt-1.5">{showRegister ? 'Lengkapi data untuk mendaftar. Akun akan diverifikasi admin.' : 'Masuk ke akun Anda untuk melanjutkan'}</p>
+              <p className="text-slate-500 text-sm mt-1.5">{showRegister ? 'Lengkapi data untuk mendaftar. Akun akan diverifikasi admin.' : merek.subjudulKartuLogin}</p>
             </div>
 
             {!showRegister && langkah2fa && (
@@ -93,14 +138,14 @@ export function LayarMasuk({ onMasuk, onSelesai }: {
                 <div>
                   <label htmlFor="f-dashboard-page-1" className="block text-xs font-bold mb-2 text-slate-600 tracking-widest uppercase">Email</label>
                   <input id="f-dashboard-page-1" type="text" autoComplete="username" value={loginForm.username} onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })}
-                    className="w-full border border-slate-200 rounded-xl px-4 py-3 focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-all bg-white text-slate-800 font-medium text-sm outline-hidden"
+                    className="w-full border border-slate-200 rounded-xl px-4 py-3 focus:border-(--login-aksen) focus:ring-2 focus:ring-(--login-aksen)/15 transition-all bg-white text-slate-800 font-medium text-sm outline-hidden"
                     placeholder="email@perusahaan.com" onKeyDown={(e) => e.key === 'Enter' && handleLogin()} />
                 </div>
                 <div>
                   <label htmlFor="f-dashboard-login-pwd" className="block text-xs font-bold mb-2 text-slate-600 tracking-widest uppercase">Password</label>
                   <div className="relative">
                     <input id="f-dashboard-login-pwd" autoComplete="current-password" type={showLoginPwd ? 'text' : 'password'} value={loginForm.password} onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-                      className="w-full border border-slate-200 rounded-xl pl-4 pr-11 py-3 focus:border-rose-500 focus:ring-2 focus:ring-rose-100 transition-all bg-white text-slate-800 font-medium text-sm outline-hidden"
+                      className="w-full border border-slate-200 rounded-xl pl-4 pr-11 py-3 focus:border-(--login-aksen) focus:ring-2 focus:ring-(--login-aksen)/15 transition-all bg-white text-slate-800 font-medium text-sm outline-hidden"
                       placeholder="Masukkan password" onKeyDown={(e) => { if (e.key === 'Enter') { setLoginErr(''); handleLogin(); } }} />
                     <button type="button" onClick={() => setShowLoginPwd(v => !v)} tabIndex={-1}
                       aria-label={showLoginPwd ? 'Sembunyikan password' : 'Tampilkan password'}
@@ -130,13 +175,13 @@ export function LayarMasuk({ onMasuk, onSelesai }: {
                       Memverifikasi...
                     </>
                   ) : (
-                    <>🔐 Masuk ke Portal</>
+                    <><Ikon nama="🔐" ukuran={17} />{merek.tombolLogin}</>
                   )}
                 </button>
                 <p className="text-center text-xs text-slate-500 pt-1">
-                  Belum punya akun? <button onClick={() => pindahForm(true)} className="font-bold hover:underline" style={{ color: merek.warnaUtama }}>Daftar di sini</button>
+                  Belum punya akun? <button onClick={() => pindahForm(true)} className="font-bold hover:underline" style={{ color: 'var(--login-aksen)' }}>Daftar di sini</button>
                   <span className="mx-2 text-slate-400">|</span>
-                  <button onClick={() => { setShowForgot(true); setForgotStep('request'); setForgotMsg(null); }} className="font-bold hover:underline" style={{ color: merek.warnaUtama }}>Lupa Password?</button>
+                  <button onClick={() => { setShowForgot(true); setForgotStep('request'); setForgotMsg(null); }} className="font-bold hover:underline" style={{ color: 'var(--login-aksen)' }}>Lupa Password?</button>
                 </p>
               </div>
             )}
@@ -262,17 +307,25 @@ export function LayarMasuk({ onMasuk, onSelesai }: {
                       {registerLoading && <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
                       <IkonTeks nama="📝" />Daftar Akun
                     </button>
-                    <p className="text-center text-xs text-slate-500">Sudah punya akun? <button onClick={() => pindahForm(false)} className="font-bold hover:underline" style={{ color: merek.warnaUtama }}>Login</button></p>
+                    <p className="text-center text-xs text-slate-500">Sudah punya akun? <button onClick={() => pindahForm(false)} className="font-bold hover:underline" style={{ color: 'var(--login-aksen)' }}>Login</button></p>
                   </div>
                 )}
               </div>
             )}
+            </div>
           </div>
-        </div>
+          <p className="lm-kaki">
+            © {new Date().getFullYear()} {merek.namaPerusahaan}
+            {merek.kredit && <span> · {merek.kredit}</span>}
+            <ChipVersi />
+          </p>
+        </section>
+
+        {masukBerhasil && <SapaanMasuk mode="tampil" nama={namaSapa} />}
 
         {showForgot && (
         <ModalPortal>
-          <div role="dialog" aria-modal="true" className="fixed inset-0 z-1000 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div role="dialog" aria-modal="true" style={gayaLogin} className="fixed inset-0 z-1000 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-800"><IkonTeks nama="🔐" />Reset Password</h3>
@@ -288,9 +341,9 @@ export function LayarMasuk({ onMasuk, onSelesai }: {
                   <p className="text-xs text-slate-500">Kode OTP dikirim ke WhatsApp terdaftar.</p>
                   <input type="text" value={forgotUsername} onChange={e => setForgotUsername(e.target.value)}
                     placeholder="Email / Username" onKeyDown={e => e.key === 'Enter' && handleForgotRequest()}
-                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-hidden" />
+                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-(--login-aksen) focus:ring-2 focus:ring-(--login-aksen)/15 outline-hidden" />
                   <button onClick={handleForgotRequest} disabled={forgotLoading}
-                    className="w-full text-white py-2.5 rounded-xl font-bold text-sm disabled:opacity-60 transition-all hover:opacity-90" style={{ background: merek.warnaUtama }}>
+                    className="w-full text-white py-2.5 rounded-xl font-bold text-sm disabled:opacity-60 transition-all hover:opacity-90" style={{ background: 'var(--login-aksen)' }}>
                     {forgotLoading ? 'Mengirim...' : 'Kirim Kode OTP'}
                   </button>
                 </div>
@@ -299,23 +352,23 @@ export function LayarMasuk({ onMasuk, onSelesai }: {
                   <p className="text-xs text-slate-500">Masukkan kode 6-digit yang dikirim ke WA {forgotMaskedPhone ? <strong>{forgotMaskedPhone}</strong> : 'terdaftar'}, lalu buat password baru.</p>
                   <input type="text" value={forgotOtp} onChange={e => setForgotOtp(e.target.value)}
                     placeholder="Kode OTP (6 digit)" maxLength={6}
-                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-center tracking-widest font-bold focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-hidden" />
+                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-center tracking-widest font-bold focus:border-(--login-aksen) focus:ring-2 focus:ring-(--login-aksen)/15 outline-hidden" />
                   <input type="password" value={forgotNewPwd} onChange={e => setForgotNewPwd(e.target.value)}
                     placeholder="Password baru (min. 8, ada kapital & angka)"
-                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-hidden" />
+                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-(--login-aksen) focus:ring-2 focus:ring-(--login-aksen)/15 outline-hidden" />
                   <input type="password" value={forgotConfirmPwd} onChange={e => setForgotConfirmPwd(e.target.value)}
                     placeholder="Konfirmasi password baru"
-                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-rose-400 focus:ring-2 focus:ring-rose-100 outline-hidden" />
+                    className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-(--login-aksen) focus:ring-2 focus:ring-(--login-aksen)/15 outline-hidden" />
                   <div className="flex gap-2">
                     <button onClick={() => { setForgotStep('request'); setForgotMsg(null); }}
                       className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm font-semibold hover:bg-slate-200 transition-all">Kembali</button>
                     <button onClick={handleForgotVerify} disabled={forgotLoading}
-                      className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold disabled:opacity-60 transition-all hover:opacity-90" style={{ background: merek.warnaUtama }}>
+                      className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold disabled:opacity-60 transition-all hover:opacity-90" style={{ background: 'var(--login-aksen)' }}>
                       {forgotLoading ? 'Menyimpan...' : 'Reset Password'}
                     </button>
                   </div>
                   <button onClick={handleForgotRequest} disabled={forgotLoading}
-                    className="w-full text-xs text-slate-500 hover:text-rose-500 transition-all">
+                    className="w-full text-xs text-slate-500 hover:text-(--login-aksen) transition-all">
                     Kirim ulang OTP
                   </button>
                 </div>

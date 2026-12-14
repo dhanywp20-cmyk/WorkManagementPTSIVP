@@ -57,7 +57,7 @@ export function useKerangkaPortal() {
     setShowSidebar(true);
     const lanjut = tujuanLanjutAman(new URLSearchParams(window.location.search).get('lanjut'));
     if (lanjut) router.replace(lanjut);
-    window.setTimeout(() => setDasborMuncul(false), 520);
+    window.setTimeout(() => setDasborMuncul(false), 1200);
   }, [router]);
   const [loading, setLoading] = useState(true);
   const [showTour, setShowTour] = useState(false);
