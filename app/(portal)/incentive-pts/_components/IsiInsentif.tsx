@@ -3,6 +3,7 @@
 import { IkonTeks } from '@/components/shared/Ikon';
 import { formatRupiah } from './calc';
 import { FilterProyekInsentif } from './FilterProyekInsentif';
+import { RingkasanProyekInsentif } from './RingkasanProyekInsentif';
 import { DaftarProyekInsentifHP } from './DaftarProyekInsentifHP';
 import { TabelProyekInsentif } from './TabelProyekInsentif';
 import { TabJadwalTranche } from './TabJadwalTranche';
@@ -17,7 +18,7 @@ export function IsiInsentif() {
   const k = useKonteksInsentif();
   const { currentUser, loading, notify, tab } = k.sesi;
   const { exportingSaya, handleExportInsentifSaya, myPaidInsentif, myPendingInsentif, myProjectCount, mySplitsInYear, myTotalInsentif } = k.saya;
-  const { filterBastYear } = k.proyek;
+  const { labelTahun } = k.proyek;
   return (
     <>
       <div className="flex-1 overflow-y-auto p-4">
@@ -31,7 +32,7 @@ export function IsiInsentif() {
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-black text-gray-700 flex items-center gap-1.5"><IkonTeks nama="💰" />Insentif Saya
                   <span className="text-[11px] font-semibold text-gray-500">
-                    {filterBastYear == null ? '· semua tahun BAST' : `· tahun BAST ${filterBastYear}`}
+                    · {labelTahun}
                   </span>
                 </h3>
                 {mySplitsInYear.length > 0 && (
@@ -65,6 +66,7 @@ export function IsiInsentif() {
               )}
             </div>
           )}
+          <RingkasanProyekInsentif />
           <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
             <FilterProyekInsentif />
             <DaftarProyekInsentifHP />

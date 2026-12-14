@@ -3,6 +3,7 @@
 import { bisaKonfig } from './aturan-halaman';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { KartuAturanNominal } from './KartuAturanNominal';
+import { KartuRiwayatAtasan } from './KartuRiwayatAtasan';
 import { tingkatAkses, LABEL_AKSES, JELAS_AKSES, URUTAN_AKSES } from '@/lib/incentive/akses';
 import { useKonteksInsentif } from './konteks-insentif';
 
@@ -33,6 +34,7 @@ export function TabPengaturanAkses() {
               className="mt-3 w-full sm:max-w-xs text-xs px-3 py-2 rounded-lg border border-gray-200 bg-white outline-hidden focus:ring-2 focus:ring-indigo-300" />
           </div>
           <KartuAturanNominal />
+          <KartuRiwayatAtasan />
           <div className="divide-y divide-gray-100">
             {(() => {
               const q = cariUser.trim().toLowerCase();

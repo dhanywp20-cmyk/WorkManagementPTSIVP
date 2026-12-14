@@ -3,8 +3,8 @@
 import { Modal, TombolModal } from '@/components/shared';
 
 export interface ModalHasilGenerateMassalProps {
-  bulkGenerateResult: { tahun: number; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null;
-  setBulkGenerateResult: import("react").Dispatch<import("react").SetStateAction<{ tahun: number; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
+  bulkGenerateResult: { tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null;
+  setBulkGenerateResult: import("react").Dispatch<import("react").SetStateAction<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
 }
 
 function Bagian({ judul, warna, isi }: { judul: string; warna: string; isi: string[] }) {
@@ -21,7 +21,7 @@ export function ModalHasilGenerateMassal({ bulkGenerateResult, setBulkGenerateRe
   if (!bulkGenerateResult) return null;
   const tutup = () => setBulkGenerateResult(null);
   return (
-    <Modal buka onTutup={tutup} judul={`Hasil Generate Tahapan Massal ${bulkGenerateResult.tahun}`} footer={<TombolModal onClick={tutup}>Tutup</TombolModal>}>
+    <Modal buka onTutup={tutup} judul={`Hasil Generate Tahapan Massal · ${bulkGenerateResult.tahun}`} footer={<TombolModal onClick={tutup}>Tutup</TombolModal>}>
       <div className="space-y-3">
         <Bagian judul="Berhasil" warna="text-emerald-700" isi={bulkGenerateResult.berhasil} />
         <Bagian judul="Dilewati - sudah ada tahapan" warna="text-amber-700" isi={bulkGenerateResult.dilewati} />
