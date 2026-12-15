@@ -13,7 +13,7 @@ export interface KPIUser {
 
 export interface KPIMember {
   id: string; name: string; team_type: string; jabatan: string;
-  ticketsHandled: number; ticketsSolved: number; ticketsOverdue: number; avgResolutionDays: number;
+  ticketsHandled: number; ticketsSolved: number; ticketsOverdue: number; ticketsSolvedLate?: number; avgResolutionDays: number;
   remindersAssigned: number; remindersDone: number;
   lcAttempts: number; lcAvgScore: number; lcPassed: number;
   lcScores: number[];

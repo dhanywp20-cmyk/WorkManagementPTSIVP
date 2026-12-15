@@ -104,10 +104,13 @@ export function ModalDetailAnggotaKPI({ kpiMembers, kpiSettings, kpiYear, select
                         <div className="flex justify-between"><span>Handled</span><b className="text-slate-800">{member.ticketsHandled}</b></div>
                         <div className="flex justify-between"><span>Solved</span><b className="text-emerald-700">{member.ticketsSolved}</b></div>
                         <div className="flex justify-between"><span>Overdue</span><b className={member.ticketsOverdue > 0 ? 'text-red-600' : 'text-emerald-700'}>{member.ticketsOverdue}</b></div>
+                        {member.ticketsOverdue > 0 && (
+                          <div className="flex justify-between"><span>Masih telat / selesai telat</span><b className="text-slate-800">{member.ticketsOverdue - (member.ticketsSolvedLate ?? 0)} / {member.ticketsSolvedLate ?? 0}</b></div>
+                        )}
                         <div className="flex justify-between"><span>Avg Response</span><b className={member.ticketAvgResponseHours > 24 ? 'text-red-600' : 'text-emerald-700'}>{member.ticketAvgResponseHours > 0 ? `${member.ticketAvgResponseHours}j` : '—'}</b></div>
                         {member.ticketsOverdue === 0
-                          ? <div className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 rounded-lg px-2 py-1">✓ Tidak ada overdue</div>
-                          : <div className="text-[11px] text-red-500 font-semibold bg-red-50 rounded-lg px-2 py-1"><Ikon nama="⚠" ukuran="1em" className="inline-block align-[-0.12em]" /> {member.ticketsOverdue} ticket overdue</div>}
+                          ? <div className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 rounded-lg px-2 py-1">✓ Semua ticket tepat waktu</div>
+                          : <div className="text-[11px] text-red-500 font-semibold bg-red-50 rounded-lg px-2 py-1"><Ikon nama="⚠" ukuran="1em" className="inline-block align-[-0.12em]" /> {member.ticketsOverdue} dari {member.ticketsHandled} ticket lewat deadline</div>}
                       </div>
                     </div>
 

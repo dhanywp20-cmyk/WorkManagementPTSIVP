@@ -1,16 +1,16 @@
 import type { Tables } from '@/types/database';
+import { msStempel as ms, type SetelanTenggat } from './tiket/tenggat';
 
 export interface SumberKPI {
-  tickets: Pick<Tables<'tickets'>, 'id' | 'assign_name' | 'status' | 'date' | 'created_at'>[];
+  tickets: (Pick<Tables<'tickets'>, 'id' | 'assign_name' | 'status' | 'date' | 'created_at'> & {
+    activity_logs?: { new_status: string | null; created_at: string | null }[];
+    overdue_settings?: SetelanTenggat[];
+  })[];
   actLogs: Pick<Tables<'activity_logs'>, 'id' | 'ticket_id' | 'handler_name' | 'created_at'>[];
   reminders: Pick<Tables<'reminders'>, 'id' | 'assign_name' | 'status' | 'due_date' | 'created_at' | 'batch_id'>[];
   piketRows: Pick<Tables<'piket_schedules'>, 'pic' | 'pic_ivp_name' | 'pic_ump_name' | 'pic_mvi_name' | 'pic_ivp_id' | 'pic_ump_id' | 'pic_mvi_id' | 'day_date'>[];
   formReviews: Pick<Tables<'form_reviews'>, 'id' | 'assign_name' | 'grade_product_knowledge' | 'grade_training_customer' | 'grade_product_knowledge_bast' | 'created_at'>[];
   techNotes: Pick<Tables<'tech_notes'>, 'id' | 'author_id' | 'status' | 'reviewed_at'>[];
-}
-
-function ms(nilai: string): number {
-  return Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(nilai) ? `${nilai}T00:00:00Z` : /[zZ]|[+-]\d{2}:?\d{2}$/.test(nilai) ? nilai : `${nilai}Z`);
 }
 
 export function saringSumberKPI(sumber: SumberKPI, start: string, end: string): SumberKPI {

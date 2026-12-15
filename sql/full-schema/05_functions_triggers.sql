@@ -1455,7 +1455,7 @@ begin
   -- bergantung pada nama role PostgREST.
   if session_user not in ('postgres', 'supabase_admin') then
     if public.jwt_claim('sub') = '' then raise exception 'Harus login'; end if;
-    if not public.admin_atau_full_access() then
+    if not (public.admin_atau_full_access() or public.pimpinan_lihat_semua()) then
       select u.team_type, u.jabatan into v_tim, v_jab from public.users u where u.id = public.jwt_user_id();
       if v_jab = 'Supervisor' and public.jwt_claim('user_role') = 'team' then
         p_user_ids := array(select u.id from public.users u where u.id = any(p_user_ids) and u.team_type = v_tim);

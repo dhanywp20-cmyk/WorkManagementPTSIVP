@@ -72,7 +72,8 @@ export default function KPITeamPage() {
               </svg>
               Pengaturan KPI
             </button>}
-            <button onClick={async () => { const { exportKPIExcel } = await import('./_components/ekspor-kpi'); exportKPIExcel(sortedMembers, period, kpiSettings, `${kpiYear}`); }}
+            <button onClick={async () => { const { exportKPIExcel } = await import('./_components/ekspor-kpi'); exportKPIExcel(kpiFiltered, kpiSettings, kpiPeriodLabel); }}
+              disabled={kpiLoading || kpiFiltered.length === 0}
               className="tombol-kedua flex items-center gap-1.5 px-4 py-2 rounded-kontrol text-sm font-bold transition-all">
               <IkonTeks nama="⬇" />Export KPI Excel
             </button>
