@@ -6,13 +6,14 @@ import { supabase } from '@/lib/supabase';
 import { pesanGalat } from '@/lib/galat/pesan';
 import { notifyKPIAlert } from '@/lib/notifications';
 import { lingkupSaya } from '@/lib/kelompok/inti';
-import { KPIUser, KPIMember, KPISettings, Scope, PeriodKey, fmt, getPeriodRange, pesanBobotKpi } from './shared';
+import { KPIUser, KPIMember, KPISettings, Scope, PeriodKey, getPeriodRange, pesanBobotKpi } from './shared';
 import { bacaPicPiket } from '@/lib/piket/inti';
 import { ambilRekapLCTahunan, REKAP_LC_KOSONG } from '@/lib/kuis/kpi-lc-tahunan';
 import { ingat } from '@/lib/cache-singkat';
 import { saringSumberKPI, type SumberKPI } from '@/lib/kpi-sumber';
 import { ambilLCPeriode, LC_PERIODE_KOSONG } from '@/lib/kuis/kpi-lc-periode';
 import { satuPerJadwal } from '@/lib/jadwal/sebatch';
+import { hitungTelatKPI, msStempel } from '@/lib/tiket/tenggat';
 
 export interface SumberKpiKonteks {
   scopeReady: boolean;
@@ -52,7 +53,8 @@ export function useSumberKpi(k: SumberKpiKonteks) {
     const mNames    = membersData.map((m) => m.full_name as string);
     const mIds      = membersData.map((m) => m.id as string);
     const [ticketsR, actR, remR, piketR, formRevR, techNotesR] = await Promise.all([
-      supabase.from('tickets').select('id,assign_name,status,date,created_at')
+      supabase.from('tickets').select('id,assign_name,status,date,created_at,activity_logs(new_status,created_at),overdue_settings(ticket_id,due_date,due_hours,created_at)')
+        .eq('activity_logs.new_status', 'Solved')
         .in('assign_name', mNames).gte('created_at', start).lte('created_at', endFull),
       supabase.from('activity_logs').select('id,ticket_id,handler_name,created_at')
         .in('handler_name', mNames).gte('created_at', start).lte('created_at', endFull)
@@ -64,7 +66,7 @@ export function useSumberKpi(k: SumberKpiKonteks) {
       supabase.from('form_reviews')
         .select('id,assign_name,grade_product_knowledge,grade_training_customer,grade_product_knowledge_bast,created_at')
         .in('assign_name', mNames).gte('created_at', start).lte('created_at', endFull)
-        .not('grade_product_knowledge_bast', 'is', null),
+        .or('grade_product_knowledge.not.is.null,grade_product_knowledge_bast.not.is.null'),
       supabase.from('tech_notes').select('id,author_id,status,reviewed_at')
         .in('author_id', mIds).eq('status', 'approved')
         .gte('reviewed_at', start).lte('reviewed_at', endFull),
@@ -80,7 +82,6 @@ export function useSumberKpi(k: SumberKpiKonteks) {
   }, []);
 
   const buildMembers = useCallback(async (membersData: any[], start: string, end: string, sumberGabung?: SumberKPI): Promise<KPIMember[]> => {
-    const todayStr  = fmt(new Date());
     const mIds      = membersData.map((m) => m.id as string);
     const tahun     = new Date(end).getFullYear();
 
@@ -97,8 +98,7 @@ export function useSumberKpi(k: SumberKpiKonteks) {
 
       const myT   = tickets.filter((t) => t.assign_name === name);
       const tSol  = myT.filter((t) => t.status === 'Solved');
-      const tOver = myT.filter((t) =>
-        !['Solved','Cancelled'].includes(t.status ?? '') && t.date && t.date < todayStr);
+      const telat = hitungTelatKPI(myT, myT.flatMap((t) => t.overdue_settings ?? []));
       const tDays = tSol.reduce((acc: number, t) => {
         const d = (new Date(t.date ?? '').getTime() - new Date(t.created_at ?? '').getTime()) / 86400000;
         return acc + Math.max(0, d);
@@ -129,7 +129,7 @@ export function useSumberKpi(k: SumberKpiKonteks) {
       actLogs.filter((a) => myTIds.has(a.ticket_id ?? '') && a.handler_name === name)
         .forEach((a) => { if (a.ticket_id && a.created_at && !firstAct[a.ticket_id]) firstAct[a.ticket_id] = a.created_at; });
       const resTimes = myT.filter((t) => firstAct[t.id])
-        .map((t) => Math.max(0, (new Date(firstAct[t.id]).getTime() - new Date(t.created_at ?? '').getTime()) / 3600000));
+        .map((t) => Math.max(0, (msStempel(firstAct[t.id]) - msStempel(t.created_at ?? '')) / 3600000));
       const avgRT = resTimes.length ? Math.round(resTimes.reduce((a: number, b: number) => a + b, 0) / resTimes.length) : 0;
 
       const monthlyTickets = Array.from({ length: 12 }, (_, mi) =>
@@ -139,7 +139,7 @@ export function useSumberKpi(k: SumberKpiKonteks) {
       return {
         id: uid, name, team_type: m.team_type ?? '', jabatan: m.jabatan ?? '',
         ticketsHandled: myT.length, ticketsSolved: tSol.length,
-        ticketsOverdue: tOver.length,
+        ticketsOverdue: telat.total, ticketsSolvedLate: telat.selesaiTelat,
         avgResolutionDays: tSol.length ? Math.round(tDays / tSol.length) : 0,
         remindersAssigned: myRem.length, remindersDone: remDone,
         lcAttempts: myLC.attempts, lcAvgScore: lcAvg,
