@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { bersihkanItemTim, MAKS_FOTO_TIM, SISI_FOTO_TIM, type IsiItemTim, type ItemTim } from '@/lib/sld/katalog-tim';
 import { templatIkon } from '@/lib/sld/katalog';
 import type { Perangkat } from '@/lib/sld/tipe';
-import { useSegarkanSaatKembali } from '../bersama/useSegarkanSaatKembali';
+import { useSegarkanSaatKembali } from '@/lib/use-segarkan-saat-kembali';
 
 const API = '/api/tools-team/sld/katalog';
 

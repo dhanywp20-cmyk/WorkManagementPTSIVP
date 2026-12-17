@@ -5,6 +5,7 @@ import { pastikanMenu } from '@/lib/auth/penjaga-admin';
 import { getAdminClient } from '@/lib/supabase-admin';
 import { hasFullAccess } from '@/lib/constants';
 import { pimpinanDiDb, PESAN_HANYA_LIHAT } from '@/lib/pimpinan';
+import { sinkronkanTautanScreen } from '@/lib/request-desain/sinkron-screen';
 import { periksaIsianLED, bersihkanRingkasanLED, bersihkanSvgKoneksi } from '@/lib/tools-team';
 
 export const runtime = 'nodejs';
@@ -71,7 +72,9 @@ export async function POST(req: NextRequest) {
     const { data, error } = await db.from(TABEL).update({ nama, data: cek.data as unknown as Json, ringkasan: ringkasan as unknown as Json, svg_koneksi: svgKoneksi, diubah_oleh_nama: jaga.user.full_name, updated_at: waktu })
       .eq('id', id).select('id, nama, updated_at').single();
     if (error) return gagal(error.message, 500);
-    return NextResponse.json({ ok: true, file: { ...data, bolehUbah: true } });
+    const { data: u } = await db.from('users').select('role').eq('id', jaga.user.id).maybeSingle();
+    const request = await sinkronkanTautanScreen(db, { id, nama: data.nama, svg: svgKoneksi, updated_at: data.updated_at }, { id: jaga.user.id, nama: jaga.user.full_name ?? '', role: u?.role ?? null });
+    return NextResponse.json({ ok: true, file: { ...data, bolehUbah: true }, request });
   }
   const { data, error } = await db.from(TABEL).insert({
     nama, data: cek.data as unknown as Json, ringkasan: ringkasan as unknown as Json, svg_koneksi: svgKoneksi, dibuat_oleh: jaga.user.id, dibuat_oleh_nama: jaga.user.full_name, diubah_oleh_nama: jaga.user.full_name,

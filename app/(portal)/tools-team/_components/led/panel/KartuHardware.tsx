@@ -15,7 +15,7 @@ export function KartuHardware({ a }: { a: AlatLED }) {
             opsi={[{ v: 'otomatis', l: 'Otomatis (terkecil yang cukup)' }, { v: 'manual', l: 'Pilih model' }]} />
           {modeHw === 'manual' && (
             <div className="grid sm:grid-cols-2 gap-3">
-              <Pilih label="Video processor" nilai={vpPilih} onUbah={setVpPilih}
+              <Pilih label="Video processor" nilai={vpM?.nama ?? vpPilih} onUbah={setVpPilih}
                 opsi={[{ v: '', l: 'Tanpa VP (sumber langsung)' }, ...daftarVP.map(v => ({ v: v.nama, l: `${v.nama} · ${f(v.maksPx / 1e6, 1)} MP${v.senderBawaan && v.port > 0 ? ` · ${v.port} port` : ' · perlu sending card'}` }))]} />
               {!vpAio && (
                 <Pilih label="Sending card" nilai={kartuM?.nama ?? ''} onUbah={setKartuPilih}

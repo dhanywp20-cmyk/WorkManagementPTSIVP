@@ -1,5 +1,6 @@
 import type { RefObject } from 'react';
 import type { RingkasanLED } from '@/lib/tools-team';
+import { type HasilSinkron, teksSinkron } from '@/lib/request-desain/sinkron-screen';
 import { f } from '../bersama/ui';
 import { type AdapterBerkas, mintaJson } from '../bersama/berkas/tipe';
 
@@ -30,8 +31,8 @@ export function adapterLED(ekstra: RefObject<() => EkstraLED>): AdapterBerkas {
       const e = ekstra.current();
       let svg: string | null = null;
       try { svg = e.svg(); } catch { svg = null; }
-      const j = await mintaJson<{ file: BarisLED }>(API, { method: 'POST', body: JSON.stringify({ id, nama, data, ringkasan: e.ringkasan, svg_koneksi: svg }) });
-      return { id: j.file.id, nama: j.file.nama, bolehUbah: true };
+      const j = await mintaJson<{ file: BarisLED; request?: HasilSinkron }>(API, { method: 'POST', body: JSON.stringify({ id, nama, data, ringkasan: e.ringkasan, svg_koneksi: svg }) });
+      return { id: j.file.id, nama: j.file.nama, bolehUbah: true, info: teksSinkron(j.request) };
     },
     hapus: async id => { await mintaJson(`${API}?id=${encodeURIComponent(id)}`, { method: 'DELETE' }); },
   };

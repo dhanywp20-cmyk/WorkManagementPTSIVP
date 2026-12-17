@@ -8,7 +8,7 @@ import type { PengaturanKoneksi } from './koneksi/data';
 import { layarBaru, type LayarTambahan, MAKS_LAYAR } from './layar';
 import { useReferensiLED } from './referensi/useReferensiLED';
 import { getSession } from '@/lib/auth/sesi';
-import { brandModul, cariModul, kunciModul } from '@/lib/av/hitung';
+import { brandModul, cariModul, cariVP, kunciModul } from '@/lib/av/hitung';
 import { isPimpinan } from '@/lib/pimpinan';
 import { CABINET, LINGKUNGAN_TIPE } from './data';
 import type { SubLED } from './panel/BarSub';
@@ -34,7 +34,7 @@ export function useKeadaanLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
   const { modul: daftarModul, kartu: daftarKartu, vp: daftarVP } = refData;
   const refHilang = [
     cariModul(daftarModul, modulKode) ? '' : `modul ${(([br, kd, md]) => [kd ?? br, md, kd && br !== 'Umum' ? br : ''].filter(Boolean).join(' '))(modulKode.split('|'))}`,
-    vpPilih && !daftarVP.some(v => v.nama === vpPilih) ? `video processor ${vpPilih}` : '',
+    vpPilih && !cariVP(daftarVP, vpPilih) ? `video processor ${vpPilih}` : '',
     kartuPilih && !daftarKartu.some(k => k.nama === kartuPilih) ? `sending card ${kartuPilih}` : '',
   ].filter(Boolean);
 
@@ -52,7 +52,7 @@ export function useKeadaanLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
     });
   });
   const adapter = useMemo(() => adapterLED(ekstra), []);
-  const dataBerkas = useMemo(() => ({ ...isian, refPakai: { modul, vp: vpM, kartu: kartuM } }), [isian, modul, vpM, kartuM]);
+  const dataBerkas = useMemo(() => ({ ...isian, vpPilih: vpM?.nama ?? isian.vpPilih, refPakai: { modul, vp: vpM, kartu: kartuM } }), [isian, modul, vpM, kartuM]);
   const berkas = useBerkas({
     adapter, data: dataBerkas, hanyaLihat,
     namaAwal: () => [project, customer].filter(Boolean).join(' - ') || `LED ${u.kode} ${f(h.lebarM)}×${f(h.tinggiM)} m`,
