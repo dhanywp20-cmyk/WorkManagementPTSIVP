@@ -1,6 +1,7 @@
 'use client';
 import { Catatan } from '../../bersama/ui';
 import { BarisModul } from './BarisModul';
+import { PanelKembar } from './PanelKembar';
 import { bukaCetak, type Lembar, unduhLembarPNG } from '../../bersama/cetak';
 import { TabelHardware } from './TabelHardware';
 import { Hapus, NamaBrand, Tambah, th } from './komponen';
@@ -13,7 +14,7 @@ import { namaUnik } from '@/lib/av/referensi-led';
 import { useEffect, useState } from 'react';
 
 export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: ReferensiLED; buka: boolean; onTutup: () => void }) {
-  const { data: r, ubah, reset, baris, perubahan, tim, status, galatMuat, muat, kirimKeTim, resetTim, sibuk, pesan } = refLED;
+  const { data: r, ubah, reset, baris, kembar, perubahan, tim, status, galatMuat, muat, kirimKeTim, resetTim, sibuk, pesan } = refLED;
   useEffect(() => { if (buka) void muat(); }, [buka, muat]);
   const { bolehTambah } = tim, adaDraf = perubahan.total > 0;
   const [konfirmasi, setKonfirmasi] = useState<ConfirmState | null>(null);
@@ -60,7 +61,10 @@ export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: Referens
     setPngStatus('proses');
     try { await unduhLembarPNG(lembar(), 'Referensi LED'); setPngStatus('siap'); } catch { setPngStatus('gagal'); setTimeout(() => setPngStatus('siap'), 2500); }
   };
-  const selesai = async () => { if (!adaDraf || await kirimKeTim()) onTutup(); };
+  const selesai = async () => {
+    if (kembar.length) document.getElementById('ref-kembar')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (!adaDraf || await kirimKeTim()) onTutup();
+  };
   const tambahanTim = Object.keys(tim.penambah).length;
   const tglTim = tim.pada ? new Date(tim.pada).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   const keteranganSumber = status === 'galat' ? 'Referensi tim belum bisa dimuat - sementara tabel bawaan.'
@@ -120,6 +124,7 @@ export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: Referens
         </div>
       }>
       <fieldset disabled={sibuk} className="min-w-0 space-y-5">
+        <PanelKembar refLED={refLED} onSebelumTunjuk={() => setSaringBrand('')} />
         <div>
           <p className="text-[12.5px] font-bold text-slate-800 mb-1.5">Brand modul</p>
           <div className="flex flex-wrap gap-2">
@@ -162,7 +167,7 @@ export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: Referens
             <table className="w-full text-sm">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className={th}>Brand</th><th className={th}>Model / seri</th><th className={th}>Unit</th>
+                  <th className={th}>No</th><th className={th}>Brand</th><th className={th}>Model / seri</th><th className={th}>Unit</th>
                   <th className={th}>Pitch</th><th className={th}>Pitch (mm)</th><th className={th}>Lebar (mm)</th><th className={th}>Tinggi (mm)</th>
                   <th className={th}>Pixel W</th><th className={th}>Pixel H</th><th className={th}>Tipe</th><th className={th}>Pemakaian</th><th className={th}>Ditambahkan</th>
                   <th className={th}><span className="sr-only">Salin / hapus</span></th>
@@ -170,7 +175,7 @@ export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: Referens
               </thead>
               <tbody>
                 {r.modul.map((m, i) => (saringBrand && brandModul(m) !== saringBrand ? null : (
-                  <BarisModul key={i} m={m} info={baris.modul[i]} brands={brands.map(b => b.nama)} aksi={{
+                  <BarisModul key={i} i={i} m={m} info={baris.modul[i]} brands={brands.map(b => b.nama)} aksi={{
                     ubah: p => setModul(i, p), salin: bolehTambah ? () => salinModul(i) : undefined,
                     hapus: r.modul.length > 1 ? () => ubah({ ...r, modul: r.modul.filter((_, j) => j !== i) }) : undefined,
                   }} />
@@ -187,8 +192,8 @@ export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: Referens
           }] })} />}
         </div>
 
-        <TabelHardware judul="Sending card" data={r.kartu} info={baris.kartu} onUbah={kartu => ubah({ ...r, kartu })} tampilSender={false} bolehTambah={bolehTambah} />
-        <TabelHardware judul="Video processor" data={r.vp} info={baris.vp} onUbah={vp => ubah({ ...r, vp })} tampilSender bolehTambah={bolehTambah} />
+        <TabelHardware jenis="kartu" judul="Sending card" data={r.kartu} info={baris.kartu} onUbah={kartu => ubah({ ...r, kartu })} tampilSender={false} bolehTambah={bolehTambah} />
+        <TabelHardware jenis="vp" judul="Video processor" data={r.vp} info={baris.vp} onUbah={vp => ubah({ ...r, vp })} tampilSender bolehTambah={bolehTambah} />
         <Catatan>Video processor dengan &quot;Sender bawaan&quot; dan port LAN &gt; 0 dianggap all-in-one. Port 0 = perlu sending card terpisah.</Catatan>
       </fieldset>
     </Modal>

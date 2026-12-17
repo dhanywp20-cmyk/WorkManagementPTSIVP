@@ -49,9 +49,16 @@ export function Salin({ onKlik, label }: { onKlik: () => void; label: string }) 
 }
 
 export function AsalBaris({ info }: { info: InfoBaris }) {
+  if (info.kembar) return <span className="inline-block whitespace-nowrap rounded-sm bg-rose-100 px-1.5 py-0.5 text-[11px] font-bold text-rose-800">Kembar{info.baru ? ' · belum dikirim' : ''}</span>;
   if (info.baru) return <span className="inline-block whitespace-nowrap rounded-sm bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-900">Belum dikirim</span>;
   return <span className="block max-w-32 truncate text-[11.5px] text-slate-600" title={info.oleh ? `Ditambahkan ${info.oleh}` : 'Tabel bawaan / Admin'}>{info.oleh || 'Bawaan'}</span>;
 }
+
+export const idBaris = (jenis: string, i: number) => `ref-${jenis}-${i}`;
+
+export const warnaBaris = (info: InfoBaris) => (info.kembar ? 'bg-rose-50' : info.baru ? 'bg-amber-50/60' : '');
+
+export const kelasNo = 'px-2 py-1 text-right text-[12px] tabular-nums text-slate-500';
 
 export const th = 'px-2 py-2 text-left text-[11px] font-bold uppercase tracking-wider text-slate-600 whitespace-nowrap';
 

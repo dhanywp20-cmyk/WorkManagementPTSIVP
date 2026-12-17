@@ -1,11 +1,11 @@
 'use client';
 import type { Hardware } from '@/lib/av/hitung';
 import { namaUnik } from '@/lib/av/referensi-led';
-import { AsalBaris, Hapus, SelAngka, SelTeks, Tambah, td, th } from './komponen';
+import { AsalBaris, Hapus, idBaris, kelasNo, SelAngka, SelTeks, Tambah, td, th, warnaBaris } from './komponen';
 import type { InfoBaris } from './useReferensiLED';
 
-export function TabelHardware({ judul, data, info, onUbah, tampilSender, bolehTambah }: {
-  judul: string; data: Hardware[]; info: InfoBaris[]; onUbah: (d: Hardware[]) => void; tampilSender: boolean; bolehTambah: boolean;
+export function TabelHardware({ jenis, judul, data, info, onUbah, tampilSender, bolehTambah }: {
+  jenis: 'kartu' | 'vp'; judul: string; data: Hardware[]; info: InfoBaris[]; onUbah: (d: Hardware[]) => void; tampilSender: boolean; bolehTambah: boolean;
 }) {
   const set = (i: number, p: Partial<Hardware>) => onUbah(data.map((h, j) => (j === i ? { ...h, ...p } : h)));
   return (
@@ -15,14 +15,15 @@ export function TabelHardware({ judul, data, info, onUbah, tampilSender, bolehTa
         <table className="w-full text-sm">
           <thead className="bg-slate-50">
             <tr>
-              <th className={th}>Model</th><th className={th}>Merek</th><th className={th}>Maks pixel</th><th className={th}>Port LAN</th>
+              <th className={th}>No</th><th className={th}>Model</th><th className={th}>Merek</th><th className={th}>Maks pixel</th><th className={th}>Port LAN</th>
               {tampilSender && <th className={th}>Sender bawaan</th>}
               <th className={th}>Keterangan</th><th className={th}>Ditambahkan</th><th className={th}><span className="sr-only">Hapus</span></th>
             </tr>
           </thead>
           <tbody>
             {data.map((h, i) => { const mati = info[i].terkunci; return (
-              <tr key={i} className={`border-t border-slate-100 ${info[i].baru ? 'bg-amber-50/60' : ''}`}>
+              <tr key={i} id={idBaris(jenis, i)} className={`border-t border-slate-100 ${warnaBaris(info[i])}`}>
+                <td className={kelasNo}>{i + 1}</td>
                 <td className={td}><SelTeks label="Model" nilai={h.nama} mati={mati} maks={60} onUbah={v => set(i, { nama: v })} lebar="w-36" /></td>
                 <td className={td}><SelTeks label="Merek" nilai={h.merek ?? ''} mati={mati} maks={60} onUbah={v => set(i, { merek: v || undefined })} lebar="w-28" /></td>
                 <td className={td}><SelAngka label="Maks pixel" nilai={h.maksPx} mati={mati} onUbah={v => set(i, { maksPx: Math.round(v) })} lebar="w-28" /></td>

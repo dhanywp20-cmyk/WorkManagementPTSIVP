@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BAWAAN_REF_LED, gabungPerubahan, type JenisRef, kunciBaris, lengkapiRefLama, masalahRef, selisihRef, terapkanHak } from '@/lib/av/referensi-led';
+import { bereskanKembar, cariKembar } from '@/lib/av/referensi-kembar';
 import { pulihkanReferensiLED, type RefLED } from '@/lib/tools-team';
 import { useSegarkanSaatKembali } from '../../bersama/useSegarkanSaatKembali';
 
@@ -80,24 +81,33 @@ export function useReferensiLED() {
 
   const data = useMemo(() => (draf ? gabungPerubahan({ ...draf, sekarang: tim.ref }) : tim.ref), [draf, tim.ref]);
   const perubahan = useMemo(() => selisihRef(tim.ref, data), [tim.ref, data]);
+  const kembar = useMemo(() => cariKembar(data), [data]);
   const baris = useMemo(() => {
     const ada = new Set(Object.values(kunciBaris(tim.ref)).flat());
     const info = (k: string) => ({ baru: !ada.has(k), terkunci: ada.has(k) ? !(tim.admin || tim.milik.has(k)) : !tim.bolehTambah, oleh: tim.penambah[k] ?? '' });
-    const k = kunciBaris(data);
-    return Object.fromEntries((Object.keys(k) as JenisRef[]).map(j => [j, k[j].map(info)])) as Record<JenisRef, InfoBaris[]>;
-  }, [data, tim]);
+    const k = kunciBaris(data), ganda = new Set(kembar.flatMap(g => g.baris.map(i => `${g.jenis}${i}`)));
+    return Object.fromEntries((Object.keys(k) as JenisRef[]).map(j => [j, k[j].map((x, i) => ({ ...info(x), kembar: ganda.has(`${j}${i}`) }))])) as Record<JenisRef, InfoBaris[]>;
+  }, [data, tim, kembar]);
 
   const ubah = (r: RefLED) => { tulis({ dasar: tim.ref, isi: r }); setPesan(null); };
   const reset = () => { tulis(null); setPesan(null); };
 
-  const kirimKeTim = async (): Promise<boolean> => {
-    if (!perubahan.total) { tulis(null); return true; }
-    const masalah = masalahRef(data);
+  const bereskan = (hanya?: string): RefLED => {
+    const { hasil, digabung, dibedakan } = bereskanKembar(data, tim.ref, hanya);
+    ubah(hasil);
+    setPesan({ teks: [digabung && `${digabung} baris kembar digabung`, dibedakan && `${dibedakan} baris dibedakan namanya`].filter(Boolean).join(', ') + '.', galat: false });
+    return hasil;
+  };
+
+  const kirimKeTim = async (bereskanDulu = false): Promise<boolean> => {
+    const isi = bereskanDulu && kembar.length ? bereskan() : data;
+    if (!selisihRef(tim.ref, isi).total) { tulis(null); setPesan({ teks: 'Semua isinya sudah ada di referensi tim.', galat: false }); return true; }
+    const masalah = masalahRef(isi);
     if (masalah) { setPesan({ teks: masalah, galat: true }); return false; }
     setSibuk(true); setPesan(null);
-    const j = await minta('PUT', { dasar: tim.ref, isi: data });
+    const j = await minta('PUT', { dasar: tim.ref, isi });
     setSibuk(false);
-    if (!j.ok) { setPesan({ teks: j.alasan ?? 'Gagal menyimpan ke server.', galat: true }); return false; }
+    if (!j.ok) { setPesan({ teks: j.alasan ?? 'Gagal menyimpan ke server.', galat: true }); void muat(); return false; }
     setTim(keTim(j)); setStatus('siap'); setGalatMuat(''); tulis(null);
     const lewat = j.dilewati ? ` ${j.dilewati} perubahan pada baris milik orang lain tidak disimpan (hanya pembuatnya atau Admin).` : '';
     setPesan({ teks: `${j.selisih?.total ?? perubahan.total} perubahan tersimpan untuk seluruh tim.${lewat}`, galat: !!j.dilewati });
@@ -111,8 +121,8 @@ export function useReferensiLED() {
     setTim(keTim(j)); tulis(null); setPesan({ teks: 'Referensi tim dikembalikan ke tabel bawaan.', galat: false });
   };
 
-  return { data, ubah, reset, baris, perubahan, tim, status, galatMuat, muat, kirimKeTim, resetTim, sibuk, pesan };
+  return { data, ubah, reset, baris, kembar, bereskan, perubahan, tim, status, galatMuat, muat, kirimKeTim, resetTim, sibuk, pesan };
 }
 
-export interface InfoBaris { baru: boolean; terkunci: boolean; oleh: string }
+export interface InfoBaris { kembar: boolean; baru: boolean; terkunci: boolean; oleh: string }
 export type ReferensiLED = ReturnType<typeof useReferensiLED>;
