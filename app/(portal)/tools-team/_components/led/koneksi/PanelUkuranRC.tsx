@@ -1,6 +1,7 @@
 'use client';
 import { Angka, Segmen, Catatan } from '../../bersama/ui';
 import { AngkaKecil, kelasJudul, kelasTombol } from './komponen';
+import { EditorUrutanModul } from './EditorUrutanModul';
 import { SquareDashed } from 'lucide-react';
 import type { AlatRuangKoneksi } from './useRuangKoneksi';
 
@@ -21,6 +22,7 @@ export function PanelUkuranRC({ a }: { a: AlatRuangKoneksi }) {
               Per receiving card: {t.rcKol}×{t.rcBaris} {nUnit} = {t.rcKol * d.pxX}×{t.rcBaris * d.pxY} px{s.rcKol === null && s.rcBaris === null && ' (otomatis)'}
               {(s.rcKol !== null || s.rcBaris !== null) && <button type="button" onClick={() => ubah({ rcKol: null, rcBaris: null })} className="ml-1.5 font-semibold text-blue-700 hover:underline">Otomatis</button>}
             </Catatan>
+            <EditorUrutanModul a={a} />
           </div>
         ) : (
           <div className="space-y-2.5">

@@ -1,5 +1,6 @@
 import { type HasilKoneksi, hitungKoneksi, NAMA_RC_LAMA, RECEIVING_CARD, type SelRC, type SudutMulai, unitPerRC } from '@/lib/av/hitung';
 import { jumlahLanPanel, lanPerKartu, panelUntuk } from '@/lib/av/panel-controller';
+import { bersihkanUrutan, type UrutanModul, urutanPakai } from './urutanModul';
 
 const rcTersimpan = (nama: unknown) => { const n = NAMA_RC_LAMA[nama as string] ?? nama; return RECEIVING_CARD.some(r => r.nama === n) ? (n as string) : null; };
 
@@ -15,11 +16,12 @@ export interface PengaturanKoneksi {
    pxPort: number | null;
    rcModel: string | null;
   cadangan: 'tidak' | 'loop' | 'controller';
+  urutanModul: UrutanModul | null;
 }
 
 export const KONEKSI_AWAL: PengaturanKoneksi = {
   mode: 'template', mulai: 'kiri-atas', arah: 'horizontal', pola: 'S', bagi: 'baris', beban: 100, rcKol: null, rcBaris: null, ppk: null,
-  lebarKol: null, tinggiBaris: null, kosong: [], manual: null, pxPort: null, rcModel: null, cadangan: 'tidak',
+  lebarKol: null, tinggiBaris: null, kosong: [], manual: null, pxPort: null, rcModel: null, cadangan: 'tidak', urutanModul: null,
 };
 
 export function bersihkanKoneksi(x: unknown): PengaturanKoneksi {
@@ -46,6 +48,7 @@ export function bersihkanKoneksi(x: unknown): PengaturanKoneksi {
     pxPort: bulat(o.pxPort, 1000, 20_000_000),
     rcModel: rcTersimpan(o.rcModel),
     cadangan: pilih(o.cadangan, ['tidak', 'loop', 'controller'] as const, A.cadangan),
+    urutanModul: bersihkanUrutan(o.urutanModul),
   };
 }
 
@@ -98,7 +101,7 @@ export function susunKoneksi(d: DataKoneksi, s: PengaturanKoneksi) {
   const rcLewat = rc ? lebar.some(w => w > rc.w) || tinggi.some(h => h > rc.h) : false;
   return {
     K, B, lebar, tinggi, custom, rcKol, rcBaris, otoKol: oto.kol, otoBaris: oto.baris, ppk, ppkPenuh, pxPort, kosong, hasil, arah: s.arah, portTerpakai, controller,
-    rc, rcLewat, cadangan, lanKartu,
+    rc, rcLewat, cadangan, lanKartu, urutan: urutanPakai(s.urutanModul, rcKol, rcBaris),
     portCadangan: cadangan === 'tidak' ? 0 : portTerpakai, controllerCadangan: cadangan === 'controller' ? controller : 0,
     resX: lebar.reduce((a, b) => a + b, 0), resY: tinggi.reduce((a, b) => a + b, 0),
   };
