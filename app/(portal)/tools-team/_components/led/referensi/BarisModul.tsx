@@ -1,16 +1,17 @@
 'use client';
 import { BRAND_UMUM, brandModul, type ModulLED } from '@/lib/av/hitung';
-import { AsalBaris, Hapus, Salin, sel, SelAngka, SelTeks, td } from './komponen';
+import { AsalBaris, Hapus, idBaris, kelasNo, Salin, sel, SelAngka, SelTeks, td, warnaBaris } from './komponen';
 import type { InfoBaris } from './useReferensiLED';
 
 const TIPE = ['Indoor', 'Indoor/Outdoor', 'Outdoor'] as const;
 
-export function BarisModul({ m, info, brands, aksi }: {
-  m: ModulLED; info: InfoBaris; brands: string[]; aksi: { ubah: (p: Partial<ModulLED>) => void; hapus?: () => void; salin?: () => void };
+export function BarisModul({ i, m, info, brands, aksi }: {
+  i: number; m: ModulLED; info: InfoBaris; brands: string[]; aksi: { ubah: (p: Partial<ModulLED>) => void; hapus?: () => void; salin?: () => void };
 }) {
   const mati = info.terkunci, { ubah } = aksi;
   return (
-    <tr className={`border-t border-slate-100 ${info.baru ? 'bg-amber-50/60' : ''}`}>
+    <tr id={idBaris('modul', i)} className={`border-t border-slate-100 ${warnaBaris(info)}`}>
+      <td className={kelasNo}>{i + 1}</td>
       <td className={td}>
         <select aria-label="Brand" value={brandModul(m)} disabled={mati} onChange={e => ubah({ brand: e.target.value === BRAND_UMUM ? undefined : e.target.value })} className={`${sel} w-32`}>
           {brands.map(b => <option key={b} value={b}>{b}</option>)}

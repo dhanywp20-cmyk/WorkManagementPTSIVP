@@ -44,6 +44,8 @@ led/
                       RuangKoneksi.tsx + PanelCara, PanelUkuranRC, PanelPort, KanvasKoneksi, TabelPort
                       urutanModul.ts (murni) + EditorUrutanModul: nomor M1, M2, ... dalam satu receiving card bisa diubah (pola, tukar, nomori ulang);
                       disimpan di koneksi.urutanModul per screen, ikut gambar detail, cetak & ringkasan. Diuji uji/led-urutan-modul.ts
+  referensi/          Referensi tim: nama kembar ditunjuk di PanelKembar (nomor baris) dan dibereskan lib/av/referensi-kembar.ts:
+                      spesifikasi sama digabung, yang beda diberi tanda (mis. ukuran) di nama. Diuji uji/led-referensi-tim.ts
   daya/               Power Connection: data.ts (murni), svg.ts, teks.ts, RuangDaya.tsx
   referensi/          referensi produk LED milik bersama: useReferensiLED (draf lokal + kirim ke tim), EditorReferensiLED, BarisModul, TabelHardware, BannerReferensi
                       Semua anggota boleh menambah; baris yang ada hanya diubah pembuatnya atau Admin. Server menggabungkan per baris

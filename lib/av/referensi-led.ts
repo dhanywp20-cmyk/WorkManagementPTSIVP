@@ -1,5 +1,7 @@
 import type { RefLED } from '@/lib/tools-team';
-import { BRAND_LED, type BrandLED, brandModul, type Hardware, kunciModul, MODUL_LED, type ModulLED, SENDING_CARD, VIDEO_PROCESSOR } from './hitung';
+import { BRAND_LED, brandModul, MODUL_LED, SENDING_CARD, VIDEO_PROCESSOR } from './hitung';
+import { type Butir, butirDari, type JenisRef, kunciSetara, LABEL_JENIS, namaButir, type Peta, petakan, sama, susun } from './referensi-butir';
+import { bedakanNama, cariKembar, spekSama } from './referensi-kembar';
 
 export const BAWAAN_REF_LED: RefLED = { modul: MODUL_LED, kartu: SENDING_CARD, vp: VIDEO_PROCESSOR, brand: BRAND_LED };
 
@@ -14,49 +16,7 @@ export function lengkapiRefLama(r: RefLED): RefLED {
   return { ...r, vp: [...vp, ...kurang].slice(0, 200) };
 }
 
-export type JenisRef = 'brand' | 'modul' | 'kartu' | 'vp';
-type Butir = { jenis: 'brand'; isi: BrandLED } | { jenis: 'modul'; isi: ModulLED } | { jenis: 'kartu' | 'vp'; isi: Hardware };
-type Peta = Map<string, Butir>;
-
-const namaButir = (b: Butir) => (b.jenis === 'modul' ? kunciModul(b.isi) : b.isi.nama.trim());
-
-const sidik = (b: Butir): string => {
-  if (b.jenis === 'brand') return JSON.stringify([b.isi.nama.trim(), b.isi.sendiri]);
-  if (b.jenis === 'modul') {
-    const m = b.isi;
-    return JSON.stringify([brandModul(m), m.kode, m.model?.trim() ?? '', m.unit === 'cabinet', m.pitch, m.w, m.h, m.pxW, m.pxH, m.tipe, m.guna]);
-  }
-  const h = b.isi;
-  return JSON.stringify([h.nama, h.merek ?? '', h.maksPx, h.port, h.senderBawaan, h.ket]);
-};
-const sama = (a: Butir | undefined, b: Butir | undefined) => !!a && !!b && sidik(a) === sidik(b);
-
-const butirDari = (r: RefLED): Butir[] => [
-  ...(r.brand ?? []).map((isi): Butir => ({ jenis: 'brand', isi })),
-  ...r.modul.map((isi): Butir => ({ jenis: 'modul', isi })),
-  ...r.kartu.map((isi): Butir => ({ jenis: 'kartu', isi })),
-  ...r.vp.map((isi): Butir => ({ jenis: 'vp', isi })),
-];
-
-function petakan(r: RefLED): Peta {
-  const peta: Peta = new Map(), ke = new Map<string, number>();
-  for (const b of butirDari(r)) {
-    const k = `${b.jenis}:${namaButir(b)}`, n = (ke.get(k) ?? 0) + 1;
-    ke.set(k, n);
-    peta.set(n > 1 ? `${k}#${n}` : k, b);
-  }
-  return peta;
-}
-
-const susun = (daftar: Iterable<Butir>): RefLED => {
-  const r: Required<RefLED> = { modul: [], kartu: [], vp: [], brand: [] };
-  for (const b of daftar) {
-    if (b.jenis === 'brand') r.brand.push(b.isi);
-    else if (b.jenis === 'modul') r.modul.push(b.isi);
-    else r[b.jenis].push(b.isi);
-  }
-  return r;
-};
+export type { JenisRef } from './referensi-butir';
 
 export function kunciBaris(r: RefLED): Record<JenisRef, string[]> {
   const k: Record<JenisRef, string[]> = { brand: [], modul: [], kartu: [], vp: [] };
@@ -77,10 +37,16 @@ export function selisihRef(dari: RefLED, ke: RefLED): Selisih {
 
 export function gabungPerubahan({ dasar, isi, sekarang, lama = false }: { dasar: RefLED; isi: RefLED; sekarang: RefLED; lama?: boolean }): RefLED {
   const D = petakan(dasar), I = petakan(isi), S = petakan(sekarang);
-  const hasil: Peta = new Map();
+  const hasil: Peta = new Map(), ada = new Map([...I.values(), ...S.values()].map(b => [kunciSetara(b), b]));
   for (const [k, v] of I) {
     const d = D.get(k), s = S.get(k);
     if (sama(v, d)) { if (s) hasil.set(k, s); continue; }
+    if (!d && s && !spekSama(s, v)) {
+      const baru = bedakanNama(v, s, ada);
+      hasil.set(k, s);
+      if (baru) { ada.set(kunciSetara(baru), baru); hasil.set(`${baru.jenis}:${namaButir(baru)}`, baru); }
+      continue;
+    }
     const timMenang = lama && !!s && (!d || !sama(s, d));
     hasil.set(k, timMenang ? s : v);
   }
@@ -128,28 +94,24 @@ export function bacaPemilik(x: unknown): Record<string, PemilikRef> {
   return hasil;
 }
 
-const LABEL_JENIS: Record<JenisRef, string> = { brand: 'Brand', modul: 'Modul', kartu: 'Sending card', vp: 'Video processor' };
-
 export function masalahRef(r: RefLED): string | null {
-  const ada = new Set<string>();
+  const ke: Record<JenisRef, number> = { brand: 0, modul: 0, kartu: 0, vp: 0 };
   for (const b of butirDari(r)) {
-    const l = LABEL_JENIS[b.jenis];
+    const l = `${LABEL_JENIS[b.jenis]} baris ${++ke[b.jenis]}`;
     if (b.jenis === 'modul') {
-      const m = b.isi, sebut = [brandModul(m), m.kode, m.model].filter(Boolean).join(' ');
-      if (!m.kode.trim()) return `${l} ${brandModul(m)}${m.model ? ` ${m.model}` : ''}: kolom Pitch masih kosong.`;
-      if (!(m.pitch >= 0.1 && m.pitch <= 100)) return `${l} ${sebut}: pitch harus 0,1 - 100 mm.`;
-      if (!(m.w >= 1 && m.w <= 5000 && m.h >= 1 && m.h <= 5000)) return `${l} ${sebut}: lebar & tinggi harus 1 - 5.000 mm.`;
-      if (!(m.pxW >= 1 && m.pxW <= 20000 && m.pxH >= 1 && m.pxH <= 20000)) return `${l} ${sebut}: pixel harus 1 - 20.000.`;
-    } else if (!b.isi.nama.trim()) return `${l}: ada nama yang masih kosong.`;
+      const m = b.isi, sebut = `${l} (${[brandModul(m), m.kode, m.model].filter(Boolean).join(' ')})`;
+      if (!m.kode.trim()) return `${sebut}: kolom Pitch masih kosong.`;
+      if (!(m.pitch >= 0.1 && m.pitch <= 100)) return `${sebut}: pitch harus 0,1 - 100 mm.`;
+      if (!(m.w >= 1 && m.w <= 5000 && m.h >= 1 && m.h <= 5000)) return `${sebut}: lebar & tinggi harus 1 - 5.000 mm.`;
+      if (!(m.pxW >= 1 && m.pxW <= 20000 && m.pxH >= 1 && m.pxH <= 20000)) return `${sebut}: pixel harus 1 - 20.000.`;
+    } else if (!b.isi.nama.trim()) return `${l}: namanya masih kosong.`;
     else if (b.jenis !== 'brand') {
-      if (!(b.isi.maksPx >= 1 && b.isi.maksPx <= 1e9)) return `${l} ${b.isi.nama}: maks pixel harus lebih dari 0.`;
-      if (!(b.isi.port >= 0 && b.isi.port <= 200)) return `${l} ${b.isi.nama}: port LAN harus 0 - 200.`;
+      if (!(b.isi.maksPx >= 1 && b.isi.maksPx <= 1e9)) return `${l} (${b.isi.nama}): maks pixel harus lebih dari 0.`;
+      if (!(b.isi.port >= 0 && b.isi.port <= 200)) return `${l} (${b.isi.nama}): port LAN harus 0 - 200.`;
     }
-    const k = `${b.jenis}:${namaButir(b).toLowerCase()}`;
-    if (ada.has(k)) return `${l} "${namaButir(b).split('|').filter(Boolean).join(' ')}" tercatat dua kali - bedakan Pitch atau Model / seri-nya.`;
-    ada.add(k);
   }
-  return null;
+  const k = cariKembar(r)[0];
+  return k ? `${LABEL_JENIS[k.jenis]} "${k.nama}" kembar di baris ${k.baris.map(i => i + 1).join(', ')}.` : null;
 }
 
 export const namaUnik = (awal: string, ada: string[]): string => {
