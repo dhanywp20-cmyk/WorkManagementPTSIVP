@@ -1,5 +1,6 @@
 import { PERAN_INTERNAL } from '@/lib/peran';
 import type { ModulLED, Hardware, BrandLED } from '@/lib/av/hitung';
+import { bersihkanRancangan } from '@/lib/av/panel-rancangan';
 import { bersihkanIsiRak } from '@/lib/av/perangkat-rak';
 import { bacaKoefRasio, bacaPoligonShift } from '@/lib/pustaka';
 
@@ -41,8 +42,8 @@ function bersihkanHardware(x: unknown): Hardware | null {
   const nama = teks(hw.nama, 60), ket = teks(hw.ket ?? '', 200);
   const maksPx = bulat(hw.maksPx, 1, 1e9), port = bulat(hw.port, 0, 200);
   if (!nama || ket === null || maksPx === null || port === null || typeof hw.senderBawaan !== 'boolean') return null;
-  const merek = teks(hw.merek ?? '', 60);
-  return { nama, ket, maksPx, port, senderBawaan: hw.senderBawaan, ...(merek ? { merek } : {}) };
+  const merek = teks(hw.merek ?? '', 60), panel = bersihkanRancangan(hw.panel);
+  return { nama, ket, maksPx, port, senderBawaan: hw.senderBawaan, ...(merek ? { merek } : {}), ...(panel ? { panel } : {}) };
 }
 
 export function bersihkanReferensiLED(x: unknown): RefLED | null {

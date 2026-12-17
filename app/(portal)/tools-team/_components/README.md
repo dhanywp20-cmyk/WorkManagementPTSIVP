@@ -50,6 +50,9 @@ led/
   referensi/          referensi produk LED milik bersama: useReferensiLED (draf lokal + kirim ke tim), EditorReferensiLED, BarisModul, TabelHardware, BannerReferensi
                       Semua anggota boleh menambah; baris yang ada hanya diubah pembuatnya atau Admin. Server menggabungkan per baris
                       (lib/av/referensi-led.ts), jadi simpanan bersamaan tidak saling menimpa. Diuji uji/led-referensi-tim.ts
+                      perancang/: gambar panel belakang VP / sending card disusun manual (palet colokan, geser, tulisan, nomor LAN), disimpan di
+                      Hardware.panel (lib/av/panel-rancangan.ts, murni) dan dipakai bila jumlah port LAN-nya sama dengan controller;
+                      selain itu kembali ke skema resmi / panel sederhana (lib/av/panel-controller.ts). Diuji uji/panel-rancangan.ts
   adapterLED.ts       simpan / buka hitungan LED lewat bilah Berkas bersama
 ```
 

@@ -195,13 +195,13 @@ export const jumlahLanPanel = (p: PanelController) =>
 
 export interface TandaPort { warna: string; label: string; cadangan?: boolean }
 
-const HURUF = 'font-family="Segoe UI,Arial"';
-const LEBAR: Record<JenisKonektor, number> = {
+export const HURUF_PANEL = 'font-family="Segoe UI,Arial"';
+export const LEBAR_KONEKTOR: Record<JenisKonektor, number> = {
   rj45: 22, 'rj45-neutrik': 26, opt: 22, hdmi: 30, dvi: 50, dp: 28, bnc: 22, 'usb-a': 22, 'usb-b': 18, audio: 18, serial: 26, sensor: 18, lan: 22, ir: 16, ac: 40,
 };
 
-function bentuk(j: JenisKonektor, x: number, y: number, tandai: TandaPort | null): string {
-  const w = LEBAR[j], isi = tandai ? tandai.warna : '#1f2937', garis = tandai ? tandai.warna : '#94a3b8';
+export function bentuk(j: JenisKonektor, x: number, y: number, tandai: TandaPort | null): string {
+  const w = LEBAR_KONEKTOR[j], isi = tandai ? tandai.warna : '#1f2937', garis = tandai ? tandai.warna : '#94a3b8';
   const tepi = tandai ? `stroke="${garis}" stroke-width="2"${tandai.cadangan ? ' stroke-dasharray="3 2"' : ''}` : `stroke="${garis}" stroke-width="1"`;
   switch (j) {
     case 'rj45': case 'rj45-neutrik': case 'lan': {
@@ -236,7 +236,7 @@ export function svgPanelController(p: PanelController, judul: string, tandaLan: 
     const awal = x, modeKartu = k.isi.some(kon => kon.kartu);
     const isi: string[] = [], xKartu: number[] = [];
     for (const kon of k.isi) {
-      const n = kon.jumlah ?? 1, w = LEBAR[kon.jenis];
+      const n = kon.jumlah ?? 1, w = LEBAR_KONEKTOR[kon.jenis];
       const lan = k.judul === 'Output' && (kon.jenis === 'rj45' || kon.jenis === 'rj45-neutrik');
       const r = modeKartu ? (kon.kartu ?? 1) - 1 : 0, x0 = modeKartu ? xKartu[r] ?? awal : x, atas = ATAS + r * BARIS_KARTU;
       const baris = lan && !modeKartu ? barisLan(n) : 1, perBaris = Math.ceil(n / baris);
@@ -245,7 +245,7 @@ export function svgPanelController(p: PanelController, judul: string, tandaLan: 
       const lebarKon = Math.max(perBaris * (w + JARAK) - JARAK, 0);
       const lebarBlok = Math.max(lebarKon, teks.length * 4.9 + 4);
       const ax = x0 + (lebarBlok - lebarKon) / 2;
-      isi.push(`<text x="${x0 + lebarBlok / 2}" y="${atas + 18}" font-size="8" text-anchor="middle" fill="#e2e8f0" ${HURUF}>${esc(teks)}</text>`);
+      isi.push(`<text x="${x0 + lebarBlok / 2}" y="${atas + 18}" font-size="8" text-anchor="middle" fill="#e2e8f0" ${HURUF_PANEL}>${esc(teks)}</text>`);
       for (let i = 0; i < n; i++) {
         const b = Math.floor(i / perBaris), c = i % perBaris;
         const cx = ax + c * (w + JARAK), cy = atas + 34 + b * BARIS;
@@ -253,12 +253,12 @@ export function svgPanelController(p: PanelController, judul: string, tandaLan: 
         const tanda = lan ? tandaLan.get(nomor) ?? null : null;
         isi.push(bentuk(kon.jenis, cx, cy, tanda));
         if (lan) {
-          isi.push(`<text x="${cx + w / 2}" y="${cy + (kon.jenis === 'rj45-neutrik' ? 36 : 32)}" font-size="8.5" text-anchor="middle" fill="#cbd5e1" ${HURUF}>${modeKartu ? i + 1 : nomor}</text>`);
+          isi.push(`<text x="${cx + w / 2}" y="${cy + (kon.jenis === 'rj45-neutrik' ? 36 : 32)}" font-size="8.5" text-anchor="middle" fill="#cbd5e1" ${HURUF_PANEL}>${modeKartu ? i + 1 : nomor}</text>`);
           if (tanda) {
-            isi.push(`<text x="${cx + w / 2}" y="${cy - 3}" font-size="9" font-weight="800" text-anchor="middle" fill="${tanda.warna}" stroke="#334155" stroke-width="2.5" paint-order="stroke" ${HURUF}>${esc(tanda.label)}</text>`);
+            isi.push(`<text x="${cx + w / 2}" y="${cy - 3}" font-size="9" font-weight="800" text-anchor="middle" fill="${tanda.warna}" stroke="#334155" stroke-width="2.5" paint-order="stroke" ${HURUF_PANEL}>${esc(tanda.label)}</text>`);
           }
         } else if (n > 1) {
-          isi.push(`<text x="${cx + w / 2}" y="${cy + 32}" font-size="8" text-anchor="middle" fill="#94a3b8" ${HURUF}>${i + 1}</text>`);
+          isi.push(`<text x="${cx + w / 2}" y="${cy + 32}" font-size="8" text-anchor="middle" fill="#94a3b8" ${HURUF_PANEL}>${i + 1}</text>`);
         }
       }
       if (modeKartu) xKartu[r] = x0 + lebarBlok + 12;
@@ -268,7 +268,7 @@ export function svgPanelController(p: PanelController, judul: string, tandaLan: 
       x = Math.max(x, ...xKartu);
       isi.unshift(...xKartu.map((_, r) => `<rect x="${awal - 6}" y="${ATAS + r * BARIS_KARTU + 7}" width="${x - awal}" height="${BARIS_KARTU - 10}" rx="4" fill="#3b4a61" stroke="#64748b"/>`));
     }
-    kisi.push(`<text x="${awal}" y="${ATAS - 6}" font-size="9" font-weight="800" fill="#475569" letter-spacing="0.6" ${HURUF}>${k.judul.toUpperCase()}</text>`);
+    kisi.push(`<text x="${awal}" y="${ATAS - 6}" font-size="9" font-weight="800" fill="#475569" letter-spacing="0.6" ${HURUF_PANEL}>${k.judul.toUpperCase()}</text>`);
     kisi.push(`<line x1="${awal}" y1="${ATAS - 2}" x2="${x - 12}" y2="${ATAS - 2}" stroke="#94a3b8" stroke-width="1"/>`);
     kisi.push(...isi);
     x += 12;
@@ -277,10 +277,10 @@ export function svgPanelController(p: PanelController, judul: string, tandaLan: 
   const W = Math.max(x + 8, 360), H = ATAS + tinggiPanel + (p.catatan ? 26 : 12);
   const kaki = [p.merek, p.sumber ? p.rak : '', p.sumber ? 'skema dari spesifikasi resmi' : ''].filter(Boolean).join(' · ');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`
-    + `<text x="10" y="16" font-size="12" font-weight="800" fill="#0f172a" ${HURUF}>${esc(judul)}</text>`
-    + `<text x="10" y="31" font-size="9.5" fill="#64748b" ${HURUF}>${esc(['Tampak belakang', kaki].filter(Boolean).join(' · '))}</text>`
+    + `<text x="10" y="16" font-size="12" font-weight="800" fill="#0f172a" ${HURUF_PANEL}>${esc(judul)}</text>`
+    + `<text x="10" y="31" font-size="9.5" fill="#64748b" ${HURUF_PANEL}>${esc(['Tampak belakang', kaki].filter(Boolean).join(' · '))}</text>`
     + `<rect x="6" y="${ATAS + 4}" width="${W - 12}" height="${tinggiPanel}" rx="6" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>`
     + kisi.join('')
-    + (p.catatan ? `<text x="10" y="${H - 8}" font-size="9" fill="#92400e" ${HURUF}>${esc(p.catatan)}</text>` : '')
+    + (p.catatan ? `<text x="10" y="${H - 8}" font-size="9" fill="#92400e" ${HURUF_PANEL}>${esc(p.catatan)}</text>` : '')
     + `</svg>`;
 }
