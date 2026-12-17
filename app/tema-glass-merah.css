@@ -37,7 +37,7 @@ html:not(.gaya-matte):not(.gelap) .kerangka-bingkai :is(.bb-baris-judul, .bb-fok
   background: var(--kg-kartu-latar); border: 1px solid var(--kg-kartu-tepi);
 }
 
-/* ══ Kartu sorotan (angka pertama Dashboard, mis. "Tiket Selesai"): diredam di semua mode ═══════════════
+/* ══ Kartu sorotan (angka pertama Dashboard, mis. "Request Design Project"): diredam di semua mode ═══════════════
    Bukan lagi blok aksen padat: tint aksen lembut + garis aksen, teks kembali gelap.
    --ks-aksen: merah di Glass, Warna Tema (biru) di Matte. */
 html:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--kg-merah, #dc2626); }

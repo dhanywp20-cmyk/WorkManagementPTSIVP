@@ -47,7 +47,7 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-
   background: color-mix(in srgb, var(--aksen-k) 9%, #fff);
 }
 
-/* Kartu "Tiket selesai": angka berwarna aksen, tanpa blok tint. */
+/* Kartu pertama ("Request Design Project"): angka berwarna aksen, tanpa blok tint. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .text-\[30px\] {
   color: color-mix(in srgb, var(--aksen-k) 85%, #0f172a) !important;
 }

@@ -9,6 +9,8 @@ import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 import { bolehPerbandingan } from '@/lib/perbandingan/inti';
 import { ingat } from '@/lib/cache-singkat';
 import type { User } from '../shared';
+import { tanggalLokal } from './periode';
+import type { BarisDesain } from './desain';
 
 export interface BarisProyek { id: string; nama: string; target: string; kendala: number; persen: number }
 export interface BarisAntrean { kunci: string; label: string; jumlah: number; menu: string; detail?: string; mendesak?: boolean }
@@ -22,9 +24,10 @@ export interface SorotanModul {
   unit: { total: number; lewat: number; daftar: BarisUnit[] } | null;
   review: RingkasReview | null;
   techNote: { menunggu: number; disetujui: number } | null;
+  desain: BarisDesain[] | null;
 }
 
-const KOSONG: SorotanModul = { loading: true, proyek: [], antrean: [], unit: null, review: null, techNote: null };
+const KOSONG: SorotanModul = { loading: true, proyek: [], antrean: [], unit: null, review: null, techNote: null, desain: null };
 
 const tglPendek = (s: string) => new Date(`${s}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
 
@@ -112,6 +115,17 @@ async function muatTiket(namaHandler: string | null): Promise<{ jumlah: number; 
   return jumlah === null ? null : { jumlah, overdue: overdue ?? 0 };
 }
 
+async function muatDesain(): Promise<BarisDesain[] | null> {
+  const { data, error } = await supabase.from('project_requests')
+    .select('id, project_name, status, created_at, due_date, assign_name')
+    .not('is_deleted', 'is', true).order('created_at', { ascending: false });
+  if (error) return null;
+  return (data ?? []).map(r => ({
+    id: r.id, nama: r.project_name || 'Tanpa nama proyek', status: r.status ?? 'pending',
+    dibuat: r.created_at ? tanggalLokal(new Date(r.created_at)) : '', tenggat: r.due_date, pic: r.assign_name ?? '',
+  }));
+}
+
 async function hitungPerbandingan(): Promise<number | null> {
   try {
     const r = await fetch('/api/tools-team/perbandingan/pengajuan?hitung=1', { credentials: 'include', cache: 'no-store' });
@@ -147,9 +161,10 @@ export function useSorotanModul(user: User): SorotanModul {
       boleh('ticket-troubleshooting') ? muatTiket(tim ? user.full_name : null).catch(() => null) : null,
       tim && boleh('tech-note') ? hitung(catatan().eq('author_id', user.id).eq('status', 'revision')) : null,
       bolehPerbandingan(user) ? hitungPerbandingan() : null,
+      boleh('request-design-project') ? muatDesain().catch(() => null) : null,
     ]);
     (async () => {
-      const [proyek, jadwal, desain, approvalNote, disetujuiNote, koreksi, akun, unit, review, tiket, revisiNote, banding] = await ingat(`sorotan:${kunci}`, muat, 60_000);
+      const [proyek, jadwal, desain, approvalNote, disetujuiNote, koreksi, akun, unit, review, tiket, revisiNote, banding, daftarDesain] = await ingat(`sorotan:${kunci}`, muat, 60_000);
       if (!alive) return;
       const antrean: BarisAntrean[] = ([
         tiket && { kunci: 'tiket', label: tim ? 'Ticket saya terbuka' : 'Ticket terbuka', jumlah: tiket.jumlah, menu: 'ticket-troubleshooting', detail: tiket.overdue ? `${tiket.overdue} overdue` : undefined, mendesak: tiket.overdue > 0 },
@@ -162,7 +177,7 @@ export function useSorotanModul(user: User): SorotanModul {
         { kunci: 'akun', label: 'Akun baru menunggu aktivasi', jumlah: akun, menu: '' },
       ] as (Omit<BarisAntrean, 'jumlah'> & { jumlah: number | null } | null)[]).filter((a): a is BarisAntrean => !!a && a.jumlah !== null);
       setHasil({
-        loading: false, proyek, antrean, unit, review,
+        loading: false, proyek, antrean, unit, review, desain: daftarDesain,
         techNote: disetujuiNote === null ? null : { menunggu: approvalNote ?? 0, disetujui: disetujuiNote },
       });
     })();
