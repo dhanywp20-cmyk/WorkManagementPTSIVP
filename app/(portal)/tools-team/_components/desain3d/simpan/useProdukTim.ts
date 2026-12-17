@@ -5,7 +5,7 @@ import type { KeadaanDesain } from '../useKeadaanDesain';
 import { API_PRODUK, type ProdukTimC } from '../useKeadaanDesain';
 
 export function useProdukTim(K: KeadaanDesain) {
-  const { benda, kotakRuang, produkTim, ruang, setBenda, setGalatProduk, setKonfirmasi, setPesan, setPilih, setProdukTim, sisi, targetRuang } = K;
+  const { benda, kotakRuang, ruang, setBenda, setGalatProduk, setKonfirmasi, setPesan, setPilih, setProdukTim, sisi, targetRuang } = K;
   const muatProduk = async () => {
     setGalatProduk('');
     try {
@@ -15,7 +15,7 @@ export function useProdukTim(K: KeadaanDesain) {
       else setGalatProduk(j?.alasan ?? 'Gagal memuat Produk saya.');
     } catch { setGalatProduk('Tidak terhubung ke server.'); }
   };
-  useEffect(() => { if (sisi === 'tambah' && !produkTim) void muatProduk(); }, [sisi]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (sisi === 'tambah') void muatProduk(); }, [sisi]); // eslint-disable-line react-hooks/exhaustive-deps
   const tambahProduk = (p: ProdukTimC) => {
     const k = kotakRuang[Number(targetRuang)] ?? kotakRuang[0];
     const atur = p.atur as Partial<Benda>;
@@ -36,7 +36,7 @@ export function useProdukTim(K: KeadaanDesain) {
       const j = await r.json().catch(() => null);
       if (!r.ok || !j?.ok) return j?.alasan ?? 'Gagal menyimpan produk.';
       setProdukTim(v => ({ daftar: [j.produk as ProdukTimC, ...(v?.daftar ?? [])], bolehTambah: true }));
-      setPesan(`"${label}" tersimpan di Produk saya (Tambah → Produk saya).`);
+      setPesan(`"${label}" tersimpan untuk seluruh tim (Tambah → Produk saya).`);
       return null;
     } catch { return 'Tidak terhubung ke server.'; }
   };

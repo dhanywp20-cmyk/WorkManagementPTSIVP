@@ -9,7 +9,7 @@ export function KartuHardware({ a }: { a: AlatLED }) {
   const { daftarKartu, daftarVP, dayaLED, hTotal: h, multi, sirkuitTotal, hw, kartuM, lingkungan, modeHw, pindah, refLED, setBukaRef, setKartuPilih, setModeHw, setVpPilih, tKon, vpAio, vpM, vpPilih, vpSaja } = a.K;
   return (
     <>
-      <Kartu judul={multi ? `Hardware controller (1 untuk ${h.screen} screen)` : 'Hardware controller (per screen)'} aksi={<TombolRef onKlik={() => setBukaRef(true)} diubah={refLED.diubah} />}>
+      <Kartu judul={multi ? `Hardware controller (1 untuk ${h.screen} screen)` : 'Hardware controller (per screen)'} aksi={<TombolRef onKlik={() => setBukaRef(true)} belumDikirim={refLED.perubahan.total > 0} />}>
         <div className="space-y-3">
           <Segmen label="Pemilihan" nilai={modeHw} onUbah={setModeHw}
             opsi={[{ v: 'otomatis', l: 'Otomatis (terkecil yang cukup)' }, { v: 'manual', l: 'Pilih model' }]} />

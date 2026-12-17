@@ -14,6 +14,7 @@ import { KartuHardware } from './led/panel/KartuHardware';
 import { KartuBom } from './led/panel/KartuBom';
 import { KartuLogistik } from './led/panel/KartuLogistik';
 import { CatatanLED } from './led/panel/CatatanLED';
+import { BannerReferensi } from './led/referensi/BannerReferensi';
 import { useKeadaanLED } from './led/useKeadaanLED';
 import { useEksporLED } from './led/useEksporLED';
 import type { AlatLED } from './led/panel/alat';
@@ -38,6 +39,7 @@ export function KalkulatorLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; on
   return (
     <div className="space-y-4">
       <BarSub a={a} />
+      <BannerReferensi refLED={K.refLED} onBuka={() => K.setBukaRef(true)} />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_400px] items-start">
         <div className="min-w-0 xl:col-start-1 xl:row-start-1"><PanggungLED a={a} /></div>
         <div className="min-w-0 xl:col-start-2 xl:row-start-1 xl:row-span-2 xl:self-stretch">

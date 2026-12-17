@@ -62,6 +62,16 @@ export function bersihkanReferensiLED(x: unknown): RefLED | null {
   return { modul: modul as ModulLED[], kartu: kartu as Hardware[], vp: vp as Hardware[], ...(brand.length ? { brand } : {}) };
 }
 
+export function pulihkanReferensiLED(x: unknown): RefLED | null {
+  const r = x as Record<string, unknown> | null;
+  if (!r || typeof r !== 'object' || !Array.isArray(r.modul)) return null;
+  const sah = (v: unknown, cek: (b: unknown) => unknown) => (Array.isArray(v) ? v.filter(b => cek(b) !== null) : []);
+  return bersihkanReferensiLED({
+    modul: sah(r.modul, bersihkanModul).slice(0, 500), kartu: sah(r.kartu, bersihkanHardware).slice(0, 200), vp: sah(r.vp, bersihkanHardware).slice(0, 200),
+    ...(Array.isArray(r.brand) ? { brand: r.brand.slice(0, 100) } : {}),
+  });
+}
+
 export const MAKS_GAMBAR_LAYAR = 6;
 export const MAKS_BYTE_LAYAR = 200_000;
 

@@ -9,7 +9,7 @@ export function ModalBersama({ a }: { a: AlatLED }) {
   useBukaDariTautan(berkas);
   return (
     <>
-      <EditorReferensiLED {...refLED} buka={bukaRef} onTutup={() => setBukaRef(false)} />
+      <EditorReferensiLED refLED={refLED} buka={bukaRef} onTutup={() => setBukaRef(false)} />
       <DialogBerkas b={berkas} />
     </>
   );

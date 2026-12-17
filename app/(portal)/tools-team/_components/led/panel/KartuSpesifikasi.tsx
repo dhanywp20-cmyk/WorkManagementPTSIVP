@@ -14,7 +14,7 @@ export function KartuSpesifikasi({ a, polos }: { a: AlatLED; polos?: boolean }) 
   const aktif = Math.min(pilih, a.K.layarLain.length);
   return (
     <>
-      <Kartu judul="Spesifikasi" polos={polos} samping={<TabLayar a={a} aktif={aktif} onPilih={setPilih} />} aksi={<TombolRef onKlik={() => setBukaRef(true)} diubah={refLED.diubah} />}>
+      <Kartu judul="Spesifikasi" polos={polos} samping={<TabLayar a={a} aktif={aktif} onPilih={setPilih} />} aksi={<TombolRef onKlik={() => setBukaRef(true)} belumDikirim={refLED.perubahan.total > 0} />}>
         <div className="space-y-3">
           {multi && <RingkasanMulti a={a} aktif={aktif} onPilih={setPilih} />}
           {multi && <KepalaLayar a={a} i={aktif} onPilih={setPilih} />}
