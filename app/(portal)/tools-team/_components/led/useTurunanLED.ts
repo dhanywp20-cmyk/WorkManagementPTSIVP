@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useReferensiLED } from './referensi/useReferensiLED';
 import { type DataDaya, susunDaya } from './daya/data';
 import { type DataKoneksi } from './koneksi/data';
-import { bomLED, brandModul, cabinetUntukUkuran, daftarBrand, type Hardware, hitungLED, kapasitasHardware, saranHardware, totalPenawaran } from '@/lib/av/hitung';
+import { bomLED, brandModul, cabinetUntukUkuran, cariVP, daftarBrand, type Hardware, hitungLED, kapasitasHardware, saranHardware, totalPenawaran } from '@/lib/av/hitung';
 import { BULAT } from './data';
 import { merekController } from '@/lib/av/panel-controller';
 import { beratUmum, dayaUmum, susunanLayar, unitLED } from './layar';
@@ -68,7 +68,7 @@ export function useTurunanLED(isian: IsianLED, data: DataRefLED) {
   }, [h, layarTurunan]);
   const hw = saranHardware(hTotal.totalPx, hTotal.portLAN, daftarKartu, daftarVP);
   const vpSaja = daftarVP.filter(v => !(v.senderBawaan && v.port > 0));
-  const vpM = daftarVP.find(v => v.nama === vpPilih) ?? null;
+  const vpM = cariVP(daftarVP, vpPilih);
   const vpAio = !!vpM && vpM.senderBawaan && vpM.port > 0;
   const kartuM = vpAio ? null : (daftarKartu.find(k => k.nama === kartuPilih) ?? hw.kartu?.hw ?? null);
   const teksHw = modeHw === 'manual'

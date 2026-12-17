@@ -3,7 +3,7 @@ import type { KategoriLampiran } from './shared';
 import { htmlSeksiDesain3D, byteGambarHD, type TautanDesain3D } from './desain-3d-request';
 import { berkasPaketSld, htmlSeksiSld, isiSeksiSld, type TautanSld } from './sld-request';
 import { berkasPaketScreen, htmlSeksiScreen, isiSeksiScreen } from './screen-connection-paket';
-import type { TautanScreen } from './screen-connection-request';
+import { tautanScreenTerbaru, type TautanScreen } from './screen-connection-request';
 import { pdfDariGambar } from '@/lib/pdf-gambar';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
 
@@ -127,7 +127,7 @@ export async function unduhPaketRequest({ selectedRequest, attachments, ccLabel,
     const asli = selectedRequest;
     const namaRuangSld = (i: number) => (i === 0 ? asli.room_name : asli.rooms?.[i - 1]?.room_name)?.trim() || `Ruangan ${i + 1}`;
     const seksiSld = sld.length ? htmlSeksiSld(await isiSeksiSld(selectedRequest.id, sld, false), namaRuangSld) : '';
-    const isiScreen = screen.length ? await isiSeksiScreen(selectedRequest.id, screen) : [];
+    const isiScreen = await isiSeksiScreen(selectedRequest.id, await tautanScreenTerbaru(selectedRequest.id, screen));
     const formHtml = `<!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
 <title>Request Design Project — ${selectedRequest.project_name}</title>

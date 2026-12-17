@@ -7,7 +7,7 @@ export interface AdapterBerkas {
   jenis: string;
   daftar: (q: string) => Promise<BarisFile[]>;
   ambil: (id: string) => Promise<{ data: unknown; file: FileAktif }>;
-  kirim: (b: { id?: string; nama: string; data: unknown }) => Promise<FileAktif>;
+  kirim: (b: { id?: string; nama: string; data: unknown }) => Promise<FileAktif & { info?: string }>;
   hapus: (id: string) => Promise<void>;
 }
 

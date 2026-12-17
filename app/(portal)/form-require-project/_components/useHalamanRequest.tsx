@@ -12,6 +12,7 @@ import { InitialFormType } from './Modals';
 import { muatTautanDesain3D, type TautanDesain3D, type IzinRuang } from './desain-3d-request';
 import { muatTautanSld, type DataSld } from './sld-request';
 import { muatTautanScreen, type DataScreen } from './screen-connection-request';
+import { useSegarkanSaatKembali } from '@/lib/use-segarkan-saat-kembali';
 import { Toast as ToastBersama } from '@/components/shared/Toast';
 import { useKirimRequest } from './useKirimRequest';
 import { useAksiPersetujuan } from './useAksiPersetujuan';
@@ -125,6 +126,7 @@ export function useHalamanRequest(k: HalamanRequestKonteks) {
     setDesain3d(null); setSld(null); setScreen(null);
     if (idRequestTerpilih) { void muatDesain3D(idRequestTerpilih); void muatSld(idRequestTerpilih); void muatScreen(idRequestTerpilih); }
   }, [idRequestTerpilih, muatDesain3D, muatSld, muatScreen]);
+  useSegarkanSaatKembali(() => { if (idRequestTerpilih) void muatScreen(idRequestTerpilih); }, 2000);
   const [detailRoomIdx, setDetailRoomIdx] = useState(0);
   const [detailMobileTab, setDetailMobileTab] = useState<'info' | 'chat'>('info');
   const [chatRoomFilter, setChatRoomFilter] = useState<string>('all');

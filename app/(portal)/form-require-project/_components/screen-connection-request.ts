@@ -30,6 +30,11 @@ export async function muatTautanScreen(requestId: string): Promise<DataScreen | 
   } catch { return { galat: 'Tidak terhubung ke server.' }; }
 }
 
+export async function tautanScreenTerbaru(requestId: string, cadangan: TautanScreen[]): Promise<TautanScreen[]> {
+  const h = await muatTautanScreen(requestId);
+  return 'tautan' in h ? h.tautan : cadangan;
+}
+
 export const tautanScreenKeTools = (t: Pick<TautanScreen, 'led_id'>) =>
   `/tools-team?alat=led&sub=koneksi${t.led_id ? `&led=${encodeURIComponent(t.led_id)}` : ''}`;
 

@@ -188,6 +188,9 @@ export const VIDEO_PROCESSOR: Hardware[] = [
   }))),
 ];
 
+export const cariVP = (daftar: Hardware[], nama: string): Hardware | null =>
+  daftar.find(v => v.nama === nama) ?? daftar.find(v => v.nama === NAMA_VP_LAMA[nama]) ?? null;
+
 export interface Kapasitas {
    qty: number;
    pakaiPx: number; pakaiPort: number;

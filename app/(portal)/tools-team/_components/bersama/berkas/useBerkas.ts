@@ -26,9 +26,10 @@ export function useBerkas({ adapter, data, terapkan, namaAwal, hanyaLihat = fals
     if (hanyaLihat) { setPesan({ teks: 'Akun ini hanya bisa melihat - tidak bisa menyimpan.', galat: true }); return false; }
     setSibuk(true);
     try {
-      const f = await adapter.kirim({ id, nama: nama.trim() || namaAwal(), data });
+      const { info, ...f } = await adapter.kirim({ id, nama: nama.trim() || namaAwal(), data });
       setAktif(f); setDasar(kunci);
-      setPesan({ teks: id ? (id === aktif?.id ? `Tersimpan: ${f.nama}` : `"${f.nama}" diganti dengan isi ini`) : `Tersimpan sebagai berkas baru: ${f.nama}`, galat: false });
+      const hasil = id ? (id === aktif?.id ? `Tersimpan: ${f.nama}` : `"${f.nama}" diganti dengan isi ini`) : `Tersimpan sebagai berkas baru: ${f.nama}`;
+      setPesan({ teks: info ? `${hasil}. ${info}` : hasil, galat: false });
       return true;
     } catch (e) { setPesan({ teks: (e as Error).message, galat: true }); return false; } finally { setSibuk(false); }
   };

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BAWAAN_REF_LED, gabungPerubahan, type JenisRef, kunciBaris, lengkapiRefLama, masalahRef, selisihRef, terapkanHak } from '@/lib/av/referensi-led';
 import { bereskanKembar, cariKembar } from '@/lib/av/referensi-kembar';
 import { pulihkanReferensiLED, type RefLED } from '@/lib/tools-team';
-import { useSegarkanSaatKembali } from '../../bersama/useSegarkanSaatKembali';
+import { useSegarkanSaatKembali } from '@/lib/use-segarkan-saat-kembali';
 
 const API = '/api/tools-team/referensi-led';
 const KUNCI_LAMA = 'wm_led_referensi';
