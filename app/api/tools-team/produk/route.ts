@@ -1,8 +1,8 @@
-import type { Json } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
 import { getAdminClient } from '@/lib/supabase-admin';
 import { hasFullAccess } from '@/lib/constants';
+import { ubahSetelanBersama } from '@/lib/setelan-bersama-server';
 import { KUNCI_PRODUK, MAKS_PRODUK, bacaDaftarProduk, periksaProduk, type ProdukTim } from '@/lib/tools-team';
 
 export const runtime = 'nodejs';
@@ -21,11 +21,6 @@ async function baca(db: Db): Promise<ProdukTim[]> {
   const { data, error } = await db.from('app_settings').select('value').eq('key', KUNCI_PRODUK).maybeSingle();
   if (error) throw new Error(error.message);
   return bacaDaftarProduk(data?.value);
-}
-
-async function tulis(db: Db, daftar: ProdukTim[]) {
-  const { error } = await db.from('app_settings').upsert({ key: KUNCI_PRODUK, value: { daftar } as unknown as Json, updated_at: new Date().toISOString() }, { onConflict: 'key' });
-  if (error) throw new Error(error.message);
 }
 
 export async function GET(req: NextRequest) {
@@ -52,10 +47,13 @@ export async function POST(req: NextRequest) {
   try {
     const h = await hak(db, jaga.user.id);
     if (h.pimpinan) return gagal('Akun pimpinan hanya bisa melihat.', 403);
-    const daftar = await baca(db);
-    if (daftar.length >= MAKS_PRODUK) return gagal(`Katalog penuh (maks ${MAKS_PRODUK} produk). Hapus produk yang tidak terpakai dulu.`);
     const baru: ProdukTim = { ...p.data, id: crypto.randomUUID(), oleh: jaga.user.full_name ?? '', olehId: jaga.user.id, dibuat: new Date().toISOString() };
-    await tulis(db, [baru, ...daftar]);
+    const t = await ubahSetelanBersama(db, KUNCI_PRODUK, nilai => {
+      const daftar = bacaDaftarProduk(nilai);
+      if (daftar.length >= MAKS_PRODUK) return { batal: `Katalog penuh (maks ${MAKS_PRODUK} produk). Hapus produk yang tidak terpakai dulu.` };
+      return { tulis: { daftar: [baru, ...daftar] }, hasil: null };
+    });
+    if (!t.ok) return gagal(t.alasan, t.status);
     return NextResponse.json({ ok: true, produk: { ...baru, bolehHapus: true } });
   } catch (e) { return gagal((e as Error).message, 500); }
 }
@@ -67,11 +65,14 @@ export async function DELETE(req: NextRequest) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return gagal('ID tidak sah.');
   const db = getAdminClient();
   try {
-    const [daftar, h] = await Promise.all([baca(db), hak(db, jaga.user.id)]);
-    const p = daftar.find(x => x.id === id);
-    if (!p) return gagal('Produk tidak ditemukan.', 404);
-    if (h.pimpinan || !(h.semua || p.olehId === jaga.user.id)) return gagal('Hanya pembuat produk atau Admin / Full Access yang boleh menghapus.', 403);
-    await tulis(db, daftar.filter(x => x.id !== id));
+    const h = await hak(db, jaga.user.id);
+    const t = await ubahSetelanBersama(db, KUNCI_PRODUK, nilai => {
+      const daftar = bacaDaftarProduk(nilai), p = daftar.find(x => x.id === id);
+      if (!p) return { batal: 'Produk tidak ditemukan.', status: 404 };
+      if (h.pimpinan || !(h.semua || p.olehId === jaga.user.id)) return { batal: 'Hanya pembuat produk atau Admin / Full Access yang boleh menghapus.', status: 403 };
+      return { tulis: { daftar: daftar.filter(x => x.id !== id) }, hasil: null };
+    });
+    if (!t.ok) return gagal(t.alasan, t.status);
     return NextResponse.json({ ok: true });
   } catch (e) { return gagal((e as Error).message, 500); }
 }

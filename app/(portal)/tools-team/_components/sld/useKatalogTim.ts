@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { bersihkanItemTim, MAKS_FOTO_TIM, SISI_FOTO_TIM, type IsiItemTim, type ItemTim } from '@/lib/sld/katalog-tim';
 import { templatIkon } from '@/lib/sld/katalog';
 import type { Perangkat } from '@/lib/sld/tipe';
+import { useSegarkanSaatKembali } from '../bersama/useSegarkanSaatKembali';
 
 const API = '/api/tools-team/sld/katalog';
 
@@ -63,6 +64,7 @@ export function useKatalogTim() {
     void ambilDaftar().then(d => { if (hidup) terapkan(d); });
     return () => { hidup = false; };
   }, [terapkan]);
+  useSegarkanSaatKembali(() => void ambilDaftar().then(d => { if (d) terapkan(d); }));
   const muat = useCallback(async () => { setStatus('muat'); terapkan(await ambilDaftar()); }, [terapkan]);
 
   const simpan = useCallback(async (isi: IsiItemTim, id?: string, foto?: FotoTim | null): Promise<string | null> => {

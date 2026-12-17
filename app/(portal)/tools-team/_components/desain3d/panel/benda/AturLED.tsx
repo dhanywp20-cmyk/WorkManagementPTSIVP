@@ -40,7 +40,7 @@ export function AturLED({ c }: { c: KonteksAtur }) {
           <Pilih label="Modul / cabinet" nilai={modul ? kunciModul(modul) : ''} onUbah={(v: string) => { const m = cariModul(daftar, v); if (m) pakaiModul(m); }}
             opsi={[...(modul ? [] : [{ v: '', l: 'Pilih...' }]), ...modulBrand.map(m => ({ v: kunciModul(m), l: `${m.kode}${m.model ? ` ${m.model}` : ''} · ${m.w}×${m.h} mm · ${m.unit ?? 'modul'}` }))]} />
           {modul && <p className="col-span-2 text-[11.5px] text-slate-500">{modul.tipe} · {modul.pxW} × {modul.pxH} px per {modul.unit ?? 'modul'} · {modul.guna}</p>}
-          <p className="col-span-2 text-[11px] text-slate-500">Referensi {ref.sumber === 'tim' ? 'tim' : ref.sumber === 'lokal' ? 'draf di perangkat ini' : 'bawaan'} - sama dengan menu LED Configurator › Referensi.</p>
+          <p className="col-span-2 text-[11px] text-slate-500">Referensi {ref.perubahan.total ? 'tim + draf di perangkat ini' : ref.tim.tim ? 'tim' : 'bawaan'} - sama dengan menu LED Configurator › Referensi.</p>
         </div>
       ) : (
         <>

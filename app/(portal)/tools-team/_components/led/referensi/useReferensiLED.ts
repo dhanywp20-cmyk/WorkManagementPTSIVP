@@ -1,75 +1,118 @@
-import { BRAND_LED, MODUL_LED, SENDING_CARD, VIDEO_PROCESSOR } from '@/lib/av/hitung';
-import { bersihkanReferensiLED, type RefLED } from '@/lib/tools-team';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BAWAAN_REF_LED, gabungPerubahan, type JenisRef, kunciBaris, lengkapiRefLama, masalahRef, selisihRef, terapkanHak } from '@/lib/av/referensi-led';
+import { pulihkanReferensiLED, type RefLED } from '@/lib/tools-team';
+import { useSegarkanSaatKembali } from '../../bersama/useSegarkanSaatKembali';
 
-const KUNCI = 'wm_led_referensi';
+const API = '/api/tools-team/referensi-led';
+const KUNCI_LAMA = 'wm_led_referensi';
+const KUNCI_DRAF = 'wm_led_referensi_draf';
 
-const BAWAAN: RefLED = { modul: MODUL_LED, kartu: SENDING_CARD, vp: VIDEO_PROCESSOR, brand: BRAND_LED };
-const VP_SUSULAN = VIDEO_PROCESSOR.filter(h => /^H[259] \(H_/.test(h.nama));
-const VP_USANG = new Set(['h2', 'h5', 'h9']);
+interface Draf { dasar: RefLED; isi: RefLED }
+interface Tim { ref: RefLED; tim: boolean; oleh: string | null; pada: string | null; admin: boolean; bolehTambah: boolean; milik: Set<string>; penambah: Record<string, string> }
+interface Jawaban { ok?: boolean; alasan?: string; referensi?: RefLED | null; oleh?: string | null; diubahPada?: string | null; bolehUbah?: boolean; bolehTambah?: boolean;
+  milik?: string[]; penambah?: Record<string, string>; dilewati?: number; selisih?: { total: number } }
 
-const lengkapi = (r: RefLED | null): RefLED | null => {
-  if (!r) return r;
-  const vp = r.vp.filter(h => !VP_USANG.has(h.nama.trim().toLowerCase()));
-  const ada = new Set(vp.map(h => h.nama.trim().toLowerCase()));
-  const kurang = VP_SUSULAN.filter(h => !ada.has(h.nama.toLowerCase()));
-  if (!kurang.length && vp.length === r.vp.length) return r;
-  return { ...r, vp: [...vp, ...kurang].slice(0, 200) };
+const TIM_AWAL: Tim = { ref: BAWAAN_REF_LED, tim: false, oleh: null, pada: null, admin: false, bolehTambah: false, milik: new Set(), penambah: {} };
+
+const keTim = (j: Jawaban): Tim => ({
+  ref: j.referensi ?? BAWAAN_REF_LED, tim: !!j.referensi, oleh: j.oleh ?? null, pada: j.diubahPada ?? null,
+  admin: !!j.bolehUbah, bolehTambah: !!j.bolehTambah, milik: new Set(j.milik ?? []), penambah: j.penambah ?? {},
+});
+
+const bacaJson = (kunci: string): unknown => { try { return JSON.parse(localStorage.getItem(kunci) ?? 'null'); } catch { return null; } };
+const tulisDraf = (d: Draf | null) => {
+  try { if (d) localStorage.setItem(KUNCI_DRAF, JSON.stringify(d)); else localStorage.removeItem(KUNCI_DRAF); } catch { return; }
 };
+const adalahRef = (x: unknown): x is RefLED => {
+  const r = x as RefLED | null;
+  return !!r && typeof r === 'object' && Array.isArray(r.modul) && r.modul.length > 0 && Array.isArray(r.kartu) && Array.isArray(r.vp);
+};
+function bacaDraf(): Draf | null {
+  const d = bacaJson(KUNCI_DRAF) as Partial<Draf> | null;
+  return d && adalahRef(d.dasar) && adalahRef(d.isi) ? { dasar: d.dasar, isi: d.isi } : null;
+}
+
+async function minta(metode: 'GET' | 'PUT' | 'DELETE', body?: unknown): Promise<Jawaban> {
+  try {
+    const r = await fetch(API, { method: metode, credentials: 'include', cache: 'no-store', ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) });
+    const j = (await r.json().catch(() => null)) as Jawaban | null;
+    return r.ok && j?.ok ? j : { ok: false, alasan: j?.alasan ?? `Server membalas ${r.status}.` };
+  } catch { return { ok: false, alasan: 'Tidak terhubung ke server.' }; }
+}
+
+function pindahkanLama(t: Tim): Draf | null {
+  const lama = pulihkanReferensiLED(bacaJson(KUNCI_LAMA));
+  if (!lama || !t.bolehTambah) return null;
+  const gabung = gabungPerubahan({ dasar: BAWAAN_REF_LED, isi: lengkapiRefLama(lama), sekarang: t.ref, lama: true });
+  const { hasil } = terapkanHak({ sekarang: t.ref, gabung, bolehUbah: k => t.admin || t.milik.has(k) });
+  return selisihRef(t.ref, hasil).total ? { dasar: t.ref, isi: hasil } : null;
+}
 
 export function useReferensiLED() {
-  const [lokal, setLokal] = useState<RefLED | null>(null);
-  const [tim, setTim] = useState<RefLED | null>(null);
-  const [infoTim, setInfoTim] = useState<{ oleh: string | null; pada: string | null }>({ oleh: null, pada: null });
-  const [bolehSimpanTim, setBolehSimpanTim] = useState(false);
+  const [draf, setDraf] = useState<Draf | null>(null);
+  const [tim, setTim] = useState<Tim>(TIM_AWAL);
+  const [status, setStatus] = useState<'muat' | 'siap' | 'galat'>('muat');
+  const [galatMuat, setGalatMuat] = useState('');
   const [sibuk, setSibuk] = useState(false);
-  const [pesan, setPesan] = useState('');
+  const [pesan, setPesan] = useState<{ teks: string; galat: boolean } | null>(null);
+
+  const tulis = useCallback((d: Draf | null) => { setDraf(d); tulisDraf(d); }, []);
+
+  const terima = useCallback((j: Jawaban) => {
+    if (!j.ok) { setStatus(s => (s === 'siap' ? s : 'galat')); setGalatMuat(j.alasan ?? 'Gagal memuat.'); return; }
+    const t = keTim(j);
+    setTim(t); setStatus('siap'); setGalatMuat('');
+    if (bacaJson(KUNCI_LAMA) === null) return;
+    const d = bacaDraf() ?? pindahkanLama(t);
+    if (d) tulis(d);
+    try { localStorage.removeItem(KUNCI_LAMA); } catch { return; }
+  }, [tulis]);
+  const muat = useCallback(async () => { terima(await minta('GET')); }, [terima]);
 
   useEffect(() => {
-    try { const s = localStorage.getItem(KUNCI); if (s) { const j = bersihkanReferensiLED(JSON.parse(s)); if (j) setLokal(j); } } catch {  }
     let hidup = true;
-    fetch('/api/tools-team/referensi-led', { credentials: 'include', cache: 'no-store' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(j => {
-        if (!hidup || !j?.ok) return;
-        setTim(j.referensi ?? null); setBolehSimpanTim(!!j.bolehUbah); setInfoTim({ oleh: j.oleh ?? null, pada: j.diubahPada ?? null });
-      })
-      .catch(() => {  });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDraf(bacaDraf());
+    void minta('GET').then(j => { if (hidup) terima(j); });
     return () => { hidup = false; };
-  }, []);
+  }, [terima]);
+  useSegarkanSaatKembali(() => void muat());
 
-  const data = lengkapi(lokal) ?? lengkapi(tim) ?? BAWAAN;
-  const sumber: 'lokal' | 'tim' | 'bawaan' = lokal ? 'lokal' : tim ? 'tim' : 'bawaan';
-  const tulisLokal = (r: RefLED | null) => {
-    setLokal(r);
-    try { if (r) localStorage.setItem(KUNCI, JSON.stringify(r)); else localStorage.removeItem(KUNCI); } catch {  }
-  };
-  const ubah = (r: RefLED) => { tulisLokal(r); setPesan(''); };
-  const reset = () => { tulisLokal(null); setPesan(''); };
+  const data = useMemo(() => (draf ? gabungPerubahan({ ...draf, sekarang: tim.ref }) : tim.ref), [draf, tim.ref]);
+  const perubahan = useMemo(() => selisihRef(tim.ref, data), [tim.ref, data]);
+  const baris = useMemo(() => {
+    const ada = new Set(Object.values(kunciBaris(tim.ref)).flat());
+    const info = (k: string) => ({ baru: !ada.has(k), terkunci: ada.has(k) ? !(tim.admin || tim.milik.has(k)) : !tim.bolehTambah, oleh: tim.penambah[k] ?? '' });
+    const k = kunciBaris(data);
+    return Object.fromEntries((Object.keys(k) as JenisRef[]).map(j => [j, k[j].map(info)])) as Record<JenisRef, InfoBaris[]>;
+  }, [data, tim]);
 
-  const panggil = async (metode: 'PUT' | 'DELETE', body?: unknown) => {
-    setSibuk(true); setPesan('');
-    try {
-      const r = await fetch('/api/tools-team/referensi-led', {
-        method: metode, credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined,
-      });
-      const j = await r.json().catch(() => null);
-      if (!r.ok || !j?.ok) { setPesan(j?.alasan ?? 'Gagal menyimpan ke server.'); return false; }
-      return true;
-    } catch { setPesan('Tidak terhubung ke server.'); return false; } finally { setSibuk(false); }
-  };
-  const simpanUntukTim = async () => {
-    if (!lokal) return;
-    if (await panggil('PUT', { referensi: lokal })) {
-      setTim(lokal); tulisLokal(null); setInfoTim({ oleh: 'Anda', pada: new Date().toISOString() }); setPesan('Tersimpan untuk seluruh tim.');
-    }
+  const ubah = (r: RefLED) => { tulis({ dasar: tim.ref, isi: r }); setPesan(null); };
+  const reset = () => { tulis(null); setPesan(null); };
+
+  const kirimKeTim = async (): Promise<boolean> => {
+    if (!perubahan.total) { tulis(null); return true; }
+    const masalah = masalahRef(data);
+    if (masalah) { setPesan({ teks: masalah, galat: true }); return false; }
+    setSibuk(true); setPesan(null);
+    const j = await minta('PUT', { dasar: tim.ref, isi: data });
+    setSibuk(false);
+    if (!j.ok) { setPesan({ teks: j.alasan ?? 'Gagal menyimpan ke server.', galat: true }); return false; }
+    setTim(keTim(j)); setStatus('siap'); setGalatMuat(''); tulis(null);
+    const lewat = j.dilewati ? ` ${j.dilewati} perubahan pada baris milik orang lain tidak disimpan (hanya pembuatnya atau Admin).` : '';
+    setPesan({ teks: `${j.selisih?.total ?? perubahan.total} perubahan tersimpan untuk seluruh tim.${lewat}`, galat: !!j.dilewati });
+    return true;
   };
   const resetTim = async () => {
-    if (await panggil('DELETE')) { setTim(null); tulisLokal(null); setInfoTim({ oleh: null, pada: null }); setPesan('Referensi tim dikembalikan ke tabel bawaan.'); }
+    setSibuk(true); setPesan(null);
+    const j = await minta('DELETE');
+    setSibuk(false);
+    if (!j.ok) { setPesan({ teks: j.alasan ?? 'Gagal mengubah referensi tim.', galat: true }); return; }
+    setTim(keTim(j)); tulis(null); setPesan({ teks: 'Referensi tim dikembalikan ke tabel bawaan.', galat: false });
   };
 
-  return {
-    data, ubah, reset, sumber, infoTim, bolehSimpanTim, simpanUntukTim, resetTim, sibuk, pesan,
-    diubah: JSON.stringify(data) !== JSON.stringify(BAWAAN),
-  };
+  return { data, ubah, reset, baris, perubahan, tim, status, galatMuat, muat, kirimKeTim, resetTim, sibuk, pesan };
 }
+
+export interface InfoBaris { baru: boolean; terkunci: boolean; oleh: string }
+export type ReferensiLED = ReturnType<typeof useReferensiLED>;

@@ -1,8 +1,12 @@
 'use client';
-import { Hapus, SelAngka, SelTeks, Tambah, td, th } from './komponen';
 import type { Hardware } from '@/lib/av/hitung';
+import { namaUnik } from '@/lib/av/referensi-led';
+import { AsalBaris, Hapus, SelAngka, SelTeks, Tambah, td, th } from './komponen';
+import type { InfoBaris } from './useReferensiLED';
 
-export function TabelHardware({ judul, data, onUbah, tampilSender }: { judul: string; data: Hardware[]; onUbah: (d: Hardware[]) => void; tampilSender: boolean }) {
+export function TabelHardware({ judul, data, info, onUbah, tampilSender, bolehTambah }: {
+  judul: string; data: Hardware[]; info: InfoBaris[]; onUbah: (d: Hardware[]) => void; tampilSender: boolean; bolehTambah: boolean;
+}) {
   const set = (i: number, p: Partial<Hardware>) => onUbah(data.map((h, j) => (j === i ? { ...h, ...p } : h)));
   return (
     <div>
@@ -13,29 +17,30 @@ export function TabelHardware({ judul, data, onUbah, tampilSender }: { judul: st
             <tr>
               <th className={th}>Model</th><th className={th}>Merek</th><th className={th}>Maks pixel</th><th className={th}>Port LAN</th>
               {tampilSender && <th className={th}>Sender bawaan</th>}
-              <th className={th}>Keterangan</th><th className={th}><span className="sr-only">Hapus</span></th>
+              <th className={th}>Keterangan</th><th className={th}>Ditambahkan</th><th className={th}><span className="sr-only">Hapus</span></th>
             </tr>
           </thead>
           <tbody>
-            {data.map((h, i) => (
-              <tr key={i} className="border-t border-slate-100">
-                <td className={td}><SelTeks label="Model" nilai={h.nama} onUbah={v => set(i, { nama: v })} lebar="w-36" /></td>
-                <td className={td}><SelTeks label="Merek" nilai={h.merek ?? ''} onUbah={v => set(i, { merek: v || undefined })} lebar="w-28" /></td>
-                <td className={td}><SelAngka label="Maks pixel" nilai={h.maksPx} onUbah={v => set(i, { maksPx: Math.round(v) })} lebar="w-28" /></td>
-                <td className={td}><SelAngka label="Port LAN" nilai={h.port} onUbah={v => set(i, { port: Math.round(v) })} lebar="w-16" /></td>
+            {data.map((h, i) => { const mati = info[i].terkunci; return (
+              <tr key={i} className={`border-t border-slate-100 ${info[i].baru ? 'bg-amber-50/60' : ''}`}>
+                <td className={td}><SelTeks label="Model" nilai={h.nama} mati={mati} maks={60} onUbah={v => set(i, { nama: v })} lebar="w-36" /></td>
+                <td className={td}><SelTeks label="Merek" nilai={h.merek ?? ''} mati={mati} maks={60} onUbah={v => set(i, { merek: v || undefined })} lebar="w-28" /></td>
+                <td className={td}><SelAngka label="Maks pixel" nilai={h.maksPx} mati={mati} onUbah={v => set(i, { maksPx: Math.round(v) })} lebar="w-28" /></td>
+                <td className={td}><SelAngka label="Port LAN" nilai={h.port} mati={mati} onUbah={v => set(i, { port: Math.round(v) })} lebar="w-16" /></td>
                 {tampilSender && (
                   <td className={`${td} text-center`}>
-                    <input type="checkbox" aria-label="Sender bawaan" checked={h.senderBawaan} onChange={e => set(i, { senderBawaan: e.target.checked })} className="w-4 h-4" />
+                    <input type="checkbox" aria-label="Sender bawaan" checked={h.senderBawaan} disabled={mati} onChange={e => set(i, { senderBawaan: e.target.checked })} className="w-4 h-4" />
                   </td>
                 )}
-                <td className={td}><SelTeks label="Keterangan" nilai={h.ket} onUbah={v => set(i, { ket: v })} lebar="w-56" /></td>
-                <td className={td}><Hapus label={`Hapus ${h.nama}`} onKlik={() => onUbah(data.filter((_, j) => j !== i))} /></td>
+                <td className={td}><SelTeks label="Keterangan" nilai={h.ket} mati={mati} maks={200} onUbah={v => set(i, { ket: v })} lebar="w-56" /></td>
+                <td className={td}><AsalBaris info={info[i]} /></td>
+                <td className={td}>{!mati && <Hapus label={`Hapus ${h.nama}`} onKlik={() => onUbah(data.filter((_, j) => j !== i))} />}</td>
               </tr>
-            ))}
+            ); })}
           </tbody>
         </table>
       </div>
-      <Tambah teks="Tambah model" onKlik={() => onUbah([...data, { nama: 'Model baru', maksPx: 1_000_000, port: 2, senderBawaan: tampilSender, ket: '' }])} />
+      {bolehTambah && <Tambah teks="Tambah model" onKlik={() => onUbah([...data, { nama: namaUnik('Model baru', data.map(h => h.nama)), maksPx: 1_000_000, port: 2, senderBawaan: tampilSender, ket: '' }])} />}
     </div>
   );
 }

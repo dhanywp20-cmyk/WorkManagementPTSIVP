@@ -182,14 +182,14 @@ export const PANDUAN: Panduan[] = [
       'LED Configurator: pilih modul referensi (atau cabinet), isi ukuran target dan jumlah screen - hasil modul, resolusi, daya, MCB, berat, port, serta sending card / video processor Novastar muncul langsung.',
       'Isi Informasi project agar nama project, customer, dan pembuat ikut di hasil salin/cetak.',
       'Di kartu Hardware pilih "Pilih model" untuk mensimulasikan video processor / sending card tertentu; pemakaian pixel & port dan jumlah unit dihitung otomatis.',
-      'Buka "Tabel referensi modul & hardware" untuk menyesuaikan pitch, ukuran & pixel modul, serta kapasitas hardware sesuai datasheet.',
+      'Tombol "Referensi" berisi tabel modul & hardware milik bersama: tambah modul dari datasheet lalu tekan "Simpan ke tim" - langsung tampil di semua akun. Baris orang lain hanya bisa diubah pembuatnya atau Admin.',
       'Desain 3D: tombol Tambah berisi katalog (videowall Philips 55"/49", LED, layar proyektor, interactive 65-86", mic, speaker, touch panel, rack); klik benda lalu tombol Dinding untuk menempel ke depan/belakang/kiri/kanan, Atur untuk ukuran & model.',
       'Ruangan: bisa 2 ruang bersebelahan dengan pintu penghubung; analisis jarak pandang dihitung per ruang.',
       'Klik "Salin hasil" untuk menempel ringkasan ke WA/penawaran, atau "Unduh PNG" untuk lampiran Request Design.',
     ],
     tips: [
       'Angka daya/berat LED adalah nilai umum - ganti dengan datasheet produk untuk penawaran resmi.',
-      'Desain 3D tersimpan di perangkat ini; unduh PNG untuk dibagikan.',
+      'Desain 3D: pakai Simpan ke server tim supaya bisa dibuka akun lain, atau unduh PNG untuk dibagikan.',
     ],
   },
   {

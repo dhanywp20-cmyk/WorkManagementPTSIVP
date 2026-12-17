@@ -1,25 +1,28 @@
 'use client';
 import { Catatan } from '../../bersama/ui';
+import { BarisModul } from './BarisModul';
 import { bukaCetak, type Lembar, unduhLembarPNG } from '../../bersama/cetak';
 import { TabelHardware } from './TabelHardware';
-import { Hapus, NamaBrand, sel, SelAngka, SelTeks, Tambah, td, th } from './komponen';
-import { useReferensiLED } from './useReferensiLED';
+import { Hapus, NamaBrand, Tambah, th } from './komponen';
+import type { ReferensiLED } from './useReferensiLED';
 import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
 import { Ikon } from '@/components/shared/Ikon';
 import { Modal } from '@/components/shared/Modal';
 import { BRAND_LED, BRAND_UMUM, type BrandLED, brandModul, daftarBrand, type Hardware, type ModulLED } from '@/lib/av/hitung';
-import { useState } from 'react';
-import type { RefLED } from '@/lib/tools-team';
+import { namaUnik } from '@/lib/av/referensi-led';
+import { useEffect, useState } from 'react';
 
-export type { RefLED };
-
-export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoTim, bolehSimpanTim, simpanUntukTim, resetTim, sibuk, pesan, buka, onTutup }: ReturnType<typeof useReferensiLED> & { buka: boolean; onTutup: () => void }) {
+export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: ReferensiLED; buka: boolean; onTutup: () => void }) {
+  const { data: r, ubah, reset, baris, perubahan, tim, status, galatMuat, muat, kirimKeTim, resetTim, sibuk, pesan } = refLED;
+  useEffect(() => { if (buka) void muat(); }, [buka, muat]);
+  const { bolehTambah } = tim, adaDraf = perubahan.total > 0;
   const [konfirmasi, setKonfirmasi] = useState<ConfirmState | null>(null);
   const [saringBrand, setSaringBrand] = useState('');
   const brands = daftarBrand(r.brand ?? BRAND_LED, r.modul);
   const tulisBrand = (daftar: BrandLED[], modul = r.modul) => ubah({ ...r, modul, brand: daftar });
   const brandPolos = () => brands.map(({ nama, sendiri }) => ({ nama, sendiri }));
-  const namaBrandBaru = () => { let i = 1; while (brands.some(b => b.nama === `Brand baru ${i}`)) i++; return `Brand baru ${i}`; };
+  const kunciBrand = new Map((r.brand ?? []).map((b, i) => [b.nama.trim(), baris.brand[i].terkunci]));
+  const brandTerkunci = (nama: string) => !bolehTambah || !!kunciBrand.get(nama) || r.modul.some((m, i) => brandModul(m) === nama && baris.modul[i].terkunci);
   const gantiNamaBrand = (lama: string, baru: string) => {
     if (brands.some(b => b.nama === baru)) return;
     tulisBrand(brandPolos().map(b => (b.nama === lama ? { ...b, nama: baru } : b)),
@@ -57,11 +60,12 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
     setPngStatus('proses');
     try { await unduhLembarPNG(lembar(), 'Referensi LED'); setPngStatus('siap'); } catch { setPngStatus('gagal'); setTimeout(() => setPngStatus('siap'), 2500); }
   };
-  const tglTim = infoTim.pada ? new Date(infoTim.pada).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  const keteranganSumber = sumber === 'lokal'
-    ? (bolehSimpanTim ? 'Ada perubahan di perangkat ini yang belum disimpan untuk tim.' : 'Perubahan Anda hanya berlaku di perangkat ini. Referensi tim diatur Admin / Full Access.')
-    : sumber === 'tim' ? `Memakai referensi tim${infoTim.oleh ? ` (disimpan ${infoTim.oleh}${tglTim ? `, ${tglTim}` : ''})` : ''}.`
-      : 'Memakai tabel bawaan.';
+  const selesai = async () => { if (!adaDraf || await kirimKeTim()) onTutup(); };
+  const tambahanTim = Object.keys(tim.penambah).length;
+  const tglTim = tim.pada ? new Date(tim.pada).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const keteranganSumber = status === 'galat' ? 'Referensi tim belum bisa dimuat - sementara tabel bawaan.'
+    : adaDraf ? `${perubahan.total} perubahan belum dikirim ke tim.`
+      : tim.tim ? `Memakai referensi tim${tim.oleh ? ` (terakhir diubah ${tim.oleh}${tglTim ? `, ${tglTim}` : ''})` : ''}.` : 'Memakai tabel bawaan.';
   const setModul = (i: number, p: Partial<ModulLED>) => ubah({
     ...r,
     modul: r.modul.map((m, j) => {
@@ -74,24 +78,33 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
       return baru;
     }),
   });
+  const salinModul = (i: number) => {
+    const m = r.modul[i], sekelompok = r.modul.filter(x => brandModul(x) === brandModul(m) && x.kode === m.kode).map(x => x.model ?? '');
+    const salinan = { ...m, model: namaUnik(`${m.model ?? ''} salinan`.trim(), sekelompok).slice(0, 80) };
+    ubah({ ...r, modul: [...r.modul.slice(0, i + 1), salinan, ...r.modul.slice(i + 1)] });
+  };
   return (
     <>
     <ConfirmDialog state={konfirmasi} onCancel={() => setKonfirmasi(null)} />
     <Modal buka={buka} onTutup={onTutup} ukuran="penuh" ikon={<Ikon nama="⚙" ukuran={18} />}
-      judul={<>Referensi brand, modul & hardware {diubah && <span className="ml-2 align-middle text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-amber-50 text-amber-800">diubah</span>}</>}
-      keterangan={`Isi sesuai datasheet produk yang ditawarkan, dipilah per brand. Pilihan brand, pitch dan hardware di kalkulator langsung memakai tabel ini. ${keteranganSumber}`}
+      judul={<>Referensi brand, modul & hardware {adaDraf && <span className="ml-2 align-middle text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-amber-50 text-amber-800">belum dikirim</span>}</>}
+      keterangan={`Dipakai bersama seluruh tim. ${bolehTambah ? (tim.admin ? 'Anda bisa mengubah semua baris.' : 'Anda bisa menambah baris baru dan mengubah baris yang Anda tambahkan.') : 'Akun ini hanya bisa melihat.'} ${keteranganSumber}`}
       footer={
         <div className="flex items-center justify-between gap-2 w-full flex-wrap">
           <div className="flex items-center gap-3 flex-wrap">
-            {sumber === 'lokal' && (
-              <button type="button" onClick={() => setKonfirmasi({ message: 'Buang perubahan di perangkat ini?', danger: true, confirmLabel: 'Buang', onConfirm: reset })}
-                className="text-[12.5px] font-semibold text-blue-700 hover:underline">Buang perubahan lokal</button>
+            {adaDraf && (
+              <button type="button" disabled={sibuk} onClick={() => setKonfirmasi({ message: `Buang ${perubahan.total} perubahan yang belum dikirim?`, danger: true, confirmLabel: 'Buang', onConfirm: reset })}
+                className="text-[12.5px] font-semibold text-blue-700 hover:underline disabled:opacity-50">Buang perubahan</button>
             )}
-            {sumber === 'tim' && bolehSimpanTim && diubah && (
-              <button type="button" disabled={sibuk} onClick={() => setKonfirmasi({ message: 'Kembalikan referensi SELURUH TIM ke tabel bawaan?', danger: true, confirmLabel: 'Kembalikan', onConfirm: () => void resetTim() })}
+            {!adaDraf && tim.admin && tim.tim && (
+              <button type="button" disabled={sibuk} onClick={() => setKonfirmasi({ message: 'Kembalikan referensi SELURUH TIM ke tabel bawaan?', danger: true, confirmLabel: 'Kembalikan',
+                description: `Semua perubahan tim hilang${tambahanTim ? `, termasuk ${tambahanTim} baris yang ditambahkan anggota tim` : ''}. Tidak bisa dibatalkan.`, onConfirm: () => void resetTim() })}
                 className="text-[12.5px] font-semibold text-rose-700 hover:underline disabled:opacity-50">Kembalikan tim ke tabel bawaan</button>
             )}
-            {pesan && <span className="text-[12px] text-slate-600">{pesan}</span>}
+            {status === 'galat' && (
+              <span role="alert" className="text-[12px] font-semibold text-rose-700">{galatMuat} <button type="button" onClick={() => void muat()} className="underline">Coba lagi</button></span>
+            )}
+            {pesan && <span role={pesan.galat ? 'alert' : 'status'} className={`text-[12px] ${pesan.galat ? 'font-semibold text-rose-700' : 'text-emerald-700'}`}>{pesan.teks}</span>}
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <button type="button" onClick={() => bukaCetak(lembar())}
@@ -100,29 +113,25 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-60">
               <Ikon nama="🖼" ukuran={15} /> {pngStatus === 'proses' ? 'Membuat...' : pngStatus === 'gagal' ? 'PNG gagal' : 'PNG'}
             </button>
-            {sumber === 'lokal' && bolehSimpanTim && (
-              <button type="button" disabled={sibuk} onClick={() => void simpanUntukTim()}
-                className="px-4 py-2 rounded-xl text-sm font-bold text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 disabled:opacity-50">
-                {sibuk ? 'Menyimpan...' : 'Simpan untuk seluruh tim'}
-              </button>
-            )}
-            <button type="button" onClick={onTutup} className="px-4 py-2 rounded-xl text-sm font-bold text-white bg-blue-700 hover:bg-blue-800">Selesai</button>
+            <button type="button" disabled={sibuk} onClick={() => void selesai()} className="px-4 py-2 rounded-xl text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50">
+              {sibuk ? 'Menyimpan...' : adaDraf ? `Simpan ke tim (${perubahan.total})` : 'Selesai'}
+            </button>
           </div>
         </div>
       }>
-      <div className="space-y-5">
+      <fieldset disabled={sibuk} className="min-w-0 space-y-5">
         <div>
           <p className="text-[12.5px] font-bold text-slate-800 mb-1.5">Brand modul</p>
           <div className="flex flex-wrap gap-2">
             {brands.map(br => (
               <div key={br.nama} className={`inline-flex items-center gap-2 rounded-xl border px-2 py-1.5 ${br.sendiri ? 'border-emerald-300 bg-emerald-50/60' : 'border-slate-200 bg-white'}`}>
-                <NamaBrand nilai={br.nama} onSimpan={v => gantiNamaBrand(br.nama, v)} />
+                <NamaBrand nilai={br.nama} mati={brandTerkunci(br.nama)} onSimpan={v => gantiNamaBrand(br.nama, v)} />
                 <label className="inline-flex items-center gap-1 text-[12px] text-slate-700">
-                  <input type="checkbox" className="w-4 h-4" checked={br.sendiri} onChange={e => tulisBrand(brandPolos().map(x => (x.nama === br.nama ? { ...x, sendiri: e.target.checked } : x)))} />
+                  <input type="checkbox" className="w-4 h-4" checked={br.sendiri} disabled={brandTerkunci(br.nama)} onChange={e => tulisBrand(brandPolos().map(x => (x.nama === br.nama ? { ...x, sendiri: e.target.checked } : x)))} />
                   Brand sendiri
                 </label>
                 <span className="text-[11.5px] text-slate-500 tabular-nums">{br.jumlah} modul</span>
-                {br.nama !== BRAND_UMUM && (
+                {br.nama !== BRAND_UMUM && !brandTerkunci(br.nama) && (
                   <Hapus label={`Hapus brand ${br.nama}`} onKlik={() => (br.jumlah
                     ? setKonfirmasi({ message: `Hapus brand "${br.nama}"?`, description: `${br.jumlah} modul brand ini ikut terhapus dari referensi.`, danger: true, confirmLabel: 'Hapus', onConfirm: () => hapusBrand(br.nama) })
                     : hapusBrand(br.nama))} />
@@ -130,7 +139,7 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
               </div>
             ))}
           </div>
-          <Tambah teks="Tambah brand" onKlik={() => tulisBrand([...brandPolos(), { nama: namaBrandBaru(), sendiri: false }])} />
+          {bolehTambah && <Tambah teks="Tambah brand" onKlik={() => tulisBrand([...brandPolos(), { nama: namaUnik('Brand baru', brands.map(b => b.nama)), sendiri: false }])} />}
           <Catatan>&quot;Brand sendiri&quot; = brand buatan perusahaan, tampil paling atas di kalkulator. Isi modul tiap brand dari datasheet-nya.</Catatan>
         </div>
 
@@ -155,38 +164,16 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
                 <tr>
                   <th className={th}>Brand</th><th className={th}>Model / seri</th><th className={th}>Unit</th>
                   <th className={th}>Pitch</th><th className={th}>Pitch (mm)</th><th className={th}>Lebar (mm)</th><th className={th}>Tinggi (mm)</th>
-                  <th className={th}>Pixel W</th><th className={th}>Pixel H</th><th className={th}>Tipe</th><th className={th}>Pemakaian</th>
-                  <th className={th}><span className="sr-only">Hapus</span></th>
+                  <th className={th}>Pixel W</th><th className={th}>Pixel H</th><th className={th}>Tipe</th><th className={th}>Pemakaian</th><th className={th}>Ditambahkan</th>
+                  <th className={th}><span className="sr-only">Salin / hapus</span></th>
                 </tr>
               </thead>
               <tbody>
                 {r.modul.map((m, i) => (saringBrand && brandModul(m) !== saringBrand ? null : (
-                  <tr key={i} className="border-t border-slate-100">
-                    <td className={td}>
-                      <select aria-label="Brand" value={brandModul(m)} onChange={e => setModul(i, { brand: e.target.value === BRAND_UMUM ? undefined : e.target.value })} className={`${sel} w-32`}>
-                        {brands.map(br => <option key={br.nama} value={br.nama}>{br.nama}</option>)}
-                      </select>
-                    </td>
-                    <td className={td}><SelTeks label="Model / seri" nilai={m.model ?? ''} onUbah={v => setModul(i, { model: v || undefined })} lebar="w-36" /></td>
-                    <td className={td}>
-                      <select aria-label="Unit" value={m.unit ?? 'modul'} onChange={e => setModul(i, { unit: e.target.value === 'cabinet' ? 'cabinet' : undefined })} className={`${sel} w-24`}>
-                        <option value="modul">Modul</option><option value="cabinet">Cabinet</option>
-                      </select>
-                    </td>
-                    <td className={td}><SelTeks label="Kode pitch" nilai={m.kode} onUbah={v => setModul(i, { kode: v })} lebar="w-20" /></td>
-                    <td className={td}><SelAngka label="Pitch mm" nilai={m.pitch} onUbah={v => v > 0 && setModul(i, { pitch: v })} lebar="w-20" /></td>
-                    <td className={td}><SelAngka label="Lebar" nilai={m.w} onUbah={v => v > 0 && setModul(i, { w: v })} /></td>
-                    <td className={td}><SelAngka label="Tinggi" nilai={m.h} onUbah={v => v > 0 && setModul(i, { h: v })} /></td>
-                    <td className={td}><SelAngka label="Pixel W" nilai={m.pxW} onUbah={v => v >= 1 && setModul(i, { pxW: Math.round(v) })} lebar="w-16" /></td>
-                    <td className={td}><SelAngka label="Pixel H" nilai={m.pxH} onUbah={v => v >= 1 && setModul(i, { pxH: Math.round(v) })} lebar="w-16" /></td>
-                    <td className={td}>
-                      <select aria-label="Tipe" value={m.tipe} onChange={e => setModul(i, { tipe: e.target.value as ModulLED['tipe'] })} className={`${sel} w-32`}>
-                        {(['Indoor', 'Indoor/Outdoor', 'Outdoor'] as const).map(t => <option key={t} value={t}>{t}</option>)}
-                      </select>
-                    </td>
-                    <td className={td}><SelTeks label="Pemakaian" nilai={m.guna} onUbah={v => setModul(i, { guna: v })} lebar="w-56" /></td>
-                    <td className={td}>{r.modul.length > 1 && <Hapus label={`Hapus ${m.kode}`} onKlik={() => ubah({ ...r, modul: r.modul.filter((_, j) => j !== i) })} />}</td>
-                  </tr>
+                  <BarisModul key={i} m={m} info={baris.modul[i]} brands={brands.map(b => b.nama)} aksi={{
+                    ubah: p => setModul(i, p), salin: bolehTambah ? () => salinModul(i) : undefined,
+                    hapus: r.modul.length > 1 ? () => ubah({ ...r, modul: r.modul.filter((_, j) => j !== i) }) : undefined,
+                  }} />
                 )))}
               </tbody>
             </table>
@@ -194,16 +181,16 @@ export function EditorReferensiLED({ data: r, ubah, reset, diubah, sumber, infoT
           {saringBrand && !r.modul.some(m => brandModul(m) === saringBrand) && (
             <p className="text-[12px] text-slate-500 mt-2">Brand {saringBrand} belum punya modul - tambahkan dari datasheet-nya.</p>
           )}
-          <Tambah teks={`Tambah modul${saringBrand ? ` ${saringBrand}` : ''}`} onKlik={() => ubah({ ...r, modul: [...r.modul, {
+          {bolehTambah && <Tambah teks={`Tambah modul${saringBrand ? ` ${saringBrand}` : ''}`} onKlik={() => ubah({ ...r, modul: [...r.modul, {
             ...(saringBrand && saringBrand !== BRAND_UMUM ? { brand: saringBrand } : {}),
-            kode: 'P baru', pitch: 2.5, w: 320, h: 160, pxW: 128, pxH: 64, tipe: 'Indoor', guna: '',
-          }] })} />
+            kode: namaUnik('P baru', r.modul.map(m => m.kode)), pitch: 2.5, w: 320, h: 160, pxW: 128, pxH: 64, tipe: 'Indoor', guna: '',
+          }] })} />}
         </div>
 
-        <TabelHardware judul="Sending card" data={r.kartu} onUbah={kartu => ubah({ ...r, kartu })} tampilSender={false} />
-        <TabelHardware judul="Video processor" data={r.vp} onUbah={vp => ubah({ ...r, vp })} tampilSender />
+        <TabelHardware judul="Sending card" data={r.kartu} info={baris.kartu} onUbah={kartu => ubah({ ...r, kartu })} tampilSender={false} bolehTambah={bolehTambah} />
+        <TabelHardware judul="Video processor" data={r.vp} info={baris.vp} onUbah={vp => ubah({ ...r, vp })} tampilSender bolehTambah={bolehTambah} />
         <Catatan>Video processor dengan &quot;Sender bawaan&quot; dan port LAN &gt; 0 dianggap all-in-one. Port 0 = perlu sending card terpisah.</Catatan>
-      </div>
+      </fieldset>
     </Modal>
     </>
   );

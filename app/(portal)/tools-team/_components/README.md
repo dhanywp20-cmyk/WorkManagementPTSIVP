@@ -42,8 +42,12 @@ led/
                       BarSub, AksiFile, ModalBersama, KartuLayar, TampilanDaya, TampilanKoneksi
   koneksi/            Screen Connection: data.ts (murni), svg.ts, teks.ts, useRuangKoneksi.ts,
                       RuangKoneksi.tsx + PanelCara, PanelUkuranRC, PanelPort, KanvasKoneksi, TabelPort
+                      urutanModul.ts (murni) + EditorUrutanModul: nomor M1, M2, ... dalam satu receiving card bisa diubah (pola, tukar, nomori ulang);
+                      disimpan di koneksi.urutanModul per screen, ikut gambar detail, cetak & ringkasan. Diuji uji/led-urutan-modul.ts
   daya/               Power Connection: data.ts (murni), svg.ts, teks.ts, RuangDaya.tsx
-  referensi/          referensi produk LED: useReferensiLED, EditorReferensiLED, TabelHardware
+  referensi/          referensi produk LED milik bersama: useReferensiLED (draf lokal + kirim ke tim), EditorReferensiLED, BarisModul, TabelHardware, BannerReferensi
+                      Semua anggota boleh menambah; baris yang ada hanya diubah pembuatnya atau Admin. Server menggabungkan per baris
+                      (lib/av/referensi-led.ts), jadi simpanan bersamaan tidak saling menimpa. Diuji uji/led-referensi-tim.ts
   adapterLED.ts       simpan / buka hitungan LED lewat bilah Berkas bersama
 ```
 

@@ -12,11 +12,11 @@ export function Teks({ label, nilai, onUbah, tipe = 'text' }: { label: string; n
   );
 }
 
-export function TombolRef({ onKlik, diubah }: { onKlik: () => void; diubah: boolean }) {
+export function TombolRef({ onKlik, belumDikirim }: { onKlik: () => void; belumDikirim: boolean }) {
   return (
-    <button type="button" onClick={onKlik} title="Referensi modul & hardware"
+    <button type="button" onClick={onKlik} title={belumDikirim ? 'Referensi modul & hardware - ada perubahan yang belum dikirim ke tim' : 'Referensi modul & hardware'}
       className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 print:hidden">
-      <Ikon nama="⚙" ukuran={14} /> Referensi{diubah && <span className="w-1.5 h-1.5 rounded-full bg-amber-500" aria-label="diubah" />}
+      <Ikon nama="⚙" ukuran={14} /> Referensi{belumDikirim && <span className="w-1.5 h-1.5 rounded-full bg-amber-500" aria-label="belum dikirim ke tim" />}
     </button>
   );
 }

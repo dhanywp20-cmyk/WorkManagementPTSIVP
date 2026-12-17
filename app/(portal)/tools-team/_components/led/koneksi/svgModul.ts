@@ -75,13 +75,16 @@ export function detailRC(d: DataKoneksi, t: Susunan, x: number, y: number, warna
   const w = mmW * s, h = mmH * s, mw = d.wUnit * s, mh = d.hUnit * s;
   const rx = x + 34, ry = y + 34;
   const ubin: string[] = [], lbl: string[] = [];
-  const muat = mw >= 46 && mh >= 22;
+  const muat = mw >= 46 && mh >= 22, muatNomor = muat || (mw >= 17 && mh >= 10);
+  const fNomor = muat ? 9.5 : Math.min(9.5, mh * 0.62, mw * 0.4);
   for (let j = 0; j < t.rcBaris; j++) for (let i = 0; i < t.rcKol; i++) {
     const g = Math.max(1, Math.min(3, Math.min(mw, mh) * 0.05));
     ubin.push(`<rect x="${n(rx + i * mw + g)}" y="${n(ry + j * mh + g)}" width="${n(mw - 2 * g)}" height="${n(mh - 2 * g)}" rx="2"/>`);
-    if (muat) {
+    if (muatNomor) {
       const cx = rx + (i + 0.5) * mw, cy = ry + (j + 0.5) * mh;
-      lbl.push(`<text x="${n(cx)}" y="${n(cy - 1)}" font-weight="700">M${j * t.rcKol + i + 1}</text><text x="${n(cx)}" y="${n(cy + 10)}" fill="#475569">${d.wUnit}×${d.hUnit}</text>`);
+      const nomor = `M${t.urutan.no[j * t.rcKol + i]}`;
+      lbl.push(muat ? `<text x="${n(cx)}" y="${n(cy - 1)}" font-weight="700">${nomor}</text><text x="${n(cx)}" y="${n(cy + 10)}" fill="#475569">${d.wUnit}×${d.hUnit}</text>`
+        : `<text x="${n(cx)}" y="${n(cy + fNomor * 0.36)}" font-weight="700">${nomor}</text>`);
     }
   }
   const info = [
@@ -89,13 +92,14 @@ export function detailRC(d: DataKoneksi, t: Susunan, x: number, y: number, warna
     `1 ${u}: ${d.wUnit} × ${d.hUnit} mm · ${d.pxX} × ${d.pxY} px`,
     `1 receiving card: ${mmW} × ${mmH} mm · ${t.rcKol * d.pxX} × ${t.rcBaris * d.pxY} px`,
     `Total: ${t.K * t.B} RC · ${d.kolom * d.baris} ${u} (${d.kolom} × ${d.baris})`,
+    ...(t.urutan.custom ? [`Urutan ${u} disesuaikan dengan lapangan (tampak depan)`] : []),
   ];
   const ix = rx + w + 30;
   const svg = `<g>
 <text x="${n(x)}" y="${n(y + 12)}" font-size="11" font-weight="800" fill="#1e3a8a" letter-spacing="0.6" ${HURUF}>DETAIL 1 RECEIVING CARD</text>
 <rect x="${n(rx)}" y="${n(ry)}" width="${n(w)}" height="${n(h)}" fill="${warna}" fill-opacity="0.28" stroke="#0f172a" stroke-width="2"/>
 <g fill="#ffffff" fill-opacity="0.75" stroke="${warna}" stroke-opacity="0.6" stroke-width="0.8">${ubin.join('')}</g>
-${muat ? `<g font-size="9.5" text-anchor="middle" fill="#0f172a" ${HURUF}>${lbl.join('')}</g>` : ''}
+${muatNomor ? `<g font-size="${n(fNomor)}" text-anchor="middle" fill="#0f172a" ${HURUF}>${lbl.join('')}</g>` : ''}
 ${garisUkur(rx, ry + h + 12, rx + w, ry + h + 12, `${mmW} mm · ${t.rcKol * d.pxX} px`, false)}
 ${garisUkur(rx - 14, ry, rx - 14, ry + h, `${mmH} mm · ${t.rcBaris * d.pxY} px`, true)}
 <g font-size="11.5" fill="#1e293b" ${HURUF}>${info.map((l, i) => `<text x="${n(ix)}" y="${n(ry + 12 + i * 19)}"${i === 0 ? ' font-weight="700"' : ''}>${l}</text>`).join('')}</g>

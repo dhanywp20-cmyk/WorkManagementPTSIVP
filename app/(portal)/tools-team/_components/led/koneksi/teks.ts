@@ -6,7 +6,8 @@ import { svgKoneksi, svgKoneksiMulti } from './svg';
 import { type LayarKoneksi, susunMulti, teksRentangPort } from './multi';
 import { ringkasPort, teksRentang } from './ringkasPort';
 import type { SudutMulai } from '@/lib/av/hitung';
-import { ketLabelSel } from './svgModul';
+import { ketLabelSel, namaUnitKoneksi } from './svgModul';
+import { teksUrutan } from './urutanModul';
 
 export const teksCadangan = (t: Susunan) => (t.cadangan === 'loop' ? ` · loop cadangan +${t.portCadangan} kabel`
   : t.cadangan === 'controller' ? ` · +${t.controllerCadangan} controller cadangan` : '');
@@ -16,12 +17,15 @@ const teksSudut = (s: SudutMulai) => SUDUT.find(x => x.v === s)!.l.toLowerCase()
 export const teksCara = (s: PengaturanKoneksi) => (s.mode === 'manual' ? 'kabel manual'
   : `mulai ${teksSudut(s.mulai)}, ${s.arah === 'horizontal' ? 'mendatar' : 'tegak'} pola ${s.pola}, ${s.bagi === 'baris' ? 'baris utuh' : 'isi penuh'}`);
 
+const barisUrutan = (d: DataKoneksi, t: Susunan) => (!t.custom && t.urutan.custom ? `Urutan ${namaUnitKoneksi(d)} per RC (depan, atas ke bawah): ${teksUrutan(t.urutan.no, t.rcKol)}` : '');
+
 export function ringkasanKoneksi(d: DataKoneksi, s: PengaturanKoneksi): string {
   const t = susunKoneksi(d, s), k = t.hasil;
   return [
     `Screen connection: ${k.sel.length} receiving card${t.rc ? ` ${t.rc.nama}` : ''} (${t.K}×${t.B}${t.kosong.size ? `, ${t.kosong.size} sel kosong` : ''}), resolusi ${t.resX}×${t.resY} px`,
     `${t.portTerpakai} port LAN${t.ppkPenuh > 0 ? ` · ${t.controller} controller × ${t.ppkPenuh} port` : ''}${teksCadangan(t)} · kapasitas ${f(t.pxPort / 1000, 0)} rb px/port, batas ${s.beban}%`,
     `Kabel: ${teksCara(s)}`,
+    barisUrutan(d, t),
     ...ringkasPort(t).map(b => `- ${b.unit} · ${teksRentang(b)}: ${b.jumlah} RC/port, ${b.px.toLocaleString('id-ID')} px/port (${f(b.beban, 0)}%)`),
     k.tanpaPort.length ? `Belum tersambung: ${k.tanpaPort.length} receiving card` : '',
   ].filter(Boolean).join('\n');
@@ -62,6 +66,7 @@ export function ringkasanKoneksiMulti(layar: LayarKoneksi[], pisahKartu: boolean
     `${g.portTerpakai} port LAN${g.ppkPenuh > 0 ? ` · ${g.controller} controller × ${g.ppkPenuh} port` : ''}${teksCadangan(g)} · kapasitas ${f(g.pxPort / 1000, 0)} rb px/port, batas ${s0.beban}%`,
     ...m.per.flatMap(b => [
       `*${b.nama}* · ${teksRentangPort(b)} · ${b.t.hasil.sel.length} RC (${b.t.K}×${b.t.B}), ${b.t.resX}×${b.t.resY} px · kabel ${teksCara(b.s)}`,
+      barisUrutan(b.d, b.t),
       ...ringkasPort(b.t).map(r => `- ${r.unit} · ${teksRentang(r)}: ${r.jumlah} RC/port, ${r.px.toLocaleString('id-ID')} px/port (${f(r.beban, 0)}%)`),
     ]),
     g.hasil.tanpaPort.length ? `Belum tersambung: ${g.hasil.tanpaPort.length} receiving card` : '',
