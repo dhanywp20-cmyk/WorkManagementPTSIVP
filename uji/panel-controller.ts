@@ -30,7 +30,16 @@ console.log('\n3. Gambar menandai port yang dipakai');
 }
 {
   const u = panelUmum('V1260', 16);
-  cek('panel umum 16 port', jumlahLanPanel(u) === 16 && !!u.catatan);
+  cek('panel umum 16 port', jumlahLanPanel(u) === 16);
+  cek('panel umum tanpa tulisan catatan', !u.catatan && !/belum tersedia/.test(svgPanelController(u, 'V1260', new Map())));
+}
+
+console.log('\n3b. VX400 / VX600 / VX1000 biasa punya panel sendiri, bukan salinan seri Pro');
+for (const [m, lan, genlock] of [['VX400', 4, false], ['VX600', 6, true], ['VX1000', 10, true]] as const) {
+  const p = panelUntuk(m)!, svg = svgPanelController(p, m, new Map()), jml = (j: string) => p.kelompok.flatMap(k => k.isi).filter(k => k.jenis === j).reduce((a, k) => a + (k.jumlah ?? 1), 0);
+  cek(`${m}: ${lan} LAN, skema resmi, tanpa catatan`, p.model === m && jumlahLanPanel(p) === lan && svg.includes('skema dari spesifikasi resmi') && !p.catatan);
+  cek(`${m}: colokan sesuai datasheet`, jml('hdmi') === 4 && jml('dvi') === (m === 'VX1000' ? 3 : 2) && jml('opt') === 2 && jml('lan') === 1 && jml('usb-a') === 1 && jml('usb-b') === 1 && svg.includes('GENLOCK') === genlock);
+  cek(`${m} dan ${m} Pro tidak tertukar`, panelUntuk(`${m} Pro`)?.model === `${m} Pro` && panelUntuk(`${m}PRO`)?.model === `${m} Pro`);
 }
 
 console.log('\n4. Seri H (H2/H5/H9) modular, kartu 16 & 20 LAN, 1 kartu = 1 baris');

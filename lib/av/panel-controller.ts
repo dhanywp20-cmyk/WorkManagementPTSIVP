@@ -106,6 +106,24 @@ export const PANEL_CONTROLLER: PanelController[] = [
       AC,
     ],
   })),
+  ...([['VX400', 4, '2024/07/VX400-All-in-One-Controller-Specifications-V1.2.0.pdf'], ['VX600', 6, '2025/04/VX600-All-in-One-Controller-Specifications-V1.7.1.pdf'],
+    ['VX1000', 10, '2024/07/VX1000-All-in-One-Controller-Specifications-V1.6.0.pdf']] as const).map(([model, lan, berkas]): PanelController => {
+    const besar = model === 'VX1000', hdmi = besar ? 'HDMI 1.4' : 'HDMI 1.3';
+    return {
+      model, merek: 'NovaStar', rak: '1U', sumber: `${SPEK}${berkas}`,
+      kelompok: [
+        { judul: 'Input', isi: [{ jenis: 'bnc', label: '3G-SDI IN' }, { jenis: 'hdmi', label: hdmi, jumlah: 2 }, besar ? { jenis: 'dvi', label: 'DVI (HDMI 1.4)', jumlah: 2 } : { jenis: 'dvi', label: 'DVI IN' }] },
+        { judul: 'Loop', isi: [{ jenis: 'bnc', label: '3G-SDI LOOP' }, { jenis: 'hdmi', label: `${hdmi} LOOP` }, { jenis: 'dvi', label: 'DVI LOOP' }] },
+        { judul: 'Output', isi: [lanOut(lan), { jenis: 'opt', label: 'OPT', jumlah: 2 }, { jenis: 'hdmi', label: 'HDMI 1.3' }] },
+        { judul: 'Kontrol', isi: [
+          { jenis: 'lan', label: 'ETHERNET' }, { jenis: 'usb-a', label: 'USB OUT' }, { jenis: 'usb-b', label: 'USB IN' },
+          ...(model === 'VX400' ? [] : [{ jenis: 'bnc' as const, label: 'GENLOCK IN' }, { jenis: 'bnc' as const, label: 'GENLOCK LOOP' }]),
+          { jenis: 'sensor', label: 'LIGHT SENSOR' },
+        ] },
+        AC,
+      ],
+    };
+  }),
   ...([['VX400 Pro', 4, '2025/09/VX400-Pro-All-in-One-Controller-Specifications-V1.1.1.pdf'], ['VX600 Pro', 6, '2025/10/VX600-Pro-All-in-One-Controller-Specifications-V1.2.0.pdf'],
     ['VX1000 Pro', 10, '2025/10/VX1000-Pro-All-in-One-Controller-Specifications-V1.2.0.pdf']] as const).map(([model, lan, berkas]): PanelController => ({
     model, merek: 'NovaStar', rak: '2U', sumber: `${SPEK}${berkas}`,
@@ -145,8 +163,9 @@ export const PANEL_CONTROLLER: PanelController[] = [
   ]),
 ];
 
+const ringkasNama = (s: string) => s.toLowerCase().replace(/[\s-]+/g, '');
 export const panelUntuk = (nama: string | null | undefined): PanelController | null =>
-  (nama ? PANEL_CONTROLLER.find(p => p.model.toLowerCase() === nama.trim().toLowerCase()) ?? null : null);
+  (nama ? PANEL_CONTROLLER.find(p => ringkasNama(p.model) === ringkasNama(nama)) ?? null : null);
 
 const MEREK_CONTROLLER = ['NovaStar', 'Hikvision', 'Colorlight', 'Linsn', 'Kystar', 'Huidu', 'Mooncell', 'Magnimage', 'Brompton'];
 export function merekController(nama: string | null | undefined, merek?: string, ket?: string): string {
@@ -164,7 +183,6 @@ export function merekController(nama: string | null | undefined, merek?: string,
 export function panelUmum(nama: string, jumlahPort: number, merek = ''): PanelController {
   return {
     model: nama, merek, rak: jumlahPort > 10 ? '2U' : '1U', sumber: '',
-    catatan: 'Skema port resmi tipe ini belum tersedia; hanya port LAN yang digambar.',
     kelompok: [{ judul: 'Output', isi: [lanOut(Math.max(1, jumlahPort))] }, AC],
   };
 }
