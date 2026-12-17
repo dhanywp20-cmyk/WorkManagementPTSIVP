@@ -37,10 +37,14 @@ export function kanalUntuk(eventKey: string, p: PengaturanNotifikasi): Kanal[] {
   return dari.filter(k => p.aktif[k]);
 }
 
+const UMUR_SERVER_MS = 30_000;
 let cache: PengaturanNotifikasi | null = null;
+let dibacaPada = 0;
 
 export async function bacaPengaturan(paksa = false): Promise<PengaturanNotifikasi> {
-  if (cache && !paksa) return cache;
+  const basi = typeof window === 'undefined' && Date.now() - dibacaPada > UMUR_SERVER_MS;
+  if (cache && !paksa && !basi) return cache;
+  dibacaPada = Date.now();
   try {
     const { data } = await supabase.from('app_settings').select('value').eq('key', KUNCI).maybeSingle();
     if (data?.value) {

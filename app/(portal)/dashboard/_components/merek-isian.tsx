@@ -1,7 +1,8 @@
 'use client';
 import { Keterangan } from '@/components/shared/Keterangan';
 import React, { useRef } from 'react';
-import { angkaTembus, MEREK_BAWAAN, type JenisBerkasMerek } from '@/lib/merek/inti';
+import { MEREK_BAWAAN, type JenisBerkasMerek } from '@/lib/merek/inti';
+import { angkaAtau } from '@/lib/merek/login';
 
 export function Kepala({ judul, catatan }: { judul: string; catatan: string }) {
   return (
@@ -32,12 +33,12 @@ export function KotakLogo({ url, a, b, tembus, sisi }: { url: string; a?: string
   );
 }
 
-export function Unggah({ label, jenis, nilai, sedang, keterangan, labelHapus = 'Kembalikan ke bawaan', onBerkas, onHapus }: {
-  label: string; jenis: JenisBerkasMerek; nilai: string; sedang: boolean;
+export function Unggah({ label, jenis, nilai, nilaiBawaan, sedang, keterangan, labelHapus = 'Kembalikan ke bawaan', onBerkas, onHapus }: {
+  label: string; jenis: JenisBerkasMerek; nilai: string; nilaiBawaan?: string; sedang: boolean;
   keterangan: string; labelHapus?: string; onBerkas: (f: File) => void; onHapus: () => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
-  const bawaan = (jenis === 'latar' && nilai === MEREK_BAWAAN.gambarLatar)
+  const bawaan = (nilaiBawaan !== undefined && nilai === nilaiBawaan)
     || (jenis === 'latarDasbor' && nilai === MEREK_BAWAAN.gambarLatarDasbor)
     || (jenis === 'latarMatte' && nilai === MEREK_BAWAAN.gambarLatarMatte);
   return (
@@ -70,31 +71,28 @@ export function Unggah({ label, jenis, nilai, sedang, keterangan, labelHapus = '
   );
 }
 
-export function Isian({ label, nilai, bawaan, onChange }: {
-  label: string; nilai: string; bawaan: string; onChange: (v: string) => void;
+export function Isian({ label, nilai, bawaan, catatan, onChange }: {
+  label: string; nilai: string; bawaan: string; catatan?: string; onChange: (v: string) => void;
 }) {
   return (
     <div>
       <Label>{label}</Label>
-      <input value={nilai} onChange={e => onChange(e.target.value)} placeholder={bawaan}
+      <input value={nilai} onChange={e => onChange(e.target.value)} placeholder={bawaan} aria-label={label}
         className="mt-1.5 w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-hidden focus:border-slate-400 bg-white" />
+      {catatan && <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{catatan}</p>}
     </div>
   );
 }
 
-export function SubJudul({ children }: { children: React.ReactNode }) {
-  return <h4 className="text-xs font-bold text-slate-700 pt-1 border-t border-slate-100">{children}</h4>;
-}
-
 export function Area({ label, nilai, bawaan, baris, catatan, onChange }: {
-  label: string; nilai: string; bawaan: string; baris: number; catatan: string; onChange: (v: string) => void;
+  label: string; nilai: string; bawaan: string; baris: number; catatan?: string; onChange: (v: string) => void;
 }) {
   return (
     <div>
       <Label>{label}</Label>
       <textarea value={nilai} onChange={e => onChange(e.target.value)} placeholder={bawaan} rows={baris} aria-label={label}
         className="mt-1.5 w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-hidden focus:border-slate-400 bg-white resize-y" />
-      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{catatan}</p>
+      {catatan && <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{catatan}</p>}
     </div>
   );
 }
@@ -114,17 +112,19 @@ export function Warna({ label, nilai, onChange }: { label: string; nilai: string
   );
 }
 
-export function Geser({ label, nilai, bawaan, catatan, onChange }: {
-  label: string; nilai: string; bawaan: number; catatan: string; onChange: (v: string) => void;
+export function Geser({ label, nilai, bawaan, min = 0, maks = 1, langkah = 0.02, satuan = '', catatan, onChange }: {
+  label: string; nilai: string; bawaan: string; min?: number; maks?: number; langkah?: number; satuan?: string;
+  catatan?: string; onChange: (v: string) => void;
 }) {
-  const angka = angkaTembus(nilai, bawaan);
+  const angka = angkaAtau(nilai, bawaan, min, maks);
+  const tulisan = maks === 1 ? `${Math.round(angka * 100)}%` : `${angka}${satuan === '%' ? '' : ' '}${satuan}`;
   return (
     <div>
-      <Label>{label} <span className="text-slate-500 font-mono">{angka.toFixed(2)}</span></Label>
-      <input type="range" min={0} max={1} step={0.02} value={angka} aria-label={label}
+      <Label>{label} <span className="text-slate-500 font-mono normal-case">{tulisan}</span></Label>
+      <input type="range" min={min} max={maks} step={langkah} value={angka} aria-label={label} aria-valuetext={tulisan}
         onChange={e => onChange(e.target.value)}
         className="mt-2.5 w-full accent-slate-700 cursor-pointer" />
-      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{catatan}</p>
+      {catatan && <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{catatan}</p>}
     </div>
   );
 }

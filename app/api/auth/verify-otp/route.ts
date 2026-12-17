@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { getAdminClient } from '@/lib/supabase-admin';
+import { polaUsername } from '@/lib/notifikasi/otp-reset';
 import { cabutSemuaToken } from '@/lib/integrasi/token';
 
 export const dynamic = 'force-dynamic';
@@ -66,11 +67,12 @@ export async function POST(request: NextRequest) {
 
     const otpHash = hashOTP(String(otp).trim());
 
-    const kunci = String(username).trim().toLowerCase();
+    const pola = polaUsername(String(username).trim().toLowerCase());
+    if (!pola) return NextResponse.json({ error: 'Kode OTP tidak valid.' }, { status: 400 });
     const { data: otpRecord } = await supabase
       .from('password_reset_otps')
       .select('id, expires_at, used')
-      .ilike('username', kunci)
+      .ilike('username', pola)
       .eq('otp_hash', otpHash)
       .order('created_at', { ascending: false })
       .limit(1)
@@ -92,7 +94,7 @@ export async function POST(request: NextRequest) {
     const { data: user } = await supabase
       .from('users')
       .select('id')
-      .ilike('username', kunci)
+      .ilike('username', pola)
       .maybeSingle();
 
     if (!user) {

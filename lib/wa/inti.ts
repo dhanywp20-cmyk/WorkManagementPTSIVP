@@ -11,8 +11,6 @@ async function waMenyala(): Promise<boolean> {
 }
 
 type PengirimServer = (target: string, pesan: string) => Promise<{ ok: boolean; alasan?: string }>;
-let pengirimServer: PengirimServer | null = null;
-export function pasangPengirimServer(fn: PengirimServer) { pengirimServer = fn; }
 
 export interface JalurKirim {
   wa?: PengirimServer;
@@ -25,12 +23,11 @@ async function kirimLewatPenyedia(
 ): Promise<{ ok?: boolean; reason?: string }> {
   const target = String(body.target ?? '');
   const message = String(body.message ?? '');
-  const pengirim = jalur?.wa ?? pengirimServer;
-  if (jalur?.wa || typeof window === 'undefined') {
-    if (!pengirim) return { ok: false, reason: 'pengirim WA server belum dipasang (import lib/wa/server)' };
-    const h = await pengirim(target, message);
+  if (jalur?.wa) {
+    const h = await jalur.wa(target, message);
     return { ok: h.ok, reason: h.alasan };
   }
+  if (typeof window === 'undefined') return { ok: false, reason: 'di server pakai kirimNotifServer (lib/notifikasi/kirim-server)' };
   const res = await fetch('/api/notifikasi/whatsapp/kirim', {
     method: 'POST',
     credentials: 'include',

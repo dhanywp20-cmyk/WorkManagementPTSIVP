@@ -58,10 +58,10 @@ export const KATALOG_EVENT: DefinisiEvent[] = [
   { key: 'project.brand_cc',          label: 'CC ke PIC Brand',                   kategori: 'project',     bawaanKanal: ['whatsapp'] },
   { key: 'system.user_registered',    label: 'Akun baru menunggu persetujuan',    kategori: 'system',      bawaanKanal: ['in_app'] },
   { key: 'system.account_created',    label: 'Akun baru dibuat Admin - WA selamat datang', kategori: 'system', bawaanKanal: ['whatsapp'] },
-  { key: 'system.password_reset',     label: 'Kode OTP reset password',           kategori: 'system',      bawaanKanal: ['whatsapp'] },
-  { key: 'tools.perbandingan',        label: 'Product Comparison: pengajuan & hasil verifikasi', kategori: 'approval', bawaanKanal: ['in_app', 'whatsapp'] },
-  { key: 'system.digest',             label: 'Ringkasan harian (digest)',         kategori: 'system',      bawaanKanal: ['whatsapp'] },
-  { key: 'system.overdue_escalation', label: 'Eskalasi tiket/jadwal terlambat',   kategori: 'system',      bawaanKanal: ['whatsapp'] },
+  { key: 'system.password_reset',     label: 'Kode OTP reset password',           kategori: 'system',      bawaanKanal: ['whatsapp', 'telegram'] },
+  { key: 'tools.perbandingan',        label: 'Product Comparison: pengajuan & hasil verifikasi', kategori: 'approval', bawaanKanal: ['in_app', 'whatsapp', 'telegram'] },
+  { key: 'system.digest',             label: 'Ringkasan harian (digest)',         kategori: 'system',      bawaanKanal: ['whatsapp', 'telegram'] },
+  { key: 'system.overdue_escalation', label: 'Eskalasi tiket/jadwal terlambat',   kategori: 'system',      bawaanKanal: ['whatsapp', 'telegram'] },
   { key: 'system.health_alert',       label: 'Peringatan merah Kesehatan Sistem (ke admin)', kategori: 'system', bawaanKanal: ['telegram'] },
 ];
 

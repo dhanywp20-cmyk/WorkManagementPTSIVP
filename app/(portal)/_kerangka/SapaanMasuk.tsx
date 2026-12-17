@@ -1,23 +1,30 @@
 'use client';
 import type React from 'react';
 import { createPortal } from 'react-dom';
-import { LogoMerek } from '@/components/shared';
-import { useMerek, varLogin, salamWaktu, isiNama } from '@/lib/merek/inti';
+import { useMerek, type Merek } from '@/lib/merek/inti';
+import { animasiMasuk, isiTeks, kelasLogin, varLogin } from '@/lib/merek/login';
+import { hurufJakarta } from './login/huruf';
+import { useHurufJendela } from './login/useHurufJendela';
 
-export function SapaanMasuk({ mode, nama }: { mode: 'tampil' | 'pamit'; nama: string }) {
-  const merek = useMerek();
-  if (typeof document === 'undefined') return null;
+const DURASI_DASAR = 3600;
+
+export function SapaanMasuk({ mode, nama, merekPratinjau }: {
+  mode: 'tampil' | 'pamit'; nama: string; merekPratinjau?: Merek;
+}) {
+  const tersimpan = useMerek();
+  const merek = merekPratinjau ?? tersimpan;
+  const { jenis, teks, milidetik } = animasiMasuk(merek);
+  const berhuruf = jenis === 'huruf' && mode === 'tampil';
+  const huruf = useHurufJendela(teks, berhuruf);
+  if (typeof document === 'undefined' || jenis === 'mati') return null;
+  const sub = isiTeks(merek, merek.subSapaanLogin, { nama });
   return createPortal(
-    <div className={`lm-sapa lm-sapa-${mode}`} style={varLogin(merek) as React.CSSProperties} aria-hidden="true">
-      <span className="lm-sapa-latar" />
+    <div className={`skala-asli lm-sapa lm-sapa-${mode} lm-sapa-${jenis} ${kelasLogin(merek)} ${hurufJakarta.variable}`} aria-hidden="true"
+      style={{ ...varLogin(merek), '--tempo': milidetik / DURASI_DASAR } as React.CSSProperties}>
+      {berhuruf && <span ref={huruf.ref} className="lm-huruf" style={huruf.awal}>{teks}</span>}
       <div className="lm-sapa-isi">
-        <span className="lm-sapa-logo"><LogoMerek ukuran="lg" gaya="tembus" /></span>
-        <div className="lm-sapa-teks">
-          <span className="lm-sapa-salam">{salamWaktu(merek)}</span>
-          <span className="lm-sapa-nama">{isiNama(merek.sapaanLogin, nama)}</span>
-          {merek.subSapaanLogin && <span className="lm-sapa-sub">{merek.subSapaanLogin}</span>}
-        </div>
-        <span className="lm-sapa-bar"><span /></span>
+        <b>{isiTeks(merek, merek.sapaanLogin, { nama })}</b>
+        {sub && <span>{sub}</span>}
       </div>
     </div>,
     document.body,

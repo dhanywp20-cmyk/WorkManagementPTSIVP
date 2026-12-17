@@ -1,10 +1,9 @@
 import { POLA_ID } from '@/lib/id-sah';
 import type { Json, TablesUpdate } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
-import '@/lib/wa/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { getAdminClient } from '@/lib/supabase-admin';
-import { sendWA } from '@/lib/wa/inti';
+import { kirimNotifServer, type TujuanNotif } from '@/lib/notifikasi/kirim-server';
 import { bolehPerbandingan, jumlahCek, periksaKartu } from '@/lib/perbandingan/inti';
 import { MAKS_PUSTAKA, ringkasPustaka } from '@/lib/perbandingan/pustaka';
 import { type AturanPerbandingan, bolehLangsungUnduh, bolehVerifikasi, KUNCI_ATURAN_PERBANDINGAN, rapikanAturan } from '@/lib/perbandingan/aturan';
@@ -31,12 +30,12 @@ async function akun(req: NextRequest): Promise<{ db: Db; u: Akun; aturan: Aturan
   return { db, u, aturan };
 }
 
-async function beritahu(db: Db, penerima: { id: string; phone_number?: string | null }[], judul: string, isi: string, refId: string, oleh: string) {
+async function beritahu(db: Db, penerima: (TujuanNotif & { id: string })[], judul: string, isi: string, refId: string, oleh: string) {
   if (!penerima.length) return;
   await db.from('notifications').insert(penerima.map(p => ({
     user_id: p.id, type: 'system', title: judul, body: isi, action_url: URL_MENU, ref_id: refId, created_by: oleh, is_read: false, created_at: new Date().toISOString(),
   })));
-  await Promise.all(penerima.filter(p => p.phone_number).map(p => sendWA(p.phone_number!, `*${judul}*\n${isi}\n\nBuka: AV Solution Tools → Product Comparison`, 'tools_perbandingan', 'tools.perbandingan').catch(() => null)));
+  await kirimNotifServer(penerima, `*${judul}*\n${isi}\n\nBuka: AV Solution Tools → Product Comparison`, 'tools.perbandingan').catch(() => null);
 }
 
 export async function GET(req: NextRequest) {
@@ -84,8 +83,8 @@ export async function POST(req: NextRequest) {
   if (error || !baru) return gagal('Gagal menyimpan pengajuan.', 500);
   const kutip = (xs: string[]) => xs.map(t => `"${t.replace(/"/g, '')}"`).join(',');
   const filter = [`role.in.(${kutip(aturan.verifikatorRole)})`, ...(aturan.verifikatorTim.length ? [`team_type.in.(${kutip(aturan.verifikatorTim)})`] : [])].join(',');
-  const { data: calon } = await db.from('users').select('id, role, team_type, jabatan, phone_number').or(filter);
-  const penerima = ((calon ?? []) as (Akun & { phone_number: string | null })[]).filter(x => bolehVerifikasi(x, aturan) && x.id !== u.id);
+  const { data: calon } = await db.from('users').select('id, role, team_type, jabatan, phone_number, telegram_chat_id').or(filter);
+  const penerima = ((calon ?? []) as (Akun & TujuanNotif)[]).filter(x => bolehVerifikasi(x, aturan) && x.id !== u.id);
   await beritahu(db, penerima, 'Product Comparison menunggu verifikasi', `${u.full_name ?? 'Sales'} mengajukan "${judul}". Periksa isinya sebelum boleh dibagikan ke customer.`, (baru as { id: string }).id, u.full_name ?? '');
   return NextResponse.json({ ok: true, id: (baru as { id: string }).id });
 }
@@ -114,10 +113,10 @@ export async function PATCH(req: NextRequest) {
   if (body.aksi === 'tolak' && !catatan) return gagal('Tulis alasan penolakan supaya pengaju tahu yang harus diperbaiki.');
   const { error } = await db.from(TABEL).update(ubah as TablesUpdate<'tools_perbandingan'>).eq('id', r.id).eq('status', 'menunggu');
   if (error) return gagal('Gagal menyimpan verifikasi.', 500);
-  const { data: pengaju } = await db.from('users').select('id, phone_number').eq('id', r.dibuat_oleh).maybeSingle();
+  const { data: pengaju } = await db.from('users').select('id, phone_number, telegram_chat_id').eq('id', r.dibuat_oleh).maybeSingle();
   if (pengaju) {
     const disetujui = body.aksi === 'setujui';
-    await beritahu(db, [pengaju as { id: string; phone_number: string | null }], disetujui ? 'Product Comparison disetujui' : 'Product Comparison ditolak',
+    await beritahu(db, [pengaju], disetujui ? 'Product Comparison disetujui' : 'Product Comparison ditolak',
       disetujui ? `"${r.judul}" sudah diverifikasi ${u.full_name ?? ''} - PDF siap diunduh.` : `"${r.judul}" ditolak ${u.full_name ?? ''}: ${catatan}`, r.id, u.full_name ?? '');
   }
   return NextResponse.json({ ok: true });

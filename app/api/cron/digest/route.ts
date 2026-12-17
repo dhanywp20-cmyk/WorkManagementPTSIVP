@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { sendWA } from '@/lib/wa/inti';
-import '@/lib/wa/server';
+import { kirimNotifServer } from '@/lib/notifikasi/kirim-server';
 import { kirimPushKeUser } from '@/lib/notifikasi/web-push-server';
-import { bacaRahasia } from '@/lib/auth/rahasia-server';
-import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { catatCron } from '@/lib/cron-catat';
 import { itemTahapTertahan, type BarisTahap } from '@/lib/eskalasi-tahap';
 import { KUNCI_BRIEFING, rapikanBriefing } from '@/lib/briefing-pagi';
@@ -276,17 +273,6 @@ async function jalankan() {
 
   const perNama = new Map(daftarUser.map(u => [u.full_name!, u]));
 
-  const [tokenTg, pengaturan] = await Promise.all([bacaRahasia('telegram.bot_token'), bacaPengaturan()]);
-  const kirimTg = async (chatId: string, teks: string) => {
-    if (!tokenTg || !pengaturan.aktif.telegram) return false;
-    try {
-      const r = await fetch(`https://api.telegram.org/bot${tokenTg}/sendMessage`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text: teks.replace(/[*_]/g, '') }),
-      });
-      return !!(await r.json().catch(() => ({})))?.ok;
-    } catch { return false; }
-  };
   let telegram = 0;
   let terkirim = 0, gagal = 0, tanpaNomor = 0, push = 0;
 
@@ -317,16 +303,14 @@ async function jalankan() {
       try { await kirimPushKeUser([u.id], { title: 'Briefing pagi', body: ringkas, url: '/dashboard' }); push++; } catch {  }
     }
 
-    if (u?.telegram_chat_id && await kirimTg(u.telegram_chat_id, pesan)) telegram++;
-
-    const wa = u?.phone_number;
-    if (!wa) { tanpaNomor++; continue; }
-    if (!(items.some(i => !i.ringan) || tambahan.length > 0)) continue;
-    const hasil = await sendWA(wa, pesan, 'digest_wa', 'system.digest');
-    if (hasil.ok) terkirim++; else gagal++;
+    if (!u?.phone_number) tanpaNomor++;
+    if (!u) continue;
+    const perluWA = items.some(i => !i.ringan) || tambahan.length > 0;
+    const h = await kirimNotifServer([{ telegram_chat_id: u.telegram_chat_id, phone_number: perluWA ? u.phone_number : null }], pesan, 'system.digest');
+    terkirim += h.whatsapp; telegram += h.telegram; gagal += h.gagal;
   }
 
-  await catatCron(supabase, 'digest', true, `${penerima.size} penerima · WA ${terkirim} terkirim, ${gagal} gagal · Telegram ${telegram} · push ${push}`);
+  await catatCron(supabase, 'digest', true, `${penerima.size} penerima · WA ${terkirim} · Telegram ${telegram} · gagal ${gagal} · push ${push}`);
   const alert = await kirimAlertKesehatan(supabase);
   return { penerima: penerima.size, terkirim, gagal, tanpaNomor, push, telegram, drAcuan: kemarin, alertKesehatan: alert };
 }

@@ -1,4 +1,5 @@
 import './globals.css';
+import './login.css';
 import './tema-gelap.css';
 import './tema-gelap-kaca.css';
 import './tema-gelap-kontras.css';

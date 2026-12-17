@@ -1,5 +1,7 @@
 
-export interface Merek {
+import { KOLOM_LOGIN, LOGIN_BAWAAN, type MerekLogin } from './kolom-login';
+
+export interface Merek extends MerekLogin {
   namaPlatform: string;
   namaPlatformSingkat: string;
   namaPortal: string;
@@ -21,27 +23,6 @@ export interface Merek {
   warnaBingkaiMatte: string;
   latarMatte: string;
   gambarLatarMatte: string;
-
-  gambarLatar: string;
-  warnaLogin: string;
-  warnaLogin2: string;
-  tembusLogin: string;
-  judulLogin: string;
-  judulBesarLogin: string;
-  judulBesarLogin2: string;
-  subjudulLogin: string;
-  judulAlurLogin: string;
-  alurLogin: string;
-  modulLogin: string;
-  labelModulLainLogin: string;
-  modulLainLogin: string;
-  kepalaKartuLogin: string;
-  judulKartuLogin: string;
-  subjudulKartuLogin: string;
-  tombolLogin: string;
-  salamWaktuLogin: string;
-  sapaanLogin: string;
-  subSapaanLogin: string;
 }
 
 export const MEREK_BAWAAN: Merek = {
@@ -67,39 +48,10 @@ export const MEREK_BAWAAN: Merek = {
   latarMatte: 'gradasi',
   gambarLatarMatte: '',
 
-  gambarLatar: '/IVP_Background.png',
-  warnaLogin: '#0b1f4a',
-  warnaLogin2: '#2563eb',
-  tembusLogin: '0.82',
-  judulLogin: 'Portal Manajemen Kerja Tim PTS',
-  judulBesarLogin: 'Dari request sampai beres,',
-  judulBesarLogin2: 'semua lewat sini.',
-  subjudulLogin: 'Catat request, atur jadwal, kerjakan bareng tim, lalu laporkan — semuanya tanpa pindah-pindah aplikasi.',
-  judulAlurLogin: 'Alur kerja di portal',
-  alurLogin: 'Request masuk\nDijadwalkan\nDikerjakan tim\nLaporan & BAST',
-  modulLogin: [
-    '🗓️ | Request Schedule | Atur jadwal kunjungan & pekerjaan tim',
-    '🎫 | Ticket Troubleshooting | Lapor kendala, pantau sampai tuntas',
-    '🏗️ | Design Project | Permintaan desain project dari Sales',
-    '🧮 | AV Solution Tools | LED configurator, kalkulator AV & single line diagram',
-  ].join('\n'),
-  labelModulLainLogin: 'Juga di portal:',
-  modulLainLogin: 'Daily Report, Project Progress, Learning Center, KPI Team',
-  kepalaKartuLogin: 'Akses khusus tim PTS & mitra internal',
-  judulKartuLogin: 'Selamat Datang',
-  subjudulKartuLogin: 'Masuk ke akun Anda untuk melanjutkan',
-  tombolLogin: 'Masuk ke Portal',
-  salamWaktuLogin: 'Selamat pagi | Selamat siang | Selamat sore | Selamat malam',
-  sapaanLogin: 'Selamat datang kembali, {nama}',
-  subSapaanLogin: 'Menyiapkan dashboard Anda…',
+  ...LOGIN_BAWAAN,
 };
 
-export const FIELD_LOGIN = [
-  'gambarLatar', 'warnaLogin', 'warnaLogin2', 'tembusLogin',
-  'judulLogin', 'judulBesarLogin', 'judulBesarLogin2', 'subjudulLogin', 'judulAlurLogin', 'alurLogin',
-  'modulLogin', 'labelModulLainLogin', 'modulLainLogin', 'kepalaKartuLogin', 'judulKartuLogin',
-  'subjudulKartuLogin', 'tombolLogin', 'salamWaktuLogin', 'sapaanLogin', 'subSapaanLogin',
-] as const satisfies readonly (keyof Merek)[];
+export const FIELD_LOGIN = KOLOM_LOGIN.map(k => k.kunci);
 
 export const KUNCI_MEREK = 'merek';
 export const KUNCI_DIVISI = 'sales_divisions';

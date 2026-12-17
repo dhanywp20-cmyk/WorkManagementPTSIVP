@@ -28,7 +28,7 @@ export function useModalProfil(k: ModalProfilKonteks) {
   const [cariIzin, setCariIzin] = useState('');
   const [supervisors, setSupervisors] = useState<{ full_name: string; phone_number?: string | null; sales_division?: string | null; jabatan?: string | null }[]>([]);
   const [subordinates, setSubordinates] = useState<{ full_name: string; username: string; sales_division?: string | null; jabatan?: string | null }[]>([]);
-  const [telegramBot, setTelegramBot] = useState<{ status: 'memuat' | 'siap' | 'galat'; username?: string; alasan?: string }>({ status: 'memuat' });
+  const [telegramBot, setTelegramBot] = useState<{ status: 'memuat' | 'siap' | 'galat'; username?: string; kode?: string; alasan?: string }>({ status: 'memuat' });
   const [menghubungkan, setMenghubungkan] = useState(false);
   const [pesanTelegram, setPesanTelegram] = useState<{ tipe: 'ok' | 'gagal'; teks: string } | null>(null);
   const [telegramAktif, setTelegramAktif] = useState<boolean | null>(null);
@@ -100,9 +100,9 @@ export function useModalProfil(k: ModalProfilKonteks) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ aksi: 'bot_info' }),
         });
-        const j = await r.json() as { ok?: boolean; alasan?: string; bot?: string };
-        setTelegramBot(j?.ok && j.bot
-          ? { status: 'siap', username: j.bot }
+        const j = await r.json() as { ok?: boolean; alasan?: string; bot?: string; kode?: string };
+        setTelegramBot(j?.ok && j.bot && j.kode
+          ? { status: 'siap', username: j.bot, kode: j.kode }
           : { status: 'galat', alasan: j?.alasan ?? 'Bot Telegram belum diatur admin.' });
       } catch {
         setTelegramBot({ status: 'galat', alasan: 'Tidak bisa menghubungi server.' });
@@ -140,7 +140,7 @@ export function useModalProfil(k: ModalProfilKonteks) {
 
   const mulaiAutoHubung = () => {
     if (telegramBot.status !== 'siap' || !telegramBot.username) return;
-    window.open(`https://t.me/${telegramBot.username}?start=${currentUser.id}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://t.me/${telegramBot.username}?start=${telegramBot.kode}`, '_blank', 'noopener,noreferrer');
 
     hentikanAutoHubung();
     setPesanTelegram(null);

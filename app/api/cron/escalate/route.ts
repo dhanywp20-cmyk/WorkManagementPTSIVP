@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { sendWANotif } from '@/lib/wa/inti';
-import '@/lib/wa/server';
+import { kirimNotifServer, type TujuanNotif } from '@/lib/notifikasi/kirim-server';
 import { appLink } from '@/lib/app-url';
 import { catatCron } from '@/lib/cron-catat';
 import { kirimAlertKesehatan } from '@/lib/kesehatan/server';
@@ -51,7 +50,7 @@ async function jalankanCron() {
       bersihkanNotifLama(supabase).catch(() => 0),
     ]);
     await catatCron(supabase, 'escalate', true,
-      `${hasil.escalated} ticket dieskalasi · ${dibersihkan} catatan login lama · ${notifDibersihkan} notifikasi dibaca >90 hari dibersihkan`);
+      `${hasil.escalated} ticket dieskalasi (WA ${hasil.whatsapp}, Telegram ${hasil.telegram}, gagal ${hasil.gagal}) · ${dibersihkan} catatan login lama · ${notifDibersihkan} notifikasi dibaca >90 hari dibersihkan`);
     const alert = await kirimAlertKesehatan(supabase);
     return { ...hasil, loginDibersihkan: dibersihkan, notifDibersihkan, alertKesehatan: alert };
   } catch (e) {
@@ -67,7 +66,8 @@ async function runEscalation(supabase: ReturnType<typeof klienCron>) {
     .select('id, project_name, issue_case, assign_name, status, priority, created_at, escalation_notified_at, activity_logs(created_at)')
     .in('status', STATUS_DIPANTAU_SLA);
 
-  if (!tickets?.length) return { escalated: 0 };
+  const kiriman = { whatsapp: 0, telegram: 0, gagal: 0 };
+  if (!tickets?.length) return { escalated: 0, ...kiriman };
 
   const now = Date.now();
   const escalatedIds: string[] = [];
@@ -89,15 +89,14 @@ async function runEscalation(supabase: ReturnType<typeof klienCron>) {
 
     const { data: handlerUser } = await supabase
       .from('users')
-      .select('phone_number, full_name')
+      .select('phone_number, telegram_chat_id')
       .eq('full_name', ticket.assign_name)
       .maybeSingle();
 
     const { data: admins } = await supabase
       .from('users')
-      .select('phone_number')
-      .or('role.in.(admin,superadmin),access_level.eq.full')
-      .not('phone_number', 'is', null);
+      .select('phone_number, telegram_chat_id')
+      .or('role.in.(admin,superadmin),access_level.eq.full');
 
     const hoursStr = hoursIdle < 1
       ? `${Math.round(hoursIdle * 60)} menit`
@@ -116,15 +115,9 @@ async function runEscalation(supabase: ReturnType<typeof klienCron>) {
       `🔗 ${appLink()}`,
     ].join('\n');
 
-    const targets: string[] = [];
-    if (handlerUser?.phone_number) targets.push(handlerUser.phone_number);
-    (admins ?? []).forEach((a) => {
-      if (a.phone_number && !targets.includes(a.phone_number)) targets.push(a.phone_number);
-    });
-
-    await Promise.allSettled(
-      targets.map(phone => sendWANotif({ type: 'reminder_wa', event: 'system.overdue_escalation', target: phone, message: waMsg }))
-    );
+    const tujuan: TujuanNotif[] = [...(handlerUser ? [handlerUser] : []), ...(admins ?? [])];
+    const h = await kirimNotifServer(tujuan, waMsg, 'system.overdue_escalation');
+    kiriman.whatsapp += h.whatsapp; kiriman.telegram += h.telegram; kiriman.gagal += h.gagal;
 
     await supabase
       .from('tickets')
@@ -134,7 +127,7 @@ async function runEscalation(supabase: ReturnType<typeof klienCron>) {
     escalatedIds.push(ticket.id);
   }
 
-  return { escalated: escalatedIds.length, ids: escalatedIds };
+  return { escalated: escalatedIds.length, ids: escalatedIds, ...kiriman };
 }
 
 export async function GET(request: NextRequest) {

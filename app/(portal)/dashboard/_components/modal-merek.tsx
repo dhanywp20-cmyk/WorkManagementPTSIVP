@@ -3,16 +3,18 @@ import { Keterangan } from '@/components/shared/Keterangan';
 import React, { useEffect, useState } from 'react';
 import {
   Merek, MEREK_BAWAAN, merek as merekSekarang, muatMerek, simpanMerek,
-  unggahBerkasMerek, gradasiPanelLogin, varLogin, daftarTeks, type JenisBerkasMerek,
+  unggahBerkasMerek, type JenisBerkasMerek,
 } from '@/lib/merek/inti';
 import { PratinjauMatte } from './merek-pratinjau';
-import { Kepala, Label, KotakLogo, Unggah, Isian, SubJudul, Area, Warna, Geser, Pilihan } from './merek-isian';
+import { Kepala, Label, KotakLogo, Unggah, Isian, Warna, Pilihan } from './merek-isian';
+import { MerekLoginBagian } from './merek-login';
+import type { KunciLogin } from '@/lib/merek/kolom-login';
 import { InlineSpinner } from '@/components/shared/LoadingScreen';
 
 export function MerekSettingInline() {
   const [form, setForm] = useState<Merek>(MEREK_BAWAAN);
   const [menyimpan, setMenyimpan] = useState(false);
-  const [mengunggah, setMengunggah] = useState<JenisBerkasMerek | null>(null);
+  const [mengunggah, setMengunggah] = useState<string | null>(null);
   const [kabar, setKabar] = useState<{ jenis: 'ok' | 'gagal'; teks: string } | null>(null);
   const [siap, setSiap] = useState(false);
 
@@ -35,13 +37,22 @@ export function MerekSettingInline() {
     else beritahu('ok', 'Tersimpan. Header, background dashboard & halaman login langsung ikut berubah.');
   };
 
-  const terimaBerkas = async (berkas: File, jenis: JenisBerkasMerek) => {
-    setMengunggah(jenis);
+  const unggah = async (berkas: File, jenis: JenisBerkasMerek, kunci: keyof Merek, penanda: string) => {
+    setMengunggah(penanda);
     const { url, error } = await unggahBerkasMerek(berkas, jenis);
     setMengunggah(null);
-    if (error || !url) { beritahu('gagal', error ?? 'Unggahan gagal.'); return; }
-    const kunci = ({ logo: 'logoUrl', latar: 'gambarLatar', latarDasbor: 'gambarLatarDasbor', latarMatte: 'gambarLatarMatte' } as const)[jenis];
+    if (error || !url) { beritahu('gagal', error ?? 'Unggahan gagal.'); return false; }
     ubah(kunci, url);
+    return true;
+  };
+
+  const terimaGambarLogin = async (berkas: File, kunci: KunciLogin) => {
+    if (await unggah(berkas, 'gambarLogin', kunci, kunci)) beritahu('ok', 'Berhasil diunggah. Lihat pratinjaunya, lalu tekan Simpan.');
+  };
+
+  const terimaBerkas = async (berkas: File, jenis: 'logo' | 'latarMatte') => {
+    const kunci = ({ logo: 'logoUrl', latarMatte: 'gambarLatarMatte' } as const)[jenis];
+    if (!(await unggah(berkas, jenis, kunci, jenis))) return;
     if (jenis === 'latarMatte') ubah('latarMatte', 'gambar');
     beritahu('ok', 'Berhasil diunggah. Lihat pratinjaunya, lalu tekan Simpan.');
   };
@@ -164,97 +175,7 @@ export function MerekSettingInline() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 overflow-hidden">
-        <Kepala judul="Halaman Login" catatan="Dilihat semua orang, termasuk yang belum punya akun. Semua teks & warna di bawah tampil langsung di halaman login." />
-
-        <div className="px-4 pt-4">
-          <Label>Pratinjau</Label>
-          <div className="mt-1.5 rounded-xl overflow-hidden border border-slate-200 flex h-56 bg-cover bg-center"
-            style={{ ...varLogin(form), backgroundColor: form.warnaLogin, backgroundImage: `url(${form.gambarLatar})` } as React.CSSProperties}>
-            <div className="w-[56%] p-4 flex flex-col justify-between text-white" style={{ background: gradasiPanelLogin(form) }}>
-              <div className="flex items-center gap-2">
-                <KotakLogo url={form.logoUrl} tembus sisi={26} />
-                <span className="text-[11px] font-bold truncate">{form.namaPlatform}</span>
-              </div>
-              <div>
-                <p className="text-[9px] font-bold tracking-widest uppercase" style={{ color: 'var(--lm-biru, #93c5fd)' }}>{form.judulLogin}</p>
-                <p className="text-sm font-black leading-tight mt-1">{form.judulBesarLogin}</p>
-                <p className="text-sm font-black leading-tight" style={{ color: `color-mix(in srgb, ${form.warnaLogin2} 45%, #fff)` }}>{form.judulBesarLogin2}</p>
-                <p className="text-white/75 text-[10px] mt-1 line-clamp-2">{form.subjudulLogin}</p>
-              </div>
-              <div className="flex gap-1">
-                {daftarTeks(form.alurLogin).map((l, i) => (
-                  <span key={l} className="flex-1 min-w-0 text-center text-[9px] font-semibold truncate">
-                    <span className="mx-auto mb-0.5 grid place-items-center w-4 h-4 rounded-full text-[8px]" style={{ background: i === 0 ? form.warnaLogin2 : 'rgba(255,255,255,.12)' }}>{i + 1}</span>{l}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="flex-1 flex items-center justify-center p-3" style={{ background: 'linear-gradient(180deg,#f7f9fd,#eaf0f9)' }}>
-              <div className="w-full bg-white rounded-xl shadow-lg overflow-hidden">
-                <div className="px-2.5 py-1.5 text-[9px] font-semibold text-white/85 truncate" style={{ background: form.warnaLogin }}>{form.kepalaKartuLogin}</div>
-                <div className="p-2.5">
-                  <p className="text-sm font-bold text-slate-800 truncate">{form.judulKartuLogin}</p>
-                  <p className="text-[10px] text-slate-500 truncate">{form.subjudulKartuLogin}</p>
-                  <div className="h-4 rounded-md bg-slate-100 mt-2" />
-                  <div className="h-4 rounded-md bg-slate-100 mt-1.5" />
-                  <div className="h-6 rounded-lg mt-2 flex items-center justify-center text-white text-[10px] font-bold truncate px-2"
-                    style={{ background: form.warnaLogin2 }}>
-                    {form.tombolLogin}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="p-4 space-y-5">
-          <Unggah label="Gambar Latar" jenis="latar" nilai={form.gambarLatar} sedang={mengunggah === 'latar'}
-            keterangan="Foto lanskap (mis. foto gedung), maks 8MB. Dikecilkan otomatis ke 2400px sebelum diunggah supaya halaman login tetap ringan dibuka dari HP."
-            onBerkas={f => terimaBerkas(f, 'latar')} onHapus={() => ubah('gambarLatar', MEREK_BAWAAN.gambarLatar)} />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Warna label="Warna dasar login (tirai foto & latar)" nilai={form.warnaLogin} onChange={v => ubah('warnaLogin', v)} />
-            <Warna label="Warna aksen login (judul, alur, tombol)" nilai={form.warnaLogin2} onChange={v => ubah('warnaLogin2', v)} />
-            <Geser label="Kepekatan tirai di atas foto" nilai={form.tembusLogin} bawaan={0.82}
-              catatan="Makin kecil, foto gedungnya makin terlihat. Makin besar, tulisan putih makin mudah dibaca."
-              onChange={v => ubah('tembusLogin', v)} />
-          </div>
-
-          <SubJudul>Panel kiri</SubJudul>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Isian label="Label kecil di atas judul" nilai={form.judulLogin} bawaan={MEREK_BAWAAN.judulLogin} onChange={v => ubah('judulLogin', v)} />
-            <Isian label="Judul tabel alur" nilai={form.judulAlurLogin} bawaan={MEREK_BAWAAN.judulAlurLogin} onChange={v => ubah('judulAlurLogin', v)} />
-            <Isian label="Judul besar — baris 1" nilai={form.judulBesarLogin} bawaan={MEREK_BAWAAN.judulBesarLogin} onChange={v => ubah('judulBesarLogin', v)} />
-            <Isian label="Judul besar — baris 2 (warna aksen)" nilai={form.judulBesarLogin2} bawaan={MEREK_BAWAAN.judulBesarLogin2} onChange={v => ubah('judulBesarLogin2', v)} />
-          </div>
-          <Isian label="Kalimat di bawah judul" nilai={form.subjudulLogin} bawaan={MEREK_BAWAAN.subjudulLogin} onChange={v => ubah('subjudulLogin', v)} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Area label="Langkah alur kerja" nilai={form.alurLogin} bawaan={MEREK_BAWAAN.alurLogin} baris={4}
-              catatan="Satu langkah per baris. Isi tanda - saja untuk menyembunyikan tabel alur." onChange={v => ubah('alurLogin', v)} />
-            <Area label="Kartu modul" nilai={form.modulLogin} bawaan={MEREK_BAWAAN.modulLogin} baris={4}
-              catatan="Satu modul per baris: ikon | Judul | Keterangan. Ikon berupa emoji (mis. 🗓️ 🎫 🏗️ 🧮), boleh dikosongkan. Isi tanda - saja untuk menyembunyikan."
-              onChange={v => ubah('modulLogin', v)} />
-            <Isian label="Label modul lain" nilai={form.labelModulLainLogin} bawaan={MEREK_BAWAAN.labelModulLainLogin} onChange={v => ubah('labelModulLainLogin', v)} />
-            <Isian label="Modul lain (pisahkan dengan koma)" nilai={form.modulLainLogin} bawaan={MEREK_BAWAAN.modulLainLogin} onChange={v => ubah('modulLainLogin', v)} />
-          </div>
-
-          <SubJudul>Kartu login</SubJudul>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Isian label="Teks strip atas kartu" nilai={form.kepalaKartuLogin} bawaan={MEREK_BAWAAN.kepalaKartuLogin} onChange={v => ubah('kepalaKartuLogin', v)} />
-            <Isian label="Judul kartu (kata terakhir berwarna aksen)" nilai={form.judulKartuLogin} bawaan={MEREK_BAWAAN.judulKartuLogin} onChange={v => ubah('judulKartuLogin', v)} />
-            <Isian label="Kalimat di bawah judul kartu" nilai={form.subjudulKartuLogin} bawaan={MEREK_BAWAAN.subjudulKartuLogin} onChange={v => ubah('subjudulKartuLogin', v)} />
-            <Isian label="Tulisan tombol masuk" nilai={form.tombolLogin} bawaan={MEREK_BAWAAN.tombolLogin} onChange={v => ubah('tombolLogin', v)} />
-          </div>
-
-          <SubJudul>Sapaan sesudah berhasil masuk</SubJudul>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Isian label="Salam sesuai waktu (pagi | siang | sore | malam)" nilai={form.salamWaktuLogin} bawaan={MEREK_BAWAAN.salamWaktuLogin} onChange={v => ubah('salamWaktuLogin', v)} />
-            <Isian label="Sapaan — {nama} diganti nama depan" nilai={form.sapaanLogin} bawaan={MEREK_BAWAAN.sapaanLogin} onChange={v => ubah('sapaanLogin', v)} />
-            <Isian label="Kalimat di bawah sapaan" nilai={form.subSapaanLogin} bawaan={MEREK_BAWAAN.subSapaanLogin} onChange={v => ubah('subSapaanLogin', v)} />
-          </div>
-        </div>
-      </section>
+      <MerekLoginBagian form={form} ubah={ubah} mengunggah={mengunggah} setForm={setForm} onBerkas={terimaGambarLogin} />
 
       <div className="flex flex-wrap gap-2 justify-end items-center">
         <p className="text-[11px] text-slate-500 mr-auto">Dikosongkan = kembali ke nilai bawaan.</p>
