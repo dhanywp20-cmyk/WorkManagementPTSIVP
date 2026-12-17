@@ -1,11 +1,16 @@
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
+import { MEREK_BAWAAN } from '../lib/merek/bawaan';
+import { KOLOM_LOGIN } from '../lib/merek/kolom-login';
+import { animasiMasuk, isiTeks, varLogin } from '../lib/merek/login';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
 
 const portal = (readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8'));
 const sidebar = readFileSync('app/(portal)/_kerangka/SidebarPortal.tsx', 'utf8');
-const masuk = (readFileSync('app/(portal)/_kerangka/LayarMasuk.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useLayarMasuk.ts', 'utf8'));
+const berkasMasuk = ['LayarMasuk.tsx', 'SapaanMasuk.tsx', 'useLayarMasuk.ts', 'LangkahDuaFaktor.tsx', ...readdirSync('app/(portal)/_kerangka/login').map(f => `login/${f}`)];
+const masuk = berkasMasuk.map(f => readFileSync(`app/(portal)/_kerangka/${f}`, 'utf8')).join('\n');
+const cssLogin = readFileSync('app/login.css', 'utf8');
 const css = readFileSync('app/globals.css', 'utf8');
 
 console.log('\n1. Menu tanpa penundaan buatan');
@@ -29,17 +34,29 @@ cek('layar memuat tanpa kartu & tertunda 200 ms', /animation: 'fadeIn 400ms ease
 
 console.log('\n3. Animasi sukses login');
 cek('animasi lama (bongkar / koper / clip-path) hilang', !/lc-bongkar|lc-dasbor-muncul|lcDasborMuncul|lcBongkar/.test(css + masuk + portal));
-const durasi = Number(/window\.setTimeout\(onSelesai, pakaiAnimasi \? (\d+) : 0\)/.exec(masuk)?.[1] ?? 0);
-const mudar = /\.lc-masuk-pudar \{ animation: lcMasukPudar (\d+)ms ease-in (\d+)ms forwards; \}/.exec(css);
-cek('onSelesai tepat di akhir pemudaran halaman login', !!mudar && durasi === Number(mudar[1]) + Number(mudar[2]));
-cek('total <= 1000 ms (dulu 1500)', durasi > 0 && durasi <= 1000);
-cek('sapaan memakai nama depan', /setNamaSapa\(/.test(masuk) && /Selamat datang\{namaSapa/.test(masuk));
-cek('overlay sukses di dalam kartu (tinggi tidak berubah)', /lc-sukses absolute inset-0/.test(masuk));
+const m = { ...MEREK_BAWAAN };
+cek('lama animasi dari Pengaturan Merek', /window\.setTimeout\(onSelesai, pakaiAnimasi \? animasiMasuk\(merek\)\.milidetik : 0\)/.test(masuk));
+cek('lama animasi dibatasi 2 - 7 detik', animasiMasuk(m).milidetik === 3600 && animasiMasuk({ ...m, durasiAnimasiLogin: '99' }).milidetik === 7000);
+cek('animasi bisa dimatikan', animasiMasuk({ ...m, animasiMasukLogin: 'mati' }).milidetik === 0);
+cek('huruf kosong -> sapaan saja', animasiMasuk({ ...m, teksHurufLogin: '-' }).jenis === 'sapaan');
+cek('sapaan memakai nama depan', /setNamaSapa\(/.test(masuk) && isiTeks(m, m.sapaanLogin, { nama: 'Budi' }) === 'Selamat datang, Budi' && isiTeks(m, m.sapaanLogin, { nama: '' }) === 'Selamat datang');
+cek('sapaan juga tampil saat dashboard dibuka lalu memudar', /<SapaanMasuk mode="pamit"/.test(portal));
+
+console.log('\n4. Login diatur dari panel admin, bukan dari komponen');
+const teksJsx = masuk.match(/>\s*[A-Z][a-z]+[^<>{}=;()]*</g) ?? [];
+cek(`tidak ada teks tertulis di komponen login (${teksJsx.slice(0, 3).join(' ')})`, teksJsx.length === 0);
+cek('tidak ada warna hex di komponen login', !/#[0-9a-f]{6}\b/i.test(masuk));
+cek('setiap kunci login unik & punya nilai awal', new Set(KOLOM_LOGIN.map(k => k.kunci)).size === KOLOM_LOGIN.length && KOLOM_LOGIN.every(k => k.bawaan));
+const gaya = varLogin(m) as Record<string, string>;
+const dipakai = [...new Set(cssLogin.match(/var\(--[a-zA-Z0-9]+(?:Login)\b/g) ?? [])].map(x => x.slice(4));
+cek('semua variabel Pengaturan Merek di login.css tersedia', dipakai.length > 20 && dipakai.every(v => v in gaya));
+cek('semua warna & gambar login dipakai di login.css / komponen', KOLOM_LOGIN.filter(k => k.jenis === 'warna' || k.jenis === 'gambar').every(k => cssLogin.includes(`--${k.kunci})`) || masuk.includes(k.kunci)));
+
+console.log('\n5. Dashboard sesudah sapaan');
 const dasbor = /\.lc-dasbor-pudar \{[^}]*\}\s*@keyframes lcDasborPudar \{[^}]*\}/.exec(css)?.[0] ?? '';
 cek('dashboard hanya opacity (tanpa transform/clip-path di akar)', dasbor !== '' && !/transform|clip-path|scale|translate/.test(dasbor));
-cek('gerak dikurangi: semua animasi baru dimatikan', /prefers-reduced-motion: reduce\)[\s\S]*\.lc-sukses,[\s\S]*\.lc-masuk-pudar,[\s\S]*\.lc-dasbor-pudar \{ animation: none; \}/.test(css));
-cek('gerak dikurangi: centang langsung penuh', /\.lc-sukses-centang \{ animation: none; stroke-dashoffset: 0; \}/.test(css));
-cek('dashboard memakai kelas pudar & dilepas lagi', (portal.match(/lc-dasbor-pudar/g) ?? []).length === 2 && /setDasborMuncul\(false\), 520\)/.test(portal));
+cek('gerak dikurangi: animasi dimatikan', /prefers-reduced-motion: reduce\) \{ \.lc-dasbor-pudar \{ animation: none; \} \}/.test(css) && /prefers-reduced-motion: reduce\) \{\s*\.lm-sapa\.skala-asli \{ display: none; \}/.test(cssLogin));
+cek('dashboard memakai kelas pudar & dilepas lagi', (portal.match(/lc-dasbor-pudar/g) ?? []).length === 2 && /setDasborMuncul\(false\), 1200\)/.test(portal));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

@@ -11,9 +11,10 @@ import { NavBawahMobile, IKON_AKUN } from '../dashboard/_components/NavBawahMobi
 import { LABEL_PENDEK, PINTASAN_REQUEST, bukaAkunMobile, type MenuNav } from '../dashboard/_components/nav-bawah';
 import { AsistenPlatform } from '../dashboard/_components/AsistenPlatform';
 import { LayarMasuk } from './LayarMasuk';
+import { SapaanMasuk } from './SapaanMasuk';
 import { SidebarPortal } from './SidebarPortal';
 import { MENU_ICONS, IKON_BERANDA } from './daftar-menu';
-import { latarDasbor } from '@/lib/merek/inti';
+import { latarDasbor, useMerekSiap } from '@/lib/merek/inti';
 import { LogoMerek, FooterPlatform } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
 import { PemuatPindahMenu } from '@/components/shared/LoadingScreen';
@@ -31,8 +32,9 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     canAccessKPI, learningMenuItems, projectMenuItems, internalMenuItems, showTour, setTourHighlightKey, setTourVisible, sidebarCollapsed,
     setSidebarCollapsed, tourHighlightKey, sedangPindah, namaTujuan, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
   } = useKerangkaPortal();
+  const merekSiap = useMerekSiap();
 
-  if (loading) {
+  if (loading || (!isLoggedIn && !merekSiap)) {
     return (
       <div className="flex items-center justify-center" style={{ background: 'var(--latar-halaman)', minHeight: '100dvh' }} aria-busy="true">
         <div className="flex flex-col items-center gap-5" style={{ animation: 'fadeIn 400ms ease 200ms both' }}>
@@ -176,6 +178,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     <>
       {showAdminPanel && <AdminPanelModal initialTab={adminPanelTab} onClose={() => setShowAdminPanel(false)} />}
       {showUserProfile && currentUser && <UserProfileModal currentUser={currentUser} onClose={() => setShowUserProfile(false)} />}
+      {dasborMuncul && <SapaanMasuk mode="pamit" nama={((currentUser?.full_name as string | undefined) ?? '').trim().split(/\s+/)[0] ?? ''} />}
     </>
   );
 

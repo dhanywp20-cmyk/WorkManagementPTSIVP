@@ -1,21 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { KunciLogin } from '@/lib/merek/kolom-login';
 import { DaftarKodeCadangan, InputKode2FA, PanelDaftar2FA } from '@/components/shared/DuaFaktor';
 
 export interface HasilMasuk { user: Record<string, unknown>; db_token?: string | null; cadangan?: string[]; sisa_cadangan?: number }
 
-async function kirim(body: Record<string, unknown>): Promise<{ ok: boolean; data: Record<string, unknown> }> {
+async function kirim(body: Record<string, unknown>, pesanKoneksi: string): Promise<{ ok: boolean; data: Record<string, unknown> }> {
   try {
     const res = await fetch('/api/auth/login-2fa', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
     return { ok: res.ok, data: await res.json().catch(() => ({})) };
-  } catch { return { ok: false, data: { error: 'Koneksi gagal. Coba lagi.' } }; }
+  } catch { return { ok: false, data: { error: pesanKoneksi } }; }
 }
 
-export function LangkahDuaFaktor({ tahap, tantangan, onBerhasil, onBatal }: {
-  tahap: 'kode_2fa' | 'daftar_2fa'; tantangan: string;
+export function LangkahDuaFaktor({ tahap, tantangan, teks, onBerhasil, onBatal }: {
+  tahap: 'kode_2fa' | 'daftar_2fa'; tantangan: string; teks: (kunci: KunciLogin) => string;
   onBerhasil: (hasil: HasilMasuk) => void; onBatal: () => void;
 }) {
   const [kode, setKode] = useState('');
@@ -28,27 +29,27 @@ export function LangkahDuaFaktor({ tahap, tantangan, onBerhasil, onBatal }: {
     const siap = pakaiCadangan ? kode.replace(/[^A-Z0-9]/g, '').length === 8 : kode.length === 6;
     if (!siap || sibuk) return;
     setSibuk(true); setGalat('');
-    const r = await kirim({ tantangan, kode });
+    const r = await kirim({ tantangan, kode }, teks('koneksi2fa'));
     setSibuk(false);
-    if (!r.ok || !r.data.user) { setGalat(String(r.data.error || 'Kode salah.')); setKode(''); return; }
+    if (!r.ok || !r.data.user) { setGalat(String(r.data.error || teks('salah2fa'))); setKode(''); return; }
     onBerhasil(r.data as unknown as HasilMasuk);
   };
 
   if (tahap === 'daftar_2fa') {
     if (hasilDaftar?.cadangan) {
-      return <DaftarKodeCadangan kode={hasilDaftar.cadangan} onSelesai={() => onBerhasil(hasilDaftar)} labelSelesai="Masuk" />;
+      return <DaftarKodeCadangan kode={hasilDaftar.cadangan} onSelesai={() => onBerhasil(hasilDaftar)} labelSelesai={teks('selesai2fa')} />;
     }
     return (
       <div className="space-y-3">
-        <p className="text-sm font-bold text-slate-700 text-center">Aktifkan 2FA untuk akun admin</p>
+        <p className="lm-subjudul text-center">{teks('judulAktif2fa')}</p>
         <PanelDaftar2FA
           mintaRahasia={async () => {
-            const r = await kirim({ tantangan, aksi: 'mulai' });
-            return r.ok ? (r.data as { rahasia: string; url: string }) : { error: String(r.data.error || 'Gagal memulai.') };
+            const r = await kirim({ tantangan, aksi: 'mulai' }, teks('koneksi2fa'));
+            return r.ok ? (r.data as { rahasia: string; url: string }) : { error: String(r.data.error || teks('gagal2fa')) };
           }}
           kirimKode={async k => {
-            const r = await kirim({ tantangan, aksi: 'aktifkan', kode: k });
-            if (!r.ok || !r.data.user) return String(r.data.error || 'Kode salah.');
+            const r = await kirim({ tantangan, aksi: 'aktifkan', kode: k }, teks('koneksi2fa'));
+            if (!r.ok || !r.data.user) return String(r.data.error || teks('salah2fa'));
             setHasilDaftar(r.data as unknown as HasilMasuk);
             return null;
           }}
@@ -61,20 +62,20 @@ export function LangkahDuaFaktor({ tahap, tantangan, onBerhasil, onBatal }: {
   return (
     <div className="space-y-4">
       <div className="text-center">
-        <p className="text-sm font-bold text-slate-700">{pakaiCadangan ? 'Kode cadangan' : 'Kode authenticator'}</p>
+        <p className="lm-subjudul">{teks(pakaiCadangan ? 'judulCadangan2fa' : 'judulKode2fa')}</p>
       </div>
       <InputKode2FA key={String(pakaiCadangan)} nilai={kode} ubah={setKode} kirim={kirimKode} cadangan={pakaiCadangan} />
-      {galat && <div className="px-4 py-2.5 rounded-xl text-sm font-medium text-red-700 bg-red-50 border border-red-200">{galat}</div>}
+      {galat && <div role="alert" className="lm-galat">{galat}</div>}
       <button type="button" onClick={kirimKode} disabled={sibuk}
-        className="kaca-tombol w-full py-3.5 rounded-xl font-bold text-sm disabled:opacity-60">
-        {sibuk ? 'Memverifikasi…' : 'Verifikasi'}
+        className="lm-tombol">
+        {teks(sibuk ? 'proses2fa' : 'tombol2fa')}
       </button>
-      <p className="text-center text-xs text-slate-500">
-        <button type="button" onClick={() => { setPakaiCadangan(v => !v); setKode(''); setGalat(''); }} className="font-bold hover:underline">
-          {pakaiCadangan ? 'Pakai authenticator' : 'Pakai kode cadangan'}
+      <p className="lm-catatan">
+        <button type="button" onClick={() => { setPakaiCadangan(v => !v); setKode(''); setGalat(''); }} className="lm-tautan">
+          {teks(pakaiCadangan ? 'pakaiAplikasi2fa' : 'pakaiCadangan2fa')}
         </button>
-        <span className="mx-2 text-slate-400">|</span>
-        <button type="button" onClick={onBatal} className="font-bold hover:underline">Kembali</button>
+        <span aria-hidden="true" className="mx-2">·</span>
+        <button type="button" onClick={onBatal} className="lm-tautan">{teks('kembali2fa')}</button>
       </p>
     </div>
   );

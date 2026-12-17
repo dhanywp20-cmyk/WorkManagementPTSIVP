@@ -1,22 +1,29 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { User } from '../dashboard/_components/shared';
-import { useDivisiSales, useMerek } from '@/lib/merek/inti';
+import { useDivisiSales, useMerek, type Merek } from '@/lib/merek/inti';
+import { animasiMasuk, isiTeks } from '@/lib/merek/login';
+import type { KunciLogin } from '@/lib/merek/kolom-login';
 import { useKelompokPTS } from '@/lib/kelompok/inti';
 import { kembaliTerang } from '@/components/shared/Tema';
 import { type HasilMasuk } from './LangkahDuaFaktor';
 import { akunTertunda, PESAN_TERTUNDA } from '@/lib/auth/akun-tertunda';
+import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
+import { kanalOtpReset, sebutKanalOtp, type KanalOtp } from '@/lib/notifikasi/otp-reset';
 import { pesanGalat } from '@/lib/galat/pesan';
 
 export interface LayarMasukKonteks {
   onMasuk: (pengguna: User, dbToken: string | null) => void;
   onSelesai: () => void;
+  merekPratinjau?: Merek;
 }
 
 export function useLayarMasuk(k: LayarMasukKonteks) {
-  const { onMasuk, onSelesai } = k;
-  const merek = useMerek();
+  const { onMasuk, onSelesai, merekPratinjau } = k;
+  const merekTersimpan = useMerek();
+  const merek = merekPratinjau ?? merekTersimpan;
+  const teks = useCallback((kunci: KunciLogin, isi?: Record<string, string>) => isiTeks(merek, merek[kunci], isi), [merek]);
   const daftarDivisi = useDivisiSales();
   const daftarKelompokPTS = useKelompokPTS();
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
@@ -25,14 +32,8 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
   const [langkah2fa, setLangkah2fa] = useState<{ tahap: 'kode_2fa' | 'daftar_2fa'; tantangan: string } | null>(null);
   const [registerErr, setRegisterErr] = useState('');
   const [showRegister, setShowRegister] = useState(false);
-  const [showRegPwd, setShowRegPwd] = useState(false);
-  const [showRegConfirmPwd, setShowRegConfirmPwd] = useState(false);
-  const [showLoginPwd, setShowLoginPwd] = useState(false);
-  const [animKartu, setAnimKartu] = useState<'masuk' | 'tukarKeluar' | 'tukarMasuk'>('masuk');
   const [masukBerhasil, setMasukBerhasil] = useState(false);
   const [namaSapa, setNamaSapa] = useState('');
-  const [putaranAnim, setPutaranAnim] = useState(0);
-  const jedaTukarRef = useRef<number | null>(null);
   const [registerForm, setRegisterForm] = useState({
     full_name: '',
     username: '',
@@ -56,27 +57,27 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
   const [forgotConfirmPwd, setForgotConfirmPwd] = useState('');
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotMsg, setForgotMsg] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
-  const [forgotMaskedPhone, setForgotMaskedPhone] = useState('');
+  const [kanalLupa, setKanalLupa] = useState<KanalOtp[] | null>(null);
+  const [pilihanKanal, setPilihanKanal] = useState<KanalOtp | null>(null);
   const pindahForm = useCallback((keDaftar: boolean) => {
-    if (jedaTukarRef.current) window.clearTimeout(jedaTukarRef.current);
-    if (keDaftar) {
-      setAnimKartu('tukarKeluar');
-      jedaTukarRef.current = window.setTimeout(() => {
-        setShowRegister(true);
-        setRegisterErr('');
-        setAnimKartu('tukarMasuk');
-        setPutaranAnim((n) => n + 1);
-      }, 240);
-    } else {
-      setShowRegister(false);
-      setRegisterErr('');
-      setRegisterSuccess(false);
-      setRegisterBypass(false);
-      setAnimKartu('masuk');
-      setPutaranAnim((n) => n + 1);
-    }
+    setShowRegister(keDaftar);
+    setRegisterErr('');
+    setLoginErr('');
+    if (keDaftar) return;
+    setRegisterSuccess(false);
+    setRegisterBypass(false);
   }, []);
-  useEffect(() => () => { if (jedaTukarRef.current) window.clearTimeout(jedaTukarRef.current); }, []);
+
+  const bukaLupaSandi = useCallback(() => {
+    setShowForgot(true);
+    setForgotStep('request');
+    setForgotMsg(null);
+    void bacaPengaturan(true).then(p => {
+      const ada = kanalOtpReset(p);
+      setKanalLupa(ada);
+      setPilihanKanal(lama => (lama && ada.includes(lama) ? lama : ada[0] ?? null));
+    });
+  }, []);
 
   useEffect(() => {
     const kode = new URLSearchParams(window.location.search).get('kode');
@@ -100,9 +101,9 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
         setLangkah2fa({ tahap: result.tahap, tantangan: result.tantangan });
         return;
       }
-      if (!res.ok || !result.user) { setLoginErr(result.error || 'Email atau password salah!'); return; }
+      if (!res.ok || !result.user) { setLoginErr(result.error || teks('pesanSalahLogin')); return; }
       lanjutMasuk(result);
-    } catch { setLoginErr('Login gagal. Coba lagi.'); } finally { setLoginLoading(false); }
+    } catch { setLoginErr(teks('pesanGagalLogin')); } finally { setLoginLoading(false); }
   };
 
   const lanjutMasuk = (result: HasilMasuk) => {
@@ -118,29 +119,31 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
     setMasukBerhasil(true);
     const pakaiAnimasi = typeof window !== 'undefined'
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(onSelesai, pakaiAnimasi ? 900 : 0);
+    window.setTimeout(onSelesai, pakaiAnimasi ? animasiMasuk(merek).milidetik : 0);
   };
 
   const handleForgotRequest = async () => {
-    if (!forgotUsername.trim()) { setForgotMsg({ type: 'error', text: 'Masukkan username.' }); return; }
+    if (!forgotUsername.trim()) { setForgotMsg({ type: 'error', text: teks('pesanAkunLupa') }); return; }
     setForgotLoading(true); setForgotMsg(null);
     try {
       const res = await fetch('/api/auth/forgot-password', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: forgotUsername.trim().toLowerCase() }),
+        body: JSON.stringify({ username: forgotUsername.trim().toLowerCase(), kanal: pilihanKanal }),
       });
       const data = await res.json();
       if (!res.ok) { setForgotMsg({ type: 'error', text: data.error }); return; }
-      setForgotMaskedPhone(data.maskedPhone ?? '');
+      const terpakai = (data.kanal ?? []) as KanalOtp[];
+      const kanal = sebutKanalOtp(terpakai);
+      setPilihanKanal(terpakai[0] ?? pilihanKanal);
       setForgotStep('verify');
-      setForgotMsg({ type: 'success', text: data.message ?? 'OTP dikirim.' });
-    } catch { setForgotMsg({ type: 'error', text: 'Gagal mengirim OTP.' }); }
+      setForgotMsg({ type: 'success', text: teks('terkirimLupa', { kanal }) });
+    } catch { setForgotMsg({ type: 'error', text: teks('pesanKirimLupa') }); }
     finally { setForgotLoading(false); }
   };
 
   const handleForgotVerify = async () => {
-    if (!forgotOtp || !forgotNewPwd) { setForgotMsg({ type: 'error', text: 'Isi semua field.' }); return; }
-    if (forgotNewPwd !== forgotConfirmPwd) { setForgotMsg({ type: 'error', text: 'Konfirmasi password tidak cocok.' }); return; }
+    if (!forgotOtp || !forgotNewPwd) { setForgotMsg({ type: 'error', text: teks('pesanIsiLupa') }); return; }
+    if (forgotNewPwd !== forgotConfirmPwd) { setForgotMsg({ type: 'error', text: teks('pesanUlangDaftar') }); return; }
     setForgotLoading(true); setForgotMsg(null);
     try {
       const res = await fetch('/api/auth/verify-otp', {
@@ -149,28 +152,28 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
       });
       const data = await res.json();
       if (!res.ok) { setForgotMsg({ type: 'error', text: data.error }); return; }
-      setForgotMsg({ type: 'success', text: 'Password berhasil diubah! Silakan login.' });
+      setForgotMsg({ type: 'success', text: teks('berhasilLupa') });
       setTimeout(() => {
         setShowForgot(false); setForgotStep('request');
         setForgotUsername(''); setForgotOtp(''); setForgotNewPwd(''); setForgotConfirmPwd('');
         setForgotMsg(null);
       }, 2000);
-    } catch { setForgotMsg({ type: 'error', text: 'Gagal mereset password.' }); }
+    } catch { setForgotMsg({ type: 'error', text: teks('pesanSimpanLupa') }); }
     finally { setForgotLoading(false); }
   };
 
   const handleRegister = async () => {
     const { full_name, username, password, confirm_password, divisi, pts_type, sales_division } = registerForm;
-    if (!full_name.trim()) { setRegisterErr('Nama lengkap wajib diisi!'); return; }
-    if (!username.trim()) { setRegisterErr('Email wajib diisi!'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username.trim())) { setRegisterErr('Masukkan alamat email yang valid (contoh: nama@perusahaan.com).'); return; }
-    if (!password || password.length < 8) { setRegisterErr('Password minimal 8 karakter!'); return; }
-    if (!/[A-Z]/.test(password)) { setRegisterErr('Password harus mengandung minimal 1 huruf kapital!'); return; }
-    if (!/[0-9]/.test(password)) { setRegisterErr('Password harus mengandung minimal 1 angka!'); return; }
-    if (password !== confirm_password) { setRegisterErr('Konfirmasi password tidak cocok!'); return; }
-    if (!divisi) { setRegisterErr('Pilih divisi!'); return; }
-    if (divisi === 'PTS' && !pts_type) { setRegisterErr('Pilih tipe PTS!'); return; }
-    if ((divisi === 'Sales' || divisi === 'Marketing') && !sales_division) { setRegisterErr('Pilih sales division!'); return; }
+    if (!full_name.trim()) { setRegisterErr(teks('pesanNamaDaftar')); return; }
+    if (!username.trim()) { setRegisterErr(teks('pesanEmailDaftar')); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username.trim())) { setRegisterErr(teks('pesanFormatDaftar')); return; }
+    if (!password || password.length < 8) { setRegisterErr(teks('pesanPanjangDaftar')); return; }
+    if (!/[A-Z]/.test(password)) { setRegisterErr(teks('pesanKapitalDaftar')); return; }
+    if (!/[0-9]/.test(password)) { setRegisterErr(teks('pesanAngkaDaftar')); return; }
+    if (password !== confirm_password) { setRegisterErr(teks('pesanUlangDaftar')); return; }
+    if (!divisi) { setRegisterErr(teks('pesanDivisiDaftar')); return; }
+    if (divisi === 'PTS' && !pts_type) { setRegisterErr(teks('pesanTipeDaftar')); return; }
+    if ((divisi === 'Sales' || divisi === 'Marketing') && !sales_division) { setRegisterErr(teks('pesanUnitDaftar')); return; }
     setRegisterErr('');
 
     let requestedDivision: string | null = null;
@@ -197,7 +200,7 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
       });
       const hasilDaftar = await daftarRes.json().catch(() => ({}));
       if (!daftarRes.ok) {
-        setRegisterErr(hasilDaftar.error || 'Pendaftaran gagal.');
+        setRegisterErr(hasilDaftar.error || teks('pesanGagalDaftar'));
         setRegisterLoading(false);
         return;
       }
@@ -205,17 +208,17 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
       setRegisterSuccess(true);
       setRegisterForm({ full_name: '', username: '', password: '', confirm_password: '', divisi: '', pts_type: '', sales_division: '', jabatan: '', phone_number: '', event_code: '' });
     } catch (err) {
-      setRegisterErr('Registrasi gagal: ' + pesanGalat(err));
+      setRegisterErr(`${teks('pesanGagalDaftar')} ${pesanGalat(err)}`);
     }
     setRegisterLoading(false);
   };
   return {
-    masukBerhasil, merek, putaranAnim, animKartu, showRegister, namaSapa, langkah2fa, lanjutMasuk,
-    setLangkah2fa, setLoginForm, loginForm, handleLogin, showLoginPwd, setLoginErr, setShowLoginPwd, loginErr,
-    loginLoading, pindahForm, setShowForgot, setForgotStep, setForgotMsg, registerSuccess, registerBypass, registerForm,
-    setRegisterForm, showRegPwd, setShowRegPwd, showRegConfirmPwd, setShowRegConfirmPwd, daftarKelompokPTS, daftarDivisi, registerErr,
-    setRegisterErr, handleRegister, registerLoading, showForgot, forgotMsg, forgotStep, forgotUsername, setForgotUsername,
-    handleForgotRequest, forgotLoading, forgotMaskedPhone, forgotOtp, setForgotOtp, forgotNewPwd, setForgotNewPwd, forgotConfirmPwd,
-    setForgotConfirmPwd, handleForgotVerify,
+    merek, teks, daftarDivisi, daftarKelompokPTS, pindahForm,
+    loginForm, setLoginForm, loginErr, loginLoading, handleLogin, masukBerhasil, namaSapa,
+    langkah2fa, setLangkah2fa, lanjutMasuk,
+    showRegister, registerForm, setRegisterForm, registerErr, registerLoading, registerSuccess, registerBypass, handleRegister,
+    showForgot, setShowForgot, bukaLupaSandi, forgotStep, forgotMsg, forgotLoading, kanalLupa, pilihanKanal, setPilihanKanal,
+    forgotUsername, setForgotUsername, forgotOtp, setForgotOtp, forgotNewPwd, setForgotNewPwd, forgotConfirmPwd, setForgotConfirmPwd,
+    handleForgotRequest, handleForgotVerify,
   };
 }

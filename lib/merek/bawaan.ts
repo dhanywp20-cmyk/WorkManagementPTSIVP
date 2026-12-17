@@ -1,5 +1,7 @@
 
-export interface Merek {
+import { KOLOM_LOGIN, LOGIN_BAWAAN, type MerekLogin } from './kolom-login';
+
+export interface Merek extends MerekLogin {
   namaPlatform: string;
   namaPlatformSingkat: string;
   namaPortal: string;
@@ -21,14 +23,6 @@ export interface Merek {
   warnaBingkaiMatte: string;
   latarMatte: string;
   gambarLatarMatte: string;
-
-  gambarLatar: string;
-  warnaLogin: string;
-  warnaLogin2: string;
-  tembusLogin: string;
-  tembusKanan: string;
-  judulLogin: string;
-  subjudulLogin: string;
 }
 
 export const MEREK_BAWAAN: Merek = {
@@ -54,19 +48,10 @@ export const MEREK_BAWAAN: Merek = {
   latarMatte: 'gradasi',
   gambarLatarMatte: '',
 
-  gambarLatar: '/IVP_Background.png',
-  warnaLogin: '#be123c',
-  warnaLogin2: '#881337',
-  tembusLogin: '0.84',
-  tembusKanan: '0.55',
-  judulLogin: 'Portal Manajemen Kerja Tim PTS',
-  subjudulLogin: 'Request schedule, ticket troubleshooting, design project & piket showroom — dalam satu platform yang rapi.',
+  ...LOGIN_BAWAAN,
 };
 
-export const FIELD_LOGIN = [
-  'gambarLatar', 'warnaLogin', 'warnaLogin2', 'tembusLogin', 'tembusKanan',
-  'judulLogin', 'subjudulLogin',
-] as const satisfies readonly (keyof Merek)[];
+export const FIELD_LOGIN = KOLOM_LOGIN.map(k => k.kunci);
 
 export const KUNCI_MEREK = 'merek';
 export const KUNCI_DIVISI = 'sales_divisions';

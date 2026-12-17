@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { supabase } from '../supabase';
 import { type Merek, MEREK_BAWAAN, FIELD_LOGIN, KUNCI_MEREK, KUNCI_DIVISI } from './bawaan';
+import { hexAtau } from './login';
 export { type Merek, MEREK_BAWAAN, FIELD_LOGIN, KUNCI_MEREK, KUNCI_DIVISI };
 
 export const DIVISI_BAWAAN: string[] = [
@@ -95,20 +96,10 @@ export function warnaTembus(hex: string, alfa: number): string {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alfa})`;
 }
 
-export function angkaTembus(nilai: string, bawaan: number): number {
-  const n = Number.parseFloat(nilai);
-  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : bawaan;
-}
-
 export function latarDasbor(m: Merek): CSSProperties {
   return m.latarDasbor === 'gambar'
     ? { backgroundImage: `url(${m.gambarLatarDasbor})`, backgroundSize: 'cover', backgroundPosition: 'center' }
     : { background: 'var(--halaman)' };
-}
-
-export function gradasiPanelLogin(m: Merek): string {
-  const a = angkaTembus(m.tembusLogin, 0.84);
-  return `linear-gradient(135deg, ${warnaTembus(m.warnaLogin, Math.min(1, a - 0.02))}, ${warnaTembus(m.warnaLogin2, Math.min(1, a + 0.02))})`;
 }
 
 export function rapikanDivisi(isi: unknown): string[] {
@@ -129,9 +120,10 @@ export function rapikanDivisi(isi: unknown): string[] {
 
 export async function simpanMerek(baru: Merek): Promise<{ error: string | null }> {
   const ringkas: Partial<Merek> = {};
+  const selaluDisimpan = new Set<string>(FIELD_LOGIN);
   for (const kunci of Object.keys(MEREK_BAWAAN) as (keyof Merek)[]) {
-    const nilai = (baru[kunci] ?? '').trim();
-    if (nilai && nilai !== MEREK_BAWAAN[kunci]) ringkas[kunci] = nilai;
+    const nilai = (baru[kunci] ?? '').trim() || (selaluDisimpan.has(kunci) ? MEREK_BAWAAN[kunci] : '');
+    if (nilai && (nilai !== MEREK_BAWAAN[kunci] || selaluDisimpan.has(kunci))) ringkas[kunci] = nilai;
   }
   const { error } = await supabase.from('app_settings')
     .upsert({ key: KUNCI_MEREK, value: JSON.stringify(ringkas) }, { onConflict: 'key' });
@@ -165,7 +157,7 @@ export async function divisiTerpakai(): Promise<Record<string, number>> {
   return hitung;
 }
 
-export type JenisBerkasMerek = 'logo' | 'latar' | 'latarDasbor' | 'latarMatte';
+export type JenisBerkasMerek = 'logo' | 'latarDasbor' | 'latarMatte' | 'gambarLogin';
 
 const BUCKET_MEREK = 'merek-files';
 const BUCKET_CADANGAN = 'project-files';
@@ -189,7 +181,7 @@ export async function unggahBerkasMerek(
   if (jenis !== 'logo') {
     try {
       const { compressImage } = await import('../image-compress');
-      siap = await compressImage(berkas, { maxDim: 2400, quality: 0.82 });
+      siap = await compressImage(berkas, { maxDim: 2400, quality: 0.82, transparan: jenis === 'gambarLogin' });
     } catch {  }
   }
 
@@ -232,8 +224,6 @@ export function tulisWarnaKeCSS(m: Merek = merekSekarang): void {
 
 const KUNCI_GAYA_BAWAAN = 'wm-gaya-bawaan';
 
-const hexAtau = (nilai: string, bawaan: string) => (/^#[0-9a-f]{6}$/i.test(nilai ?? '') ? nilai : bawaan);
-
 function tulisGayaKeCSS(m: Merek): void {
   const akar = document.documentElement;
   akar.style.setProperty('--merek-kartu-glass', hexAtau(m.warnaKartuGlass, MEREK_BAWAAN.warnaKartuGlass));
@@ -272,3 +262,16 @@ function usePengaturan<T>(ambil: () => T): T {
 export function useMerek(): Merek { return usePengaturan(merek); }
 
 export function useDivisiSales(): string[] { return usePengaturan(divisiSales); }
+
+export function useMerekSiap(batasMs = 1500): boolean {
+  const [siap, setSiap] = useState(() => bacaSimpanan(SIMPAN_MEREK) !== null);
+  useEffect(() => {
+    if (siap) return;
+    let batal = false;
+    const tandai = () => { if (!batal) setSiap(true); };
+    const jeda = window.setTimeout(tandai, batasMs);
+    void muatMerek().then(tandai);
+    return () => { batal = true; window.clearTimeout(jeda); };
+  }, [siap, batasMs]);
+  return siap;
+}

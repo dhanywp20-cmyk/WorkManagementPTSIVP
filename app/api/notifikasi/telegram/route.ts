@@ -4,7 +4,7 @@ import { bacaRahasia } from '@/lib/auth/rahasia-server';
 import { pastikanAdmin, pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { getAdminClient } from '@/lib/supabase-admin';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
-import { kirimTelegramKeNomorServer } from '@/lib/notifikasi/telegram-server';
+import { kirimTelegramKeNomorServer, kodeHubungTelegram } from '@/lib/notifikasi/telegram-server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
       const r = await fetch(`https://api.telegram.org/bot${token}/getMe`);
       const j = await r.json() as { ok?: boolean; result?: { username?: string }; description?: string };
       if (!j?.ok) return jawab(false, j?.description ?? 'Token ditolak Telegram.');
-      return jawab(true, undefined, { bot: j.result?.username ?? '' });
+      return jawab(true, undefined, { bot: j.result?.username ?? '', kode: kodeHubungTelegram(jaga.user.id, token) });
     } catch {
       return jawab(false, 'Tidak bisa menghubungi api.telegram.org.');
     }
@@ -95,11 +95,12 @@ export async function POST(req: NextRequest) {
       const r = await fetch(`https://api.telegram.org/bot${token}/getUpdates?limit=100`);
       const j = await r.json() as {
         ok?: boolean; description?: string;
-        result?: { message?: { text?: string; chat?: { id?: number } } }[];
+        result?: { message?: { text?: string; chat?: { id?: number; type?: string } } }[];
       };
       if (!j?.ok) return jawab(false, j?.description ?? 'Telegram menolak permintaan getUpdates.');
 
-      const cocok = (j.result ?? []).find(u => u?.message?.text?.trim() === `/start ${jaga.user.id}`);
+      const perintah = `/start ${kodeHubungTelegram(jaga.user.id, token)}`;
+      const cocok = (j.result ?? []).findLast(u => u?.message?.text?.trim() === perintah && u.message.chat?.type === 'private');
       if (!cocok?.message?.chat?.id) {
         return jawab(false,
           'Belum terbaca. Pastikan sudah menekan Start di bot (bukan sekadar membuka chat-nya), lalu coba lagi. '

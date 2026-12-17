@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getAdminClient } from '@/lib/supabase-admin';
-import { sendWA } from '@/lib/wa/inti';
-import '@/lib/wa/server';
+import { bacaMerekServer } from '@/lib/merek/server';
+import { MEREK_BAWAAN } from '@/lib/merek/bawaan';
+import { isiTeks } from '@/lib/merek/login';
+import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
+import { EVENT_OTP_RESET, kanalOtpReset, polaUsername } from '@/lib/notifikasi/otp-reset';
+import { kirimNotifServer } from '@/lib/notifikasi/kirim-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,22 +20,41 @@ function hashOTP(otp: string): string {
   return crypto.createHash('sha256').update(otp).digest('hex');
 }
 
+async function susunPesan(nama: string, kode: string): Promise<string> {
+  const merek = await bacaMerekServer();
+  const isi = { nama, kode, menit: String(OTP_EXPIRY_MINUTES) };
+  const pesan = isiTeks(merek, merek.pesanOtpLupa, isi);
+  return pesan.includes(kode) ? pesan : isiTeks(merek, MEREK_BAWAAN.pesanOtpLupa, isi);
+}
+
 export async function POST(request: NextRequest) {
   const supabase = getAdminClient();
 
   try {
-    const { username } = await request.json();
+    const { username, kanal: diminta } = await request.json();
     if (!username) {
       return NextResponse.json({ error: 'Username wajib diisi.' }, { status: 400 });
     }
 
     const kunci = String(username).trim().toLowerCase();
 
+    const menyala = kanalOtpReset(await bacaPengaturan(true));
+    const dipilih = menyala.filter(k => k === diminta);
+    const kanal = dipilih.length ? dipilih : menyala;
+    if (!kanal.length) {
+      const merek = await bacaMerekServer();
+      return NextResponse.json({ error: isiTeks(merek, merek.tanpaKanalLupa) || MEREK_BAWAAN.tanpaKanalLupa }, { status: 503 });
+    }
+
+    const jawabanNetral = NextResponse.json({ success: true, kanal });
+    const pola = polaUsername(kunci);
+    if (!pola) return jawabanNetral;
+
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     const { count: recentCount } = await supabase
       .from('password_reset_otps')
       .select('*', { count: 'exact', head: true })
-      .ilike('username', kunci)
+      .ilike('username', pola)
       .gte('created_at', oneHourAgo);
 
     if ((recentCount ?? 0) >= 3) {
@@ -42,16 +65,13 @@ export async function POST(request: NextRequest) {
 
     const { data: user } = await supabase
       .from('users')
-      .select('id, username, full_name, phone_number')
-      .ilike('username', kunci)
+      .select('id, full_name, phone_number, telegram_chat_id')
+      .ilike('username', pola)
       .maybeSingle();
 
-    const jawabanNetral = NextResponse.json({
-      success: true,
-      maskedPhone: '',
-      message: 'Jika username terdaftar dan memiliki nomor WA, OTP dikirim ke WA terdaftar.',
-    });
-    if (!user || !user.phone_number) return jawabanNetral;
+    const nomor = kanal.includes('whatsapp') ? user?.phone_number?.trim() : '';
+    const chat = kanal.includes('telegram') ? user?.telegram_chat_id?.trim() : '';
+    if (!user || (!nomor && !chat)) return jawabanNetral;
 
     await supabase
       .from('password_reset_otps')
@@ -76,22 +96,8 @@ export async function POST(request: NextRequest) {
       }, { status: 500 });
     }
 
-    const waMsg = [
-      `🔐 *Reset Password IVP Portal*`,
-      '━━━━━━━━━━━━━━━━━━',
-      `Halo *${user.full_name}*,`,
-      ``,
-      `Kode OTP reset password kamu:`,
-      ``,
-      `*${otp}*`,
-      ``,
-      `Berlaku *${OTP_EXPIRY_MINUTES} menit*. Jangan berikan ke siapapun.`,
-      '━━━━━━━━━━━━━━━━━━',
-      'Abaikan pesan ini jika kamu tidak meminta reset password.',
-    ].join('\n');
-
-    const waResult = await sendWA(user.phone_number, waMsg, 'forgot_password_otp', 'system.password_reset');
-    if (!waResult.ok) console.error('[forgot-password] WA gagal dikirim untuk user', user.id);
+    const hasil = await kirimNotifServer([user], await susunPesan(user.full_name ?? '', otp), EVENT_OTP_RESET, kanal);
+    if (hasil.gagal) console.error(`[forgot-password] ${hasil.gagal} pengiriman gagal untuk user ${user.id}`);
     return jawabanNetral;
 
   } catch (e) {

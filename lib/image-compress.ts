@@ -2,10 +2,13 @@
 export interface CompressOptions {
   maxDim?: number;
   quality?: number;
+  transparan?: boolean;
 }
 
 const DEFAULT_MAX_DIM = 1600;
 const DEFAULT_QUALITY = 0.75;
+
+const AKHIRAN: Record<string, string> = { 'image/webp': '.webp', 'image/png': '.png' };
 
 const SKIP_TYPES = new Set(['image/gif', 'image/svg+xml']);
 
@@ -38,14 +41,14 @@ export async function compressImage(file: File, opts: CompressOptions = {}): Pro
     bitmap.close?.();
 
     const blob: Blob | null = await new Promise(resolve =>
-      canvas.toBlob(resolve, 'image/jpeg', quality)
+      canvas.toBlob(resolve, opts.transparan ? 'image/webp' : 'image/jpeg', quality)
     );
     if (!blob) return file;
 
     if (blob.size >= file.size) return file;
 
-    const newName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
-    return new File([blob], newName, { type: 'image/jpeg', lastModified: Date.now() });
+    const newName = file.name.replace(/\.[^.]+$/, '') + (AKHIRAN[blob.type] ?? '.jpg');
+    return new File([blob], newName, { type: blob.type || 'image/jpeg', lastModified: Date.now() });
   } catch {
     return file;
   }
