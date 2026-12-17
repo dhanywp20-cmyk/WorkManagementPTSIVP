@@ -10,7 +10,7 @@ import { kembaliTerang } from '@/components/shared/Tema';
 import { type HasilMasuk } from './LangkahDuaFaktor';
 import { akunTertunda, PESAN_TERTUNDA } from '@/lib/auth/akun-tertunda';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
-import { kanalOtpReset, sebutKanalOtp, type KanalOtp } from '@/lib/notifikasi/otp-reset';
+import { kanalOtpReset, sebutKanalOtp, type KanalOtp, type PilihanReset } from '@/lib/notifikasi/otp-reset';
 import { pesanGalat } from '@/lib/galat/pesan';
 
 export interface LayarMasukKonteks {
@@ -50,7 +50,7 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
   const [registerSuccess, setRegisterSuccess] = useState(false);
   const [registerBypass, setRegisterBypass] = useState(false);
   const [showForgot, setShowForgot] = useState(false);
-  const [forgotStep, setForgotStep] = useState<'request' | 'verify'>('request');
+  const [forgotStep, setForgotStep] = useState<'request' | 'verify' | 'terkirim'>('request');
   const [forgotUsername, setForgotUsername] = useState('');
   const [forgotOtp, setForgotOtp] = useState('');
   const [forgotNewPwd, setForgotNewPwd] = useState('');
@@ -58,7 +58,7 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotMsg, setForgotMsg] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const [kanalLupa, setKanalLupa] = useState<KanalOtp[] | null>(null);
-  const [pilihanKanal, setPilihanKanal] = useState<KanalOtp | null>(null);
+  const [pilihanKanal, setPilihanKanal] = useState<PilihanReset>('admin');
   const pindahForm = useCallback((keDaftar: boolean) => {
     setShowRegister(keDaftar);
     setRegisterErr('');
@@ -75,7 +75,7 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
     void bacaPengaturan(true).then(p => {
       const ada = kanalOtpReset(p);
       setKanalLupa(ada);
-      setPilihanKanal(lama => (lama && ada.includes(lama) ? lama : ada[0] ?? null));
+      setPilihanKanal(lama => (lama !== 'admin' && ada.includes(lama) ? lama : ada.includes('whatsapp') ? 'whatsapp' : 'admin'));
     });
   }, []);
 
@@ -132,6 +132,11 @@ export function useLayarMasuk(k: LayarMasukKonteks) {
       });
       const data = await res.json();
       if (!res.ok) { setForgotMsg({ type: 'error', text: data.error }); return; }
+      if (pilihanKanal === 'admin') {
+        setForgotStep('terkirim');
+        setForgotMsg({ type: 'success', text: teks('terkirimAdminLupa') });
+        return;
+      }
       const terpakai = (data.kanal ?? []) as KanalOtp[];
       const kanal = sebutKanalOtp(terpakai);
       setPilihanKanal(terpakai[0] ?? pilihanKanal);

@@ -8,8 +8,10 @@ import { polaUsername } from '../lib/notifikasi/otp-reset';
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, info = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n} ${info}`); } };
 
-type Pengguna = { id: string; full_name: string; phone_number: string | null; telegram_chat_id: string | null };
+type Pengguna = { id: string; username?: string; full_name: string; phone_number: string | null; telegram_chat_id: string | null };
 const lengkap: Pengguna = { id: 'u1', full_name: 'Budi Uji', phone_number: '0800', telegram_chat_id: '777' };
+const admin = { id: 'a1', full_name: 'Ani Admin', username: 'ani', phone_number: '0822', telegram_chat_id: '888' };
+let notif: { user_id: string; ref_id: string; title: string; body: string; action_url: string }[] = [], notifLama: { ref_id: string }[] = [];
 let kanal: unknown = null, merek: unknown = {}, pengguna: Pengguna | null = lengkap;
 let wa: string[] = [], tg: { chat_id: string; text: string }[] = [], otpDisimpan = 0, menyentuhDb = 0;
 
@@ -21,6 +23,8 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.includes('/app_settings')) return jawab([{ value: url.includes('notifikasi.kanal') ? JSON.stringify(kanal) : JSON.stringify(merek) }]);
   if (url.includes('/rahasia_integrasi')) return jawab([{ nilai: 'token-uji' }]);
   menyentuhDb++;
+  if (url.includes('/notifications')) { if (init?.method === 'POST') notif = JSON.parse(String(init.body)); return jawab(init?.method === 'POST' ? [] : notifLama); }
+  if (url.includes('/users') && url.includes('or=(')) return jawab([admin]);
   if (url.includes('/users')) return jawab(pengguna ? [pengguna] : []);
   if (url.includes('/password_reset_otps') && init?.method === 'POST') { otpDisimpan++; return jawab([]); }
   return jawab([]);
@@ -28,7 +32,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 
 const atur = (aktif: Record<string, boolean>, reset?: string[]) => ({ aktif: { in_app: true, ...aktif }, perEvent: reset ? { 'system.password_reset': reset } : {} });
 async function minta(username = 'budi@uji.test', kanalDipilih?: string) {
-  wa = []; tg = []; otpDisimpan = 0; menyentuhDb = 0;
+  wa = []; tg = []; notif = []; otpDisimpan = 0; menyentuhDb = 0;
   const r = await POST(new NextRequest('http://localhost/api/auth/forgot-password', { method: 'POST', body: JSON.stringify({ username, kanal: kanalDipilih }) }));
   return { status: r.status, isi: await r.json() as { kanal?: string[]; error?: string } };
 }
@@ -63,6 +67,21 @@ async function jalan() {
   cek('memilih kanal yang dimatikan admin: pakai yang menyala, jawabannya jujur', wa.length === 1 && !tg.length && h.isi.kanal?.join() === 'whatsapp');
   kanal = atur({ whatsapp: false, telegram: false }); h = await minta();
   cek('semua kanal mati: ditolak dengan pesan jelas', h.status === 503 && !!h.isi.error && !otpDisimpan);
+
+  pengguna = { ...lengkap, telegram_chat_id: null }; h = await minta(undefined, 'admin');
+  cek('memilih Admin: notifikasi masuk ke admin walau semua kanal mati, tanpa OTP', h.status === 200 && notif.length === 1 && notif[0].user_id === 'a1'
+    && notif[0].ref_id === 'u1' && notif[0].action_url === 'admin:settings' && notif[0].body.includes('Budi Uji') && !otpDisimpan);
+  const jawabanAdmin = JSON.stringify(h);
+  notifLama = [{ ref_id: 'u1' }]; h = await minta(undefined, 'admin');
+  cek('Admin: permintaan sama dalam 1 jam tidak diulang', !notif.length && JSON.stringify(h) === jawabanAdmin);
+  notifLama = Array.from({ length: 20 }, (_, i) => ({ ref_id: `x${i}` })); await minta(undefined, 'admin');
+  cek('Admin: paling banyak 20 akun per jam', !notif.length);
+  notifLama = []; pengguna = null; h = await minta(undefined, 'admin');
+  cek('Admin: akun tidak ada, jawaban sama dan admin tidak diganggu', !notif.length && JSON.stringify(h) === jawabanAdmin);
+  pengguna = lengkap;
+
+  kanal = atur({ whatsapp: false, telegram: true }); await minta(undefined, 'admin');
+  cek('Admin: ikut dikirim ke Telegram admin, bukan ke pemohon', tg.length === 1 && tg[0].chat_id === '888');
 
   kanal = atur({ whatsapp: false, telegram: true }, ['telegram']);
   merek = { pesanOtpLupa: 'Hai {nama}, kode {kode} untuk {menit} menit' }; await minta();
