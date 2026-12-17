@@ -3,7 +3,7 @@ export const EVENT_DASBOR_WIDGET = 'dasbor-widget-berubah';
 
 export const DAFTAR_WIDGET = [
   { kunci: 'ringkasan', label: 'Kalimat ringkasan', ket: 'Baris status di atas kartu (hanya hal yang tidak tampil di kartu lain).', bagian: 'Atas' },
-  { kunci: 'tiket-selesai', label: 'Tiket selesai', ket: 'Jumlah & persen tiket selesai pada periode.', bagian: 'Atas' },
+  { kunci: 'request-design', label: 'Request Design Project', ket: 'Request design selesai pada periode & yang masih berjalan.', bagian: 'Atas' },
   { kunci: 'jadwal-tim', label: 'Jadwal tim berikutnya', ket: 'Jadwal terdekat tim beserta harinya.', bagian: 'Atas' },
   { kunci: 'terlambat', label: 'Terlambat', ket: 'Tiket & jadwal yang lewat tenggat.', bagian: 'Atas' },
   { kunci: 'alur-kerja', label: 'Grafik alur kerja', ket: 'Grafik harian tiket / jadwal selesai vs belum.', bagian: 'Atas' },
