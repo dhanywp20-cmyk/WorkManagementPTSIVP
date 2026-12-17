@@ -56,14 +56,19 @@ const formDaftar = [
 
 const lupaSandi = [
   t('judulLupa', 'Judul', 'Reset password'),
-  t('pilihKanalLupa', 'Label pilihan WhatsApp / Telegram', 'Kirim kode lewat', 'Pilihan muncul bila keduanya menyala di Integrations → Kanal & Event.'),
+  t('pilihKanalLupa', 'Label pilihan cara reset', 'Reset lewat'),
+  t('pilihAdminLupa', 'Nama pilihan admin', 'Admin'),
+  t('kanalMatiLupa', 'Saat WhatsApp / Telegram dimatikan', '{kanal} sedang tidak aktif.', 'Kanal dinyalakan di Integrations → Kanal & Event. {kanal} diisi otomatis.'),
   t('ketLupa', 'Keterangan langkah 1', 'Kode dikirim ke {kanal} yang terhubung dengan akun Anda.', '{kanal} = WhatsApp atau Telegram yang dipilih.'),
+  t('ketAdminLupa', 'Keterangan pilihan admin', 'Admin menerima notifikasi, lalu membuatkan password baru untuk Anda.'),
+  t('tombolAdminLupa', 'Tombol minta ke admin', 'Minta bantuan admin'),
+  t('terkirimAdminLupa', 'Pesan permintaan terkirim', 'Jika akun terdaftar, admin sudah diberi tahu. Tunggu dihubungi admin.'),
   t('contohAkunLupa', 'Contoh isian akun', 'Email / username'),
   t('tombolLupa', 'Tombol kirim kode', 'Kirim kode ke {kanal}', '{kanal} = WhatsApp atau Telegram yang dipilih.'),
   t('prosesLupa', 'Tombol saat mengirim', 'Mengirim…'),
   t('ketOtpLupa', 'Keterangan langkah 2', 'Masukkan kode 6 digit dari {kanal}, lalu buat password baru.', '{kanal} = WhatsApp atau Telegram yang dipilih.'),
-  t('bantuanLupa', 'Bantuan di bawah tombol', 'Kode tidak masuk? Hubungi admin.', 'Isi - untuk menyembunyikan.'),
-  t('tanpaKanalLupa', 'Saat semua kanal mati', 'Reset lewat kode sedang tidak tersedia. Hubungi admin.'),
+  t('bantuanLupa', 'Bantuan di bawah tombol', 'Kode tidak masuk? Pilih Admin.', 'Isi - untuk menyembunyikan.'),
+  t('tanpaKanalLupa', 'Saat semua kanal mati', 'Pengiriman kode sedang tidak tersedia. Pilih Admin.'),
   t('contohOtpLupa', 'Contoh isian kode', 'Kode OTP (6 digit)'),
   t('contohBaruLupa', 'Contoh isian password baru', 'Password baru (min. 8, kapital & angka)'),
   t('contohUlangLupa', 'Contoh isian konfirmasi', 'Ulangi password baru'),
@@ -118,7 +123,7 @@ const pesan = [
 export const TEKS_LOGIN = [
   { id: 'form-masuk', judul: 'Teks kartu masuk', catatan: 'Judul, tab, label, tombol, dan hak cipta.', kolom: formMasuk },
   { id: 'form-daftar', judul: 'Teks daftar akun', catatan: 'Label dan tombol formulir pendaftaran.', kolom: formDaftar },
-  { id: 'lupa', judul: 'Teks lupa password', catatan: 'Jendela reset password dan isi pesan kode WhatsApp / Telegram.', kolom: lupaSandi },
+  { id: 'lupa', judul: 'Teks lupa password', catatan: 'Pilihan Admin / WhatsApp / Telegram dan isi pesan kode.', kolom: lupaSandi },
   { id: 'dua-faktor', judul: 'Teks verifikasi 2FA', catatan: 'Muncul untuk akun yang memakai authenticator.', kolom: duaFaktor },
   { id: 'pesan', judul: 'Pesan kesalahan', catatan: 'Tampil bila isian salah atau koneksi gagal.', kolom: pesan },
 ] as const;

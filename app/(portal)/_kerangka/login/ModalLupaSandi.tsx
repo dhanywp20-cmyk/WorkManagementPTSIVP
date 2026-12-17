@@ -1,7 +1,8 @@
 import type React from 'react';
+import type { CSSProperties } from 'react';
 import { X } from 'lucide-react';
 import { ModalPortal } from '@/components/shared';
-import { sebutKanalOtp } from '@/lib/notifikasi/otp-reset';
+import { PILIHAN_RESET, sebutKanalOtp, type PilihanReset } from '@/lib/notifikasi/otp-reset';
 import { kelasLogin, varLogin } from '@/lib/merek/login';
 import { hurufJakarta } from './huruf';
 import type { KonteksLogin } from './jenis';
@@ -13,8 +14,10 @@ export function ModalLupaSandi({ k }: { k: KonteksLogin }) {
     void (forgotStep === 'request' ? handleForgotRequest() : handleForgotVerify());
   };
   const { kanalLupa, pilihanKanal } = k;
-  const kanal = pilihanKanal ? sebutKanalOtp([pilihanKanal]) : '';
-  const tanpaKanal = kanalLupa?.length === 0;
+  const sebut = (x: PilihanReset) => (x === 'admin' ? teks('pilihAdminLupa') : sebutKanalOtp([x]));
+  const mati = kanalLupa ? PILIHAN_RESET.filter(x => x !== 'admin' && !kanalLupa.includes(x)) : [];
+  const keAdmin = pilihanKanal === 'admin';
+  const kanal = sebut(pilihanKanal);
   const isian = (id: string, contoh: string, nilai: string, ubah: (v: string) => void, lain: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <input id={id} aria-label={contoh} placeholder={contoh} value={nilai} onChange={e => ubah(e.target.value)} className="lm-isian" {...lain} />
   );
@@ -28,22 +31,24 @@ export function ModalLupaSandi({ k }: { k: KonteksLogin }) {
             <button type="button" className="lm-tutup" aria-label={teks('tutupLupa')} onClick={() => k.setShowForgot(false)}><X size={20} aria-hidden="true" /></button>
           </div>
           {forgotMsg && <div role="status" className={forgotMsg.type === 'error' ? 'lm-galat' : 'lm-beres'}>{forgotMsg.text}</div>}
-          {tanpaKanal ? <p>{teks('tanpaKanalLupa')}</p> : forgotStep === 'request' ? (
+          {forgotStep === 'terkirim' ? (
+            <button type="button" className="lm-tombol lm-tombol-kedua" onClick={() => k.setShowForgot(false)}>{teks('tutupLupa')}</button>
+          ) : forgotStep === 'request' ? (
             <>
-              {kanalLupa && kanalLupa.length > 1 && (
-                <div className="lm-kolom">
-                  <span className="lm-label" id="label-kanal-lupa">{teks('pilihKanalLupa')}</span>
-                  <div className={`lm-tab${pilihanKanal === kanalLupa[1] ? ' lm-tab-kedua' : ''}`} role="group" aria-labelledby="label-kanal-lupa">
-                    <i aria-hidden="true" />
-                    {kanalLupa.map(x => (
-                      <button key={x} type="button" aria-pressed={pilihanKanal === x} onClick={() => k.setPilihanKanal(x)}>{sebutKanalOtp([x])}</button>
-                    ))}
-                  </div>
+              <div className="lm-kolom">
+                <span className="lm-label" id="label-kanal-lupa">{teks('pilihKanalLupa')}</span>
+                <div className="lm-tab lm-tab-tiga" role="group" aria-labelledby="label-kanal-lupa"
+                  style={{ '--ke': PILIHAN_RESET.indexOf(pilihanKanal) } as CSSProperties}>
+                  <i aria-hidden="true" />
+                  {PILIHAN_RESET.map(x => (
+                    <button key={x} type="button" aria-pressed={pilihanKanal === x} disabled={mati.includes(x)} onClick={() => k.setPilihanKanal(x)}>{sebut(x)}</button>
+                  ))}
                 </div>
-              )}
-              <p>{teks('ketLupa', { kanal })}</p>
+                {mati.length > 0 && <small className="lm-mati">{teks('kanalMatiLupa', { kanal: mati.map(sebut).join(' / ') })}</small>}
+              </div>
+              <p>{keAdmin ? teks('ketAdminLupa') : teks('ketLupa', { kanal })}</p>
               {isian('f-lupa-akun', teks('contohAkunLupa'), k.forgotUsername, k.setForgotUsername, { type: 'text', autoComplete: 'username' })}
-              <button type="submit" className="lm-tombol" disabled={forgotLoading || kanalLupa === null}>{teks(forgotLoading ? 'prosesLupa' : 'tombolLupa', { kanal })}</button>
+              <button type="submit" className="lm-tombol" disabled={forgotLoading || kanalLupa === null}>{teks(forgotLoading ? 'prosesLupa' : keAdmin ? 'tombolAdminLupa' : 'tombolLupa', { kanal })}</button>
             </>
           ) : (
             <>
@@ -58,7 +63,7 @@ export function ModalLupaSandi({ k }: { k: KonteksLogin }) {
               <button type="button" className="lm-tautan lm-tautan-tengah" disabled={forgotLoading} onClick={() => void handleForgotRequest()}>{teks('ulangKirimLupa')}</button>
             </>
           )}
-          {!tanpaKanal && teks('bantuanLupa') && <p className="lm-catatan">{teks('bantuanLupa')}</p>}
+          {!keAdmin && teks('bantuanLupa') && <p className="lm-catatan">{teks('bantuanLupa')}</p>}
         </form>
       </div>
     </ModalPortal>

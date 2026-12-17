@@ -6,6 +6,7 @@ import { MEREK_BAWAAN } from '@/lib/merek/bawaan';
 import { isiTeks } from '@/lib/merek/login';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { EVENT_OTP_RESET, kanalOtpReset, polaUsername } from '@/lib/notifikasi/otp-reset';
+import { mintaResetKeAdmin } from '@/lib/notifikasi/minta-reset-server';
 import { kirimNotifServer } from '@/lib/notifikasi/kirim-server';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +38,15 @@ export async function POST(request: NextRequest) {
     }
 
     const kunci = String(username).trim().toLowerCase();
+
+    if (diminta === 'admin') {
+      const pola = polaUsername(kunci);
+      const { data: pemohon } = pola
+        ? await supabase.from('users').select('id, full_name, username, phone_number').ilike('username', pola).maybeSingle()
+        : { data: null };
+      if (pemohon) await mintaResetKeAdmin(supabase, pemohon);
+      return NextResponse.json({ success: true, kanal: ['admin'] });
+    }
 
     const menyala = kanalOtpReset(await bacaPengaturan(true));
     const dipilih = menyala.filter(k => k === diminta);

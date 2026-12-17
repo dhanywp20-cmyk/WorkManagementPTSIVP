@@ -12,7 +12,7 @@ function semua(dir: string): string[] {
   });
 }
 
-const SERVER = /^(app[\\/]api[\\/]|lib[\\/](notifikasi[\\/](telegram-server|kirim-server)|checklist[\\/]server|kesehatan[\\/]server))/;
+const SERVER = /^(app[\\/]api[\\/]|lib[\\/](notifikasi[\\/](telegram-server|kirim-server|minta-reset-server)|checklist[\\/]server|kesehatan[\\/]server))/;
 const klien = [...semua('app'), ...semua('lib'), ...semua('components')].filter(f => !SERVER.test(f));
 const bocor = klien.filter(f => baca(f).includes('telegram_chat_id'));
 cek(`kode klien tidak membaca telegram_chat_id (${bocor.join(', ') || 'bersih'})`, bocor.length === 0);

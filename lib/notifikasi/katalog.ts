@@ -30,6 +30,7 @@ export const EVENT_TERSAMBUNG: ReadonlySet<string> = new Set<string>([
   'system.digest',
   'system.overdue_escalation',
   'system.password_reset',
+  'system.password_help',
   'tools.perbandingan',
   'system.health_alert',
 ]);
@@ -59,6 +60,7 @@ export const KATALOG_EVENT: DefinisiEvent[] = [
   { key: 'system.user_registered',    label: 'Akun baru menunggu persetujuan',    kategori: 'system',      bawaanKanal: ['in_app'] },
   { key: 'system.account_created',    label: 'Akun baru dibuat Admin - WA selamat datang', kategori: 'system', bawaanKanal: ['whatsapp'] },
   { key: 'system.password_reset',     label: 'Kode OTP reset password',           kategori: 'system',      bawaanKanal: ['whatsapp', 'telegram'] },
+  { key: 'system.password_help',      label: 'Permintaan reset password (ke admin)', kategori: 'system',   bawaanKanal: ['in_app', 'whatsapp', 'telegram'] },
   { key: 'tools.perbandingan',        label: 'Product Comparison: pengajuan & hasil verifikasi', kategori: 'approval', bawaanKanal: ['in_app', 'whatsapp', 'telegram'] },
   { key: 'system.digest',             label: 'Ringkasan harian (digest)',         kategori: 'system',      bawaanKanal: ['whatsapp', 'telegram'] },
   { key: 'system.overdue_escalation', label: 'Eskalasi tiket/jadwal terlambat',   kategori: 'system',      bawaanKanal: ['whatsapp', 'telegram'] },

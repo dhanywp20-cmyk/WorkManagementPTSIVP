@@ -61,7 +61,8 @@ const warnaKartu = [
   kolom('warna', 'warnaTabLogin', 'Latar tab Masuk / Daftar', '#edf3fd'),
   kolom('warna', 'warnaIsianLogin', 'Latar kolom isian', '#f7faff'),
   kolom('warna', 'warnaGarisIsianLogin', 'Garis kolom isian', '#d6e1f5'),
-  kolom('warna', 'warnaKakiLogin', 'Teks hak cipta', '#2b4473'),
+  kolom('warna', 'warnaKakiLogin', 'Teks hak cipta', '#5b6b8c'),
+  kolom('geser', 'pekatKakiLogin', 'Lapisan putih di belakang hak cipta', '0.72', { ...persen, catatan: 'Membuat hak cipta tetap terbaca di atas foto. 0 = tanpa lapisan.' }),
 ] as const;
 
 const animasi = [
