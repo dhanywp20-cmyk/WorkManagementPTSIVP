@@ -4,6 +4,7 @@ import { namaSemuaKelompokTim } from '@/lib/kelompok/inti';
 import { hasFullAccess } from '@/lib/constants';
 import { BRAND_OPTIONS } from '@/lib/brand-routing';
 import type { AdminField } from '@/lib/admin-edit';
+import { tenggatTiket, tiketLewatTenggat } from '@/lib/tiket/tenggat';
 
 export { sendWANotif } from '@/lib/wa/inti';
 
@@ -216,29 +217,12 @@ export const statusColors: Record<string, string> = {
   "Process Repair": "bg-blue-50 text-blue-700 border-blue-300",
 };
 
-export const DEFAULT_OVERDUE_HOURS = 48;
-
 export function getDeadline(ticket: Ticket, overdueSettings: OverdueSetting[]): Date | null {
-  const setting = overdueSettings.find((o) => o.ticket_id === ticket.id);
-  if (setting) {
-    if (setting.due_date) return new Date(setting.due_date);
-    if (setting.due_hours && ticket.created_at)
-      return new Date(new Date(ticket.created_at).getTime() + setting.due_hours * 3600000);
-  }
-  if (ticket.created_at)
-    return new Date(new Date(ticket.created_at).getTime() + DEFAULT_OVERDUE_HOURS * 3600000);
-  return null;
+  return tenggatTiket(ticket, overdueSettings);
 }
 
 export function isTicketOverdue(ticket: Ticket, overdueSettings: OverdueSetting[]): boolean {
-  const deadline = getDeadline(ticket, overdueSettings);
-  if (!deadline) return false;
-  if (ticket.status === "Solved") {
-    const solvedLog = ticket.activity_logs?.filter((l) => l.new_status === "Solved").sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0];
-    if (solvedLog) return new Date(solvedLog.created_at) > deadline;
-    return false;
-  }
-  return new Date() > deadline;
+  return tiketLewatTenggat(ticket, overdueSettings);
 }
 
 const TIDAK_DIESKALASI = ['Solved', 'Overdue', 'Waiting Approval', 'Rejected', 'Cancelled'];

@@ -75,7 +75,7 @@ export function BagianPenilaianKPI({ calcKPI, currentUser, fetchKPIMembers, filt
         <div className="mx-4 mt-3 px-3 py-2.5 rounded-xl text-[11px] text-sky-700 leading-relaxed"
           style={{ background: '#f0f9ff', border: '1px solid #bae6fd' }}>
           <b><IkonTeks nama="📌" />Keterangan:</b> Data ✅ otomatis dari platform.&nbsp;
-          <b><IkonTeks nama="🎫" />Ticketing</b> (nilai penuh jika 0 overdue) · <b><IkonTeks nama="⭐" />BAST &amp; Demo</b> (nilai penuh jika tidak ada bintang &lt;3) ·{' '}
+          <b><IkonTeks nama="🎫" />Ticketing</b> (nilai penuh jika 0 overdue; ticket yang Solved lewat deadline tetap dihitung overdue) · <b><IkonTeks nama="⭐" />BAST &amp; Demo</b> (nilai penuh jika tidak ada bintang &lt;3) ·{' '}
           <b><IkonTeks nama="🎓" />LC</b> (nilai penuh jika tidak ada nilai &lt;{kpiSettings.lcMinScore}) ·{' '}
           <b><IkonTeks nama="📝" />R&D</b> (nilai penuh jika ≥{kpiSettings.rndTarget} tech note/tahun). Klik kartu untuk detail.
         </div>
