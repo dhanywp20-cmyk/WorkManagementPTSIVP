@@ -88,5 +88,10 @@ export function bereskanKembar(r: RefLED, tim: RefLED, hanya?: string): { hasil:
     if (!baru) { digabung++; continue; }
     ada.set(kunciSetara(baru), baru); hasil.push(baru); dibedakan++;
   }
-  return { hasil: susun(hasil), digabung: digabung + (r.brand?.length ?? 0) - (awal.brand?.length ?? 0), dibedakan };
+  const selamatkan = (b: Butir): Butir => {
+    if (b.jenis === 'brand' || b.jenis === 'modul' || b.isi.panel) return b;
+    const kembaran = daftar.map(([, x]) => x).find(x => x.jenis === b.jenis && kunciSetara(x) === kunciSetara(b) && spekSama(x, b) && 'panel' in x.isi && !!x.isi.panel);
+    return kembaran && (kembaran.jenis === 'kartu' || kembaran.jenis === 'vp') ? { ...b, isi: { ...b.isi, panel: kembaran.isi.panel } } : b;
+  };
+  return { hasil: susun(digabung ? hasil.map(selamatkan) : hasil), digabung: digabung + (r.brand?.length ?? 0) - (awal.brand?.length ?? 0), dibedakan };
 }

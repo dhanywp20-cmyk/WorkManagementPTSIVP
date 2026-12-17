@@ -18,7 +18,7 @@ const sidik = (b: Butir): string => {
     return JSON.stringify([brandModul(m), m.kode, m.model?.trim() ?? '', m.unit === 'cabinet', m.pitch, m.w, m.h, m.pxW, m.pxH, m.tipe, m.guna]);
   }
   const h = b.isi;
-  return JSON.stringify([h.nama, h.merek ?? '', h.maksPx, h.port, h.senderBawaan, h.ket]);
+  return JSON.stringify([h.nama, h.merek ?? '', h.maksPx, h.port, h.senderBawaan, h.ket, ...(h.panel ? [h.panel.rak, h.panel.port.map(p => [p.j, p.x, p.y, p.label])] : [])]);
 };
 export const sama = (a: Butir | undefined, b: Butir | undefined) => !!a && !!b && sidik(a) === sidik(b);
 

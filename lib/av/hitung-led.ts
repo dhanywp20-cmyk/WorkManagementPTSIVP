@@ -1,3 +1,4 @@
+import type { PanelRancangan } from './panel-rancangan';
 import { MODUL_HIKVISION } from './modul-hikvision';
 
 
@@ -157,7 +158,7 @@ export const MODUL_LED: ModulLED[] = [
   ...MODUL_HIKVISION,
 ];
 
-export interface Hardware { nama: string; maksPx: number; port: number; ket: string; senderBawaan: boolean; merek?: string }
+export interface Hardware { nama: string; maksPx: number; port: number; ket: string; senderBawaan: boolean; merek?: string; panel?: PanelRancangan }
 
 export const SENDING_CARD: Hardware[] = [
   { nama: 'MCTRL300', maksPx: 1_300_000, port: 2, senderBawaan: true, ket: 'Entry-level; 2x Gigabit LAN' },

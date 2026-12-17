@@ -1,5 +1,6 @@
 import { type HasilKoneksi, hitungKoneksi, NAMA_RC_LAMA, RECEIVING_CARD, type SelRC, type SudutMulai, unitPerRC } from '@/lib/av/hitung';
 import { jumlahLanPanel, lanPerKartu, panelUntuk } from '@/lib/av/panel-controller';
+import { jumlahLanRancangan, type PanelRancangan } from '@/lib/av/panel-rancangan';
 import { bersihkanUrutan, type UrutanModul, urutanPakai } from './urutanModul';
 
 const rcTersimpan = (nama: unknown) => { const n = NAMA_RC_LAMA[nama as string] ?? nama; return RECEIVING_CARD.some(r => r.nama === n) ? (n as string) : null; };
@@ -57,7 +58,7 @@ export interface DataKoneksi {
    wUnit: number; hUnit: number; pxX: number; pxY: number;
   satuan: 'modul' | 'cabinet';
   pxPerPort: number;  portIdeal: number;
-   ppkHw: number; namaHw: string | null; merekHw?: string;
+   ppkHw: number; namaHw: string | null; merekHw?: string; panelHw?: PanelRancangan;
   refresh: number; bit: number;
 }
 
@@ -72,6 +73,8 @@ export const SUDUT: { v: SudutMulai; l: string }[] = [
 export const PX_RC_UMUM = 512 * 512;
 
 export const kunci = (c: number, r: number) => `${c},${r}`;
+
+export const rancanganDipakai = (d: DataKoneksi, port: number) => (d.panelHw && port > 0 && jumlahLanRancangan(d.panelHw) === port ? d.panelHw : null);
 
 export function susunKoneksi(d: DataKoneksi, s: PengaturanKoneksi) {
   const otoKol = d.satuan === 'cabinet' ? 1 : Math.max(1, Math.round(500 / Math.max(1, d.wUnit)));
@@ -96,7 +99,7 @@ export function susunKoneksi(d: DataKoneksi, s: PengaturanKoneksi) {
   const portTerpakai = terisi.length;
   const controller = !terisi.length ? 0 : ppk > 0 ? Math.ceil(terisi[terisi.length - 1].port / ppk) : 1;
   const cadangan = s.cadangan;
-  const resmi = panelUntuk(d.namaHw);
+  const resmi = rancanganDipakai(d, ppkPenuh) ? null : panelUntuk(d.namaHw);
   const lanKartu = resmi && jumlahLanPanel(resmi) === ppkPenuh ? lanPerKartu(resmi) : 0;
   const rcLewat = rc ? lebar.some(w => w > rc.w) || tinggi.some(h => h > rc.h) : false;
   return {
