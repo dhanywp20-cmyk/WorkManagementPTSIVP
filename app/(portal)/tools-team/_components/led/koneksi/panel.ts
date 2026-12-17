@@ -1,5 +1,6 @@
 import { jumlahLanPanel, merekController, panelUmum, panelUntuk, svgPanelController, type PanelController, type TandaPort } from '@/lib/av/panel-controller';
-import { type DataKoneksi, kodePort, type Susunan, warnaPort } from './data';
+import { svgPanelRancangan } from '@/lib/av/panel-rancangan';
+import { type DataKoneksi, kodePort, rancanganDipakai, type Susunan, warnaPort } from './data';
 
 export const MAKS_PANEL = 4;
 
@@ -25,16 +26,17 @@ export function gambarPanelKoneksi(d: DataKoneksi, t: Susunan): { gambar: Gambar
     peta.set(lokal, { warna: warnaPort(p.port), label: kodePort(t, p.port) });
     if (t.cadangan === 'loop' && t.ppk > 0) peta.set(lokal + t.ppk, { warna: warnaPort(p.port), label: `B${kodePort(t, p.port).slice(1)}`, cadangan: true });
   }
-  const nama = panel.model;
+  const sendiri = rancanganDipakai(d, t.ppkPenuh), nama = sendiri ? d.namaHw ?? panel.model : panel.model;
+  const gambarSatu = (judul: string, tanda: Map<number, TandaPort>) => (sendiri ? svgPanelRancangan(sendiri, judul, d.merekHw ?? '', tanda) : svgPanelController(panel, judul, tanda));
   const daftar: GambarPanel[] = per.map((tanda, i) => ({
     judul: `${t.controller > 1 ? `Controller ${i + 1} · ` : ''}${nama}`,
-    svg: svgPanelController(panel, `${t.controller > 1 ? `Controller ${i + 1} · ` : ''}${nama}`, tanda),
+    svg: gambarSatu(`${t.controller > 1 ? `Controller ${i + 1} · ` : ''}${nama}`, tanda),
   }));
   if (t.cadangan === 'controller') {
     per.forEach((tanda, i) => {
       const cadangan = new Map([...tanda].map(([k, v]) => [k, { ...v, label: v.label.replace('P', 'B'), cadangan: true }]));
       const judul = `Controller cadangan${t.controller > 1 ? ` ${i + 1}` : ''} · ${nama}`;
-      daftar.push({ judul, svg: svgPanelController(panel, judul, cadangan) });
+      daftar.push({ judul, svg: gambarSatu(judul, cadangan) });
     });
   }
   return { gambar: daftar.slice(0, MAKS_PANEL), sisa: Math.max(0, daftar.length - MAKS_PANEL) };

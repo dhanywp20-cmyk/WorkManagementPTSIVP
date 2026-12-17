@@ -17,13 +17,18 @@ const pasang = <T>(daftar: T[], x: T | null, sama: (a: T) => boolean): T[] => {
   return daftar.map((a, j) => (j === i ? x : a)).filter((a, j) => j <= i || !sama(a));
 };
 
+const panelTerbaru = (daftar: Hardware[], x: Hardware | null): Hardware | null => {
+  const panel = x && (daftar.find(h => h.nama === x.nama)?.panel ?? x.panel);
+  return x && panel ? { ...x, panel } : x;
+};
+
 export function gabungRef(ref: RefLED, p: RefPakai | null): RefLED {
   if (!p) return ref;
   const k = kunciModul(p.modul);
   return {
     ...ref,
     modul: pasang(ref.modul, p.modul, m => kunciModul(m) === k),
-    vp: pasang(ref.vp, p.vp, h => h.nama === p.vp?.nama),
-    kartu: pasang(ref.kartu, p.kartu, h => h.nama === p.kartu?.nama),
+    vp: pasang(ref.vp, panelTerbaru(ref.vp, p.vp), h => h.nama === p.vp?.nama),
+    kartu: pasang(ref.kartu, panelTerbaru(ref.kartu, p.kartu), h => h.nama === p.kartu?.nama),
   };
 }
