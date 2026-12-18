@@ -83,6 +83,12 @@ Logo, foto gedung, dan nama "Perusahaan Anda" bawaan hanya contoh. Ganti di **Ad
 
 Logo watermark SLD diganti dari menu SLD → Watermark logo → Ganti logo.
 
+Tim, brand, dan divisi bawaan juga contoh:
+
+- **Tim**: Team PTS A, B, dan C. Tambah tim lain di **Admin Panel → Kelompok & Notifikasi**. Team PTS A adalah tim utama penerima tiket, jadi jangan dihapus.
+- **Brand**: Brand A (Global Brand) dan Brand B (House Brand), dipilih saat membuat tiket, request, jadwal, dan di Incentive.
+- **Divisi sales**: ubah daftarnya di **Admin Panel → User Management → Divisi Sales**. Divisi A, B, dan D dianggap sales internal (A menangani Brand A, B menangani Brand B), dan divisi A sampai E punya PIC brand. Pertahankan kode itu bila fitur sales internal dan PIC brand dipakai.
+
 ## 5. Pemeriksaan akhir
 
 - [ ] `https://<alamat>/api/health` menjawab `{"ok":true}`

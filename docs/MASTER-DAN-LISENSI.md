@@ -109,12 +109,29 @@ Server pemilik tidak berubah: logo, foto gedung, "IndoVisual Professional Tools"
 | Nama perusahaan IndoVisual, portal "PTS Portal", huruf login "PTS" | "Perusahaan Anda", "Portal Tim", huruf "WM" |
 | Judul tab "Dashboard PTS IVP - IndoVisual", footer cetak tiket/request/LED, header KPI "INDOVISUAL GROUP", prompt asisten AI | Judul netral; header KPI memakai Nama Perusahaan dari Pengaturan Merek |
 | Token integrasi `dwp_…` | `wm_…` |
+| Tipe tim "Team PTS IVP / MVI / UMP" (label PTS IVP…) | "Team PTS A / B / C" (label PTS A…) |
+| Brand MVI (House Brand) / IVP (Global Brand) di Ticket, Request, Jadwal, Incentive | Brand B (House Brand) / Brand A (Global Brand) |
+| Divisi sales bawaan IVP, MVI, MLDS, UMP, OSS, IOC…, SGP…, VISIONMEDIA… | Divisi contoh A, B, C, D, E, Enterprise, Retail, Proyek, Cabang… |
+| Judul ekspor & pesan WA "— PTS IVP", "Work Management PTS IVP", tanda tangan "Manager PTS IVP" | Tanpa PTS IVP |
+| "Microvision" di contoh isian & daftar merek bawaan, nama karyawan di keterangan Atasan | Brand B / dihapus / nama contoh |
 
 Nama penyetuju dokumen SLD & LED kini diatur di **Pengaturan Merek → Nama Penyetuju Dokumen**. Di server pemilik bawaannya tetap "DWP".
 
 Bila menambah tulisan baru yang menyebut DWP atau IndoVisual di kode, `npm test` (`uji/paket-netral.ts`) langsung gagal. Tambahkan penggantinya di `GANTI_TEKS` dalam `netral.mjs`.
 
-Yang **belum** dinetralkan, karena terkait struktur tim pemilik: tipe tim "Team PTS IVP / UMP / MVI", daftar divisi sales bawaan (IVP, MVI, IOC…), dan brand MVI/IVP di Incentive PTS.
+Kode tim, brand, dan divisi diganti dengan satu tabel yang sama di seluruh paket: kode program, skema database (`INSTAL-DATABASE-LENGKAP.sql`, termasuk constraint `incentive_brand_scope`), dan data demo. Aturannya ada di `GANTI_POLA` dalam `netral.mjs`:
+
+| Kode pemilik | Kode di paket |
+|---|---|
+| IVP | A |
+| MVI | B |
+| UMP | C |
+| MLDS | D |
+| OSS | E |
+
+Awalan "Team PTS" dan "PTS" dipertahankan karena dipakai fungsi KPI database (`team_type LIKE 'Team PTS%'`) dan alur pendaftaran akun. Nama tabel/kolom database (mis. `division_ivp_mappings`, `ivp_id`) dan nama berkas kode (mis. `TabIVP.tsx`) juga tidak diubah: keduanya hanya nama internal yang tidak tampil di layar.
+
+`npm test` gagal bila kode baru menulis IVP, MVI, UMP, MLDS, nama divisi pemilik, Microvision, atau nama karyawan yang lolos dari aturan itu.
 
 ## 4. Backup penuh platform pemilik
 

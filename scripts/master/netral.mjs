@@ -19,6 +19,17 @@ export const TAMBAH_BERKAS = { 'public/latar-dasbor.webp': 'latar-dasbor.webp' }
 
 const AV = 'AV Solution Tools';
 
+const DIVISI_PEMILIK = [
+  "  'IVP', 'MVI', 'MLDS', 'HAVS', 'Enterprise', 'DEC', 'ICS', 'POJ', 'VOJ', 'LOCOS',",
+  "  'VISIONMEDIA', 'UMP', 'BISOL', 'KIMS', 'IDC', 'IOCMEDAN', 'IOCPekanbaru',",
+  "  'IOCBandung', 'IOCJATENG', 'IOCSEMARANG', 'POSSurabaya', 'IOCSurabaya',",
+  "  'IOCBali', 'SGP', 'SGP 1', 'SGP 2', 'OSS',",
+].join('\n');
+const DIVISI_CONTOH = [
+  "  'IVP', 'MVI', 'UMP', 'MLDS', 'OSS', 'Enterprise', 'Retail', 'Proyek',",
+  "  'Cabang Barat', 'Cabang Timur', 'Cabang 1', 'Cabang 2',",
+].join('\n');
+
 export const GANTI_TEKS = {
   'lib/merek/bawaan.ts': [
     ["namaPortal: 'PTS Portal',", "namaPortal: 'Portal Tim',"],
@@ -53,6 +64,11 @@ export const GANTI_TEKS = {
   'lib/lembar-cetak.ts': [[`l.kaki ?? 'IndoVisual Professional Tools — ${AV}'`, `l.kaki ?? '${AV}'`]],
   'lib/lembar-svg.ts': [[`l.kaki ?? 'IndoVisual Professional Tools — ${AV}'`, `l.kaki ?? '${AV}'`]],
   'lib/notifikasi/web-push-server.ts': [["'mailto:admin@indovisual.local'", "'mailto:admin@example.com'"]],
+  'lib/merek/inti.ts': [[DIVISI_PEMILIK, DIVISI_CONTOH]],
+  'app/(portal)/ticketing/_components/shared.ts': [[DIVISI_PEMILIK, DIVISI_CONTOH]],
+  'app/(portal)/dashboard/_components/pengguna/TabAtasan.tsx': [['misal Handono SGP 1 → Rainata SGP)', 'misal Budi Cabang 1 → Sari Cabang Barat)']],
+  'app/(portal)/incentive-pts/_components/filter-proyek.ts': [["MVI: 'MVI', IVP: 'IVP', BOTH: 'Kedua Brand',", "MVI: 'Brand MVI', IVP: 'Brand IVP', BOTH: 'Kedua Brand',"]],
+  'lib/daftar-pilihan-bawaan.ts': [["bawaan: ['Microvision', 'Philips',", "bawaan: ['Philips',"]],
   'lib/perbandingan/prompt.ts': [
     ['at PT Indovisual Group (Indonesia)', 'at an audio-visual solutions company in Indonesia'],
     ['purpose for PT Indovisual Group.', 'purpose for the sales team.'],
@@ -62,6 +78,52 @@ export const GANTI_TEKS = {
 const TAMBAH_IMPOR = {
   'app/(portal)/kpi-team/_components/ekspor-kpi.ts': "import { merek } from '@/lib/merek/inti';\n",
 };
+
+export const KODE_PEMILIK = { IVP: 'A', MVI: 'B', UMP: 'C', MLDS: 'D', OSS: 'E' };
+const kode = k => KODE_PEMILIK[k];
+
+export const GANTI_POLA = [
+  [/Work Management PTS IVP/g, 'Work Management'],
+  [/ (?:—|\\u2014) PTS IVP(?=[*'_`])/g, ''],
+  [/Request Schedule PTS IVP_/g, 'Request Schedule_'],
+  [/PTS IVP — (Key Performance Indicators|Equipment Tracking)/g, '$1'],
+  [/subtitle="PTS IVP & MVI"/g, 'subtitle="Laporan harian tim"'],
+  [/(Incentive Team|Summary Incentive|'Manager) PTS IVP/g, '$1'],
+  [/PRODID:-\/\/PTS IVP\/\//g, 'PRODID:-//'],
+  [/(?:Team|tim) PTS IVP, UMP & MVI/g, 'tim'],
+  [/(🏠|🌐) ?(MVI|IVP)\b/gu, (_, ikon, k) => `${ikon} Brand ${kode(k)}`],
+  [/\b(MVI|IVP) (\((?:House|Global) Brand\)|saja)/g, (_, k, ekor) => `Brand ${kode(k)} ${ekor}`],
+  [/\bMVI \+ IVP\b/g, 'Brand B + Brand A'],
+  [/\((MVI|IVP)\)/g, (_, k) => `(Brand ${kode(k)})`],
+  [/Microvision/g, 'Brand B'],
+  [/IVP & MVI Account \(Sales Internal: IVP\/MVI\/MLDS\)/g, 'Sales Internal'],
+  [/IVP & MVI Account/g, 'Sales Internal'],
+  [/IVP Sales [Ii]nternal/g, 'Sales Internal'],
+  [/short: '(MVI|IVP)'/g, (_, k) => `short: 'Brand ${kode(k)}'`],
+  [/(mapping|akun) IVP\b/g, '$1 sales internal'],
+  [/Tambah IVP Mapping/g, 'Tambah Mapping'],
+  [/\{maps\.length\} IVP</g, '{maps.length} sales<'],
+  [/Sales (Handle|Account) \(IVP \/ MVI\)/g, 'Sales $1 (Brand A / Brand B)'],
+  [/── (IVP|MVI) ──/g, (_, k) => `── Brand ${kode(k)} ──`],
+  [/Cari nama sales \(IVP \/ MVI\)/g, 'Cari nama sales internal'],
+  [/Tim Internal \/ IVP/g, 'Tim Internal'],
+  [/ \(mis\. IVP\)/g, ''],
+  [/'Internal IVP'/g, "'Internal'"],
+  [/ — IVP & MVI| — IVP(?=<)/g, ''],
+  [/subtitle="IVP Product — /g, 'subtitle="'],
+  [/dari tim IVP\./g, 'dari tim internal.'],
+  [/KPI-IVP-/g, 'KPI-'],
+  [/(MVI|IVP) \/ (MVI|IVP) \/ Kedua Brand/g, (_, x, y) => `Brand ${kode(x)} / Brand ${kode(y)} / Kedua Brand`],
+  [/MVI, IVP, atau/g, 'Brand B, Brand A, atau'],
+  [/PTS (IVP|MVI|UMP)\b/g, (_, k) => `PTS ${kode(k)}`],
+  [/\b(IVP|MVI|UMP|MLDS|OSS)\b/g, (_, k) => kode(k)],
+];
+
+export const berkasTeks = f => /\.(ts|tsx|js|mjs|cjs|md|sql|css|html)$/.test(f);
+
+export function netralkanTeks(teks) {
+  return GANTI_POLA.reduce((s, [re, ke]) => s.replace(re, ke), teks.replace(/\r\n/g, '\n'));
+}
 
 export function netralkan(berkas, teks) {
   let s = teks.replace(/\r\n/g, '\n');
@@ -73,13 +135,16 @@ export function netralkan(berkas, teks) {
     const awal = s.match(/^(?:'use client';\n\n?)?/)[0];
     s = awal + TAMBAH_IMPOR[berkas] + s.slice(awal.length);
   }
-  return s;
+  return berkasTeks(berkas) ? netralkanTeks(s) : s;
 }
 
 const POLA_MEREK = [
   { nama: 'tulisan DWP', re: /(?<![a-z])dwp(?![a-z])/i },
   { nama: 'nama IndoVisual', re: /indo ?visual/i },
   { nama: 'gambar IVP_Background', re: /IVP_Background/ },
+  { nama: 'kode tim/brand pemilik', re: /\b(IVP|MVI|UMP|MLDS)\b/ },
+  { nama: 'divisi pemilik', re: /VISIONMEDIA|IOC(MEDAN|Pekanbaru|Bandung|JATENG|SEMARANG|Surabaya|Bali)|POSSurabaya|\b(LOCOS|BISOL|HAVS)\b/ },
+  { nama: 'nama brand/karyawan pemilik', re: /microvision|presentama|handono|rainata/i },
 ];
 
 export function cariMerekPemilik(teks) {

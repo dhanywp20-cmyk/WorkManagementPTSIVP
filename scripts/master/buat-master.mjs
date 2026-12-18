@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_GAMBAR, GANTI_TEKS, TAMBAH_BERKAS, cariMerekPemilik, netralkan } from './netral.mjs';
+import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_GAMBAR, GANTI_TEKS, TAMBAH_BERKAS, berkasTeks, cariMerekPemilik, netralkan, netralkanTeks } from './netral.mjs';
 import { berkasMasuk, buangKunciPemilik, buangMenuPemilik, bersihkanSql, cariRahasia, batasiMenuPaket, gabungSkema, jagaSemuaJalur, nyalakanLisensi, rapikanPaket } from './inti.mjs';
 
 const arg = (nama, awal = null) => { const i = process.argv.indexOf(`--${nama}`); return i > 0 ? process.argv[i + 1] : awal; };
@@ -31,7 +31,7 @@ const UBAH = {
   'proxy.ts': jagaSemuaJalur,
   ...(arg('menu') ? { 'lib/lisensi/paket.ts': t => batasiMenuPaket(t, arg('menu'), fs.readFileSync(path.join(akar, 'lib/lisensi/edisi.ts'), 'utf8')) } : {}),
 };
-const diubah = [...Object.keys(UBAH), ...Object.keys(GANTI_TEKS)].filter(f => /\.(ts|tsx)$/.test(f));
+const diubah = [];
 const terolah = new Set();
 for (const f of daftar) {
   const asal = path.join(akar, f), tujuan = path.join(tahap, f);
@@ -42,13 +42,16 @@ for (const f of daftar) {
     terolah.add(f);
     continue;
   }
-  const proses = [UBAH[f], GANTI_TEKS[f] && (t => netralkan(f, t))].filter(Boolean);
-  if (!UBAH[f] && /\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && fs.readFileSync(asal, 'utf8').includes('database-pts')) {
-    proses.unshift(buangKunciPemilik);
-    diubah.push(f);
+  if (!UBAH[f] && !GANTI_TEKS[f] && !berkasTeks(f)) { fs.copyFileSync(asal, tujuan); continue; }
+  const mentah = fs.readFileSync(asal, 'utf8');
+  const proses = [UBAH[f], t => netralkan(f, t)].filter(Boolean);
+  if (!UBAH[f] && /\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && mentah.includes('database-pts')) proses.unshift(buangKunciPemilik);
+  const hasil = proses.reduce((t, ubah) => ubah(t), mentah);
+  if (hasil === mentah.replace(/\r\n/g, '\n')) fs.copyFileSync(asal, tujuan);
+  else {
+    fs.writeFileSync(tujuan, hasil);
+    if (/\.(ts|tsx)$/.test(f)) diubah.push(f);
   }
-  if (proses.length) fs.writeFileSync(tujuan, proses.reduce((t, ubah) => ubah(t), fs.readFileSync(asal, 'utf8')));
-  else fs.copyFileSync(asal, tujuan);
   if (GANTI_TEKS[f]) terolah.add(f);
 }
 for (const [f, asal] of Object.entries(TAMBAH_BERKAS)) fs.copyFileSync(path.join(akar, FOLDER_CONTOH, asal), path.join(tahap, f));
@@ -76,11 +79,11 @@ if (skema) {
   fs.mkdirSync(pulih, { recursive: true });
   const berkas = Object.fromEntries(fs.readdirSync(skema).filter(x => x.endsWith('.sql')).map(f => [f, fs.readFileSync(path.join(skema, f), 'utf8')]));
   const { lengkap, cron } = gabungSkema(berkas);
-  fs.writeFileSync(path.join(db, 'INSTAL-DATABASE-LENGKAP.sql'), lengkap);
-  if (cron) fs.writeFileSync(path.join(db, 'JADWAL-CRON.sql'), cron);
-  for (const f of Object.keys(berkas).filter(n => /^0[023]-/.test(n))) fs.writeFileSync(path.join(pulih, f), bersihkanSql(berkas[f]));
+  fs.writeFileSync(path.join(db, 'INSTAL-DATABASE-LENGKAP.sql'), netralkanTeks(lengkap));
+  if (cron) fs.writeFileSync(path.join(db, 'JADWAL-CRON.sql'), netralkanTeks(cron));
+  for (const f of Object.keys(berkas).filter(n => /^0[023]-/.test(n))) fs.writeFileSync(path.join(pulih, f), netralkanTeks(bersihkanSql(berkas[f])));
   const demo = path.join(akar, 'scripts/master/demo');
-  for (const f of fs.readdirSync(demo).filter(x => x.endsWith('.sql'))) fs.copyFileSync(path.join(demo, f), path.join(db, f));
+  for (const f of fs.readdirSync(demo).filter(x => x.endsWith('.sql'))) fs.writeFileSync(path.join(db, f), netralkanTeks(fs.readFileSync(path.join(demo, f), 'utf8')));
 }
 
 fs.writeFileSync(path.join(tahap, 'VERSI.txt'), [
