@@ -3,6 +3,7 @@
 import { bisaKonfig, bisaInput } from './aturan-halaman';
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { TRANCHE_STATUS } from './calc';
+import { type BrandEkspor, LABEL_BRAND_EKSPOR } from './ekspor-pilihan';
 import { useKonteksInsentif } from './konteks-insentif';
 
 export function TabJadwalTranche() {
@@ -11,7 +12,7 @@ export function TabJadwalTranche() {
   const {
     filteredTranches, konfirmasiMarkPaid, markingPaid, setBatalBatch, setBatchConfirm, setBatchYear, setFilterYear, setKetikBatalBatch, skema, uniqueYears
   } = k.tahapan;
-  const { exporting, handleExportBatch } = k.ekspor;
+  const { exporting, handleExportBatch, pilihanEkspor, setPilihanEkspor } = k.ekspor;
   return (
     <>
       {tab === 'tranches' && bisaInput(currentUser) && !loading && (
@@ -39,6 +40,11 @@ export function TabJadwalTranche() {
                   <IkonTeks nama="↩" />Batalkan Batch {tahunAktif}
                 </button>
               )}
+              <select aria-label="Brand untuk export batch" value={pilihanEkspor.brand}
+                onChange={e => setPilihanEkspor({ ...pilihanEkspor, brand: e.target.value as BrandEkspor })}
+                className="px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-emerald-200 text-emerald-800 outline-hidden focus:ring-2 focus:ring-emerald-400">
+                {(Object.keys(LABEL_BRAND_EKSPOR) as BrandEkspor[]).map(b => <option key={b} value={b}>{LABEL_BRAND_EKSPOR[b]}</option>)}
+              </select>
               <button onClick={handleExportBatch} disabled={exporting}
                 title={`Export project pada batch Tahun Bayar ${tahunAktif} (mengikuti dropdown Tahun Bayar di atas) - BUKAN tahun BAST proyeknya`}
                 className="px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 disabled:opacity-50 flex items-center gap-1.5">

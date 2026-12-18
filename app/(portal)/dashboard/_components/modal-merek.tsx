@@ -108,6 +108,7 @@ export function MerekSettingInline() {
             <Isian label="Nama Platform (layar sempit)" nilai={form.namaPlatformSingkat} bawaan={MEREK_BAWAAN.namaPlatformSingkat} onChange={v => ubah('namaPlatformSingkat', v)} />
             <Isian label="Nama Portal" nilai={form.namaPortal} bawaan={MEREK_BAWAAN.namaPortal} onChange={v => ubah('namaPortal', v)} />
             <Isian label="Nama Perusahaan" nilai={form.namaPerusahaan} bawaan={MEREK_BAWAAN.namaPerusahaan} onChange={v => ubah('namaPerusahaan', v)} />
+            <Isian label="Nama Penyetuju Dokumen" nilai={form.penyetujuDokumen} bawaan={MEREK_BAWAAN.penyetujuDokumen || 'mis. nama manajer teknik'} onChange={v => ubah('penyetujuDokumen', v)} />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

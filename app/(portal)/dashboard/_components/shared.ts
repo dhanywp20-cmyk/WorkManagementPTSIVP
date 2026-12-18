@@ -1,3 +1,6 @@
+import { modulBoleh } from '@/lib/lisensi/klien';
+import { namaMenu } from '@/lib/merek/inti';
+import { judulMenu } from '@/lib/merek/nama-menu';
 import type { ComponentType, SVGProps } from 'react';
 
 export type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
@@ -54,6 +57,8 @@ export const ALL_MENU_KEYS = [
   'tech-note',
 ];
 
+export const menuAkunTersedia = () => ALL_MENU_KEYS.filter(k => modulBoleh(k));
+
 export const RESTRICTED_MENU_KEYS = ['project-progress', 'summary-project', 'tools-pustaka'];
 
 export const DEFAULT_MENU_KEYS = ALL_MENU_KEYS.filter(k => !RESTRICTED_MENU_KEYS.includes(k));
@@ -86,6 +91,10 @@ export const ALL_MENU_LABELS: Record<string, { label: string; icon: string }> = 
   'tech-note':              { label: 'Tech Note R&D', icon: '📝' },
   'summary-project':        { label: 'Summary Project', icon: '🗂️' },
 };
+
+export const labelMenu = (k: string) => judulMenu(namaMenu(), k, ALL_MENU_LABELS[k]?.label ?? k);
+export const labelMenuSemua = (): Record<string, { label: string; icon: string }> =>
+  Object.fromEntries(Object.entries(ALL_MENU_LABELS).map(([k, v]) => [k, { ...v, label: labelMenu(k) }]));
 
 export const ROLE_BADGE: Record<string, string> = {
   superadmin: 'bg-rose-100 text-rose-700 border-rose-200',

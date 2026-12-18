@@ -14,14 +14,16 @@ import { LayarMasuk } from './LayarMasuk';
 import { SapaanMasuk } from './SapaanMasuk';
 import { SidebarPortal } from './SidebarPortal';
 import { MENU_ICONS, IKON_BERANDA } from './daftar-menu';
-import { latarDasbor, useMerekSiap } from '@/lib/merek/inti';
+import { latarDasbor, useMerekSiap, useNamaMenu } from '@/lib/merek/inti';
 import { LogoMerek, FooterPlatform } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
 import { PemuatPindahMenu } from '@/components/shared/LoadingScreen';
 import { AnalyticsIframe } from './AnalyticsIframe';
 import { GridMenuPortal } from './KartuMenuPortal';
-import { BannerLisensi } from '@/components/shared/Lisensi';
+import { BannerLisensi, PengalihSetup } from '@/components/shared/Lisensi';
 import { useKerangkaPortal } from './useKerangkaPortal';
+
+import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
 
 export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   const {
@@ -33,8 +35,9 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     setSidebarCollapsed, tourHighlightKey, sedangPindah, namaTujuan, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
   } = useKerangkaPortal();
   const merekSiap = useMerekSiap();
+  const namaKustom = useNamaMenu();
 
-  if (loading || (!isLoggedIn && !merekSiap)) {
+  if (loading || (!isLoggedIn && !merekSiap) || (WAJIB_LISENSI && isLoggedIn && !lisensi)) {
     return (
       <div className="flex items-center justify-center" style={{ background: 'var(--latar-halaman)', minHeight: '100dvh' }} aria-busy="true">
         <div className="flex flex-col items-center gap-5" style={{ animation: 'fadeIn 400ms ease 200ms both' }}>
@@ -47,6 +50,8 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
 
   if (!isLoggedIn) {
     return (
+      <>
+      <PengalihSetup />
       <LayarMasuk
         onMasuk={(data, token) => {
           setCurrentUser(data);
@@ -56,6 +61,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
         }}
         onSelesai={masukKeDashboard}
       />
+      </>
     );
   }
 
@@ -149,7 +155,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   const menuMobile: MenuNav[] = visibleMenuItems.filter(m => m.items.length).map(menu => {
     const it = menu.items[0];
     return {
-      key: menu.key, label: menu.title, pendek: LABEL_PENDEK[menu.key],
+      key: menu.key, label: menu.title, pendek: namaKustom[menu.key]?.judul || LABEL_PENDEK[menu.key],
       ikon: MENU_ICONS[menu.key] ?? <Ikon nama={menu.icon} ukuran="1em" className="inline-block align-[-0.12em]" />,
       aktif: showSidebar && !berandaTersorot && menu.items.some(x => aktifUrl(x.url)),
       badge: menu.key === 'reminder-schedule' && isFullAccess ? pendingRequests : 0,

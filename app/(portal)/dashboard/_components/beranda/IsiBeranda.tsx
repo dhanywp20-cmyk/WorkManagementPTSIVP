@@ -18,6 +18,7 @@ import { hitungDesain } from './desain';
 import { KartuKinerjaTim } from './KartuKinerjaTim';
 import { hasMenu } from '../widgets/permissions';
 import { hasFullAccess } from '@/lib/constants';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import { DAFTAR_PERIODE, hitungJadwal, hitungTiket, rentangPeriode, tanggalLokal, type KunciPeriode } from './periode';
 import { susunBaris, tampil, type KunciWidget } from '@/lib/dasbor-widget';
 import { useDasborWidget } from './useDasborWidget';
@@ -87,11 +88,11 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
 }) {
   const { user, openMenu, panelSamping, rincianAtas } = opsi;
   const [periode, setPeriode] = useState<KunciPeriode>('30');
-  const [seri, setSeri] = useState<'tiket' | 'jadwal'>('tiket');
+  const [seri, setSeri] = useState<'tiket' | 'jadwal'>(modulBoleh('ticket-troubleshooting') ? 'tiket' : 'jadwal');
   const tim = useDaftarTim();
   const w = useDasborWidget();
   const s = useSorotanModul(user);
-  const bolehDesain = hasFullAccess(user) || hasMenu(user, 'request-design-project');
+  const bolehDesain = modulBoleh('request-design-project') && (hasFullAccess(user) || hasMenu(user, 'request-design-project'));
   const ada = (k: KunciWidget) => tampil(w, k) && (k !== 'request-design' || bolehDesain);
   const adaDailyReport = !!rincianAtas && ada('daily-report-tim');
   const adaKinerja = !!rincianAtas && ada('kinerja-tim');
@@ -160,8 +161,8 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
             <KepalaKartu judul="Alur kerja" onBuka={() => openMenu(seri === 'tiket' ? 'ticket-troubleshooting' : 'reminder-schedule')}
               sisi={
                 <div className="bb-segmen bb-segmen-kecil" role="tablist" aria-label="Data grafik">
-                  <button type="button" role="tab" aria-selected={seri === 'tiket'} onClick={() => setSeri('tiket')}>Tiket</button>
-                  <button type="button" role="tab" aria-selected={seri === 'jadwal'} onClick={() => setSeri('jadwal')}>Jadwal</button>
+                  {modulBoleh('ticket-troubleshooting') && <button type="button" role="tab" aria-selected={seri === 'tiket'} onClick={() => setSeri('tiket')}>Tiket</button>}
+                  {modulBoleh('reminder-schedule') && <button type="button" role="tab" aria-selected={seri === 'jadwal'} onClick={() => setSeri('jadwal')}>Jadwal</button>}
                 </div>
               } />
             <div className="flex items-end justify-between gap-3 flex-wrap mb-4">

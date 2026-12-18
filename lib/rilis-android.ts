@@ -1,3 +1,5 @@
+import { modulBoleh } from './lisensi/klien';
+
 export type RilisAndroid = {
   id: string; versi: string; kode_versi: number; ukuran: number;
   catatan: string | null; wajib: boolean; diunggah_pada: string; tersedia: boolean;
@@ -8,6 +10,7 @@ export const URL_UNDUH_APK = '/api/android/unduh';
 let janji: Promise<RilisAndroid | null> | null = null;
 
 export function ambilRilisTerbaru(segarkan = false): Promise<RilisAndroid | null> {
+  if (!modulBoleh('integrasi')) return Promise.resolve(null);
   if (!janji || segarkan) {
     janji = fetch('/api/android', { credentials: 'include' })
       .then(r => (r.ok ? r.json() : null))

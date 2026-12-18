@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { merek } from '@/lib/merek/inti';
 import { bersihkanDok, tanpaFoto } from '@/lib/sld/dok';
 import { semuaPerangkat } from '@/lib/sld/ruang';
 import type { DokSLD } from '@/lib/sld/tipe';
@@ -87,7 +88,7 @@ export function useSimpanSLD(a: KeadaanSLD) {
     try {
       const r = await fetch(`${API}?id=${encodeURIComponent(id)}&versi=${versi}`, { credentials: 'include', cache: 'no-store' }).catch(() => null);
       const j = await jsonDari(r);
-      const d = j?.ok ? bersihkanDok(j.sld.data) : null;
+      const d = j?.ok ? bersihkanDok(j.sld.data, merek().penyetujuDokumen) : null;
       if (!r?.ok || !d) { setPesan({ t: j?.alasan ?? 'Versi tidak bisa dibuka.', galat: true }); return false; }
       a.muat(d);
       setAktif({ id, nama: j.sld.nama, versi: j.sld.versiTerbaru ?? j.sld.versi, bolehUbah: !!j.sld.bolehUbah, kunci: '' });
@@ -100,7 +101,7 @@ export function useSimpanSLD(a: KeadaanSLD) {
     try {
       const r = await fetch(`${API}?id=${encodeURIComponent(id)}${versi ? `&versi=${versi}` : ''}`, { credentials: 'include', cache: 'no-store' }).catch(() => null);
       const j = await jsonDari(r);
-      const d = j?.ok ? bersihkanDok(j.sld.data) : null;
+      const d = j?.ok ? bersihkanDok(j.sld.data, merek().penyetujuDokumen) : null;
       if (!r?.ok || !d) { setPesan({ t: j?.alasan ?? 'SLD tidak bisa dibuka.', galat: true }); return false; }
       a.muat(d);
       const lama = versi && versi !== j.sld.versiTerbaru;

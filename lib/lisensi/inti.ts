@@ -1,4 +1,7 @@
-export type Edisi = 'lite' | 'pro';
+import { type Edisi, KUNCI_PEMILIK, MODUL, modulAktif, modulBawaanEdisi, modulJalur, rapikanEdisi } from './edisi';
+import { MODUL_PAKET } from './paket';
+
+export type { Edisi } from './edisi';
 
 export interface KlaimLisensi {
   v: 1;
@@ -10,9 +13,10 @@ export interface KlaimLisensi {
   kedaluwarsa: string | null;
   pemilik?: boolean;
   demo?: boolean;
+  modul?: string[];
 }
 
-export type AlasanLisensi = 'tidak-ada' | 'format' | 'tanda-tangan' | 'domain' | 'kedaluwarsa' | 'kunci-publik';
+export type AlasanLisensi = 'tidak-ada' | 'format' | 'tanda-tangan' | 'domain' | 'kedaluwarsa' | 'kunci-publik' | 'tidak-terbaca';
 
 export interface StatusLisensi {
   sah: boolean;
@@ -24,19 +28,13 @@ export interface StatusLisensi {
   kedaluwarsa: string | null;
   sisaHari: number | null;
   alasan: AlasanLisensi | null;
-  pengembangan: boolean;
   demo: boolean;
+  modul: string[] | null;
 }
 
 export const AWALAN_KUNCI = 'WM1';
-export const MENU_PRO = ['tools-team', 'learning-center', 'incentive-pts'];
-export const MENU_PEMILIK = ['database-pts'];
+export const MENU_PEMILIK = KUNCI_PEMILIK;
 export const HARI_PERINGATAN = 14;
-
-const JALUR_PRO = [
-  '/tools-team', '/learning-center', '/incentive-pts', '/kelas',
-  '/api/tools-team', '/api/learning-center', '/api/incentive', '/api/kelas', '/api/admin/kelas-eksternal',
-];
 
 export const LABEL_ALASAN: Record<AlasanLisensi, string> = {
   'tidak-ada': 'Kunci lisensi belum dipasang',
@@ -45,15 +43,24 @@ export const LABEL_ALASAN: Record<AlasanLisensi, string> = {
   domain: 'Kunci lisensi bukan untuk alamat server ini',
   kedaluwarsa: 'Masa lisensi sudah habis',
   'kunci-publik': 'Platform belum dipasangi kunci publik lisensi',
+  'tidak-terbaca': 'Kunci lisensi tersimpan tidak bisa dibaca dari basis data',
 };
 
-export const jalurPro = (path: string) => JALUR_PRO.some(p => path === p || path.startsWith(`${p}/`));
+type InfoEdisi = Pick<StatusLisensi, 'sah' | 'edisi' | 'pemilik'> & { modul?: string[] | null };
 
-export function menuBoleh(kunci: string, s: Pick<StatusLisensi, 'sah' | 'edisi' | 'pemilik'> | null): boolean {
+const modulDiizinkan = (kunci: string, s: InfoEdisi) => s.pemilik || (!MENU_PEMILIK.includes(kunci)
+  && (!MODUL.some(m => m.kunci === kunci) || (!!s.edisi && modulAktif(s.edisi, s.modul ?? null, MODUL_PAKET).has(kunci))));
+
+export function menuBoleh(kunci: string, s: InfoEdisi | null): boolean {
   if (MENU_PEMILIK.includes(kunci)) return !!s?.sah && s.pemilik;
   if (!s) return true;
   if (!s.sah) return false;
-  return MENU_PRO.includes(kunci) ? s.edisi === 'pro' : true;
+  return modulDiizinkan(kunci, s);
+}
+
+export function jalurBoleh(path: string, s: InfoEdisi): boolean {
+  const m = modulJalur(path);
+  return !m || modulDiizinkan(m.kunci, s);
 }
 
 const b64url = (b: Uint8Array) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -68,10 +75,14 @@ export const susunKunci = (pesan: string, tanda: Uint8Array) => `${pesan}.${b64u
 const TANGGAL = /^\d{4}-\d{2}-\d{2}$/;
 const POLA_DOMAIN = /^[a-z0-9*.-]{1,253}$/;
 
+const KUNCI_MODUL = new Set(MODUL.map(m => m.kunci));
+const modulSah = (x: unknown) => x === undefined || (Array.isArray(x) && x.every(m => typeof m === 'string' && KUNCI_MODUL.has(m)));
+
 export function klaimSah(x: unknown): x is KlaimLisensi {
   const k = x as Partial<KlaimLisensi> | null;
   return !!k && k.v === 1 && typeof k.id === 'string' && k.id.length > 0 && typeof k.pelanggan === 'string' && k.pelanggan.trim().length > 0
-    && (k.edisi === 'lite' || k.edisi === 'pro') && Array.isArray(k.domain) && k.domain.every(d => typeof d === 'string' && POLA_DOMAIN.test(d))
+    && rapikanEdisi(k.edisi) !== null && modulSah(k.modul)
+    && Array.isArray(k.domain) && k.domain.every(d => typeof d === 'string' && POLA_DOMAIN.test(d))
     && typeof k.terbit === 'string' && (k.kedaluwarsa === null || (typeof k.kedaluwarsa === 'string' && TANGGAL.test(k.kedaluwarsa)))
     && (k.pemilik === undefined || typeof k.pemilik === 'boolean') && (k.demo === undefined || typeof k.demo === 'boolean');
 }
@@ -82,6 +93,7 @@ export function uraiKunci(teks: string): { klaim: KlaimLisensi; pesan: string; t
   try {
     const klaim: unknown = JSON.parse(new TextDecoder().decode(dariB64url(bagian[1])));
     if (!klaimSah(klaim)) return null;
+    klaim.edisi = rapikanEdisi(klaim.edisi) as Edisi;
     return { klaim, pesan: `${bagian[0]}.${bagian[1]}`, tanda: dariB64url(bagian[2]) };
   } catch {
     return null;
@@ -111,32 +123,52 @@ export function sisaHariLisensi(kedaluwarsa: string | null, sekarang: number): n
 export function nilaiKlaim(klaim: KlaimLisensi, host: string, sekarang: number): StatusLisensi {
   const dasar: StatusLisensi = {
     sah: false, edisi: klaim.edisi, pemilik: !!klaim.pemilik, pelanggan: klaim.pelanggan, id: klaim.id, domain: klaim.domain,
-    kedaluwarsa: klaim.kedaluwarsa, sisaHari: sisaHariLisensi(klaim.kedaluwarsa, sekarang), alasan: null, pengembangan: false, demo: !!klaim.demo,
+    kedaluwarsa: klaim.kedaluwarsa, sisaHari: sisaHariLisensi(klaim.kedaluwarsa, sekarang), alasan: null, demo: !!klaim.demo,
+    modul: klaim.modul ?? null,
   };
   if (klaim.domain.length && !klaim.domain.some(d => cocokDomain(host, d))) return { ...dasar, alasan: 'domain' };
   if (dasar.sisaHari !== null && Date.parse(`${klaim.kedaluwarsa}${AKHIR_HARI_WIB}`) < sekarang) return { ...dasar, alasan: 'kedaluwarsa' };
   return { ...dasar, sah: true };
 }
 
-export const statusKosong = (alasan: AlasanLisensi): StatusLisensi => ({
-  sah: false, edisi: null, pemilik: false, pelanggan: null, id: null, domain: [], kedaluwarsa: null, sisaHari: null, alasan, pengembangan: false, demo: false,
-});
+const STATUS_DASAR = { id: null, domain: [], kedaluwarsa: null, sisaHari: null, demo: false, modul: null };
 
-export const statusPengembangan = (): StatusLisensi => ({
-  sah: true, edisi: 'pro', pemilik: false, pelanggan: 'Mode pengembangan', id: null, domain: [], kedaluwarsa: null, sisaHari: null, alasan: null, pengembangan: true, demo: false,
+export const statusKosong = (alasan: AlasanLisensi): StatusLisensi => ({
+  ...STATUS_DASAR, sah: false, edisi: null, pemilik: false, pelanggan: null, alasan,
 });
 
 export const statusServerPemilik = (): StatusLisensi => ({
-  sah: true, edisi: 'pro', pemilik: true, pelanggan: 'Server pemilik', id: null, domain: [], kedaluwarsa: null, sisaHari: null, alasan: null, pengembangan: false, demo: false,
+  ...STATUS_DASAR, sah: true, edisi: 'enterprise', pemilik: true, pelanggan: 'Server pemilik', alasan: null,
 });
 
-export interface IsianTerbit { pelanggan: string; edisi: Edisi; domain: string[]; kedaluwarsa: string | null; pemilik?: boolean; demo?: boolean }
+export interface IsianTerbit {
+  pelanggan: string; edisi: Edisi; domain: string[]; kedaluwarsa: string | null; pemilik?: boolean; demo?: boolean; modul?: string[];
+}
+
+export type Masa = { satuan: 'tahun' | 'bulan' | 'hari'; jumlah: number } | null;
+
+const tambahBulan = (tgl: string, n: number) => {
+  const [y, m, d] = tgl.split('-').map(Number);
+  const akhir = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, akhir))).toISOString().slice(0, 10);
+};
+const tambahHari = (tgl: string, n: number) => new Date(Date.parse(`${tgl}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+
+export function hitungKedaluwarsa(hariIni: string, masa: Masa): string | null {
+  if (!masa) return null;
+  if (masa.satuan === 'hari') return tambahHari(hariIni, masa.jumlah - 1);
+  return tambahHari(tambahBulan(hariIni, masa.satuan === 'tahun' ? masa.jumlah * 12 : masa.jumlah), -1);
+}
 
 export function periksaIsianTerbit(x: unknown, hariIni: string): { ok: true; isian: IsianTerbit } | { ok: false; galat: string } {
   const a = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
   const pelanggan = typeof a.pelanggan === 'string' ? a.pelanggan.trim().slice(0, 80) : '';
   if (pelanggan.length < 2) return { ok: false, galat: 'Nama pelanggan minimal 2 huruf.' };
-  if (a.edisi !== 'lite' && a.edisi !== 'pro') return { ok: false, galat: 'Pilih edisi Lite atau Pro.' };
+  const edisi = rapikanEdisi(a.edisi);
+  if (!edisi) return { ok: false, galat: 'Pilih edisi Lite, Professional, atau Enterprise.' };
+  const modul = [...new Set((Array.isArray(a.modul) ? a.modul : []).map(String))];
+  if (!modulSah(modul)) return { ok: false, galat: 'Ada menu yang tidak dikenal.' };
+  if (Array.isArray(a.modul) && !modul.length) return { ok: false, galat: 'Pilih minimal satu menu.' };
   const domain = (Array.isArray(a.domain) ? a.domain : []).map(d => String(d).trim().toLowerCase()).filter(Boolean);
   if (domain.length > 10) return { ok: false, galat: 'Maksimal 10 domain.' };
   const salah = domain.find(d => !POLA_DOMAIN.test(d) || d.startsWith('http') || d.includes('/'));
@@ -144,5 +176,14 @@ export function periksaIsianTerbit(x: unknown, hariIni: string): { ok: true; isi
   const kedaluwarsa = typeof a.kedaluwarsa === 'string' && a.kedaluwarsa ? a.kedaluwarsa : null;
   if (kedaluwarsa && (!TANGGAL.test(kedaluwarsa) || kedaluwarsa < hariIni)) return { ok: false, galat: 'Tanggal kedaluwarsa harus hari ini atau sesudahnya.' };
   if (a.demo === true && !kedaluwarsa) return { ok: false, galat: 'Lisensi demo wajib punya tanggal berakhir.' };
-  return { ok: true, isian: { pelanggan, edisi: a.edisi, domain, kedaluwarsa, ...(a.pemilik === true ? { pemilik: true } : {}), ...(a.demo === true ? { demo: true } : {}) } };
+  const bawaan = modulBawaanEdisi(edisi);
+  const custom = modul.length > 0 && (modul.length !== bawaan.length || modul.some(m => !bawaan.includes(m)));
+  const urut = MODUL.map(m => m.kunci).filter(k => modul.includes(k));
+  return {
+    ok: true,
+    isian: {
+      pelanggan, edisi, domain, kedaluwarsa, ...(a.pemilik === true ? { pemilik: true } : {}), ...(a.demo === true ? { demo: true } : {}),
+      ...(custom ? { modul: urut } : {}),
+    },
+  };
 }

@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react';
 import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, type KandidatGabung, type SkemaInsentif } from './calc';
 import { type CurrentUser, type TabKey } from './aturan-halaman';
 import { type TingkatAkses } from '@/lib/incentive/akses';
+import { type PilihanEkspor } from './ekspor-pilihan';
 
 export interface NilaiKonteksInsentif {
   sesi: {
@@ -75,8 +76,9 @@ export interface NilaiKonteksInsentif {
     exporting: boolean;
     handleExportBatch: () => Promise<void>;
     handleExportSummary: () => Promise<void>;
-    setSummaryExportYear: import("react").Dispatch<import("react").SetStateAction<number | null>>;
-    summaryExportYear: number | null;
+    calonEkspor: IncentiveProjectRow[];
+    pilihanEkspor: PilihanEkspor;
+    setPilihanEkspor: import("react").Dispatch<import("react").SetStateAction<PilihanEkspor>>;
   };
   aksi: {
     handleSetProjectBrand: (projectId: string, brand: "MVI" | "IVP" | "BOTH") => Promise<void>;

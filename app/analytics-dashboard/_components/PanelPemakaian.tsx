@@ -5,6 +5,8 @@ import { StatCard } from '@/components/shared';
 import { DAFTAR_MENU } from '@/app/(portal)/_kerangka/daftar-menu';
 import { LABEL_KELOMPOK, URUTAN_KELOMPOK, type RingkasPemakaian } from '@/lib/pemakaian';
 import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { useNamaMenu } from '@/lib/merek/inti';
+import { gantiTeksMenu } from '@/lib/merek/nama-menu';
 
 type Data = RingkasPemakaian & { hari: number; mulaiDicatat: string | null };
 
@@ -29,6 +31,8 @@ function Bar({ nilai, maks, ket }: { nilai: number; maks: number; ket: string })
 }
 
 export function PanelPemakaian() {
+  const namaKustom = useNamaMenu();
+  const namaModul = (k: string) => gantiTeksMenu(namaKustom, NAMA_MODUL[k] ?? k);
   const [hari, setHari] = useState(30);
   const [data, setData] = useState<Data | null>(null);
   const [galat, setGalat] = useState('');
@@ -98,11 +102,11 @@ export function PanelPemakaian() {
                 <tbody>
                   {data.modul.map(m => (
                     <tr key={m.modul} className="border-b border-slate-50 last:border-0">
-                      <td className="px-5 py-2 font-semibold text-slate-800 whitespace-nowrap">{NAMA_MODUL[m.modul] ?? m.modul}</td>
+                      <td className="px-5 py-2 font-semibold text-slate-800 whitespace-nowrap">{namaModul(m.modul)}</td>
                       <td className="px-2 py-2">
                         <div className="flex items-center gap-2">
                           <span className="tabular-nums font-bold text-slate-800 w-7 text-right">{m.pengguna}</span>
-                          <Bar nilai={m.pengguna} maks={maksModul} ket={`${NAMA_MODUL[m.modul] ?? m.modul}: ${m.pengguna} pengguna, dibuka ${m.kunjungan}×`} />
+                          <Bar nilai={m.pengguna} maks={maksModul} ket={`${namaModul(m.modul)}: ${m.pengguna} pengguna, dibuka ${m.kunjungan}×`} />
                         </div>
                       </td>
                       {URUTAN_KELOMPOK.map(k => <td key={k} className="px-2 py-2 text-right tabular-nums text-slate-600">{m.perKelompok[k] || '—'}</td>)}
@@ -112,7 +116,7 @@ export function PanelPemakaian() {
                   ))}
                   {data.tidakDibuka.map(k => (
                     <tr key={k} className="border-b border-slate-50 last:border-0">
-                      <td className="px-5 py-2 font-semibold text-slate-400 whitespace-nowrap">{NAMA_MODUL[k] ?? k}</td>
+                      <td className="px-5 py-2 font-semibold text-slate-400 whitespace-nowrap">{namaModul(k)}</td>
                       <td className="px-2 py-2 text-slate-400 text-xs" colSpan={URUTAN_KELOMPOK.length + 3}>Tidak dibuka dalam rentang ini</td>
                     </tr>
                   ))}

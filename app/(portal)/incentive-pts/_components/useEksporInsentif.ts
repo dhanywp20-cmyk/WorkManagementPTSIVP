@@ -3,6 +3,8 @@
 import { managerUtama } from '@/lib/penerima-admin';
 import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, ambilSumberSupport, supportUntukProyek } from './calc';
 import { type CurrentUser } from './aturan-halaman';
+import { type PilihanEkspor, cocokBrandEkspor, proyekUntukEkspor, LABEL_BRAND_EKSPOR } from './ekspor-pilihan';
+import { bolehLihatBrand } from '@/lib/incentive/nominal';
 
 export interface EksporInsentifKonteks {
   allUsers: CurrentUser[];
@@ -13,14 +15,16 @@ export interface EksporInsentifKonteks {
   projects: IncentiveProjectRow[];
   setExporting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
   setExportingSaya: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  summaryExportYear: number | null;
+  pilihanEkspor: PilihanEkspor;
   tahunAktif: number;
   trancheById: Map<string, IncentiveTranche & { project: IncentiveProjectRow; }>;
   tranches: (IncentiveTranche & { project: IncentiveProjectRow; })[];
 }
 
 export function useEksporInsentif(k: EksporInsentifKonteks) {
-  const { allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, summaryExportYear, tahunAktif, trancheById, tranches } = k;
+  const { allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, pilihanEkspor, tahunAktif, trancheById, tranches } = k;
+  const lingkupBrand = currentUser?.incentive_brand_scope;
+  const calonEkspor = proyekUntukEkspor(projects, new Set(tranches.map(t => t.project_id)), pilihanEkspor, lingkupBrand);
   const siapkanDataExport = async () => {
     const mgr = await managerUtama();
     const managerUserId = (mgr?.id || '') as string;
@@ -37,14 +41,13 @@ export function useEksporInsentif(k: EksporInsentifKonteks) {
     setExporting(true);
     try {
       const { managerUserId, managerName, supportsMap } = await siapkanDataExport();
-      const projectsAktif = projects.filter(p => tranches.some(t => t.project_id === p.id));
       await (await import('./exportPengajuan')).exportSummaryIncentive({
-        projects: projectsAktif, allUsers: allUsers as { id?: string; full_name?: string; jabatan?: string; atasan_id?: string | null }[],
-        supportsMap, managerName, managerUserId, year: summaryExportYear,
+        projects: calonEkspor, allUsers: allUsers as { id?: string; full_name?: string; jabatan?: string; atasan_id?: string | null }[],
+        supportsMap, managerName, managerUserId, year: pilihanEkspor.tahun, brand: pilihanEkspor.brand,
       });
-      notify('success', summaryExportYear != null
-        ? `Export summary tahun ${summaryExportYear} berhasil! (${projectsAktif.length} project dengan tahapan aktif)`
-        : `Export summary semua tahun berhasil! (${projectsAktif.length} project dengan tahapan aktif)`);
+      const tanpaNominal = calonEkspor.filter(p => !(p.incentive_value || 0)).length;
+      notify('success', `Export summary ${pilihanEkspor.tahun ?? 'semua tahun'} · ${LABEL_BRAND_EKSPOR[pilihanEkspor.brand]} berhasil! (${calonEkspor.length} project`
+        + `${tanpaNominal ? `, ${tanpaNominal} belum ada nominal` : ''})`);
     } catch (err: unknown) { notify('error', 'Export gagal: ' + (err as Error).message); }
     setExporting(false);
   };
@@ -70,15 +73,16 @@ export function useEksporInsentif(k: EksporInsentifKonteks) {
     setExporting(true);
     try {
       const { managerUserId, managerName, supportsMap } = await siapkanDataExport();
-      const idsBatch = [...new Set(tranches.filter(t => t.payment_year === tahunAktif).map(t => t.project_id))];
-      const projectsBatch = projects.filter(p => idsBatch.includes(p.id));
+      const lolos = (p: IncentiveProjectRow) => bolehLihatBrand(lingkupBrand, p.brand) && cocokBrandEkspor(pilihanEkspor.brand, p.brand);
+      const projectsBatch = projects.filter(p => lolos(p) && tranches.some(t => t.payment_year === tahunAktif && t.project_id === p.id));
+      const idsBatch = projectsBatch.map(p => p.id);
       await (await import('./exportPengajuan')).exportSummaryIncentive({
         projects: projectsBatch, allUsers: allUsers as { id?: string; full_name?: string; jabatan?: string; atasan_id?: string | null }[],
-        supportsMap, managerName, managerUserId, projectIds: idsBatch, batchYearLabel: tahunAktif,
+        supportsMap, managerName, managerUserId, projectIds: idsBatch, batchYearLabel: tahunAktif, brand: pilihanEkspor.brand,
       });
-      notify('success', `Export batch tahun bayar ${tahunAktif} berhasil! (${projectsBatch.length} project)`);
+      notify('success', `Export batch tahun bayar ${tahunAktif} · ${LABEL_BRAND_EKSPOR[pilihanEkspor.brand]} berhasil! (${projectsBatch.length} project)`);
     } catch (err: unknown) { notify('error', 'Export gagal: ' + (err as Error).message); }
     setExporting(false);
   };
-  return { siapkanDataExport, handleExportSummary, handleExportInsentifSaya, handleExportBatch };
+  return { siapkanDataExport, handleExportSummary, handleExportInsentifSaya, handleExportBatch, calonEkspor };
 }

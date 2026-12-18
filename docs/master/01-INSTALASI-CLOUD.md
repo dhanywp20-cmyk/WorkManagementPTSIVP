@@ -9,24 +9,19 @@ Yang dibutuhkan: akun Supabase, akun Vercel, akun GitHub (disarankan), dan kompu
 ## 1. Basis data Supabase (baru & kosong)
 
 1. Buat project di <https://supabase.com/dashboard> → **New project**. Pilih region terdekat (mis. Singapore), simpan **Database password** di password manager.
-2. **Database → Extensions**: aktifkan `pg_cron` dan `pg_net` (dipakai jadwal otomatis & notifikasi).
-3. Ambil connection string: tombol **Connect** → **Session pooler** → salin, ganti `[YOUR-PASSWORD]`.
-4. Pasang skema, berurutan (dari folder paket):
+2. Ambil connection string: tombol **Connect** → **Session pooler** → salin, ganti `[YOUR-PASSWORD]`.
+3. **Pasang database — SATU file, sekali jalan** (dari folder paket):
 
    ```bash
-   export DB_URL="postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres"
-   psql "$DB_URL" -v ON_ERROR_STOP=1 -f skema/00-ekstensi.sql
-   psql "$DB_URL" -v ON_ERROR_STOP=1 -f skema/01-skema-public.sql
-   psql "$DB_URL" -v ON_ERROR_STOP=1 -f skema/02-storage.sql
-   psql "$DB_URL" -v ON_ERROR_STOP=1 -f skema/03-realtime.sql
+   psql "postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres" -v ON_ERROR_STOP=1 -f database/INSTAL-DATABASE-LENGKAP.sql
    ```
 
-   Windows (PowerShell): ganti `export DB_URL=...` dengan `$env:DB_URL="..."` dan `"$DB_URL"` dengan `$env:DB_URL`.
-   Tanpa `psql`: buka **SQL Editor**, tempel isi tiap berkas, **Run** — urutan sama.
+   Isinya lengkap: ekstensi, seluruh tabel, fungsi, trigger, index, RLS, bucket Storage, dan Realtime. Bila ada galat, semuanya dibatalkan otomatis — perbaiki penyebabnya, lalu jalankan ulang file yang sama.
+   Tanpa `psql`: **SQL Editor** → **New query** → buka `INSTAL-DATABASE-LENGKAP.sql` dengan Notepad, salin semua, tempel → **Run**. Bila editor menolak karena file terlalu besar, pakai `psql`.
 
-5. **Jadwal pg_cron** (`skema/04-cron.sql`): buka berkasnya, ganti setiap `<GANTI_SERVICE_ROLE_KEY>` dan `<GANTI_PROJECT_REF>` dengan nilai project baru, lalu jalankan seperti di atas. Lewati bila berkasnya kosong.
-6. **Data demo (opsional)** — untuk presentasi atau uji coba: `psql "$DB_URL" -v ON_ERROR_STOP=1 -f skema/05-data-demo.sql`. Isinya fiktif (PT Demo, 5 jadwal, 5 tiket, 2 request desain, progress project, piket, tech note) dengan 6 akun: `admin.demo`, `manager.demo`, `supervisor.demo`, `teknisi1.demo`, `teknisi2.demo`, `sales.demo` — password semua `Demo#2026`. Sebelum dipakai sungguhan, hapus dengan `skema/06-hapus-data-demo.sql` lalu buat admin asli (`npm run buat-admin`).
-7. Catat dari **Settings → API**: Project URL, `anon` key, `service_role` key, dan **JWT Secret**.
+4. **Jadwal pg_cron**: hanya bila paket berisi `database/JADWAL-CRON.sql` — ganti setiap `<GANTI_SERVICE_ROLE_KEY>` dan `<GANTI_PROJECT_REF>` dengan nilai project baru, lalu jalankan dengan cara yang sama.
+5. **Data demo (opsional)** — untuk presentasi atau uji coba, jalankan `database/DATA-DEMO.sql` dengan cara yang sama. Isinya fiktif (PT Demo, 5 jadwal, 5 tiket, 2 request desain, progress project, piket, tech note) dengan 6 akun: `admin.demo`, `manager.demo`, `supervisor.demo`, `teknisi1.demo`, `teknisi2.demo`, `sales.demo` — password semua `Demo#2026`. Sebelum dipakai sungguhan, jalankan `database/HAPUS-DATA-DEMO.sql` lalu buat admin asli (`npm run buat-admin`).
+6. Catat dari **Settings → API**: Project URL, `anon` key, `service_role` key, dan **JWT Secret**.
 
 > Platform memakai login sendiri (tabel `users`), bukan Supabase Auth. Tidak perlu mengatur Auth provider.
 
@@ -57,7 +52,6 @@ Tanpa GitHub: pasang Vercel CLI (`npm i -g vercel`), lalu jalankan `vercel` dari
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon key |
    | `SUPABASE_SERVICE_ROLE_KEY` | service_role key (rahasia) |
    | `SUPABASE_JWT_SECRET` | JWT Secret (rahasia) |
-   | `LISENSI_KUNCI` | kunci dari penyedia platform — lihat [03-LISENSI.md](03-LISENSI.md) |
    | `CRON_SECRET` | acak 32+ karakter (`openssl rand -hex 32`) |
    | `NEXT_PUBLIC_APP_URL` | alamat platform, mis. `https://wm.perusahaan.com` |
 
@@ -78,11 +72,26 @@ cp .env.example .env.local      # isi NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERV
 npm run buat-admin
 ```
 
-Masuk ke `/dashboard` dengan akun itu, lalu atur **Admin Panel**: Merek (logo & nama perusahaan), pengguna, kelompok, dan integrasi.
+Masuk ke `/dashboard` dengan akun itu, lalu atur **Admin Panel**: Merek, pengguna, kelompok, dan integrasi.
+
+Logo, foto gedung, dan nama "Perusahaan Anda" bawaan hanya contoh. Ganti di **Admin Panel → Pengaturan Merek**:
+
+- Logo, Nama Perusahaan, Nama Portal, dan Kredit Pembuat
+- **Nama Penyetuju Dokumen**: nama yang tercetak di kolom Disetujui/Diperiksa pada dokumen SLD dan LED (AV Solution Tools)
+- Bagian Halaman Login: gambar gedung, gambar di dalam huruf, teks huruf besar (bawaan `WM`), dan warna
+- Nama setiap menu: **Admin Panel → Nama Menu**
+
+Logo watermark SLD diganti dari menu SLD → Watermark logo → Ganti logo.
+
+Tim, brand, dan divisi bawaan juga contoh:
+
+- **Tim**: Team PTS A, B, dan C. Tambah tim lain di **Admin Panel → Kelompok & Notifikasi**. Team PTS A adalah tim utama penerima tiket, jadi jangan dihapus.
+- **Brand**: Brand A (Global Brand) dan Brand B (House Brand), dipilih saat membuat tiket, request, jadwal, dan di Incentive.
+- **Divisi sales**: ubah daftarnya di **Admin Panel → User Management → Divisi Sales**. Divisi A, B, dan D dianggap sales internal (A menangani Brand A, B menangani Brand B), dan divisi A sampai E punya PIC brand. Pertahankan kode itu bila fitur sales internal dan PIC brand dipakai.
 
 ## 5. Pemeriksaan akhir
 
 - [ ] `https://<alamat>/api/health` menjawab `{"ok":true}`
-- [ ] Login admin berhasil, Admin Panel → **Lisensi** menunjukkan edisi yang benar
+- [ ] Halaman Pemasangan selesai, login admin berhasil, Admin Panel → **Lisensi** menunjukkan edisi yang benar
 - [ ] Unggah satu foto (mis. di Ticket) berhasil — bucket Storage terpasang
 - [ ] Backup pertama sudah dibuat — [04-BACKUP.md](04-BACKUP.md)

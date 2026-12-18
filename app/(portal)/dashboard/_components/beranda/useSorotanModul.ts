@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { statDari } from '@/lib/checklist/inti';
 import { hasFullAccess } from '@/lib/constants';
 import { hasMenu } from '../widgets/permissions';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 import { bolehPerbandingan } from '@/lib/perbandingan/inti';
 import { ingat } from '@/lib/cache-singkat';
@@ -143,24 +144,25 @@ export function useSorotanModul(user: User): SorotanModul {
 
   useEffect(() => {
     let alive = true;
-    const boleh = (menu: string) => hasFullAccess(user) || hasMenu(user, menu);
+    const boleh = (menu: string) => modulBoleh(menu) && (hasFullAccess(user) || hasMenu(user, menu));
     const pengelola = hasFullAccess(user) || ['admin', 'superadmin'].includes((user.role ?? '').toLowerCase());
+    const kelola = (menu: string) => pengelola && modulBoleh(menu);
     const tahun = `${new Date().getFullYear()}-01-01`;
     const tim = !pengelola && (user.role ?? '').toLowerCase() === 'team';
     const catatan = () => supabase.from('tech_notes').select('id', { count: 'exact', head: true });
     const muat = () => Promise.all([
       boleh('project-progress') ? muatProyek().catch(() => []) : Promise.resolve([]),
-      pengelola ? hitungRequestSalesTertunda() : null,
-      pengelola ? hitung(supabase.from('project_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending').not('is_deleted', 'is', true)) : null,
-      pengelola ? hitung(catatan().eq('status', 'pending')) : null,
+      kelola('reminder-schedule') ? hitungRequestSalesTertunda() : null,
+      kelola('request-design-project') ? hitung(supabase.from('project_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending').not('is_deleted', 'is', true)) : null,
+      kelola('tech-note') ? hitung(catatan().eq('status', 'pending')) : null,
       boleh('tech-note') ? hitung(catatan().eq('status', 'approved').gte('created_at', tahun)) : null,
-      pengelola ? hitung(supabase.from('lc_quiz_attempts').select('id', { count: 'exact', head: true }).eq('is_submitted', true).eq('grading_status', 'pending_review')) : null,
+      kelola('learning-center') ? hitung(supabase.from('lc_quiz_attempts').select('id', { count: 'exact', head: true }).eq('is_submitted', true).eq('grading_status', 'pending_review')) : null,
       pengelola ? hitung(supabase.from('users').select('id', { count: 'exact', head: true }).eq('team_type', 'Pending Approval')) : null,
       boleh('unit-movement') ? muatUnit().catch(() => null) : Promise.resolve(null),
       boleh('form-bast') ? muatReview().catch(() => null) : Promise.resolve(null),
       boleh('ticket-troubleshooting') ? muatTiket(tim ? user.full_name : null).catch(() => null) : null,
       tim && boleh('tech-note') ? hitung(catatan().eq('author_id', user.id).eq('status', 'revision')) : null,
-      bolehPerbandingan(user) ? hitungPerbandingan() : null,
+      modulBoleh('tools-team') && bolehPerbandingan(user) ? hitungPerbandingan() : null,
       boleh('request-design-project') ? muatDesain().catch(() => null) : null,
     ]);
     (async () => {

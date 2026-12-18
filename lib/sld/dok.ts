@@ -1,3 +1,4 @@
+import { MEREK_BAWAAN } from '../merek/bawaan';
 import { FOTO_PRODUK, fotoSah } from './foto-produk';
 import { cariTemplat } from './katalog';
 import { rasioDinding } from './dinding';
@@ -19,14 +20,14 @@ export const idBaru = (awal = 's') => `${awal}${Date.now().toString(36)}${(urut+
 const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 export const tanggalSLD = (t = new Date()) => `${t.getDate()} ${bulan[t.getMonth()]} ${t.getFullYear()}`;
 
-export function blokBaru(dibuat = ''): BlokJudul {
+export function blokBaru(dibuat = '', disetujui = MEREK_BAWAAN.penyetujuDokumen): BlokJudul {
   return {
     proyek: '', lokasi: '', sistem: '', ringkas: '', lingkup: '', acuan: '', acuanSingkat: '', catatanRev: '',
-    nomor: 'SLD-01', rev: 'A', tanggal: tanggalSLD(), skala: 'NTS', dibuat, diperiksa: '', disetujui: 'DWP',
+    nomor: 'SLD-01', rev: 'A', tanggal: tanggalSLD(), skala: 'NTS', dibuat, diperiksa: '', disetujui,
   };
 }
 
-export const dokBaru = (dibuat = ''): DokSLD => ({ versi: 1, blok: blokBaru(dibuat), perangkat: [], kabel: [], teks: [], catatan: [], watermark: true, kertas: '169' });
+export const dokBaru = (dibuat = '', disetujui?: string): DokSLD => ({ versi: 1, blok: blokBaru(dibuat, disetujui), perangkat: [], kabel: [], teks: [], catatan: [], watermark: true, kertas: '169' });
 
 export const zonaBaru = (x: number, y: number, label = 'Area'): ZonaSLD => ({ id: idBaru('z'), x, y, w: 90, h: 60, label, warna: 'abu' });
 export const garisBebasBaru = (a: Titik, b: Titik): GarisBebas => ({ id: idBaru('l'), x: a.x, y: a.y, dx: Math.round((b.x - a.x) * 100) / 100, dy: Math.round((b.y - a.y) * 100) / 100, warna: 'abu' });
@@ -186,11 +187,11 @@ function bersihkanIsi(d: Record<string, unknown>, area: Area): Isi {
   return { perangkat, kabel, teks: teksBebas, catatan, ...(Object.keys(boq).length ? { boq } : {}), ...(zona.length ? { zona } : {}), ...(garisBebas.length ? { garisBebas } : {}) };
 }
 
-export function bersihkanDok(v: unknown): DokSLD | null {
+export function bersihkanDok(v: unknown, disetujui = MEREK_BAWAAN.penyetujuDokumen): DokSLD | null {
   if (!v || typeof v !== 'object') return null;
   const d = v as Record<string, unknown>;
   const b = (d.blok ?? {}) as Record<string, unknown>;
-  const awal = blokBaru();
+  const awal = blokBaru('', disetujui);
   const blok = Object.fromEntries(Object.keys(awal).map(k => [k, typeof b[k] === 'string' ? (b[k] as string).slice(0, 600) : awal[k as keyof BlokJudul]])) as unknown as BlokJudul;
   if (!blok.disetujui.trim()) blok.disetujui = awal.disetujui;
   const kertas: Kertas = d.kertas === '169' ? '169' : 'a3', area = areaDok({ kertas });

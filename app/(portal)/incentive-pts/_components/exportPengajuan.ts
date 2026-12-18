@@ -6,6 +6,7 @@ import { siapkanDataSummary, type Peran, type Proyek } from './exportPengajuan-d
 import { KOL, KOL_ORANG_AWAL, KOL_REKAP, NAVY_HDR, RUPIAH_FMT, SUB_HDR, TOTAL_FILL, aturLebarKolom, dataFont, fillWarna, hitungBarisTerbungkus, putih, selGabung, sumCell, thinBorder, tulisKepalaPerOrang } from './exportPengajuan-gaya';
 import { tulisTabelPengajuanTahunan } from './tulisTabelPengajuanTahunan';
 import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { type BrandEkspor, akhiranBrandBerkas, judulBrandEkspor } from './ekspor-pilihan';
 
 export interface DataSummary {
   projects: IncentiveProjectRow[];
@@ -16,6 +17,7 @@ export interface DataSummary {
   year?: number | null;
   projectIds?: string[] | null;
   batchYearLabel?: number | null;
+  brand?: BrandEkspor;
 }
 
 export async function bangunWorkbookSummary(data: DataSummary, sk: SkemaInsentif) {
@@ -62,7 +64,7 @@ export async function bangunWorkbookSummary(data: DataSummary, sk: SkemaInsentif
   const cTitle = ws.getCell(row, KOL.no);
   const judulProyek = batchYearLabel != null ? `Project Batch Tahun Bayar ${batchYearLabel}`
     : tahunFilter != null ? `Project BAST ${tahunFilter}` : 'Semua Project';
-  cTitle.value = `Summary Incentive PTS IVP — ${judulProyek}${sufiksTahun}`;
+  cTitle.value = `Summary Incentive PTS IVP — ${judulProyek}${judulBrandEkspor(data.brand)}${sufiksTahun}`;
   cTitle.font = { bold: true, size: 14, name: 'Arial' };
   cTitle.alignment = { horizontal: 'center', vertical: 'middle' };
   ws.mergeCells(row, KOL.no, row, KOL_TERAKHIR);
@@ -342,7 +344,7 @@ export async function exportSummaryIncentive(data: DataSummary) {
   const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const labelTahun = data.batchYearLabel != null ? `Batch${data.batchYearLabel}`
     : data.year != null ? String(data.year) : 'SemuaTahun';
-  saveAs(blob, `Summary_Incentive_PTS_IVP_${labelTahun}_${tanggalLokal()}.xlsx`);
+  saveAs(blob, `Summary_Incentive_PTS_IVP_${labelTahun}${akhiranBrandBerkas(data.brand)}_${tanggalLokal()}.xlsx`);
 }
 
 export function getColLetter(colNum: number): string {

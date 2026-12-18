@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { jalurPro } from './lib/lisensi/inti';
+import { jalurBoleh } from './lib/lisensi/inti';
 import { statusLisensi } from './lib/lisensi/server';
 
 const BERKAS_STATIS = /\.(png|jpe?g|gif|svg|webp|avif|ico|bmp|wav|mp3|ogg|m4a|mp4|webm|woff2?|ttf|otf|eot|txt|map|webmanifest)$/i;
@@ -23,6 +23,8 @@ const PUBLIC_EXACT = [
   '/sw.js',
   '/api/health',
   '/api/lisensi/status',
+  '/api/setup',
+  '/setup',
   '/api/galat',
   '/api/auth/login',
   '/api/auth/login-2fa',
@@ -35,7 +37,7 @@ const PUBLIC_EXACT = [
   '/api/auth/register',
 ];
 
-const BEBAS_LISENSI = ['/api/lisensi/status', '/api/auth/session', '/api/auth/logout'];
+const BEBAS_LISENSI = ['/api/lisensi/status', '/api/lisensi', '/api/setup', '/setup', '/api/auth/session', '/api/auth/logout'];
 
 const CRON_PREFIX = '/api/cron/';
 const MONITOR_PATH = '/api/monitor';
@@ -48,13 +50,13 @@ function tolakLisensi(request: NextRequest, pathname: string, pesan: string) {
   return NextResponse.redirect(ke);
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const lisensi = statusLisensi(request.nextUrl.host);
+  const lisensi = await statusLisensi(request.nextUrl.host);
   const bebas = pathname === '/dashboard' || pathname === '/' || BEBAS_LISENSI.includes(pathname) || pathname.startsWith('/_next/')
     || (!pathname.startsWith('/api/') && BERKAS_STATIS.test(pathname)) || pathname === '/api/health' || pathname.startsWith('/api/auth/');
   if (!bebas && !lisensi.sah) return tolakLisensi(request, pathname, 'Lisensi platform tidak aktif.');
-  if (lisensi.sah && lisensi.edisi !== 'pro' && jalurPro(pathname)) return tolakLisensi(request, pathname, 'Menu ini hanya tersedia di edisi Pro.');
+  if (lisensi.sah && !jalurBoleh(pathname, lisensi)) return tolakLisensi(request, pathname, 'Menu ini tidak termasuk edisi lisensi Anda.');
 
   if (PUBLIC_EXACT.includes(pathname)) return NextResponse.next();
   if (PUBLIC_PREFIXES.some(p => pathname.startsWith(p))) return NextResponse.next();

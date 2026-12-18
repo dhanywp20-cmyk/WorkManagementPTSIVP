@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { berkasMasuk, buangKunciPemilik, buangMenuPemilik, bersihkanSql, cariRahasia, nyalakanLisensi, rapikanPaket } from './inti.mjs';
+import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_GAMBAR, GANTI_TEKS, TAMBAH_BERKAS, berkasTeks, cariMerekPemilik, netralkan, netralkanTeks } from './netral.mjs';
+import { berkasMasuk, buangKunciPemilik, buangMenuPemilik, bersihkanSql, cariRahasia, batasiMenuPaket, gabungSkema, jagaSemuaJalur, nyalakanLisensi, rapikanPaket } from './inti.mjs';
 
 const arg = (nama, awal = null) => { const i = process.argv.indexOf(`--${nama}`); return i > 0 ? process.argv[i + 1] : awal; };
 const ada = nama => process.argv.includes(`--${nama}`);
@@ -21,20 +22,49 @@ const tahap = path.join(keluar, nama);
 fs.rmSync(tahap, { recursive: true, force: true });
 fs.mkdirSync(tahap, { recursive: true });
 
-const daftar = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', cwd: akar }).split('\0').filter(Boolean).filter(berkasMasuk);
+const daftar = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', cwd: akar }).split('\0').filter(Boolean).filter(berkasMasuk)
+  .filter(f => !BUANG_BERKAS.includes(f) && !f.startsWith(FOLDER_CONTOH));
 const UBAH = {
   'app/(portal)/_kerangka/daftar-menu.tsx': buangMenuPemilik,
   'package.json': rapikanPaket,
   'lib/lisensi/mode.ts': nyalakanLisensi,
+  'proxy.ts': jagaSemuaJalur,
+  ...(arg('menu') ? { 'lib/lisensi/paket.ts': t => batasiMenuPaket(t, arg('menu'), fs.readFileSync(path.join(akar, 'lib/lisensi/edisi.ts'), 'utf8')) } : {}),
 };
+const diubah = [];
+const terolah = new Set();
 for (const f of daftar) {
   const asal = path.join(akar, f), tujuan = path.join(tahap, f);
   if (!fs.existsSync(asal)) continue;
   fs.mkdirSync(path.dirname(tujuan), { recursive: true });
-  if (UBAH[f]) fs.writeFileSync(tujuan, UBAH[f](fs.readFileSync(asal, 'utf8')));
-  else if (/\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && fs.readFileSync(asal, 'utf8').includes('database-pts')) fs.writeFileSync(tujuan, buangKunciPemilik(fs.readFileSync(asal, 'utf8')));
-  else fs.copyFileSync(asal, tujuan);
+  if (GANTI_GAMBAR[f]) {
+    fs.copyFileSync(path.join(akar, FOLDER_CONTOH, GANTI_GAMBAR[f]), tujuan);
+    terolah.add(f);
+    continue;
+  }
+  if (!UBAH[f] && !GANTI_TEKS[f] && !berkasTeks(f)) { fs.copyFileSync(asal, tujuan); continue; }
+  const mentah = fs.readFileSync(asal, 'utf8');
+  const proses = [UBAH[f], t => netralkan(f, t)].filter(Boolean);
+  if (!UBAH[f] && /\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && mentah.includes('database-pts')) proses.unshift(buangKunciPemilik);
+  const hasil = proses.reduce((t, ubah) => ubah(t), mentah);
+  if (hasil === mentah.replace(/\r\n/g, '\n')) fs.copyFileSync(asal, tujuan);
+  else {
+    fs.writeFileSync(tujuan, hasil);
+    if (/\.(ts|tsx)$/.test(f)) diubah.push(f);
+  }
+  if (GANTI_TEKS[f]) terolah.add(f);
 }
+for (const [f, asal] of Object.entries(TAMBAH_BERKAS)) fs.copyFileSync(path.join(akar, FOLDER_CONTOH, asal), path.join(tahap, f));
+const hilang = [...Object.keys(GANTI_GAMBAR), ...Object.keys(GANTI_TEKS)].filter(f => !terolah.has(f));
+if (hilang.length) throw new Error(`Berkas merek pemilik tidak ditemukan, perbarui scripts/master/netral.mjs:\n${hilang.join('\n')}`);
+
+const ts = (await import('typescript')).default;
+const rusak = diubah.flatMap(f => {
+  const isi = fs.readFileSync(path.join(tahap, f), 'utf8');
+  const hasil = ts.transpileModule(isi, { fileName: f, reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.Preserve } });
+  return (hasil.diagnostics ?? []).map(d => `${f}: ${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`);
+});
+if (rusak.length) throw new Error(`Berkas rusak setelah diubah pembuat paket:\n${rusak.join('\n')}`);
 
 const panduan = path.join(akar, 'docs', 'master');
 fs.mkdirSync(path.join(tahap, 'PANDUAN'), { recursive: true });
@@ -44,20 +74,23 @@ for (const f of fs.readdirSync(panduan)) {
 }
 
 if (skema) {
-  const tujuanSkema = path.join(tahap, 'skema');
-  fs.mkdirSync(tujuanSkema, { recursive: true });
-  for (const f of fs.readdirSync(skema).filter(x => x.endsWith('.sql')).sort()) {
-    fs.writeFileSync(path.join(tujuanSkema, f), bersihkanSql(fs.readFileSync(path.join(skema, f), 'utf8')));
-  }
+  const db = path.join(tahap, 'database');
+  const pulih = path.join(db, 'untuk-pemulihan-backup');
+  fs.mkdirSync(pulih, { recursive: true });
+  const berkas = Object.fromEntries(fs.readdirSync(skema).filter(x => x.endsWith('.sql')).map(f => [f, fs.readFileSync(path.join(skema, f), 'utf8')]));
+  const { lengkap, cron } = gabungSkema(berkas);
+  fs.writeFileSync(path.join(db, 'INSTAL-DATABASE-LENGKAP.sql'), netralkanTeks(lengkap));
+  if (cron) fs.writeFileSync(path.join(db, 'JADWAL-CRON.sql'), netralkanTeks(cron));
+  for (const f of Object.keys(berkas).filter(n => /^0[023]-/.test(n))) fs.writeFileSync(path.join(pulih, f), netralkanTeks(bersihkanSql(berkas[f])));
   const demo = path.join(akar, 'scripts/master/demo');
-  for (const f of fs.readdirSync(demo).filter(x => x.endsWith('.sql'))) fs.copyFileSync(path.join(demo, f), path.join(tujuanSkema, f));
+  for (const f of fs.readdirSync(demo).filter(x => x.endsWith('.sql'))) fs.writeFileSync(path.join(db, f), netralkanTeks(fs.readFileSync(path.join(demo, f), 'utf8')));
 }
 
 fs.writeFileSync(path.join(tahap, 'VERSI.txt'), [
   `Work Management Platform - file master ${versi}`,
   `Komit sumber: ${komit}`,
   `Dibuat: ${new Date().toISOString()}`,
-  `Skema database: ${skema ? 'ada di folder skema/' : 'TIDAK disertakan (paket uji)'}`,
+  `Database: ${skema ? 'database/INSTAL-DATABASE-LENGKAP.sql' : 'TIDAK disertakan (paket uji)'}`,
   '',
 ].join('\n'));
 
@@ -66,14 +99,16 @@ const telusur = d => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
     if (e.isDirectory()) { telusur(p); continue; }
-    if (!/\.(ts|tsx|js|mjs|cjs|json|md|sql|txt|example|yml|yaml)$/.test(e.name) && !e.name.startsWith('.env')) continue;
-    const r = cariRahasia(fs.readFileSync(p, 'utf8'));
+    if (/IVP_Background/i.test(e.name)) temuan.push(`${path.relative(tahap, p)}: gambar latar pemilik`);
+    if (!/\.(ts|tsx|js|mjs|cjs|json|md|sql|txt|example|yml|yaml|html|css|svg)$/.test(e.name) && !e.name.startsWith('.env')) continue;
+    const isi = fs.readFileSync(p, 'utf8');
+    const r = [...cariRahasia(isi), ...cariMerekPemilik(isi)];
     if (r.length) temuan.push(`${path.relative(tahap, p)}: ${r.join(', ')}`);
   }
 };
 telusur(tahap);
 if (temuan.length) {
-  console.error(`Paket dibatalkan, ada data rahasia:\n${temuan.join('\n')}`);
+  console.error(`Paket dibatalkan, ada data rahasia atau merek pemilik:\n${temuan.join('\n')}`);
   process.exit(1);
 }
 

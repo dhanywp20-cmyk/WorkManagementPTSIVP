@@ -1,7 +1,7 @@
 'use client';
 
 import { IkonTeks } from '@/components/shared/Ikon';
-import { User, ALL_MENU_KEYS, DEFAULT_MENU_KEYS } from '../shared';
+import { User, ALL_MENU_KEYS, DEFAULT_MENU_KEYS, menuAkunTersedia } from '../shared';
 import { TombolSetujui, TombolTolak, Username } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
 import React from 'react';
@@ -50,7 +50,7 @@ export function TabAkunTertunda({ activeTab, approveMenus, approvingUser, handle
               <div>
                 <label className="block text-xs font-bold mb-2 text-slate-700 tracking-widest uppercase">Menu yang Diberikan</label>
                 <div className="grid grid-cols-2 gap-1.5">
-                  {ALL_MENU_KEYS.map(key => {
+                  {menuAkunTersedia().map(key => {
                     const m = menuLabels[key]; const checked = approveMenus.includes(key);
                     return (
                       <button key={key} type="button" onClick={() => setApproveMenus(prev => checked ? prev.filter(k => k !== key) : [...prev, key])}

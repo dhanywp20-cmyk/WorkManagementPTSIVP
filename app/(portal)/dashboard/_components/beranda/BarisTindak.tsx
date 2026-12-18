@@ -2,6 +2,7 @@
 
 import React from 'react';
 import type { BarisAntrean } from './useSorotanModul';
+import { modulBoleh } from '@/lib/lisensi/klien';
 
 const URUTAN = ['terlambat', 'tiket', 'jadwal', 'jatuh-tempo', 'desain', 'note', 'revisi-note', 'banding', 'koreksi', 'akun', 'lapor'];
 
@@ -12,7 +13,7 @@ export function susunTindak(antrean: BarisAntrean[], tambahan: { terlambat: numb
     { kunci: 'lapor', label: 'Anggota tanpa Daily Report', jumlah: tambahan.belumLapor, menu: 'daily-report' },
   ];
   const posisi = (k: string) => (URUTAN.indexOf(k) + 1 || URUTAN.length + 1);
-  return [...antrean, ...ekstra.filter(e => e.jumlah > 0)].sort((a, b) => posisi(a.kunci) - posisi(b.kunci));
+  return [...antrean, ...ekstra.filter(e => e.jumlah > 0)].filter(e => !e.menu || modulBoleh(e.menu)).sort((a, b) => posisi(a.kunci) - posisi(b.kunci));
 }
 
 export function BarisTindak({ item, openMenu }: { item: BarisAntrean[] | null; openMenu: (key: string) => void }) {

@@ -8,6 +8,7 @@ import { User } from './shared';
 import { hitungLingkupProject, type LingkupProject } from '@/lib/project-scope';
 import { ambilBawahan } from '@/lib/atasan';
 import { hasFullAccess } from '@/lib/constants';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import { ALL_TYPES, type ResultType, type SearchResult } from './cari-global-tipe';
 import { cariPengguna } from './cari/cariPengguna';
 import { BUKA_CARI } from './sinyal-hp';
@@ -60,6 +61,7 @@ export function useGlobalSearch(k: GlobalSearchKonteks) {
   };
 
   const bolehModul = (kunci: string): boolean => {
+    if (!modulBoleh(kunci)) return false;
     if (hasFullAccess(currentUser)) return true;
     const izin = (currentUser as { allowed_menus?: string[] }).allowed_menus;
     if (!izin) return true;

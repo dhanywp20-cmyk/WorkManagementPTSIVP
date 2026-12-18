@@ -1,8 +1,10 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { Ikon } from './Ikon';
 import { NETRAL } from '@/lib/desain';
+import { useNamaMenu } from '@/lib/merek/inti';
+import { gantiTeksMenu, kunciDariJudul } from '@/lib/merek/nama-menu';
 
 interface PageHeaderProps {
   icon: string;
@@ -13,7 +15,14 @@ interface PageHeaderProps {
   children?: ReactNode;
 }
 
-export function PageHeader({ icon, title, subtitle, children }: PageHeaderProps) {
+export function PageHeader({ icon, title: judulBawaan, subtitle: subBawaan, children }: PageHeaderProps) {
+  const namaKustom = useNamaMenu();
+  const kunci = kunciDariJudul(judulBawaan);
+  const title = gantiTeksMenu(namaKustom, judulBawaan);
+  const subtitle = (kunci && namaKustom[kunci]?.deskripsi) || subBawaan;
+  useEffect(() => {
+    if (title !== judulBawaan && document.title.includes(judulBawaan)) document.title = gantiTeksMenu(namaKustom, document.title);
+  }, [title, judulBawaan, namaKustom]);
 
   return (
     <header
@@ -35,12 +44,12 @@ export function PageHeader({ icon, title, subtitle, children }: PageHeaderProps)
           <div>
             <h1
               className="text-[15px] sm:text-base sm:leading-6 font-bold tracking-tight leading-tight sm:truncate"
-              style={{ color: NETRAL.tinta }}
+              style={{ color: NETRAL.tinta }} suppressHydrationWarning
             >
               {title}
             </h1>
             {subtitle && (
-              <p className="text-[11.5px] sm:text-[11px] leading-snug font-medium mt-0.5 sm:mt-0" style={{ color: NETRAL.tinta2 }}>{subtitle}</p>
+              <p className="text-[11.5px] sm:text-[11px] leading-snug font-medium mt-0.5 sm:mt-0" style={{ color: NETRAL.tinta2 }} suppressHydrationWarning>{subtitle}</p>
             )}
           </div>
         </div>

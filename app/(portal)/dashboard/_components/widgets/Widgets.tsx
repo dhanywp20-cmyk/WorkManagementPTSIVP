@@ -24,6 +24,7 @@ export type { WidgetProps, WidgetSize, WidgetDef };
 export { WidgetCard, EmptyState, Loading };
 import PanelAgenda from '../workcenter/PanelAgenda';
 import { Ikon } from '@/components/shared/Ikon';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import { TeamMonitoringWidget } from './WidgetMonitoringTim';
 
 const AnalyticsNativeWidget: React.FC<WidgetProps> = ({ user }) => (
@@ -241,7 +242,7 @@ export const WIDGETS: WidgetDef[] = [
   { id: 'jadwal-minggu',  permission: (u) => !canAccessAnalytics(u) && hasMenu(u, 'reminder-schedule'), priority: 0.6, size: 'full', Component: JadwalMingguWidget },
   { id: 'team-monitoring', permission: canSeeTeamMonitoring, priority: 1, size: 'full', Component: TeamMonitoringWidget },
   { id: 'analytics',       permission: canAccessAnalytics,   priority: 2, size: 'full', Component: AnalyticsNativeWidget },
-  { id: 'showroom',        permission: (u) => !canAccessAnalytics(u),               priority: 6, size: 'md', Component: ShowroomWidget },
+  { id: 'showroom',        permission: (u) => modulBoleh('picket-showroom') && !canAccessAnalytics(u), priority: 6, size: 'md', Component: ShowroomWidget },
   { id: 'learning',        permission: (u) => hasMenu(u, 'learning-center')        && !canAccessAnalytics(u), priority: 7, size: 'sm', Component: LearningWidget },
   { id: 'riwayat-quiz',    permission: (u) => isSalesGuest({ role: u.role }) && hasMenu(u, 'learning-center') && !canAccessAnalytics(u), priority: 7.1, size: 'sm', Component: RiwayatQuizWidget },
 ];

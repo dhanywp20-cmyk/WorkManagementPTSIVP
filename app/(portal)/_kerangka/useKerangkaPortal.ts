@@ -9,12 +9,13 @@ import { isPimpinan } from '@/lib/pimpinan';
 import type { User, MenuItem } from '../dashboard/_components/shared';
 import { tujuanLanjutAman } from '@/lib/tujuan-lanjut';
 import { DAFTAR_MENU, LEARNING_KEYS, PROJECT_KEYS, INTERNAL_DAILY_KEYS } from './daftar-menu';
-import { useMerek } from '@/lib/merek/inti';
+import { useMerek, useNamaMenu } from '@/lib/merek/inti';
+import { terapkanNamaMenu } from '@/lib/merek/nama-menu';
 import { kembaliTerang } from '@/components/shared/Tema';
 import { catatPemakaian } from '@/lib/pemakaian';
 import { pasangMiring3D } from '@/lib/miring3d';
 import { useLisensi } from '@/components/shared/Lisensi';
-import { menuBoleh } from '@/lib/lisensi/inti';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 
 export function useKerangkaPortal() {
@@ -95,11 +96,13 @@ export function useKerangkaPortal() {
   const semuaMenu = !!currentUser && (!allowedMenus || hasFullAccess(currentUser));
   const kunciMenu = !currentUser ? '' : semuaMenu ? '*' : (allowedMenus ?? []).join(',');
   const lisensi = useLisensi();
+  const namaMenuKustom = useNamaMenu();
+  const daftarMenu = useMemo(() => terapkanNamaMenu(DAFTAR_MENU, namaMenuKustom), [namaMenuKustom]);
   const visibleMenuItems: MenuItem[] = useMemo(() => {
     if (!kunciMenu) return [];
     const izin = kunciMenu.split(',');
-    return (kunciMenu === '*' ? DAFTAR_MENU : DAFTAR_MENU.filter(m => izin.includes(m.key))).filter(m => menuBoleh(m.key, lisensi));
-  }, [kunciMenu, lisensi]);
+    return (kunciMenu === '*' ? daftarMenu : daftarMenu.filter(m => izin.includes(m.key))).filter(m => modulBoleh(m.key));
+  }, [kunciMenu, lisensi, daftarMenu]);
 
   const sesiBerakhir = useCallback(() => {
     kembaliTerang(); autoNavigatedRef.current = false;
@@ -195,7 +198,7 @@ export function useKerangkaPortal() {
   useEffect(() => { setLayarPenuh(false); }, [pathname]);
 
   const namaTujuan = jalurPindah === '/dashboard' ? 'Beranda'
-    : DAFTAR_MENU.find(m => m.items.some(it => {
+    : daftarMenu.find(m => m.items.some(it => {
       const u = it.url.split('?')[0];
       return !!jalurPindah && (jalurPindah === u || jalurPindah.startsWith(u + '/'));
     }))?.title;

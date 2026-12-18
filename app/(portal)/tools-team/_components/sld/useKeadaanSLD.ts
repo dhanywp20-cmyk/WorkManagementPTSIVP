@@ -1,6 +1,7 @@
 'use client';
 import { type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getSession } from '@/lib/auth/sesi';
+import { merek as merekKini } from '@/lib/merek/inti';
 import { contohVoiceKamar } from '@/lib/sld/contoh';
 import {
   bersihkanDok, dokBaru, garisBebasBaru, hapusFotoLokal, hurufSah, idBaru, kabelBaru, kabelYatim, pasangFoto, zonaBaru, perangkatBaru, petaFoto, tanpaFoto, teksBaru, ubahKertas, ujungBaru,
@@ -42,13 +43,13 @@ const namaPengguna = () => {
 function muatDraf(): DokSLD | null {
   try {
     const mentah = JSON.parse(localStorage.getItem(KUNCI) ?? 'null') as Record<string, unknown> | null;
-    const d = bersihkanDok(mentah);
+    const d = bersihkanDok(mentah, merekKini().penyetujuDokumen);
     return d && mentah && !('kertas' in mentah) ? ubahKertas(d, '169') : d;
   } catch { return null; }
 }
 
 export function useKeadaanSLD() {
-  const [proyek, setProyek] = useState<DokSLD>(() => dokBaru());
+  const [proyek, setProyek] = useState<DokSLD>(() => dokBaru('', merekKini().penyetujuDokumen));
   const [ruangAktif, setRuangAktifState] = useState(0);
   const ruangRef = useRef(0);
   const aktif = Math.min(ruangAktif, jumlahRuang(proyek) - 1);
@@ -67,7 +68,7 @@ export function useKeadaanSLD() {
 
   useEffect(() => {
     let batal = false;
-    const d = muatDraf() ?? dokBaru(namaPengguna());
+    const d = muatDraf() ?? dokBaru(namaPengguna(), merekKini().penyetujuDokumen);
     void Promise.all([muatFotoDraf().catch(() => ({})), muatGaleri().catch(() => []), muatLogo().catch(() => null)]).then(([peta, g, l]) => {
       if (batal) return;
       void hapusIngatanLama().catch(() => {});
@@ -355,7 +356,7 @@ export function useKeadaanSLD() {
   const hapusSemuaFotoLokal = useCallback(() => setProyek(p => hapusFotoLokal(p)), []);
   const segarkanFotoTim = useCallback((daftar: ItemTim[]) => setProyek(p => segarkanFotoTimDok(p, daftar) ?? p), []);
   const muat = useCallback((d: DokSLD) => { ruangRef.current = 0; setRuangAktifState(0); setProyek(d); riwayat.mulaiBaru(d); setPilih(null); }, [riwayat]);
-  const baru = useCallback(() => muat(dokBaru(namaPengguna())), [muat]);
+  const baru = useCallback(() => muat(dokBaru(namaPengguna(), merekKini().penyetujuDokumen)), [muat]);
   const contoh = useCallback(() => muat(ubahKertas(contohVoiceKamar(namaPengguna()), '169')), [muat]);
 
   return {
