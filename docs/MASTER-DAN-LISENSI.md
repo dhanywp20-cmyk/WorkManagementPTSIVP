@@ -31,7 +31,7 @@ Pertama kali Windows bisa menampilkan "Windows protected your PC" karena file be
 
 1. **Pasang (sekali)**: buat nama pengguna + password (min. 10 karakter, huruf dan angka), lalu pilih `kunci-privat-lisensi.txt`. Kunci dicek harus pasangan kunci platform, lalu disimpan **terenkripsi dengan password** di folder `data-license-manager` di samping .exe. Tanpa password, isinya tidak bisa dibuka walau foldernya disalin orang.
 2. **Masuk**: setiap membuka aplikasi wajib login. 5 kali salah password → terkunci 30 detik, berlipat sampai 15 menit. Sesi terkunci sendiri setelah 20 menit tidak dipakai atau saat tab ditutup.
-3. **Terbitkan**: jenis **Penuh / Demo**, edisi **Lite / Professional / Enterprise**, **Menu yang tampil** (terisi otomatis sesuai edisi; ubah centangnya untuk lisensi custom), nama pelanggan, domain, masa berlaku **1 / 2 / 3 tahun / Custom bulan / Custom hari / Seumur hidup** (seumur hidup tidak tersedia untuk Demo) → **Terbitkan kunci**. Setiap kunci diverifikasi ulang sebelum disimpan.
+3. **Terbitkan**: jenis **Penuh / Demo**, edisi **Lite / Professional / Enterprise**, **Menu yang tampil** (terisi otomatis sesuai edisi; ubah centangnya untuk lisensi custom), **Alat AV Solution Tools yang dibuka** (muncul bila menu AV Solution Tools dicentang, lihat di bawah), nama pelanggan, domain, masa berlaku **1 / 2 / 3 tahun / Custom bulan / Custom hari / Seumur hidup** (seumur hidup tidak tersedia untuk Demo) → **Terbitkan kunci**. Setiap kunci diverifikasi ulang sebelum disimpan.
 4. **Salin pesan untuk pelanggan**: kunci + cara memasang, siap dikirim lewat WA/email.
 5. **Riwayat**: tersimpan terenkripsi di folder data. **Ekspor Excel (CSV)** untuk laporan, **Backup riwayat** (JSON), **Pulihkan backup** (backup dari versi HTML lama juga bisa; kunci palsu otomatis ditolak), **Perpanjang** mengisi ulang form dari lisensi lama.
 6. **Periksa kunci**: tempel kunci dari pelanggan untuk melihat isi dan keasliannya.
@@ -49,10 +49,12 @@ Kode sumbernya di `scripts/lisensi/manager/` dan tidak ikut file master pelangga
 
 Masa berlaku dihitung termasuk hari terbit: Demo 30 hari yang terbit 8 Nov berlaku sampai 7 Des pukul 23.59 WIB; 1 tahun dari 8 Nov 2026 berlaku sampai 7 Nov 2027. Kunci lama berisi edisi `pro` otomatis dibaca sebagai Enterprise.
 
+**Alat AV Solution Tools per lisensi.** Setiap alat dicentang sendiri: Desain 3D Ruang, Immersive & Blending, LED Configurator, Kalkulator AV, Single Line Diagram, Product Comparison, Checklist Barang, Pustaka. Tiga alat bertanda **Kuncian** (Immersive & Blending, LED Configurator, Product Comparison) tidak tercentang kecuali Anda mencentangnya; lisensi lama tanpa daftar alat membuka alat umum saja. Immersive & Blending mencakup template Desain 3D Immersive room, Mapping lengkung / cembung / objek, Simulator 225°, susun blending & area blending di kanvas, serta panel Blending di Kalkulator AV → Proyektor. Alat yang tidak dibuka hilang dari menu, tautan Request Design / Project Progress / kirim ke Checklist ikut disembunyikan, dan API LED (`/api/tools-team/referensi-led`) serta Product Comparison (`/api/tools-team/perbandingan`) ditolak proxy. Penguncian ini lewat lisensi: kodenya tetap ada di ZIP (satu ZIP untuk semua pelanggan).
+
 **Lewat terminal** (alternatif):
 
 ```bash
-npx tsx scripts/lisensi/terbitkan.ts --privat "<berkas kunci privat>" --pelanggan "PT Contoh" --edisi professional --domain wm.contoh.com --tahun 1 [--bulan 6 | --hari 30] [--modul ticket-troubleshooting,tools-team] [--demo]
+npx tsx scripts/lisensi/terbitkan.ts --privat "<berkas kunci privat>" --pelanggan "PT Contoh" --edisi professional --domain wm.contoh.com --tahun 1 [--bulan 6 | --hari 30] [--modul ticket-troubleshooting,tools-team] [--fitur-av 3d,av,sld,cekbarang,pustaka,immersive,led,banding] [--demo]
 ```
 
 Lisensi bersifat **offline**: tidak bisa dicabut sebelum tanggal berakhir. Untuk pelanggan berlangganan, beri tanggal berakhir dan terbitkan kunci baru saat perpanjangan.
@@ -114,6 +116,7 @@ Server pemilik tidak berubah: logo, foto gedung, "IndoVisual Professional Tools"
 | Divisi sales bawaan IVP, MVI, MLDS, UMP, OSS, IOC…, SGP…, VISIONMEDIA… | Divisi contoh A, B, C, D, E, Enterprise, Retail, Proyek, Cabang… |
 | Judul ekspor & pesan WA "— PTS IVP", "Work Management PTS IVP", tanda tangan "Manager PTS IVP" | Tanpa PTS IVP |
 | "Microvision" di contoh isian & daftar merek bawaan, nama karyawan di keterangan Atasan | Brand B / dihapus / nama contoh |
+| Katalog proyektor pabrikan Panasonic, Epson, Vivitek & data badan proyektor (`lib/data/*.json`, ±2 MB) | Katalog kosong (`scripts/master/merek-contoh/*-kosong.json`); saklar `KATALOG_PABRIKAN` di `lib/av/katalog-pabrikan.ts` dimatikan sehingga tombol pilih katalog pabrikan hilang. Pelanggan mengisi proyektor di Pustaka (form atau impor Excel) |
 
 Nama penyetuju dokumen SLD & LED kini diatur di **Pengaturan Merek → Nama Penyetuju Dokumen**. Di server pemilik bawaannya tetap "DWP".
 

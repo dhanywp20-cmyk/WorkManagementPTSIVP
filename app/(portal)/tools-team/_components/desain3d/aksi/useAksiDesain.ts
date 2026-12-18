@@ -1,6 +1,8 @@
 'use client';
 import { type Benda, bendaBaru, rapikanMuat, BISA_PASANG, type Bukaan, BUKAAN_AWAL, CELAH_PASANG, daftarRuang, idBaru, type ItemKatalog, KATEGORI_RUANG, type KategoriRuang, type Kotak, layarTerdekat, MAKS_RUANG, panjangDinding, pasangDari, proyektorKeLayar, pusatkanIsi, type Ruang, ruangDari, type RuangSambung, salinIsi, salinKeRuang, sambungan, sambunganKe, sesuaikanUkuranRuang, setRuangKelas, type SisiDinding, sisiLuar, type SumbuPusat, tempatTeksBebas, templateRuang, tinggiAlasDi } from '../inti';
 import type { KeadaanDesain } from '../useKeadaanDesain';
+import { KATEGORI_IMMERSIVE } from '../inti';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 import { ambilKunci, R2_AWAL, RUANG_AWAL } from '../useKeadaanDesain';
 import type { Sisi } from '../mesin/tipe';
 import { daftarkanTekstur } from '../simpan/teksturRuang';
@@ -11,6 +13,7 @@ export interface IsiTemplateKategori { nama: string; ruang: Ruang; benda: Benda[
 export function useAksiDesain(K: KeadaanDesain) {
   const { batas, benda, gambarLayar, gantiBenda, kotakRuang, mesin, opsiKelas, pasSetelahTemplate, ruang, ruangRef, setAsal, setBenda, setBukaKelas, setDasar, setDesainAktif, setFokusRuang, setKonfirmasi, setLihatVersi, setMenuPusat, setModal, setNamaDesain, setPanel, setPesan, setPilih, setRuang, setSisi, setTargetRuang, setVersiGambar, targetRuang, terpilih } = K;
   const pasangKategori = (id: KategoriRuang, kustom?: IsiTemplateKategori | null) => {
+    if (KATEGORI_IMMERSIVE.includes(id) && !alatAvBoleh('immersive')) return;
     const kat = KATEGORI_RUANG.find(k => k.id === id);
     if (!benda.length) { pasangKategoriYa(id, kustom); return; }
     setKonfirmasi({

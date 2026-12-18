@@ -96,6 +96,7 @@ export function terbitkanKunci(isian: IsianTerbit, privat: string, sekarang = ne
     v: 1, id: randomUUID(), pelanggan: isian.pelanggan, edisi: isian.edisi, domain: isian.domain,
     terbit: sekarang.toISOString(), kedaluwarsa: isian.kedaluwarsa, ...(isian.pemilik ? { pemilik: true } : {}),
     ...(isian.demo ? { demo: true } : {}), ...(isian.modul?.length ? { modul: isian.modul } : {}),
+    ...(isian.fiturAv?.length ? { fiturAv: isian.fiturAv } : {}),
   };
   const pesan = pesanKunci(klaim);
   const tanda = sign(null, Buffer.from(pesan), kunciDari(privat, 'privat'));

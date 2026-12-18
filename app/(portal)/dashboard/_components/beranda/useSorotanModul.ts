@@ -8,6 +8,7 @@ import { hasMenu } from '../widgets/permissions';
 import { modulBoleh } from '@/lib/lisensi/klien';
 import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 import { bolehPerbandingan } from '@/lib/perbandingan/inti';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 import { ingat } from '@/lib/cache-singkat';
 import type { User } from '../shared';
 import { tanggalLokal } from './periode';
@@ -162,7 +163,7 @@ export function useSorotanModul(user: User): SorotanModul {
       boleh('form-bast') ? muatReview().catch(() => null) : Promise.resolve(null),
       boleh('ticket-troubleshooting') ? muatTiket(tim ? user.full_name : null).catch(() => null) : null,
       tim && boleh('tech-note') ? hitung(catatan().eq('author_id', user.id).eq('status', 'revision')) : null,
-      modulBoleh('tools-team') && bolehPerbandingan(user) ? hitungPerbandingan() : null,
+      modulBoleh('tools-team') && alatAvBoleh('banding') && bolehPerbandingan(user) ? hitungPerbandingan() : null,
       boleh('request-design-project') ? muatDesain().catch(() => null) : null,
     ]);
     (async () => {

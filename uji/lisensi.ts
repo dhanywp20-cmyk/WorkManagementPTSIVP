@@ -1,7 +1,7 @@
 import { generateKeyPairSync } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { cocokDomain, hitungKedaluwarsa, jalurBoleh, menuBoleh, periksaIsianTerbit, uraiKunci } from '../lib/lisensi/inti';
-import { MODUL, modulAktif, modulJalur, rapikanEdisi } from '../lib/lisensi/edisi';
+import { cocokDomain, fiturAvBoleh, hitungKedaluwarsa, jalurBoleh, menuBoleh, periksaIsianTerbit, uraiKunci } from '../lib/lisensi/inti';
+import { FITUR_AV, FITUR_AV_BAWAAN, MODUL, modulAktif, modulJalur, rapikanEdisi } from '../lib/lisensi/edisi';
 import { lupakanLisensi, pasangPembacaKunci, periksaKunci, statusLisensi, terbitkanKunci } from '../lib/lisensi/server';
 import { periksaIsianSetup } from '../lib/lisensi/setup-server';
 import { KUNCI_PUBLIK_LISENSI } from '../lib/lisensi/kunci-publik';
@@ -77,6 +77,29 @@ const baca = (p: string) => readFileSync(p, 'utf8');
   cek('jalur yang lebih panjang menang (AI checklist = integrasi)', modulJalur('/api/project-progress/ai-checklist')?.kunci === 'integrasi');
   cek('Lite ditolak di /form-require-project, Professional boleh', !jalurBoleh('/form-require-project', lite) && jalurBoleh('/form-require-project', pro));
   cek('integrasi WA/Telegram/AI hanya Enterprise', !jalurBoleh('/api/ai/tanya', pro) && jalurBoleh('/api/ai/tanya', entS) && !jalurBoleh('/api/android', pro));
+
+  console.log('\nAlat AV Solution Tools per lisensi');
+  cek('fitur kuncian kantor: Immersive & Blending, LED Configurator, Product Comparison', FITUR_AV.filter(f => f.kuncian).map(f => f.kunci).join() === 'immersive,led,banding');
+  cek('tanpa daftar alat: hanya alat umum yang terbuka', FITUR_AV_BAWAAN.every(k => fiturAvBoleh(k, entS)) && !fiturAvBoleh('immersive', entS) && !fiturAvBoleh('led', entS) && !fiturAvBoleh('banding', entS));
+  const avPilih = { ...entS, fiturAv: ['sld', 'led'] };
+  cek('daftar alat lisensi: hanya alat yang dicentang', fiturAvBoleh('sld', avPilih) && fiturAvBoleh('led', avPilih) && !fiturAvBoleh('3d', avPilih) && !fiturAvBoleh('banding', avPilih));
+  cek('menu AV Solution Tools mati: semua alat tertutup', !fiturAvBoleh('sld', { ...pro, fiturAv: ['sld'] }));
+  cek('server pemilik & server tanpa wajib lisensi: semua alat terbuka', FITUR_AV.every(f => fiturAvBoleh(f.kunci, { sah: true, edisi: 'enterprise', pemilik: true }) && fiturAvBoleh(f.kunci, null)));
+  cek('API LED & Product Comparison ikut dijaga proxy', !jalurBoleh('/api/tools-team/referensi-led', entS) && jalurBoleh('/api/tools-team/referensi-led', avPilih)
+    && !jalurBoleh('/api/tools-team/perbandingan/aturan', avPilih) && jalurBoleh('/api/tools-team/pustaka', avPilih) && jalurBoleh('/tools-team', avPilih));
+  const isiAv = periksaIsianTerbit({ pelanggan: 'PT A', edisi: 'enterprise', domain: [], fiturAv: ['led', 'sld', 'led'] }, '2026-11-08');
+  cek('isian alat AV dirapikan berurutan', isiAv.ok && isiAv.isian.fiturAv?.join() === 'led,sld');
+  cek('alat AV tak dikenal & daftar kosong ditolak', !periksaIsianTerbit({ pelanggan: 'PT A', edisi: 'enterprise', domain: [], fiturAv: ['katalog'] }, '2026-11-08').ok
+    && !periksaIsianTerbit({ pelanggan: 'PT A', edisi: 'enterprise', domain: [], fiturAv: [] }, '2026-11-08').ok);
+  const tanpaAv = periksaIsianTerbit({ pelanggan: 'PT A', edisi: 'professional', domain: [], fiturAv: ['led'] }, '2026-11-08');
+  cek('alat AV tidak disimpan bila menu AV Solution Tools tidak termasuk', tanpaAv.ok && !tanpaAv.isian.fiturAv);
+  const kunciAv = terbit({ fiturAv: ['3d', 'immersive'] });
+  const stAv = periksa(kunciAv, 'apa.saja');
+  cek('kunci membawa daftar alat AV & terbaca kembali', stAv.sah && stAv.fiturAv?.join() === '3d,immersive' && fiturAvBoleh('immersive', stAv) && !fiturAvBoleh('led', stAv));
+  const [aw, isiK] = kunciAv.split('.');
+  const palsuAv = `${aw}.${Buffer.from(Buffer.from(isiK.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8').replace('"immersive"', '"immersive","led"')).toString('base64url')}.${kunciAv.split('.')[2]}`;
+  cek('menambah alat AV ke kunci = tanda tangan tidak sah', periksa(palsuAv, 'apa.saja').alasan === 'tanda-tangan');
+  cek('lisensi lama tanpa daftar alat tetap sah', periksa(terbit({}), 'apa.saja').sah && periksa(terbit({}), 'apa.saja').fiturAv === null);
 
   console.log('\nIsian License Manager & setup');
   cek('domain dengan http:// ditolak', !periksaIsianTerbit({ pelanggan: 'PT A', edisi: 'lite', domain: ['https://a.com'] }, '2026-11-08').ok);

@@ -7,6 +7,7 @@ import {
 import { GarisMenu, ItemMenu, JudulMenu, Menu } from '../../bersama/MenuBilah';
 import { ModalChecklistBom } from './ModalChecklistBom';
 import { kirimKeAlat } from '../../bersama/antarAlat';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 import type { AlatDesain } from './alat';
 import { ModalIsiCetak } from './ModalIsiCetak';
 
@@ -43,7 +44,7 @@ export function MenuEkspor({ a }: { a: AlatDesain }) {
       [DraftingCompass, 'Denah CAD (.dxf)', 'AutoCAD · ukuran mm, per lapis', unduhDxf],
       [FileSpreadsheet, 'BOM Excel (.xlsx)', 'Perangkat, aksesori, isi rack, kabel', unduhBomExcel],
       [ListChecks, 'Jadikan checklist proyek', 'Checklist instalasi di Project Progress', () => setChecklistBuka(true)],
-      [ClipboardCheck, 'Kirim BOM ke Checklist Barang', 'Cek barang datang: qty diterima, SN & foto', keChecklistBarang],
+      ...(alatAvBoleh('cekbarang') ? [[ClipboardCheck, 'Kirim BOM ke Checklist Barang', 'Cek barang datang: qty diterima, SN & foto', keChecklistBarang] as Item] : []),
       [ClipboardCopy, 'Salin ringkasan', 'Teks daftar perangkat untuk WA / penawaran', salin],
     ] },
     { judul: 'Model 3D', item: [

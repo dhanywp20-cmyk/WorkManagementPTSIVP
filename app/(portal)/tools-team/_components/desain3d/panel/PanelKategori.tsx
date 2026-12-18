@@ -1,6 +1,7 @@
 'use client';
 import { Ikon } from '@/components/shared/Ikon';
-import { KATEGORI_RUANG } from '../inti';
+import { KATEGORI_IMMERSIVE, KATEGORI_RUANG } from '../inti';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 import type { AlatDesain } from './alat';
 
 const tanggal = (iso: string) => {
@@ -24,7 +25,7 @@ export function PanelKategori({ a }: { a: AlatDesain }) {
         </p>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-        {KATEGORI_RUANG.map(k => {
+        {KATEGORI_RUANG.filter(k => alatAvBoleh('immersive') || !KATEGORI_IMMERSIVE.includes(k.id)).map(k => {
           const t = daftar[k.id];
           const memuat = sibuk === k.id;
           const aktif = terpasang === k.id;

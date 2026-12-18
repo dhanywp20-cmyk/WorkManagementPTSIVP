@@ -7,6 +7,7 @@ import { daftarRuang } from './ruang';
 import type { Benda, Kotak, Ruang, Titik } from './tipe';
 
 export type KategoriRuang = 'kosong' | 'meeting' | 'auditorium' | 'kelas' | 'control-room' | 'mapping-lengkung' | 'mapping-cembung' | 'mapping-objek' | 'immersive' | 'simulator';
+export const KATEGORI_IMMERSIVE: KategoriRuang[] = ['mapping-lengkung', 'mapping-cembung', 'mapping-objek', 'immersive', 'simulator'];
 export const KATEGORI_RUANG: { id: KategoriRuang; judul: string; ket: string; ikon: string }[] = [
   { id: 'kosong', judul: 'Ruangan kosong', ket: 'Ruang 4 × 4 m, tinggi 3 m tanpa perangkat & furnitur - mulai dari nol', ikon: '🧱' },
   { id: 'meeting', judul: 'Ruangan Meeting', ket: 'Videowall, meja rapat, kamera, mic & speaker plafon', ikon: '🤝' },

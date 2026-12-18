@@ -47,6 +47,24 @@ export const MENU_PEMILIK: { kunci: string; nama: string; jalur: string[] }[] = 
 
 export const KUNCI_PEMILIK = MENU_PEMILIK.map(m => m.kunci);
 
+export const MODUL_AV = 'tools-team';
+
+export interface FiturAv { kunci: string; nama: string; ket: string; kuncian?: true; jalur?: string[] }
+
+export const FITUR_AV: FiturAv[] = [
+  { kunci: '3d', nama: 'Desain 3D Ruang', ket: 'Tata letak ruang AV, analisis jarak pandang, template ruang umum' },
+  { kunci: 'immersive', nama: 'Immersive & Blending', ket: 'Template Immersive room, Mapping, Simulator, dan panel Blending proyektor', kuncian: true },
+  { kunci: 'led', nama: 'LED Configurator', ket: 'Calculator LED, Screen & Power Connection, referensi produk LED', kuncian: true, jalur: ['/api/tools-team/referensi-led'] },
+  { kunci: 'av', nama: 'Kalkulator AV', ket: 'Ukuran layar, proyektor, sinyal, audio, daya, rak, PoE, mikrofon, kamera, pipa & tray' },
+  { kunci: 'sld', nama: 'Single Line Diagram', ket: 'Diagram koneksi perangkat A3' },
+  { kunci: 'banding', nama: 'Product Comparison', ket: 'Battle card perbandingan produk', kuncian: true, jalur: ['/api/tools-team/perbandingan'] },
+  { kunci: 'cekbarang', nama: 'Checklist Barang', ket: 'Impor daftar barang, centang hasil cek, PDF bertanda tangan' },
+  { kunci: 'pustaka', nama: 'Pustaka', ket: 'Katalog produk, data acuan & artikel, diisi admin pelanggan' },
+];
+
+export const KUNCI_FITUR_AV = FITUR_AV.map(f => f.kunci);
+export const FITUR_AV_BAWAAN = FITUR_AV.filter(f => !f.kuncian).map(f => f.kunci);
+
 const URUTAN: Record<Edisi, number> = { lite: 0, professional: 1, enterprise: 2 };
 
 export const termasukEdisi = (modul: Edisi, edisi: Edisi) => URUTAN[modul] <= URUTAN[edisi];
@@ -73,4 +91,8 @@ export function modulJalur(path: string): { kunci: string } | null {
     }
   }
   return terpilih;
+}
+
+export function fiturAvJalur(path: string): FiturAv | null {
+  return FITUR_AV.find(f => f.jalur?.some(j => cocokJalur(path, j))) ?? null;
 }
