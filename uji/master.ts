@@ -57,6 +57,8 @@ cek('lisensi dinyalakan hanya di paket pelanggan', nyalakanLisensi(readFileSync(
 console.log('\npackage.json');
 const paket = JSON.parse(rapikanPaket(readFileSync('package.json', 'utf8')));
 cek('skrip uji internal dibuang, skrip buat-admin ditambah', !paket.scripts.test && paket.scripts['buat-admin'] === 'node scripts/master/buat-admin.mjs' && paket.scripts.build === 'next build');
+cek('ID project Supabase pemilik di skrip diganti placeholder', !/--project-id[= ]+[a-z0-9]{20}\b/.test(JSON.stringify(paket.scripts))
+  && Object.values<string>(paket.scripts).some(s => s.includes('--project-id <GANTI_PROJECT_REF>')));
 
 console.log('\nSkema SQL');
 const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.abcdefghijklmnopqrstu';
@@ -64,7 +66,9 @@ const sql = bersihkanSql(`\\restrict abc\nSET transaction_timeout = 0;\nCREATE S
 cek('kunci JWT & URL project diganti placeholder', !sql.includes(jwt) && sql.includes('<GANTI_SERVICE_ROLE_KEY>') && sql.includes('https://<GANTI_PROJECT_REF>.supabase.co'));
 cek('baris khusus pg_dump 17 dibuang, schema public aman dijalankan ulang', !sql.includes('\\restrict') && !sql.includes('transaction_timeout') && sql.includes('CREATE SCHEMA IF NOT EXISTS public;'));
 cek('menu database-pts dibuang dari nilai bawaan allowed_menus', bersihkanSql("allowed_menus text[] DEFAULT ARRAY['form-bast'::text, 'database-pts'::text, 'unit-movement'::text]") === "allowed_menus text[] DEFAULT ARRAY['form-bast'::text, 'unit-movement'::text]");
-cek('pemindai menemukan rahasia yang tersisa', cariRahasia(`x ${jwt}`).length === 1 && cariRahasia('-----BEGIN PRIVATE KEY-----').length === 1 && cariRahasia('aman').length === 0);
+cek('pemindai menemukan rahasia yang tersisa', cariRahasia(`x ${jwt}`).length === 1 && cariRahasia('-----BEGIN PRIVATE KEY-----').length === 1 && cariRahasia('aman').length === 0
+  && cariRahasia('--project-id abcdefghijklmnopqrst').length === 1 && cariRahasia('https://abcdefghijklmnopqrst.supabase.co').length === 1
+  && cariRahasia('https://<GANTI_PROJECT_REF>.supabase.co').length === 0);
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);
