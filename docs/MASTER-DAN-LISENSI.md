@@ -19,17 +19,33 @@ Dokumen ini untuk **pemilik platform** (server PTS IVP). Panduan untuk pelanggan
 npx tsx scripts/lisensi/buat-pasangan-kunci.ts "<folder di luar repo>"
 ```
 
-Tempel kunci publik baru ke `lib/lisensi/kunci-publik.ts` dan ke `PUBLIK_PLATFORM` di `scripts/lisensi/License-Manager-WM.html`, buat file master baru, lalu terbitkan ulang **semua** lisensi pelanggan — kunci lama otomatis tidak berlaku.
+Tempel kunci publik baru ke `lib/lisensi/kunci-publik.ts`, buat ulang License Manager .exe (langkah di bagian 2) dan pasang ulang dengan kunci privat baru, buat file master baru, lalu terbitkan ulang **semua** lisensi pelanggan — kunci lama otomatis tidak berlaku.
 
-## 2. License Manager (aplikasi lokal, offline)
+## 2. License Manager (aplikasi .exe, offline)
 
-File: `scripts/lisensi/License-Manager-WM.html` (salinannya di folder `LICENSE-MANAGER` di samping `RAHASIA-LISENSI-WM`). Buka dengan **Chrome/Edge** (klik dua kali). Tidak butuh internet atau server.
+File: `LICENSE-MANAGER\License-Manager-WM.exe` di samping folder `RAHASIA-LISENSI-WM` (di luar repo). Klik dua kali: jendela hitam kecil terbuka (biarkan selama dipakai) dan browser membuka `http://127.0.0.1:8790`. Tidak butuh internet. Hanya bisa dibuka dari laptop itu sendiri.
 
-1. **Muat kunci privat**: pilih `kunci-privat-lisensi.txt`. Harus muncul "Siap · kunci cocok dengan platform". Kunci hanya di memori dan hilang saat tab ditutup.
-2. **Terbitkan**: jenis **Penuh / Demo**, edisi **Lite / Professional / Enterprise**, **Menu yang tampil** (terisi otomatis sesuai edisi; ubah centangnya untuk lisensi custom), nama pelanggan, domain, masa berlaku **1 / 2 / 3 tahun / Custom bulan / Custom hari / Seumur hidup** (seumur hidup tidak tersedia untuk Demo) → **Terbitkan kunci**.
-3. **Salin pesan untuk pelanggan**: kunci + cara memasang, siap dikirim lewat WA/email.
-4. **Riwayat**: tersimpan di browser laptop itu. Klik **Backup riwayat** secara berkala (file JSON) dan simpan di `RAHASIA-LISENSI-WM`; **Ekspor Excel** untuk laporan; **Perpanjang** mengisi ulang form dari lisensi lama.
-5. **Periksa kunci**: tempel kunci dari pelanggan untuk melihat isi dan keasliannya.
+Tampilannya mengikuti platform Anda: halaman login memakai cover yang sama (gedung, logo, warna), dashboard memakai tema Matte. Logo, foto gedung, dan huruf ikut di dalam .exe, jadi tetap tampil tanpa internet. Bila logo/foto di `public/` diganti, buat ulang .exe.
+
+Pertama kali Windows bisa menampilkan "Windows protected your PC" karena file belum bertanda tangan: klik **More info → Run anyway**.
+
+1. **Pasang (sekali)**: buat nama pengguna + password (min. 10 karakter, huruf dan angka), lalu pilih `kunci-privat-lisensi.txt`. Kunci dicek harus pasangan kunci platform, lalu disimpan **terenkripsi dengan password** di folder `data-license-manager` di samping .exe. Tanpa password, isinya tidak bisa dibuka walau foldernya disalin orang.
+2. **Masuk**: setiap membuka aplikasi wajib login. 5 kali salah password → terkunci 30 detik, berlipat sampai 15 menit. Sesi terkunci sendiri setelah 20 menit tidak dipakai atau saat tab ditutup.
+3. **Terbitkan**: jenis **Penuh / Demo**, edisi **Lite / Professional / Enterprise**, **Menu yang tampil** (terisi otomatis sesuai edisi; ubah centangnya untuk lisensi custom), nama pelanggan, domain, masa berlaku **1 / 2 / 3 tahun / Custom bulan / Custom hari / Seumur hidup** (seumur hidup tidak tersedia untuk Demo) → **Terbitkan kunci**. Setiap kunci diverifikasi ulang sebelum disimpan.
+4. **Salin pesan untuk pelanggan**: kunci + cara memasang, siap dikirim lewat WA/email.
+5. **Riwayat**: tersimpan terenkripsi di folder data. **Ekspor Excel (CSV)** untuk laporan, **Backup riwayat** (JSON), **Pulihkan backup** (backup dari versi HTML lama juga bisa; kunci palsu otomatis ditolak), **Perpanjang** mengisi ulang form dari lisensi lama.
+6. **Periksa kunci**: tempel kunci dari pelanggan untuk melihat isi dan keasliannya.
+7. **Pengaturan**: **ganti port** bila bentrok dengan aplikasi lain (browser pindah ke alamat baru, port tersimpan untuk pembukaan berikutnya) dan **ganti password**. Bila saat dibuka port sudah dipakai aplikasi lain, jendela hitam menanyakan nomor port lain. Bisa juga dijalankan dengan `License-Manager-WM.exe --port 8800`.
+
+Backup: salin folder `LICENSE-MANAGER` (termasuk `data-license-manager`) ke flashdisk bersama `RAHASIA-LISENSI-WM`. Lupa password = hapus folder `data-license-manager` lalu pasang ulang dengan file kunci privat (riwayat dipulihkan dari backup JSON).
+
+**Membuat ulang .exe** (setelah kode License Manager diubah), dari folder repo:
+
+```bash
+node scripts/lisensi/manager/bangun-exe.mjs --keluar "<folder LICENSE-MANAGER>"
+```
+
+Kode sumbernya di `scripts/lisensi/manager/` dan tidak ikut file master pelanggan.
 
 Masa berlaku dihitung termasuk hari terbit: Demo 30 hari yang terbit 8 Nov berlaku sampai 7 Des pukul 23.59 WIB; 1 tahun dari 8 Nov 2026 berlaku sampai 7 Nov 2027. Kunci lama berisi edisi `pro` otomatis dibaca sebagai Enterprise.
 
@@ -68,7 +84,7 @@ Tambahkan `--menu` saat membuat paket bila pelanggan hanya boleh punya menu tert
 node scripts/master/buat-master.mjs --skema <folder> --menu ticket-troubleshooting,reminder-schedule,daily-report,tools-team
 ```
 
-Pilihan menu: `ticket-troubleshooting`, `reminder-schedule`, `daily-report`, `unit-movement`, `project-progress`, `summary-project`, `request-design-project`, `form-bast`, `tech-note`, `kpi-team`, `tools-team`, `learning-center`, `incentive-pts`, `integrasi`. Menu yang tampil = irisan lisensi dan paket. Menu di luar itu tidak muncul di sidebar, lonceng, kartu dasbor, pencarian, maupun pintasan, dan jalurnya ditolak proxy. Kodenya masih ada di dalam ZIP; pembuangan fisik per menu masuk tahap License Manager .exe.
+Pilihan menu: `ticket-troubleshooting`, `reminder-schedule`, `daily-report`, `unit-movement`, `project-progress`, `summary-project`, `request-design-project`, `form-bast`, `tech-note`, `kpi-team`, `tools-team`, `learning-center`, `incentive-pts`, `integrasi`. Menu yang tampil = irisan lisensi dan paket. Menu di luar itu tidak muncul di sidebar, lonceng, kartu dasbor, pencarian, maupun pintasan, dan jalurnya ditolak proxy. Kodenya masih ada di dalam ZIP; pembuangan fisik per menu masuk tahap pembuat paket berikutnya. Nama setiap menu bisa diganti pelanggan di Admin Panel → Nama Menu.
 
 ### Isi ZIP vs repo
 

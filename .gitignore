@@ -64,3 +64,6 @@ __pycache__/
 # File master hasil scripts/master/buat-master.mjs
 hasil-master/
 skema-ekspor/
+
+# License Manager: data terenkripsi milik pemilik, jangan pernah masuk git
+data-license-manager/

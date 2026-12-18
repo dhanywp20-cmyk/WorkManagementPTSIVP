@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Keterangan } from '@/components/shared/Keterangan';
 import { Ikon } from '@/components/shared/Ikon';
 import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { ConfirmDialog, type ConfirmState } from '@/components/shared';
 import { DAFTAR_MENU } from '@/app/(portal)/_kerangka/daftar-menu';
 import { muatMerek, namaMenu, simpanNamaMenu } from '@/lib/merek/inti';
 import { BATAS_DESKRIPSI_MENU, BATAS_JUDUL_MENU, type NamaMenu, rapikanNamaMenu } from '@/lib/merek/nama-menu';
@@ -17,6 +18,7 @@ export function NamaMenuInline() {
   const [siap, setSiap] = useState(false);
   const [menyimpan, setMenyimpan] = useState(false);
   const [kabar, setKabar] = useState<{ ok: boolean; teks: string } | null>(null);
+  const [konfirmasi, setKonfirmasi] = useState<ConfirmState | null>(null);
 
   useEffect(() => {
     void muatMerek().then(() => { const n = namaMenu(); setForm(n); setAwal(JSON.stringify(n)); setSiap(true); });
@@ -98,7 +100,7 @@ export function NamaMenuInline() {
       <div className="sticky bottom-0 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-white/95 backdrop-blur-sm border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
         {jumlahKustom > 0 && (
           <button type="button" disabled={menyimpan}
-            onClick={() => { if (window.confirm('Kembalikan semua menu ke nama bawaan?')) void simpan({}); }}
+            onClick={() => setKonfirmasi({ message: 'Kembalikan semua menu ke nama bawaan?', description: 'Nama & keterangan custom semua menu dihapus untuk semua pengguna.', confirmLabel: 'Kembalikan semua', onConfirm: () => { void simpan({}); } })}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50">
             Kembalikan semua
           </button>
@@ -109,6 +111,7 @@ export function NamaMenuInline() {
           {menyimpan ? 'Menyimpan…' : berubah ? 'Simpan' : 'Tersimpan'}
         </button>
       </div>
+      <ConfirmDialog state={konfirmasi} onCancel={() => setKonfirmasi(null)} />
     </div>
   );
 }

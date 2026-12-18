@@ -8,7 +8,7 @@ console.log('\nIsi paket');
 cek('kode aplikasi ikut', berkasMasuk('app/(portal)/layout.tsx') && berkasMasuk('lib/lisensi/inti.ts') && berkasMasuk('vercel.json') && berkasMasuk('.env.example'));
 cek('berkas internal pemilik tidak ikut', !berkasMasuk('docs/BACKUP-DB.md') && !berkasMasuk('sql/cek-rls.sql') && !berkasMasuk('.github/workflows/ci.yml') && !berkasMasuk('scripts/lisensi/terbitkan.ts') && !berkasMasuk('scripts/terbitkan-apk.mjs') && !berkasMasuk('scripts/pemilik/buat-file-lokal.mjs') && berkasMasuk('scripts/master/buat-admin.mjs'));
 cek('berkas .env asli tidak ikut', !berkasMasuk('.env') && !berkasMasuk('.env.local') && !berkasMasuk('sub/.env.production'));
-cek('migrasi bertahap supabase/migrations & License Manager tidak ikut', !berkasMasuk('supabase/migrations/001_platform_improvements.sql') && !berkasMasuk('scripts/lisensi/License-Manager-WM.html'));
+cek('migrasi bertahap supabase/migrations & License Manager tidak ikut', !berkasMasuk('supabase/migrations/001_platform_improvements.sql') && !berkasMasuk('scripts/lisensi/manager/aplikasi.ts'));
 
 console.log('\nDatabase satu file');
 const gabung = gabungSkema({
