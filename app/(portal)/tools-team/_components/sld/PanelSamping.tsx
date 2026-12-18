@@ -13,6 +13,7 @@ import type { KatalogTim } from './useKatalogTim';
 import { PanelBanyak, PropertiZona } from './PanelPilihan';
 import { PropertiGarisBebas } from './PropertiGarisBebas';
 import { kabelYatim } from '@/lib/sld/dok';
+import { adaPanjang, rekapKabel, teksRekap } from '@/lib/sld/panjang-kabel';
 import type { KeadaanSLD } from './useKeadaanSLD';
 
 type Tab = 'properti' | 'koneksi' | 'dokumen' | 'periksa';
@@ -24,15 +25,26 @@ function DaftarKoneksi({ a, onPilih }: { a: KeadaanSLD; onPilih: () => void }) {
   return (
     <ul className="space-y-1">
       {baris.map(r => (
-        <li key={r.id}>
+        <li key={r.kode}>
           <button type="button" onClick={() => { a.setPilih({ jenis: 'k', id: r.id }); onPilih(); }}
             className={`w-full text-left rounded-lg border px-2.5 py-1.5 text-[12.5px] ${a.pilih?.id === r.id ? 'border-blue-400 bg-blue-50' : 'border-slate-200 hover:bg-slate-50'}`}>
             <span className="font-extrabold mr-1.5" style={{ color: GAYA_KABEL[jenis.get(r.id) ?? 'lain'].warna }}>{r.kode}</span>
             <span className="text-slate-700">{r.dari || '?'} → {r.ke || '?'}</span>
+            {r.panjang && <span className="ml-1.5 rounded bg-slate-100 px-1.5 text-[11px] font-bold text-slate-700 tabular-nums">{r.panjang}</span>}
             {r.media && <span className="block text-[11px] text-slate-500">{r.media}{r.fungsi ? ` · ${r.fungsi}` : ''}</span>}
           </button>
         </li>
       ))}
+      {adaPanjang(baris) && (
+        <li className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[12px]">
+          <span className="block font-bold text-slate-700 mb-0.5">Rekap kabel</span>
+          {rekapKabel(baris).map(x => (
+            <span key={`${x.jenis}|${x.kabel}`} className="flex justify-between gap-2 text-slate-600">
+              <span className="truncate">{x.kabel} · {x.koneksi}×</span><span className="shrink-0 font-semibold tabular-nums text-slate-800">{teksRekap(x)}</span>
+            </span>
+          ))}
+        </li>
+      )}
     </ul>
   );
 }

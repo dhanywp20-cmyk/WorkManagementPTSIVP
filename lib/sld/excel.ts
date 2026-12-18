@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs';
-import { bagianBoq, FORMAT_RP, GAYA_BOQ as G, infoBoq, judulBoq, KOLOM_BOQ, lebarPx, ptPx } from './boq';
+import { bagianBoq, bagianKabelBoq, FORMAT_RP, GAYA_BOQ as G, infoBoq, judulBoq, KOLOM_BOQ, lebarPx, ptPx } from './boq';
+import { adaPanjang, rekapKabel, teksRekap } from './panjang-kabel';
 import { dokRuang, jumlahRuang, namaRuangKe } from './ruang';
 import { WARNA } from './gaya';
 import type { DokSLD } from './tipe';
@@ -28,7 +29,7 @@ function lembarGambar(wb: ExcelJS.Workbook, nama: string, g: GambarExcel) {
 
 function lembarTabel(wb: ExcelJS.Workbook, d: DokSLD, nama: string) {
   const ws = wb.addWorksheet(nama, { views: [{ showGridLines: false }], pageSetup: { orientation: 'landscape', paperSize: KERTAS_A3, fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
-  ws.columns = [{ width: 6 }, { width: 34 }, { width: 34 }, { width: 24 }, { width: 32 }, { width: 38 }];
+  ws.columns = [{ width: 6 }, { width: 34 }, { width: 34 }, { width: 24 }, { width: 11 }, { width: 32 }, { width: 38 }];
   const kecil = (o: Partial<ExcelJS.Font> = {}) => huruf({ size: 9, color: { argb: argb(WARNA.tinta) }, ...o });
   let r = 1;
   const judul = (t: string) => { ws.getCell(r, 1).value = t; ws.getCell(r, 1).font = kecil({ bold: true, size: 11 }); r++; };
@@ -48,13 +49,19 @@ function lembarTabel(wb: ExcelJS.Workbook, d: DokSLD, nama: string) {
   ws.getCell(r, 1).font = kecil({ bold: true, size: 13 });
   r += 2;
   judul('DAFTAR KONEKSI (K = sinyal / kontrol, P = catu daya)');
-  tabel(['No', 'Dari (perangkat · port)', 'Ke (perangkat · port)', 'Kabel / media', 'Fungsi', 'Catatan'], barisKoneksi(d).map(k => [k.kode, k.dari, k.ke, k.media, k.fungsi, k.catatan]));
+  const koneksi = barisKoneksi(d);
+  tabel(['No', 'Dari (perangkat · port)', 'Ke (perangkat · port)', 'Kabel / media', 'Panjang', 'Fungsi', 'Catatan'],
+    koneksi.map(k => [k.kode, k.dari, k.ke, k.media, k.panjang, k.fungsi, k.catatan]));
+  if (adaPanjang(koneksi)) {
+    judul('REKAP KABEL (total panjang dari Daftar Koneksi)');
+    tabel(['Kabel / media', 'Koneksi', 'Total panjang'], rekapKabel(koneksi).map(x => [x.kabel, String(x.koneksi), teksRekap(x)]));
+  }
   judul('DAFTAR PERANGKAT (No. = item BOM)');
   tabel(['No', 'Kategori', 'Merek / model', 'Qty'], barisPerangkat(d).map(p => [p.no, p.kategori, p.model, p.qty]));
   if (d.catatan.length) {
     judul('CATATAN PEMASANGAN');
     d.catatan.forEach((c, i) => {
-      ws.mergeCells(r, 2, r, 6);
+      ws.mergeCells(r, 2, r, 7);
       Object.assign(ws.getCell(r, 1), { value: `${i + 1}.`, font: kecil() });
       Object.assign(ws.getCell(r, 2), { value: [c.judul, c.isi].filter(Boolean).join(' - '), font: kecil(), alignment: { vertical: 'top', wrapText: true } });
       r++;
@@ -63,7 +70,8 @@ function lembarTabel(wb: ExcelJS.Workbook, d: DokSLD, nama: string) {
 }
 
 function lembarBoq(wb: ExcelJS.Workbook, d: DokSLD, gambar?: Map<string, GambarExcel>) {
-  const bagian = bagianBoq(d), akhir = 5 + bagian.reduce((t, b) => t + 1 + b.baris.length, 0);
+  const bagian = bagianBoq(d), kabel = bagianKabelBoq(d);
+  const akhir = 5 + bagian.reduce((t, b) => t + 1 + b.baris.length, 0) + (kabel ? 1 + kabel.baris.length : 0);
   const ws = wb.addWorksheet('Sheet 3 - BOQ', {
     views: [{ state: 'frozen', xSplit: 0, ySplit: 6, topLeftCell: 'A7', showGridLines: false, zoomScale: 70 }],
     pageSetup: {
@@ -85,20 +93,22 @@ function lembarBoq(wb: ExcelJS.Workbook, d: DokSLD, gambar?: Map<string, GambarE
     alignment: { horizontal: 'center', vertical: 'middle', wrapText: true },
   }));
   ws.getRow(6).height = G.tinggiKepala;
+  const tulisBaris = (r: number, nilai: (string | number | null)[], tinggi: number) => {
+    nilai.forEach((v, c) => Object.assign(ws.getCell(r, c + 1), {
+      value: v, border: garis(G.garis), font: huruf({ bold: c === 4, ...(c === 7 || c === 9 ? { color: { argb: argb(G.biru) } } : {}) }),
+      alignment: { vertical: 'top', wrapText: true, ...([0, 7, 8].includes(c) ? { horizontal: 'center' as const } : {}) },
+      ...(c === 9 ? { fill: isi(G.harga), numFmt: FORMAT_RP } : {}),
+    }));
+    Object.assign(ws.getCell(r, 11), { value: { formula: `H${r}*J${r}`, result: 0 }, numFmt: FORMAT_RP, border: garis(G.garis), font: huruf(), alignment: { vertical: 'top', wrapText: true } });
+    ws.getRow(r).height = tinggi;
+  };
   let r = 7;
   for (const bg of bagian) {
     ws.mergeCells(`A${r}:K${r}`);
     Object.assign(ws.getCell(`A${r}`), { value: bg.judul, font: huruf({ bold: true, color: { argb: argb(G.navy) } }), fill: isi(G.seksi), border: garis(G.garis) });
     r++;
     for (const b of bg.baris) {
-      const nilai: (string | number | null)[] = [Number(b.no) || b.no, null, b.kategori, b.merek, b.model, b.spek, b.fungsi, b.qty, b.satuan, null];
-      nilai.forEach((v, c) => Object.assign(ws.getCell(r, c + 1), {
-        value: v, border: garis(G.garis), font: huruf({ bold: c === 4, ...(c === 7 || c === 9 ? { color: { argb: argb(G.biru) } } : {}) }),
-        alignment: { vertical: 'top', wrapText: true, ...([0, 7, 8].includes(c) ? { horizontal: 'center' as const } : {}) },
-        ...(c === 9 ? { fill: isi(G.harga), numFmt: FORMAT_RP } : {}),
-      }));
-      Object.assign(ws.getCell(r, 11), { value: { formula: `H${r}*J${r}`, result: 0 }, numFmt: FORMAT_RP, border: garis(G.garis), font: huruf(), alignment: { vertical: 'top', wrapText: true } });
-      ws.getRow(r).height = G.tinggiBaris;
+      tulisBaris(r, [Number(b.no) || b.no, null, b.kategori, b.merek, b.model, b.spek, b.fungsi, b.qty, b.satuan, null], G.tinggiBaris);
       const g = gambar?.get(b.contoh.id);
       if (g) {
         const k = Math.min(G.gambar.w / g.w, G.gambar.h / g.h), w = Math.round(g.w * k), h = Math.round(g.h * k);
@@ -109,6 +119,14 @@ function lembarBoq(wb: ExcelJS.Workbook, d: DokSLD, gambar?: Map<string, GambarE
       }
       r++;
     }
+  }
+  if (!kabel) return;
+  ws.mergeCells(`A${r}:K${r}`);
+  Object.assign(ws.getCell(`A${r}`), { value: kabel.judul, font: huruf({ bold: true, color: { argb: argb(G.navy) } }), fill: isi(G.seksi), border: garis(G.garis) });
+  r++;
+  for (const b of kabel.baris) {
+    tulisBaris(r, [Number(b.no), null, b.kategori, b.merek, b.model, b.spek, null, b.qty, b.satuan, null], G.tinggiKabel);
+    r++;
   }
 }
 
