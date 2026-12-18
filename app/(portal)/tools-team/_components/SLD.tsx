@@ -31,6 +31,7 @@ import { useKatalogTim } from './sld/useKatalogTim';
 import { DialogObjekTim } from './sld/KatalogTim';
 import { tambahDariAlat } from './sld/terimaAlat';
 import { kirimKeAlat, useTitipan } from './bersama/antarAlat';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 import { bagianBoq } from '@/lib/sld/boq';
 import { useLayarPenuhAlat } from './bersama/layarPenuh';
 
@@ -315,9 +316,11 @@ export function SLD() {
               {(!opsi.sheet2 || simpleMode ? [1] as const : [1, 2] as const).map(n => (
                 <ItemMenu key={n} ikon={IkonGambar} label={`PNG Sheet ${n}`} onClick={ekspor(`png${n}`, () => unduhPng(a.dok, n, opsi))} />
               ))}
-              <GarisMenu />
-              <JudulMenu>Lanjutkan ke</JudulMenu>
-              <ItemMenu ikon={ClipboardCheck} label="Checklist Barang (dari BOQ)" onClick={keChecklist} />
+              {alatAvBoleh('cekbarang') && <>
+                <GarisMenu />
+                <JudulMenu>Lanjutkan ke</JudulMenu>
+                <ItemMenu ikon={ClipboardCheck} label="Checklist Barang (dari BOQ)" onClick={keChecklist} />
+              </>}
             </Menu>
           </div>
         </div>

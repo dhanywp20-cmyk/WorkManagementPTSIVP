@@ -9,8 +9,10 @@ import { aksiLembar, lembarAV } from './lembar';
 import { GambarLempar } from './gambar/GambarLempar';
 import { seksiGambar } from './gambar/ekspor';
 import { PanelBlending } from './proyektor/PanelBlending';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 import { PilihPanasonic } from '../pustaka/PilihPanasonic';
 import { PilihMerekLain } from '../pustaka/PilihMerekLain';
+import { KATALOG_PABRIKAN } from '@/lib/av/katalog-pabrikan';
 import { PilihPustaka } from '../pustaka/PilihPustaka';
 import { RumusLensaPabrikan } from '../pustaka/RumusLensaPabrikan';
 import { usePustaka } from '../pustaka/usePustaka';
@@ -153,8 +155,10 @@ export function KalkulatorProyektor() {
     <div className="space-y-4">
       <Kartu judul="Proyektor & lensa">
         <div className="space-y-3">
-          <PilihPanasonic rasio={rasioK as RasioProyektor} sumber={panasonic ? `${panasonic.m.n} + ${panasonic.l.n}` : undefined} onPakai={pakaiPanasonic} />
-          <PilihMerekLain rasio={rasioK as RasioProyektor} sumber={lain ? `${lain.k.merek} ${lain.m.n} + ${lain.l.n}` : undefined} onPakai={pakaiLain} />
+          {KATALOG_PABRIKAN && <>
+            <PilihPanasonic rasio={rasioK as RasioProyektor} sumber={panasonic ? `${panasonic.m.n} + ${panasonic.l.n}` : undefined} onPakai={pakaiPanasonic} />
+            <PilihMerekLain rasio={rasioK as RasioProyektor} sumber={lain ? `${lain.k.merek} ${lain.m.n} + ${lain.l.n}` : undefined} onPakai={pakaiLain} />
+          </>}
           <div className="grid gap-3 grid-cols-2 sm:grid-cols-4 items-end">
             {adaPustaka && (
               <div className="col-span-2">
@@ -247,8 +251,10 @@ export function KalkulatorProyektor() {
         </Kartu>
       </div>
 
-      <PanelBlending lebarSatuAwal={lebar} resolusiModel={resolusiModel}
-        lensa={{ trMin: throwMin, trMaks: throwMax, bWide: koreksi, bTele: koreksiTele ?? koreksi }} />
+      {alatAvBoleh('immersive') && (
+        <PanelBlending lebarSatuAwal={lebar} resolusiModel={resolusiModel}
+          lensa={{ trMin: throwMin, trMaks: throwMax, bWide: koreksi, bTele: koreksiTele ?? koreksi }} />
+      )}
     </div>
   );
 }

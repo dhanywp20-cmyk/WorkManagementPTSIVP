@@ -3,6 +3,7 @@ import { Grid3x3, Layers3 } from 'lucide-react';
 import { DISPLAY, labelLangkah, LANGKAH_SNAP, nirkabel, SUDUT_SNAP } from '../inti';
 import { GarisMenu, JudulMenu, Menu, Sakelar } from '../../bersama/MenuBilah';
 import type { AlatDesain } from './alat';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 
 interface Centang { v: boolean; s: (v: boolean) => void; l: string; j?: string }
 
@@ -80,8 +81,8 @@ export function MenuTampilan({ a }: { a: AlatDesain }) {
       ...(sinar ? [{ v: sinarNyata, s: setSinarNyata, l: 'Sinar nyata' }] : []),
       ...(sinar ? [{ v: gridSinar, s: setGridSinar, l: 'Grid sinar' }] : []),
       ...(sinar ? [teks(teksSinar, setTeksSinar, 'Keterangan sinar')] : []),
-      ...(jumlahProyektor >= 2 ? [{ v: tampilBlending, s: setTampilBlending, l: 'Area blending' }] : []),
-      ...(jumlahProyektor >= 2 && tampilBlending ? [teks(detailBlending, setDetailBlending, 'Keterangan blending')] : []),
+      ...(jumlahProyektor >= 2 && alatAvBoleh('immersive') ? [{ v: tampilBlending, s: setTampilBlending, l: 'Area blending' }] : []),
+      ...(jumlahProyektor >= 2 && tampilBlending && alatAvBoleh('immersive') ? [teks(detailBlending, setDetailBlending, 'Keterangan blending')] : []),
     ] : [] },
     { judul: 'Render', isi: [{ v: bayangan, s: setBayangan, l: 'Bayangan & cahaya' }] },
   ] as { judul: string; isi: Centang[] }[]).filter(k => k.isi.length);

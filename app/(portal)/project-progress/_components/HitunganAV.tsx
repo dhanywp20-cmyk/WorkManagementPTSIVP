@@ -9,6 +9,7 @@ import { bukaCetak, namaBerkas, unduhLembarPNG, type Lembar } from '@/lib/lembar
 import { formatWaktu } from '@/lib/checklist/inti';
 import { TEMA } from './tampilan';
 import { PemuatTeks } from '@/components/shared/LoadingScreen';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 
 interface HasilAV {
   id: string; judul: string; catatan: string; ringkasan: string; lembar: Lembar;
@@ -54,7 +55,7 @@ export function HitunganAV({ proyekId, beritahu }: { proyekId: string; beritahu:
         <p className="text-[12px] font-bold uppercase tracking-wider flex-1" style={{ color: NETRAL.tinta2 }}>
           Hitungan AV{hasil?.length ? ` · ${hasil.length}` : ''}
         </p>
-        <Link href="/tools-team?alat=av" className="text-[12px] font-bold" style={{ color: TEMA.warna }}>Buka Kalkulator AV</Link>
+        {alatAvBoleh('av') && <Link href="/tools-team?alat=av" className="text-[12px] font-bold" style={{ color: TEMA.warna }}>Buka Kalkulator AV</Link>}
       </div>
       {hasil === null && <PemuatTeks label="Memuat…" className="px-4" />}
       {galat && <p className="px-4 py-3 text-[12px] font-semibold" style={{ color: TEMA.bahaya }}>{galat}</p>}

@@ -18,6 +18,7 @@ import { useStatusDesain } from './useStatusDesain';
 import { useRefMesin } from './useRefMesin';
 import { useAnalisisDisplay } from './useAnalisisDisplay';
 import { lengkapiDariKatalog, muatKatalogPanasonic, perluDataResmi } from './inti/katalogPanasonic';
+import { KATALOG_PABRIKAN } from '@/lib/av/katalog-pabrikan';
 
 export { KUNCI_SIMPAN } from './useStatusDesain';
 
@@ -150,6 +151,7 @@ export function useKeadaanDesain() {
 
   const sudahDilengkapi = useRef(new Set<string>());
   useEffect(() => {
+    if (!KATALOG_PABRIKAN) return;
     const perlu = benda.filter(b => perluDataResmi(b) && !sudahDilengkapi.current.has(b.id));
     if (!perlu.length) return;
     perlu.forEach(b => sudahDilengkapi.current.add(b.id));

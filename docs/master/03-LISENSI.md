@@ -8,12 +8,26 @@ Platform hanya berjalan dengan **kunci lisensi** dari penyedia. Kunci ditandatan
 |---|---|
 | Edisi | **Lite**, **Professional**, atau **Enterprise** (lihat tabel menu di `README.md`) |
 | Menu custom | Daftar persis menu yang tampil, bila penyedia tidak memakai susunan edisi (opsional) |
+| Alat AV Solution Tools | Alat yang terbuka di menu AV Solution Tools (lihat bagian di bawah) |
 | Pelanggan | Nama perusahaan pemegang lisensi |
 | Domain | Alamat tempat platform boleh berjalan, mis. `wm.perusahaan.com`, `192.168.1.20`, `*.perusahaan.com`. Kosong = semua alamat |
 | Jenis | **Penuh** atau **Demo** (uji coba dengan batas waktu; admin selalu melihat sisa hari demo) |
 | Berlaku sampai | 1, 2, atau 3 tahun, sejumlah bulan, atau seumur hidup. Berakhir pukul 23.59 WIB |
 
 Kunci tidak bisa diubah sendiri: perubahan satu huruf pun membuatnya tidak sah.
+
+## Alat AV Solution Tools
+
+Menu **AV Solution Tools** berisi beberapa alat yang dibuka satu per satu sesuai lisensi. Alat yang tidak termasuk lisensi tidak tampil di menu, dan tautannya dari menu lain (Request Design Project, Project Progress) ikut disembunyikan. Daftar alat yang aktif terlihat di **Admin Panel → Lisensi**.
+
+| Alat | Bawaan |
+|---|:---:|
+| Desain 3D Ruang, Kalkulator AV, Single Line Diagram, Checklist Barang, Pustaka | ✓ |
+| Immersive & Blending (template Immersive room, Mapping, Simulator, panel Blending proyektor) | Atas permintaan |
+| LED Configurator | Atas permintaan |
+| Product Comparison | Atas permintaan |
+
+Katalog proyektor tidak disertakan. Isi data proyektor Anda sendiri di **AV Solution Tools → Pustaka → Proyektor**: lewat form satu per satu, atau **Impor Excel** (unduh template di jendela impor, isi, lalu unggah). Data Pustaka langsung dipakai Kalkulator AV dan Desain 3D.
 
 ## Memasang kunci
 

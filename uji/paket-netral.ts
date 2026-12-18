@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { berkasMasuk, rapikanPaket } from '../scripts/master/inti.mjs';
-import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_GAMBAR, KODE_PEMILIK, TAMBAH_BERKAS, cariMerekPemilik, netralkan, netralkanTeks } from '../scripts/master/netral.mjs';
+import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_DATA, GANTI_GAMBAR, KODE_PEMILIK, TAMBAH_BERKAS, cariMerekPemilik, netralkan, netralkanTeks } from '../scripts/master/netral.mjs';
 import { MEREK_BAWAAN } from '../lib/merek/bawaan';
 import { blokBaru, bersihkanDok, dokBaru } from '../lib/sld/dok';
 
@@ -54,9 +54,25 @@ cek('data demo memakai tim contoh', demo.includes("'Team PTS A'") && demo.includ
 cek('judul ekspor & pesan WA tanpa PTS IVP', netralkan('lib/jadwal/aturan.ts', baca('lib/jadwal/aturan.ts')).includes('*JADWAL BARU*\\n')
   && netralkan('lib/ics.ts', baca('lib/ics.ts')).includes("'PRODID:-//Work Management//ID'"));
 
+console.log('\nKatalog proyektor pabrikan tidak ikut paket jual');
+cek('master tetap memuat katalog Panasonic, Epson, Vivitek & data badan', Object.keys(GANTI_DATA).every(f => existsSync(f) && JSON.parse(baca(f)).model.length > 0)
+  && /KATALOG_PABRIKAN: boolean = true;/.test(baca('lib/av/katalog-pabrikan.ts')));
+cek('paket memakai katalog kosong', Object.values(GANTI_DATA).every(f => JSON.parse(baca(`${FOLDER_CONTOH}${f}`)).model.length === 0)
+  && Object.keys(GANTI_DATA).length === 4);
+cek('saklar katalog pabrikan dimatikan di paket', netralkan('lib/av/katalog-pabrikan.ts', baca('lib/av/katalog-pabrikan.ts')).includes('KATALOG_PABRIKAN: boolean = false;'));
+const pakaiKatalog = ['app/(portal)/tools-team/_components/av/KalkulatorProyektor.tsx', 'app/(portal)/tools-team/_components/desain3d/panel/benda/AturProyektor.tsx'];
+cek('tombol pilih katalog pabrikan hanya tampil bila saklar menyala', pakaiKatalog.every(f => /\{KATALOG_PABRIKAN && <>\s*<PilihPanasonic/.test(baca(f)))
+  && /if \(!KATALOG_PABRIKAN\) return;/.test(baca('app/(portal)/tools-team/_components/desain3d/useKeadaanDesain.ts')));
+
+const D3 = 'app/(portal)/tools-team/_components/desain3d/';
+const templateJual = [`${D3}inti/lensaPanasonic.ts`, `${D3}inti/template.ts`].map(f => netralkan(f, baca(f))).join('\n');
+cek('template Immersive di paket tanpa nama model proyektor & lensa resmi', !/['`][^'`\n]*(Panasonic|PT-[A-Z]*MZ|ET-EL[A-Z]\d)[^'`\n]*['`]/.test(templateJual.replace(/'\.\/lensaPanasonic'/g, '')) && /Proyektor contoh 8\.000 lm/.test(templateJual));
+const aturJual = netralkan(`${D3}panel/benda/AturProyektor.tsx`, baca(`${D3}panel/benda/AturProyektor.tsx`));
+cek('panel lensa paket mengarahkan ke Pustaka, tanpa contoh model resmi', !/PT-MZ882|pilih model Panasonic/.test(aturJual) && /pilih produk Pustaka/.test(aturJual));
+
 const TEKS = /\.(ts|tsx|js|mjs|cjs|json|md|sql|txt|example|yml|yaml|html|css|svg)$/;
 const daftar = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean).filter(berkasMasuk)
-  .filter(f => !BUANG_BERKAS.includes(f) && !GANTI_GAMBAR[f as keyof typeof GANTI_GAMBAR] && TEKS.test(f) && existsSync(f));
+  .filter(f => !BUANG_BERKAS.includes(f) && !GANTI_GAMBAR[f as keyof typeof GANTI_GAMBAR] && !GANTI_DATA[f as keyof typeof GANTI_DATA] && TEKS.test(f) && existsSync(f));
 const panduan = readdirSync('docs/master').map(f => `docs/master/${f}`);
 const sisa: string[] = [];
 const gagalGanti: string[] = [];

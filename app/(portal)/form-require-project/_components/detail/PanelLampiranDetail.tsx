@@ -7,6 +7,7 @@ import { ScreenConnectionTools } from '../ScreenConnectionTools';
 import { KELAS_KATEGORI, LABEL_KATEGORI } from '../lampiran-kategori';
 import { ProjectRequest } from '../shared';
 import { useKonteksRequest } from '../konteks-request';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 
 export interface PanelLampiranDetailProps {
   selectedRequest: ProjectRequest;
@@ -71,21 +72,24 @@ export function PanelLampiranDetail({ selectedRequest }: PanelLampiranDetailProp
                         <span>{label}<br /><span className="font-normal text-gray-500">{hint}</span></span>
                       </button>
                     ))}
+                    {alatAvBoleh('sld') && (
                     <button onClick={() => { setShowUploadChoice(false); setActiveAttachTab(t => (t === 'all' || t === 'sld' ? t : 'sld')); setMintaPilihSld(n => n + 1); }}
                       className="w-full text-left px-3.5 py-2.5 text-xs font-semibold text-gray-700 hover:bg-blue-50 flex items-start gap-2 border-t border-gray-100">
                       <span className="text-base leading-none"><Ikon nama="📐" ukuran="1.1em" className="inline-block align-[-0.18em]" /></span>
                       <span>SLD dari AV Solution Tools<br /><span className="font-normal text-gray-500">Tautkan SLD dari Single Line Diagram (opsional)</span></span>
-                    </button>
+                    </button>)}
+                    {alatAvBoleh('3d') && (
                     <button onClick={() => { setShowUploadChoice(false); setActiveAttachTab(t => (t === 'all' || t === 'design3d' ? t : 'design3d')); setMintaPilih3D(n => n + 1); }}
                       className="w-full text-left px-3.5 py-2.5 text-xs font-semibold text-gray-700 hover:bg-violet-50 flex items-start gap-2 border-t border-gray-100">
                       <span className="text-base leading-none"><Ikon nama="🧊" ukuran="1.1em" className="inline-block align-[-0.18em]" /></span>
                       <span>Design 3D dari AV Solution Tools<br /><span className="font-normal text-gray-500">Tautkan desain dari Desain 3D Ruang (opsional)</span></span>
-                    </button>
+                    </button>)}
+                    {alatAvBoleh('led') && (
                     <button onClick={() => { setShowUploadChoice(false); setActiveAttachTab(t => (t === 'all' || t === 'screen' ? t : 'screen')); setMintaPilihScreen(n => n + 1); }}
                       className="w-full text-left px-3.5 py-2.5 text-xs font-semibold text-gray-700 hover:bg-cyan-50 flex items-start gap-2 border-t border-gray-100">
                       <span className="text-base leading-none"><Ikon nama="🖥️" ukuran="1.1em" className="inline-block align-[-0.18em]" /></span>
                       <span>Screen Connection dari AV Solution Tools<br /><span className="font-normal text-gray-500">Tautkan dari LED Configurator → Screen Connection</span></span>
-                    </button>
+                    </button>)}
                   </div>
                 </>)}
               </div>
@@ -226,21 +230,21 @@ export function PanelLampiranDetail({ selectedRequest }: PanelLampiranDetailProp
             )}
           </div>
         )}
-        {(activeAttachTab === 'all' || activeAttachTab === 'sld') && (
+        {(activeAttachTab === 'all' || activeAttachTab === 'sld') && alatAvBoleh('sld') && (
           <div className="mt-3">
             <SldTools requestId={selectedRequest.id} roomIdx={detailRoomIdx} namaRuang={namaRuang}
               projectName={selectedRequest.project_name} mintaPilih={mintaPilihSld} data={sld}
               muatUlang={() => muatSld(selectedRequest.id)} notify={notify} />
           </div>
         )}
-        {(activeAttachTab === 'all' || activeAttachTab === 'screen') && (
+        {(activeAttachTab === 'all' || activeAttachTab === 'screen') && alatAvBoleh('led') && (
           <div className="mt-3">
             <ScreenConnectionTools requestId={selectedRequest.id} roomIdx={detailRoomIdx} namaRuang={namaRuang}
               projectName={selectedRequest.project_name} mintaPilih={mintaPilihScreen} data={screen}
               muatUlang={() => muatScreen(selectedRequest.id)} notify={notify} />
           </div>
         )}
-        {(activeAttachTab === 'all' || activeAttachTab === 'design3d') && (
+        {(activeAttachTab === 'all' || activeAttachTab === 'design3d') && alatAvBoleh('3d') && (
           <div className="mt-3">
             <Desain3DTools requestId={selectedRequest.id} roomIdx={detailRoomIdx}
               namaRuang={namaRuang} projectName={selectedRequest.project_name} mintaPilih={mintaPilih3D}

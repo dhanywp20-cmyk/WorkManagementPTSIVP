@@ -386,6 +386,9 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
         <div style="margin-top:12px"><span class="label">Menu yang tampil di platform pelanggan <span id="tandaCustom"></span></span>
           <div class="menu-menu" id="daftarMenu"></div>
           <p class="redup" style="margin:6px 0 0">Terisi otomatis sesuai edisi. Ubah centangnya untuk lisensi custom. Piket Showroom &amp; Database PTS khusus server Anda, tidak bisa dijual.</p></div>
+        <div id="bungkusFiturAv" class="sembunyi" style="margin-top:12px"><span class="label">Alat AV Solution Tools yang dibuka</span>
+          <div class="menu-menu" id="daftarFiturAv"></div>
+          <p class="redup" style="margin:6px 0 0">Alat bertanda <b>Kuncian</b> tertutup kecuali dicentang. Katalog proyektor pabrikan tidak pernah ikut versi jual: pelanggan mengisi proyektornya sendiri di Pustaka.</p></div>
         <div class="baris" style="margin-top:14px"><button class="tombol utama" type="button" id="terbitkan">Terbitkan kunci</button><span class="redup" id="alasanNonaktif"></span></div>
         <div id="pesanTerbit" role="status"></div>
         <div id="hasil" class="sembunyi" style="margin-top:12px">
@@ -583,6 +586,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     $('infoAplikasi').innerHTML = `<dt>Versi</dt><dd>${esc(info.versi)}</dd><dt>Alamat</dt><dd>${esc(location.origin)}</dd><dt>Folder data</dt><dd>${esc(info.folder)}</dd>`;
     $('pilihEdisi').innerHTML = info.edisi.map(e => `<button type="button" data-v="${esc(e.kunci)}" aria-pressed="${e.kunci === keadaan.edisi}">${esc(e.nama)}</button>`).join('');
     gambarMenu();
+    gambarFiturAv();
     perbarui();
     tampil('layarAplikasi');
     await muatRiwayat();
@@ -624,6 +628,16 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     $('ringkasEdisi').textContent = `${bawaanEdisi(keadaan.edisi).length} menu bawaan; atur di daftar Menu yang tampil.`;
     tandaiCustom();
   }
+  const avDicentang = () => menuDipilih().includes('tools-team');
+  const fiturDipilih = () => [...document.querySelectorAll('#daftarFiturAv input:checked')].map(x => x.value);
+  const namaFiturAv = k => info.fiturAv.find(f => f.kunci === k)?.nama || k;
+  const teksFiturAv = daftar => (daftar || info.fiturAvBawaan).map(namaFiturAv).join(', ');
+  const tampilFiturAv = () => $('bungkusFiturAv').classList.toggle('sembunyi', !avDicentang());
+  function gambarFiturAv(pilihan) {
+    const aktif = new Set(pilihan || info.fiturAvBawaan);
+    $('daftarFiturAv').innerHTML = info.fiturAv.map(f => `<label title="${esc(f.ket)}"><input type="checkbox" value="${esc(f.kunci)}"${aktif.has(f.kunci) ? ' checked' : ''}>${esc(f.nama)}${f.kuncian ? ' <span class="lencana l-netral">Kuncian</span>' : ''}</label>`).join('');
+    tampilFiturAv();
+  }
   const tandaiCustom = () => { $('tandaCustom').innerHTML = menuCustom() ? '<span class="lencana l-netral">CUSTOM</span>' : ''; };
 
   function pasangPilihan(id, kunci, setelah) {
@@ -643,7 +657,8 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
   });
   pasangPilihan('pilihEdisi', 'edisi', () => gambarMenu());
   pasangPilihan('pilihMasa', 'masa');
-  $('daftarMenu').addEventListener('change', () => { tandaiCustom(); perbarui(); });
+  $('daftarMenu').addEventListener('change', () => { tandaiCustom(); tampilFiturAv(); perbarui(); });
+  $('daftarFiturAv').addEventListener('change', () => perbarui());
   ['jumlahHari', 'jumlahBulan', 'pelanggan', 'domain'].forEach(id => $(id).addEventListener('input', perbarui));
 
   const hariIniWib = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
@@ -670,7 +685,8 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     $('bungkusBulan').classList.toggle('sembunyi', keadaan.masa !== 'bulan');
     const akhir = perkiraanAkhir(masa());
     $('ringkasMasa').textContent = akhir === undefined ? 'Jumlah tidak valid.' : akhir ? `Berlaku sampai ${tgl(akhir)} (${sisaHari(akhir)} hari), pukul 23.59 WIB.` : 'Tanpa tanggal berakhir.';
-    const galat = $('pelanggan').value.trim().length < 2 ? 'Isi nama pelanggan.' : akhir === undefined ? 'Jumlah masa berlaku tidak valid.' : !menuDipilih().length ? 'Centang minimal satu menu.' : '';
+    const galat = $('pelanggan').value.trim().length < 2 ? 'Isi nama pelanggan.' : akhir === undefined ? 'Jumlah masa berlaku tidak valid.' : !menuDipilih().length ? 'Centang minimal satu menu.'
+      : avDicentang() && !fiturDipilih().length ? 'Centang minimal satu alat AV Solution Tools.' : '';
     $('terbitkan').disabled = !!galat;
     $('alasanNonaktif').textContent = galat;
   }
@@ -682,6 +698,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
       const r = await api('/api/terbitkan', {
         pelanggan: $('pelanggan').value, edisi: keadaan.edisi, demo: keadaan.jenis === 'demo', masa: masa(), catatan: $('catatan').value,
         domain: $('domain').value.split(/[\s,]+/).map(d => d.trim().toLowerCase()).filter(Boolean), modul: menuDipilih(),
+        ...(avDicentang() ? { fiturAv: fiturDipilih() } : {}),
       });
       terakhir = r.entri;
       $('kunciHasil').value = r.kunci; $('hasil').classList.remove('sembunyi');
@@ -695,6 +712,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
   const instruksi = r => [
     `Kunci lisensi Work Management - ${r.pelanggan}`,
     `Edisi: ${namaEdisi(r.edisi)}${r.modul?.length ? ` (custom: ${r.modul.join(', ')})` : ''}${r.demo ? ' (DEMO)' : ''}`,
+    ...(r.fiturAv?.length ? [`Alat AV Solution Tools: ${teksFiturAv(r.fiturAv)}`] : []),
     `Berlaku sampai: ${tgl(r.kedaluwarsa)}`,
     `Domain: ${r.domain.length ? r.domain.join(', ') : 'semua alamat'}`,
     '', 'Cara memasang:',
@@ -733,7 +751,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     const x = riwayat.find(r => r.id === (b.dataset.salin || b.dataset.ulang)); if (!x) return;
     if (b.dataset.salin) return salin(x.kunci, b);
     $('pelanggan').value = x.pelanggan; $('domain').value = (x.domain || []).join('\n'); $('catatan').value = x.catatan || '';
-    setPilihan('pilihEdisi', 'edisi', x.edisi === 'pro' ? 'enterprise' : x.edisi); gambarMenu(x.modul);
+    setPilihan('pilihEdisi', 'edisi', x.edisi === 'pro' ? 'enterprise' : x.edisi); gambarMenu(x.modul); gambarFiturAv(x.fiturAv);
     setPilihan('pilihJenis', 'jenis', x.demo ? 'demo' : 'penuh');
     $('pilihMasa').querySelector('[data-v="selamanya"]').disabled = !!x.demo;
     setPilihan('pilihMasa', 'masa', x.demo ? 'hari' : '1');
@@ -770,6 +788,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
       $('hasilPeriksa').innerHTML = `<div class="pesan ${r.sah ? 'ok' : 'galat'}">${r.sah ? 'Kunci asli dan berlaku' : esc(ALASAN[r.alasan] || r.alasan)}</div>` + (k && r.asli ? `<dl class="detail">
         <dt>Pelanggan</dt><dd>${esc(k.pelanggan)}</dd><dt>Jenis</dt><dd>${k.demo ? 'Demo' : 'Penuh'}</dd>
         <dt>Edisi</dt><dd>${esc(namaEdisi(k.edisi))}${k.modul?.length ? ` (custom: ${k.modul.map(esc).join(', ')})` : ''}</dd>
+        ${k.fiturAv?.length ? `<dt>Alat AV</dt><dd>${esc(teksFiturAv(k.fiturAv))}</dd>` : ''}
         <dt>Domain</dt><dd>${(k.domain || []).length ? k.domain.map(esc).join(', ') : 'Semua alamat'}</dd>
         <dt>Terbit</dt><dd>${tgl(k.terbit)}</dd><dt>Berakhir</dt><dd>${tgl(k.kedaluwarsa)}${k.kedaluwarsa ? ` (${sisaHari(k.kedaluwarsa)} hari)` : ''}</dd>
         <dt>ID</dt><dd style="font-family:ui-monospace,monospace;font-size:12px">${esc(k.id)}</dd></dl>` : '');

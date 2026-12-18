@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_GAMBAR, GANTI_TEKS, TAMBAH_BERKAS, berkasTeks, cariMerekPemilik, netralkan, netralkanTeks } from './netral.mjs';
+import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_DATA, GANTI_GAMBAR, GANTI_TEKS, TAMBAH_BERKAS, berkasTeks, cariMerekPemilik, netralkan, netralkanTeks } from './netral.mjs';
 import { berkasMasuk, buangKunciPemilik, buangMenuPemilik, bersihkanSql, cariRahasia, batasiMenuPaket, gabungSkema, jagaSemuaJalur, nyalakanLisensi, rapikanPaket } from './inti.mjs';
 
 const arg = (nama, awal = null) => { const i = process.argv.indexOf(`--${nama}`); return i > 0 ? process.argv[i + 1] : awal; };
@@ -37,8 +37,8 @@ for (const f of daftar) {
   const asal = path.join(akar, f), tujuan = path.join(tahap, f);
   if (!fs.existsSync(asal)) continue;
   fs.mkdirSync(path.dirname(tujuan), { recursive: true });
-  if (GANTI_GAMBAR[f]) {
-    fs.copyFileSync(path.join(akar, FOLDER_CONTOH, GANTI_GAMBAR[f]), tujuan);
+  if (GANTI_GAMBAR[f] || GANTI_DATA[f]) {
+    fs.copyFileSync(path.join(akar, FOLDER_CONTOH, GANTI_GAMBAR[f] ?? GANTI_DATA[f]), tujuan);
     terolah.add(f);
     continue;
   }
@@ -55,7 +55,7 @@ for (const f of daftar) {
   if (GANTI_TEKS[f]) terolah.add(f);
 }
 for (const [f, asal] of Object.entries(TAMBAH_BERKAS)) fs.copyFileSync(path.join(akar, FOLDER_CONTOH, asal), path.join(tahap, f));
-const hilang = [...Object.keys(GANTI_GAMBAR), ...Object.keys(GANTI_TEKS)].filter(f => !terolah.has(f));
+const hilang = [...Object.keys(GANTI_GAMBAR), ...Object.keys(GANTI_DATA), ...Object.keys(GANTI_TEKS)].filter(f => !terolah.has(f));
 if (hilang.length) throw new Error(`Berkas merek pemilik tidak ditemukan, perbarui scripts/master/netral.mjs:\n${hilang.join('\n')}`);
 
 const ts = (await import('typescript')).default;

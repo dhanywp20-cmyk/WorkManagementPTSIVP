@@ -33,7 +33,7 @@ Paket ini berisi seluruh yang dibutuhkan untuk memasang Work Management Platform
 | Ticket Troubleshooting, Request Schedule, Daily Report, Unit Movement Log | ✓ | ✓ | ✓ |
 | Project Progress, Summary Project, Request Design Project, Form Review Demo & BAST | – | ✓ | ✓ |
 | Tech Note R&D, KPI Team | – | ✓ | ✓ |
-| AV Solution Tools | – | – | ✓ |
+| AV Solution Tools (alat yang dibuka sesuai lisensi, lihat `PANDUAN/03-LISENSI.md`) | – | – | ✓ |
 | Learning Center (termasuk kelas eksternal) | – | – | ✓ |
 | Incentive | – | – | ✓ |
 | Integrasi WhatsApp, Telegram, AI & aplikasi Android | – | – | ✓ |

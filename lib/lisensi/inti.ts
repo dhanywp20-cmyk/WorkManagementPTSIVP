@@ -1,4 +1,4 @@
-import { type Edisi, KUNCI_PEMILIK, MODUL, modulAktif, modulBawaanEdisi, modulJalur, rapikanEdisi } from './edisi';
+import { type Edisi, FITUR_AV_BAWAAN, fiturAvJalur, KUNCI_FITUR_AV, KUNCI_PEMILIK, MODUL, MODUL_AV, modulAktif, modulBawaanEdisi, modulJalur, rapikanEdisi } from './edisi';
 import { MODUL_PAKET } from './paket';
 
 export type { Edisi } from './edisi';
@@ -14,6 +14,7 @@ export interface KlaimLisensi {
   pemilik?: boolean;
   demo?: boolean;
   modul?: string[];
+  fiturAv?: string[];
 }
 
 export type AlasanLisensi = 'tidak-ada' | 'format' | 'tanda-tangan' | 'domain' | 'kedaluwarsa' | 'kunci-publik' | 'tidak-terbaca';
@@ -30,6 +31,7 @@ export interface StatusLisensi {
   alasan: AlasanLisensi | null;
   demo: boolean;
   modul: string[] | null;
+  fiturAv: string[] | null;
 }
 
 export const AWALAN_KUNCI = 'WM1';
@@ -46,7 +48,7 @@ export const LABEL_ALASAN: Record<AlasanLisensi, string> = {
   'tidak-terbaca': 'Kunci lisensi tersimpan tidak bisa dibaca dari basis data',
 };
 
-type InfoEdisi = Pick<StatusLisensi, 'sah' | 'edisi' | 'pemilik'> & { modul?: string[] | null };
+type InfoEdisi = Pick<StatusLisensi, 'sah' | 'edisi' | 'pemilik'> & { modul?: string[] | null; fiturAv?: string[] | null };
 
 const modulDiizinkan = (kunci: string, s: InfoEdisi) => s.pemilik || (!MENU_PEMILIK.includes(kunci)
   && (!MODUL.some(m => m.kunci === kunci) || (!!s.edisi && modulAktif(s.edisi, s.modul ?? null, MODUL_PAKET).has(kunci))));
@@ -58,9 +60,17 @@ export function menuBoleh(kunci: string, s: InfoEdisi | null): boolean {
   return modulDiizinkan(kunci, s);
 }
 
+export function fiturAvBoleh(kunci: string, s: InfoEdisi | null): boolean {
+  if (!s) return true;
+  if (!menuBoleh(MODUL_AV, s)) return false;
+  return s.pemilik || (s.fiturAv ?? FITUR_AV_BAWAAN).includes(kunci);
+}
+
 export function jalurBoleh(path: string, s: InfoEdisi): boolean {
   const m = modulJalur(path);
-  return !m || modulDiizinkan(m.kunci, s);
+  if (m && !modulDiizinkan(m.kunci, s)) return false;
+  const f = fiturAvJalur(path);
+  return !f || fiturAvBoleh(f.kunci, s);
 }
 
 const b64url = (b: Uint8Array) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -77,11 +87,12 @@ const POLA_DOMAIN = /^[a-z0-9*.-]{1,253}$/;
 
 const KUNCI_MODUL = new Set(MODUL.map(m => m.kunci));
 const modulSah = (x: unknown) => x === undefined || (Array.isArray(x) && x.every(m => typeof m === 'string' && KUNCI_MODUL.has(m)));
+const fiturAvSah = (x: unknown) => x === undefined || (Array.isArray(x) && x.every(f => typeof f === 'string' && KUNCI_FITUR_AV.includes(f)));
 
 export function klaimSah(x: unknown): x is KlaimLisensi {
   const k = x as Partial<KlaimLisensi> | null;
   return !!k && k.v === 1 && typeof k.id === 'string' && k.id.length > 0 && typeof k.pelanggan === 'string' && k.pelanggan.trim().length > 0
-    && rapikanEdisi(k.edisi) !== null && modulSah(k.modul)
+    && rapikanEdisi(k.edisi) !== null && modulSah(k.modul) && fiturAvSah(k.fiturAv)
     && Array.isArray(k.domain) && k.domain.every(d => typeof d === 'string' && POLA_DOMAIN.test(d))
     && typeof k.terbit === 'string' && (k.kedaluwarsa === null || (typeof k.kedaluwarsa === 'string' && TANGGAL.test(k.kedaluwarsa)))
     && (k.pemilik === undefined || typeof k.pemilik === 'boolean') && (k.demo === undefined || typeof k.demo === 'boolean');
@@ -124,14 +135,14 @@ export function nilaiKlaim(klaim: KlaimLisensi, host: string, sekarang: number):
   const dasar: StatusLisensi = {
     sah: false, edisi: klaim.edisi, pemilik: !!klaim.pemilik, pelanggan: klaim.pelanggan, id: klaim.id, domain: klaim.domain,
     kedaluwarsa: klaim.kedaluwarsa, sisaHari: sisaHariLisensi(klaim.kedaluwarsa, sekarang), alasan: null, demo: !!klaim.demo,
-    modul: klaim.modul ?? null,
+    modul: klaim.modul ?? null, fiturAv: klaim.fiturAv ?? null,
   };
   if (klaim.domain.length && !klaim.domain.some(d => cocokDomain(host, d))) return { ...dasar, alasan: 'domain' };
   if (dasar.sisaHari !== null && Date.parse(`${klaim.kedaluwarsa}${AKHIR_HARI_WIB}`) < sekarang) return { ...dasar, alasan: 'kedaluwarsa' };
   return { ...dasar, sah: true };
 }
 
-const STATUS_DASAR = { id: null, domain: [], kedaluwarsa: null, sisaHari: null, demo: false, modul: null };
+const STATUS_DASAR = { id: null, domain: [], kedaluwarsa: null, sisaHari: null, demo: false, modul: null, fiturAv: null };
 
 export const statusKosong = (alasan: AlasanLisensi): StatusLisensi => ({
   ...STATUS_DASAR, sah: false, edisi: null, pemilik: false, pelanggan: null, alasan,
@@ -143,6 +154,7 @@ export const statusServerPemilik = (): StatusLisensi => ({
 
 export interface IsianTerbit {
   pelanggan: string; edisi: Edisi; domain: string[]; kedaluwarsa: string | null; pemilik?: boolean; demo?: boolean; modul?: string[];
+  fiturAv?: string[];
 }
 
 export type Masa = { satuan: 'tahun' | 'bulan' | 'hari'; jumlah: number } | null;
@@ -179,11 +191,16 @@ export function periksaIsianTerbit(x: unknown, hariIni: string): { ok: true; isi
   const bawaan = modulBawaanEdisi(edisi);
   const custom = modul.length > 0 && (modul.length !== bawaan.length || modul.some(m => !bawaan.includes(m)));
   const urut = MODUL.map(m => m.kunci).filter(k => modul.includes(k));
+  const adaAv = (custom ? urut : bawaan).includes(MODUL_AV);
+  const fiturAv = Array.isArray(a.fiturAv) ? [...new Set(a.fiturAv.map(String))] : null;
+  if (fiturAv && !fiturAvSah(fiturAv)) return { ok: false, galat: 'Ada alat AV Solution Tools yang tidak dikenal.' };
+  if (adaAv && fiturAv && !fiturAv.length) return { ok: false, galat: 'Pilih minimal satu alat AV Solution Tools, atau hapus centang menu AV Solution Tools.' };
+  const fiturUrut = adaAv && fiturAv ? KUNCI_FITUR_AV.filter(k => fiturAv.includes(k)) : null;
   return {
     ok: true,
     isian: {
       pelanggan, edisi, domain, kedaluwarsa, ...(a.pemilik === true ? { pemilik: true } : {}), ...(a.demo === true ? { demo: true } : {}),
-      ...(custom ? { modul: urut } : {}),
+      ...(custom ? { modul: urut } : {}), ...(fiturUrut ? { fiturAv: fiturUrut } : {}),
     },
   };
 }
