@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useNamaMenu } from '@/lib/merek/inti';
+import { gantiTeksMenu } from '@/lib/merek/nama-menu';
 
 
 type Ukuran = 'kecil' | 'sedang' | 'besar';
@@ -45,6 +47,7 @@ export function LoadingScreen({ message = 'Memuat…', onRetry }: {
   onRetry?: () => void;
 }) {
   const tahap = useTahapLama();
+  const teks = gantiTeksMenu(useNamaMenu(), message);
   return (
     <div role="status" aria-live="polite" aria-busy="true"
       className="absolute inset-0 min-h-full flex items-center justify-center z-40 px-4"
@@ -53,7 +56,7 @@ export function LoadingScreen({ message = 'Memuat…', onRetry }: {
         style={{ background: 'var(--permukaan, #fff)', border: '1px solid var(--garis, #e2e8f0)', boxShadow: '0 8px 28px rgba(15,23,42,0.08)' }}>
         <PutaranMemuat ukuran="besar" />
         <div className="space-y-1">
-          <p className="text-sm font-semibold tracking-wide" style={{ color: 'var(--tinta, #0f172a)' }}>{message}</p>
+          <p className="text-sm font-semibold tracking-wide" style={{ color: 'var(--tinta, #0f172a)' }} suppressHydrationWarning>{teks}</p>
           <PesanLama tahap={tahap} />
         </div>
         {tahap >= 2 && (

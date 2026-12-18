@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import { ambilBawahan, atasanEfektif } from '@/lib/atasan';
 import { setSession } from '@/lib/auth/sesi';
-import { User, JabatanType, JABATAN_CONFIG, ALL_MENU_KEYS, ALL_MENU_LABELS, ROLE_BADGE } from './shared';
+import { User, JabatanType, JABATAN_CONFIG, ALL_MENU_KEYS, labelMenu, ROLE_BADGE } from './shared';
 import { ambilProfil } from './modal-bersama';
 import { hasFullAccess } from '@/lib/constants';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
@@ -259,7 +259,7 @@ export function useModalProfil(k: ModalProfilKonteks) {
   const menuTersaring = menuAktif.filter(k => {
     const q = cariIzin.trim().toLowerCase();
     if (!q) return true;
-    return `${k} ${ALL_MENU_LABELS[k]?.label ?? ''}`.toLowerCase().includes(q);
+    return `${k} ${labelMenu(k)}`.toLowerCase().includes(q);
   });
 
   const bergabung = (userData as { created_at?: string }).created_at

@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { supabase } from '../supabase';
 import { type Merek, MEREK_BAWAAN, FIELD_LOGIN, KUNCI_MEREK, KUNCI_DIVISI } from './bawaan';
 import { hexAtau } from './login';
+import { KUNCI_NAMA_MENU, type NamaMenu, rapikanNamaMenu } from './nama-menu';
 export { type Merek, MEREK_BAWAAN, FIELD_LOGIN, KUNCI_MEREK, KUNCI_DIVISI };
 
 export const DIVISI_BAWAAN: string[] = [
@@ -13,6 +14,7 @@ export const DIVISI_BAWAAN: string[] = [
 
 const SIMPAN_MEREK = 'ivp_merek';
 const SIMPAN_DIVISI = 'ivp_divisi';
+const SIMPAN_NAMA_MENU = 'ivp_nama_menu';
 
 function bacaSimpanan<T>(kunci: string): T | null {
   if (typeof window === 'undefined') return null;
@@ -32,6 +34,7 @@ if (typeof document !== 'undefined') {
   queueMicrotask(() => tulisWarnaKeCSS());
 }
 let divisiSekarang: string[] = bacaSimpanan<string[]>(SIMPAN_DIVISI) ?? DIVISI_BAWAAN;
+let namaMenuSekarang: NamaMenu = rapikanNamaMenu(bacaSimpanan(SIMPAN_NAMA_MENU));
 if (typeof window !== 'undefined' && bacaSimpanan(SIMPAN_MEREK) === null) {
   queueMicrotask(() => { void muatMerek(); });
 }
@@ -39,6 +42,14 @@ if (typeof window !== 'undefined' && bacaSimpanan(SIMPAN_MEREK) === null) {
 export function merek(): Merek { return merekSekarang; }
 
 export function divisiSales(): string[] { return divisiSekarang; }
+
+export function namaMenu(): NamaMenu { return namaMenuSekarang; }
+
+function pasangNamaMenu(baru: NamaMenu): void {
+  namaMenuSekarang = baru;
+  tulisSimpanan(SIMPAN_NAMA_MENU, baru);
+  beriTahuPendengar();
+}
 
 function uraikan(nilai: unknown): unknown {
   if (nilai === null || nilai === undefined || nilai === '') return null;
@@ -55,7 +66,10 @@ export function muatMerek(): Promise<void> {
     try {
       const { data } = await supabase
         .from('app_settings').select('key, value')
-        .in('key', [KUNCI_MEREK, KUNCI_DIVISI]);
+        .in('key', [KUNCI_MEREK, KUNCI_DIVISI, KUNCI_NAMA_MENU]);
+      const barisNama = (data ?? []).find(b => (b as { key: string }).key === KUNCI_NAMA_MENU) as { value: unknown } | undefined;
+      const namaBaru = rapikanNamaMenu(uraikan(barisNama?.value));
+      if (data && JSON.stringify(namaBaru) !== JSON.stringify(namaMenuSekarang)) pasangNamaMenu(namaBaru);
       for (const baris of (data ?? []) as { key: string; value: unknown }[]) {
         const isi = uraikan(baris.value);
         if (isi === null) continue;
@@ -132,6 +146,15 @@ export async function simpanMerek(baru: Merek): Promise<{ error: string | null }
   tulisSimpanan(SIMPAN_MEREK, merekSekarang);
   tulisWarnaKeCSS();
   beriTahuPendengar();
+  return { error: null };
+}
+
+export async function simpanNamaMenu(baru: NamaMenu): Promise<{ error: string | null }> {
+  const bersih = rapikanNamaMenu(baru);
+  const { error } = await supabase.from('app_settings')
+    .upsert({ key: KUNCI_NAMA_MENU, value: JSON.stringify(bersih) }, { onConflict: 'key' });
+  if (error) return { error: error.message };
+  pasangNamaMenu(bersih);
   return { error: null };
 }
 
@@ -262,6 +285,8 @@ function usePengaturan<T>(ambil: () => T): T {
 export function useMerek(): Merek { return usePengaturan(merek); }
 
 export function useDivisiSales(): string[] { return usePengaturan(divisiSales); }
+
+export function useNamaMenu(): NamaMenu { return usePengaturan(namaMenu); }
 
 export function useMerekSiap(batasMs = 1500): boolean {
   const [siap, setSiap] = useState(() => bacaSimpanan(SIMPAN_MEREK) !== null);

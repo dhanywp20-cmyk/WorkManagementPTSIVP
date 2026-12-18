@@ -25,6 +25,7 @@ import { usePengaturanInsentif } from './_components/usePengaturanInsentif';
 import { useGabungHapusProyek } from './_components/useGabungHapusProyek';
 import { useMuatInsentif } from './_components/useMuatInsentif';
 import { useEksporInsentif } from './_components/useEksporInsentif';
+import { PILIHAN_EKSPOR_AWAL, type PilihanEkspor } from './_components/ekspor-pilihan';
 import { useTahapanInsentif } from './_components/useTahapanInsentif';
 import { IsiInsentif } from './_components/IsiInsentif';
 import { KonteksInsentif, type NilaiKonteksInsentif } from './_components/konteks-insentif';
@@ -74,7 +75,7 @@ export default function IncentivePTSPage() {
   const [bulkGenerating, setBulkGenerating] = useState(false);
   const [bulkGenerateResult, setBulkGenerateResult] =
     useState<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string }[]; dilewati: string[] } | null>(null);
-  const [summaryExportYear, setSummaryExportYear] = useState<number | null>(null);
+  const [pilihanEkspor, setPilihanEkspor] = useState<PilihanEkspor>(PILIHAN_EKSPOR_AWAL);
 
   const [batalBatch, setBatalBatch] = useState<number | null>(null);
   const [ketikBatalBatch, setKetikBatalBatch] = useState('');
@@ -182,7 +183,7 @@ export default function IncentivePTSPage() {
 
   const { handleSaveNominal, handleGenerateTranches, kandidatBulkGenerate, jalankanBulkGenerate, handleBatchProcess, jalankanBatalBatch, jalankanHapusTahapan } = useTahapanInsentif({ batalBatch, batchYear, bulkGenerateConfirm, currentUser, filteredProjects, generateProject, labelTahun, hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches });
 
-  const { handleExportSummary, handleExportInsentifSaya, handleExportBatch } = useEksporInsentif({ allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, summaryExportYear, tahunAktif, trancheById, tranches });
+  const { handleExportSummary, handleExportInsentifSaya, handleExportBatch, calonEkspor } = useEksporInsentif({ allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, pilihanEkspor, tahunAktif, trancheById, tranches });
 
   const { konfirmasiMarkPaid, cariUser, setCariUser, handleSetBrandScope, handleSetAkses, handleSetProjectBrand } = usePengaturanInsentif({ currentUser, detailProject, loadAll, notify, openProjectDetail, setAllUsers, setConfirmState, setMarkingPaid, setProjects });
 
@@ -204,7 +205,7 @@ export default function IncentivePTSPage() {
     tahapan: { allSplits, filteredTranches, konfirmasiMarkPaid, lateTickets, markingPaid, muatUlangLampiran, setBatalBatch, setBatchConfirm, setBatchYear, setFilterYear, setKetikBatalBatch, skema, totalPool,
       tranches, uniqueYears },
     akses: { cariUser, handleSetAkses, handleSetBrandScope, setCariUser, muatUlang: loadAll },
-    ekspor: { exporting, handleExportBatch, handleExportSummary, setSummaryExportYear, summaryExportYear },
+    ekspor: { exporting, handleExportBatch, handleExportSummary, calonEkspor, pilihanEkspor, setPilihanEkspor },
     aksi: { handleSetProjectBrand, mintaKonfirmasiHapus, openProjectDetail, setGenerateProject, setHapusTahapan, setKetikHapusTahapan, setNominalBast, setNominalProject,
       setNominalValue, setShowGenerateModal },
   };

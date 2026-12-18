@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs';
 import { bangunWorkbookSummary } from '../app/(portal)/incentive-pts/_components/exportPengajuan';
+import { proyekUntukEkspor, PILIHAN_EKSPOR_AWAL } from '../app/(portal)/incentive-pts/_components/ekspor-pilihan';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -348,6 +349,32 @@ async function main() {
     ok('Kedua project di projectIds (p1, p4) muncul', hitungMasuk === 2, String(hitungMasuk));
     ok('Project DI LUAR projectIds tidak ikut tercetak', !adaYangSeharusnyaTidakMasuk);
     fs.unlinkSync(targetBatch);
+  }
+
+  console.log('\n15. Pilihan export: semua project (termasuk tanpa nominal), MVI saja, IVP saja');
+  {
+    const ber = [
+      { ...projects[0], brand: 'MVI' }, { ...projects[1], brand: 'IVP' }, { ...projects[2], brand: 'BOTH' },
+      { ...projects[3], brand: null }, { ...projects[4], brand: 'MVI' },
+    ];
+    const tahapan = new Set(['p1', 'p2']);
+    const ids = (x: { id: string }[]) => x.map(p => p.id).join(',');
+    ok('Semua project ikut, termasuk yang belum ada nominal & belum BAST', ids(proyekUntukEkspor(ber, tahapan, PILIHAN_EKSPOR_AWAL, null)) === 'p1,p2,p3,p4,p5');
+    ok('Sudah ada tahapan = perilaku lama', ids(proyekUntukEkspor(ber, tahapan, { ...PILIHAN_EKSPOR_AWAL, isi: 'tahapan' }, null)) === 'p1,p2');
+    ok('MVI saja: MVI + Kedua Brand, tanpa IVP & tanpa brand kosong', ids(proyekUntukEkspor(ber, tahapan, { ...PILIHAN_EKSPOR_AWAL, brand: 'MVI' }, null)) === 'p1,p3,p5');
+    ok('IVP saja: IVP + Kedua Brand', ids(proyekUntukEkspor(ber, tahapan, { ...PILIHAN_EKSPOR_AWAL, brand: 'IVP' }, null)) === 'p2,p3');
+    ok('Tahun BAST menyaring; project belum BAST tidak ikut', ids(proyekUntukEkspor(ber, tahapan, { ...PILIHAN_EKSPOR_AWAL, tahun: 2026 }, null)) === 'p1,p2,p3,p4');
+    ok('Petugas berlingkup IVP tidak bisa export project MVI', ids(proyekUntukEkspor(ber, tahapan, PILIHAN_EKSPOR_AWAL, 'IVP')) === 'p2,p3,p4');
+    const wbMvi = await bangunWorkbookSummary({
+      projects: proyekUntukEkspor(ber, tahapan, { ...PILIHAN_EKSPOR_AWAL, brand: 'MVI' }, null), allUsers: users, supportsMap: new Map(),
+      managerName: 'Dhany Wahyu', managerUserId: 'u-dhany', brand: 'MVI',
+    }, SKEMA);
+    const wsMvi = wbMvi.getWorksheet('Summary Incentive PTS')!;
+    const isi = (r: number, c: number) => String(wsMvi.getCell(r, c).value ?? '');
+    ok('Judul menyebut Brand MVI', isi(2, 2).includes('Brand MVI'), isi(2, 2));
+    let tanpaNominal = false;
+    for (let r = 1; r <= wsMvi.rowCount; r++) if (isi(r, 3) === 'OCS Indonesia') tanpaNominal = true;
+    ok('Project tanpa nominal tercantum di daftar', tanpaNominal);
   }
 
   console.log(`\n${gagal === 0 ? 'SEMUA LULUS' : 'ADA GAGAL'} — ${lulus} lulus, ${gagal} gagal\n`);

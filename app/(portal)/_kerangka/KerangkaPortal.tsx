@@ -14,7 +14,7 @@ import { LayarMasuk } from './LayarMasuk';
 import { SapaanMasuk } from './SapaanMasuk';
 import { SidebarPortal } from './SidebarPortal';
 import { MENU_ICONS, IKON_BERANDA } from './daftar-menu';
-import { latarDasbor, useMerekSiap } from '@/lib/merek/inti';
+import { latarDasbor, useMerekSiap, useNamaMenu } from '@/lib/merek/inti';
 import { LogoMerek, FooterPlatform } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
 import { PemuatPindahMenu } from '@/components/shared/LoadingScreen';
@@ -35,6 +35,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     setSidebarCollapsed, tourHighlightKey, sedangPindah, namaTujuan, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
   } = useKerangkaPortal();
   const merekSiap = useMerekSiap();
+  const namaKustom = useNamaMenu();
 
   if (loading || (!isLoggedIn && !merekSiap) || (WAJIB_LISENSI && isLoggedIn && !lisensi)) {
     return (
@@ -154,7 +155,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   const menuMobile: MenuNav[] = visibleMenuItems.filter(m => m.items.length).map(menu => {
     const it = menu.items[0];
     return {
-      key: menu.key, label: menu.title, pendek: LABEL_PENDEK[menu.key],
+      key: menu.key, label: menu.title, pendek: namaKustom[menu.key]?.judul || LABEL_PENDEK[menu.key],
       ikon: MENU_ICONS[menu.key] ?? <Ikon nama={menu.icon} ukuran="1em" className="inline-block align-[-0.12em]" />,
       aktif: showSidebar && !berandaTersorot && menu.items.some(x => aktifUrl(x.url)),
       badge: menu.key === 'reminder-schedule' && isFullAccess ? pendingRequests : 0,

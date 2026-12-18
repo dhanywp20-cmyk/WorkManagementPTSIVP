@@ -5,19 +5,19 @@ import { IkonTeks } from '@/components/shared/Ikon';
 import { formatRupiah } from './calc';
 import { useKonteksInsentif } from './konteks-insentif';
 import { FILTER_KOSONG, adaFilterProyek } from './filter-proyek';
+import { PanelEksporSummary } from './PanelEksporSummary';
 
 export function FilterProyekInsentif() {
   const k = useKonteksInsentif();
   const { currentUser } = k.sesi;
   const { bolehHapus } = k.izin;
   const {
-    bastYearsProjects, filteredProjects, filterProyek, kandidatBulkGenerate, kandidatGabung, labelTahun, pilihHapus, searchProject, setBulkGenerateConfirm,
+    filteredProjects, filterProyek, kandidatBulkGenerate, kandidatGabung, labelTahun, pilihHapus, searchProject, setBulkGenerateConfirm,
     setFilterProyek, setKonfirmGabung, setPilihHapus, setSearchProject,
   } = k.proyek;
   const adaFilter = !!searchProject || adaFilterProyek(filterProyek);
   const resetFilter = () => { setSearchProject(''); setFilterProyek(FILTER_KOSONG); };
   const kandidatMassal = bisaKonfig(currentUser) ? kandidatBulkGenerate() : [];
-  const { exporting, handleExportSummary, setSummaryExportYear, summaryExportYear } = k.ekspor;
   const { mintaKonfirmasiHapus } = k.aksi;
   return (
     <>
@@ -36,18 +36,7 @@ export function FilterProyekInsentif() {
             {bisaInput(currentUser) && (
               <span className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200"><IkonTeks nama="✏" />Kamu bisa input nominal</span>
             )}
-            {bisaInput(currentUser) && (<>
-              <select aria-label="Tahun Export Summary" value={summaryExportYear ?? ''}
-                onChange={e => setSummaryExportYear(e.target.value === '' ? null : Number(e.target.value))}
-                className="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 outline-hidden focus:ring-2 focus:ring-rose-400">
-                <option value="">Semua Tahun</option>
-                {bastYearsProjects.map(y => <option key={y} value={y}>Tahun {y}</option>)}
-              </select>
-              <button onClick={handleExportSummary} disabled={exporting}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed">
-                {exporting ? <div className="w-3 h-3 border-2 border-slate-300 border-t-slate-600 rounded-full animate-spin" /> : '📊'} Export Summary
-              </button>
-            </>)}
+            {bisaInput(currentUser) && <PanelEksporSummary />}
             {kandidatMassal.length > 0 && (
               <button onClick={() => setBulkGenerateConfirm(kandidatMassal)}
                 title={`Project terfilter (${labelTahun}) yang sudah BAST & bernominal tapi belum punya tahapan`}

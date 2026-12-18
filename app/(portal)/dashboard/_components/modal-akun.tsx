@@ -10,7 +10,7 @@ import { createNotification } from '@/lib/notifications';
 import { ConfirmDialog, type ConfirmState, Paginasi, Username, usePaginasi } from '@/components/shared';
 import { labelKelompokPTS, teamTypeDariLabelPTS, useKelompokPTS } from '@/lib/kelompok/inti';
 import { useDivisiSales } from '@/lib/merek/inti';
-import { ALL_MENU_KEYS, DEFAULT_MENU_KEYS, menuAkunTersedia, SALES_MENU_KEYS, User } from './shared';
+import { ALL_MENU_KEYS, DEFAULT_MENU_KEYS, menuAkunTersedia, SALES_MENU_KEYS, User, labelMenuSemua } from './shared';
 
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { FormEditAkunInline } from './akun/FormEditAkunInline';
@@ -59,25 +59,7 @@ export function AccountSettingsInline() {
   const [editPimpinanAwal, setEditPimpinanAwal] = useState(false);
   const [editBisaDitugaskan, setEditBisaDitugaskan] = useState(true);
 
-  const menuLabels: Record<string, { label: string; icon: string }> = {
-    'dashboard': { label: 'Analytics Dashboard (KPI)', icon: '📊' },
-    'form-bast': { label: 'Form Review Demo & BAST', icon: '⭐' },
-    'request-design-project': { label: 'Request Design Project', icon: '🏗️' },
-    'ticket-troubleshooting': { label: 'Ticket Troubleshooting', icon: '🎫' },
-    'incentive-pts': { label: 'Incentive Team PTS IVP', icon: '💰' },
-    'project-progress': { label: 'Project Progress', icon: '📊' },
-    'daily-report': { label: 'Daily Report', icon: '📈' },
-    'database-pts': { label: 'Database PTS', icon: '💼' },
-    'unit-movement': { label: 'Unit Movement Log', icon: '🚚' },
-    'tools-team': { label: 'AV Solution Tools', icon: '🧮' },
-    'tools-pustaka': { label: 'Pustaka AV Solution Tools', icon: '📚' },
-    'reminder-schedule': { label: 'Request Schedule', icon: '🗓️' },
-    'picket-showroom': { label: 'Piket Showroom', icon: '🏪' },
-    'learning-center': { label: 'Learning Center', icon: '🎓' },
-    'tech-note': { label: 'Tech Note R&D', icon: '📝' },
-    'kpi-team': { label: 'KPI Team', icon: '📊' },
-    'summary-project': { label: 'Summary Project', icon: '🗂️' },
-  };
+  const menuLabels = labelMenuSemua();
 
   const notify = (type: 'success' | 'error', msg: string) => { setNotification({ type, msg }); setTimeout(() => setNotification(null), 3000); };
   const { kunciSampai, bukaKunci, membuka, muatKunci } = useKunciLogin(notify);
