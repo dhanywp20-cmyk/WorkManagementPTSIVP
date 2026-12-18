@@ -2,6 +2,7 @@
 import type { User } from '../shared';
 import { gayaDashboard } from '@/lib/kelompok/inti';
 import { isPimpinan } from '@/lib/pimpinan';
+import { modulBoleh } from '@/lib/lisensi/klien';
 
 const ADMIN_ROLES = ['admin', 'superadmin'];
 
@@ -10,6 +11,7 @@ export function isAdminRole(u: User): boolean {
 }
 
 export function hasMenu(u: User, key: string): boolean {
+  if (!modulBoleh(key)) return false;
   if (isAdminRole(u)) return true;
   return (u.allowed_menus ?? []).includes(key);
 }

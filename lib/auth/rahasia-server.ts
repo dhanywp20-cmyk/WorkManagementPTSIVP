@@ -1,5 +1,9 @@
 
 import { getAdminClient } from '@/lib/supabase-admin';
+import { FITUR_INTEGRASI } from '@/lib/lisensi/edisi';
+import { fiturAktif } from '@/lib/lisensi/server';
+
+const BUTUH_INTEGRASI = /^(whatsapp|telegram|ai)\./;
 
 const CADANGAN_ENV: Record<string, string | undefined> = {
   'whatsapp.token':     process.env.FONNTE_TOKEN,
@@ -11,6 +15,7 @@ const UMUR_MS = 30_000;
 const cache = new Map<string, { nilai: string | null; sampai: number }>();
 
 export async function bacaRahasia(kunci: string): Promise<string | null> {
+  if (BUTUH_INTEGRASI.test(kunci) && !(await fiturAktif(FITUR_INTEGRASI))) return null;
   const kini = Date.now();
   const tersimpan = cache.get(kunci);
   if (tersimpan && tersimpan.sampai > kini) return tersimpan.nilai;

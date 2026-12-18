@@ -1,8 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { DAFTAR_WIDGET, DASBOR_BAWAAN, EVENT_DASBOR_WIDGET, KUNCI_DASBOR_WIDGET, type KunciWidget, type PengaturanDasbor } from '@/lib/dasbor-widget';
+import { DAFTAR_WIDGET as SEMUA_WIDGET, widgetTersedia, DASBOR_BAWAAN, EVENT_DASBOR_WIDGET, KUNCI_DASBOR_WIDGET, type KunciWidget, type PengaturanDasbor } from '@/lib/dasbor-widget';
 import { muatDasborWidget } from './beranda/useDasborWidget';
+
+const DAFTAR_WIDGET = SEMUA_WIDGET.filter(w => widgetTersedia(w.kunci));
 
 function Saklar({ nilai, onUbah, label, ket, mati }: { nilai: boolean; onUbah: (v: boolean) => void; label: string; ket: string; mati?: boolean }) {
   return (
@@ -45,7 +47,7 @@ export function WidgetDasborInline() {
 
   const ubah = (k: KunciWidget, tampil: boolean) =>
     void simpan({ ...p, sembunyi: tampil ? p.sembunyi.filter(x => x !== k) : [...p.sembunyi, k] });
-  const jumlahTampil = DAFTAR_WIDGET.length - p.sembunyi.length;
+  const jumlahTampil = DAFTAR_WIDGET.filter(w => !p.sembunyi.includes(w.kunci)).length;
 
   return (
     <div className="max-w-3xl space-y-4 p-4">

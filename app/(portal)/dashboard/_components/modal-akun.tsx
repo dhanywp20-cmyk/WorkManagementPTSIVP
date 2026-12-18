@@ -10,7 +10,7 @@ import { createNotification } from '@/lib/notifications';
 import { ConfirmDialog, type ConfirmState, Paginasi, Username, usePaginasi } from '@/components/shared';
 import { labelKelompokPTS, teamTypeDariLabelPTS, useKelompokPTS } from '@/lib/kelompok/inti';
 import { useDivisiSales } from '@/lib/merek/inti';
-import { ALL_MENU_KEYS, DEFAULT_MENU_KEYS, SALES_MENU_KEYS, User } from './shared';
+import { ALL_MENU_KEYS, DEFAULT_MENU_KEYS, menuAkunTersedia, SALES_MENU_KEYS, User } from './shared';
 
 import { Ikon, IkonTeks } from '@/components/shared/Ikon';
 import { FormEditAkunInline } from './akun/FormEditAkunInline';
@@ -254,7 +254,7 @@ export function AccountSettingsInline() {
       <div>
         <label className="block text-xs font-bold mb-2 text-slate-600 tracking-widest uppercase">Menu Access</label>
         <div className="grid grid-cols-2 gap-1.5">
-          {ALL_MENU_KEYS.map(key => {
+          {menuAkunTersedia().map(key => {
             const m = menuLabels[key]; const checked = selected.includes(key);
             if (!m) return null;
             return (

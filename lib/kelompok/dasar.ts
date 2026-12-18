@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { modulBoleh } from '../lisensi/klien';
 
 export const SEMUA_LONCENG = ['tiket', 'require', 'jadwal', 'review'] as const;
 export type Lonceng = typeof SEMUA_LONCENG[number];
@@ -8,6 +9,10 @@ export const LABEL_LONCENG: Record<Lonceng, { ikon: string; label: string }> = {
   require: { ikon: '🏗️', label: 'Require' },
   jadwal:  { ikon: '🗓️', label: 'Reminder' },
   review:  { ikon: '⭐', label: 'Review' },
+};
+
+export const MODUL_LONCENG: Record<Lonceng, string> = {
+  tiket: 'ticket-troubleshooting', require: 'request-design-project', jadwal: 'reminder-schedule', review: 'form-bast',
 };
 
 export type JenisKelompok = 'pts' | 'services' | 'marketing' | 'sales';
@@ -138,6 +143,7 @@ export function loncengTampil(opts: {
   teamType?: string | null;
   lonceng: Lonceng;
 }): boolean {
+  if (!modulBoleh(MODUL_LONCENG[opts.lonceng])) return false;
   if (opts.peranAdmin) return true;
   const k = cariKelompok(opts.teamType);
   if (!k) return true;

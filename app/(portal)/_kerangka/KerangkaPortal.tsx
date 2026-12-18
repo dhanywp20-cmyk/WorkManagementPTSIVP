@@ -20,8 +20,10 @@ import { Ikon } from '@/components/shared/Ikon';
 import { PemuatPindahMenu } from '@/components/shared/LoadingScreen';
 import { AnalyticsIframe } from './AnalyticsIframe';
 import { GridMenuPortal } from './KartuMenuPortal';
-import { BannerLisensi } from '@/components/shared/Lisensi';
+import { BannerLisensi, PengalihSetup } from '@/components/shared/Lisensi';
 import { useKerangkaPortal } from './useKerangkaPortal';
+
+import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
 
 export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   const {
@@ -34,7 +36,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   } = useKerangkaPortal();
   const merekSiap = useMerekSiap();
 
-  if (loading || (!isLoggedIn && !merekSiap)) {
+  if (loading || (!isLoggedIn && !merekSiap) || (WAJIB_LISENSI && isLoggedIn && !lisensi)) {
     return (
       <div className="flex items-center justify-center" style={{ background: 'var(--latar-halaman)', minHeight: '100dvh' }} aria-busy="true">
         <div className="flex flex-col items-center gap-5" style={{ animation: 'fadeIn 400ms ease 200ms both' }}>
@@ -47,6 +49,8 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
 
   if (!isLoggedIn) {
     return (
+      <>
+      <PengalihSetup />
       <LayarMasuk
         onMasuk={(data, token) => {
           setCurrentUser(data);
@@ -56,6 +60,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
         }}
         onSelesai={masukKeDashboard}
       />
+      </>
     );
   }
 

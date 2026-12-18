@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { berkasMasuk, bersihkanSql, buangKunciPemilik, buangMenuPemilik, cariRahasia, gabungSkema, nyalakanLisensi, rapikanPaket } from '../scripts/master/inti.mjs';
+import { berkasMasuk, batasiMenuPaket, bersihkanSql, buangKunciPemilik, buangMenuPemilik, cariRahasia, gabungSkema, jagaSemuaJalur, nyalakanLisensi, rapikanPaket } from '../scripts/master/inti.mjs';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
@@ -38,6 +38,19 @@ cek('semua id demo memakai awalan yang dihapus HAPUS-DATA-DEMO', (demo.match(/'[
 const daftarKunci = buangKunciPemilik("export const A = [\n  'daily-report',\n  'database-pts',\n  'unit-movement',\n];\nconst B = { 'daily-report': 'X',\n  'database-pts': { label: 'Database PTS', icon: 'x' },\n};\nconst C = ['tech-note', 'unit-movement', 'database-pts',\n];\n");
 cek('pilihan menu Database PTS dibuang dari kode lain (User Management, nav)', !daftarKunci.includes('database-pts') && daftarKunci.includes("'unit-movement',\n];") && daftarKunci.includes("'daily-report': 'X',\n};"));
 
+const ubin = buangKunciPemilik("const W = {\n  'unit-movement': ['#f1f5f9', '#334155'], 'database-pts': ['#f0fdfa', '#0f766e'],\n  'database-pts': ['#a', '#b'], 'tech-note': ['#c', '#d'],\n};\n");
+cek('pasangan kunci: nilai di tengah baris ikut terbuang (ubin menu tidak rusak)', !ubin.includes('database-pts') && ubin.includes("'unit-movement': ['#f1f5f9', '#334155'],\n") && ubin.includes("  'tech-note': ['#c', '#d'],\n") && !/:\s*\[[^\]]*\]:/.test(ubin));
+const menuAsli = buangMenuPemilik(readFileSync('app/(portal)/_kerangka/daftar-menu.tsx', 'utf8'));
+cek('daftar menu asli tetap kode yang sah setelah Database PTS dibuang (ikon JSX ikut terbuang utuh)', !/ellipse cx="12" cy="6" rx="7.5"/.test(menuAsli) && menuAsli.includes("'unit-movement': ik(<>"));
+const proxyPaket = jagaSemuaJalur(readFileSync('proxy.ts', 'utf8'));
+cek('paket pelanggan: proxy juga menjaga pindah menu (header RSC), server pemilik tetap hemat', !/key: 'rsc'/.test(proxyPaket) && /matcher: \[\n {4}'\/api\/:path\*',\n {4}'\/\(\(\?!api/.test(proxyPaket)
+  && /key: 'rsc'/.test(readFileSync('proxy.ts', 'utf8')));
+const edisiTs = readFileSync('lib/lisensi/edisi.ts', 'utf8');
+const paketMenu = batasiMenuPaket(readFileSync('lib/lisensi/paket.ts', 'utf8'), 'ticket-troubleshooting, tools-team,integrasi', edisiTs);
+cek('paket bisa dibatasi ke menu tertentu (--menu)', paketMenu.includes("MODUL_PAKET: string[] | null = ['ticket-troubleshooting', 'tools-team', 'integrasi'];"));
+let tolakPiket = false;
+try { batasiMenuPaket(readFileSync('lib/lisensi/paket.ts', 'utf8'), 'picket-showroom', edisiTs); } catch { tolakPiket = true; }
+cek('Piket/Database tidak bisa dimasukkan ke paket pelanggan', tolakPiket && /MODUL_PAKET: string\[\] \| null = null;/.test(readFileSync('lib/lisensi/paket.ts', 'utf8')));
 cek('lisensi dinyalakan hanya di paket pelanggan', nyalakanLisensi(readFileSync('lib/lisensi/mode.ts', 'utf8')).includes('WAJIB_LISENSI: boolean = true'));
 
 console.log('\npackage.json');

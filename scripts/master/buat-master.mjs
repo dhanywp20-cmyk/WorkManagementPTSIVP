@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { berkasMasuk, buangKunciPemilik, buangMenuPemilik, bersihkanSql, cariRahasia, gabungSkema, nyalakanLisensi, rapikanPaket } from './inti.mjs';
+import { berkasMasuk, buangKunciPemilik, buangMenuPemilik, bersihkanSql, cariRahasia, batasiMenuPaket, gabungSkema, jagaSemuaJalur, nyalakanLisensi, rapikanPaket } from './inti.mjs';
 
 const arg = (nama, awal = null) => { const i = process.argv.indexOf(`--${nama}`); return i > 0 ? process.argv[i + 1] : awal; };
 const ada = nama => process.argv.includes(`--${nama}`);
@@ -26,15 +26,29 @@ const UBAH = {
   'app/(portal)/_kerangka/daftar-menu.tsx': buangMenuPemilik,
   'package.json': rapikanPaket,
   'lib/lisensi/mode.ts': nyalakanLisensi,
+  'proxy.ts': jagaSemuaJalur,
+  ...(arg('menu') ? { 'lib/lisensi/paket.ts': t => batasiMenuPaket(t, arg('menu'), fs.readFileSync(path.join(akar, 'lib/lisensi/edisi.ts'), 'utf8')) } : {}),
 };
+const diubah = Object.keys(UBAH).filter(f => /\.(ts|tsx)$/.test(f));
 for (const f of daftar) {
   const asal = path.join(akar, f), tujuan = path.join(tahap, f);
   if (!fs.existsSync(asal)) continue;
   fs.mkdirSync(path.dirname(tujuan), { recursive: true });
   if (UBAH[f]) fs.writeFileSync(tujuan, UBAH[f](fs.readFileSync(asal, 'utf8')));
-  else if (/\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && fs.readFileSync(asal, 'utf8').includes('database-pts')) fs.writeFileSync(tujuan, buangKunciPemilik(fs.readFileSync(asal, 'utf8')));
+  else if (/\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && fs.readFileSync(asal, 'utf8').includes('database-pts')) {
+    fs.writeFileSync(tujuan, buangKunciPemilik(fs.readFileSync(asal, 'utf8')));
+    diubah.push(f);
+  }
   else fs.copyFileSync(asal, tujuan);
 }
+
+const ts = (await import('typescript')).default;
+const rusak = diubah.flatMap(f => {
+  const isi = fs.readFileSync(path.join(tahap, f), 'utf8');
+  const hasil = ts.transpileModule(isi, { fileName: f, reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.Preserve } });
+  return (hasil.diagnostics ?? []).map(d => `${f}: ${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`);
+});
+if (rusak.length) throw new Error(`Berkas rusak setelah diubah pembuat paket:\n${rusak.join('\n')}`);
 
 const panduan = path.join(akar, 'docs', 'master');
 fs.mkdirSync(path.join(tahap, 'PANDUAN'), { recursive: true });

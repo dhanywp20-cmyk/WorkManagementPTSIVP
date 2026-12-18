@@ -1,3 +1,4 @@
+import { modulBoleh } from '@/lib/lisensi/klien';
 import type { ComponentType, SVGProps } from 'react';
 
 export type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
@@ -53,6 +54,8 @@ export const ALL_MENU_KEYS = [
   'learning-center',
   'tech-note',
 ];
+
+export const menuAkunTersedia = () => ALL_MENU_KEYS.filter(k => modulBoleh(k));
 
 export const RESTRICTED_MENU_KEYS = ['project-progress', 'summary-project', 'tools-pustaka'];
 

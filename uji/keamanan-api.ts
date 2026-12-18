@@ -14,6 +14,7 @@ const PUBLIK: Record<string, string> = {
   'auth/register': 'pendaftaran akun tamu (Pending Approval)', 'auth/session': 'cek sesi milik cookie sendiri',
   'auth/2fa': 'tantangan 2FA', 'health': 'tanda hidup tanpa DB', 'galat': 'laporan galat klien (dibatasi)',
   'push/vapid-public-key': 'kunci publik', 'lisensi/status': 'edisi & masa berlaku lisensi, tanpa kunci', 'android': 'info rilis aplikasi', 'android/unduh': 'unduh APK',
+  'setup': 'pemasangan pertama: wajib kunci lisensi bertanda tangan, tertutup setelah admin ada & di server pemilik',
   'kelas/[token]': 'kelas eksternal: token kelas (TOKEN_SAH) + token peserta (x-peserta, di-hash)',
 };
 

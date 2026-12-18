@@ -22,19 +22,20 @@ Paket ini berisi seluruh yang dibutuhkan untuk memasang Work Management Platform
    - **Vercel (cloud)** → [PANDUAN/01-INSTALASI-CLOUD.md](PANDUAN/01-INSTALASI-CLOUD.md)
    - **Server sendiri (lokal / VPS)** → [PANDUAN/02-INSTALASI-LOKAL.md](PANDUAN/02-INSTALASI-LOKAL.md)
 3. Pasang kunci lisensi → [PANDUAN/03-LISENSI.md](PANDUAN/03-LISENSI.md)
-4. Buat akun admin pertama: `npm run buat-admin`
+4. Buka alamat platform: halaman **Pemasangan** muncul otomatis. Tempel kunci lisensi, isi nama perusahaan dan akun admin pertama. (Alternatif lewat terminal: `npm run buat-admin`, lalu pasang kunci di Admin Panel → Lisensi.)
 5. Atur backup sejak hari pertama → [PANDUAN/04-BACKUP.md](PANDUAN/04-BACKUP.md)
 6. Pembaruan versi → [PANDUAN/05-UPDATE.md](PANDUAN/05-UPDATE.md)
 
 ## Edisi
 
-| Menu | Lite | Pro |
-|---|:---:|:---:|
-| Ticket Troubleshooting, Request Schedule, Request Design Project, Form Review Demo & BAST | ✓ | ✓ |
-| Piket Showroom, Daily Report, Unit Movement Log, Project Progress, Summary Project | ✓ | ✓ |
-| Tech Note R&D, KPI Team | ✓ | ✓ |
-| AV Solution Tools | – | ✓ |
-| Learning Center (termasuk kelas eksternal) | – | ✓ |
-| Incentive PTS | – | ✓ |
+| Menu | Lite | Professional | Enterprise |
+|---|:---:|:---:|:---:|
+| Ticket Troubleshooting, Request Schedule, Daily Report, Unit Movement Log | ✓ | ✓ | ✓ |
+| Project Progress, Summary Project, Request Design Project, Form Review Demo & BAST | – | ✓ | ✓ |
+| Tech Note R&D, KPI Team | – | ✓ | ✓ |
+| AV Solution Tools | – | – | ✓ |
+| Learning Center (termasuk kelas eksternal) | – | – | ✓ |
+| Incentive | – | – | ✓ |
+| Integrasi WhatsApp, Telegram, AI & aplikasi Android | – | – | ✓ |
 
-Edisi ditentukan oleh kunci lisensi. Naik dari Lite ke Pro cukup mengganti kunci; data tidak berubah.
+Edisi ditentukan oleh kunci lisensi. Penyedia juga bisa membuat lisensi **custom**: memilih sendiri menu mana yang tampil, di luar susunan edisi. Menu, lonceng notifikasi, kartu dasbor, pencarian, dan pintasan untuk modul yang tidak termasuk lisensi **tidak ditampilkan sama sekali**. Naik edisi cukup memasang kunci baru di Admin Panel → Lisensi; data tidak berubah.

@@ -22,9 +22,14 @@ import { LisensiInline } from './modal-lisensi';
 import { BriefingPagiKartu } from './modal-briefing';
 import { Ikon } from '@/components/shared/Ikon';
 import { KpiRosterInline } from './KpiRosterInline';
+import { modulBoleh } from '@/lib/lisensi/klien';
+
+const MODUL_TAB: Partial<Record<string, string>> = { integrasi: 'integrasi', android: 'integrasi', perbandingan: 'tools-team', kpiRoster: 'kpi-team' };
+type Bagian = 'settings' | 'userManagement' | 'picBrand' | 'kpiRoster' | 'merek' | 'widgetDasbor' | 'kelompok' | 'integrasi' | 'kodeAcara' | 'daftarPilihan' | 'android' | 'kesehatan' | 'perbandingan' | 'keamanan' | 'lisensi';
+const tabTersedia = (k: string) => { const m = MODUL_TAB[k]; return !m || modulBoleh(m); };
 
 export function AdminPanelModal({ initialTab, onClose }: AdminPanelModalProps) {
-  const [activeSection, setActiveSection] = useState<'settings' | 'userManagement' | 'picBrand' | 'kpiRoster' | 'merek' | 'widgetDasbor' | 'kelompok' | 'integrasi' | 'kodeAcara' | 'daftarPilihan' | 'android' | 'kesehatan' | 'perbandingan' | 'keamanan' | 'lisensi'>(initialTab);
+  const [activeSection, setActiveSection] = useState<Bagian>(tabTersedia(initialTab) ? initialTab : 'settings');
 
 const GRUP_NAV: { key: 'organization' | 'appearance' | 'notifications' | 'system'; label: string }[] = [
   { key: 'organization',  label: 'Organisasi' },
@@ -33,7 +38,7 @@ const GRUP_NAV: { key: 'organization' | 'appearance' | 'notifications' | 'system
   { key: 'system',        label: 'Sistem' },
 ];
 
-const navItems: { key: 'settings' | 'userManagement' | 'picBrand' | 'kpiRoster' | 'merek' | 'widgetDasbor' | 'kelompok' | 'integrasi' | 'kodeAcara' | 'daftarPilihan' | 'android' | 'kesehatan' | 'perbandingan' | 'keamanan' | 'lisensi'; group: typeof GRUP_NAV[number]['key']; label: string; icon: React.ReactElement; color: string; activeBg: string; activeBorder: string; activeText: string }[] = [
+const navItems: { key: Bagian; group: typeof GRUP_NAV[number]['key']; label: string; icon: React.ReactElement; color: string; activeBg: string; activeBorder: string; activeText: string }[] = [
     {
       key: 'settings',
       group: 'organization',
@@ -177,7 +182,7 @@ const navItems: { key: 'settings' | 'userManagement' | 'picBrand' | 'kpiRoster' 
           <div role="tablist" aria-label="Bagian Admin Panel"
             className="flex-1 p-2 sm:p-3 flex flex-row overflow-x-auto sm:flex-col gap-1 sm:gap-0.5 sm:overflow-y-auto">
             {GRUP_NAV.map((grup, gi) => {
-              const items = navItems.filter(n => n.group === grup.key);
+              const items = navItems.filter(n => n.group === grup.key && tabTersedia(n.key));
               if (items.length === 0) return null;
               return (
                 <div key={grup.key} className={`flex flex-row sm:flex-col shrink-0 sm:shrink gap-1 sm:gap-0.5 ${gi > 0 ? 'sm:mt-4 pl-2 sm:pl-0 ml-1 sm:ml-0 border-l sm:border-l-0 border-white/10' : ''}`}>

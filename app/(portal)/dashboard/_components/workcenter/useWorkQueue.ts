@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { User } from '../shared';
 import { isAdminRole, isTeamMember } from '../widgets/permissions';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import { hariIni as todayStr, keadaanJadwal, statDari } from '@/lib/checklist/inti';
 import { antreanAssignDesain, selisihHari as daysBetween, tambahHari as addDays, tugasPiket, tugasRequestDesain, tugasReviewInternal } from './tugasLintasMenu';
 
@@ -204,7 +205,7 @@ export function useWorkQueue(user: User): WorkQueueResult {
         if (alive) setError(true);
       }
 
-      if (alive) { setItems(list); setLoading(false); }
+      if (alive) { setItems(list.filter(i => modulBoleh(i.menuKey))); setLoading(false); }
     })();
     return () => { alive = false; };
   }, [user.id, user.username, user.full_name]);

@@ -14,7 +14,7 @@ import { kembaliTerang } from '@/components/shared/Tema';
 import { catatPemakaian } from '@/lib/pemakaian';
 import { pasangMiring3D } from '@/lib/miring3d';
 import { useLisensi } from '@/components/shared/Lisensi';
-import { menuBoleh } from '@/lib/lisensi/inti';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 
 export function useKerangkaPortal() {
@@ -98,7 +98,7 @@ export function useKerangkaPortal() {
   const visibleMenuItems: MenuItem[] = useMemo(() => {
     if (!kunciMenu) return [];
     const izin = kunciMenu.split(',');
-    return (kunciMenu === '*' ? DAFTAR_MENU : DAFTAR_MENU.filter(m => izin.includes(m.key))).filter(m => menuBoleh(m.key, lisensi));
+    return (kunciMenu === '*' ? DAFTAR_MENU : DAFTAR_MENU.filter(m => izin.includes(m.key))).filter(m => modulBoleh(m.key));
   }, [kunciMenu, lisensi]);
 
   const sesiBerakhir = useCallback(() => {

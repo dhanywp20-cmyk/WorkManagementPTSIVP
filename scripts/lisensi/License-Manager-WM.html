@@ -94,7 +94,8 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
       <div><span class="label">Jenis lisensi</span>
         <div class="pilih" id="pilihJenis"><button type="button" data-v="penuh" aria-pressed="true">Penuh</button><button type="button" data-v="demo" aria-pressed="false">Demo</button></div></div>
       <div><span class="label">Edisi</span>
-        <div class="pilih" id="pilihEdisi"><button type="button" data-v="lite" aria-pressed="false">Lite</button><button type="button" data-v="pro" aria-pressed="true">Pro</button></div></div>
+        <div class="pilih" id="pilihEdisi"><button type="button" data-v="lite" aria-pressed="false">Lite</button><button type="button" data-v="professional" aria-pressed="true">Professional</button><button type="button" data-v="enterprise" aria-pressed="false">Enterprise</button></div>
+        <p class="redup" id="ringkasEdisi" style="margin:8px 0 0"></p></div>
       <label>Nama pelanggan<input type="text" id="pelanggan" maxlength="80" placeholder="PT Contoh Sejahtera"></label>
     </div>
     <div class="kisi" style="margin-top:12px">
@@ -104,16 +105,22 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
       <div>
         <span class="label">Masa berlaku</span>
         <div class="pilih" id="pilihMasa">
-          <button type="button" data-v="hari" aria-pressed="false">Custom hari</button>
           <button type="button" data-v="1" aria-pressed="true">1 tahun</button>
+          <button type="button" data-v="2" aria-pressed="false">2 tahun</button>
           <button type="button" data-v="3" aria-pressed="false">3 tahun</button>
+          <button type="button" data-v="bulan" aria-pressed="false">Custom bulan</button>
+          <button type="button" data-v="hari" aria-pressed="false">Custom hari</button>
           <button type="button" data-v="selamanya" aria-pressed="false">Seumur hidup</button>
         </div>
         <label id="bungkusHari" class="sembunyi" style="margin-top:8px">Jumlah hari<input type="number" id="jumlahHari" min="1" max="3650" value="30"></label>
+        <label id="bungkusBulan" class="sembunyi" style="margin-top:8px">Jumlah bulan<input type="number" id="jumlahBulan" min="1" max="120" value="6"></label>
         <p class="redup" id="ringkasMasa" style="margin:8px 0 0"></p>
       </div>
       <label>Catatan (opsional)<input type="text" id="catatan" maxlength="120" placeholder="No. kontrak / invoice / PIC"></label>
     </div>
+    <div style="margin-top:12px"><span class="label">Menu yang tampil di platform pelanggan <span id="tandaCustom" class="redup"></span></span>
+      <div id="daftarMenu" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-top:6px"></div>
+      <p class="redup" style="margin:6px 0 0">Terisi otomatis sesuai edisi. Centang atau hapus centang untuk lisensi custom. Piket Showroom &amp; Database PTS khusus server Anda, tidak bisa dijual.</p></div>
     <div class="baris" style="margin-top:14px">
       <button class="tombol utama" type="button" id="terbitkan" disabled>Terbitkan kunci</button>
       <span class="redup" id="alasanNonaktif">Muat kunci privat dulu.</span>
@@ -166,7 +173,29 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
   const SIMPAN = 'wm-lisensi-riwayat-v1';
   const POLA_DOMAIN = /^[a-z0-9*.-]{1,253}$/;
   const $ = id => document.getElementById(id);
-  const keadaan = { privat: null, jenis: 'penuh', edisi: 'pro', masa: '1' };
+  const keadaan = { privat: null, jenis: 'penuh', edisi: 'professional', masa: '1' };
+  const NAMA_EDISI = { lite: 'Lite', professional: 'Professional', enterprise: 'Enterprise', pro: 'Enterprise' };
+  const URUTAN = { lite: 0, professional: 1, enterprise: 2 };
+  const MODUL = [
+    ['ticket-troubleshooting', 'Ticket Troubleshooting', 'lite'], ['reminder-schedule', 'Request Schedule', 'lite'], ['daily-report', 'Daily Report', 'lite'],
+    ['unit-movement', 'Unit Movement', 'lite'],
+    ['project-progress', 'Project Progress', 'professional'], ['summary-project', 'Summary Project', 'professional'],
+    ['request-design-project', 'Request Design Project', 'professional'], ['form-bast', 'Form Review & BAST', 'professional'],
+    ['tech-note', 'Tech Note', 'professional'], ['kpi-team', 'KPI Team', 'professional'],
+    ['tools-team', 'AV Solution Tools', 'enterprise'], ['learning-center', 'Learning Center', 'enterprise'], ['incentive-pts', 'Incentive', 'enterprise'],
+    ['integrasi', 'Integrasi WhatsApp/Telegram/AI & Android', 'enterprise'],
+  ];
+  const namaEdisi = e => NAMA_EDISI[e] || e;
+  const bawaanEdisi = e => MODUL.filter(([, , m]) => URUTAN[m] <= URUTAN[e]).map(([k]) => k);
+  const menuDipilih = () => [...document.querySelectorAll('#daftarMenu input:checked')].map(x => x.value);
+  const menuCustom = () => { const p = menuDipilih(), b = bawaanEdisi(keadaan.edisi); return p.length !== b.length || p.some(k => !b.includes(k)); };
+  function tandaiCustom() { $('tandaCustom').textContent = menuCustom() ? '· CUSTOM' : ''; }
+  function gambarTambahan(pilihan) {
+    const aktif = new Set(pilihan || bawaanEdisi(keadaan.edisi));
+    $('daftarMenu').innerHTML = MODUL.map(([k, n, e]) => `<label style="display:flex;align-items:center;gap:6px;font-weight:500"><input type="checkbox" value="${k}"${aktif.has(k) ? ' checked' : ''}>${esc(n)} <span class="redup" style="font-size:11px">${namaEdisi(e)}</span></label>`).join('');
+    $('ringkasEdisi').textContent = `${bawaanEdisi(keadaan.edisi).length} menu bawaan; atur di daftar Menu yang tampil.`;
+    tandaiCustom();
+  }
 
   const b64keByte = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const byteKeB64url = b => { let s = ''; b.forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -174,7 +203,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
   const bersihPem = t => t.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
   const hariIniWib = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
   const tambahHari = (iso, n) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  const tambahTahun = (iso, n) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCFullYear(d.getUTCFullYear() + n); return d.toISOString().slice(0, 10); };
+  const tambahBulan = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const akhir = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, m - 1 + n, Math.min(d, akhir))).toISOString().slice(0, 10); };
   const tgl = iso => (iso ? new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Seumur hidup');
   const sisaHari = iso => (iso ? Math.ceil((Date.parse(`${iso}T23:59:59+07:00`) - Date.now()) / 864e5) : null);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -203,15 +232,17 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     if (keadaan.jenis === 'demo') { setPilihan('pilihMasa', 'masa', 'hari'); $('jumlahHari').value = 30; }
     else if (keadaan.masa === 'hari') setPilihan('pilihMasa', 'masa', '1');
   });
-  pasangPilihan('pilihEdisi', 'edisi');
+  pasangPilihan('pilihEdisi', 'edisi', () => gambarTambahan());
+  $('daftarMenu').addEventListener('change', () => { tandaiCustom(); perbarui(); });
   pasangPilihan('pilihMasa', 'masa');
-  ['jumlahHari', 'pelanggan', 'domain'].forEach(id => $(id).addEventListener('input', perbarui));
+  ['jumlahHari', 'jumlahBulan', 'pelanggan', 'domain'].forEach(id => $(id).addEventListener('input', perbarui));
 
   function kedaluwarsa() {
     const hari = hariIniWib();
     if (keadaan.masa === 'selamanya') return null;
     if (keadaan.masa === 'hari') { const n = Math.floor(Number($('jumlahHari').value)); return n >= 1 && n <= 3650 ? tambahHari(hari, n - 1) : undefined; }
-    return tambahHari(tambahTahun(hari, Number(keadaan.masa)), -1);
+    if (keadaan.masa === 'bulan') { const n = Math.floor(Number($('jumlahBulan').value)); return n >= 1 && n <= 120 ? tambahHari(tambahBulan(hari, n), -1) : undefined; }
+    return tambahHari(tambahBulan(hari, Number(keadaan.masa) * 12), -1);
   }
 
   function isian() {
@@ -223,15 +254,17 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     if (domain.length > 10) return { galat: 'Maksimal 10 domain.' };
     const salah = domain.find(d => !POLA_DOMAIN.test(d) || d.startsWith('http') || d.includes('/'));
     if (salah) return { galat: `Domain tidak valid: ${salah}` };
-    if (sampai === undefined) return { galat: 'Jumlah hari harus 1 sampai 3650.' };
+    if (sampai === undefined) return { galat: keadaan.masa === 'bulan' ? 'Jumlah bulan harus 1 sampai 120.' : 'Jumlah hari harus 1 sampai 3650.' };
     if (keadaan.jenis === 'demo' && !sampai) return { galat: 'Lisensi demo wajib punya masa berlaku.' };
+    if (!menuDipilih().length) return { galat: 'Centang minimal satu menu.' };
     return { pelanggan, domain, sampai };
   }
 
   function perbarui() {
     $('bungkusHari').classList.toggle('sembunyi', keadaan.masa !== 'hari');
+    $('bungkusBulan').classList.toggle('sembunyi', keadaan.masa !== 'bulan');
     const sampai = kedaluwarsa();
-    $('ringkasMasa').textContent = sampai === undefined ? 'Jumlah hari harus 1 sampai 3650.'
+    $('ringkasMasa').textContent = sampai === undefined ? 'Jumlah tidak valid.'
       : sampai ? `Berlaku sampai ${tgl(sampai)} (${sisaHari(sampai)} hari), pukul 23.59 WIB.` : 'Tanpa tanggal berakhir.';
     const i = isian();
     $('terbitkan').disabled = !!i.galat;
@@ -273,6 +306,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     const i = isian(); if (i.galat) return pesan('pesanTerbit', false, i.galat);
     const klaim = { v: 1, id: crypto.randomUUID(), pelanggan: i.pelanggan, edisi: keadaan.edisi, domain: i.domain, terbit: new Date().toISOString(), kedaluwarsa: i.sampai };
     if (keadaan.jenis === 'demo') klaim.demo = true;
+    if (menuCustom()) klaim.modul = MODUL.map(([k]) => k).filter(k => menuDipilih().includes(k));
     const isi = `WM1.${byteKeB64url(new TextEncoder().encode(JSON.stringify(klaim)))}`;
     const tanda = new Uint8Array(await crypto.subtle.sign({ name: 'Ed25519' }, keadaan.privat, new TextEncoder().encode(isi)));
     const kunci = `${isi}.${byteKeB64url(tanda)}`;
@@ -281,21 +315,20 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     terakhir = { ...klaim, jenis: keadaan.jenis, catatan: $('catatan').value.trim(), kunci };
     tulisRiwayat([terakhir, ...bacaRiwayat()]);
     $('kunciHasil').value = kunci; $('hasil').classList.remove('sembunyi');
-    pesan('pesanTerbit', true, `Lisensi ${keadaan.jenis === 'demo' ? 'DEMO ' : ''}${keadaan.edisi === 'pro' ? 'Pro' : 'Lite'} untuk ${klaim.pelanggan} berhasil dibuat.`);
+    pesan('pesanTerbit', true, `Lisensi ${keadaan.jenis === 'demo' ? 'DEMO ' : ''}${namaEdisi(keadaan.edisi)} untuk ${klaim.pelanggan} berhasil dibuat.`);
     tampilkanRiwayat();
   });
 
   const salin = (teks, tombol) => navigator.clipboard.writeText(teks).then(() => { const a = tombol.textContent; tombol.textContent = 'Tersalin'; setTimeout(() => { tombol.textContent = a; }, 1400); });
   const instruksi = r => [
     `Kunci lisensi Work Management - ${r.pelanggan}`,
-    `Edisi: ${r.edisi === 'pro' ? 'Pro' : 'Lite'}${r.demo ? ' (DEMO)' : ''}`,
+    `Edisi: ${namaEdisi(r.edisi)}${r.modul?.length ? ' (custom: ' + r.modul.join(', ') + ')' : ''}${r.demo ? ' (DEMO)' : ''}`,
     `Berlaku sampai: ${tgl(r.kedaluwarsa)}`,
     `Domain: ${r.domain.length ? r.domain.join(', ') : 'semua alamat'}`,
     '',
     'Cara memasang:',
-    '1. Vercel: Settings > Environment Variables > tambah LISENSI_KUNCI (Production), isi dengan kunci di bawah, lalu Redeploy.',
-    '   Server lokal: tambahkan baris LISENSI_KUNCI=<kunci> di .env.local, lalu jalankan ulang aplikasi.',
-    '2. Cek di Admin Panel > Lisensi.',
+    '1. Server baru: buka alamat platform, halaman Pemasangan muncul. Tempel kunci di kolom Kunci lisensi.',
+    '2. Server yang sudah berjalan: masuk sebagai admin > Admin Panel > Lisensi > tempel kunci > Pasang kunci.',
     '',
     r.kunci,
   ].join('\n');
@@ -314,7 +347,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
       return `<tr>
         <td><b>${esc(x.pelanggan)}</b>${x.catatan ? `<div class="redup">${esc(x.catatan)}</div>` : ''}</td>
         <td>${x.demo ? '<span class="lencana l-demo">Demo</span>' : '<span class="lencana l-netral">Penuh</span>'}</td>
-        <td>${x.edisi === 'pro' ? 'Pro' : 'Lite'}</td>
+        <td>${namaEdisi(x.edisi)}</td>
         <td class="mono">${x.domain.length ? x.domain.map(esc).join('<br>') : 'Semua'}</td>
         <td style="white-space:nowrap">${tgl(x.terbit)}</td>
         <td style="white-space:nowrap">${tgl(x.kedaluwarsa)}</td>
@@ -330,7 +363,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     const x = bacaRiwayat().find(r => r.id === (b.dataset.salin || b.dataset.ulang)); if (!x) return;
     if (b.dataset.salin) return salin(x.kunci, b);
     $('pelanggan').value = x.pelanggan; $('domain').value = x.domain.join('\n'); $('catatan').value = x.catatan || '';
-    setPilihan('pilihEdisi', 'edisi', x.edisi);
+    setPilihan('pilihEdisi', 'edisi', x.edisi === 'pro' ? 'enterprise' : x.edisi); gambarTambahan(x.modul);
     setPilihan('pilihJenis', 'jenis', x.demo ? 'demo' : 'penuh');
     $('pilihMasa').querySelector('[data-v="selamanya"]').disabled = !!x.demo;
     setPilihan('pilihMasa', 'masa', x.demo ? 'hari' : '1');
@@ -383,7 +416,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
     $('hasilPeriksa').innerHTML = `<div class="pesan ${r.sah ? 'ok' : 'galat'}">${r.sah ? 'Kunci asli dan berlaku' : esc(r.alasan)}</div>` + (k ? `<dl class="detail">
       <dt>Pelanggan</dt><dd>${esc(k.pelanggan)}</dd>
       <dt>Jenis</dt><dd>${k.demo ? 'Demo' : 'Penuh'}</dd>
-      <dt>Edisi</dt><dd>${k.edisi === 'pro' ? 'Pro' : 'Lite'}</dd>
+      <dt>Edisi</dt><dd>${namaEdisi(k.edisi)}${k.modul?.length ? ' (custom: ' + k.modul.map(esc).join(', ') + ')' : ''}</dd>
       <dt>Domain</dt><dd>${k.domain.length ? k.domain.map(esc).join(', ') : 'Semua alamat'}</dd>
       <dt>Terbit</dt><dd>${tgl(k.terbit)}</dd>
       <dt>Berakhir</dt><dd>${tgl(k.kedaluwarsa)}${k.kedaluwarsa ? ` (${sisaHari(k.kedaluwarsa)} hari)` : ''}</dd>
@@ -391,6 +424,7 @@ td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
   });
 
   if (!window.isSecureContext || !crypto.subtle) pesan('pesanKunci', false, 'Browser tidak mendukung kriptografi di halaman ini. Buka file dengan Chrome atau Edge.');
+  gambarTambahan();
   perbarui();
   tampilkanRiwayat();
 })();

@@ -52,7 +52,6 @@ Tanpa GitHub: pasang Vercel CLI (`npm i -g vercel`), lalu jalankan `vercel` dari
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon key |
    | `SUPABASE_SERVICE_ROLE_KEY` | service_role key (rahasia) |
    | `SUPABASE_JWT_SECRET` | JWT Secret (rahasia) |
-   | `LISENSI_KUNCI` | kunci dari penyedia platform — lihat [03-LISENSI.md](03-LISENSI.md) |
    | `CRON_SECRET` | acak 32+ karakter (`openssl rand -hex 32`) |
    | `NEXT_PUBLIC_APP_URL` | alamat platform, mis. `https://wm.perusahaan.com` |
 
@@ -78,6 +77,6 @@ Masuk ke `/dashboard` dengan akun itu, lalu atur **Admin Panel**: Merek (logo & 
 ## 5. Pemeriksaan akhir
 
 - [ ] `https://<alamat>/api/health` menjawab `{"ok":true}`
-- [ ] Login admin berhasil, Admin Panel → **Lisensi** menunjukkan edisi yang benar
+- [ ] Halaman Pemasangan selesai, login admin berhasil, Admin Panel → **Lisensi** menunjukkan edisi yang benar
 - [ ] Unggah satu foto (mis. di Ticket) berhasil — bucket Storage terpasang
 - [ ] Backup pertama sudah dibuat — [04-BACKUP.md](04-BACKUP.md)

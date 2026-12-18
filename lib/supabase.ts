@@ -127,8 +127,8 @@ const fetchServices: typeof fetch = async (input, init) => {
 };
 
 export const supabaseServices = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_SERVICES_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_SERVICES_ANON_KEY!,
+  process.env.NEXT_PUBLIC_SUPABASE_SERVICES_URL || 'https://services-belum-diatur.invalid',
+  process.env.NEXT_PUBLIC_SUPABASE_SERVICES_ANON_KEY || 'belum-diatur',
   { global: { fetch: denganUnggahTahan(fetchServices) } },
 );
 

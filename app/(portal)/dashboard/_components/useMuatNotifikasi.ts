@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
+import { urlBoleh } from '@/lib/lisensi/klien';
 import { ingat } from '@/lib/cache-singkat';
 import { supabase } from '@/lib/supabase';
 import { ambilBawahan } from '@/lib/atasan';
@@ -361,7 +362,7 @@ export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
         .eq('is_read', false)
         .order('created_at', { ascending: false })
         .limit(30);
-      setPersonalNotifs((pn ?? []).map((n) => ({
+      setPersonalNotifs((pn ?? []).filter(n => urlBoleh(n.action_url)).map((n) => ({
         id: n.id,
         type: 'ticket' as const,
         title: n.title,

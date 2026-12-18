@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { issueDbToken } from '@/lib/auth/db-token';
 import { akunTertunda, PESAN_TERTUNDA } from '@/lib/auth/akun-tertunda';
+import { statusLisensi } from '@/lib/lisensi/server';
 
 export const SESSION_HOURS = 30 * 24;
 export const BATAS_GAGAL_USER = 5;
@@ -105,9 +106,10 @@ export async function selesaikanMasuk(supabase: SupabaseClient, user: UserMasuk,
 
   const { data: pim } = await supabase.from('users').select('pimpinan').eq('id', user.id).maybeSingle();
   const userKeluar = { ...user, pimpinan: pim?.pimpinan === true };
+  const lisensi = await statusLisensi(request.nextUrl.host);
   const response = NextResponse.json({
     user: userKeluar,
-    db_token: issueDbToken(user as Parameters<typeof issueDbToken>[0]),
+    db_token: lisensi.sah ? issueDbToken(user as Parameters<typeof issueDbToken>[0]) : null,
     ...tambahan,
   });
   response.cookies.set('ivp_session', sessionToken, {

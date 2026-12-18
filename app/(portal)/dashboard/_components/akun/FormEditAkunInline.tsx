@@ -3,6 +3,7 @@
 import { User, JABATAN_LIST, JABATAN_CONFIG, ALL_MENU_KEYS } from '../shared';
 import { IkonTeks } from '@/components/shared/Ikon';
 import { Ikon } from '@/components/shared/Ikon';
+import { modulBoleh } from '@/lib/lisensi/klien';
 import React from 'react';
 
 export interface FormEditAkunInlineProps {
@@ -159,7 +160,7 @@ export function FormEditAkunInline({ MenuPermissionSelector, daftarDivisi, editA
             </p>
           </div>
         )}
-        {editingUser.role !== 'team' && (
+        {editingUser.role !== 'team' && modulBoleh('picket-showroom') && (
           <div className="formulir:col-span-3 space-y-3">
             <div>
             <label className="block text-xs font-bold mb-1 text-slate-600 uppercase tracking-widest"><IkonTeks nama="🏪" />Piket Showroom — Yang Dilihat</label>

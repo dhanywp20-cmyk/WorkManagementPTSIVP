@@ -34,6 +34,7 @@ export const berkasMasuk = f => !KECUALI_AWALAN.some(a => f.startsWith(a)) && (!
 export function buangMenuPemilik(teks) {
   let s = teks.replace(/\r\n/g, '\n');
   s = s.replace(/\n {2}\{\n {4}title: 'Database PTS',[\s\S]*?\n {2}\},(?=\n)/, '');
+  s = s.replace(/\n {2}'database-pts': ik\(<>[\s\S]*?\n {2}<\/>\),(?=\n)/, '');
   s = s.replace(/'database-pts', ?/g, '').replace(/, ?'database-pts'/g, '');
   s = s.replace(/\n {2}'database-pts': [^\n]*/g, '');
   if (/database-pts|Database PTS|1drv\.ms\/f\//.test(s)) throw new Error('Menu Database PTS masih tersisa di daftar-menu.tsx');
@@ -42,8 +43,11 @@ export function buangMenuPemilik(teks) {
 
 export function buangKunciPemilik(teks) {
   let s = teks.replace(/\r\n/g, '\n');
-  s = s.replace(/\n[ \t]*'database-pts'\s*:[^\n]*,(?=\n)/g, '');
   s = s.replace(/\n[ \t]*'database-pts',(?=\n)/g, '');
+  const NILAI = String.raw`(?:\[[^\]\n]*\]|'[^'\n]*'|\{[^}\n]*\}|[^,\n}\]]+)`;
+  s = s.replace(new RegExp(String.raw`\n[ \t]*'database-pts'[ \t]*:[ \t]*${NILAI},?[ \t]*(?=\n)`, 'g'), '');
+  s = s.replace(new RegExp(String.raw`,[ \t]*'database-pts'[ \t]*:[ \t]*${NILAI}(?=[ \t]*[,}\n])`, 'g'), '');
+  s = s.replace(new RegExp(String.raw`'database-pts'[ \t]*:[ \t]*${NILAI},[ \t]*`, 'g'), '');
   s = s.replace(/'database-pts',[ \t]*/g, '').replace(/,[ \t]*'database-pts'/g, '');
   return s;
 }
@@ -51,6 +55,23 @@ export function buangKunciPemilik(teks) {
 export function nyalakanLisensi(teks) {
   const s = teks.replace(/WAJIB_LISENSI: boolean = false/, 'WAJIB_LISENSI: boolean = true');
   if (!s.includes('WAJIB_LISENSI: boolean = true')) throw new Error('Saklar lisensi di lib/lisensi/mode.ts tidak ditemukan');
+  return s;
+}
+
+export function jagaSemuaJalur(teks) {
+  const s = teks.replace(/\r\n/g, '\n').replace(/\n {4}\{\n {6}source: ('[^\n]+'),\n {6}missing: \[\{ type: 'header', key: 'rsc' \}\],\n {4}\},/, '\n    $1,');
+  if (/key: 'rsc'/.test(s)) throw new Error('Pengecualian header RSC di proxy.ts tidak bisa dibuang');
+  return s;
+}
+
+export function batasiMenuPaket(teks, menu, edisiTs) {
+  const sah = new Set([...edisiTs.matchAll(/kunci: '([a-z-]+)', nama: '[^']+', edisi:/g)].map(m => m[1]));
+  if (edisiTs.includes('kunci: FITUR_INTEGRASI')) sah.add('integrasi');
+  const daftar = [...new Set(menu.split(',').map(x => x.trim()).filter(Boolean))];
+  const salah = daftar.filter(k => !sah.has(k));
+  if (!daftar.length || salah.length) throw new Error(`Menu paket tidak dikenal: ${salah.join(', ') || '(kosong)'}. Pilihan: ${[...sah].join(', ')}`);
+  const s = teks.replace('export const MODUL_PAKET: string[] | null = null;', `export const MODUL_PAKET: string[] | null = ${JSON.stringify(daftar).replace(/"/g, "'").replace(/,/g, ', ')};`);
+  if (s === teks) throw new Error('Saklar MODUL_PAKET di lib/lisensi/paket.ts tidak ditemukan');
   return s;
 }
 
