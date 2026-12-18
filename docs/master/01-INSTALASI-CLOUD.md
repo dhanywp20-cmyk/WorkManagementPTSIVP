@@ -72,7 +72,16 @@ cp .env.example .env.local      # isi NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERV
 npm run buat-admin
 ```
 
-Masuk ke `/dashboard` dengan akun itu, lalu atur **Admin Panel**: Merek (logo & nama perusahaan), pengguna, kelompok, dan integrasi.
+Masuk ke `/dashboard` dengan akun itu, lalu atur **Admin Panel**: Merek, pengguna, kelompok, dan integrasi.
+
+Logo, foto gedung, dan nama "Perusahaan Anda" bawaan hanya contoh. Ganti di **Admin Panel → Pengaturan Merek**:
+
+- Logo, Nama Perusahaan, Nama Portal, dan Kredit Pembuat
+- **Nama Penyetuju Dokumen**: nama yang tercetak di kolom Disetujui/Diperiksa pada dokumen SLD dan LED (AV Solution Tools)
+- Bagian Halaman Login: gambar gedung, gambar di dalam huruf, teks huruf besar (bawaan `WM`), dan warna
+- Nama setiap menu: **Admin Panel → Nama Menu**
+
+Logo watermark SLD diganti dari menu SLD → Watermark logo → Ganti logo.
 
 ## 5. Pemeriksaan akhir
 

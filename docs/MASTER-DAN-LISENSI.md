@@ -90,11 +90,31 @@ Pilihan menu: `ticket-troubleshooting`, `reminder-schedule`, `daily-report`, `un
 
 | Ikut | Tidak ikut |
 |---|---|
-| Kode aplikasi (saklar lisensi menyala), `public/`, `scripts/master/`, `vercel.json`, `.env.example` | `.github/`, `docs/` (audit internal), `sql/`, `arsip/`, `android/`, `e2e/`, `uji/`, `scripts/` selain `scripts/master/` (termasuk License Manager), `supabase/migrations/` |
+| Kode aplikasi (saklar lisensi menyala), `public/`, `scripts/master/buat-admin.mjs`, `vercel.json`, `.env.example` | `.github/`, `docs/` (audit internal), `sql/`, `arsip/`, `android/`, `e2e/`, `uji/`, `scripts/` lain (pembuat paket, License Manager), `supabase/migrations/` |
 | `database/INSTAL-DATABASE-LENGKAP.sql` (satu file, tanpa data, kunci & ref project diganti placeholder) + `DATA-DEMO.sql` | Data basis data, file `.env*`, kunci privat |
 | `PANDUAN/` dari `docs/master/` | Menu **Database PTS** beserta tautan OneDrive pemilik |
 
-Pembuatan dibatalkan otomatis bila masih ditemukan JWT, kunci rahasia Supabase, kunci privat, atau tautan OneDrive pemilik.
+Pembuatan dibatalkan otomatis bila masih ditemukan JWT, kunci rahasia Supabase, kunci privat, tautan OneDrive pemilik, tulisan **DWP**, nama **IndoVisual**, atau gambar `IVP_Background`.
+
+### Merek pemilik di paket jual
+
+Server pemilik tidak berubah: logo, foto gedung, "IndoVisual Professional Tools", "Created by DWP", dan penyetuju dokumen "DWP" tetap seperti sekarang. Pembersihan hanya terjadi saat ZIP dibuat, diatur di `scripts/master/netral.mjs`:
+
+| Di server pemilik | Di paket jual |
+|---|---|
+| Logo WorkFlow, favicon & ikon aplikasi | Logo contoh tiga batang biru (`scripts/master/merek-contoh/`) |
+| Foto gedung kantor (login & huruf besar), `IVP_Background.png` | Ilustrasi gedung kantor contoh, `latar-dasbor.webp` |
+| Watermark SLD IndoVisual | Watermark contoh "Work Management Platform" |
+| Kredit "Created by DWP", penyetuju SLD/LED "DWP" | Kosong; pembeli mengisi di Pengaturan Merek |
+| Nama perusahaan IndoVisual, portal "PTS Portal", huruf login "PTS" | "Perusahaan Anda", "Portal Tim", huruf "WM" |
+| Judul tab "Dashboard PTS IVP - IndoVisual", footer cetak tiket/request/LED, header KPI "INDOVISUAL GROUP", prompt asisten AI | Judul netral; header KPI memakai Nama Perusahaan dari Pengaturan Merek |
+| Token integrasi `dwp_…` | `wm_…` |
+
+Nama penyetuju dokumen SLD & LED kini diatur di **Pengaturan Merek → Nama Penyetuju Dokumen**. Di server pemilik bawaannya tetap "DWP".
+
+Bila menambah tulisan baru yang menyebut DWP atau IndoVisual di kode, `npm test` (`uji/paket-netral.ts`) langsung gagal. Tambahkan penggantinya di `GANTI_TEKS` dalam `netral.mjs`.
+
+Yang **belum** dinetralkan, karena terkait struktur tim pemilik: tipe tim "Team PTS IVP / UMP / MVI", daftar divisi sales bawaan (IVP, MVI, IOC…), dan brand MVI/IVP di Incentive PTS.
 
 ## 4. Backup penuh platform pemilik
 

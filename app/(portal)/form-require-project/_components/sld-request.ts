@@ -1,4 +1,5 @@
 import { esc } from '@/lib/teks-aman';
+import { merek } from '@/lib/merek/inti';
 import { bersihkanDok } from '@/lib/sld/dok';
 import { barisPerangkat, type BarisPerangkat } from '@/lib/sld/turunan';
 import { jumlahRuang, namaRuangKe, semuaRuang } from '@/lib/sld/ruang';
@@ -42,7 +43,7 @@ export function dokTautanSld(requestId: string, t: Pick<TautanSld, 'id' | 'versi
   let p = simpanan.get(kunci);
   if (!p) {
     p = fetch(`${api(requestId)}?tautan=${encodeURIComponent(t.id)}&v=${t.versi}`, { credentials: 'include' })
-      .then(r => (r.ok ? r.json() : null)).then(j => (j?.ok ? bersihkanDok(j.sld.data) : null)).catch(() => null);
+      .then(r => (r.ok ? r.json() : null)).then(j => (j?.ok ? bersihkanDok(j.sld.data, merek().penyetujuDokumen) : null)).catch(() => null);
     p.then(d => { if (!d) simpanan.delete(kunci); });
     simpanan.set(kunci, p);
   }

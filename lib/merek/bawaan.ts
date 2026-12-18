@@ -8,6 +8,7 @@ export interface Merek extends MerekLogin {
   namaPerusahaan: string;
   kredit: string;
   kontakDukungan: string;
+  penyetujuDokumen: string;
   logoUrl: string;
   warnaUtama: string;
   warnaUtama2: string;
@@ -32,6 +33,7 @@ export const MEREK_BAWAAN: Merek = {
   namaPerusahaan: 'IndoVisual Professional Tools',
   kredit: 'Created by DWP',
   kontakDukungan: '',
+  penyetujuDokumen: 'DWP',
   logoUrl: '/logo-mark.png',
   warnaUtama: '#e11d48',
   warnaUtama2: '#be123c',

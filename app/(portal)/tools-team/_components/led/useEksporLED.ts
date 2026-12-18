@@ -1,6 +1,7 @@
 'use client';
 import { bukaCetak, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
 import { svgLembar } from '@/lib/lembar-svg';
+import { merek } from '@/lib/merek/inti';
 import { f } from '../bersama/ui';
 import { ringkasanDaya, seksiCetakDaya } from './daya/teks';
 import { ringkasanKoneksiMulti, seksiCetakKoneksiMulti } from './koneksi/teks';
@@ -116,7 +117,7 @@ export function useEksporLED(K: KeadaanLED) {
         ...seksiCetakKoneksiMulti(layarKoneksi, pisahKartu),
       ],
       catatan: 'Angka daya, berat, dan kapasitas port adalah nilai umum industri. Verifikasi dengan datasheet produk dan NovaLCT sebelum penawaran resmi.',
-      tandaTangan: [{ label: 'Dibuat oleh', nama: pembuat }, { label: 'Diperiksa', nama: 'DWP' }],
+      tandaTangan: [{ label: 'Dibuat oleh', nama: pembuat }, { label: 'Diperiksa', nama: merek().penyetujuDokumen || undefined }],
     };
   };
   const cetak = () => bukaCetak(lembarLED());
@@ -161,7 +162,7 @@ export function useEksporLED(K: KeadaanLED) {
       ...(multi ? layarDaya.flatMap(x => seksiCetakDaya(x.d, dayaLED).map(sk => ({ ...sk, judul: `${x.nama} · ${sk.judul}` }))) : seksiCetakDaya(dataDaya, dayaLED)),
     ],
     catatan: 'Rencana sirkuit dari AV Solution Tools (daya maksimum putih penuh). Ukuran kabel, grounding, dan panel diverifikasi instalatir listrik sebelum instalasi.',
-    tandaTangan: [{ label: 'Dibuat oleh', nama: pembuat }, { label: 'Diperiksa', nama: 'DWP' }],
+    tandaTangan: [{ label: 'Dibuat oleh', nama: pembuat }, { label: 'Diperiksa', nama: merek().penyetujuDokumen || undefined }],
   });
   const teksDaya = () => [
     project && `*${project}*${customer ? ` - ${customer}` : ''}`,
@@ -188,7 +189,7 @@ export function useEksporLED(K: KeadaanLED) {
       ...seksiCetakKoneksiMulti(layarKoneksi, pisahKartu),
     ],
     catatan: 'Diagram dari AV Solution Tools. Samakan dengan konfigurasi NovaLCT (Screen Configuration → Screen Connection) dan datasheet receiving card sebelum instalasi.',
-    tandaTangan: [{ label: 'Dibuat oleh', nama: pembuat }, { label: 'Diperiksa', nama: 'DWP' }],
+    tandaTangan: [{ label: 'Dibuat oleh', nama: pembuat }, { label: 'Diperiksa', nama: merek().penyetujuDokumen || undefined }],
   });
   const cetakKoneksi = () => bukaCetak(lembarKoneksi());
   const pngKoneksi = () => unduhLembarPNG(lembarKoneksi(), namaBerkas('Screen Connection', labelLED, project, customer));

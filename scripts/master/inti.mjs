@@ -29,7 +29,7 @@ export function gabungSkema(berkas) {
 }
 export const KECUALI_PERSIS = ['LICENSE', 'README.md', 'DEPLOYMENT.md'];
 
-export const berkasMasuk = f => !KECUALI_AWALAN.some(a => f.startsWith(a)) && (!f.startsWith('scripts/') || f.startsWith('scripts/master/')) && !KECUALI_PERSIS.includes(f) && !/(^|\/)\.env(\.|$)/.test(f.replace(/\.env\.example$/, ''));
+export const berkasMasuk = f => !KECUALI_AWALAN.some(a => f.startsWith(a)) && (!f.startsWith('scripts/') || f === 'scripts/master/buat-admin.mjs') && !KECUALI_PERSIS.includes(f) && !/(^|\/)\.env(\.|$)/.test(f.replace(/\.env\.example$/, ''));
 
 export function buangMenuPemilik(teks) {
   let s = teks.replace(/\r\n/g, '\n');
@@ -77,6 +77,7 @@ export function batasiMenuPaket(teks, menu, edisiTs) {
 
 export function rapikanPaket(teks) {
   const p = JSON.parse(teks);
+  delete p.author;
   if (p.scripts) {
     delete p.scripts.test;
     p.scripts['buat-admin'] = 'node scripts/master/buat-admin.mjs';

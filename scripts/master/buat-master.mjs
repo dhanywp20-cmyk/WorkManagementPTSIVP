@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_GAMBAR, GANTI_TEKS, TAMBAH_BERKAS, cariMerekPemilik, netralkan } from './netral.mjs';
 import { berkasMasuk, buangKunciPemilik, buangMenuPemilik, bersihkanSql, cariRahasia, batasiMenuPaket, gabungSkema, jagaSemuaJalur, nyalakanLisensi, rapikanPaket } from './inti.mjs';
 
 const arg = (nama, awal = null) => { const i = process.argv.indexOf(`--${nama}`); return i > 0 ? process.argv[i + 1] : awal; };
@@ -21,7 +22,8 @@ const tahap = path.join(keluar, nama);
 fs.rmSync(tahap, { recursive: true, force: true });
 fs.mkdirSync(tahap, { recursive: true });
 
-const daftar = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', cwd: akar }).split('\0').filter(Boolean).filter(berkasMasuk);
+const daftar = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', cwd: akar }).split('\0').filter(Boolean).filter(berkasMasuk)
+  .filter(f => !BUANG_BERKAS.includes(f) && !f.startsWith(FOLDER_CONTOH));
 const UBAH = {
   'app/(portal)/_kerangka/daftar-menu.tsx': buangMenuPemilik,
   'package.json': rapikanPaket,
@@ -29,18 +31,29 @@ const UBAH = {
   'proxy.ts': jagaSemuaJalur,
   ...(arg('menu') ? { 'lib/lisensi/paket.ts': t => batasiMenuPaket(t, arg('menu'), fs.readFileSync(path.join(akar, 'lib/lisensi/edisi.ts'), 'utf8')) } : {}),
 };
-const diubah = Object.keys(UBAH).filter(f => /\.(ts|tsx)$/.test(f));
+const diubah = [...Object.keys(UBAH), ...Object.keys(GANTI_TEKS)].filter(f => /\.(ts|tsx)$/.test(f));
+const terolah = new Set();
 for (const f of daftar) {
   const asal = path.join(akar, f), tujuan = path.join(tahap, f);
   if (!fs.existsSync(asal)) continue;
   fs.mkdirSync(path.dirname(tujuan), { recursive: true });
-  if (UBAH[f]) fs.writeFileSync(tujuan, UBAH[f](fs.readFileSync(asal, 'utf8')));
-  else if (/\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && fs.readFileSync(asal, 'utf8').includes('database-pts')) {
-    fs.writeFileSync(tujuan, buangKunciPemilik(fs.readFileSync(asal, 'utf8')));
+  if (GANTI_GAMBAR[f]) {
+    fs.copyFileSync(path.join(akar, FOLDER_CONTOH, GANTI_GAMBAR[f]), tujuan);
+    terolah.add(f);
+    continue;
+  }
+  const proses = [UBAH[f], GANTI_TEKS[f] && (t => netralkan(f, t))].filter(Boolean);
+  if (!UBAH[f] && /\.(ts|tsx)$/.test(f) && !f.startsWith('lib/lisensi/') && fs.readFileSync(asal, 'utf8').includes('database-pts')) {
+    proses.unshift(buangKunciPemilik);
     diubah.push(f);
   }
+  if (proses.length) fs.writeFileSync(tujuan, proses.reduce((t, ubah) => ubah(t), fs.readFileSync(asal, 'utf8')));
   else fs.copyFileSync(asal, tujuan);
+  if (GANTI_TEKS[f]) terolah.add(f);
 }
+for (const [f, asal] of Object.entries(TAMBAH_BERKAS)) fs.copyFileSync(path.join(akar, FOLDER_CONTOH, asal), path.join(tahap, f));
+const hilang = [...Object.keys(GANTI_GAMBAR), ...Object.keys(GANTI_TEKS)].filter(f => !terolah.has(f));
+if (hilang.length) throw new Error(`Berkas merek pemilik tidak ditemukan, perbarui scripts/master/netral.mjs:\n${hilang.join('\n')}`);
 
 const ts = (await import('typescript')).default;
 const rusak = diubah.flatMap(f => {
@@ -83,14 +96,16 @@ const telusur = d => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
     if (e.isDirectory()) { telusur(p); continue; }
-    if (!/\.(ts|tsx|js|mjs|cjs|json|md|sql|txt|example|yml|yaml)$/.test(e.name) && !e.name.startsWith('.env')) continue;
-    const r = cariRahasia(fs.readFileSync(p, 'utf8'));
+    if (/IVP_Background/i.test(e.name)) temuan.push(`${path.relative(tahap, p)}: gambar latar pemilik`);
+    if (!/\.(ts|tsx|js|mjs|cjs|json|md|sql|txt|example|yml|yaml|html|css|svg)$/.test(e.name) && !e.name.startsWith('.env')) continue;
+    const isi = fs.readFileSync(p, 'utf8');
+    const r = [...cariRahasia(isi), ...cariMerekPemilik(isi)];
     if (r.length) temuan.push(`${path.relative(tahap, p)}: ${r.join(', ')}`);
   }
 };
 telusur(tahap);
 if (temuan.length) {
-  console.error(`Paket dibatalkan, ada data rahasia:\n${temuan.join('\n')}`);
+  console.error(`Paket dibatalkan, ada data rahasia atau merek pemilik:\n${temuan.join('\n')}`);
   process.exit(1);
 }
 
