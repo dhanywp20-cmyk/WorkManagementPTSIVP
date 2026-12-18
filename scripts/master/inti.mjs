@@ -81,12 +81,14 @@ export function rapikanPaket(teks) {
   if (p.scripts) {
     delete p.scripts.test;
     p.scripts['buat-admin'] = 'node scripts/master/buat-admin.mjs';
+    for (const k of Object.keys(p.scripts)) p.scripts[k] = p.scripts[k].replace(POLA_ID_PROJECT, '--project-id <GANTI_PROJECT_REF>');
   }
   return `${JSON.stringify(p, null, 2)}\n`;
 }
 
 const POLA_JWT = /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g;
 const POLA_URL_SUPABASE = /https:\/\/[a-z0-9]{20}\.supabase\.co/g;
+const POLA_ID_PROJECT = /--project-id[= ]+[a-z0-9]{20}\b/g;
 
 export function bersihkanSql(teks) {
   let s = teks.replace(/\r\n/g, '\n');
@@ -102,6 +104,7 @@ const POLA_RAHASIA = [
   { nama: 'kunci rahasia Supabase', re: /sb_secret_[A-Za-z0-9_-]{10,}/g },
   { nama: 'kunci privat', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
   { nama: 'tautan OneDrive pemilik', re: /1drv\.ms\/f\/c\/25d404c0b5ee2b43/g },
+  { nama: 'ID project Supabase', re: new RegExp(`${POLA_ID_PROJECT.source}|${POLA_URL_SUPABASE.source}`, 'g') },
 ];
 
 export function cariRahasia(teks) {
