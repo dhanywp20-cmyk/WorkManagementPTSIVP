@@ -43,7 +43,7 @@ const rute = netralkan('lib/brand-routing.ts', baca('lib/brand-routing.ts'));
 cek('brand paket: Brand A / Brand B, nama tabel & kolom database tetap', /export type Brand = 'B' \| 'A' \| 'BOTH';/.test(rute) && rute.includes("label: 'Brand A (Global Brand)'")
   && rute.includes("from('division_ivp_mappings')") && rute.includes("select('ivp_id, brand_type')") && rute.includes('res.ivp = pick('));
 cek('constraint brand di skema ikut diganti', netralkanTeks("CHECK (incentive_brand_scope = ANY (ARRAY['MVI'::text, 'IVP'::text]))") === "CHECK (incentive_brand_scope = ANY (ARRAY['B'::text, 'A'::text]))");
-const divisi = netralkan('lib/merek/inti.ts', baca('lib/merek/inti.ts'));
+const divisi: string = netralkan('lib/merek/inti.ts', baca('lib/merek/inti.ts'));
 const daftarDivisi = (divisi.match(/DIVISI_BAWAAN: string\[\] = \[([^\]]*)\]/)?.[1] ?? '').match(/'[^']+'/g)?.map(x => x.slice(1, -1)) ?? [];
 cek('divisi contoh memuat semua kode yang dipakai logika', Object.values(KODE_PEMILIK).every(k => daftarDivisi.includes(k)) && !daftarDivisi.some(d => /IOC|SGP|VISIONMEDIA/.test(d))
   && netralkan('app/(portal)/ticketing/_components/shared.ts', baca('app/(portal)/ticketing/_components/shared.ts')).includes(divisi.match(/'A', 'B', 'C', 'D', 'E'[^\n]*\n[^\n]*/)?.[0] ?? '-'));
