@@ -1,0 +1,226 @@
+/* ── Login template Studio (paket jual) ────────────────────────────────────────────────────────────────
+   Hanya berlaku untuk .ls (app/(portal)/_kerangka/login/LayarMasukStudio.tsx), jadi login platform pemilik tidak
+   tersentuh. Susunan: formulir tanpa kartu di kiri (latar terang), panel promosi bergradasi di kanan berisi
+   jendela pratinjau alur kerja & modul. Warna, ukuran & teks tetap dari Pengaturan Merek lewat varLogin().
+   Formulir (.lm-form, .lm-isian, .lm-tombol, ...) memakai komponen yang sama dengan login utama; aturan di sini
+   hanya mengganti bentuknya. Lebar memakai cqw supaya pratinjau di Pengaturan Merek sama persis. */
+
+.skala-asli.lm-huruf-geist { font-family: var(--huruf-geist), var(--huruf-jakarta), system-ui, sans-serif; }
+
+.skala-asli.ls .ls-dasar {
+  --gerak: cubic-bezier(.22, 1, .36, 1); --vh: 1dvh;
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(440px, .92fr) minmax(0, 1.08fr);
+  min-height: var(--tinggi-login, 100dvh); background: var(--warnaLatar5Login); color: var(--warnaJudulKartuLogin);
+  -webkit-font-smoothing: antialiased; font-feature-settings: 'ss01', 'cv11';
+}
+.lm-pratinjau .skala-asli.ls .ls-dasar { --vh: var(--vh-pratinjau); }
+.skala-asli.ls .ls-dasar:has(.lm-kartu-daftar) { grid-template-columns: minmax(600px, 1.1fr) minmax(0, .9fr); }
+
+/* ── Kolom formulir ── */
+.skala-asli.ls .ls-kiri {
+  position: relative; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box;
+  padding: clamp(22px, calc(var(--vh) * 3.4), 34px) clamp(28px, 4cqw, 72px) clamp(18px, calc(var(--vh) * 2.6), 26px);
+}
+.skala-asli.ls .ls-merek { --logo: calc(var(--ukuranLogoLogin) * 1px); display: flex; align-items: center; gap: 12px; animation: lsNaik .7s var(--gerak) .05s both; }
+.skala-asli.ls .ls-merek .lm-logo {
+  width: var(--logo); height: var(--logo); padding: calc(var(--logo) * .16); border-radius: calc(var(--logo) * .26);
+  background: var(--warnaKotakLogoLogin); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warnaJudulKartuLogin) 8%, transparent);
+}
+.skala-asli.ls .ls-merek b { display: block; font-size: calc(var(--ukuranNamaLogin) * 1px); font-weight: 650; line-height: 1.2; letter-spacing: -.02em; }
+.skala-asli.ls .ls-merek span:not(.lm-logo) { display: block; margin-top: 1px; font-size: 13px; line-height: 1.4; color: var(--warnaTeksKartuLogin); }
+
+.skala-asli.ls .lm-kanan { flex: 1; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
+.skala-asli.ls .lm-kartu {
+  width: 100%; max-width: 392px; margin: auto; padding: clamp(20px, calc(var(--vh) * 4), 40px) 0;
+  border-radius: 0; background: transparent; box-shadow: none; animation: lsNaik .8s var(--gerak) .12s both;
+}
+.skala-asli.ls .lm-kartu-daftar { max-width: 540px; }
+.skala-asli.ls .lm-kartu h2 { font-size: 30px; font-weight: 700; line-height: 1.2; letter-spacing: -.032em; }
+.skala-asli.ls .lm-kartu-sub { margin-top: 6px; font-size: 15px; }
+
+/* Tab Masuk / Daftar: garis bawah, bukan pil */
+.skala-asli.ls .lm-kartu > .lm-tab {
+  margin: clamp(18px, calc(var(--vh) * 3), 28px) 0 clamp(16px, calc(var(--vh) * 2.6), 24px); padding: 0; border-radius: 0;
+  background: transparent; box-shadow: inset 0 -1px 0 var(--warnaGarisIsianLogin);
+}
+.skala-asli.ls .lm-kartu > .lm-tab i { inset: auto 50% 0 0; height: 2px; border-radius: 2px; background: var(--warnaTombolLogin); box-shadow: none; }
+.skala-asli.ls .lm-kartu > .lm-tab button { height: 42px; border-radius: 0; font-size: 14.5px; }
+
+/* Kolom isian & tombol: lebih rapat, sudut kecil, garis tipis */
+.skala-asli.ls .lm-form { gap: clamp(12px, calc(var(--vh) * 1.9), 16px); font-size: 14.5px; }
+.skala-asli.ls .lm-kolom { gap: 6px; }
+.skala-asli.ls .lm-kolom :is(label, .lm-label) { font-size: 13.5px; font-weight: 600; }
+.skala-asli.ls .lm-isian {
+  height: 46px; border-width: 1px; border-radius: 10px; font-size: 15px; background: var(--warnaIsianLogin);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--warnaJudulKartuLogin) 6%, transparent);
+}
+.skala-asli.ls .lm-isian:focus { background: var(--warnaIsianLogin); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warnaTombolLogin) 20%, transparent); }
+.skala-asli.ls .lm-isian-ikon { left: 14px; width: 18px; height: 18px; }
+.skala-asli.ls .lm-isian-berikon { padding-left: 42px; }
+.skala-asli.ls .lm-mata { right: 3px; bottom: 3px; width: 40px; height: 40px; border-radius: 8px; }
+.skala-asli.ls .lm-form-daftar .lm-isian { height: 42px; border-radius: 9px; font-size: 14.5px; }
+.skala-asli.ls .lm-form-daftar .lm-mata { right: 1px; bottom: 1px; }
+.skala-asli.ls .lm-tombol { height: 46px; margin-top: 4px; border-radius: 10px; font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+.skala-asli.ls .lm-form > .lm-tombol[type='submit']:not(:disabled)::after { content: '→'; font-weight: 500; transition: transform .25s var(--gerak); }
+.skala-asli.ls .lm-form > .lm-tombol[type='submit']:hover:not(:disabled)::after { transform: translateX(3px); }
+.skala-asli.ls .lm-tombol-kedua { background: transparent; box-shadow: inset 0 0 0 1px var(--warnaGarisIsianLogin); }
+.skala-asli.ls .lm-catatan { margin-top: 2px; font-size: 13px; text-align: left; }
+.skala-asli.ls .lm-galat, .skala-asli.ls .lm-beres { border-radius: 10px; font-size: 13.5px; }
+.skala-asli.ls .lm-berhasil { border-radius: 16px; background: var(--warnaLatar5Login); }
+
+.skala-asli.ls .lm-kaki {
+  justify-content: flex-start; width: auto; margin: 0; padding: 0; border-radius: 0; background: none;
+  font-size: 12.5px; text-align: left; color: var(--warnaKakiLogin);
+}
+
+/* ── Panel promosi kanan ── */
+.skala-asli.ls .ls-panel {
+  position: relative; isolation: isolate; overflow: hidden; min-width: 0; margin: 12px 12px 12px 0; border-radius: 26px;
+  color: var(--warnaTeksLogin); background: linear-gradient(158deg, var(--warnaLatar2Login) 0%, var(--warnaLatar1Login) 62%);
+  animation: lsPudar .9s ease both;
+}
+.skala-asli.ls .ls-panel-latar { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.skala-asli.ls .ls-panel-latar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--pekatGedungLogin); }
+.skala-asli.ls.lm-gedung-potongan .ls-panel-latar img { inset: auto -4% -2% auto; width: 78%; height: auto; object-fit: contain; }
+.skala-asli.ls.lm-gedung-menyatu .ls-panel-latar img { filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
+.skala-asli.ls .ls-panel-latar:has(img)::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--warnaTiraiLogin) calc(var(--pekatTiraiLogin) * 100%), transparent), color-mix(in srgb, var(--warnaTiraiLogin) calc(var(--pekatTiraiLogin) * 60%), transparent));
+}
+.skala-asli.ls .ls-cahaya { position: absolute; display: block; border-radius: 50%; aspect-ratio: 1; }
+.skala-asli.ls .ls-cahaya-1 {
+  width: max(46cqw, 560px); top: -34%; right: -18%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--warnaLatar3Login) 62%, transparent), transparent);
+  animation: lsMelayang 18s ease-in-out infinite alternate;
+}
+.skala-asli.ls .ls-cahaya-2 {
+  width: max(34cqw, 420px); bottom: -30%; left: -14%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--warnaLatar4Login) 30%, transparent), transparent);
+  animation: lsMelayang 22s ease-in-out infinite alternate-reverse;
+}
+.skala-asli.ls .ls-kisi {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(color-mix(in srgb, var(--warnaTeksLogin) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--warnaTeksLogin) 8%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 72% 24%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 60% at 72% 24%, #000 10%, transparent 78%);
+}
+
+.skala-asli.ls .ls-panel-isi {
+  position: relative; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(22px, calc(var(--vh) * 4), 44px); padding: clamp(32px, calc(var(--vh) * 6), 64px) clamp(32px, 4.4cqw, 76px);
+}
+.skala-asli.ls .ls-kepala { --judul: calc(var(--ukuranJudulLogin) * 1px); max-width: 640px; animation: lsNaik .9s var(--gerak) .2s both; }
+.skala-asli.ls .ls-chip {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: clamp(14px, calc(var(--vh) * 2.4), 22px); padding: 5px 12px 5px 10px;
+  border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .01em; color: var(--warnaTeks2Login);
+  background: color-mix(in srgb, var(--warnaTeksLogin) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warnaTeksLogin) 16%, transparent);
+}
+.skala-asli.ls .ls-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--warnaIkonLogin); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warnaIkonLogin) 22%, transparent); animation: lsDenyut 2.4s ease-in-out infinite; }
+.skala-asli.ls .ls-kepala h1 {
+  font-size: clamp(calc(var(--judul) * .62), min(calc(var(--ukuranJudulLogin) * .058cqw), calc(var(--vh) * 6.2)), var(--judul));
+  font-weight: 650; line-height: 1.06; letter-spacing: -.04em; text-wrap: balance;
+}
+.skala-asli.ls .ls-kepala h1 span { display: block; }
+.skala-asli.ls .ls-kepala h1 span + span { color: var(--warnaIkonLogin); }
+.skala-asli.ls .ls-kepala p { margin-top: 16px; max-width: 34em; font-size: clamp(15px, 1.1cqw, 17px); line-height: 1.6; color: var(--warnaTeks2Login); text-wrap: pretty; white-space: pre-line; }
+.skala-asli.ls .ls-kepala h1:empty + p { margin-top: 0; }
+
+/* Jendela pratinjau: kaca di atas gradasi, berisi langkah alur & modul */
+.skala-asli.ls .ls-jendela {
+  max-width: 640px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--warnaTeksLogin) 10%, transparent), color-mix(in srgb, var(--warnaTeksLogin) 4%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warnaTeksLogin) 15%, transparent), 0 40px 80px -40px rgba(0, 0, 0, .55);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  animation: lsNaik 1s var(--gerak) .34s both;
+}
+.skala-asli.ls .ls-jendela-atas {
+  display: flex; align-items: center; gap: 6px; padding: 11px 16px;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--warnaTeksLogin) 10%, transparent);
+}
+.skala-asli.ls .ls-jendela-atas i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--warnaTeksLogin) 26%, transparent); }
+.skala-asli.ls .ls-jendela-atas span { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--warnaTeks2Login); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.skala-asli.ls .ls-alur { display: grid; grid-template-columns: repeat(var(--jumlah), minmax(0, 1fr)); gap: 8px; padding: 16px 16px 4px; }
+.skala-asli.ls .ls-alur li { position: relative; display: flex; flex-direction: column; gap: 7px; padding-top: 14px; min-width: 0; }
+.skala-asli.ls .ls-alur li::before, .skala-asli.ls .ls-alur li::after { content: ''; position: absolute; top: 0; left: 0; height: 4px; border-radius: 4px; }
+.skala-asli.ls .ls-alur li::before { right: 0; background: color-mix(in srgb, var(--warnaTeksLogin) 14%, transparent); }
+.skala-asli.ls .ls-alur li::after {
+  width: 100%; background: var(--warnaIkonLogin); transform-origin: left; transform: scaleX(0);
+  animation: lsIsi 8s ease-in-out infinite both; animation-delay: calc(.8s + var(--i) * .9s);
+}
+.skala-asli.ls .ls-alur b { font-size: 11px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--warnaIkonLogin); }
+.skala-asli.ls .ls-alur span { font-size: 13.5px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.skala-asli.ls .ls-fase-cek .ls-alur li::after { animation: lsPenuh .5s ease both; animation-delay: calc(var(--i) * .22s); }
+.skala-asli.ls .ls-fase-berhasil .ls-alur li::after { animation: none; transform: none; background: var(--warnaBulatAktifLogin); }
+
+.skala-asli.ls .ls-modul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 16px 16px; }
+.skala-asli.ls .ls-modul li {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; min-width: 0;
+  background: color-mix(in srgb, var(--warnaTeksLogin) 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warnaTeksLogin) 8%, transparent);
+  animation: lsNaik .8s var(--gerak) both; animation-delay: calc(.5s + var(--i) * .08s);
+}
+.skala-asli.ls .ls-modul-ikon {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  color: var(--warnaIkonLogin); background: color-mix(in srgb, var(--warnaIkonLogin) 16%, transparent);
+}
+.skala-asli.ls .ls-modul-ikon i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.skala-asli.ls .ls-modul b { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.skala-asli.ls .ls-modul div span {
+  display: -webkit-box; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--warnaTeks2Login);
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.skala-asli.ls .ls-lain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; max-width: 640px; animation: lsPudar 1s ease .6s both; }
+.skala-asli.ls .ls-lain > span { font-size: 13px; color: var(--warnaTeks2Login); }
+.skala-asli.ls .ls-lain ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.skala-asli.ls .ls-lain li {
+  padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--warnaTeks2Login);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warnaTeksLogin) 16%, transparent);
+}
+
+/* Sapaan sesudah masuk (template Studio): teks di tengah layar, bukan kiri bawah. */
+html.tema-studio .skala-asli .lm-sapa-isi { justify-content: center; align-items: center; text-align: center; gap: 12px; }
+html.tema-studio .skala-asli .lm-sapa-isi b { font-weight: 650; letter-spacing: -.045em; }
+
+@keyframes lsNaik { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lsPudar { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lsMelayang { from { transform: translate(0, 0) scale(1); } to { transform: translate(-4%, 6%) scale(1.08); } }
+@keyframes lsDenyut { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--warnaIkonLogin) 24%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--warnaIkonLogin) 8%, transparent); } }
+@keyframes lsIsi { 0% { transform: scaleX(0); opacity: 1; } 18%, 82% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes lsPenuh { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@container login (min-width: 1700px) {
+  .skala-asli.ls .lm-kartu { max-width: 420px; }
+  .skala-asli.ls :is(.ls-kepala, .ls-jendela, .ls-lain) { max-width: 720px; }
+}
+@media (min-width: 1041px) and (max-height: 760px) {
+  .skala-asli.ls .lm-kartu h2 { font-size: 26px; }
+  .skala-asli.ls :is(.lm-isian, .lm-tombol) { height: 42px; }
+  .skala-asli.ls .lm-form-daftar .lm-isian { height: 40px; }
+  .skala-asli.ls .ls-modul li { padding: 9px 10px; }
+  .skala-asli.ls .ls-modul div span { -webkit-line-clamp: 1; }
+}
+
+/* Layar sempit / HP: panel promosi disembunyikan, formulir penuh dengan cahaya aksen tipis di atas. */
+@container login (max-width: 1040px) {
+  .skala-asli.ls .ls-dasar, .skala-asli.ls .ls-dasar:has(.lm-kartu-daftar) { grid-template-columns: minmax(0, 1fr); }
+  .skala-asli.ls .ls-panel { display: none; }
+  .skala-asli.ls .ls-kiri { padding: 20px 22px 18px; overflow: hidden; }
+  .skala-asli.ls .ls-kiri::before {
+    content: ''; position: absolute; z-index: -1; inset: -40% -30% auto; height: 70%; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--warnaLatar3Login) 22%, transparent), transparent);
+  }
+  .skala-asli.ls .ls-merek { --logo: calc(var(--ukuranLogoLogin) * .9px); }
+  .skala-asli.ls .lm-kartu { max-width: 440px; padding: 28px 0; }
+  .skala-asli.ls .lm-kartu h2 { font-size: 26px; }
+  .skala-asli.ls .lm-kaki { justify-content: center; text-align: center; color: var(--warnaKakiLogin); }
+}
+@container login (max-width: 480px) {
+  .skala-asli.ls .lm-form-daftar .lm-dua { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skala-asli.ls :is(*, *::before, *::after) { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

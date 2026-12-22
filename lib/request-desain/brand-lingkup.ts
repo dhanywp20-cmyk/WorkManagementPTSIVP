@@ -1,10 +1,3 @@
-// Lingkup brand Request Design Project.
-//
-// Satu divisi Sales External (mis. SGP 2) bisa di-handle dua Sales Internal
-// yang mewakili brand berbeda: MVI (House Brand) & IVP (Global Brand).
-// Request yang masuk lewat divisi itu hanya boleh terlihat oleh handler
-// brand yang bersangkutan, bukan oleh semua handler divisi.
-
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type BrandRequest = 'MVI' | 'IVP' | 'BOTH';
@@ -23,10 +16,6 @@ export interface BarisBrand {
 
 const adalahBrand = (v: unknown): v is BrandTunggal => v === 'MVI' || v === 'IVP';
 
-/**
- * Brand yang diwakili seorang Sales Internal untuk satu divisi.
- * `null` di hasil = mapping lama tanpa brand_type (dianggap semua brand).
- */
 export function brandUntukDivisi(peta: PetaBrand[], divisi: string, divisiSendiri?: string | null): Set<BrandTunggal | null> {
   const hasil = new Set<BrandTunggal | null>();
   for (const m of peta) {
@@ -37,7 +26,6 @@ export function brandUntukDivisi(peta: PetaBrand[], divisi: string, divisiSendir
   return hasil;
 }
 
-/** Brand yang boleh dilihat penonton; mapping lama tanpa brand = semua brand. */
 function brandPenonton(peta: PetaBrand[], divisi: string): Set<BrandTunggal | null> {
   const hasil = new Set<BrandTunggal | null>();
   for (const m of peta) {
@@ -47,10 +35,6 @@ function brandPenonton(peta: PetaBrand[], divisi: string): Set<BrandTunggal | nu
   return hasil;
 }
 
-/**
- * Brand yang dicatat saat Sales Internal membuat request (untuk dirinya
- * sendiri atau atas nama Sales External di `divisiTujuan`).
- */
 export function brandPenginputInternal(petaSaya: PetaBrand[], divisiTujuan: string, divisiSendiri?: string | null): BrandRequest | null {
   const b = brandUntukDivisi(petaSaya, divisiTujuan, divisiSendiri);
   const mvi = b.has('MVI'), ivp = b.has('IVP');
@@ -60,16 +44,6 @@ export function brandPenginputInternal(petaSaya: PetaBrand[], divisiTujuan: stri
   return adalahBrand(divisiSendiri) ? divisiSendiri : null;
 }
 
-/**
- * Boleh tidaknya `saya` melihat request yang cocok HANYA karena divisinya
- * termasuk divisi yang saya handle.
- *
- * - Saya reviewer/CC yang tercatat → boleh.
- * - Request punya brand → boleh bila brand itu saya wakili (BOTH = semua).
- * - Request lama tanpa brand yang dibuat Sales Internal lain → boleh hanya
- *   bila brand pembuatnya sama dengan brand saya.
- * - Request lama tanpa brand dari Sales External → boleh (perilaku lama).
- */
 export function bolehLihatLewatDivisi(
   r: BarisBrand,
   saya: { id: string; sales_division?: string | null },
@@ -92,11 +66,6 @@ export function bolehLihatLewatDivisi(
   return false;
 }
 
-/**
- * Saring baris request yang masuk lewat divisi handle agar sesuai brand.
- * `barisLain` = id baris yang sudah boleh lewat jalur lain (milik sendiri,
- * atas nama, tim) dan tidak perlu dicek brand.
- */
 export async function saringBrandDivisi<T extends BarisBrand>(
   db: SupabaseClient,
   saya: { id: string; sales_division?: string | null },

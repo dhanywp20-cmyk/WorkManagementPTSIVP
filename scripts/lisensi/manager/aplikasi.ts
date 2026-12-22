@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createPrivateKey, createPublicKey, randomBytes, sign, timingSafeEqual, verify, type KeyObject } from 'node:crypto';
-import { DAFTAR_EDISI, MODUL, NAMA_EDISI, modulBawaanEdisi } from '../../../lib/lisensi/edisi';
+import { DAFTAR_EDISI, FITUR_AV, FITUR_AV_BAWAAN, MODUL, NAMA_EDISI, modulBawaanEdisi } from '../../../lib/lisensi/edisi';
 import { hitungKedaluwarsa, periksaIsianTerbit, uraiKunci, type Masa } from '../../../lib/lisensi/inti';
 import { periksaKunci, terbitkanKunci } from '../../../lib/lisensi/server';
 import { KUNCI_PUBLIK_LISENSI } from '../../../lib/lisensi/kunci-publik';
@@ -79,6 +79,7 @@ export function buatAplikasi(o: OpsiAplikasi) {
     port: app.port, folder: o.gudang.folder, tungguMasuk: tunggu(), diamMenit: DIAM_MS / 60_000,
     modul: MODUL.map(m => ({ kunci: m.kunci, nama: m.nama, edisi: m.edisi })),
     edisi: DAFTAR_EDISI.map(e => ({ kunci: e, nama: NAMA_EDISI[e], bawaan: modulBawaanEdisi(e) })),
+    fiturAv: FITUR_AV.map(f => ({ kunci: f.kunci, nama: f.nama, ket: f.ket, kuncian: !!f.kuncian })), fiturAvBawaan: FITUR_AV_BAWAAN,
   });
 
   function pasang(b: Record<string, unknown>) {
@@ -129,6 +130,7 @@ export function buatAplikasi(o: OpsiAplikasi) {
     const kedaluwarsa = hitungKedaluwarsa(hariIni, masaDari(b.masa));
     const cek = periksaIsianTerbit({
       pelanggan: b.pelanggan, edisi: b.edisi, domain: b.domain, kedaluwarsa, modul: Array.isArray(b.modul) ? b.modul : undefined, demo: b.demo === true,
+      fiturAv: Array.isArray(b.fiturAv) ? b.fiturAv : undefined,
     }, hariIni);
     if (!cek.ok) throw new Galat(400, cek.galat);
     const { kunci, klaim } = terbitkanKunci(cek.isian, s.privat, new Date(kini));
@@ -165,8 +167,9 @@ export function buatAplikasi(o: OpsiAplikasi) {
   function unduh(s: Sesi, format: string): Jawab {
     const daftar = o.gudang.bacaRiwayat(s.k), tgl = hariIniWib(sekarang());
     if (format === 'json') return { status: 200, teks: JSON.stringify(daftar, null, 2), jenis: 'application/json', berkas: `riwayat-lisensi-${tgl}.json` };
-    const baris = [['Pelanggan', 'Jenis', 'Edisi', 'Menu custom', 'Domain', 'Terbit', 'Berakhir', 'Catatan', 'ID', 'Kunci'], ...daftar.map(r => [
-      r.pelanggan, r.demo ? 'Demo' : 'Penuh', r.edisi, Array.isArray(r.modul) ? r.modul.join(' ') : '', Array.isArray(r.domain) ? r.domain.join(' ') : '',
+    const baris = [['Pelanggan', 'Jenis', 'Edisi', 'Menu custom', 'Alat AV', 'Domain', 'Terbit', 'Berakhir', 'Catatan', 'ID', 'Kunci'], ...daftar.map(r => [
+      r.pelanggan, r.demo ? 'Demo' : 'Penuh', r.edisi, Array.isArray(r.modul) ? r.modul.join(' ') : '', Array.isArray(r.fiturAv) ? r.fiturAv.join(' ') : '',
+      Array.isArray(r.domain) ? r.domain.join(' ') : '',
       String(r.terbit).slice(0, 10), r.kedaluwarsa || 'Seumur hidup', r.catatan ?? '', r.id, r.kunci,
     ])];
     return { status: 200, teks: `﻿${baris.map(b => b.map(selCsv).join(';')).join('\r\n')}`, jenis: 'text/csv; charset=utf-8', berkas: `riwayat-lisensi-${tgl}.csv` };

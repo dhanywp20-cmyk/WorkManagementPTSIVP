@@ -24,6 +24,8 @@ import { BannerLisensi, PengalihSetup } from '@/components/shared/Lisensi';
 import { useKerangkaPortal } from './useKerangkaPortal';
 
 import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
+import { STUDIO } from '@/lib/merek/tema-edisi';
+import { JejakStudio, MerekSidebarStudio } from './KerangkaStudio';
 
 export function KerangkaPortal({ children }: { children: React.ReactNode }) {
   const {
@@ -65,6 +67,9 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     );
   }
 
+  const menuSorot = visibleMenuItems.find(m => m.items.some(it => aktifUrl(it.url.split('?')[0])));
+  const judulModul = berandaTersorot ? 'Dashboard'
+    : (menuSorot ? (namaKustom[menuSorot.key]?.judul || menuSorot.title) : '');
   const renderHeader = (_withBackBtn = false) => (
     <div className={`kepala-3d bg-white/80 backdrop-blur-md shadow-md shrink-0 ${showSidebar && showDashboardPanel ? 'max-md:hidden' : ''}`} style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', position: 'relative', zIndex: 60 }}>
       <div className="w-full px-3 md:px-4 py-3 md:py-3.5">
@@ -85,6 +90,7 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
               <p className="text-slate-500 text-[11px] md:text-xs font-medium mt-0.5 hidden sm:block">{merek.namaPerusahaan}</p>
             </div>
           </div>
+          {STUDIO && <JejakStudio portal={merek.namaPortal} judul={judulModul} />}
 
           <div className="flex-1" />
 
@@ -188,9 +194,64 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     </>
   );
 
+  const isiUtama = (
+    <div className="flex-1 flex flex-col overflow-hidden min-h-0">
+      <div className={`flex-1 min-h-0 overflow-hidden relative ${sedangPindah ? 'isi-sedang-pindah' : ''}`}
+        style={{ ['--warna-pindah' as string]: merek.warnaAksen }}>
+        {sedangPindah && <div aria-hidden="true" className="bilah-pindah-menu" />}
+        {sedangPindah && <div className="panel-dasbor absolute inset-0 z-[58] overflow-hidden"><PemuatPindahMenu nama={namaTujuan} /></div>}
+        {showDashboardPanel && currentUser ? (
+          <div className="panel-dasbor w-full h-full overflow-hidden relative"
+            style={latarDasbor(merek)}>
+            <PermissionAwareDashboard currentUser={currentUser} openMenu={openMenuByKey} openUrl={handleNotifNavigate} menuCepat={menuMobile}
+              onHubungkanTelegram={() => setShowUserProfile(true)} />
+          </div>
+        ) : (
+          <div ref={setIsiEl} className={layarPenuh
+            ? 'isi-portal fixed inset-0 z-300 bg-white overflow-auto'
+            : 'isi-portal w-full h-full overflow-auto relative'}>
+            <BannerLisensi s={lisensi} admin={hasFullAccess(currentUser)} />
+            {children}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const sidebar = (kepala?: React.ReactNode) => (
+    <SidebarPortal
+      sidebarCollapsed={sidebarCollapsed} setSidebarCollapsed={setSidebarCollapsed}
+      tourVisible={tourVisible} tourHighlightKey={tourHighlightKey}
+      visibleMenuItems={visibleMenuItems} showDashboardPanel={berandaTersorot} aktifUrl={aktifUrl}
+      currentUser={currentUser} isAdmin={isAdmin} isFullAccess={isFullAccess}
+      pendingUsers={pendingUsers} pendingRequests={pendingRequests}
+      onMenu={handleMenuClick} onBeranda={() => pindahKe('/dashboard')}
+      onProfil={() => setShowUserProfile(true)}
+      onAdminPanel={() => { setAdminPanelTab(pendingUsers > 0 ? 'userManagement' : 'settings'); setShowAdminPanel(true); }}
+      onKeluar={handleLogout}
+      kepala={kepala}
+    />
+  );
+
+  const turDanAsisten = currentUser && (
+    <>
+      <OnboardingTour
+        currentUser={currentUser}
+        visibleMenuKeys={visibleMenuItems.map(m => m.key)}
+        forceShow={showTour}
+        onDone={() => setShowTour(false)}
+        onHighlightKey={setTourHighlightKey}
+        onVisibleChange={setTourVisible}
+      />
+      {!tourVisible && (
+        <AsistenPlatform modul={modulAktif} atasan={asistenAtasan} onMulaiTur={() => setShowTour(true)} />
+      )}
+    </>
+  );
+
   if (!showSidebar) {
     return (
-      <div className={`${dasborMuncul ? 'lc-dasbor-pudar' : ''} kerangka-bingkai flex flex-col bg-cover bg-center bg-fixed`} style={{ ...latarDasbor(merek), height: '100dvh' }}>
+      <div className={`${dasborMuncul ? 'lc-dasbor-pudar' : ''} kerangka-bingkai ${STUDIO ? 'kerangka-studio' : ''} flex flex-col bg-cover bg-center bg-fixed`} style={{ ...latarDasbor(merek), height: '100dvh' }}>
         {renderModals()}
         {currentUser && !tourVisible && (
           <AsistenPlatform modul={modulAktif} atasan={asistenAtasan} onMulaiTur={() => setShowTour(true)} />
@@ -223,61 +284,33 @@ export function KerangkaPortal({ children }: { children: React.ReactNode }) {
     );
   }
 
+  if (STUDIO) {
+    return (
+      <div className={`${dasborMuncul ? 'lc-dasbor-pudar' : ''} kerangka-bingkai kerangka-studio flex`} style={{ height: '100dvh' }}>
+        {renderModals()}
+        {turDanAsisten}
+        {sidebar(<MerekSidebarStudio ringkas={sidebarCollapsed} />)}
+        <div className="studio-kolom flex-1 min-w-0 flex flex-col">
+          {renderHeader()}
+          {isiUtama}
+          {renderNavBawah()}
+          <FooterPlatform />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`${dasborMuncul ? 'lc-dasbor-pudar' : ''} kerangka-bingkai flex flex-col bg-cover bg-center bg-fixed`} style={{ ...latarDasbor(merek), height: '100dvh' }}>
       {renderModals()}
 
-      {currentUser && (
-        <>
-          <OnboardingTour
-            currentUser={currentUser}
-            visibleMenuKeys={visibleMenuItems.map(m => m.key)}
-            forceShow={showTour}
-            onDone={() => setShowTour(false)}
-            onHighlightKey={setTourHighlightKey}
-            onVisibleChange={setTourVisible}
-          />
-          {!tourVisible && (
-            <AsistenPlatform modul={modulAktif} atasan={asistenAtasan} onMulaiTur={() => setShowTour(true)} />
-          )}
-        </>
-      )}
+      {turDanAsisten}
       {renderHeader()}
 
       <div className="flex flex-1 min-h-0 overflow-hidden relative">
-        <SidebarPortal
-          sidebarCollapsed={sidebarCollapsed} setSidebarCollapsed={setSidebarCollapsed}
-          tourVisible={tourVisible} tourHighlightKey={tourHighlightKey}
-          visibleMenuItems={visibleMenuItems} showDashboardPanel={berandaTersorot} aktifUrl={aktifUrl}
-          currentUser={currentUser} isAdmin={isAdmin} isFullAccess={isFullAccess}
-          pendingUsers={pendingUsers} pendingRequests={pendingRequests}
-          onMenu={handleMenuClick} onBeranda={() => pindahKe('/dashboard')}
-          onProfil={() => setShowUserProfile(true)}
-          onAdminPanel={() => { setAdminPanelTab(pendingUsers > 0 ? 'userManagement' : 'settings'); setShowAdminPanel(true); }}
-          onKeluar={handleLogout}
-        />
+        {sidebar()}
 
-        <div className="flex-1 flex flex-col overflow-hidden min-h-0">
-          <div className={`flex-1 min-h-0 overflow-hidden relative ${sedangPindah ? 'isi-sedang-pindah' : ''}`}
-            style={{ ['--warna-pindah' as string]: merek.warnaAksen }}>
-            {sedangPindah && <div aria-hidden="true" className="bilah-pindah-menu" />}
-            {sedangPindah && <div className="panel-dasbor absolute inset-0 z-[58] overflow-hidden"><PemuatPindahMenu nama={namaTujuan} /></div>}
-            {showDashboardPanel && currentUser ? (
-              <div className="panel-dasbor w-full h-full overflow-hidden relative"
-                style={latarDasbor(merek)}>
-                <PermissionAwareDashboard currentUser={currentUser} openMenu={openMenuByKey} openUrl={handleNotifNavigate} menuCepat={menuMobile}
-                  onHubungkanTelegram={() => setShowUserProfile(true)} />
-              </div>
-            ) : (
-              <div ref={setIsiEl} className={layarPenuh
-                ? 'isi-portal fixed inset-0 z-300 bg-white overflow-auto'
-                : 'isi-portal w-full h-full overflow-auto relative'}>
-                <BannerLisensi s={lisensi} admin={hasFullAccess(currentUser)} />
-                {children}
-              </div>
-            )}
-          </div>
-        </div>
+        {isiUtama}
       </div>
 
       {renderNavBawah()}

@@ -1,8 +1,8 @@
 'use client';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, KeyRound, Lock } from 'lucide-react';
-import { LABEL_ALASAN, type StatusLisensi } from '@/lib/lisensi/inti';
-import { DAFTAR_EDISI, MODUL, NAMA_EDISI, modulAktif, modulBawaanEdisi, termasukEdisi, type Edisi } from '@/lib/lisensi/edisi';
+import { fiturAvBoleh, LABEL_ALASAN, type StatusLisensi } from '@/lib/lisensi/inti';
+import { DAFTAR_EDISI, FITUR_AV, MODUL, NAMA_EDISI, modulAktif, modulBawaanEdisi, termasukEdisi, type Edisi } from '@/lib/lisensi/edisi';
 import { MODUL_PAKET } from '@/lib/lisensi/paket';
 import { muatLisensi } from '@/components/shared/Lisensi';
 import { PemuatTeks } from '@/components/shared/LoadingScreen';
@@ -81,6 +81,30 @@ function DaftarModul({ edisi, modul, sah }: { edisi: Edisi | null; modul: string
   );
 }
 
+function DaftarFiturAv({ s }: { s: Pick<StatusLisensi, 'sah' | 'edisi' | 'pemilik' | 'modul' | 'fiturAv'> }) {
+  if (!s.sah || !s.edisi || !modulAktif(s.edisi, s.modul, MODUL_PAKET).has('tools-team')) return null;
+  return (
+    <section>
+      <h3 className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+        Alat AV Solution Tools
+        <Keterangan>Alat bercentang terbuka di menu AV Solution Tools. Alat bergembok tidak termasuk lisensi Anda; hubungi penyedia platform untuk membukanya.</Keterangan>
+      </h3>
+      <ul className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2 rounded-xl border border-slate-200 bg-white p-3">
+        {FITUR_AV.map(f => {
+          const on = fiturAvBoleh(f.kunci, s);
+          return (
+            <li key={f.kunci} title={f.ket} className={`flex items-center gap-2 text-[13px] ${on ? 'text-slate-800' : 'text-slate-400'}`}>
+              {on ? <Check size={14} className="text-emerald-600 shrink-0" aria-hidden="true" /> : <Lock size={13} className="shrink-0" aria-hidden="true" />}
+              <span>{f.nama}</span>
+              <span className="sr-only">{on ? 'aktif' : 'terkunci'}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function PasangKunci({ dariEnv, onTerpasang }: { dariEnv: boolean; onTerpasang: () => void }) {
   const [kunci, setKunci] = useState('');
   const [sibuk, setSibuk] = useState(false);
@@ -150,6 +174,7 @@ export function LisensiInline() {
       <KartuStatus s={s} />
       {!s.sah && <PasangKunci dariEnv={s.sumber === 'env'} onTerpasang={terpasang} />}
       <DaftarModul edisi={s.edisi} modul={s.modul} sah={s.sah} />
+      <DaftarFiturAv s={s} />
       {s.sah && <PasangKunci dariEnv={s.sumber === 'env'} onTerpasang={terpasang} />}
     </div>
   );

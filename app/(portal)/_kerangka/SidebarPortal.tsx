@@ -1,5 +1,6 @@
 'use client';
-import { IkonGaya, useGaya } from '@/components/shared/Tema';
+import type React from 'react';
+import { IkonGaya, NAMA_GAYA, useGaya } from '@/components/shared/Tema';
 import type { User, MenuItem } from '../dashboard/_components/shared';
 import { SidebarLengkap } from './SidebarLengkap';
 import { SidebarRingkas } from './SidebarRingkas';
@@ -22,15 +23,19 @@ export interface SidebarPortalProps {
   onProfil: () => void;
   onAdminPanel: () => void;
   onKeluar: () => void;
+  kepala?: React.ReactNode;
 }
 
 export function SidebarPortal({
   sidebarCollapsed, setSidebarCollapsed, tourVisible, tourHighlightKey, visibleMenuItems,
   showDashboardPanel, aktifUrl, currentUser, isAdmin, isFullAccess, pendingUsers, pendingRequests,
-  onMenu, onBeranda, onProfil, onAdminPanel, onKeluar,
+  onMenu, onBeranda, onProfil, onAdminPanel, onKeluar, kepala,
 }: SidebarPortalProps) {
   const [matte, tukarGaya] = useGaya();
-  const labelGaya = matte ? 'Ganti ke Dark mode' : 'Ganti ke Matte mode';
+  const gayaIni = matte ? NAMA_GAYA.matte : NAMA_GAYA.glass;
+  const gayaLain = matte ? NAMA_GAYA.glass : NAMA_GAYA.matte;
+  const labelGaya = `Ganti ke ${gayaLain} mode`;
+  const judulGaya = `${gayaIni} mode — klik untuk ${gayaLain}`;
   return (
         <div
       className={`
@@ -47,6 +52,7 @@ export function SidebarPortal({
       }}
     >
       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: 'linear-gradient(90deg, transparent, #c8861d 40%, #e2a84b 60%, transparent)' }} />
+      {kepala}
 
       {!sidebarCollapsed && (
         <div className="flex items-center justify-between gap-2 shrink-0 pl-3.5 pr-2 pt-2.5 pb-1">
@@ -112,7 +118,7 @@ export function SidebarPortal({
               </button>
             )}
 
-            <button type="button" aria-label={labelGaya} title={`${matte ? 'Matte' : 'Dark'} mode — klik untuk ${matte ? 'Dark' : 'Matte'}`} onClick={tukarGaya}
+            <button type="button" aria-label={labelGaya} title={judulGaya} onClick={tukarGaya}
               className="kc-gaya w-9 h-9 rounded-lg flex items-center justify-center transition-colors text-slate-400 hover:text-slate-700 hover:bg-slate-100">
               <IkonGaya matte={matte} />
             </button>
@@ -189,10 +195,10 @@ export function SidebarPortal({
               </svg>
               Sign out
             </button>
-            <button type="button" onClick={tukarGaya} aria-label={labelGaya} title={`${matte ? 'Matte' : 'Dark'} mode — klik untuk ${matte ? 'Dark' : 'Matte'}`}
+            <button type="button" onClick={tukarGaya} aria-label={labelGaya} title={judulGaya}
               className="kc-gaya shrink-0 h-9 px-2.5 rounded-xl flex items-center gap-1.5 border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors">
               <IkonGaya matte={matte} />
-              <span className="text-xs font-semibold">{matte ? 'Matte' : 'Dark'}</span>
+              <span className="text-xs font-semibold">{gayaIni}</span>
             </button>
             </div>
 

@@ -7,6 +7,9 @@ import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
 import { Ikon } from '@/components/shared/Ikon';
 import type { SubLED } from './_components/KalkulatorLED';
 import { bolehLihatPustaka } from '@/lib/pustaka';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
+import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
+import { muatLisensi } from '@/components/shared/Lisensi';
 import { catatPemakaian } from '@/lib/pemakaian';
 import { PenjagaAlat } from './_components/bersama/PenjagaAlat';
 import { KonteksLayarPenuh, useLayarPenuh } from './_components/bersama/layarPenuh';
@@ -33,12 +36,18 @@ const ALAT = [
   { k: 'pustaka', judul: 'Pustaka', ket: 'Katalog produk, data acuan & artikel panduan tim - diisi Admin, dipakai kalkulator', ikon: '📚', C: Pustaka },
 ] as const;
 const PUNYA_LAYAR = new Set(['3d', 'sld']);
+type Alat = (typeof ALAT)[number];
+const bolehSesi = (x: Alat) => x.k !== 'pustaka' || bolehLihatPustaka(getSession<Parameters<typeof bolehLihatPustaka>[0]>());
+const alatAwal = (daftar: readonly Alat[], q: string | null) => {
+  const k = q === 'koneksi' ? 'led' : q;
+  return daftar.some(a => a.k === k) ? k! : daftar[0]?.k ?? '';
+};
 
 function ToolsKerjaInner() {
   const sp = useSearchParams();
   const [siap, setSiap] = useState(false);
-  const [alat] = useState(() => ALAT.filter(x => x.k !== 'pustaka' || bolehLihatPustaka(getSession<Parameters<typeof bolehLihatPustaka>[0]>())));
-  const [aktif, setAktif] = useState<string>(() => (sp.get('alat') === 'koneksi' ? 'led' : alat.some(a => a.k === sp.get('alat')) ? sp.get('alat')! : '3d'));
+  const [alat, setAlat] = useState<Alat[]>(() => ALAT.filter(bolehSesi));
+  const [aktif, setAktif] = useState<string>(() => alatAwal(alat, sp.get('alat')));
   const subQ = sp.get('sub');
   const subAwal: SubLED = sp.get('alat') === 'koneksi' ? 'koneksi' : (['koneksi', 'daya', 'banding', 'konten', 'lapangan'] as const).find(v => v === subQ) ?? 'led';
 
@@ -49,15 +58,24 @@ function ToolsKerjaInner() {
       if (target) target.location.href = '/dashboard';
       return;
     }
-    setSiap(true);
-    return startSessionWatcher();
+    let hidup = true;
+    (WAJIB_LISENSI ? muatLisensi() : Promise.resolve()).then(() => {
+      if (!hidup) return;
+      const izin = ALAT.filter(x => bolehSesi(x) && alatAvBoleh(x.k));
+      setAlat(izin);
+      setAktif(a => (izin.some(x => x.k === a) ? a : alatAwal(izin, new URLSearchParams(window.location.search).get('alat'))));
+      setSiap(true);
+    });
+    const henti = startSessionWatcher();
+    return () => { hidup = false; henti(); };
   }, []);
-  useEffect(() => { if (siap) catatPemakaian('tools-team', aktif); }, [siap, aktif]);
+  useEffect(() => { if (siap && aktif) catatPemakaian('tools-team', aktif); }, [siap, aktif]);
 
   const [penuh, aturPenuh] = useLayarPenuh();
   const [dibuka, setDibuka] = useState<string[]>([aktif]);
   if (!dibuka.includes(aktif)) setDibuka([...dibuka, aktif]);
   const pilih = (k: string) => {
+    if (!alat.some(a => a.k === k)) return;
     setAktif(k);
     aturPenuh(false);
     try { const url = new URL(window.location.href); url.searchParams.set('alat', k); url.searchParams.delete('sub'); window.history.replaceState(null, '', url); } catch {  }
@@ -74,6 +92,16 @@ function ToolsKerjaInner() {
   }, [aktif, siap]);
 
   if (!siap) return <LoadingScreen message="Memuat AV Solution Tools…" />;
+  if (!alat.length) {
+    return (
+      <div className="min-h-screen" style={{ background: 'var(--latar-halaman, #f1f5f9)' }}>
+        <PageHeader icon="🧮" title="AV Solution Tools" subtitle="Kalkulator & desain untuk engineer Audio Visual" />
+        <p className="mx-auto mt-10 max-w-md rounded-xl border border-slate-200 bg-white px-5 py-4 text-center text-sm text-slate-600">
+          Belum ada alat AV Solution Tools yang terbuka untuk akun atau lisensi ini. Hubungi admin platform Anda.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--latar-halaman, #f1f5f9)' }}>

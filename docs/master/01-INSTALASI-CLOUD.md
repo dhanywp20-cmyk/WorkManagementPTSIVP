@@ -74,11 +74,12 @@ npm run buat-admin
 
 Masuk ke `/dashboard` dengan akun itu, lalu atur **Admin Panel**: Merek, pengguna, kelompok, dan integrasi.
 
-Logo, foto gedung, dan nama "Perusahaan Anda" bawaan hanya contoh. Ganti di **Admin Panel → Pengaturan Merek**:
+Logo dan nama "Perusahaan Anda" bawaan hanya contoh. Ganti di **Admin Panel → Pengaturan Merek**:
 
 - Logo, Nama Perusahaan, Nama Portal, dan Kredit Pembuat
 - **Nama Penyetuju Dokumen**: nama yang tercetak di kolom Disetujui/Diperiksa pada dokumen SLD dan LED (AV Solution Tools)
-- Bagian Halaman Login: gambar gedung, gambar di dalam huruf, teks huruf besar (bawaan `WM`), dan warna
+- **Tampilan Terang & Gelap**: gaya dashboard bawaan untuk desktop. Warna aksen keduanya mengikuti Warna Tema (bawaan hijau zamrud)
+- Bagian Halaman Login: judul dan teks panel kanan, alur kerja, gambar panel (opsional), dan warna
 - Nama setiap menu: **Admin Panel → Nama Menu**
 
 Logo watermark SLD diganti dari menu SLD → Watermark logo → Ganti logo.

@@ -1,0 +1,516 @@
+/* ══ Kerangka dashboard template "Studio" (paket jual) ═══════════════════════════════════════════════
+   Aktif hanya bila <html> berkelas .tema-studio (lib/merek/tema-edisi.ts → STUDIO). Platform utama
+   tidak tersentuh sama sekali.
+
+   Susunan (KerangkaPortal, cabang STUDIO): sidebar penuh setinggi layar di kiri (berisi merek), di kanannya
+   kolom isi: bilah atas tipis (lokasi halaman + pencarian lebar + notifikasi) → isi → footer.
+   Gaya: datar & tenang - kanvas abu kehijauan, permukaan putih, garis 1px, sudut 8-12px, tanpa kartu
+   mengambang / bayangan tebal / gradasi; aksen hijau zamrud dari Warna Tema.
+
+   Awalan html.tema-studio:not(#studio) memberi prioritas tingkat ID, jadi selalu menang atas aturan
+   kerangka utama (tema-bingkai, tema-aksen-biru, tema-glass-merah, tema-dark, tema-dasbor-kanvas, HP
+   "Navy Korporat") tanpa perlu menyentuh berkas-berkas itu.
+   Mode: Terang = gaya-matte (atau tanpa .gelap), Gelap = .gelap. Struktur memakai token --st-* yang
+   diisi per mode, jadi aturan bentuk cukup ditulis sekali. */
+
+/* ── Token: Terang ── */
+html.tema-studio:not(#studio):not(.gelap):has(.kerangka-studio) {
+  background-color: #fff;
+  --st-kanvas: #f5f7f6;
+  --st-sisi: #ffffff;
+  --st-kepala: #ffffff;
+  --st-kartu: #ffffff;
+  --st-garis: #e3e8e5;
+  --st-garis-kuat: #cfd8d3;
+  --st-tinta: #111c17;
+  --st-tinta-2: #4b5852;
+  --st-tinta-3: #77847e;
+  --st-hover: #eff3f1;
+  --st-aksen: var(--merek-tema, #06855f);
+  --st-aksen-lembut: color-mix(in srgb, var(--st-aksen) 9%, #fff);
+  --st-aksen-tepi: color-mix(in srgb, var(--st-aksen) 24%, #fff);
+  --st-aksen-tinta: color-mix(in srgb, var(--st-aksen) 80%, #000);
+  --st-bayang: 0 1px 2px rgba(17, 28, 23, .05);
+  --st-bayang-naik: 0 1px 2px rgba(17, 28, 23, .05), 0 10px 24px -14px rgba(17, 28, 23, .22);
+
+  /* Token kerangka utama yang dipakai isi modul → netral kehijauan + aksen zamrud. */
+  --kc-aksen: var(--st-aksen);
+  --kc-aksen-2: var(--st-aksen-tinta);
+  --kc-aksen-terang: color-mix(in srgb, var(--st-aksen) 70%, #fff);
+  --kc-aksen-lembut: var(--st-aksen-lembut);
+  --kc-aksen-tepi: var(--st-aksen-tepi);
+  --kc-aksen-bayang: color-mix(in srgb, var(--st-aksen) 40%, transparent);
+  --kc-tinta: var(--st-tinta);
+  --kc-tinta-2: var(--st-tinta-2);
+  --kc-tinta-3: var(--st-tinta-3);
+  --kc-menu: #2e3a35;
+  --kc-ikon: #5d6a64;
+  --kc-arang: #10231c;
+  --kc-tombol: var(--st-aksen);
+  --kc-permukaan: #ffffff;
+  --kc-permukaan-2: #f7f9f8;
+  --kc-isi: #f0f3f1;
+  --kc-isi-2: #e8edea;
+  --kc-garis: var(--st-garis);
+  --kc-garis-kuat: var(--st-garis-kuat);
+  --kc-panel: var(--st-kanvas);
+  --kc-panel-tepi: transparent;
+  --kc-bayang: var(--st-bayang);
+  --kc-bayang-naik: var(--st-bayang-naik);
+  --kc-latar: var(--st-kanvas);
+  --kc-arsir-a: #3d4a44;
+  --kc-arsir-b: #66736d;
+  --kc-kaki-teks: var(--st-tinta-3);
+  --kb-kartu-latar: none;
+  --kb-kartu-tepi: var(--st-garis);
+  --kb-kartu-bayang: var(--st-bayang);
+  --kb-kartu-bayang-naik: var(--st-bayang-naik);
+  --kg-merah: var(--st-aksen);
+  --kg-kartu-latar: none;
+  --kg-kartu-tepi: var(--st-garis);
+  --kg-kartu-bayang: var(--st-bayang);
+  --kg-kartu-bayang-naik: var(--st-bayang-naik);
+  --gb-f8fafc: #f7f9f8;
+  --gb-f1f5f9: #f0f3f1;
+  --gb-e8edf3: #e8edea;
+  --gg-e2e8f0: var(--st-garis);
+  --gg-cbd5e1: var(--st-garis-kuat);
+  --gg-f1f5f9: #eef2f0;
+  --gs-e2e8f0: var(--st-garis);
+  --gs-e8ecf2: #eaefec;
+  --gs-dfe5ee: #e1e7e3;
+  --gs-edf0f5: transparent;
+  --gt-0f172a: var(--st-tinta);
+  --gt-1e293b: var(--st-tinta);
+  --gt-334155: #33403a;
+  --gt-475569: var(--st-tinta-2);
+  --aksen-ubin: var(--st-aksen);
+
+  --color-slate-50: #f7f9f8;
+  --color-slate-100: #f0f3f1;
+  --color-slate-200: #e3e8e5;
+  --color-slate-300: #cdd6d1;
+  --color-slate-400: #95a29c;
+  --color-slate-500: #66736d;
+  --color-slate-600: #4b5852;
+  --color-slate-700: #35413b;
+  --color-slate-800: #212b27;
+  --color-slate-900: #111c17;
+  --color-slate-950: #08100c;
+  --color-gray-50: #f7f9f8;
+  --color-gray-100: #f0f3f1;
+  --color-gray-200: #e3e8e5;
+  --color-gray-300: #cdd6d1;
+  --color-gray-400: #95a29c;
+  --color-gray-500: #66736d;
+  --color-gray-600: #4b5852;
+  --color-gray-700: #35413b;
+  --color-gray-800: #212b27;
+  --color-gray-900: #111c17;
+  --color-gray-950: #08100c;
+}
+
+/* ── Token: Gelap (grafit kehijauan, aksen zamrud dicerahkan) ── */
+html.tema-studio:not(#studio).gelap:has(.kerangka-studio) {
+  background-color: #0b0e0d;
+  --st-kanvas: #0b0e0d;
+  --st-sisi: #0f1412;
+  --st-kepala: #0f1412;
+  --st-kartu: #131917;
+  --st-garis: #222b27;
+  --st-garis-kuat: #303a35;
+  --st-tinta: #e6ece9;
+  --st-tinta-2: #a0ada7;
+  --st-tinta-3: #7a8781;
+  --st-hover: #171e1b;
+  --st-aksen: color-mix(in srgb, var(--merek-tema, #06855f) 62%, #fff);
+  --st-aksen-lembut: color-mix(in srgb, var(--st-aksen) 13%, #0f1412);
+  --st-aksen-tepi: color-mix(in srgb, var(--st-aksen) 32%, #0f1412);
+  --st-aksen-tinta: color-mix(in srgb, var(--st-aksen) 80%, #fff);
+  --st-bayang: none;
+  --st-bayang-naik: 0 14px 30px -20px rgba(0, 0, 0, .85);
+
+  --wm-hal: var(--st-kanvas);
+  --wm-kartu: var(--st-kartu);
+  --wm-kartu-2: #171e1b;
+  --wm-isi: #1b231f;
+  --wm-garis: var(--st-garis);
+  --wm-garis-kuat: var(--st-garis-kuat);
+  --wm-tinta: var(--st-tinta);
+  --wm-tinta-2: var(--st-tinta-2);
+  --wm-tinta-3: var(--st-tinta-3);
+  --wm-aksen: var(--st-aksen);
+  --wm-aksen-2: var(--st-aksen-tinta);
+  --wm-aksen-rgb: 101, 179, 156;
+  --wm-aksen-lembut: rgba(101, 179, 156, .14);
+  --wm-latar: var(--st-kanvas);
+  --merek-utama-tembus: rgba(101, 179, 156, .12);
+
+  --kc-aksen: var(--st-aksen);
+  --kc-aksen-2: var(--st-aksen-tinta);
+  --kc-aksen-terang: var(--st-aksen-tinta);
+  --kc-aksen-lembut: var(--st-aksen-lembut);
+  --kc-aksen-tepi: var(--st-aksen-tepi);
+  --kc-tombol: color-mix(in srgb, var(--merek-tema, #06855f) 90%, #fff);
+  --kc-permukaan: var(--st-sisi);
+  --kc-permukaan-2: var(--st-kartu);
+  --kc-isi: #19201d;
+  --kc-isi-2: #1f2723;
+  --kc-panel: var(--st-kanvas);
+  --kc-panel-tepi: transparent;
+  --kc-latar: var(--st-kanvas);
+  --aksen-ubin: var(--st-aksen);
+
+  --color-slate-50: oklch(22.5% 0.01 165);
+  --color-slate-100: oklch(21% 0.01 165);
+  --color-slate-200: oklch(29% 0.011 165);
+  --color-slate-300: oklch(36% 0.011 165);
+  --color-slate-400: oklch(57% 0.01 165);
+  --color-slate-500: oklch(66% 0.01 165);
+  --color-slate-600: oklch(74% 0.009 165);
+  --color-slate-700: oklch(83% 0.007 165);
+  --color-slate-800: oklch(90% 0.005 165);
+  --color-slate-900: oklch(95% 0.004 165);
+  --color-slate-950: oklch(98% 0.002 165);
+  --color-gray-50: oklch(22.5% 0.01 165);
+  --color-gray-100: oklch(21% 0.01 165);
+  --color-gray-200: oklch(29% 0.011 165);
+  --color-gray-300: oklch(36% 0.011 165);
+  --color-gray-400: oklch(57% 0.01 165);
+  --color-gray-500: oklch(66% 0.01 165);
+  --color-gray-600: oklch(74% 0.009 165);
+  --color-gray-700: oklch(83% 0.007 165);
+  --color-gray-800: oklch(90% 0.005 165);
+  --color-gray-900: oklch(95% 0.004 165);
+  --color-gray-950: oklch(98% 0.002 165);
+}
+html.tema-studio:not(#studio).gelap body { background: var(--st-kanvas, #0b0e0d); }
+html.tema-studio:not(#studio).gelap ::selection { background: rgba(101, 179, 156, .35); color: #fff; }
+
+/* Huruf Studio: Geist di seluruh aplikasi. */
+html.tema-studio:not(#studio) body { font-family: var(--huruf-geist), ui-sans-serif, system-ui, sans-serif; }
+
+/* ── Bingkai ── */
+html.tema-studio:not(#studio) .kerangka-studio {
+  background: var(--st-kanvas) !important; background-image: none !important;
+  --latar-halaman: var(--st-kanvas);
+}
+html.tema-studio:not(#studio) .studio-kolom { position: relative; background: var(--st-kanvas); }
+
+/* ── Sidebar: penuh setinggi layar, rata ke tepi, satu garis di kanan ── */
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d {
+  margin: 0 !important; border-radius: 0 !important;
+  background: var(--st-sisi) !important; border: 0 !important; border-right: 1px solid var(--st-garis) !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  --kc-tinta: var(--st-tinta);
+  --kc-tinta-2: var(--st-tinta-2);
+  --kc-tinta-3: var(--st-tinta-3);
+  --kc-menu: var(--st-tinta-2);
+  --kc-ikon: var(--st-tinta-3);
+  --kc-isi: var(--st-hover);
+  --kc-isi-2: var(--st-hover);
+  --kc-garis: var(--st-garis);
+  --kc-permukaan-2: var(--st-hover);
+  --kc-aksen-lembut: var(--st-aksen-lembut);
+  --kc-aksen-tepi: var(--st-aksen-tepi);
+  --kc-aksen-2: var(--st-aksen-tinta);
+  --color-slate-100: var(--st-hover);
+  --color-slate-200: var(--st-garis);
+  --color-slate-400: var(--st-tinta-3);
+  --color-slate-500: var(--st-tinta-3);
+  --color-slate-700: var(--st-tinta);
+  --color-slate-800: var(--st-tinta);
+}
+
+/* Merek di puncak sidebar, setinggi bilah atas supaya garis bawahnya menyambung. */
+.studio-merek {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0; height: 60px; padding: 0 16px;
+  border-bottom: 1px solid var(--st-garis);
+}
+.studio-merek > .rounded-xl { width: 32px !important; height: 32px !important; border-radius: 9px; box-shadow: none; }
+.studio-merek > div:last-child { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.studio-merek b { font-size: 14px; font-weight: 650; letter-spacing: -.01em; color: var(--st-tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.studio-merek span { font-size: 11.5px; font-weight: 500; color: var(--st-tinta-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.studio-merek-ringkas { justify-content: center; padding: 0; }
+
+/* Label bagian: huruf biasa (bukan kapital berjarak), tanpa garis pemisah. */
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d :is(.tracking-\[0\.14em\]) {
+  text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--st-tinta-3) !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .flex-1.h-px { display: none; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d > .shrink-0:last-child { border-top-color: var(--st-garis) !important; }
+
+/* Baris menu: rata, tanpa bulatan ikon, tanpa efek 3D. */
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d {
+  border-radius: 8px !important; border: 1px solid transparent !important; box-shadow: none !important; transform: none !important;
+  padding-top: 5px !important; padding-bottom: 5px !important; gap: 10px !important;
+  transition: background-color .15s ease, color .15s ease !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d:not([aria-current]) { background: transparent !important; color: var(--st-tinta-2) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d > :first-child {
+  width: 24px; height: 24px; border-radius: 6px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--st-tinta-3) !important; transform: none !important; animation: none !important;
+}
+@media (hover: hover) {
+  html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d:not([aria-current]):hover {
+    background: var(--st-hover) !important; color: var(--st-tinta) !important; border-color: transparent !important; box-shadow: none !important; transform: none !important;
+  }
+  html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d:hover > :first-child { color: var(--st-tinta-2) !important; transform: none !important; box-shadow: none !important; }
+}
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d[aria-current="page"] {
+  background: var(--st-aksen-lembut) !important; color: var(--st-aksen-tinta) !important; border-color: transparent !important; box-shadow: none !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d[aria-current="page"] > :first-child { color: var(--st-aksen) !important; background: transparent !important; box-shadow: none !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d[aria-current="page"] .truncate { font-weight: 600; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d:not(.h-9)[aria-current="page"]::before { content: none; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d > .w-1\.5.h-1\.5 { display: none; }
+/* Sidebar ciut: kotak 40px rata. */
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d.h-9 { width: 40px; height: 40px; border-radius: 10px !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .menu-3d.h-9:not([aria-current]) { background: transparent !important; }
+
+/* Bagian bawah: profil & tombol tanpa kotak. */
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .kc-profil { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .kc-profil:hover { background: var(--st-hover) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .kc-profil p:first-child { color: var(--st-tinta) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .kc-profil p:last-child { color: var(--st-aksen-tinta) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d .kc-profil > div:last-child { color: var(--st-tinta-3) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d > .shrink-0:last-child button:not(.kc-profil) { color: var(--st-tinta-2) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d > .shrink-0:last-child button:not(.kc-profil):hover { color: var(--st-tinta) !important; background: var(--st-hover) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d > .shrink-0:last-child button[aria-label="Sign Out"]:hover,
+html.tema-studio:not(#studio) .kerangka-studio .sidebar-3d > .shrink-0:last-child .flex-1.min-w-0:hover { color: #b91c1c !important; background: #fef2f2 !important; }
+html.tema-studio:not(#studio).gelap .kerangka-studio .sidebar-3d > .shrink-0:last-child button[aria-label="Sign Out"]:hover,
+html.tema-studio:not(#studio).gelap .kerangka-studio .sidebar-3d > .shrink-0:last-child .flex-1.min-w-0:hover { color: #fca5a5 !important; background: rgba(239, 68, 68, .12) !important; }
+
+/* ── Bilah atas (di dalam kolom isi): putih, satu garis bawah, kontrol tanpa pil ── */
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d {
+  margin: 0; border-radius: 0; background: var(--st-kepala) !important; border: 0 !important; border-bottom: 1px solid var(--st-garis) !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .px-3.py-1\.5.rounded-2xl {
+  background: transparent !important; border-color: transparent !important; box-shadow: none !important; border-radius: 0 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-right: 0 !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .kepala-merek h1 { color: var(--st-tinta) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .kepala-merek h1 + span { color: var(--st-garis-kuat) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .kepala-merek :is(h1 ~ span[style], p[style]) { color: var(--st-aksen-tinta) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .kepala-merek p.text-slate-500 { color: var(--st-tinta-3) !important; }
+@media (min-width: 768px) {
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d > div { display: flex; align-items: center; height: 60px; padding: 0 16px 0 24px !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d > div > div { width: 100%; }
+  /* Merek sudah ada di sidebar. */
+  html.tema-studio:not(#studio) .kerangka-studio:has(.sidebar-3d) .kepala-3d div:has(> .kepala-merek) { display: none !important; }
+}
+
+/* Lokasi halaman: Portal / Modul. */
+.studio-jejak { display: none; }
+@media (min-width: 768px) {
+  .studio-jejak { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13.5px; line-height: 1; }
+  .studio-jejak span { color: var(--st-tinta-3); white-space: nowrap; }
+  .studio-jejak i { font-style: normal; color: var(--st-garis-kuat); }
+  .studio-jejak b { font-weight: 600; color: var(--st-tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Pencarian: kolom lebar bergaya isian (bukan tombol kecil). */
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d button.cari-pemicu[aria-label] {
+  background: var(--st-kanvas) !important; border: 1px solid var(--st-garis) !important; border-radius: 8px !important;
+  color: var(--st-tinta-3) !important; box-shadow: none !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .kepala-3d button.cari-pemicu[aria-label]:hover { border-color: var(--st-garis-kuat) !important; color: var(--st-tinta) !important; }
+@media (min-width: 1024px) {
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d button.cari-pemicu[aria-label] { min-width: 260px; justify-content: flex-start; padding: 0 6px 0 11px; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .cari-pemicu-kbd { margin-left: auto; }
+}
+
+/* Ikon & pil notifikasi di bilah atas terang. */
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .ikon-kepala { color: var(--st-tinta-2); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .ikon-kepala:hover:not(:disabled) { background: var(--st-hover); color: var(--st-tinta); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .ikon-kepala[data-mati] { color: var(--st-tinta-3); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .notif-pil {
+  color: var(--st-tinta-2); background: var(--st-kartu); border-color: var(--st-garis); box-shadow: none; border-radius: 8px;
+}
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .notif-pil:hover { border-color: var(--st-garis-kuat); color: var(--st-tinta); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .notif-pil[data-ada] { color: var(--st-tinta); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .notif-pil .notif-pil-ikon { color: var(--st-tinta-3); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .notif-pil[data-ada] .notif-pil-ikon { color: var(--warna); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .notif-pil .notif-hitung { background: rgba(17, 28, 23, .06); color: var(--st-tinta-2); }
+html.tema-studio:not(#studio):not(.gelap) .kerangka-studio .kepala-3d .notif-pil[data-ada] .notif-hitung { background: var(--warna); color: #fff; box-shadow: none; }
+html.tema-studio:not(#studio).gelap .kerangka-studio .kepala-3d .notif-pil { border-radius: 8px; }
+
+/* ── Panel isi: rata penuh di atas kanvas (tanpa kartu besar mengambang) ── */
+html.tema-studio:not(#studio) .kerangka-studio :is(.panel-dasbor, .isi-portal:not(.fixed)) {
+  inset: 0 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
+  background: var(--st-kanvas) !important; background-image: none !important;
+}
+
+/* Kepala Dashboard & kepala modul: menyatu dengan kanvas, garis tipis di bawah. */
+html.tema-studio:not(#studio) .kerangka-studio :is(.dasbor-kepala, .kepala-modul) {
+  background: color-mix(in srgb, var(--st-kanvas) 90%, transparent) !important;
+  backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid var(--st-garis) !important; box-shadow: none !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .dasbor-kepala > div { padding: 18px 24px 16px; }
+html.tema-studio:not(#studio) .kerangka-studio .kepala-modul > div { padding-left: 24px; padding-right: 24px; }
+html.tema-studio:not(#studio) .kerangka-studio .judul-sapaan { font-size: clamp(20px, 1.7vw, 25px) !important; font-weight: 650 !important; letter-spacing: -.02em; }
+html.tema-studio:not(#studio) .kerangka-studio .kepala-modul h1 { font-weight: 650 !important; letter-spacing: -.015em; }
+html.tema-studio:not(#studio) .kerangka-studio .kepala-modul > div > div:first-child > div.rounded-xl:first-child {
+  background: var(--st-kartu) !important; color: var(--st-aksen) !important; border: 1px solid var(--st-garis) !important; border-radius: 10px !important; box-shadow: none !important;
+}
+@media (max-width: 767px) {
+  html.tema-studio:not(#studio) .kerangka-studio .dasbor-kepala > div { padding: 12px 16px; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-modul > div { padding-left: 16px; padding-right: 16px; }
+}
+html.tema-studio:not(#studio) .kerangka-studio .bb-wadah { padding: 16px 24px 24px; }
+@media (max-width: 767px) { html.tema-studio:not(#studio) .kerangka-studio .bb-wadah { padding: 12px 12px 20px; } }
+
+/* ── Kartu: putih rata, garis 1px, sudut 12px, tanpa tint / strip warna / miring 3D ── */
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white),
+html.tema-studio:not(#studio) .kerangka-studio .isi-portal .rounded-2xl.bg-white:not(.fixed .bg-white, button, input, select, textarea, a, label),
+html.tema-studio:not(#studio) .kerangka-studio .isi-portal .rounded-xl.bg-white.border:not(.fixed .bg-white, button, input, select, textarea, a, label) {
+  background-color: var(--st-kartu) !important; background-image: none !important;
+  border: 1px solid var(--st-garis) !important; box-shadow: var(--st-bayang) !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white) { border-radius: 12px !important; }
+html.tema-studio:not(#studio) .kerangka-studio :is(.panel-dasbor, .isi-portal) .kartu-miring { transform: none !important; }
+html.tema-studio:not(#studio) .kerangka-studio .dasbor-3d .rounded-2xl.bg-white { top: 0 !important; transition: box-shadow .2s ease, border-color .2s ease !important; }
+@media (hover: hover) {
+  html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .dasbor-3d .rounded-2xl.bg-white:hover,
+  html.tema-studio:not(#studio) .kerangka-studio .isi-portal .rounded-2xl.bg-white:not(.fixed .bg-white, button, input, select, textarea, a, label):hover {
+    border-color: var(--st-garis-kuat) !important; box-shadow: var(--st-bayang-naik) !important;
+  }
+}
+/* Kartu modul berbayang 3D bawaan (data-kartu3d, bayangan inline): rata. */
+html.tema-studio:not(#studio) .kerangka-studio .isi-portal [data-kartu3d] { box-shadow: var(--st-bayang) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .isi-portal [data-kartu3d][aria-pressed="true"] { box-shadow: none !important; }
+@media (hover: hover) {
+  html.tema-studio:not(#studio) .kerangka-studio .isi-portal [data-kartu3d]:not([aria-pressed="true"]):hover { box-shadow: var(--st-bayang-naik) !important; }
+}
+/* Judul kartu satu warna (bukan warna penanda per kartu). */
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor,
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor [data-aksen] { --aksen-k: var(--st-aksen); }
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .dasbor-3d .rounded-2xl.bg-white header h3:not(.x) { color: var(--st-tinta) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .dasbor-3d .rounded-2xl.bg-white header button[aria-label^="Buka"] { color: var(--st-tinta-3); background: transparent; }
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .dasbor-3d .rounded-2xl.bg-white header button[aria-label^="Buka"]:hover { color: var(--st-aksen-tinta); background: var(--st-aksen-lembut); }
+/* Label ubin: huruf biasa, bukan kapital berjarak. */
+html.tema-studio:not(#studio) .kerangka-studio :is(.panel-dasbor, .isi-portal) .uppercase.tracking-\[0\.08em\] {
+  text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600;
+}
+
+/* Kartu sorotan (angka pertama Dashboard): blok zamrud pekat, teks putih. */
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
+  background-color: #04251d !important;
+  background-image:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--merek-tema, #06855f) 70%, transparent) 0%, transparent 58%),
+    linear-gradient(160deg, color-mix(in srgb, var(--merek-tema, #06855f) 55%, #04251d) 0%, #04251d 100%) !important;
+  background-size: auto !important; background-position: 0 0 !important; background-repeat: no-repeat !important;
+  border-color: transparent !important; color: #fff;
+  box-shadow: 0 14px 30px -20px color-mix(in srgb, var(--merek-tema, #06855f) 85%, transparent) !important;
+  --color-slate-100: rgba(255, 255, 255, .14); --color-slate-200: rgba(255, 255, 255, .2); --color-slate-400: rgba(255, 255, 255, .62);
+  --color-slate-500: rgba(255, 255, 255, .76); --color-slate-600: rgba(255, 255, 255, .82); --color-slate-700: rgba(255, 255, 255, .9);
+  --color-slate-800: #fff; --color-slate-900: #fff; --gb-e8edf3: rgba(255, 255, 255, .18); --aksen-ubin: #9ff0d0;
+  --kc-tinta: #fff; --kc-tinta-2: rgba(255, 255, 255, .76);
+}
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) :is(h3:not(.x), .text-\[30px\]) { color: #fff !important; }
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-catatan { color: rgba(255, 255, 255, .76) !important; }
+
+/* ── Baris alat & kontrol Dashboard ── */
+html.tema-studio:not(#studio) .kerangka-studio .bb-tindak-judul { font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--st-tinta-2); }
+html.tema-studio:not(#studio) .kerangka-studio .bb-baris-judul {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 0 4px !important;
+}
+/* Tab halaman: garis bawah (selaras tab login Studio), bukan pil. */
+html.tema-studio:not(#studio) .kerangka-studio .bb-tab {
+  padding: 0; gap: 4px; border-radius: 0; background: transparent !important; border: 0; border-bottom: 1px solid var(--st-garis); box-shadow: none !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .bb-tab button { border-radius: 6px 6px 0 0; padding: 8px 10px 9px; color: var(--st-tinta-3); }
+html.tema-studio:not(#studio) .kerangka-studio .bb-tab button:hover:not([aria-current]) { background: transparent; color: var(--st-tinta); }
+html.tema-studio:not(#studio) .kerangka-studio .bb-tab button[aria-current="page"] { color: var(--st-tinta) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .bb-tab-geser {
+  top: auto !important; bottom: -1px !important; height: 2px; border-radius: 2px; background: var(--st-aksen) !important; box-shadow: none !important;
+}
+/* Segmen periode: kotak bergaris, pilihan aktif tint zamrud. */
+html.tema-studio:not(#studio) .kerangka-studio .bb-segmen {
+  padding: 2px; border-radius: 9px; background: var(--st-kartu) !important; border: 1px solid var(--st-garis); box-shadow: none !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .bb-segmen button { border-radius: 7px; color: var(--st-tinta-2); }
+html.tema-studio:not(#studio) .kerangka-studio .bb-segmen button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--st-aksen-lembut) !important; color: var(--st-aksen-tinta) !important;
+  box-shadow: inset 0 0 0 1px var(--st-aksen-tepi) !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .bb-tombol-utama {
+  background: var(--kc-tombol) !important; color: #fff !important; border-radius: 8px !important; box-shadow: none !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .bb-aksi { border-radius: 8px; }
+html.tema-studio:not(#studio) .kerangka-studio .bb-fokus { background: var(--st-kartu) !important; border: 1px solid var(--st-garis) !important; border-radius: 12px; box-shadow: none !important; }
+html.tema-studio:not(#studio) .kerangka-studio .bb-piket-baris { background: var(--st-hover) !important; border-radius: 8px; box-shadow: none !important; }
+html.tema-studio:not(#studio) .kerangka-studio .bb-piket-baris span { color: var(--st-aksen-tinta); }
+html.tema-studio:not(#studio) .kerangka-studio .panel-dasbor .bb-kalimat { padding: 7px 10px; border: 0; border-radius: 8px; background: var(--st-hover); }
+html.tema-studio:not(#studio) .kerangka-studio .bb-tip { background: #10231c; border-radius: 8px; }
+html.tema-studio:not(#studio) .kerangka-studio .bb-samping:hover :is(.bb-isi-ubin, [role="tabpanel"]) { scrollbar-color: color-mix(in srgb, var(--st-aksen) 35%, transparent) transparent; }
+
+/* Agenda pindah ke KIRI (template utama: kanan). */
+@container (min-width: 801px) {
+  html.tema-studio:not(#studio) .kerangka-studio .bb-utama:has(> .bb-samping) { grid-template-columns: 280px minmax(0, 1fr); }
+  html.tema-studio:not(#studio) .kerangka-studio .bb-utama.bb-atas:has(> .bb-samping) { grid-template-columns: 300px minmax(0, 1fr); }
+  html.tema-studio:not(#studio) .kerangka-studio .bb-utama > .bb-samping { order: -1; }
+}
+
+/* Tombol Asisten mengambang: zamrud, sudut 10px (template utama: biru). */
+html.tema-studio:not(#studio) .kerangka-studio button:is([aria-label="Buka Asisten Platform"], [aria-label="Tampilkan tombol Asisten"]) {
+  background: var(--kc-tombol) !important; border-radius: 10px !important;
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--st-aksen) 80%, transparent) !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio button[aria-label="Tampilkan tombol Asisten"] { border-radius: 10px 0 0 10px !important; }
+
+/* ── Footer: tipis di dasar kolom isi ── */
+html.tema-studio:not(#studio) .kerangka-studio .studio-kolom > footer {
+  margin: 0; background: var(--st-kanvas) !important; border: 0 !important; border-top: 1px solid var(--st-garis) !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  --color-slate-500: var(--st-tinta-3); --color-slate-700: var(--st-tinta);
+}
+html.tema-studio:not(#studio) .kerangka-studio .studio-kolom > footer > div { padding: 6px 24px 8px !important; }
+html.tema-studio:not(#studio) .kerangka-studio .studio-kolom > footer :is(p, span) { color: var(--st-tinta-3) !important; text-shadow: none; }
+html.tema-studio:not(#studio) .kerangka-studio .studio-kolom > footer a { color: var(--st-aksen-tinta) !important; }
+html.tema-studio:not(#studio) .kerangka-studio .studio-kolom > footer [title^="Versi"] {
+  color: var(--st-tinta-2) !important; background: var(--st-kartu) !important; border-color: var(--st-garis) !important;
+}
+html.tema-studio:not(#studio) .kerangka-studio .studio-kolom > footer [title^="Versi"] * { color: inherit !important; }
+
+/* ── HP (< 768px): bilah atas putih, nav bawah putih dengan pil aktif zamrud (bukan navy-emas) ── */
+@media (max-width: 767px) {
+  html.tema-studio:not(#studio) {
+    --hp-navy: #0a3d30; --hp-emas: var(--st-aksen, #06855f); --hp-latar: var(--st-kanvas, #f5f7f6);
+    --hp-nav-latar: var(--st-kepala, #fff);
+  }
+  html.tema-studio:not(#studio) .kerangka-studio { background: var(--st-kanvas) !important; }
+  /* Beranda HP: area di bawah kepala zamrud ikut kanvas, judul bagian huruf biasa. */
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-superapp { background: var(--st-kanvas) !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-superapp h2.tracking-\[0\.08em\] {
+    font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--st-tinta-2) !important;
+  }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d { background: var(--st-kepala) !important; border: 0 !important; border-bottom: 1px solid var(--st-garis) !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .kepala-merek h1 { color: var(--st-tinta) !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d .kepala-merek :is(p[style], h1 ~ span[style]) { color: var(--st-aksen-tinta) !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d :is(button[aria-label^="Pencarian"], button[aria-label^="Notifikasi"], button[aria-label$="notifikasi"]) {
+    background: transparent !important; border: 1px solid var(--st-garis) !important; border-radius: 10px !important; color: var(--st-tinta-2) !important;
+  }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d button.cari-pemicu[aria-label] { background: transparent !important; border-radius: 10px !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d :is(button[aria-label^="Pencarian"], button[aria-label$="notifikasi"]) svg { color: var(--st-tinta-2) !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .kepala-3d button[aria-label^="Notifikasi"] > span {
+    background: #e11d48 !important; color: #fff !important; box-shadow: 0 0 0 2px var(--st-kepala) !important;
+  }
+
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d {
+    background: var(--st-kepala) !important; border: 0 !important; border-top: 1px solid var(--st-garis) !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important;
+  }
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d button { color: var(--st-tinta-3) !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d button[aria-current="page"] { color: var(--st-aksen-tinta) !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d button > span.absolute.top-0 { display: none; }
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d .pil-nav { border-radius: 999px; transition: background-color .2s ease; }
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d button[aria-current="page"] > .pil-nav { background: var(--st-aksen-lembut); }
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d .pil-nav > span { background: #e11d48 !important; color: #fff !important; }
+  html.tema-studio:not(#studio) .kerangka-studio .nav-bawah-3d .tombol-pintasan {
+    background: var(--kc-tombol) !important; color: #fff !important;
+    box-shadow: 0 0 0 3px var(--st-kepala), 0 8px 16px -8px color-mix(in srgb, var(--st-aksen) 80%, transparent) !important;
+  }
+}

@@ -87,10 +87,20 @@ const auth = (t: string) => ({ authorization: `Bearer ${t}` });
   cek('masa 2 tahun dihitung benar', terbit.isi?.klaim?.kedaluwarsa === '2028-12-17');
   cek('menu custom: AV Tools ikut, KPI tidak', menuBoleh('tools-team', st) && !menuBoleh('kpi-team', st) && !menuBoleh('picket-showroom', st));
   cek('menu tidak dikenal ditolak', (await minta('POST', '/api/terbitkan', { pelanggan: 'PT X', edisi: 'lite', modul: ['picket-showroom'] }, auth(token))).status === 400);
+  const keadaanAv = (await minta('GET', '/api/keadaan', undefined, auth(token))).isi;
+  cek('daftar alat AV & bawaannya dikirim ke tampilan', keadaanAv?.fiturAv?.length === 8 && keadaanAv?.fiturAvBawaan?.join() === '3d,av,sld,cekbarang,pustaka'
+    && keadaanAv.fiturAv.filter((f: { kuncian: boolean }) => f.kuncian).length === 3);
+  const terbitAv = await minta('POST', '/api/terbitkan', { pelanggan: 'PT AV', edisi: 'enterprise', masa: { satuan: 'tahun', jumlah: 1 }, fiturAv: ['sld', 'immersive'] }, auth(token));
+  const stAv = periksaKunci(terbitAv.isi?.kunci ?? '', 'apa.saja', jam, pasangan.publicKey);
+  cek('alat AV yang dicentang masuk kunci', terbitAv.status === 200 && stAv.sah && stAv.fiturAv?.join() === 'immersive,sld');
+  cek('alat AV kosong ditolak', (await minta('POST', '/api/terbitkan', { pelanggan: 'PT AV', edisi: 'enterprise', masa: null, fiturAv: [] }, auth(token))).status === 400);
+  const html = readFileSync('scripts/lisensi/manager/tampilan.html', 'utf8');
+  cek('tampilan: centang alat AV muncul saat menu AV Solution Tools dicentang & ikut diterbitkan', /id="daftarFiturAv"/.test(html)
+    && /avDicentang\(\) \? \{ fiturAv: fiturDipilih\(\) \}/.test(html) && /gambarFiturAv\(x\.fiturAv\)/.test(html));
   cek('demo tanpa masa ditolak', (await minta('POST', '/api/terbitkan', { pelanggan: 'PT X', edisi: 'lite', demo: true, masa: null }, auth(token))).status === 400);
   const riwayatDisk = readFileSync(path.join(folder, 'riwayat.json'), 'utf8');
   cek('riwayat terenkripsi di disk', !riwayatDisk.includes('PT Uji Coba') && !riwayatDisk.includes('WM1.'));
-  cek('riwayat terbaca setelah masuk', (await minta('GET', '/api/riwayat', undefined, auth(token))).isi?.data?.length === 1);
+  cek('riwayat terbaca setelah masuk', (await minta('GET', '/api/riwayat', undefined, auth(token))).isi?.data?.length === 2);
 
   console.log('\nEkspor, impor & periksa');
   await minta('POST', '/api/terbitkan', { pelanggan: '=HYPERLINK("x")', edisi: 'lite', masa: { satuan: 'hari', jumlah: 30 } }, auth(token));
@@ -121,7 +131,7 @@ const auth = (t: string) => ({ authorization: `Bearer ${t}` });
   console.log('\nPassword & port');
   cek('ganti password: password lama harus benar', (await minta('POST', '/api/sandi', { lama: 'keliru-123456', baru: 'BaruSekali2027', ulang: 'BaruSekali2027' }, auth(token))).status === 400);
   cek('ganti password berhasil', (await minta('POST', '/api/sandi', { lama: dasar.sandi, baru: 'BaruSekali2027', ulang: 'BaruSekali2027' }, auth(token))).status === 200);
-  cek('riwayat tetap terbaca setelah enkripsi ulang', (await minta('GET', '/api/riwayat', undefined, auth(token))).isi?.data?.length === 2);
+  cek('riwayat tetap terbaca setelah enkripsi ulang', (await minta('GET', '/api/riwayat', undefined, auth(token))).isi?.data?.length === 3);
   cek('password lama tidak berlaku lagi', (await minta('POST', '/api/masuk', { pengguna: 'pemilik', sandi: dasar.sandi })).status === 401);
   token = (await minta('POST', '/api/masuk', { pengguna: 'pemilik', sandi: 'BaruSekali2027' })).isi?.token;
   cek('port di luar 1024-65535 ditolak', (await minta('POST', '/api/port', { port: 80 }, auth(token))).status === 400);

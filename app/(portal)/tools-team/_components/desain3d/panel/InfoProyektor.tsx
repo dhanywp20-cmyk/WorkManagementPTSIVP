@@ -3,6 +3,7 @@ import { catatanSebaran, sebaranGambar, sisiTembak, teksSebaran, type Kotak, BAT
 import { f, fTetap, Catatan } from '../../bersama/ui';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import { SusunBlending } from './SusunBlending';
+import { alatAvBoleh } from '@/lib/lisensi/klien';
 
 const TEKS_ILUMINANSI = 'Sama dengan kalkulator Panasonic: lumen dibagi luas gambar, tanpa cahaya ruangan (setara ruang gelap 0 lux). Pengaruh lampu ruangan dihitung di bagian Kontras.';
 const TEKS_TANPA_PANEL = 'Resolusi panel (native) belum diisi, jadi lumen dihitung penuh. Panel 16:10 (WUXGA) dengan sinyal 16:9 hanya memakai 90% lumen; isi resolusi panel agar sama dengan kalkulator Panasonic.';
@@ -259,7 +260,7 @@ export function InfoProyektor({ p, K }: { p: Benda; K: KeadaanDesain }) {
           {blokGrid(K.ukuranCahaya[p.id]?.lebar ?? sn.lebar, K.ukuranCahaya[p.id]?.tinggi ?? sn.tinggi)}
         {blokKontras(p, false, lyr)}
         {blokBlending}
-        <SusunBlending p={p} layar={lyr} K={K} />
+        {alatAvBoleh('immersive') && <SusunBlending p={p} layar={lyr} K={K} />}
         <ul className="text-[12px] font-semibold space-y-0.5">
           <li className={pasLebar ? 'text-emerald-700' : 'text-amber-700'}>
             {pasLebar ? 'Lebar gambar pas.' : selisih > 0 ? `Gambar melebihi lebar layar ${f(sn.lebar - lyr.w)} m.` : `Gambar kurang ${f(lyr.w - sn.lebar)} m dari lebar layar.`}

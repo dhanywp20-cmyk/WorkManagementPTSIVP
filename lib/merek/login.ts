@@ -21,9 +21,11 @@ export function varLogin(m: Merek): CSSProperties {
   return hasil as CSSProperties;
 }
 
+const HURUF_LOGIN: Record<string, string> = { sistem: 'lm-huruf-sistem', geist: 'lm-huruf-geist' };
+
 export function kelasLogin(m: Merek): string {
   return [
-    m.hurufLogin === 'sistem' ? 'lm-huruf-sistem' : 'lm-huruf-jakarta',
+    HURUF_LOGIN[m.hurufLogin] ?? 'lm-huruf-jakarta',
     m.tataGedungLogin === 'penuh' ? 'lm-gedung-penuh' : 'lm-gedung-potongan',
     m.gayaGedungLogin === 'asli' ? 'lm-gedung-asli' : 'lm-gedung-menyatu',
   ].join(' ');

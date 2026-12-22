@@ -17,6 +17,13 @@ export const GANTI_GAMBAR = {
 
 export const TAMBAH_BERKAS = { 'public/latar-dasbor.webp': 'latar-dasbor.webp' };
 
+export const GANTI_DATA = {
+  'lib/data/panasonic-tdc.json': 'katalog-proyektor-kosong.json',
+  'lib/data/epson-tdc.json': 'katalog-merek-kosong.json',
+  'lib/data/vivitek-tdc.json': 'katalog-merek-kosong.json',
+  'lib/data/badan-proyektor.json': 'badan-proyektor-kosong.json',
+};
+
 const AV = 'AV Solution Tools';
 
 const DIVISI_PEMILIK = [
@@ -31,6 +38,10 @@ const DIVISI_CONTOH = [
 ].join('\n');
 
 export const GANTI_TEKS = {
+  'lib/av/katalog-pabrikan.ts': [['export const KATALOG_PABRIKAN: boolean = true;', 'export const KATALOG_PABRIKAN: boolean = false;']],
+  // Paket jual memakai template login & dashboard Studio (lib/merek/studio.ts, app/tema-studio.css, app/login-studio.css),
+  // bukan tampilan platform utama.
+  'lib/merek/tema-edisi.ts': [["export const TEMA_EDISI = 'utama' as 'utama' | 'studio';", "export const TEMA_EDISI = 'studio' as 'utama' | 'studio';"]],
   'lib/merek/bawaan.ts': [
     ["namaPortal: 'PTS Portal',", "namaPortal: 'Portal Tim',"],
     ["namaPerusahaan: 'IndoVisual Professional Tools',", "namaPerusahaan: 'Perusahaan Anda',"],
@@ -56,6 +67,30 @@ export const GANTI_TEKS = {
   'app/(portal)/kpi-team/_components/ekspor-kpi.ts': [["['INDOVISUAL GROUP', ", "[merek().namaPerusahaan.toUpperCase(), "]],
   'app/(portal)/picket-showroom/page.tsx': [['subtitle="IndoVisual Presentama · Jadwal Piket Tim PTS"', 'subtitle="Jadwal Piket Tim"']],
   'app/(portal)/ticketing/_components/cetak-ticket.ts': [['<div>🎫 IndoVisual Professional Tools — Ticket Troubleshooting System</div>', '<div>🎫 Ticket Troubleshooting System</div>']],
+  'app/(portal)/tools-team/_components/desain3d/inti/lensaPanasonic.ts': [
+    ["'Panasonic PT-MZ882 + ET-ELU20 (ultra short throw)'", "'Proyektor contoh 8.000 lm + lensa ultra short throw'"],
+    ["'Panasonic PT-MZ882 + ET-ELW22'", "'Proyektor contoh 8.000 lm + lensa wide'"],
+    ["'Panasonic PT-MZ882 + ET-ELW20'", "'Proyektor contoh 8.000 lm + lensa wide-zoom'"],
+    ["'Panasonic PT-MZ882 + lensa standar ET-ELS20'", "'Proyektor contoh 8.000 lm + lensa standar'"],
+    ["'Panasonic PT-VMZ7ST + Supplied lens'", "'Proyektor contoh 7.000 lm short throw'"],
+    ["fisik('PT-MZ882')", "fisik('')"],
+    ["fisik('PT-VMZ7ST')", "fisik('')"],
+  ],
+  'app/(portal)/tools-team/_components/desain3d/inti/template.ts': [
+    ['6 × Panasonic PT-MZ882 + ET-ELU20 (4 dinding, 2 lantai blending)', '6 proyektor 8.000 lm + lensa ultra short throw (4 dinding, 2 lantai blending)'],
+    ['4 × PT-MZ882 + ET-ELW22 melayang', '4 proyektor 8.000 lm + lensa wide melayang'],
+    ["model: 'PT-MZ882 + ET-ELW22'", "model: 'Proyektor 8.000 lm + lensa wide'"],
+    ["model: 'PT-VMZ7ST'", "model: 'Proyektor 7.000 lm short throw'"],
+    ['nama: `PT-MZ882 ${nama}`', 'nama: `Proyektor ${nama}`'],
+    ['nama: `PT-MZ882 lantai ${nama}`', 'nama: `Proyektor lantai ${nama}`'],
+  ],
+  'app/(portal)/tools-team/_components/desain3d/panel/benda/AturProyektor.tsx': [
+    ['Contoh PT-MZ882 lensa standar: TR', 'Contoh lensa standar: TR'],
+    ['pilih model Panasonic / produk Pustaka, atau isi dari datasheet', 'pilih produk Pustaka, atau isi dari datasheet'],
+  ],
+  'app/(portal)/tools-team/_components/desain3d/panel/benda/BadanProyektor.tsx': [
+    ['pilih model di tab Lensa (Panasonic / Epson terisi otomatis dari kalkulator) atau isi Ukuran produk dari specsheet.', 'isi Ukuran produk dari specsheet, atau simpan proyektornya di Pustaka.'],
+  ],
   'app/(portal)/tools-team/_components/desain3d/bangun/tekstur.ts': [["tulis('PTS IndoVisual · pratinjau',", "tulis('Pratinjau',"]],
   'app/(portal)/tools-team/_components/led/daya/svg.ts': [[`IndoVisual Professional Tools — ${AV} · `, `${AV} · `]],
   'app/(portal)/tools-team/_components/sld/PengaturanWatermark.tsx': [['title="Kembali ke logo IndoVisual"', 'title="Kembali ke logo bawaan"']],
