@@ -63,9 +63,6 @@ export function useKirimRequest(k: KirimRequestKonteks) {
         const isInternalOrMarketing = !!freshSelf?.is_internal_sales || freshSelf?.team_type === 'Marketing';
         const salesDivision = (currentUser.sales_division || form.sales_division || '').trim();
         if (freshSelf?.is_internal_sales) {
-          // Sales Internal mewakili brand-nya sendiri (MVI / IVP). Brand dicatat
-          // supaya request tidak ikut terlihat oleh handler brand lain di divisi
-          // Sales External yang sama.
           const atasNamaExternal = !!form.sales_name.trim() && form.sales_name.trim() !== currentUser.full_name;
           const divisiTujuan = (atasNamaExternal ? form.sales_division : currentUser.sales_division)?.trim() || '';
           const { data: petaSaya } = await supabase.from('division_ivp_mappings')
