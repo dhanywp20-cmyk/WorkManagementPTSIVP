@@ -1,6 +1,7 @@
 'use client';
 
 import { resolveBrandInternals, type Brand } from '@/lib/brand-routing';
+import { brandPenginputInternal } from '@/lib/request-desain/brand-lingkup';
 import { supabase } from '@/lib/supabase';
 import { idDariNama, tanpaIdentitas, cobaIdentitas } from '@/lib/identitas';
 import { logAudit } from '@/lib/audit';
@@ -56,11 +57,22 @@ export function useKirimRequest(k: KirimRequestKonteks) {
       let routingStatus: 'internal_review' | 'admin_review' = 'admin_review';
       let internalSalesId: string | null = null;
       let internalSalesId2: string | null = null;
-      const chosenBrand: Brand | null = (form.brand as Brand | undefined) ?? null;
+      let chosenBrand: Brand | null = (form.brand as Brand | undefined) ?? null;
       if (!isPTS) {
         const { data: freshSelf } = await supabase.from('users').select('is_internal_sales, team_type').eq('id', currentUser.id).maybeSingle();
         const isInternalOrMarketing = !!freshSelf?.is_internal_sales || freshSelf?.team_type === 'Marketing';
         const salesDivision = (currentUser.sales_division || form.sales_division || '').trim();
+        if (freshSelf?.is_internal_sales) {
+          // Sales Internal mewakili brand-nya sendiri (MVI / IVP). Brand dicatat
+          // supaya request tidak ikut terlihat oleh handler brand lain di divisi
+          // Sales External yang sama.
+          const atasNamaExternal = !!form.sales_name.trim() && form.sales_name.trim() !== currentUser.full_name;
+          const divisiTujuan = (atasNamaExternal ? form.sales_division : currentUser.sales_division)?.trim() || '';
+          const { data: petaSaya } = await supabase.from('division_ivp_mappings')
+            .select('sales_division, brand_type').eq('ivp_id', currentUser.id);
+          chosenBrand = brandPenginputInternal(petaSaya ?? [], divisiTujuan, currentUser.sales_division);
+          if (atasNamaExternal) internalSalesId = currentUser.id;
+        }
         if (!isInternalOrMarketing && salesDivision) {
           if (!chosenBrand) { notify('error', 'Pilih Marketing Brand dulu (MVI / IVP / Kedua Brand)!'); setSubmitting(false); return; }
           const rb = await resolveBrandInternals(salesDivision, chosenBrand);

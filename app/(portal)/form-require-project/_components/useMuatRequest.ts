@@ -3,6 +3,7 @@
 import { useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
 import { ambilBawahan } from '@/lib/atasan';
+import { saringBrandDivisi } from '@/lib/request-desain/brand-lingkup';
 import { User, ProjectRequest, ProjectMessage, ProjectAttachment } from './shared';
 
 export interface MuatRequestKonteks {
@@ -29,6 +30,7 @@ export function useMuatRequest(k: MuatRequestKonteks) {
     let query = supabase.from('project_requests').select('*').order('created_at', { ascending: false });
     const kutip = (n: string) => `"${n.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
     const atasNama = (nama?: string | null) => (nama ? `sales_name.eq.${kutip(nama)}` : '');
+    let saringBrand: ((rows: ProjectRequest[]) => Promise<ProjectRequest[]>) | null = null;
     if (isPTS || pimpinan) {
     } else if (isIVPGuest) {
       const { data: ivpDivMaps } = await supabase.from('division_ivp_mappings').select('sales_division').eq('ivp_id', currentUser.id);
@@ -40,6 +42,11 @@ export function useMuatRequest(k: MuatRequestKonteks) {
         atasNama(currentUser.full_name), divFilter,
         ...timIvp.flatMap(b => [`requester_id.eq.${b.id}`, atasNama(b.full_name), b.full_name ? `ivp_assignee.eq.${kutip(b.full_name)}` : '']),
       ].filter(Boolean).join(','));
+      const idTim = new Set(timIvp.map(b => b.id));
+      const namaTim = new Set([currentUser.full_name, ...timIvp.map(b => b.full_name)].filter(Boolean) as string[]);
+      saringBrand = rows => saringBrandDivisi(supabase, currentUser, rows, handledDivisions, r =>
+        r.requester_id === currentUser.id || idTim.has(r.requester_id ?? '')
+        || namaTim.has(r.sales_name ?? '') || namaTim.has(r.ivp_assignee ?? ''));
     } else {
       const bawahan = await ambilBawahan(supabase, currentUser);
       query = query.or([
@@ -50,6 +57,7 @@ export function useMuatRequest(k: MuatRequestKonteks) {
     const { data, error } = await query;
     if (!error && data) {
       let filtered = data as unknown as ProjectRequest[];
+      if (saringBrand) filtered = await saringBrand(filtered);
       if (!isPTS && !isIVPGuest && !pimpinan && currentUser.team_type === 'Marketing') {
         const KOLOM_DASAR = 'id, project_name, status, sales_name, created_at, rooms, requester_id';
         const KOLOM_BRAND = 'brand_display_pic_id, brand_display_2_pic_id, brand_middleware_pic_id';
