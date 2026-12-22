@@ -5,6 +5,7 @@ import { urlBoleh } from '@/lib/lisensi/klien';
 import { ingat } from '@/lib/cache-singkat';
 import { supabase } from '@/lib/supabase';
 import { ambilBawahan } from '@/lib/atasan';
+import { saringBrandDivisi } from '@/lib/request-desain/brand-lingkup';
 import { NotificationItem, User } from './shared';
 
 export interface MuatNotifikasiKonteks {
@@ -184,10 +185,11 @@ export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
           if (handledDivs2.length > 0) {
             const { data: divReqs } = await excludeDone(
               supabase.from('project_requests')
-                .select('id, project_name, status, sales_name, created_at, sales_division, requester_id, ivp_assignee')
+                .select('id, project_name, status, sales_name, created_at, sales_division, requester_id, ivp_assignee, brand, internal_sales_id, internal_sales_id_2')
                 .in('sales_division', handledDivs2)
             ).order('created_at', { ascending: false }).limit(50);
-            (divReqs ?? []).forEach((r) => { if (!baseMap.has(r.id)) baseMap.set(r.id, r); });
+            const sesuaiBrand = await saringBrandDivisi(supabase, currentUser, divReqs ?? [], handledDivs2);
+            sesuaiBrand.forEach((r) => { if (!baseMap.has(r.id)) baseMap.set(r.id, r); });
           }
 
         } else if (isBrandPICNotif) {
