@@ -136,6 +136,23 @@ Awalan "Team PTS" dan "PTS" dipertahankan karena dipakai fungsi KPI database (`t
 
 `npm test` gagal bila kode baru menulis IVP, MVI, UMP, MLDS, nama divisi pemilik, Microvision, atau nama karyawan yang lolos dari aturan itu.
 
+### Tampilan paket jual: template Studio
+
+Paket jual tidak memakai tampilan platform pemilik. Saklar `TEMA_EDISI` di `lib/merek/tema-edisi.ts` bernilai `'utama'` di server pemilik dan diganti menjadi `'studio'` oleh `netral.mjs` saat ZIP dibuat. Yang berbeda bukan hanya warna, tetapi juga susunannya:
+
+| Platform pemilik (utama) | Paket jual (Studio) |
+|---|---|
+| Login: gradasi biru + foto gedung, kartu formulir di kanan | Login: formulir tanpa kartu di kiri (tab bergaris bawah), panel zamrud di kanan berisi judul, alur kerja bernomor & modul; tanpa foto gedung |
+| Dashboard: header penuh di atas, sidebar & panel isi mengambang bersudut besar | Dashboard: sidebar putih setinggi layar (logo & nama platform di puncaknya), bilah atas tipis berisi lokasi halaman (Portal / Modul) & kolom pencarian lebar, isi rata di atas kanvas |
+| Gaya "Dark" (navy, aksen merah) & "Matte" (bingkai navy, panel putih) | Gaya "Gelap" (grafit kehijauan) & "Terang" (putih, aksen zamrud) |
+| Kartu bergradasi, berbayang 3D & miring mengikuti kursor; agenda di kanan | Kartu putih rata bergaris 1px; kartu angka pertama blok zamrud pekat; agenda di kiri; tab bergaris bawah |
+| HP: kepala & nav bawah navy dengan aksen emas | HP: bilah atas putih, kepala beranda zamrud, nav bawah putih dengan pil zamrud |
+| Huruf Plus Jakarta Sans | Huruf Geist |
+
+Bawaan warna & teks login Studio ada di `lib/merek/studio.ts`; pembeli tetap bisa mengubah semuanya di Pengaturan Merek (bagian tampilan berganti nama menjadi **Tampilan Terang & Gelap**). Gaya kerangka ada di `app/tema-studio.css` dan `app/login-studio.css`; semua aturannya diawali `html.tema-studio`, jadi tidak pernah berlaku di server pemilik (`uji/tema-studio.ts` memeriksa ini).
+
+Untuk melihat template Studio di komputer sendiri tanpa membuat ZIP, tambahkan `NEXT_PUBLIC_PRATINJAU_STUDIO=1` ke `.env.local`, lalu jalankan ulang `npm run dev`. Jangan pasang variabel ini di server pemilik.
+
 ## 4. Backup penuh platform pemilik
 
 Workflow **Backup basis data mingguan** (Senin 02.00 WIB) menyimpan dua berkas terenkripsi di satu artifact (butuh secret `SUPABASE_DB_URL` & `BACKUP_PASSPHRASE`):

@@ -56,7 +56,7 @@ console.log('\n5. Dashboard sesudah sapaan');
 const dasbor = /\.lc-dasbor-pudar \{[^}]*\}\s*@keyframes lcDasborPudar \{[^}]*\}/.exec(css)?.[0] ?? '';
 cek('dashboard hanya opacity (tanpa transform/clip-path di akar)', dasbor !== '' && !/transform|clip-path|scale|translate/.test(dasbor));
 cek('gerak dikurangi: animasi dimatikan', /prefers-reduced-motion: reduce\) \{ \.lc-dasbor-pudar \{ animation: none; \} \}/.test(css) && /prefers-reduced-motion: reduce\) \{\s*\.lm-sapa\.skala-asli \{ display: none; \}/.test(cssLogin));
-cek('dashboard memakai kelas pudar & dilepas lagi', (portal.match(/lc-dasbor-pudar/g) ?? []).length === 2 && /setDasborMuncul\(false\), 1200\)/.test(portal));
+cek('dashboard memakai kelas pudar & dilepas lagi', (portal.match(/lc-dasbor-pudar/g) ?? []).length === 3 && /setDasborMuncul\(false\), 1200\)/.test(portal));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

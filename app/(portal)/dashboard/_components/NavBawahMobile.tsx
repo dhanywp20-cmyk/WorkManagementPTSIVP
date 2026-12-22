@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { BUKA_AKUN_MOBILE, BUKA_MENU_MOBILE, bagiNav, jumlahLencana, sisipTengah, type MenuNav } from './nav-bawah';
 import { EMAS, NAVY, NAV_LATAR, NAV_REDUP } from './tema-hp';
-import { IkonGaya, useGaya } from '@/components/shared/Tema';
+import { IkonGaya, NAMA_GAYA, useGaya } from '@/components/shared/Tema';
 import { IkonNav, UbinMenu, warnaModul } from './ubin-menu';
 import { LembarMobile } from './LembarMobile';
 
@@ -93,7 +93,8 @@ export function NavBawahMobile({ beranda, menu, akun, pintasan = [] }: {
 
   const { tetap, semua } = bagiNav(menu);
   const lain = semua.filter(m => !tetap.includes(m));
-  const tema: MenuNav = { key: '__tema', label: matte ? 'Tampilan Matte - ketuk untuk Dark' : 'Tampilan Dark - ketuk untuk Matte', pendek: matte ? 'Matte' : 'Dark', ikon: IkonGaya({ matte }), onPilih: tukarGaya };
+  const [gayaIni, gayaLain] = matte ? [NAMA_GAYA.matte, NAMA_GAYA.glass] : [NAMA_GAYA.glass, NAMA_GAYA.matte];
+  const tema: MenuNav = { key: '__tema', label: `Tampilan ${gayaIni} - ketuk untuk ${gayaLain}`, pendek: gayaIni, ikon: IkonGaya({ matte }), onPilih: tukarGaya };
   const iKeluar = akun.findIndex(a => a.key === '__keluar');
   const isiAkun = iKeluar < 0 ? [...akun, tema] : [...akun.slice(0, iKeluar), tema, ...akun.slice(iKeluar)];
   const pilih = (m: MenuNav) => { setLembar(null); m.onPilih(); };

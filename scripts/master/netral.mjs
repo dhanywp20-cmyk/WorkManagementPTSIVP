@@ -39,6 +39,9 @@ const DIVISI_CONTOH = [
 
 export const GANTI_TEKS = {
   'lib/av/katalog-pabrikan.ts': [['export const KATALOG_PABRIKAN: boolean = true;', 'export const KATALOG_PABRIKAN: boolean = false;']],
+  // Paket jual memakai template login & dashboard Studio (lib/merek/studio.ts, app/tema-studio.css, app/login-studio.css),
+  // bukan tampilan platform utama.
+  'lib/merek/tema-edisi.ts': [["export const TEMA_EDISI = 'utama' as 'utama' | 'studio';", "export const TEMA_EDISI = 'studio' as 'utama' | 'studio';"]],
   'lib/merek/bawaan.ts': [
     ["namaPortal: 'PTS Portal',", "namaPortal: 'Portal Tim',"],
     ["namaPerusahaan: 'IndoVisual Professional Tools',", "namaPerusahaan: 'Perusahaan Anda',"],

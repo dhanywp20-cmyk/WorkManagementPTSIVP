@@ -1,5 +1,7 @@
 
 import { KOLOM_LOGIN, LOGIN_BAWAAN, type MerekLogin } from './kolom-login';
+import { MEREK_STUDIO } from './studio';
+import { STUDIO } from './tema-edisi';
 
 export interface Merek extends MerekLogin {
   namaPlatform: string;
@@ -51,6 +53,7 @@ export const MEREK_BAWAAN: Merek = {
   gambarLatarMatte: '',
 
   ...LOGIN_BAWAAN,
+  ...(STUDIO ? MEREK_STUDIO : {}),
 };
 
 export const FIELD_LOGIN = KOLOM_LOGIN.map(k => k.kunci);

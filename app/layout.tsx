@@ -8,9 +8,14 @@ import './tema-aksen-biru.css';
 import './tema-glass-merah.css';
 import './tema-dark.css';
 import './tema-dasbor-kanvas.css';
+import './login-studio.css';
+import './tema-studio.css';
 import type { Metadata, Viewport } from 'next';
 import { PwaBootstrap, PembaruanAndroid, PantauVersiWeb, PenjagaGalatTulis, PenjagaDialog, PelaporGalat } from '@/components/shared';
 import { PenyelarasTema, SKRIP_TEMA_AWAL } from '@/components/shared/Tema';
+import { hurufGeist } from '@/components/shared/huruf-studio';
+import { STUDIO } from '@/lib/merek/tema-edisi';
+import { ZAMRUD } from '@/lib/merek/studio';
 
 export const metadata: Metadata = {
   title: { default: 'Dashboard PTS IVP - IndoVisual', template: '%s · PTS IVP' },
@@ -29,7 +34,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#e11d48',
+  themeColor: STUDIO ? ZAMRUD : '#e11d48',
 };
 
 export default function RootLayout({
@@ -38,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : undefined}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA_AWAL }} />
       </head>

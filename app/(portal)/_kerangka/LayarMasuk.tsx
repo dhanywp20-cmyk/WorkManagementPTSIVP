@@ -1,13 +1,19 @@
 'use client';
 import { animasiMasuk, kelasLogin, varLogin } from '@/lib/merek/login';
+import { STUDIO } from '@/lib/merek/tema-edisi';
 import { hurufJakarta } from './login/huruf';
 import { KartuLogin } from './login/KartuLogin';
+import { LayarMasukStudio } from './login/LayarMasukStudio';
 import { ModalLupaSandi } from './login/ModalLupaSandi';
 import { PanelKiri } from './login/PanelKiri';
 import { SapaanMasuk } from './SapaanMasuk';
 import { useLayarMasuk, type LayarMasukKonteks } from './useLayarMasuk';
 
 export function LayarMasuk(konteks: LayarMasukKonteks) {
+  return STUDIO ? <LayarMasukStudio {...konteks} /> : <LayarMasukUtama {...konteks} />;
+}
+
+function LayarMasukUtama(konteks: LayarMasukKonteks) {
   const k = useLayarMasuk(konteks);
   const { merek, masukBerhasil, loginLoading, showForgot, namaSapa } = k;
   const fase = masukBerhasil ? 'berhasil' : loginLoading ? 'cek' : 'diam';

@@ -1,5 +1,7 @@
 import { kolom, type KolomLogin } from './kolom';
 import { TEKS_LOGIN } from './kolom-login-teks';
+import { KELOMPOK_LOGIN_STUDIO, LABEL_LOGIN_STUDIO, LOGIN_STUDIO } from './studio';
+import { STUDIO } from './tema-edisi';
 
 const persen = { min: 0, maks: 1, langkah: 0.02 } as const;
 
@@ -83,7 +85,7 @@ const animasi = [
   kolom('warna', 'warnaSubSapaanLogin', 'Teks di bawah sapaan', '#dbe7fd'),
 ] as const;
 
-export const KELOMPOK_LOGIN = [
+const KELOMPOK_UTAMA = [
   { id: 'logo', judul: 'Logo & nama', catatan: 'Berkas logo dan nama platform diambil dari bagian Dashboard di atas.', kolom: logo },
   { id: 'latar', judul: 'Latar & gambar gedung', catatan: 'Gambar gedung dan gradasi seluruh halaman.', kolom: latar },
   { id: 'kiri', judul: 'Teks sebelah kiri', catatan: 'Judul, alur kerja, dan daftar modul.', kolom: kiri },
@@ -93,7 +95,23 @@ export const KELOMPOK_LOGIN = [
   ...TEKS_LOGIN,
 ] as const;
 
-export type KunciLogin = (typeof KELOMPOK_LOGIN)[number]['kolom'][number]['kunci'];
+const PILIHAN_HURUF_STUDIO = [['geist', 'Geist'], ['jakarta', 'Plus Jakarta Sans'], ['sistem', 'Huruf bawaan perangkat']] as const;
+
+function keStudio(kelompok: typeof KELOMPOK_UTAMA): typeof KELOMPOK_UTAMA {
+  return kelompok.map(g => ({
+    ...g, ...KELOMPOK_LOGIN_STUDIO[g.id],
+    kolom: g.kolom.map(k => ({
+      ...k,
+      bawaan: LOGIN_STUDIO[k.kunci] ?? k.bawaan,
+      label: LABEL_LOGIN_STUDIO[k.kunci] ?? k.label,
+      ...(k.kunci === 'hurufLogin' ? { pilihan: PILIHAN_HURUF_STUDIO } : {}),
+    })),
+  })) as unknown as typeof KELOMPOK_UTAMA;
+}
+
+export const KELOMPOK_LOGIN = STUDIO ? keStudio(KELOMPOK_UTAMA) : KELOMPOK_UTAMA;
+
+export type KunciLogin = (typeof KELOMPOK_UTAMA)[number]['kolom'][number]['kunci'];
 export type MerekLogin = Record<KunciLogin, string>;
 
 export const KOLOM_LOGIN = KELOMPOK_LOGIN.flatMap(k => [...k.kolom] as KolomLogin<KunciLogin>[]);

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useSyncExternalStore } from 'react';
+import { STUDIO } from '@/lib/merek/tema-edisi';
 
 export const KUNCI_TEMA = 'wm-tema';
 export const KUNCI_GAYA = 'wm-gaya';
@@ -8,7 +9,9 @@ const KELAS = 'gelap';
 const KELAS_MATTE = 'gaya-matte';
 const LEBAR_HP = '(max-width: 767px)';
 
-export const WARNA_BILAH = { matte: '#0f2559', glass: '#0b1430' } as const;
+export const WARNA_BILAH = STUDIO ? { matte: '#ffffff', glass: '#0e1211' } : { matte: '#0f2559', glass: '#0b1430' };
+
+export const NAMA_GAYA = STUDIO ? { matte: 'Terang', glass: 'Gelap' } : { matte: 'Matte', glass: 'Dark' };
 
 const KUNCI_SESI = 'ivp_user';
 const POLA_JALUR_TERANG = '^/(kelas|checklist|project-progress/share)';

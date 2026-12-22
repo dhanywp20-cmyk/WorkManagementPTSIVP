@@ -10,6 +10,7 @@ import { Kepala, Label, KotakLogo, Unggah, Isian, Warna, Pilihan } from './merek
 import { MerekLoginBagian } from './merek-login';
 import type { KunciLogin } from '@/lib/merek/kolom-login';
 import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { STUDIO } from '@/lib/merek/tema-edisi';
 
 export function MerekSettingInline() {
   const [form, setForm] = useState<Merek>(MEREK_BAWAAN);
@@ -124,7 +125,9 @@ export function MerekSettingInline() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 overflow-hidden">
+      {STUDIO && <BagianTampilanStudio form={form} ubah={ubah} />}
+
+      {!STUDIO && <section className="rounded-2xl border border-slate-200 overflow-hidden">
         <Kepala judul="Tampilan Dark & Matte" catatan="Dua gaya dashboard. HP bawaan Matte; pengguna bisa pindah lewat tombol Dark / Matte di sidebar (desktop) atau nav bawah (HP)." />
 
         <div className="p-4 space-y-4">
@@ -174,7 +177,7 @@ export function MerekSettingInline() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       <MerekLoginBagian form={form} ubah={ubah} mengunggah={mengunggah} setForm={setForm} onBerkas={terimaGambarLogin} />
 
@@ -192,5 +195,53 @@ export function MerekSettingInline() {
         Halaman yang sedang terbuka di perangkat lain ikut berubah setelah dimuat ulang.
       </p>
     </div>
+  );
+}
+
+function BagianTampilanStudio({ form, ubah }: { form: Merek; ubah: (k: keyof Merek, v: string) => void }) {
+  const aksen = form.warnaTema || MEREK_BAWAAN.warnaTema;
+  const contoh = (gelap: boolean) => {
+    const [kanvas, sisi, kartu, garis, isi] = gelap
+      ? ['#0b0e0d', '#0f1412', '#131917', '#222b27', '#232c28']
+      : ['#f5f7f6', '#ffffff', '#ffffff', '#e3e8e5', '#e9eeeb'];
+    return (
+      <div className="h-24 rounded-lg overflow-hidden flex" aria-hidden="true" style={{ background: kanvas, border: `1px solid ${garis}` }}>
+        <div className="w-1/4 p-1.5 flex flex-col gap-1" style={{ background: sisi, borderRight: `1px solid ${garis}` }}>
+          <div className="h-2 w-2/3 rounded-sm" style={{ background: isi }} />
+          <div className="h-2.5 rounded-sm" style={{ background: `color-mix(in srgb, ${aksen} 16%, ${sisi})` }} />
+          <div className="h-2 w-4/5 rounded-sm" style={{ background: isi }} />
+          <div className="h-2 w-3/5 rounded-sm" style={{ background: isi }} />
+        </div>
+        <div className="flex-1 flex flex-col">
+          <div className="h-4" style={{ background: sisi, borderBottom: `1px solid ${garis}` }} />
+          <div className="flex-1 p-1.5 grid grid-cols-3 gap-1.5">
+            <div className="rounded" style={{ background: `linear-gradient(160deg, color-mix(in srgb, ${aksen} 55%, #04251d), #04251d)` }} />
+            <div className="rounded" style={{ background: kartu, border: `1px solid ${garis}` }} />
+            <div className="rounded" style={{ background: kartu, border: `1px solid ${garis}` }} />
+          </div>
+        </div>
+      </div>
+    );
+  };
+  return (
+    <section className="rounded-2xl border border-slate-200 overflow-hidden">
+      <Kepala judul="Tampilan Terang & Gelap" catatan="Dua gaya dashboard template Studio. Pengguna bisa pindah lewat tombol Terang / Gelap di sidebar (desktop) atau nav bawah (HP)." />
+      <div className="p-4 space-y-4">
+        <Pilihan label="Tampilan bawaan desktop" nilai={form.gayaBawaan === 'glass' ? 'glass' : 'matte'} onChange={v => ubah('gayaBawaan', v)}
+          opsi={[['matte', 'Terang'], ['glass', 'Gelap']]}
+          keterangan="Dipakai pengguna desktop yang belum pernah memilih sendiri. HP selalu mulai Terang. Pilihan pengguna tetap diutamakan." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <h4 className="text-sm font-bold text-slate-800">Terang</h4>
+            {contoh(false)}
+          </div>
+          <div className="space-y-2">
+            <h4 className="text-sm font-bold text-slate-800">Gelap</h4>
+            {contoh(true)}
+          </div>
+        </div>
+        <p className="text-[12px] text-slate-500 leading-relaxed">Aksen kedua gaya (menu aktif, tombol, kartu sorotan) mengikuti Warna Tema di atas.</p>
+      </div>
+    </section>
   );
 }
