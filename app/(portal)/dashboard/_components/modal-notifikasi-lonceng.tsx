@@ -45,7 +45,7 @@ export function NotifBell({ icon: Icon, label, count, color, items, onItemClick,
         style={{ '--warna': color } as React.CSSProperties}
       >
         <Icon className="notif-pil-ikon w-4 h-4 shrink-0" />
-        <span className="hidden 2xl:block">{label}</span>
+        <span className="hidden xl:block">{label}</span>
         <span className="notif-hitung">{count > 99 ? '99+' : count}</span>
       </button>
 

@@ -14,7 +14,7 @@ export interface RingkasAgenda {
   daftar: ActionItem[];
 }
 
-const WARNA_URGENSI: Record<Urgency, string> = { urgent: '#dc2626', pending: '#ea580c', upcoming: '#2563eb' };
+const WARNA_URGENSI: Record<Urgency, string> = { urgent: '#dc2626', pending: 'var(--wd-tunggu, #ea580c)', upcoming: '#2563eb' };
 
 const AKSI_CEPAT: { key: string; label: string; icon: string; url?: string; judul?: string }[] = [
   { key: 'daily-report', label: 'Daily Report', icon: '📈' },

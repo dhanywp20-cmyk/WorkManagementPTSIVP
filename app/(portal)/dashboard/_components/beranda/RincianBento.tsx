@@ -25,7 +25,7 @@ export function UbinMenunggu({ d, antrean, openMenu }: Sel & { antrean: BarisAnt
   const total = antrean.reduce((n, a) => n + a.jumlah, 0);
   const tampil = antrean.slice(0, ANTREAN_TAMPIL);
   return (
-    <KartuAngka d={d} judul="Menunggu keputusan" nilai={total} satuan={total ? 'hal perlu ditindak' : 'semua beres'} warnaNilai={total ? '#b45309' : undefined}>
+    <KartuAngka d={d} judul="Menunggu keputusan" nilai={total} satuan={total ? 'hal perlu ditindak' : 'semua beres'} warnaNilai={total ? 'var(--wd-angka-tunggu, #b45309)' : undefined}>
       {total === 0 ? <p className="bb-catatan text-emerald-700">✓ Tidak ada antrean yang tertunda.</p> : (
         <div className="flex flex-col -mb-1">
           {tampil.map(a => (

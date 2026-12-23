@@ -242,7 +242,15 @@ export function tulisWarnaKeCSS(m: Merek = merekSekarang): void {
   } else {
     akar.style.removeProperty('--latar-halaman');
   }
+  tulisLatarLoginKeCSS(m);
   tulisGayaKeCSS(m);
+}
+
+function tulisLatarLoginKeCSS(m: Merek): void {
+  const akar = document.documentElement;
+  const warna = { '--login-latar-1': 'warnaLatar1Login', '--login-latar-2': 'warnaLatar2Login', '--login-latar-3': 'warnaLatar3Login',
+    '--login-latar-4': 'warnaLatar4Login', '--login-latar-5': 'warnaLatar5Login', '--login-tirai': 'warnaTiraiLogin' } as const;
+  for (const [variabel, kunci] of Object.entries(warna)) akar.style.setProperty(variabel, hexAtau(m[kunci], MEREK_BAWAAN[kunci]));
 }
 
 const KUNCI_GAYA_BAWAAN = 'wm-gaya-bawaan';

@@ -8,14 +8,18 @@ import './tema-aksen-biru.css';
 import './tema-glass-merah.css';
 import './tema-dark.css';
 import './tema-dasbor-kanvas.css';
+import './tema-bingkai-login.css';
 import './login-studio.css';
 import './tema-studio.css';
 import type { Metadata, Viewport } from 'next';
 import { PwaBootstrap, PembaruanAndroid, PantauVersiWeb, PenjagaGalatTulis, PenjagaDialog, PelaporGalat } from '@/components/shared';
 import { PenyelarasTema, SKRIP_TEMA_AWAL } from '@/components/shared/Tema';
 import { hurufGeist } from '@/components/shared/huruf-studio';
+import { hurufJakarta } from './(portal)/_kerangka/login/huruf';
 import { STUDIO } from '@/lib/merek/tema-edisi';
 import { ZAMRUD } from '@/lib/merek/studio';
+
+const SKRIP_BINGKAI = "try{var b=new URLSearchParams(location.search).get('bingkai');if(b==='lembar'||b==='melayang')localStorage.setItem('wm-bingkai',b);b=localStorage.getItem('wm-bingkai');if(b==='lembar'||b==='melayang')document.documentElement.dataset.bingkai=b}catch(e){}";
 
 export const metadata: Metadata = {
   title: { default: 'Dashboard PTS IVP - IndoVisual', template: '%s · PTS IVP' },
@@ -43,9 +47,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : undefined}>
+    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : hurufJakarta.variable}
+      data-bingkai={STUDIO ? undefined : 'lembar'}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA_AWAL }} />
+        {!STUDIO && <script dangerouslySetInnerHTML={{ __html: SKRIP_BINGKAI }} />}
       </head>
       <body className="antialiased">
         <PenyelarasTema />

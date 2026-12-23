@@ -22,6 +22,7 @@ import { modulBoleh } from '@/lib/lisensi/klien';
 import { DAFTAR_PERIODE, hitungJadwal, hitungTiket, rentangPeriode, tanggalLokal, type KunciPeriode } from './periode';
 import { susunBaris, tampil, type KunciWidget } from '@/lib/dasbor-widget';
 import { useDasborWidget } from './useDasborWidget';
+import { useTungguData } from './kesiapan';
 
 const MERAH = '#dc2626';
 const KARTU = `${UBIN} bb-naik`;
@@ -83,7 +84,7 @@ function KartuAngka({ d, kol, aksen, judul, nilai, satuan, kanan, warnaNilai, on
   );
 }
 
-export function IsiBeranda({ kpi, loading, scope, opsi }: {
+export function IsiBeranda({ kpi, loading: sedangMuat, scope, opsi }: {
   kpi: KPIData | null; loading: boolean; scope: Scope; opsi: OpsiBeranda;
 }) {
   const { user, openMenu, panelSamping, rincianAtas } = opsi;
@@ -92,6 +93,10 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
   const tim = useDaftarTim();
   const w = useDasborWidget();
   const s = useSorotanModul(user);
+  const loading = sedangMuat && !kpi;
+  useTungguData(loading, 'kpi');
+  useTungguData(s.loading);
+  useTungguData(tim.loading);
   const bolehDesain = modulBoleh('request-design-project') && (hasFullAccess(user) || hasMenu(user, 'request-design-project'));
   const ada = (k: KunciWidget) => tampil(w, k) && (k !== 'request-design' || bolehDesain);
   const adaDailyReport = !!rincianAtas && ada('daily-report-tim');
@@ -110,9 +115,9 @@ export function IsiBeranda({ kpi, loading, scope, opsi }: {
   const fmtRentang = (s: string, tahun = false) => new Date(`${s}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', ...(tahun ? { year: 'numeric' } : {}) });
   const kataPeriode = DAFTAR_PERIODE.find(p => p.kunci === periode)?.label.toLowerCase() ?? '';
 
-  const tindak = !kpi || s.loading ? null : susunTindak(s.antrean, {
+  const tindak = loading || s.loading ? null : susunTindak(s.antrean, {
     terlambat: ada('terlambat') ? 0 : terlambat,
-    jatuhTempo: kpi.reminders.dueSoon,
+    jatuhTempo: kpi?.reminders.dueSoon ?? 0,
     belumLapor: adaDailyReport || tim.loading ? 0 : belumLapor,
   });
 

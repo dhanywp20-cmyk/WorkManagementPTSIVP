@@ -13,7 +13,7 @@ const api = baca('app/api/tools-team/perbandingan/pengajuan/route.ts');
 const css = baca('app/globals.css');
 
 cek('baris status atas memakai BarisTindak (struktur tetap di .bb-baris-judul)', /<div className="bb-baris-judul bb-naik">\s*\{ada\('ringkasan'\) \? <BarisTindak item=\{tindak\}/.test(isi));
-cek('jadwal jatuh tempo 7 hari tetap tampil di baris', /jatuhTempo: kpi\.reminders\.dueSoon/.test(isi) && /Jadwal jatuh tempo 7 hari/.test(bar));
+cek('jadwal jatuh tempo 7 hari tetap tampil di baris', /jatuhTempo: kpi\?\.reminders\.dueSoon \?\? 0/.test(isi) && /Jadwal jatuh tempo 7 hari/.test(bar));
 cek('ticket terbuka = bukan Solved/Cancelled, overdue dihitung', /not\('status', 'in', '\("Solved","Cancelled"\)'\)/.test(sorotan) && /eq\('status', 'Overdue'\)/.test(sorotan));
 cek('anggota tim hanya ticket miliknya', /muatTiket\(tim \? user\.full_name : null\)/.test(sorotan) && /eq\('assign_name', namaHandler\)/.test(sorotan));
 cek('Request Design, Tech Note review, revisi, Perbandingan, quiz, akun ada di antrean', ['desain', 'note', 'revisi-note', 'banding', 'koreksi', 'akun'].every(k => sorotan.includes(`kunci: '${k}'`)));

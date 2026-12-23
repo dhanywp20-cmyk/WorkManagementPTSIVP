@@ -8,10 +8,12 @@ import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { useKelompok } from '@/lib/kelompok/inti';
 import { AnalyticsPlatform, type Tab as AnalyticsTab } from '@/app/analytics-dashboard/_components/AnalyticsPlatform';
 import { Ikon } from '@/components/shared/Ikon';
+import { LoadingScreen } from '@/components/shared/LoadingScreen';
 import { hasFullAccess } from '@/lib/constants';
 import PanelAgenda, { type RingkasAgenda } from '../workcenter/PanelAgenda';
 import { IsiBeranda } from '../beranda/IsiBeranda';
-import { useDasborWidget } from '../beranda/useDasborWidget';
+import { muatDasborWidget, useDasborWidget } from '../beranda/useDasborWidget';
+import { KonteksGerbang, useGerbangData } from '../beranda/kesiapan';
 import { useSkalaMuat, type OpsiSkalaMuat } from '../beranda/useSkalaMuat';
 import { KepalaSuperApp } from '../beranda/KepalaSuperApp';
 import type { MenuNav } from '../nav-bawah';
@@ -74,6 +76,25 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const [hitung, setHitung] = useState({ totalAlerts: 0, auditCount: 0 });
   const [ringkasAgenda, setRingkasAgenda] = useState<RingkasAgenda | null>(null);
 
+  const akarRef = useRef<HTMLDivElement>(null);
+  const kepalaRef = useRef<HTMLElement>(null);
+  const wadahRef = useRef<HTMLDivElement>(null);
+  const adaAnalytics = WIDGETS.some(w => w.id === 'analytics' && w.permission(currentUser));
+  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? MUAT_BERANDA : undefined);
+  const { gerbang, pertama, tutup, buka } = useGerbangData(adaAnalytics ? ['kpi', 'ajakan', 'susunan'] : ['ajakan', 'susunan'], skala);
+  const { siap, catat } = gerbang;
+  const pilihTab = (t: AnalyticsTab) => {
+    if (t === tab) return;
+    if (t === 'kpi') tutup('kpi'); else buka();
+    setTab(t);
+  };
+
+  useEffect(() => {
+    let batal = false;
+    muatDasborWidget().finally(() => { if (!batal) catat('susunan', false); });
+    return () => { batal = true; };
+  }, [catat]);
+
   useEffect(() => {
     let batal = false;
     (async () => {
@@ -83,15 +104,14 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
         const { data, error } = await supabase.from('users')
           .select('telegram_terhubung').eq('id', currentUser.id).maybeSingle();
         if (!batal && !error && data && !data.telegram_terhubung) setAjakTelegram(true);
-      } catch {  }
+      } catch {  } finally {
+        if (!batal) catat('ajakan', false);
+      }
     })();
     return () => { batal = true; };
-  }, [currentUser.id]);
+  }, [currentUser.id, catat]);
   useKelompok();
   const widgetDasbor = useDasborWidget();
-  const akarRef = useRef<HTMLDivElement>(null);
-  const kepalaRef = useRef<HTMLElement>(null);
-  const wadahRef = useRef<HTMLDivElement>(null);
 
   const visible = WIDGETS
     .filter(w => w.permission(currentUser))
@@ -101,7 +121,6 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const jam = new Date().getHours();
   const sapaan = jam < 11 ? 'Selamat pagi' : jam < 15 ? 'Selamat siang' : jam < 18 ? 'Selamat sore' : 'Selamat malam';
   const firstName = (currentUser.full_name ?? '').trim().split(' ')[0] || currentUser.username || '';
-  const adaAnalytics = visible.some(w => w.id === 'analytics');
   const adaAgenda = visible.some(w => w.id === 'work-queue');
   const monitor = visible.find(w => w.id === 'team-monitoring');
   const widgetUtama = visible.filter(w => w.size === 'full' && !['work-queue', 'team-monitoring', 'analytics'].includes(w.id));
@@ -109,14 +128,14 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
 
   const superApp = !!menuCepat;
   const judulSapaan = firstName ? `${sapaan}, ${firstName}` : sapaan;
-  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? MUAT_BERANDA : undefined);
 
   const panel = adaAgenda && !widgetDasbor.sembunyi.includes('agenda')
     ? <PanelAgenda user={currentUser} openMenu={openMenu} openUrl={openUrl} onRingkas={setRingkasAgenda} />
     : undefined;
 
   return (
-    <div ref={akarRef} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'}`}
+    <KonteksGerbang.Provider value={gerbang}>
+    <div ref={akarRef} data-siap={siap ? 'ya' : pertama ? 'awal' : 'ulang'} aria-busy={!siap} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'}`}
       style={widgetDasbor.latarRedup ? { background: 'rgba(241,245,249,0.9)' } : undefined}>
       {menuCepat && (
         <KepalaSuperApp judul={judulSapaan} inisial={(firstName.charAt(0) || 'U').toUpperCase()} menu={menuCepat}
@@ -130,7 +149,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
             <p className="text-[11px] md:text-xs text-slate-500 font-medium mt-0.5">{today}</p>
           </div>
           {adaAnalytics && (
-            <TabHalaman aktif={tab} onPilih={setTab} tab={[
+            <TabHalaman aktif={tab} onPilih={pilihTab} tab={[
               { kunci: 'kpi', label: 'Analytics', ikon: '📊' },
               { kunci: 'audit', label: 'Audit Log', ikon: '📋', badge: hitung.auditCount },
               ...(hasFullAccess(currentUser) ? [{ kunci: 'pemakaian' as const, label: 'Pemakaian', ikon: '👥' }] : []),
@@ -139,6 +158,8 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
         </div>
       </header>
 
+      {!siap && <div className="bb-tunggu"><LoadingScreen message="Memuat Dashboard…" /></div>}
+      <div className="bb-gulir">
       <div ref={wadahRef} className="bb-wadah" style={skala < 1 ? { zoom: skala } : undefined}>
         {ajakTelegram && !tutupAjakan && (
           <div className="rounded-xl flex items-center gap-3 md:gap-4 px-4 py-3 mb-3 flex-wrap"
@@ -166,7 +187,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
 
         {adaAnalytics ? (
           <AnalyticsPlatform embedded injectedUser={currentUser}
-            controlledTab={tab} onTabChange={setTab} onCounts={setHitung}
+            controlledTab={tab} onTabChange={pilihTab} onCounts={setHitung}
             renderIsiKpi={p => <IsiBeranda {...p} opsi={{
               user: currentUser,
               openMenu,
@@ -205,6 +226,8 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
           </>
         )}
       </div>
+      </div>
     </div>
+    </KonteksGerbang.Provider>
   );
 }

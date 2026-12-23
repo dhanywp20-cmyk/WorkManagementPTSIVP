@@ -14,15 +14,15 @@ export function PiePembelajaran({ kpi, techNote }: { kpi: KPIData | null; techNo
       <div className="bb-pie-kisi">
         <div className="bb-pie-sel">
           <MiniPieChart title="Quiz" icon="🎯" centerValue={`${persen}%`} centerLabel="lulus" data={[
-            { label: 'Lulus', value: lulus, color: '#10b981' },
-            { label: 'Belum lulus', value: belum, color: '#e11d48' },
+            { label: 'Lulus', value: lulus, color: 'var(--wd-pai-1, #10b981)' },
+            { label: 'Belum lulus', value: belum, color: 'var(--wd-pai-2, #e11d48)' },
           ]} />
         </div>
         {techNote && (
           <div className="bb-pie-sel">
             <MiniPieChart title={`Tech Note ${new Date().getFullYear()}`} icon="📋" data={[
-              { label: 'Disetujui', value: techNote.disetujui, color: '#7c3aed' },
-              { label: 'Menunggu', value: techNote.menunggu, color: '#f59e0b' },
+              { label: 'Disetujui', value: techNote.disetujui, color: 'var(--wd-pai-1, #7c3aed)' },
+              { label: 'Menunggu', value: techNote.menunggu, color: 'var(--wd-pai-2, #f59e0b)' },
             ]} />
           </div>
         )}
