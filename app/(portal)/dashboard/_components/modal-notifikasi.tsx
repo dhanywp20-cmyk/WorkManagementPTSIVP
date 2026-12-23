@@ -178,27 +178,31 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
   }, []);
 
   const bagianNotif: BagianNotif[] = [
+    { kunci: 'personal', label: 'Untuk saya', icon: IconBell, color: '#4338ca', bgColor: 'rgba(224,231,255,0.6)', dotColor: '#4f46e5', items: personalNotifs, onMarkAllRead: handleMarkAllPersonalRead },
     ...(bolehTiket ? [{ kunci: 'tiket', label: 'Ticket', icon: IconTicket, color: '#be123c', bgColor: 'rgba(254,205,211,0.6)', dotColor: '#e11d48', items: ticketNotifs }] : []),
     ...(bolehRequire ? [{ kunci: 'require', label: 'Require', icon: IconBriefcase, color: '#7e22ce', bgColor: 'rgba(233,213,255,0.6)', dotColor: '#9333ea', items: requireNotifs }] : []),
     ...(bolehJadwal ? [{ kunci: 'reminder', label: 'Reminder', icon: IconCalendar, color: '#0e7490', bgColor: 'rgba(207,250,254,0.6)', dotColor: '#0891b2', items: reminderNotifs }] : []),
     ...(bolehReview ? [{ kunci: 'review', label: 'Review', icon: IconStar, color: '#b45309', bgColor: 'rgba(254,243,199,0.6)', dotColor: '#d97706', items: reviewNotifs }] : []),
-    { kunci: 'personal', label: 'Notifikasi', icon: IconBell, color: '#4338ca', bgColor: 'rgba(224,231,255,0.6)', dotColor: '#4f46e5', items: personalNotifs, onMarkAllRead: handleMarkAllPersonalRead },
   ];
 
   return (
     <>
     {panelBuka && <PanelNotifBagian bagian={bagianNotif} onTutup={() => setPanelBuka(false)} onItemClick={handleClick} />}
     <div className="flex items-center gap-0.5">
-      <button type="button" onClick={() => setPanelBuka(true)}
-        aria-label={`Notifikasi: ${totalCount} - lihat rincian per bagian`} title="Notifikasi"
-        className="ikon-kepala relative">
-        <svg aria-hidden="true" focusable="false" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-        </svg>
-        {totalCount > 0 && (
-          <span aria-hidden="true" className="ikon-kepala-hitung">{totalCount > 99 ? '99+' : totalCount}</span>
+      <div className="hidden lg:flex items-center gap-1.5 mr-1.5">
+        {bolehTiket && (
+          <NotifBell icon={IconTicket} label="Ticket" count={ticketNotifs.length} color="#be123c" items={ticketNotifs} onItemClick={handleClick} />
         )}
-      </button>
+        {bolehRequire && (
+          <NotifBell icon={IconBriefcase} label="Require" count={requireNotifs.length} color="#7e22ce" items={requireNotifs} onItemClick={handleClick} />
+        )}
+        {bolehJadwal && (
+          <NotifBell icon={IconCalendar} label="Reminder" count={reminderNotifs.length} color="#0e7490" items={reminderNotifs} onItemClick={handleClick} />
+        )}
+        {bolehReview && (
+          <NotifBell icon={IconStar} label="Review" count={reviewNotifs.length} color="#b45309" items={reviewNotifs} onItemClick={handleClick} />
+        )}
+      </div>
       <div className="relative">
         <button type="button" onClick={toggleNotifAlerts} disabled={pushProses}
           aria-label={soundMuted ? 'Aktifkan notifikasi' : 'Matikan notifikasi'}
@@ -223,21 +227,19 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
           </div>
         )}
       </div>
-      <div className="hidden lg:flex items-center gap-1.5 ml-1">
-        {bolehTiket && (
-          <NotifBell icon={IconTicket} label="Ticket" count={ticketNotifs.length} color="#be123c" items={ticketNotifs} onItemClick={handleClick} />
+      <button type="button" onClick={() => setPanelBuka(true)}
+        aria-label={`Notifikasi: ${totalCount} - lihat rincian per bagian`} title="Notifikasi"
+        className="ikon-kepala relative">
+        <svg aria-hidden="true" focusable="false" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </svg>
+        {totalCount > 0 && (
+          <span aria-hidden="true" className="ikon-kepala-hitung lg:hidden">{totalCount > 99 ? '99+' : totalCount}</span>
         )}
-        {bolehRequire && (
-          <NotifBell icon={IconBriefcase} label="Require" count={requireNotifs.length} color="#7e22ce" items={requireNotifs} onItemClick={handleClick} />
+        {personalNotifs.length > 0 && (
+          <span aria-hidden="true" className="ikon-kepala-hitung max-lg:hidden">{personalNotifs.length > 99 ? '99+' : personalNotifs.length}</span>
         )}
-        {bolehJadwal && (
-          <NotifBell icon={IconCalendar} label="Reminder" count={reminderNotifs.length} color="#0e7490" items={reminderNotifs} onItemClick={handleClick} />
-        )}
-        {bolehReview && (
-          <NotifBell icon={IconStar} label="Review" count={reviewNotifs.length} color="#b45309" items={reviewNotifs} onItemClick={handleClick} />
-        )}
-        <NotifBell icon={IconBell} label="Notifikasi" count={personalNotifs.length} color="#4338ca" items={personalNotifs} onItemClick={handleClick} onMarkAllRead={handleMarkAllPersonalRead} />
-      </div>
+      </button>
     </div>
     </>
   );

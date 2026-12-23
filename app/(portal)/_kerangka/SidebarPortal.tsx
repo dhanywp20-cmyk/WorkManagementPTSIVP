@@ -40,7 +40,7 @@ export function SidebarPortal({
         <div
       className={`
         sidebar-3d hidden md:flex flex-col relative transition-all duration-300 ease-in-out shrink-0
-        ${sidebarCollapsed ? 'w-[64px]' : 'w-[272px]'}
+        ${sidebarCollapsed ? 'w-[64px]' : 'sidebar-lebar'}
       `}
       style={{
         background: 'rgba(255,255,255,0.96)',

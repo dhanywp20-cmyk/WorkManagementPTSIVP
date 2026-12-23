@@ -22,6 +22,7 @@ export interface WidgetDef {
 
 import { UBIN, BAYANG_UBIN, AKSEN_UTAMA, LABEL_UBIN, RelAksen } from '@/components/shared/ubin';
 import { PutaranMemuat } from '@/components/shared/LoadingScreen';
+import { useTungguData } from '../beranda/kesiapan';
 export { UBIN, BAYANG_UBIN, AKSEN_UTAMA, LABEL_UBIN, RelAksen };
 
 export function WidgetCard({ title, children, onSeeAll, seeAllLabel }: {
@@ -66,6 +67,7 @@ export function EmptyState({ text, judul, aksi }: {
 }
 
 export function Loading() {
+  useTungguData(true);
   return (
     <div role="status" aria-busy="true" aria-label="Memuat" className="flex items-center justify-center h-full min-h-[80px]">
       <PutaranMemuat ukuran={26} />

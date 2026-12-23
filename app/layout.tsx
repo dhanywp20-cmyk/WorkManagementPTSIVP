@@ -8,12 +8,14 @@ import './tema-aksen-biru.css';
 import './tema-glass-merah.css';
 import './tema-dark.css';
 import './tema-dasbor-kanvas.css';
+import './tema-bingkai-login.css';
 import './login-studio.css';
 import './tema-studio.css';
 import type { Metadata, Viewport } from 'next';
 import { PwaBootstrap, PembaruanAndroid, PantauVersiWeb, PenjagaGalatTulis, PenjagaDialog, PelaporGalat } from '@/components/shared';
 import { PenyelarasTema, SKRIP_TEMA_AWAL } from '@/components/shared/Tema';
 import { hurufGeist } from '@/components/shared/huruf-studio';
+import { hurufJakarta } from './(portal)/_kerangka/login/huruf';
 import { STUDIO } from '@/lib/merek/tema-edisi';
 import { ZAMRUD } from '@/lib/merek/studio';
 
@@ -43,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : undefined}>
+    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : hurufJakarta.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA_AWAL }} />
       </head>

@@ -1,13 +1,15 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useContext, useMemo, useState } from 'react';
 import { useAngkaNaik } from '@/components/shared/AngkaNaik';
 import type { TitikGrafik } from './periode';
+import { KonteksGerbang } from './kesiapan';
 
 export const fmtId = (n: number, desimal = 1) => n.toLocaleString('id-ID', { maximumFractionDigits: desimal });
 
 export function Angka({ nilai, desimal = 0 }: { nilai: number; desimal?: number }) {
-  return <>{fmtId(useAngkaNaik(nilai), desimal)}</>;
+  const { siap } = useContext(KonteksGerbang);
+  return <>{fmtId(useAngkaNaik(siap ? nilai : 0), desimal)}</>;
 }
 
 export function IkonPanah() {

@@ -7,6 +7,7 @@ import type { DaftarTim } from '../widgets/daftar-tim';
 import { useMingguTim } from '../widgets/minggu-tim';
 import { AKSEN_UTAMA } from '../widgets/primitives';
 import { Kartu, Kosong } from './kartu';
+import { useTungguData } from './kesiapan';
 
 const KATA_LAPOR: Record<HariLapor['status'], string> = {
   manual: 'Isi manual', otomatis: 'Otomatis dari tiket/jadwal', kosong: 'Kosong', libur: 'Akhir pekan', nanti: 'Belum berjalan',
@@ -49,6 +50,7 @@ export function KartuKinerjaTim({ d, kpi, tim, scope, mulai, akhir, hariIni, kat
 }) {
   const [geser, setGeser] = useState(0);
   const minggu = useMingguTim(geser);
+  useTungguData(minggu.loading);
   const mingguIni = geser === 0;
   const hasil = useMemo(() => hitungKinerja({
     anggota: tim.rows, minggu, mingguIni, deret: kpi?.deret, mulai, akhir, hariIni, quiz: kpi?.quizPerAnggota,

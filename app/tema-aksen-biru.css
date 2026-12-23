@@ -142,16 +142,6 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d button
 }
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d button[aria-label^="Pencarian"]:hover { background: #fff !important; }
 
-/* ── Footer: bilah gelap tipis ── */
-html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) > footer { background: transparent !important; }
-html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) > footer p,
-html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) > footer span { color: var(--kb-di-gelap-3) !important; }
-html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) > footer a { color: var(--kb-aksen-terang) !important; }
-html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) > footer [title^="Versi"] {
-  color: var(--kb-di-gelap-2) !important; background: var(--kb-kaca) !important; border-color: var(--kb-kaca-tepi) !important;
-}
-html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) > footer [title^="Versi"] * { color: inherit !important; }
-
 /* ── Sidebar: tanpa kartu, langsung di atas bingkai gelap. Warna lewat token supaya aturan tema-bingkai ikut. ── */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d {
   margin: 4px 0 12px 12px; background: transparent !important; border: 0 !important; box-shadow: none !important;

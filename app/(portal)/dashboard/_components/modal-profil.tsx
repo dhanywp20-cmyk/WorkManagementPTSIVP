@@ -31,15 +31,14 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
     <div role="dialog" aria-modal="true" style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }} className="fixed inset-0 z-1000 flex items-center justify-center p-3 sm:p-4">
       <div className="bg-slate-50 rounded-kartu shadow-modal w-full max-w-5xl h-full max-h-full flex flex-col overflow-hidden border border-slate-200">
 
-        <div className="shrink-0 px-6 py-5 relative overflow-hidden"
-          style={{ background: 'linear-gradient(120deg,#be123c,#9f1239 55%,#881337)' }}>
+        <div className="kepala-profil shrink-0 px-6 py-5 relative overflow-hidden">
           <button aria-label="Tutup" onClick={onClose}
             className="absolute top-4 right-4 bg-white/15 hover:bg-white/25 text-white p-2 rounded-lg transition-all z-10">
             <svg aria-hidden="true" focusable="false" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
           <div className="flex flex-wrap items-end justify-between gap-4 pr-10">
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-200/90 mb-1.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/80 mb-1.5">
                 {salam} · <span className="text-white/70 normal-case tracking-normal font-medium">{formatUsername(userData.username)}</span>
               </p>
               <h2 className="text-2xl sm:text-3xl sm:leading-9 font-black text-white tracking-tight leading-tight truncate">
@@ -62,13 +61,13 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
               </div>
             </div>
             <div className="flex gap-2.5 shrink-0">
-              <div className="rounded-xl px-4 py-2.5 text-center min-w-[76px]" style={{ background: 'rgba(0,0,0,0.22)' }}>
+              <div className="rounded-xl px-4 py-2.5 text-center min-w-[76px] bg-white/15">
                 <p className="text-lg sm:text-2xl sm:leading-8 font-black text-white leading-none">{menuAktif.length}</p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-rose-200/80 mt-1">Modul</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/75 mt-1">Modul</p>
               </div>
-              <div className="rounded-xl px-4 py-2.5 text-center min-w-[76px]" style={{ background: 'rgba(250,204,21,0.9)' }}>
-                <p className="text-sm font-black text-amber-900 leading-none pt-1.5 truncate">{userData.role}</p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-amber-900/70 mt-1.5">Peran</p>
+              <div className="kepala-profil-peran rounded-xl px-4 py-2.5 text-center min-w-[76px]">
+                <p className="text-sm font-black leading-none pt-1.5 truncate">{userData.role}</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest opacity-75 mt-1.5">Peran</p>
               </div>
             </div>
           </div>
@@ -161,7 +160,7 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
                       <div className="flex items-center gap-2">
                         <input value={phoneInput} onChange={e => setPhoneInput(e.target.value)}
                           placeholder="08xxxxxxxxxx"
-                          className="w-40 rounded-lg border border-slate-300 px-2.5 py-1 text-sm outline-hidden focus:ring-2 focus:ring-rose-200" />
+                          className="w-40 rounded-lg border border-slate-300 px-2.5 py-1 text-sm outline-hidden focus:ring-2 focus:ring-blue-200" />
                         <button onClick={handleSavePhone} disabled={saving}
                           className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-40">Simpan</button>
                         <button onClick={() => { setEditPhone(false); setPhoneInput(userData.phone_number || ''); }}
@@ -173,7 +172,7 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
                           {userData.phone_number || 'Belum diisi'}
                         </span>
                         <button onClick={() => setEditPhone(true)}
-                          className="text-[11px] text-rose-600 font-bold hover:underline">Ubah</button>
+                          className="text-[11px] text-blue-600 font-bold hover:underline">Ubah</button>
                       </div>
                     )}
                   </Baris>
@@ -216,7 +215,7 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
                     <div className="space-y-2 pt-1">
                       <input type="password" value={passwordInput} onChange={e => setPasswordInput(e.target.value)}
                         placeholder="Password baru (min. 8 karakter, 1 kapital, 1 angka)"
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-rose-200" />
+                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-blue-200" />
                       {passwordInput && (() => {
                         const { score, label, color } = getPasswordStrength(passwordInput);
                         return (
@@ -230,13 +229,13 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
                       })()}
                       <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}
                         placeholder="Ulangi password baru"
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-rose-200" />
+                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-blue-200" />
                       {confirmPassword && passwordInput !== confirmPassword && (
                         <p className="text-[11px] text-red-500 font-semibold">Password tidak cocok</p>
                       )}
                       <div className="flex gap-2">
                         <button onClick={handleSavePassword} disabled={saving}
-                          className="px-3 py-1.5 bg-rose-600 text-white text-xs font-bold rounded-lg disabled:opacity-40">Simpan Password</button>
+                          className="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-lg disabled:opacity-40">Simpan Password</button>
                         <button onClick={() => { setEditPassword(false); setPasswordInput(''); setConfirmPassword(''); }}
                           className="px-3 py-1.5 bg-slate-100 text-slate-500 text-xs font-bold rounded-lg">Batal</button>
                       </div>
@@ -265,8 +264,7 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
                         Akses lebih cepat + notifikasi langsung ke HP, seperti aplikasi biasa - tanpa file .apk.
                       </p>
                       <button onClick={handlePasangAplikasi} disabled={memasang}
-                        className="w-full py-2.5 rounded-xl text-white text-sm font-bold transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-                        style={{ background: `linear-gradient(135deg, ${merek.warnaUtama}, #881337)` }}>
+                        className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-all disabled:opacity-50 flex items-center justify-center gap-2">
                         {memasang ? 'Memasang…' : '⬇️ Install Aplikasi'}
                       </button>
                     </>
@@ -311,7 +309,7 @@ export function UserProfileModal({ currentUser, onClose }: UserProfileModalProps
                 <div className="p-4 space-y-2.5">
                   <input aria-label="Cari modul..." value={cariIzin} onChange={e => setCariIzin(e.target.value)}
                     placeholder="Cari modul..."
-                    className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs outline-hidden focus:ring-2 focus:ring-rose-200" />
+                    className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs outline-hidden focus:ring-2 focus:ring-blue-200" />
                   <div className="flex flex-wrap gap-1.5">
                     {menuTersaring.length === 0 ? (
                       <p className="text-xs text-slate-500 py-2">Tidak ada modul yang cocok.</p>

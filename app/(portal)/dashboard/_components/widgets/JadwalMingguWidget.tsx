@@ -9,6 +9,7 @@ import { UBIN, BAYANG_UBIN, LABEL_UBIN, AKSEN_UTAMA } from '@/components/shared/
 import { rentangMinggu, tanggalWIB } from './daftar-tim';
 import type { WidgetProps } from './primitives';
 import { DaftarJadwalHp, KalenderMinggu } from './JadwalMingguIsi';
+import { useTungguData } from '../beranda/kesiapan';
 
 const UMUR = 60_000;
 
@@ -35,6 +36,7 @@ export const JadwalMingguWidget: React.FC<WidgetProps> = ({ user, openMenu }) =>
   const { mulai, akhir } = rentangMinggu(geser);
   const hariIni = tanggalWIB();
   const { loading, data } = useJadwalMinggu(user, mulai, akhir);
+  useTungguData(loading);
   const hari = useMemo(() => susunJadwalMinggu(data, mulai), [data, mulai]);
   const jumlah = jumlahAcara(hari);
   const kata = labelMinggu(geser);

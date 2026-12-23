@@ -528,6 +528,13 @@
 
 .kepala-3d { box-shadow: 0 1px 0 var(--gs-e2e8f0, #e2e8f0), 0 3px 0 rgba(226, 232, 240, .6), 0 12px 26px -14px rgba(15, 23, 42, .28) !important; }
 
+/* Lebar sidebar terbuka: pas untuk nama menu terpanjang ("Form Review Demo & BAST") berikut titik penanda aktif,
+   tanpa ruang kosong di kanan. Paket jual (tema-studio) tetap 272px. */
+.sidebar-lebar { width: 272px; }
+html:not(.tema-studio) .sidebar-lebar { width: 218px; }
+html:not(.tema-studio) .sidebar-lebar > .overflow-y-auto { padding-inline: 5px; }
+html:not(.tema-studio) .sidebar-lebar .menu-3d { gap: 7px; padding-inline: 6px; }
+html:not(.tema-studio) .sidebar-lebar .menu-3d[aria-current="page"]::before { left: -6px; }
 .sidebar-3d {
   box-shadow: inset -1px 0 0 var(--gs-ffffff, #fff), 1px 0 0 var(--gs-e2e8f0, #e2e8f0), 3px 0 0 var(--gs-edf0f5, #edf0f5),
     10px 0 22px -10px rgba(15, 23, 42, .18), 28px 0 44px -30px rgba(15, 23, 42, .3) !important;
@@ -610,6 +617,8 @@
    Dashboard - sidebar, kepala, dan modul lain tidak tersentuh. Titik patah memakai lebar area isi, bukan
    lebar layar, karena sidebar bisa buka atau ciut. */
 .tema-beranda { --bb-pegas: cubic-bezier(.34, 1.56, .64, 1); --bb-halus: cubic-bezier(.22, 1, .36, 1); }
+/* Pembungkus gulir: tanpa kotak (display: contents), hanya dipakai tema yang menggulir isinya sendiri. */
+.bb-gulir { display: contents; }
 .bb-wadah { container-type: inline-size; max-width: 1600px; margin: 0 auto; padding: 12px 18px 18px; }
 @media (max-width: 767px) { .bb-wadah { padding: 12px 12px 20px; } }
 
@@ -856,14 +865,31 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
 
 .bb-kerangka { display: inline-block; height: 14px; border-radius: 6px; background: var(--gb-e8edf3, #e8edf3); animation: bbDenyut 1.2s ease-in-out infinite; }
 /* Muncul berurutan. fill `backwards`: tidak ada transform yang menetap pada kartu. */
-.bb-naik { animation: bbNaik .55s var(--bb-halus) backwards; animation-delay: calc(var(--d, 0) * 55ms); }
+.bb-naik { animation: bbNaik .55s var(--bb-halus) backwards; animation-delay: calc(min(var(--d, 0), 6) * 45ms); }
+
+/* Baris di bawah layar tidak ikut bergerak: tidak terlihat, tapi membebani gambar pertama. */
+.bb-bawah > .bb-baris:nth-child(n+2) :is(.bb-naik, .bb-naik *) { animation: none; }
+
+/* Gerbang data (beranda/kesiapan.ts): isi disembunyikan sampai semua sumber data masuk DAN ukurannya tetap,
+   lalu seluruh kartu, batang, dan angka bergerak satu kali bersamaan - sama seperti menu lain.
+   "awal" = baru membuka menu; "ulang" = kembali ke tab Analytics (kepala tetap terlihat). */
+.dasbor-3d:not([data-siap="ya"]) .bb-wadah { visibility: hidden; }
+.dasbor-3d:not([data-siap="ya"]) :is(.bb-wadah, .bb-wadah *, .bb-wadah *::before, .bb-wadah *::after) { animation: none !important; transition: none !important; }
+.bb-tunggu { position: relative; z-index: 5; flex: none; height: 0; }
+.bb-tunggu > * { height: min(60vh, 420px); min-height: 0; border-radius: inherit; }
+@media (min-width: 768px) {
+  .dasbor-3d[data-siap="awal"] { position: relative; overflow: hidden; }
+  .dasbor-3d[data-siap="awal"] > .bb-tunggu { position: absolute; inset: 0; z-index: 45; height: auto; }
+  .dasbor-3d[data-siap="awal"] > .bb-tunggu > * { height: auto; }
+  .dasbor-3d[data-siap="ya"] > .dasbor-kepala { animation: lcDasborPudar .35s ease-out backwards; }
+}
 
 /* Dashboard tanpa Analytics (mis. Guest) di desktop: jarak lebih ringkas. Bila masih lebih tinggi dari layar,
    seluruh isi diperkecil otomatis (useSkalaMuat) supaya muat satu layar tanpa gulir. */
 @media (min-width: 1024px) and (min-height: 600px) {
-  .bb-muat > .bb-wadah { padding: 12px 20px 14px; }
-  .bb-muat > .bb-wadah > :not(.bb-utama) { margin-bottom: 10px; }
-  .bb-muat > .bb-wadah > .rounded-xl:first-child { padding-block: 8px; }
+  .bb-muat > .bb-gulir > .bb-wadah { padding: 12px 20px 14px; }
+  .bb-muat > .bb-gulir > .bb-wadah > :not(.bb-utama) { margin-bottom: 10px; }
+  .bb-muat > .bb-gulir > .bb-wadah > .rounded-xl:first-child { padding-block: 8px; }
   .bb-muat :is(.bb-utama, .bb-kisi-lain) { gap: 14px; }
   .bb-muat .bb-utama > div:first-child { gap: 14px; }
   .bb-muat .bb-samping { min-height: max(100%, 380px); }
@@ -890,7 +916,7 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
 /* Beranda tanpa Analytics (guest/sales): Agenda di kanan setinggi kartu utama (Analytics Saya + Jadwal minggu
    ini); Piket, Learning & Quiz di bawahnya memakai lebar penuh. */
 .bb-tumpuk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
-.bb-muat > .bb-wadah > .bb-tumpuk { margin-bottom: 0; }
+.bb-muat > .bb-gulir > .bb-wadah > .bb-tumpuk { margin-bottom: 0; }
 @media (min-width: 1024px) and (min-height: 600px) { .bb-muat .bb-tumpuk { gap: 14px; } }
 /* Jadwal minggu ini: kalender per hari bila kartu cukup lebar (lebar kartu, bukan layar); kartu sempit & HP memakai daftar bertumpuk. */
 .bb-stat { background: var(--gb-ffffff, #fff); border: 1px solid rgba(15, 23, 42, .10); box-shadow: 0 1px 2px rgba(15, 23, 42, .06); transition: border-color .15s ease, box-shadow .15s ease; }
@@ -971,7 +997,7 @@ button:hover > .bb-panah { transform: translate(1px, -1px); }
    gelap di header terang, terang di header Matte (bingkai gelap) & mode Dark. */
 .ikon-kepala {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: 8px; color: #475569;
+  width: 36px; height: 36px; border-radius: 10px; color: #475569;
   transition: background-color .15s ease, color .15s ease;
 }
 .ikon-kepala:hover:not(:disabled) { background: rgba(15, 23, 42, .06); color: #0f172a; }
@@ -1019,6 +1045,9 @@ html.gelap .ikon-bagian { color: color-mix(in srgb, var(--warna) 55%, #fff); }
     display: inline-flex; align-items: center; height: 18px; margin-left: 4px; padding: 0 5px; border-radius: 4px;
     font-family: inherit; font-size: 10px; font-weight: 600; border: 1px solid currentColor; opacity: .5;
   }
+  /* Kolom pencarian lebar, bukan tombol kecil: ikut lebar layar, Ctrl K di ujung kanan. */
+  html:not(.tema-studio) .kepala-3d .cari-pemicu { width: clamp(220px, 21vw, 400px); justify-content: flex-start; }
+  html:not(.tema-studio) .kepala-3d .cari-pemicu-kbd { margin-left: auto; }
 }
 :root .kerangka-bingkai .kepala-3d button.cari-pemicu[aria-label] {
   background: rgba(15, 23, 42, .04) !important; border: 1px solid rgba(15, 23, 42, .10) !important;
@@ -1033,37 +1062,30 @@ html.gelap .ikon-bagian { color: color-mix(in srgb, var(--warna) 55%, #fff); }
   background: rgba(255, 255, 255, .10) !important; color: #fff !important;
 }
 
-/* ── Pil notifikasi per kategori (Ticket, Require, Reminder, Review, Notifikasi) ──────────────────────
-   Tiap pil punya latarnya sendiri (tanpa latar grup di belakangnya). Warna kategori hanya pada ikon & angka. */
+/* ── Pil antrean per kategori (Ticket, Require, Reminder, Review) ─────────────────────────────────────
+   Tiap pil punya latarnya sendiri (tanpa latar grup di belakangnya). Ikon & angka memakai warna khas menunya
+   (--warna): Ticket merah, Require ungu, Reminder toska, Review kuning tua. Antrean kosong = nama saja, redup & tanpa latar, supaya yang berisi langsung terlihat. */
 .notif-pil {
-  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 9px;
-  border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #475569;
-  background: #fff; border: 1px solid rgba(15, 23, 42, .10); box-shadow: 0 1px 1px rgba(15, 23, 42, .04);
+  position: relative; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px;
+  border-radius: 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap; color: #64748b;
+  background: transparent; border: 1px solid transparent;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-.notif-pil:hover { border-color: rgba(15, 23, 42, .2); color: #0f172a; }
+.notif-pil:hover { background: rgba(15, 23, 42, .05); color: #0f172a; }
 .notif-pil[aria-expanded="true"] { border-color: color-mix(in srgb, var(--warna) 45%, rgba(15, 23, 42, .2)); }
 .notif-pil:focus-visible { outline: 2px solid color-mix(in srgb, var(--warna, #2563eb) 55%, transparent); outline-offset: 1px; }
-.notif-pil[data-ada] { color: #1e293b; }
-.notif-pil .notif-pil-ikon { color: #94a3b8; }
-.notif-pil[data-ada] .notif-pil-ikon { color: var(--warna); }
-/* Ada notifikasi → angka jadi lencana penuh berwarna kategori, teks putih tebal: langsung terlihat. */
+.notif-pil[data-ada] { padding-right: 7px; color: #1e293b; background: #fff; border-color: rgba(15, 23, 42, .10); }
+.notif-pil[data-ada]:hover { border-color: rgba(15, 23, 42, .22); }
+.notif-pil .notif-pil-ikon { color: var(--warna); }
+.notif-pil:not([data-ada]) .notif-hitung { display: none; }
+/* Ada notifikasi → angka jadi lencana penuh, teks putih tebal: langsung terlihat. */
 .notif-pil[data-ada] .notif-hitung {
-  background: var(--warna); color: #fff; font-weight: 700; min-width: 20px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .18);
+  background: var(--warna, #2563eb); color: #fff; font-weight: 700; min-width: 20px;
 }
 
 /* Header gelap (Matte berbingkai gelap & mode Dark): pil kaca tipis, teks terang. */
-:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil {
-  color: rgba(255, 255, 255, .72); background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
-}
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil { color: rgba(255, 255, 255, .72); }
 :is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil:hover { background: rgba(255, 255, 255, .10); color: #fff; }
-:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] { color: #fff; }
-:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil .notif-pil-ikon { color: rgba(255, 255, 255, .5); }
-:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] .notif-pil-ikon { color: color-mix(in srgb, var(--warna) 45%, #fff); }
-:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil .notif-hitung { background: rgba(255, 255, 255, .10); color: rgba(255, 255, 255, .7); }
-:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] .notif-hitung {
-  background: color-mix(in srgb, var(--warna) 88%, #fff); color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .22);
-}
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] { color: #fff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .12); }
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil .notif-pil-ikon { color: color-mix(in srgb, var(--warna) 45%, #fff); }
+:is(html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d), html.gelap) .kepala-3d .notif-pil[data-ada] .notif-hitung { background: color-mix(in srgb, var(--warna) 90%, #fff); }
