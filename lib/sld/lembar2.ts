@@ -3,6 +3,7 @@ import { bingkaiPrim, bukaSvg, gambarPerangkat, type OpsiLembar, watermark } fro
 import { type Prim, svgPrimitif } from './primitif';
 import { bungkus, lebarTeks, potong } from './teks';
 import { barisKoneksi, barisPerangkat, kartuGambar, type KartuGambar } from './turunan';
+import { adaPanjang, rekapKabel, teksRekap } from './panjang-kabel';
 import type { BlokJudul, CatatanPasang, DokSLD } from './tipe';
 
 const T = WARNA.tinta, R = WARNA.redup;
@@ -109,18 +110,22 @@ export function blokJudul2(b: BlokJudul, hal: string, ruang?: string): Prim[] {
 export interface InfoLembar2 { terpotongKoneksi: number; terpotongPerangkat: number; halaman: number }
 
 const KOLOM_KONEKSI: Kolom[] = [{ judul: 'No', lebar: 8, tebal: true }, { judul: 'Dari (perangkat · port)', lebar: 50 }, { judul: 'Ke (perangkat · port)', lebar: 50 },
-  { judul: 'Kabel / media', lebar: 31 }, { judul: 'Fungsi', lebar: 51 }, { judul: 'Catatan', lebar: 54 }];
+  { judul: 'Kabel / media', lebar: 31 }, { judul: 'Panjang', lebar: 14 }, { judul: 'Fungsi', lebar: 43 }, { judul: 'Catatan', lebar: 48 }];
+const KOLOM_REKAP: Kolom[] = [{ judul: 'Kabel / media', lebar: 82 }, { judul: 'Koneksi', lebar: 18 }, { judul: 'Total panjang', lebar: 48 }];
+export const JUDUL_REKAP = 'REKAP KABEL (total panjang dari Daftar Koneksi)';
 const KOLOM_PERANGKAT: Kolom[] = [{ judul: 'No', lebar: 8, tebal: true }, { judul: 'Kategori', lebar: 44 }, { judul: 'Merek / model', lebar: 78 }, { judul: 'Qty', lebar: 18 }];
 const LANJUT = ' - lanjutan';
 
 export function halamanLembar2(d: DokSLD): { halaman: Prim[][]; info: InfoLembar2 } {
   const b = d.blok, acuan = b.acuanSingkat.trim();
   const jGambar = `GAMBAR PERANGKAT (No. = item ${acuan || 'BOM'})`, jPerangkat = `DAFTAR PERANGKAT (${acuan ? `= ${acuan}` : 'No. = item BOM'})`;
-  let sisaK = barisKoneksi(d).map(r => [r.kode, r.dari, r.ke, r.media, r.fungsi, r.catatan]), sisaP = barisPerangkat(d).map(r => [r.no, r.kategori, r.model, r.qty]);
-  let sisaG = kartuGambar(d), sisaC = d.catatan, noC = 0, adaG = false;
+  const koneksi = barisKoneksi(d);
+  let sisaK = koneksi.map(r => [r.kode, r.dari, r.ke, r.media, r.panjang, r.fungsi, r.catatan]), sisaP = barisPerangkat(d).map(r => [r.no, r.kategori, r.model, r.qty]);
+  let sisaR = adaPanjang(koneksi) ? rekapKabel(koneksi).map(r => [r.kabel, String(r.koneksi), teksRekap(r)]) : [];
+  let sisaG = kartuGambar(d), sisaC = d.catatan, noC = 0, adaG = false, adaR = false;
   const isi: Prim[][] = [];
   for (let n = 0; n < MAKS_HALAMAN; n++) {
-    const sebelum = sisaK.length + sisaP.length + sisaG.length + sisaC.length;
+    const sebelum = sisaK.length + sisaP.length + sisaR.length + sisaG.length + sisaC.length;
     if (n > 0 && !sebelum) break;
     const o: Prim[] = [];
     let yG = 14.06, yC = 14.06;
@@ -139,13 +144,18 @@ export function halamanLembar2(d: DokSLD): { halaman: Prim[][]; info: InfoLembar
       o.push(judulSeksi(262, 14.06, n === 0 ? jPerangkat : `DAFTAR PERANGKAT${LANJUT}`, 148), ...p.prim);
       sisaP = sisaP.slice(p.muat); yC = p.bawah + 8.06;
     }
-    if (!sisaP.length && sisaC.length) {
+    if (!sisaP.length && sisaR.length) {
+      const r = tabel(262, yC + 3.94, KOLOM_REKAP, sisaR);
+      if (r.muat) { o.push(judulSeksi(262, yC, adaR ? `REKAP KABEL${LANJUT}` : JUDUL_REKAP, 148), ...r.prim); yC = r.bawah + 8.06; adaR = true; }
+      sisaR = sisaR.slice(r.muat);
+    }
+    if (!sisaP.length && !sisaR.length && sisaC.length) {
       const c = catatan(sisaC, 262, yC + 3.9, 148, noC);
       if (n === 0 || c.muat) o.push(judulSeksi(262, yC, `CATATAN PEMASANGAN${noC ? LANJUT : ''}`, 148), ...c.prim);
       noC += c.muat; sisaC = sisaC.slice(c.muat);
     }
     isi.push(o);
-    if (n > 0 && sisaK.length + sisaP.length + sisaG.length + sisaC.length === sebelum) break;
+    if (n > 0 && sisaK.length + sisaP.length + sisaR.length + sisaG.length + sisaC.length === sebelum) break;
   }
   const halaman = isi.map((o, i) => [
     ...bingkaiPrim({ x: 5, y: 5, w: 410, h: 287, tebal: 0.6 }, 0.25), ...o,

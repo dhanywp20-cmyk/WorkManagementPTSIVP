@@ -84,7 +84,7 @@ console.log('\n3. Template ekspor tetap (acuan SLD final)');
   cek('label garis hanya media, tanpa nomor K/P', s1.includes('>USB-A ↔ USB-C<') && !/>[KP]\d+ · /.test(s1));
   const logo = (s: string) => [(s.match(/<image id="sld-wm" href="\/sld\/watermark.png"/g) ?? []).length, (s.match(/<use href="#sld-wm"/g) ?? []).length].join('/');
   cek('watermark: logo disimpan sekali, diulang 27 kali per lembar', logo(s1) === '1/27' && logo(s2) === '1/27', `${logo(s1)} ${logo(s2)}`);
-  const kolom = ['>No<', '>Dari (perangkat · port)<', '>Ke (perangkat · port)<', '>Kabel / media<', '>Fungsi<', '>Catatan<'];
+  const kolom = ['>No<', '>Dari (perangkat · port)<', '>Ke (perangkat · port)<', '>Kabel / media<', '>Panjang<', '>Fungsi<', '>Catatan<'];
   cek('sheet 2: kolom Daftar Koneksi persis', kolom.every(t => s2.includes(t)));
   cek('sheet 2: kolom Daftar Perangkat persis', ['>Kategori<', '>Merek / model<', '>Qty<'].every(t => s2.includes(t)));
   cek('sheet 2: judul seksi baku', ['DAFTAR KONEKSI (K = sinyal / kontrol, P = catu daya)', 'GAMBAR PERANGKAT (No. = item BOM Rev1)',

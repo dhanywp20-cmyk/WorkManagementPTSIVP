@@ -9,7 +9,8 @@ import type { JenisKabel, Kabel, PilihSisi, Ujung } from '@/lib/sld/tipe';
 import { fungsiOtomatis } from '@/lib/sld/turunan';
 import { IsianHurufLabel } from './IsianHuruf';
 import { IsianUjungGaris } from './IsianUjungGaris';
-import { Area, Centang, Isian, kelasKecil, kelasTombol, Teks } from './isian';
+import { Angka, Area, Centang, Isian, kelasKecil, kelasTombol, Teks } from './isian';
+import { PANJANG_MAKS_M, panjangKabelSah } from '@/lib/sld/panjang-kabel';
 import type { KeadaanSLD } from './useKeadaanSLD';
 
 const SISI: { v: PilihSisi; l: string }[] = [{ v: 'auto', l: 'Otomatis' }, { v: 'kiri', l: 'Kiri' }, { v: 'kanan', l: 'Kanan' }, { v: 'atas', l: 'Atas' }, { v: 'bawah', l: 'Bawah' }];
@@ -108,6 +109,19 @@ export function PropertiKabel({ a, c }: { a: KeadaanSLD; c: Kabel }) {
         </div>
         <IsianUjungGaris a={a} c={c} ubah={ubah} />
         <Teks label="Kabel / media (tabel)" nilai={c.media} onUbah={v => ubah({ media: v })} placeholder="Cat6 patch" />
+        <div role="group" aria-label="Panjang kabel" className="min-w-0">
+          <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">{c.cabang.length ? 'Panjang kabel per tujuan (m)' : 'Panjang kabel (m)'}</span>
+          <div className="grid grid-cols-2 gap-2">
+            {[c.ke, ...c.cabang].map((u, k) => (
+              <div key={k} className="min-w-0">
+                {c.cabang.length > 0 && <span className="block truncate text-[11px] font-semibold text-slate-500">{namaUjung(u)}</span>}
+                <Angka nilai={u.panjang ?? 0} min={0} maks={PANJANG_MAKS_M} langkah={0.5} label={`Panjang kabel ke ${namaUjung(u)} (meter)`}
+                  onUbah={v => ubahUjung(k + 1, { ...u, panjang: panjangKabelSah(v) })} />
+              </div>
+            ))}
+          </div>
+          <span className="block text-[11px] text-slate-500 mt-0.5">Dari survei / denah. Tampil di kolom Panjang Sheet 2, Rekap Kabel &amp; seksi Kabel BOQ. 0 = belum diukur.</span>
+        </div>
         <Teks label="Fungsi" nilai={c.fungsi} onUbah={v => ubah({ fungsi: v })} placeholder={fungsiOtomatis(c) ? `otomatis: ${fungsiOtomatis(c)}` : undefined} />
         <Area label="Catatan" nilai={c.catatan} onUbah={v => ubah({ catatan: v })} baris={2} />
       </>)}
