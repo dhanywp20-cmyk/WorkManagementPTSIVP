@@ -19,8 +19,6 @@ import { hurufJakarta } from './(portal)/_kerangka/login/huruf';
 import { STUDIO } from '@/lib/merek/tema-edisi';
 import { ZAMRUD } from '@/lib/merek/studio';
 
-const SKRIP_BINGKAI = "try{var b=new URLSearchParams(location.search).get('bingkai');if(b==='lembar'||b==='melayang')localStorage.setItem('wm-bingkai',b);b=localStorage.getItem('wm-bingkai');if(b==='lembar'||b==='melayang')document.documentElement.dataset.bingkai=b}catch(e){}";
-
 export const metadata: Metadata = {
   title: { default: 'Dashboard PTS IVP - IndoVisual', template: '%s · PTS IVP' },
   description: 'Portal Terpadu Support IndoVisual',
@@ -47,11 +45,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : hurufJakarta.variable}
-      data-bingkai={STUDIO ? undefined : 'lembar'}>
+    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : hurufJakarta.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA_AWAL }} />
-        {!STUDIO && <script dangerouslySetInnerHTML={{ __html: SKRIP_BINGKAI }} />}
       </head>
       <body className="antialiased">
         <PenyelarasTema />

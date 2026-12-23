@@ -1,11 +1,9 @@
-/* ── Dashboard berbahasa login (lapisan terakhir platform utama, hanya gaya Matte terang di desktop) ──
-   Patokannya app/login.css: latar gradasi + foto gedung + tirai yang sama, huruf Plus Jakarta Sans, tinta navy,
-   SATU biru untuk aksen, kartu putih bersudut besar dengan bayangan lembut. Warna login dibaca dari
-   --login-* yang ditulis lib/merek/inti.ts, jadi mengganti warna login ikut mengganti dashboard.
-   Merah hanya untuk hal yang benar-benar terlambat / gagal.
-   Pilihan lewat <html data-bingkai>:
-   - lembar   : sapaan di atas latar gedung, isi di satu lembar putih (seperti kartu login).
-   - melayang : sapaan di atas latar gedung, tiap kartu putih mengambang langsung di latar.
+/* ── Bingkai berbahasa login (lapisan terakhir platform utama, hanya gaya Matte terang di desktop) ──
+   Patokannya app/login.css: latar gradasi + foto gedung + tirai yang sama dan huruf Plus Jakarta Sans. Warna latar
+   dibaca dari --login-* yang ditulis lib/merek/inti.ts, jadi mengganti warna login ikut mengganti bingkai dashboard.
+   Yang diatur di sini HANYA bingkai: latar, header, sidebar, sapaan.
+   ISI (kartu Dashboard & halaman setiap menu) sengaja tidak disentuh: warnanya punya arti (tema-dasbor-kanvas.css).
+   Bentuk tombol menu sidebar juga tetap dari tema-bingkai / tema-aksen-biru; di sini hanya token warnanya.
    Paket jual (html.tema-studio), mode gelap, dan tampilan HP tidak tersentuh. */
 
 .kepala-profil {
@@ -22,35 +20,24 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
 .kepala-profil > button { position: absolute; }
 
 @media (min-width: 768px) {
-  html.gaya-matte[data-bingkai]:not(#m):not(.gelap):not(.tema-studio) {
+  html.gaya-matte:not(#m):not(.gelap):not(.tema-studio) {
     --bl-1: var(--login-latar-1, #21509f);
     --bl-2: var(--login-latar-2, #3368c4);
     --bl-3: var(--login-latar-3, #6f9fe9);
     --bl-4: var(--login-latar-4, #b7d1f8);
     --bl-5: var(--login-latar-5, #dbe8fd);
     --bl-tirai: var(--login-tirai, #183e8a);
-    /* Kartu login: judul, keterangan, tombol, tautan, latar tab, isian, garis isian. */
-    --bl-tinta: var(--login-judul, #17305f);
-    --bl-tinta-2: var(--login-teks, #52658c);
-    --bl-tombol: var(--login-tombol, #2f6fed);
-    --bl-tautan: var(--login-tautan, #2459c9);
-    --bl-tab: var(--login-tab, #edf3fd);
-    --bl-isian: var(--login-isian, #f7faff);
-    --bl-garis: var(--login-garis, #d6e1f5);
-    --bl-garis-tipis: color-mix(in srgb, var(--bl-garis) 62%, #fff);
-    --bl-bayang: 0 18px 40px -30px color-mix(in srgb, var(--bl-tirai) 45%, transparent);
-    --bl-geser: 0 2px 8px color-mix(in srgb, var(--bl-tinta) 14%, transparent);
-    /* Tombol utama & pemuat ikut biru tombol login (ditulis inline oleh Pengaturan Merek, jadi perlu !important). */
-    --merek-utama: var(--bl-tombol) !important;
-    --merek-utama-2: var(--bl-tombol) !important;
-    --merek-tema: var(--bl-tombol) !important;
-    --merek-utama-tembus: color-mix(in srgb, var(--bl-tombol) 10%, transparent) !important;
+    --bl-tinta: #17305f;
+    /* Tombol utama & pemuat halaman memakai biru aksen, bukan merah bawaan merek (ditulis inline, jadi perlu !important). */
+    --merek-utama: var(--kc-aksen, #2563eb) !important;
+    --merek-utama-2: color-mix(in srgb, var(--kc-aksen, #2563eb) 84%, #0a1633) !important;
+    --merek-utama-tembus: color-mix(in srgb, var(--kc-aksen, #2563eb) 10%, transparent) !important;
     background-color: var(--bl-1);
 
     & body { font-family: var(--huruf-jakarta), system-ui, sans-serif; }
 
     /* ── Latar: persis latar login. Tirai dilukis di bawah foto, jadi foto diredupkan lewat topeng;
-       sisi kanannya dipudarkan karena di sana hanya potongan kaki gedung yang tersisa di footer. ── */
+       sisi kanannya dipudarkan karena di sana hanya potongan kaki gedung yang tersisa di tepi bawah. ── */
     & .kerangka-bingkai:has(.sidebar-3d) {
       position: relative;
       background-attachment: scroll !important; background-color: var(--bl-1) !important;
@@ -61,15 +48,10 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
       --kb-di-gelap: #fff;
       --kb-di-gelap-2: #dde8fc;
       --kb-di-gelap-3: #c6d8f8;
-      --kb-kaca: rgba(255, 255, 255, .09);
-      --kb-kaca-2: rgba(255, 255, 255, .15);
-      --kb-kaca-tepi: transparent;
-      --kb-aksen-terang: #dde8fc;
-      --kc-aksen: var(--bl-tombol);
-      --kc-panel: #fff;
-      --aksen-ubin: var(--bl-tombol);
-      --wd-manual: var(--bl-tombol); --wd-otomatis: #93c0fb; --wd-kosong: #9fb0cf; --wd-cincin: var(--bl-tombol);
-      --wd-tunggu: var(--bl-tombol); --wd-angka-tunggu: var(--bl-tinta); --wd-pai-1: var(--bl-tombol); --wd-pai-2: #c3d7fa;
+      --kb-kaca: rgba(255, 255, 255, .10);
+      --kb-kaca-2: rgba(255, 255, 255, .16);
+      --kb-kaca-tepi: rgba(255, 255, 255, .17);
+      --kb-aksen-terang: #cfe0ff;
     }
     & .kerangka-bingkai:has(.sidebar-3d)::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -78,180 +60,62 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
       -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, .56), rgba(0, 0, 0, .62) 28%, transparent 47%);
       mask-image: linear-gradient(100deg, rgba(0, 0, 0, .56), rgba(0, 0, 0, .62) 28%, transparent 47%);
     }
-    /* Hanya position, tanpa z-index: z-index di sini akan mengurung modal halaman di bawah header. */
-    & .kerangka-bingkai:has(.sidebar-3d) > footer { position: relative; }
     & .kerangka-bingkai:has(.sidebar-3d) :is(.sidebar-3d, .kepala-3d) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    & .kerangka-bingkai .sidebar-3d { margin-left: 8px; --kc-menu: #fff; --kc-ikon: #e4edff; }
+    /* Sidebar ciut: ikon garis polos tanpa bulatan & garis pemisah; menu aktif kotak membulat transparan, avatar putih. */
+    & .sidebar-3d:not(.sidebar-lebar) {
+      & .menu-3d.h-9 { border-radius: 12px !important; }
+      & .menu-3d.h-9:not([aria-current]) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+      & .menu-3d.h-9:not([aria-current]):hover { background: var(--kb-kaca) !important; }
+      & .menu-3d.h-9[aria-current="page"] { background: rgba(255, 255, 255, .2) !important; border-color: transparent !important; box-shadow: none !important; }
+      & .menu-3d.h-9 > :first-child { box-shadow: none !important; color: #c4dbff !important; }
+      & .menu-3d.h-9 :is(:first-child svg, svg:first-child) { width: 18px; height: 18px; }
+      & .menu-3d.h-9[aria-current="page"] > :first-child { color: #fff !important; }
+      & .h-px { background: transparent !important; }
+      & > .shrink-0:last-child { border-color: transparent !important; }
+      & > .shrink-0:last-child button.w-9.rounded-full { background: #fff !important; color: #2459c9 !important; box-shadow: none !important; }
+      & > .overflow-y-auto {
+        -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent);
+      }
+    }
 
     /* ── Merek di header: seukuran & serapat merek login ── */
     & .kepala-3d .kepala-merek h1 { font-weight: 800; letter-spacing: -.03em; }
     & .kepala-3d .kepala-merek p { font-weight: 500; }
     & .kepala-3d .kepala-merek h1 + span { opacity: .5; }
 
-    /* ── Sidebar: ikon garis biru muda + teks putih, tanpa lingkaran & garis pemisah (daftar modul login) ── */
-    & .sidebar-3d { --kc-menu: #fff; --kc-ikon: #a9ccff; }
-    & .sidebar-3d .menu-3d { border-radius: 12px !important; font-weight: 600; letter-spacing: -.01em; }
-    & .sidebar-3d .menu-3d:not([aria-current]) { background: transparent !important; border-color: transparent !important; }
-    & .sidebar-3d .menu-3d > :first-child { background: transparent !important; box-shadow: none !important; color: #a9ccff !important; }
-    & .sidebar-3d .menu-3d :is(:first-child svg, svg:first-child) { width: 18px; height: 18px; }
-    & .sidebar-3d .menu-3d:not([aria-current]):hover { background: var(--kb-kaca) !important; border-color: transparent !important; color: #fff !important; box-shadow: none !important; }
-    & .sidebar-3d .menu-3d[aria-current="page"] {
-      background: rgba(255, 255, 255, .16) !important; border-color: transparent !important; color: #fff !important; box-shadow: none !important;
-    }
-    & .sidebar-3d .menu-3d[aria-current="page"] > :first-child { color: #fff !important; box-shadow: none !important; }
-    & .sidebar-3d .menu-3d[aria-current="page"] > span { color: #fff !important; font-weight: 700; }
-    & .sidebar-3d .menu-3d:not(.h-9)[aria-current]::before,
-    & .sidebar-3d .menu-3d:not(.h-9)[aria-current] > .rounded-full:last-child,
-    & .sidebar-3d .space-y-4 > div > .flex.px-1:first-child > .h-px { display: none; }
-    & .sidebar-3d > .justify-between > span.uppercase,
-    & .sidebar-3d .space-y-4 > div > .flex.px-1:first-child > span {
-      padding-left: 6px; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 500; color: var(--kb-di-gelap-3) !important;
-    }
-    & .sidebar-3d > .overflow-y-auto {
-      -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent);
-    }
-    & .sidebar-3d > .shrink-0:last-child { border-color: transparent !important; }
-    & .sidebar-3d .kc-profil { border-radius: 14px; background: transparent !important; box-shadow: none !important; }
-    & .sidebar-3d .kc-profil:hover { background: var(--kb-kaca) !important; }
-    & .sidebar-3d > .shrink-0:last-child button.w-9.rounded-full,
-    & .sidebar-3d .kc-profil > :first-child { background: #fff !important; color: var(--bl-tautan) !important; box-shadow: none !important; }
-
-    /* ── Header kanan, di sisi langit terang: tombol putih seperti isian login ── */
+    /* ── Header kanan, di sisi langit terang: tombol putih seperti isian login; warna ikon & angka milik tiap menu ── */
     & .kepala-3d button.cari-pemicu[aria-label] {
-      background: rgba(255, 255, 255, .6) !important; border: 0 !important; border-radius: 12px !important; color: var(--bl-tinta) !important; box-shadow: none !important;
+      background: rgba(255, 255, 255, .84) !important; border: 0 !important; border-radius: 12px !important; color: #435680 !important; box-shadow: none !important;
     }
-    & .kepala-3d button.cari-pemicu[aria-label]:hover { background: #fff !important; }
-    & .kepala-3d .notif-pil { border-radius: 12px; border-color: transparent; color: var(--bl-tinta); background: rgba(255, 255, 255, .34); }
-    & .kepala-3d .notif-pil:hover { background: rgba(255, 255, 255, .7); }
-    & .kepala-3d .notif-pil[data-ada] { background: #fff; border-color: transparent; box-shadow: none; }
-    & .kepala-3d .notif-pil .notif-pil-ikon { color: currentColor; opacity: .8; }
-    & .kepala-3d .notif-pil[data-ada] .notif-hitung { background: var(--bl-tombol); color: #fff; }
+    & .kepala-3d button.cari-pemicu[aria-label]:hover { background: #fff !important; color: var(--bl-tinta) !important; }
+    & .kepala-3d .notif-pil { border-radius: 12px; border-color: transparent; color: var(--bl-tinta); background: rgba(255, 255, 255, .5); }
+    & .kepala-3d .notif-pil:hover { background: rgba(255, 255, 255, .78); color: var(--bl-tinta); }
+    & .kepala-3d .notif-pil[data-ada] { background: #fff; border-color: transparent; color: var(--bl-tinta); }
+    & .kepala-3d .notif-pil .notif-pil-ikon { color: var(--warna); }
+    & .kepala-3d .notif-pil[data-ada] .notif-hitung { background: var(--warna); }
     & .kepala-3d .ikon-kepala { color: var(--bl-tinta); }
     & .kepala-3d .ikon-kepala:hover:not(:disabled) { background: rgba(255, 255, 255, .7); color: var(--bl-tinta); }
     & .kepala-3d .ikon-kepala[data-mati] { color: color-mix(in srgb, var(--bl-tinta) 55%, transparent); }
-    & .kerangka-bingkai:has(.sidebar-3d) > footer [title^="Versi"] { color: var(--bl-tinta) !important; background: rgba(255, 255, 255, .55) !important; }
 
-    /* ── Isi: abu-abu Tailwind diganti tinta navy kartu login, berlaku juga untuk isi tiap menu ── */
-    & .kerangka-bingkai :is(.panel-dasbor, .isi-portal) {
-      --color-slate-50: var(--bl-isian); --color-slate-100: var(--bl-tab); --color-slate-200: var(--bl-garis-tipis); --color-slate-300: #bccbe6;
-      --color-slate-400: #7a8cb0; --color-slate-500: var(--bl-tinta-2); --color-slate-600: #435680; --color-slate-700: #2d4674;
-      --color-slate-800: var(--bl-tinta); --color-slate-900: var(--bl-tinta);
-      --gt-0f172a: var(--bl-tinta); --gt-1e293b: var(--bl-tinta); --gt-334155: #2d4674; --gt-475569: #435680;
-      --gb-f1f5f9: var(--bl-tab); --gb-e8edf3: var(--bl-tab); --gb-f8fafc: var(--bl-isian); --gg-f1f5f9: var(--bl-garis-tipis); --gg-e2e8f0: var(--bl-garis-tipis);
-      --kv-latar: #fff; --kv-garis: var(--bl-garis-tipis); --aksen-k: var(--bl-tombol);
-      color: var(--bl-tinta);
-    }
-    & .panel-dasbor [data-aksen] { --aksen-k: var(--bl-tombol) !important; }
+    /* ── Panel isi: hanya letak & sudutnya. ── */
     & .kerangka-bingkai:has(.sidebar-3d) :is(.panel-dasbor, .isi-portal:not(.fixed)) {
-      inset: 0 16px 6px 14px; border: 0; border-radius: 26px; background: #fff !important; box-shadow: var(--bl-bayang) !important;
+      inset: 0 10px 10px 8px; border: 0; border-radius: 24px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--bl-tirai) 45%, transparent) !important;
     }
-    & .kepala-modul { background: #fff !important; border-bottom: 1px solid var(--bl-garis-tipis) !important; box-shadow: none !important; }
-    & .kepala-modul h1 { font-weight: 800; letter-spacing: -.025em; color: var(--bl-tinta) !important; }
-
-    & .kepala-modul > div > div:first-child > div.rounded-xl:first-child { border-color: transparent !important; background: var(--bl-tab) !important; border-radius: 12px; }
-    & .tombol-utama, & .tombol-utama:hover { box-shadow: none !important; }
-    /* Kartu isi menu: rata, garis tipis, tanpa bayangan 3D bertumpuk. */
-    & .isi-portal [data-kartu3d], & .isi-portal .rounded-2xl.bg-white:not(.fixed .bg-white, button, input, select, textarea, a, label) {
-      background-image: none !important; box-shadow: none !important; border-color: var(--bl-garis-tipis) !important;
-    }
-    & .isi-portal [data-kartu3d] { border-radius: 16px; transform: none !important; }
-    /* Kartu status: garis warna di tepi menjadi satu titik kecil; kartu terpilih memakai biru login. */
-    & .isi-portal [data-kartu3d] > span.absolute.left-0 { inset: 15px 14px auto auto; width: 8px; height: 8px; border-radius: 99px; opacity: 1 !important; }
-    & .isi-portal [data-kartu3d][aria-pressed="true"] { background: var(--bl-tab) !important; border-color: var(--bl-tombol) !important; }
-    & .isi-portal [data-kartu3d][aria-pressed="true"] > span.absolute.left-0 { display: none; }
-    & .isi-portal [data-kartu3d][aria-pressed="true"] :is(.angka-timbul, .angka-timbul + span, p:first-child) { color: var(--bl-tautan) !important; }
-    & .isi-portal .angka-timbul { text-shadow: none !important; }
-    /* Ungu/nila hanya hiasan di halaman menu, jadi ikut keluarga biru. Merah, kuning, hijau tetap: itu status. */
-    & .isi-portal {
-      --color-purple-50: #edf3fd; --color-violet-50: #edf3fd; --color-indigo-50: #edf3fd;
-      --color-purple-100: #dfe9fc; --color-violet-100: #dfe9fc; --color-indigo-100: #dfe9fc;
-      --color-purple-200: #c9dafa; --color-violet-200: #c9dafa; --color-indigo-200: #c9dafa;
-      --color-purple-500: var(--bl-tombol); --color-violet-500: var(--bl-tombol); --color-indigo-500: var(--bl-tombol);
-      --color-purple-600: var(--bl-tautan); --color-violet-600: var(--bl-tautan); --color-indigo-600: var(--bl-tautan);
-      --color-purple-700: var(--bl-tautan); --color-violet-700: var(--bl-tautan); --color-indigo-700: var(--bl-tautan);
-      --color-purple-800: var(--bl-tinta); --color-violet-800: var(--bl-tinta); --color-indigo-800: var(--bl-tinta);
-    }
-
-    /* Sapaan duduk langsung di latar, seperti judul besar halaman login. */
+    /* Sapaan duduk langsung di latar, seperti judul besar halaman login; kartu berada di satu lembar terang.
+       Sapaan tetap di tempat; yang bergulir hanya isinya (.bb-gulir), jadi teks tidak pernah bertumpuk dengan kartu. */
     & .kerangka-bingkai:has(.sidebar-3d) .panel-dasbor:has(.dasbor-kepala) { background: transparent !important; box-shadow: none !important; }
-    /* Sapaan tetap di tempat; yang bergulir hanya isinya (.bb-gulir), jadi teks tidak pernah bertumpuk dengan kartu. */
-    & .dasbor-3d { display: flex; flex-direction: column; overflow: hidden; background: transparent !important; }
-    & .dasbor-3d > .bb-gulir { display: block; flex: 1 1 0; min-height: 0; overflow: hidden auto; border-radius: 26px; scrollbar-width: thin; scrollbar-color: var(--bl-garis) transparent; }
-    & .dasbor-kepala { flex: none; z-index: 1 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    & .dasbor-kepala > div { padding: 6px 4px 14px 6px; }
-    & .dasbor-kepala .judul-sapaan { font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -.035em; color: #fff !important; }
-    & .dasbor-kepala .judul-sapaan + p { margin-top: 3px; font-size: 13.5px; font-weight: 500; color: #dde8fc !important; }
-
-    /* ── Tab & segmen: pilihan putih di atas alas biru pucat (tab Masuk / Daftar akun) ── */
-    & .panel-dasbor .bb-tab { padding: 5px; border: 0; border-radius: 16px; background: rgba(255, 255, 255, .5); box-shadow: none; }
-    & .panel-dasbor .bb-tab button { padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--bl-tinta); }
-    & .panel-dasbor .bb-tab-geser { top: 5px; bottom: 5px; border-radius: 12px; background: #fff !important; box-shadow: var(--bl-geser) !important; }
-    & .panel-dasbor .bb-segmen, & .bb-samping [role="tablist"], & .panel-dasbor .bb-pilih-minggu { padding: 4px; border: 0; border-radius: 13px; background: var(--bl-tab) !important; box-shadow: none; }
-    & .panel-dasbor .bb-segmen button { padding: 5px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; color: var(--bl-tinta-2); }
-    & .panel-dasbor .bb-segmen button:is([aria-pressed="true"], [aria-selected="true"]) { background: #fff !important; color: var(--bl-tinta) !important; box-shadow: var(--bl-geser) !important; }
-    & .bb-samping [role="tab"] { border-radius: 10px; }
-    & .bb-samping [role="tab"][aria-selected="true"] { box-shadow: var(--bl-geser) !important; }
-    & .bb-samping [role="tab"]:not(:first-child) > span:last-child { background: #d9e6fd !important; color: var(--bl-tautan) !important; }
-
-    /* ── Kartu: judul navy huruf biasa, tanpa strip & tint warna ── */
-    & .panel-dasbor .dasbor-3d :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white, .bg-white .bg-white) {
-      background: #fff !important; border: 1px solid var(--bl-garis-tipis) !important; border-radius: 20px !important; box-shadow: none !important;
+    & .dasbor-3d { display: flex; flex-direction: column; overflow: hidden; }
+    & .dasbor-3d > .bb-gulir {
+      display: block; flex: 1 1 0; min-height: 0; overflow: hidden auto; border-radius: 24px; background: var(--kv-latar);
+      scrollbar-width: thin; scrollbar-color: #c3d0e6 transparent;
     }
-    & .panel-dasbor .kartu-miring { transform: none !important; }
-    & .panel-dasbor .dasbor-3d .rounded-2xl.bg-white :is(header h3, h3.uppercase, .bb-kepala-ubin h3) {
-      text-transform: none; letter-spacing: -.015em; font-size: 14.5px; line-height: 1.35; font-weight: 700; color: var(--bl-tinta) !important;
-    }
-    & .panel-dasbor .dasbor-3d .rounded-2xl.bg-white header button[aria-label^="Buka"] { color: #7a8cb0; background: transparent; }
-    & .panel-dasbor .dasbor-3d .rounded-2xl.bg-white header button[aria-label^="Buka"]:hover { color: var(--bl-tautan); background: var(--bl-tab); }
-    & .panel-dasbor :is(.font-black, .bb-angka-besar) { font-weight: 800; letter-spacing: -.04em !important; }
-    & .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child .text-\[30px\] { color: var(--bl-tinta) !important; }
-    & .panel-dasbor .bb-kinerja-avatar, & .panel-dasbor .bb-orang { background: #e3edfe !important; color: var(--bl-tautan) !important; }
-    & .panel-dasbor .bb-kalimat { padding: 0; border: 0; background: none; font-weight: 600; }
-    & .panel-dasbor .bb-batang-sisa { background: #cfdffa !important; background-image: none !important; }
-    & .panel-dasbor .bb-grafik-garis i { background: var(--bl-tab); }
-    & .panel-dasbor .bb-grafik-garis i:last-child { background: var(--bl-garis); }
-
-    /* Baris ringkasan: teks polos, bukan kotak. */
-    & .panel-dasbor .bb-baris-judul { padding: 2px 2px 4px 6px; border: 0; background: none; box-shadow: none; }
-    & .panel-dasbor .bb-tindak-judul { text-transform: none; letter-spacing: -.01em; font-size: 14.5px; font-weight: 700; color: var(--bl-tinta); }
-    & .panel-dasbor :is(.bb-tindak-item, .bb-tindak-sisa) { border-left-color: var(--bl-garis); }
-    & .panel-dasbor .bb-tindak-item i { background: var(--bl-tombol); }
-    & .panel-dasbor .bb-tindak-item[data-nada="merah"] i { background: #dc2626; }
-
-    /* Baris piket & sorotan agenda: gaya isian login. */
-    & .panel-dasbor .bb-piket-baris { border-radius: 12px; background: var(--bl-isian); box-shadow: inset 0 0 0 1px var(--bl-garis-tipis); }
-    & .panel-dasbor .bb-piket-baris span { font-weight: 600; letter-spacing: 0; font-size: 12px; color: var(--bl-tinta-2); }
-    & .panel-dasbor .bb-fokus { border: 0; border-radius: 16px; background: var(--bl-tab) !important; box-shadow: none; }
-    & .panel-dasbor .bb-tombol-utama { height: 38px; border-radius: 12px; background: var(--bl-tombol) !important; box-shadow: none; font-size: 13px; transform: none; }
-    & .panel-dasbor .bb-tombol-utama:hover { filter: none; background: color-mix(in srgb, var(--bl-tombol) 90%, #000) !important; }
-    & .panel-dasbor .bb-aksi { height: 34px; border-radius: 11px; border-color: transparent; background: var(--bl-tab); color: var(--bl-tinta); }
-    & .panel-dasbor .bb-aksi:hover { background: #e0eafc; }
-
-    & .bb-lapor-tim p.uppercase { text-transform: none; letter-spacing: -.01em; font-size: 12.5px; color: var(--bl-tinta) !important; }
-    & .panel-dasbor .bb-pie-sel [data-kartu3d] { padding: 12px 14px; border: 0 !important; border-radius: 16px; background: var(--bl-isian) !important; box-shadow: none !important; transform: none !important; }
-    & button:is([aria-label="Buka Asisten Platform"], [aria-label="Tampilkan tombol Asisten"]) { background: var(--bl-tombol) !important; box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--bl-tirai) 80%, transparent) !important; }
-
-    /* Tabel kinerja. */
-    & .panel-dasbor .bb-kinerja thead :is(th, td) { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--bl-tinta-2); background: transparent; }
-    & .panel-dasbor .bb-kinerja-chip { color: var(--bl-tautan); background: #e3edfe; }
-    & .panel-dasbor .bb-kinerja-chip[data-jenis="kosong"] { color: var(--bl-tinta-2); background: var(--bl-tab); }
-    & .panel-dasbor .bb-kinerja-skor em { color: var(--bl-tinta); background: #dbe7fc; }
-  }
-
-  /* ══ Lembar: isi di satu lembar putih besar ══ */
-  html.gaya-matte[data-bingkai="lembar"]:not(#m):not(.gelap):not(.tema-studio) {
-    & .dasbor-3d > .bb-gulir { background: #fff; }
-    & .bb-gulir > .bb-wadah { padding: 14px 16px 18px; }
-  }
-
-  /* ══ Melayang: kartu putih langsung di latar ══ */
-  html.gaya-matte[data-bingkai="melayang"]:not(#m):not(.gelap):not(.tema-studio) {
-    & .dasbor-3d > .bb-gulir { border-radius: 22px; scrollbar-color: rgba(255, 255, 255, .6) transparent; }
-    & .bb-gulir > .bb-wadah { padding: 0 0 14px; }
-    & .panel-dasbor .bb-baris-judul { padding: 9px 10px 9px 18px; border-radius: 18px; background: #fff; }
-    /* Baris kedua digeser sedikit supaya tepinya tidak mengintip di dasar panel. */
-    & .panel-dasbor .bb-bawah > .bb-baris:nth-child(2) { margin-top: 10px; }
-    & .panel-dasbor .dasbor-3d :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white, .bg-white .bg-white) {
-      border-color: transparent !important; border-radius: 22px !important; box-shadow: none !important;
-    }
+    & .bb-gulir > .bb-wadah { padding: 12px 14px 16px; }
+    /* Baris kedua digeser sedikit supaya tepi kartunya tidak mengintip di dasar panel. */
+    & .bb-bawah > .bb-baris:nth-child(2) { margin-top: 22px; }
+    & .dasbor-kepala { flex: none; z-index: 1 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+    & .dasbor-kepala > div { padding: 6px 4px 12px 8px; }
+    & .dasbor-kepala .judul-sapaan { font-size: 30px !important; font-weight: 800 !important; letter-spacing: -.035em; color: #fff !important; }
+    & .dasbor-kepala .judul-sapaan + p { margin-top: 3px; font-weight: 500; color: #dde8fc !important; }
   }
 }

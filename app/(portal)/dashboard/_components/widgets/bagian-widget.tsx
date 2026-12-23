@@ -4,7 +4,7 @@
 
 export function CincinProgres({ pct, sudah, total }: { pct: number; sudah: number; total: number }) {
   const r = 34, k = 2 * Math.PI * r;
-  const warna = `var(--wd-cincin, ${pct >= 80 ? '#16a34a' : pct >= 50 ? '#d97706' : '#ea580c'})`;
+  const warna = pct >= 80 ? '#16a34a' : pct >= 50 ? '#d97706' : '#ea580c';
   return (
     <div className="relative w-[88px] h-[88px] shrink-0" role="img" aria-label={`${sudah} dari ${total} sudah isi daily report (${pct}%)`}>
       <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90" aria-hidden="true">
