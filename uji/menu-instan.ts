@@ -26,7 +26,8 @@ cek('CSS bilah ada', /\.bilah-pindah-menu::before/.test(css));
 cek('layar pemuat menutup isi selama perpindahan (menu lama tidak tampil buram)', /\{sedangPindah && <div className="panel-dasbor absolute inset-0 z-\[58\] overflow-hidden"><PemuatPindahMenu nama=\{namaTujuan\} \/><\/div>\}/.test(kp));
 
 console.log('\n4. Prefetch kode menu saat menganggur');
-cek('router.prefetch dipanggil', /router\.prefetch\(urls\[i\]\)/.test(kp));
+cek('router.prefetch mengambil halaman utuh (klik pertama tidak menunggu server)', /router\.prefetch\(urls\[i\], \{ kind: 'full' as PrefetchKind \}\)/.test(kp));
+cek('halaman yang sudah diambil disimpan minimal 5 menit di tab', /staleTimes: \{ dynamic: 300, static: 1800 \}/.test(readFileSync('next.config.js', 'utf8')));
 cek('menunggu peramban menganggur', /requestIdleCallback/.test(kp));
 cek('menghormati mode hemat data', /saveData/.test(kp));
 cek('dibatasi sekali per 30 menit per tab (hemat kuota)', /prefetch-menu-terakhir/.test(kp) && /30 \* 60 \* 1000/.test(kp));

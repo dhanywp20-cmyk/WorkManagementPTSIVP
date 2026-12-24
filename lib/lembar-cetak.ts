@@ -1,5 +1,6 @@
 import { esc } from './teks-aman';
 import { muatGambar as muatGambarDasar } from './gambar-bersama';
+import { atributNonce } from './keamanan/nonce-klien';
 
 const muatGambar = (src: string) => muatGambarDasar(src, 'Gambar tidak bisa dimuat');
 
@@ -180,7 +181,7 @@ ${l.catatan ? `<p class="catatan">${esc(l.catatan)}</p>` : ''}
 ${l.tandaTangan?.length ? `<div class="ttd">${l.tandaTangan.map(t => `<div><div class="l">${esc(t.label)}</div><div class="n">${esc(t.nama ?? '')}</div></div>`).join('')}</div>` : ''}
 <div class="footer"><div>${esc(l.kaki ?? 'IndoVisual Professional Tools — AV Solution Tools')}</div><div>Dicetak: ${esc(dicetak)}</div></div>
 </div>
-</div><script>${l.mendatar ? skripPas(273, 186) : skripPas(186, 273)}</script></body></html>`;
+</div><script${atributNonce()}>${l.mendatar ? skripPas(273, 186) : skripPas(186, 273)}</script></body></html>`;
   return html;
 }
 

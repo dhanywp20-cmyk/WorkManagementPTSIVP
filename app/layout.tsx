@@ -12,7 +12,16 @@ import './tema-bingkai-login.css';
 import './login-studio.css';
 import './tema-studio.css';
 import type { Metadata, Viewport } from 'next';
-import { PwaBootstrap, PembaruanAndroid, PantauVersiWeb, PenjagaGalatTulis, PenjagaDialog, PelaporGalat } from '@/components/shared';
+import { cookies, headers } from 'next/headers';
+import { PwaBootstrap } from '@/components/shared/PwaBootstrap';
+import { PembaruanAndroid } from '@/components/shared/PembaruanAndroid';
+import { PantauVersiWeb } from '@/components/shared/PantauVersiWeb';
+import { PenjagaGalatTulis } from '@/components/shared/PenjagaGalatTulis';
+import { PenjagaDialog } from '@/components/shared/PenjagaDialog';
+import { PelaporGalat } from '@/components/shared/PelaporGalat';
+import { TanamMerek } from '@/components/shared/TanamMerek';
+import { KEPALA_NONCE } from '@/lib/keamanan/csp';
+import { bacaPengaturanAwal } from '@/lib/merek/awal';
 import { PenyelarasTema, SKRIP_TEMA_AWAL } from '@/components/shared/Tema';
 import { hurufGeist } from '@/components/shared/huruf-studio';
 import { hurufJakarta } from './(portal)/_kerangka/login/huruf';
@@ -39,17 +48,20 @@ export const viewport: Viewport = {
   themeColor: STUDIO ? ZAMRUD : '#e11d48',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get(KEPALA_NONCE) ?? undefined;
+  const pengaturan = (await cookies()).has('ivp_session') ? null : await bacaPengaturanAwal();
   return (
-    <html lang="id" suppressHydrationWarning className={STUDIO ? `tema-studio ${hurufGeist.variable}` : hurufJakarta.variable}>
+    <html lang="id" suppressHydrationWarning data-merek={pengaturan ? 'server' : undefined} className={STUDIO ? `tema-studio ${hurufGeist.variable}` : hurufJakarta.variable}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA_AWAL }} />
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: SKRIP_TEMA_AWAL }} />
       </head>
       <body className="antialiased">
+        <TanamMerek baris={pengaturan} />
         <PenyelarasTema />
         <PwaBootstrap />
         <PenjagaGalatTulis />

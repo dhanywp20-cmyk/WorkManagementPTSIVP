@@ -193,6 +193,7 @@ ${selectedRequest.assign_name ? `
     w.document.open(); w.document.write(printContent); w.document.close();
     const gambar = Array.from(w.document.images);
     Promise.all(gambar.map(g => (g.complete ? Promise.resolve() : new Promise(r => { g.onload = g.onerror = () => r(null); }))))
+      .then(() => gambar.forEach(g => { if (g.naturalWidth === 0 && 'opsional' in g.dataset) g.remove(); }))
       .then(() => setTimeout(() => w.print(), 200));
   }
 }

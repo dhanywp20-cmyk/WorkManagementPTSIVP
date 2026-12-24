@@ -175,6 +175,7 @@ export function Tampak2D({ a }: { a: AlatDesain }) {
     const daftar = daftarPandang.map(x => ({ t: gambar2D(x, ruang, benda, tampil), kepala: kepalaTampak(x.judul, proyektorPandang(x, ruang, benda, tampil)) }));
     w.document.write(htmlCetakTampak2D(daftar, namaDesain || 'Desain ruang AV', o));
     w.document.close();
+    setTimeout(() => w.print(), 300);
   };
   const hapusGaris = (id: string) => setRuang(r => ({ ...r, penggaris: (r.penggaris ?? []).filter(g => g.id !== id) }));
   const keLayar = ([u, v]: T2): T2 => [u * view.s + view.ox, v * view.s + view.oy];

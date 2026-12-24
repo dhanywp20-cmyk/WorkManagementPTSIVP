@@ -1,4 +1,4 @@
-import { ChipVersi } from '@/components/shared';
+import { ChipVersi } from '@/components/shared/ChipVersi';
 import { LangkahDuaFaktor } from '../LangkahDuaFaktor';
 import { FormDaftar } from './FormDaftar';
 import { FormMasuk } from './FormMasuk';

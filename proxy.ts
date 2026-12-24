@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { buatNonce, KEPALA_NONCE, susunCsp } from './lib/keamanan/csp';
 import { jalurBoleh } from './lib/lisensi/inti';
 import { statusLisensi } from './lib/lisensi/server';
 
@@ -50,17 +51,35 @@ function tolakLisensi(request: NextRequest, pathname: string, pesan: string) {
   return NextResponse.redirect(ke);
 }
 
+function teruskan(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith('/api/') || pathname.endsWith('.html')) return NextResponse.next();
+  const nonce = buatNonce();
+  const csp = susunCsp(nonce, {
+    pengembangan: process.env.NODE_ENV === 'development',
+    database: [process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_SERVICES_URL],
+  });
+  const kepala = new Headers(request.headers);
+  kepala.set(KEPALA_NONCE, nonce);
+  kepala.set('Content-Security-Policy', csp);
+  const jawaban = NextResponse.next({ request: { headers: kepala } });
+  jawaban.headers.set('Content-Security-Policy', csp);
+  return jawaban;
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname.startsWith('/.well-known/')) return new NextResponse(null, { status: 404 });
   const lisensi = await statusLisensi(request.nextUrl.host);
   const bebas = pathname === '/dashboard' || pathname === '/' || BEBAS_LISENSI.includes(pathname) || pathname.startsWith('/_next/')
     || (!pathname.startsWith('/api/') && BERKAS_STATIS.test(pathname)) || pathname === '/api/health' || pathname.startsWith('/api/auth/');
   if (!bebas && !lisensi.sah) return tolakLisensi(request, pathname, 'Lisensi platform tidak aktif.');
   if (lisensi.sah && !jalurBoleh(pathname, lisensi)) return tolakLisensi(request, pathname, 'Menu ini tidak termasuk edisi lisensi Anda.');
 
-  if (PUBLIC_EXACT.includes(pathname)) return NextResponse.next();
-  if (PUBLIC_PREFIXES.some(p => pathname.startsWith(p))) return NextResponse.next();
-  if (!pathname.startsWith('/api/') && BERKAS_STATIS.test(pathname)) return NextResponse.next();
+  if (pathname === '/' && request.cookies.get('ivp_session')?.value) return NextResponse.redirect(new URL('/dashboard', request.url));
+  if (PUBLIC_EXACT.includes(pathname)) return teruskan(request);
+  if (PUBLIC_PREFIXES.some(p => pathname.startsWith(p))) return teruskan(request);
+  if (!pathname.startsWith('/api/') && BERKAS_STATIS.test(pathname)) return teruskan(request);
   if (pathname.startsWith(CRON_PREFIX)) return NextResponse.next();
   if (pathname === MONITOR_PATH) return NextResponse.next();
   if (pathname === INTEGRASI_DIWAYPI_PATH) return NextResponse.next();
@@ -75,7 +94,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(keLogin);
   }
 
-  return NextResponse.next();
+  return teruskan(request);
 }
 
 export const config = {

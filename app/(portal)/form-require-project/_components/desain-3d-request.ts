@@ -44,7 +44,7 @@ export function htmlSeksiDesain3D(tautan: TautanDesain3D[], namaRuang: (idx: num
     <div style="font-size:13px;font-weight:800">${esc(s?.nama ?? t.sumber?.nama ?? 'Design 3D')} <span style="font-size:10px;font-weight:700;color:#7c3aed">v${t.versi}</span></div>
     <div style="font-size:11px;color:#475569;margin-top:2px">${esc(namaRuang(t.room_idx))} · ${esc(ukuranRuang(rs) || '—')} · ${rs?.jumlah ?? 0} benda · ditautkan ${esc(t.dilampirkan_oleh_nama)}</div>
     ${baru}
-    ${asal ? `<img src="${esc(asal + urlGambarDesain(t.desain_id, t.versi, true))}" alt="" onerror="this.remove()" style="display:block;width:100%;max-width:640px;height:auto;margin-top:8px;border-radius:6px;border:1px solid #e2e8f0"/>` : ''}
+    ${asal ? `<img src="${esc(asal + urlGambarDesain(t.desain_id, t.versi, true))}" alt="" data-opsional style="display:block;width:100%;max-width:640px;height:auto;margin-top:8px;border-radius:6px;border:1px solid #e2e8f0"/>` : ''}
     ${perangkat ? `<table style="margin-top:6px;border-collapse:collapse;font-size:11px;width:100%">${perangkat}</table>` : ''}
   </div>
 </div>`;

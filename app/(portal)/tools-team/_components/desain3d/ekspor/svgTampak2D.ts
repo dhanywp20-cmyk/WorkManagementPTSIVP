@@ -136,7 +136,7 @@ export function htmlCetakTampak2D(daftar: { t: Tampak2D; kepala: { label: string
 section{page-break-after:always;break-after:page}section:last-child{page-break-after:auto;break-after:auto}
 .atas{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}table{border-collapse:collapse;font-size:11px}td{padding:1px 6px 1px 0;vertical-align:top}
 h1{margin:0;font-size:15px;text-align:right;letter-spacing:.02em}svg{margin-top:4mm}.leg{margin:2mm 0 0;font-size:10.5px;font-weight:600}
-</style></head><body>${halaman}<script>setTimeout(function(){window.print()},300)</script></body></html>`;
+</style></head><body>${halaman}</body></html>`;
 }
 
 interface SumberOpsi2D {

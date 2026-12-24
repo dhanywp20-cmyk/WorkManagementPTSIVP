@@ -6,7 +6,7 @@ import { animasiMasuk, isiTeks, varLogin } from '../lib/merek/login';
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
 
-const portal = (readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8'));
+const portal = (readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8') + readFileSync('app/(portal)/_kerangka/GerbangPortal.tsx', 'utf8'));
 const sidebar = readFileSync('app/(portal)/_kerangka/SidebarPortal.tsx', 'utf8');
 const berkasMasuk = ['LayarMasuk.tsx', 'SapaanMasuk.tsx', 'useLayarMasuk.ts', 'LangkahDuaFaktor.tsx', ...readdirSync('app/(portal)/_kerangka/login').map(f => `login/${f}`)];
 const masuk = berkasMasuk.map(f => readFileSync(`app/(portal)/_kerangka/${f}`, 'utf8')).join('\n');
@@ -29,7 +29,7 @@ cek('setLoading(false) SEBELUM kueri profil', iTampil > 0 && iProfil > iTampil);
 cek('profil & pimpinan dimuat bersamaan (Promise.all)', /Promise\.all\(\[\s*supabase\.from\('users'\)\.select\('id,username/.test(load));
 cek('objek user hanya diganti bila isinya berubah', /beda \? \{ \.\.\.lama, \.\.\.segar \} : lama/.test(load));
 cek('efek dibatalkan saat unmount', /useEffect\(\(\) => \{\s+let batal = false;\s+const load = async/.test(portal) && /load\(\);\s+return \(\) => \{ batal = true; \};/.test(portal));
-cek('sesi tab dipakai lebih dulu, cookie hanya bila kosong', /let parsed = getSession<User>\(\);\s*if \(!parsed\) parsed = await verifySessionFromCookie/.test(load));
+cek('sesi tab dipakai lebih dulu, cookie hanya bila kosong', /let parsed = getSession<User>\(\);\s*if \(!adaSesi\) \{[^\n]*return; \}\s*if \(!parsed\) parsed = await verifySessionFromCookie/.test(load));
 cek('layar memuat tanpa kartu & tertunda 200 ms', /animation: 'fadeIn 400ms ease 200ms both'/.test(portal) && !/Memuat portal\.\.\./.test(portal));
 
 console.log('\n3. Animasi sukses login');

@@ -12,6 +12,8 @@ export const DIVISI_BAWAAN: string[] = [
   'IOCBali', 'SGP', 'SGP 1', 'SGP 2', 'OSS',
 ];
 
+export interface BarisPengaturan { key: string; value: unknown }
+
 const SIMPAN_MEREK = 'ivp_merek';
 const SIMPAN_DIVISI = 'ivp_divisi';
 const SIMPAN_NAMA_MENU = 'ivp_nama_menu';
@@ -35,7 +37,8 @@ if (typeof document !== 'undefined') {
 }
 let divisiSekarang: string[] = bacaSimpanan<string[]>(SIMPAN_DIVISI) ?? DIVISI_BAWAAN;
 let namaMenuSekarang: NamaMenu = rapikanNamaMenu(bacaSimpanan(SIMPAN_NAMA_MENU));
-if (typeof window !== 'undefined' && bacaSimpanan(SIMPAN_MEREK) === null) {
+let sudahDitanam = false;
+if (typeof window !== 'undefined' && document.documentElement.dataset.merek !== 'server' && bacaSimpanan(SIMPAN_MEREK) === null) {
   queueMicrotask(() => { void muatMerek(); });
 }
 
@@ -60,6 +63,23 @@ function uraikan(nilai: unknown): unknown {
 
 let pemuatan: Promise<void> | null = null;
 
+export function tanamPengaturanAwal(baris: BarisPengaturan[] | null): void {
+  if (!baris) { if (typeof window === 'undefined') sudahDitanam = false; return; }
+  const isi = (kunci: string) => uraikan(baris.find(b => b.key === kunci)?.value);
+  merekSekarang = { ...MEREK_BAWAAN, ...bersihkanMerek((isi(KUNCI_MEREK) ?? {}) as Partial<Merek>) };
+  const divisi = rapikanDivisi(isi(KUNCI_DIVISI));
+  divisiSekarang = divisi.length > 0 ? divisi : DIVISI_BAWAAN;
+  namaMenuSekarang = rapikanNamaMenu(isi(KUNCI_NAMA_MENU));
+  sudahDitanam = true;
+}
+
+export function simpanPengaturanAwal(): void {
+  tulisSimpanan(SIMPAN_MEREK, merekSekarang);
+  tulisSimpanan(SIMPAN_DIVISI, divisiSekarang);
+  tulisSimpanan(SIMPAN_NAMA_MENU, namaMenuSekarang);
+  tulisWarnaKeCSS();
+}
+
 export function muatMerek(): Promise<void> {
   if (pemuatan) return pemuatan;
   pemuatan = (async () => {
@@ -74,7 +94,8 @@ export function muatMerek(): Promise<void> {
         const isi = uraikan(baris.value);
         if (isi === null) continue;
         if (baris.key === KUNCI_MEREK) {
-          merekSekarang = { ...MEREK_BAWAAN, ...bersihkanMerek(isi as Partial<Merek>) };
+          const merekBaru = { ...MEREK_BAWAAN, ...bersihkanMerek(isi as Partial<Merek>) };
+          if (JSON.stringify(merekBaru) !== JSON.stringify(merekSekarang)) merekSekarang = merekBaru;
           tulisSimpanan(SIMPAN_MEREK, merekSekarang);
           tulisWarnaKeCSS();
           beriTahuPendengar();
@@ -297,7 +318,7 @@ export function useDivisiSales(): string[] { return usePengaturan(divisiSales); 
 export function useNamaMenu(): NamaMenu { return usePengaturan(namaMenu); }
 
 export function useMerekSiap(batasMs = 1500): boolean {
-  const [siap, setSiap] = useState(() => bacaSimpanan(SIMPAN_MEREK) !== null);
+  const [siap, setSiap] = useState(() => sudahDitanam || bacaSimpanan(SIMPAN_MEREK) !== null);
   useEffect(() => {
     if (siap) return;
     let batal = false;

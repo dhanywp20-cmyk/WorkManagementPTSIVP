@@ -35,7 +35,7 @@ cek('PelaporGalat dipasang di layout', /<PelaporGalat \/>/.test(readFileSync('ap
 const sql = readFileSync('supabase/migrations/048_galat_klien.sql', 'utf8');
 cek('tabel tanpa akses peramban', /REVOKE ALL ON public\.galat_klien FROM PUBLIC, anon, authenticated/.test(sql));
 cek('galat sama = jumlah+1, bukan baris baru', /ON CONFLICT \(sidik\) DO UPDATE SET jumlah = public\.galat_klien\.jumlah \+ 1/.test(sql));
-cek('halaman / dialihkan server', /redirect\('\/dashboard'\)/.test(readFileSync('app/page.tsx', 'utf8')));
+cek('halaman / dilayani server: sesi ada -> dashboard, tanpa sesi -> login', /pathname === '\/' && request\.cookies\.get\('ivp_session'\)\?\.value\) return NextResponse\.redirect\(new URL\('\/dashboard'/.test(proxy));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

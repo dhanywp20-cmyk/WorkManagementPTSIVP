@@ -1,7 +1,5 @@
 'use client';
 import React from 'react';
-import { setDbToken } from '@/lib/supabase';
-import { setSession } from '@/lib/auth/sesi';
 import { hasFullAccess } from '@/lib/constants';
 import { UserProfileModal, NotificationBar, AdminPanelModal } from '../dashboard/_components/Modals';
 import GlobalSearch from '../dashboard/_components/GlobalSearch';
@@ -10,62 +8,30 @@ import OnboardingTour from '../dashboard/_components/OnboardingTour';
 import { NavBawahMobile, IKON_AKUN } from '../dashboard/_components/NavBawahMobile';
 import { LABEL_PENDEK, PINTASAN_REQUEST, bukaAkunMobile, type MenuNav } from '../dashboard/_components/nav-bawah';
 import { AsistenPlatform } from '../dashboard/_components/AsistenPlatform';
-import { LayarMasuk } from './LayarMasuk';
 import { SapaanMasuk } from './SapaanMasuk';
 import { SidebarPortal } from './SidebarPortal';
 import { MENU_ICONS, IKON_BERANDA } from './daftar-menu';
-import { latarDasbor, useMerekSiap, useNamaMenu } from '@/lib/merek/inti';
+import { latarDasbor, useNamaMenu } from '@/lib/merek/inti';
 import { LogoMerek, FooterPlatform } from '@/components/shared';
 import { Ikon } from '@/components/shared/Ikon';
 import { PemuatPindahMenu } from '@/components/shared/LoadingScreen';
 import { AnalyticsIframe } from './AnalyticsIframe';
 import { GridMenuPortal } from './KartuMenuPortal';
-import { BannerLisensi, PengalihSetup } from '@/components/shared/Lisensi';
-import { useKerangkaPortal } from './useKerangkaPortal';
-
-import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
+import { BannerLisensi } from '@/components/shared/Lisensi';
+import type { KonteksKerangka } from './useKerangkaPortal';
 import { STUDIO } from '@/lib/merek/tema-edisi';
 import { JejakStudio, MerekSidebarStudio } from './KerangkaStudio';
 
-export function KerangkaPortal({ children }: { children: React.ReactNode }) {
+export function KerangkaPortal({ p, children }: { p: KonteksKerangka; children?: React.ReactNode }) {
   const {
-    loading, merek, isLoggedIn, setCurrentUser, autoNavigatedRef, masukKeDashboard, currentUser, setShowSidebar,
+    merek, currentUser, setShowSidebar,
     pindahKe, handleNotifNavigate, showSidebar, setShowUserProfile, handleLogout, layarPenuh, berandaTersorot, visibleMenuItems,
     aktifUrl, isFullAccess, pendingRequests, handleMenuClick, isAdmin, pendingUsers, setAdminPanelTab, setShowAdminPanel,
     showAdminPanel, adminPanelTab, showUserProfile, dasborMuncul, tourVisible, modulAktif, asistenAtasan, setShowTour,
     canAccessKPI, learningMenuItems, projectMenuItems, internalMenuItems, showTour, setTourHighlightKey, setTourVisible, sidebarCollapsed,
     setSidebarCollapsed, tourHighlightKey, sedangPindah, namaTujuan, showDashboardPanel, openMenuByKey, setIsiEl, lisensi,
-  } = useKerangkaPortal();
-  const merekSiap = useMerekSiap();
+  } = p;
   const namaKustom = useNamaMenu();
-
-  if (loading || (!isLoggedIn && !merekSiap) || (WAJIB_LISENSI && isLoggedIn && !lisensi)) {
-    return (
-      <div className="flex items-center justify-center" style={{ background: 'var(--latar-halaman)', minHeight: '100dvh' }} aria-busy="true">
-        <div className="flex flex-col items-center gap-5" style={{ animation: 'fadeIn 400ms ease 200ms both' }}>
-          <LogoMerek ukuran="lg" />
-          <div role="status" aria-label="Memuat" className="pemuat-bilah w-28" style={{ '--merek-utama': merek.warnaUtama } as React.CSSProperties} />
-        </div>
-      </div>
-    );
-  }
-
-  if (!isLoggedIn) {
-    return (
-      <>
-      <PengalihSetup />
-      <LayarMasuk
-        onMasuk={(data, token) => {
-          setCurrentUser(data);
-          setSession(data);
-          setDbToken(token);
-          autoNavigatedRef.current = true;
-        }}
-        onSelesai={masukKeDashboard}
-      />
-      </>
-    );
-  }
 
   const menuSorot = visibleMenuItems.find(m => m.items.some(it => aktifUrl(it.url.split('?')[0])));
   const judulModul = berandaTersorot ? 'Dashboard'

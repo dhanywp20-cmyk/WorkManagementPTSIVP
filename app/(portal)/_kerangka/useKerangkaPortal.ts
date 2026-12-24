@@ -6,6 +6,7 @@ import { supabase, SESI_HABIS } from '@/lib/supabase';
 import { setSession, clearSession, getSession, verifySessionFromCookie, cekSesiServer } from '@/lib/auth/sesi';
 import { hasFullAccess } from '@/lib/constants';
 import { isPimpinan } from '@/lib/pimpinan';
+import type { PrefetchKind } from 'next/dist/client/components/router-reducer/router-reducer-types';
 import type { User, MenuItem } from '../dashboard/_components/shared';
 import { tujuanLanjutAman } from '@/lib/tujuan-lanjut';
 import { DAFTAR_MENU, LEARNING_KEYS, PROJECT_KEYS, INTERNAL_DAILY_KEYS } from './daftar-menu';
@@ -16,11 +17,13 @@ import { catatPemakaian } from '@/lib/pemakaian';
 import { pasangMiring3D } from '@/lib/miring3d';
 import { useLisensi } from '@/components/shared/Lisensi';
 import { modulBoleh } from '@/lib/lisensi/klien';
-import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 
-export function useKerangkaPortal() {
+export type KonteksKerangka = ReturnType<typeof useKerangkaPortal>;
+
+export function useKerangkaPortal(adaSesi: boolean) {
   const router = useRouter();
-  const pathname = usePathname() ?? '/dashboard';
+  const jalurAlamat = usePathname() ?? '/dashboard';
+  const pathname = jalurAlamat === '/' ? '/dashboard' : jalurAlamat;
   const [tujuanMenu, setTujuanMenu] = useState<string | null>(null);
   const [jalurPindah, setJalurPindah] = useState<string | null>(null);
   const [sedangPindah, mulaiPindah] = useTransition();
@@ -58,9 +61,10 @@ export function useKerangkaPortal() {
     setShowSidebar(true);
     const lanjut = tujuanLanjutAman(new URLSearchParams(window.location.search).get('lanjut'));
     if (lanjut) router.replace(lanjut);
+    else if (window.location.pathname === '/') router.replace('/dashboard');
     window.setTimeout(() => setDasborMuncul(false), 1200);
   }, [router]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(adaSesi);
   const [showTour, setShowTour] = useState(false);
   const [tourVisible, setTourVisible] = useState(false);
   const [tourHighlightKey, setTourHighlightKey] = useState<string | null>(null);
@@ -222,7 +226,7 @@ export function useKerangkaPortal() {
       : setTimeout(fn, 300));
     const lanjut = () => {
       if (batal || i >= urls.length) return;
-      try { router.prefetch(urls[i]); } catch {  }
+      try { router.prefetch(urls[i], { kind: 'full' as PrefetchKind }); } catch {  }
       i++;
       tunda(lanjut);
     };
@@ -259,6 +263,7 @@ export function useKerangkaPortal() {
     let batal = false;
     const load = async () => {
       let parsed = getSession<User>();
+      if (!adaSesi) { if (parsed) clearSession(); return; }
       if (!parsed) parsed = await verifySessionFromCookie<User>();
       if (batal) return;
       if (!parsed) { setLoading(false); return; }
@@ -292,6 +297,7 @@ export function useKerangkaPortal() {
     };
     load();
     return () => { batal = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const isAdmin = ['admin', 'superadmin'].includes(currentUser?.role?.toLowerCase() ?? '');
@@ -320,7 +326,7 @@ export function useKerangkaPortal() {
         supabase.from('users')
           .select('id', { count: 'exact', head: true })
           .eq('team_type', 'Pending Approval'),
-        hitungRequestSalesTertunda(),
+        import('@/lib/jadwal/hitung-request').then(m => m.hitungRequestSalesTertunda()),
       ]).then(([userRes, jumlahRequest]) => {
         setPendingUsers((userRes).count ?? 0);
         setPendingRequests(jumlahRequest ?? 0);

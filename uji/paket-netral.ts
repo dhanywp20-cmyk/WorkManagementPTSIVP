@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { berkasMasuk, rapikanPaket } from '../scripts/master/inti.mjs';
+import { GEDUNG_KECIL, LOGO_RINGAN } from '../lib/merek/gambar';
 import { BUANG_BERKAS, FOLDER_CONTOH, GANTI_DATA, GANTI_GAMBAR, KODE_PEMILIK, TAMBAH_BERKAS, cariMerekPemilik, netralkan, netralkanTeks } from '../scripts/master/netral.mjs';
 import { MEREK_BAWAAN } from '../lib/merek/bawaan';
 import { blokBaru, bersihkanDok, dokBaru } from '../lib/sld/dok';
@@ -25,6 +26,7 @@ cek('pemindai mengenali DWP, token dwp_ & IndoVisual tanpa salah tangkap', cariM
   && cariMerekPemilik('PT Indovisual Group').length === 1 && cariMerekPemilik('<Cell N="ShdwPattern"/>').length === 0);
 cek('gambar contoh lengkap', [...Object.values(GANTI_GAMBAR), ...Object.values(TAMBAH_BERKAS)].every(f => existsSync(`${FOLDER_CONTOH}${f}`)));
 cek('setiap gambar pemilik yang diganti memang ada', Object.keys(GANTI_GAMBAR).every(existsSync));
+cek('versi ringan logo & gedung juga diganti di paket jual', [...Object.values(LOGO_RINGAN), ...Object.values(GEDUNG_KECIL)].every(u => `public${u}` in GANTI_GAMBAR));
 cek('gambar latar & logo lama pemilik serta alat pembuat paket tidak ikut', /!BUANG_BERKAS\.includes\(f\)/.test(readFileSync('scripts/master/buat-master.mjs', 'utf8'))
   && BUANG_BERKAS.includes('public/IVP_Background.png') && !berkasMasuk('scripts/master/netral.mjs') && !berkasMasuk(`${FOLDER_CONTOH}gedung.webp`));
 

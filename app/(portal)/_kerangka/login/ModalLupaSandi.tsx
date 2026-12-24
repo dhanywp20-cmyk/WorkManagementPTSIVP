@@ -1,7 +1,7 @@
 import type React from 'react';
 import type { CSSProperties } from 'react';
 import { X } from 'lucide-react';
-import { ModalPortal } from '@/components/shared';
+import { ModalPortal } from '@/components/shared/ModalPortal';
 import { PILIHAN_RESET, sebutKanalOtp, type PilihanReset } from '@/lib/notifikasi/otp-reset';
 import { kelasLogin, varLogin } from '@/lib/merek/login';
 import { hurufJakarta } from './huruf';

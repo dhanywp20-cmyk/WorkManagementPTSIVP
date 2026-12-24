@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useMerek } from '@/lib/merek/inti';
+import { logoRingan } from '@/lib/merek/gambar';
 
 export function LogoMerek({
   ukuran = 'md',
@@ -34,7 +35,7 @@ export function LogoMerek({
     >
       {adaLogo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={merek.logoUrl} alt={merek.namaPerusahaan} width={sisi} height={sisi}
+        <img src={logoRingan(merek.logoUrl)} alt={merek.namaPerusahaan} width={sisi} height={sisi}
           decoding="async" onError={() => setGagal(true)}
           className="w-full h-full object-contain p-[11%]" />
       ) : (

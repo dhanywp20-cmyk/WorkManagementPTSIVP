@@ -4,6 +4,7 @@ export const BUANG_BERKAS = ['public/IVP_Background.png', 'public/IVP_Background
 
 export const GANTI_GAMBAR = {
   'public/logo-mark.png': 'logo-mark.png',
+  'public/logo-mark-192.webp': 'logo-mark-192.webp',
   'public/favicon.ico': 'favicon.ico',
   'public/icons/apple-touch-icon.png': 'apple-touch-icon.png',
   'public/icons/badge-96.png': 'badge-96.png',
@@ -12,6 +13,7 @@ export const GANTI_GAMBAR = {
   'public/icons/icon-maskable-512.png': 'icon-maskable-512.png',
   'public/login/gedung.webp': 'gedung.webp',
   'public/login/gedung-biru.webp': 'gedung-biru.webp',
+  'public/login/gedung-720.webp': 'gedung-720.webp',
   'public/sld/watermark.png': 'watermark.png',
 };
 
