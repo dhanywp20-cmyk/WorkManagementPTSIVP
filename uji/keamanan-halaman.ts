@@ -47,6 +47,13 @@ async function main() {
   cek('menu tanpa sesi tetap ke login', tanpa.status === 307 && /\/dashboard\?lanjut=%2Fticketing/.test(tanpa.headers.get('location') ?? ''));
   cek('API tanpa sesi tetap 401', (await minta('/api/tools-team/led')).status === 401);
 
+  type Aturan = { source: string; headers: { key: string; value: string }[] };
+  const aturan = await ((await import('../next.config.js')).default as { headers: () => Promise<Aturan[]> }).headers();
+  const berCsp = aturan.filter(x => x.headers.some(h => h.key === 'Content-Security-Policy')).map(x => x.source);
+  const semua = aturan.find(x => x.source === '/(.*)')?.headers.map(h => h.key) ?? [];
+  cek('halaman hanya menerima CSP ketat dari proxy, tidak tertimpa CSP dasar next.config', berCsp.length === 3 && !berCsp.includes('/(.*)'));
+  cek('kepala keamanan lain tetap di semua alamat', ['X-Frame-Options', 'X-Content-Type-Options', 'Referrer-Policy', 'Strict-Transport-Security', 'Cross-Origin-Opener-Policy'].every(k => semua.includes(k)));
+
   console.log('\n3. Dokumen cetak tidak bergantung pada skrip sisipan');
   const lembar = htmlLembar({ judul: 'U', subjudul: 'S', kepala: [], seksi: [] });
   cek('di luar peramban tidak ada kode acak palsu', atributNonce() === '' && lembar.includes('<script>'));

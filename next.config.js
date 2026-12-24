@@ -2,6 +2,9 @@ const { version } = require('./package.json');
 
 const KOMIT = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7);
 
+const CSP_DASAR = [{ key: 'Content-Security-Policy', value: "object-src 'none'; base-uri 'self'; frame-ancestors 'self'" }];
+const BERKAS_STATIS = 'html|png|jpe?g|gif|svg|webp|avif|ico|bmp|wav|mp3|ogg|m4a|mp4|webm|woff2?|ttf|otf|eot|txt|map|js|wasm';
+
 const nextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
@@ -23,9 +26,11 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
-          { key: 'Content-Security-Policy', value: "object-src 'none'; base-uri 'self'; frame-ancestors 'self'" },
         ],
       },
+      { source: '/api/:path*', headers: CSP_DASAR },
+      { source: '/_next/:path*', headers: CSP_DASAR },
+      { source: `/:berkas(.*\\.(?:${BERKAS_STATIS}))`, headers: CSP_DASAR },
     ];
   },
 };
