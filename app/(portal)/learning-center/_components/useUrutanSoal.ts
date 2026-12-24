@@ -46,7 +46,7 @@ export function useUrutanSoal(k: UrutanSoalKonteks) {
       setDialog({
         type: 'error', title: 'Urutan gagal disimpan',
         message: /urutan/i.test(gagal.message)
-          ? 'Kolom urutan belum ada di database. Jalankan sql/learning-center-urutan-soal.sql lebih dulu.'
+          ? 'Kolom urutan belum ada di database. Jalankan sql/learning-center-urutan-soal.sql terlebih dahulu.'
           : 'Error: ' + gagal.message,
       });
       return;

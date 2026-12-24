@@ -64,7 +64,7 @@ export function useEksporInsentif(k: EksporInsentifKonteks) {
         userName: currentUser.full_name || currentUser.username || 'Saya',
         keterangan: labelTahun,
       });
-      notify('success', 'Export Insentif Saya berhasil!');
+      notify('success', 'Export Insentif Saya berhasil.');
     } catch (err: unknown) { notify('error', 'Export gagal: ' + (err as Error).message); }
     setExportingSaya(false);
   };

@@ -38,8 +38,8 @@ export function PilihModel({ nilai, profil, onGanti, warna }: {
           aria-label="Nama model AI"
           className={`w-full text-xs px-2.5 py-2 rounded-lg border border-amber-300 focus:outline-hidden ${fokus}`} />
         <p className="text-[10px] text-amber-700 mt-1 leading-relaxed">
-          Daftar model tidak bisa dibaca{galat ? ` (${galat})` : ''} — ketik nama modelnya.
-          Periksa tokennya lebih dulu; nama yang salah baru ketahuan saat AI dipakai.
+          Daftar model tidak bisa dibaca{galat ? ` (${galat})` : ''} - ketik nama modelnya.
+          Periksa tokennya terlebih dahulu; nama yang salah baru ketahuan saat AI dipakai.
         </p>
       </>
     );
@@ -51,12 +51,12 @@ export function PilihModel({ nilai, profil, onGanti, warna }: {
         aria-label="Model AI"
         className={`w-full text-xs px-2.5 py-2 rounded-lg border border-slate-200 bg-white focus:outline-hidden ${fokus}`}>
         {nilai && !daftar.some(m => m.id === nilai) && (
-          <option value={nilai}>{nilai} — tidak ada di daftar</option>
+          <option value={nilai}>{nilai} - tidak ada di daftar</option>
         )}
         {daftar.map(m => <option key={m.id} value={m.id}>{m.id}</option>)}
       </select>
       <p className="text-[10px] text-slate-500 mt-1">
-        {daftar.length} model tersedia untuk token ini — dibaca langsung dari Google, jadi tidak pernah basi.
+        {daftar.length} model tersedia untuk token ini. Dibaca langsung dari Google, jadi tidak pernah basi.
       </p>
     </>
   );

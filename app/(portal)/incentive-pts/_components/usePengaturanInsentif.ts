@@ -37,11 +37,11 @@ export function usePengaturanInsentif(k: PengaturanInsentifKonteks) {
     void logAudit({
       user_id: (currentUser?.id as string) ?? '', user_name: (currentUser?.full_name as string) ?? '',
       module: 'incentive', action: 'update',
-      target_id: trancheId, target_name: `${projectName} — Tahap ${trancheNumber}`,
+      target_id: trancheId, target_name: `${projectName} - Tahap ${trancheNumber}`,
       old_value: 'processed', new_value: 'paid',
       notes: 'Ditandai Paid manual dari tabel Tranche Schedule.',
     });
-    notify('success', 'Tranche ditandai Paid!'); loadAll();
+    notify('success', 'Tranche ditandai Paid.'); loadAll();
     if (detailProject) openProjectDetail(detailProject);
 
     try {
@@ -52,7 +52,7 @@ export function usePengaturanInsentif(k: PengaturanInsentifKonteks) {
         void createNotification({
           user_id: s.user_id, type: 'system',
           title: `💰 Insentif Tahap ${trancheNumber} cair`,
-          body: `${projectName} — bagian kamu ${formatRupiah(Math.round(s.amount))}`,
+          body: `${projectName} - bagian Anda ${formatRupiah(Math.round(s.amount))}`,
           action_url: '/incentive-pts',
           created_by: currentUser?.full_name ?? 'System',
         });
@@ -75,7 +75,7 @@ export function usePengaturanInsentif(k: PengaturanInsentifKonteks) {
     const { error } = await setBrandScopeIncentive(userId, scope);
     if (error) { notify('error', 'Gagal: ' + error.message); return; }
     setAllUsers(prev => prev.map(u => u.id === userId ? { ...u, incentive_brand_scope: scope } : u));
-    notify('success', scope ? `Lingkup diset ke ${scope}.` : 'Lingkup dilepas — petugas ini melihat semua brand.');
+    notify('success', scope ? `Lingkup diset ke ${scope}.` : 'Lingkup dilepas. Petugas ini melihat semua brand.');
   };
 
   const handleSetAkses = async (userId: string, nilai: TingkatAkses) => {

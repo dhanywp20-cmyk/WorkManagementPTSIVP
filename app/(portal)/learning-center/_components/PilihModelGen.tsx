@@ -22,7 +22,7 @@ export function PilihModelGen({ daftarModelGen, modeBanding, modelBandingA, mode
           <div className="flex">
             {([
               { v: false, judul: '1 Model', ket: 'langsung disimpan' },
-              { v: true,  judul: 'Bandingkan 2 Model', ket: 'pilih hasilnya dulu' },
+              { v: true,  judul: 'Bandingkan 2 Model', ket: 'pilih hasilnya terlebih dahulu' },
             ] as const).map(o => (
               <button key={String(o.v)} type="button"
                 onClick={() => { setModeBanding(o.v); setHasilBanding(null); }}
@@ -52,7 +52,7 @@ export function PilihModelGen({ daftarModelGen, modeBanding, modelBandingA, mode
                 ))}
               </div>
               <p className="text-[11px] text-violet-700 mt-2 leading-relaxed">
-                Materi, jumlah soal, tingkat kesulitan, dan arahan yang sama dikirim ke keduanya —
+                Materi, jumlah soal, tingkat kesulitan, dan arahan yang sama dikirim ke keduanya,
                 jadi yang berbeda benar-benar hanya modelnya. <b>Tidak ada yang disimpan</b> sampai
                 Anda memilih salah satu hasilnya.
               </p>

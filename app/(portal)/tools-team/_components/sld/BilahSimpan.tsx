@@ -174,7 +174,7 @@ export function BilahSimpan({ a, s, onBaru, onContoh }: { a: KeadaanSLD; s: Kead
       </Modal>
 
       <Modal buka={dialog === 'tautkan'} onTutup={() => setDialog(null)} judul="Tautkan SLD ke Request Design" ikon={<Link2 size={18} />}
-        keterangan={s.aktif ? `${s.aktif.nama} · v${s.aktif.versi}. Tautan memakai versi yang tersimpan; perubahan yang belum disimpan akan disimpan dulu.` : ''}
+        keterangan={s.aktif ? `${s.aktif.nama} · v${s.aktif.versi}. Tautan memakai versi yang tersimpan; perubahan yang belum disimpan akan disimpan terlebih dahulu.` : ''}
         footer={(
           <div className="flex justify-end gap-2 w-full">
             <button type="button" className={kelasTombol} onClick={() => setDialog(null)}>Batal</button>

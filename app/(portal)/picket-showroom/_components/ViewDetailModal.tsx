@@ -112,7 +112,7 @@ export function ViewDetailModal({row,kegiatanList,onClose,onEdit}:{row:PiketRow;
 
                       {kg.produk_lain&&kg.produk_lain.length>0&&(
                         <div className="col-span-2">
-                          <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2"><IkonTeks nama="⚡" />Produk Lain (di luar list) — beban daya</p>
+                          <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2"><IkonTeks nama="⚡" />Produk Lain (di luar list) - beban daya</p>
                           <div className="space-y-1">
                             {kg.produk_lain.map((pl,j)=>(
                               <div key={j} className="flex items-center justify-between rounded-lg px-3 py-1.5" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}>

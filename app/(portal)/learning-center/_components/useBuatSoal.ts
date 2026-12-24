@@ -35,7 +35,7 @@ export interface BuatSoalKonteks {
 export function useBuatSoal(k: BuatSoalKonteks) {
   const { batchName, genCount, genDiff, genExtraPrompt, genType, kolomUrutanAda, load, materials, modelBandingA, modelBandingB, pdfFile, pdfRef, questions, selectedMat, setBatchName, setDialog, setGenExtraPrompt, setGenStatus, setGenerating, setHasilBanding, setPdfFile, setShowGenerate, user } = k;
   const hasilkanSoal = async (modelPaksa?: string): Promise<Record<string, unknown>[]> => {
-    if (!selectedMat) throw new Error('Pilih materi terlebih dahulu!');
+    if (!selectedMat) throw new Error('Pilih materi terlebih dahulu.');
     const mat = materials.find(m => m.id === selectedMat);
     if (!pdfFile && !mat?.content_text) throw new Error('Upload PDF materi atau pastikan materi sudah punya konten teks.');
       const diffInstruction = genDiff === 'mixed'
@@ -146,7 +146,7 @@ export function useBuatSoal(k: BuatSoalKonteks) {
   const handleBanding = async () => {
     const a = modelBandingA.trim();
     const b = modelBandingB.trim();
-    if (!a || !b) { setDialog({ type: 'error', message: 'Pilih dua model dulu.' }); return; }
+    if (!a || !b) { setDialog({ type: 'error', message: 'Pilih dua model terlebih dahulu.' }); return; }
     if (a === b) { setDialog({ type: 'error', message: 'Pilih dua model yang BERBEDA - membandingkan model dengan dirinya sendiri tidak memberi tahu apa pun.' }); return; }
 
     setGenerating(true);

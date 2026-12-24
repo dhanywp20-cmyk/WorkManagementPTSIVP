@@ -47,7 +47,7 @@ export function FormSesi({ cariAnggota, cariDivisi, form, handleCreate, material
               <label htmlFor="f-learning-center-components-sessionspage-1" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Nama Sesi *</label>
               <input id="f-learning-center-components-sessionspage-1" value={form.session_name} onChange={e => setForm(p => ({ ...p, session_name: e.target.value }))}
                 className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400"
-                placeholder="contoh: Quiz Microvision — Batch 1 — Mei 2025" />
+                placeholder="contoh: Quiz Microvision - Batch 1 - Mei 2026" />
             </div>
             <div>
               <label htmlFor="f-learning-center-components-sessionspage-2" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Materi *</label>

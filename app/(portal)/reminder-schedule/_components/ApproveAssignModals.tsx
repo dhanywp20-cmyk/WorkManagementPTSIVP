@@ -151,7 +151,7 @@ export function SupervisorAssignModal({
           ...teamUsers.filter(u => u.team_type === currentUser?.team_type && u.username !== currentUser?.username && u.jabatan !== 'Manager')
             .map(u => ({ v: u.username, l: u.full_name, grup: 'Anggota Tim' })),
         ]} />
-        <KotakInfo nada="baik">WA notifikasi otomatis dikirim ke yang ditugaskan (kecuali kamu sendiri) dan ke Sales yang request.</KotakInfo>
+        <KotakInfo nada="baik">WA notifikasi otomatis dikirim ke yang ditugaskan (kecuali Anda sendiri) dan ke Sales yang request.</KotakInfo>
       </div>
     </ModalSetujui>
   );

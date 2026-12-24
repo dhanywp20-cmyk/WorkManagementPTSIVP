@@ -29,7 +29,7 @@ export function useBukaJadwalDariTautan(k: BukaJadwalDariTautanKonteks) {
       if (!jumlahReviewSiap) return;
       pintasanTerpakai.current = true;
       if (pendingReviewCount === 0) { mulaiRequestJadwal(); return; }
-      setToast({ type: 'error', msg: `Selesaikan dulu ${pendingReviewCount} form review Demo/BAST yang belum dinilai.` });
+      setToast({ type: 'error', msg: `Selesaikan terlebih dahulu ${pendingReviewCount} form review Demo/BAST yang belum dinilai.` });
       setTimeout(() => setToast(null), 5000);
       return;
     }

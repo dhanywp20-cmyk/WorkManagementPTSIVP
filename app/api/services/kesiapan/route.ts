@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
     env,
     pesan: gagal.length === 0
       ? 'DB Services terjangkau dan semua tabel yang dipakai aplikasi tersedia.'
-      : `DB Services belum siap: ${gagal.map(t => t.tabel).join(', ')} tidak terjangkau. Kalau project di-pause, aktifkan dulu di Supabase.`,
+      : `DB Services belum siap: ${gagal.map(t => t.tabel).join(', ')} tidak terjangkau. Bila project di-pause, aktifkan terlebih dahulu di Supabase.`,
     tabel,
     catatan: env.SUPABASE_SERVICES_SERVICE_ROLE_KEY
       ? undefined

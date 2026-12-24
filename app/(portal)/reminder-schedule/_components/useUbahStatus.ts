@@ -49,8 +49,8 @@ export function useUbahStatus(k: UbahStatusKonteks) {
       lapor: {
         tersimpan: () => notify('success', sebatch.length > 1
           ? `Status diperbarui untuk ${sebatch.length} tanggal sekaligus.`
-          : 'Status diperbarui!'),
-        formReview: nama => notify('success', `Form review otomatis dibuat untuk ${nama}!`),
+          : 'Status diperbarui.'),
+        formReview: nama => notify('success', `Form review otomatis dibuat untuk ${nama}.`),
       },
     });
     if (!hasil.ok) { notify('error', hasil.galat); return; }

@@ -21,14 +21,14 @@ export interface TourStep {
 export const ALL_STEPS: TourStep[] = [
   {
     id: 'welcome', menuKey: null, icon: '👋',
-    title: 'Selamat datang di Work Management!',
-    desc: 'Platform terpadu IndoVisual untuk tim PTS — kelola jadwal, tiket, proyek, dan laporan harian. Panduan ini akan memandu kamu langkah demi langkah.',
+    title: 'Work Management Platform',
+    desc: 'Panduan singkat fungsi setiap menu: jadwal, ticket, proyek, dan laporan harian tim PTS IndoVisual.',
     color: '#be123c', accentBg: 'linear-gradient(135deg,#fff1f2,#fecdd3)',
   },
   {
     id: 'learning-center', menuKey: 'learning-center', icon: '🎓',
     title: 'Learning Center',
-    desc: 'Platform training & quiz online tim PTS. Selesaikan kuis yang di-assign oleh admin dan lihat perkembanganmu.',
+    desc: 'Materi training dan quiz tim PTS. Quiz di-assign oleh admin; nilai dan riwayat tersedia di menu yang sama.',
     color: '#1d4ed8', accentBg: 'linear-gradient(135deg,#eff6ff,#dbeafe)',
     flow: [
       { icon: '📚', label: 'Buka Quiz', state: 'normal' },
@@ -92,7 +92,7 @@ export const ALL_STEPS: TourStep[] = [
   {
     id: 'ticket-troubleshooting', menuKey: 'ticket-troubleshooting', icon: '🎫',
     title: 'Ticket Troubleshooting',
-    desc: 'Pelaporan masalah teknis produk. SLA countdown otomatis — tiket overdue mengurangi KPI.',
+    desc: 'Pelaporan masalah teknis produk. Batas waktu SLA dihitung otomatis; ticket overdue mengurangi KPI.',
     color: '#be123c', accentBg: 'linear-gradient(135deg,#fff1f2,#fecdd3)',
     flow: [
       { icon: '🎫', label: 'Buat Tiket', state: 'normal' },
@@ -128,7 +128,7 @@ export const ALL_STEPS: TourStep[] = [
   {
     id: 'unit-movement', menuKey: 'unit-movement', icon: '🚚',
     title: 'Unit Movement Log',
-    desc: 'Tracking keluar-masuk unit demo & peralatan. Semua gerakan tercatat untuk akuntabilitas inventori.',
+    desc: 'Pencatatan keluar dan masuk unit demo serta peralatan, termasuk penanggung jawabnya.',
     color: '#b45309', accentBg: 'linear-gradient(135deg,#fffbeb,#fef3c7)',
     flow: [
       { icon: '🚚', label: 'Catat Keluar', state: 'normal' },
@@ -150,9 +150,9 @@ export const ALL_STEPS: TourStep[] = [
     ],
   },
   {
-    id: 'done', menuKey: null, icon: '🚀',
-    title: 'Siap menggunakan semua platform!',
-    desc: 'Kamu sudah mengenal semua fitur Work Management Platform. Klik menu di sidebar untuk memulai. Sampai jumpa di tour berikutnya! 💪',
+    id: 'done', menuKey: null, icon: '✅',
+    title: 'Panduan selesai',
+    desc: 'Panduan ini dapat dibuka kembali dari menu bantuan. Pilih menu di sidebar untuk memulai.',
     color: '#be123c', accentBg: 'linear-gradient(135deg,#fff1f2,#fecdd3)',
   },
 ];

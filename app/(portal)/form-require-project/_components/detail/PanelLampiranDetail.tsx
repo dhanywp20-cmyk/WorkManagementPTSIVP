@@ -154,7 +154,7 @@ export function PanelLampiranDetail({ selectedRequest }: PanelLampiranDetailProp
               return (
                 <div key={cat} className={`rounded-xl border-2 overflow-hidden ${kelas.garis}`}>
                   <div className={`px-3 py-1.5 flex items-center justify-between ${kelas.latar}`}>
-                    <span className={`text-[11px] font-bold ${kelas.teks} uppercase tracking-widest`}>{catLabel} — Versi Terbaru</span>
+                    <span className={`text-[11px] font-bold ${kelas.teks} uppercase tracking-widest`}>{catLabel} - Versi Terbaru</span>
                     {history.length > 0 && <span className={`text-[10px] font-bold ${kelas.teksRedup}`}>{history.length} versi lama</span>}
                   </div>
                   <div className="flex items-center gap-1 border-b border-gray-100">

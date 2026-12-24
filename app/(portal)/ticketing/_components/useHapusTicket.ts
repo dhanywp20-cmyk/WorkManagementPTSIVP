@@ -45,7 +45,7 @@ export function useHapusTicket(k: HapusTicketKonteks) {
       }
       await fetchData();
       await fetchOverdueSettings();
-      setLoadingMessage("✅ Ticket berhasil dihapus!");
+      setLoadingMessage("✅ Ticket berhasil dihapus.");
       setTimeout(() => {
         setShowLoadingPopup(false);
         setUploading(false);

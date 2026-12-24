@@ -42,12 +42,12 @@ export function SeksiTelegram({ belumTG, chatTerdeteksi, deteksiChat, deteksiJal
                   judul="Token bot" kunci="telegram.bot_token" status={rahasia['telegram.bot_token']}
                   onSimpan={n => simpanRahasia('telegram.bot_token', n)}
                   onHapus={() => hapusRahasia('telegram.bot_token')}
-                  petunjuk={<>Dari @BotFather. Bentuknya <span className="font-mono">8333710505:AAF…</span> — salin seluruh
+                  petunjuk={<>Dari @BotFather. Bentuknya <span className="font-mono">8333710505:AAF…</span> - salin seluruh
                     baris termasuk angka sebelum titik dua (klik dua kali di Telegram sering hanya memilih separuhnya).</>} />
 
                 <div>
                   <label htmlFor="f-dashboard-components-modal-integrasi-2" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                    Tujuan bawaan <span className="normal-case tracking-normal font-normal text-slate-400">— opsional</span>
+                    Tujuan bawaan <span className="normal-case tracking-normal font-normal text-slate-400">(opsional)</span>
                   </label>
                   <input id="f-dashboard-components-modal-integrasi-2" value={p.telegramChatId} placeholder="mis. -1001234567890"
                     onChange={e => ubah(x => ({ ...x, telegramChatId: e.target.value }))}
@@ -55,7 +55,7 @@ export function SeksiTelegram({ belumTG, chatTerdeteksi, deteksiChat, deteksiJal
                   <div className="flex flex-wrap gap-2 mt-2">
                     <button type="button" onClick={deteksiChat}
                       disabled={deteksiJalan || koneksi.telegram.keadaan !== 'terhubung'}
-                      title={koneksi.telegram.keadaan !== 'terhubung' ? 'Isi token bot dulu.' : undefined}
+                      title={koneksi.telegram.keadaan !== 'terhubung' ? 'Isi token bot terlebih dahulu.' : undefined}
                       className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg text-white disabled:opacity-40"
                       style={{ background: '#0088cc' }}>
                       {deteksiJalan ? 'Mendeteksi…' : '🔎 Deteksi Chat ID'}
@@ -69,7 +69,7 @@ export function SeksiTelegram({ belumTG, chatTerdeteksi, deteksiChat, deteksiJal
                   {chatTerdeteksi && chatTerdeteksi.length > 0 && (
                     <div className="mt-2 rounded-lg border border-slate-200 overflow-hidden">
                       <div className="px-2.5 py-1 bg-slate-50 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                        Percakapan terbaca — klik untuk memakai
+                        Percakapan terbaca. Klik untuk memakai
                       </div>
                       {chatTerdeteksi.map(c => (
                         <button key={c.id} type="button"
@@ -95,14 +95,14 @@ export function SeksiTelegram({ belumTG, chatTerdeteksi, deteksiChat, deteksiJal
               <div className="px-4 py-3 border-b border-slate-100">
                 <h3 className="text-sm font-bold text-slate-700">Cara anggota terhubung</h3>
                 <p className="text-[11.5px] text-slate-500 mt-0.5">
-                  Telegram tidak bisa dikirim ke nomor HP — tiap orang menghubungkan akunnya sendiri, sekali saja.
+                  Telegram tidak bisa dikirim ke nomor HP. Tiap orang menghubungkan akunnya sendiri, sekali saja.
                 </p>
               </div>
               <div className="p-3">
                 <div className="rounded-lg px-3 py-2.5 text-[11.5px] leading-relaxed"
                   style={{ background: '#eff6ff', border: '1px solid #bfdbfe', color: '#1e40af' }}>
                   Anggota membuka <b>Profil → Notifikasi Telegram</b>, menekan <b>Buka Bot</b>, lalu <b>Start</b> di
-                  Telegram. Chat ID-nya terisi sendiri setelah itu — tidak ada yang perlu diketik manual, dan tidak
+                  Telegram. Chat ID-nya terisi sendiri setelah itu. Tidak ada yang perlu diketik manual, dan tidak
                   perlu diulang.
                 </div>
                 <button type="button" onClick={() => setSeksi('tim')}
@@ -129,7 +129,7 @@ export function SeksiTelegram({ belumTG, chatTerdeteksi, deteksiChat, deteksiJal
               </button>
             </div>
             {!p.telegramChatId.trim() && (
-              <p className="text-[11px] text-slate-500 mt-2">Isi tujuan bawaan dulu untuk bisa mengirim pesan tes.</p>
+              <p className="text-[11px] text-slate-500 mt-2">Isi tujuan bawaan terlebih dahulu untuk bisa mengirim pesan tes.</p>
             )}
             <PesanKotak pesan={pesanKanal.telegram ?? null} />
             {!p.aktif.telegram && (

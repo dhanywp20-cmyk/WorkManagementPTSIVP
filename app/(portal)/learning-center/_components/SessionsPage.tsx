@@ -116,13 +116,13 @@ export function SessionsPage({ user, onViewResults }: { user: User; onViewResult
   const uniqueDivisions = [...new Set(teamUsers.map(u => (u).sales_division).filter(Boolean))].sort();
 
   const handleCreate = async () => {
-    if (!form.session_name.trim()) { setDialog({ type: 'error', message: 'Nama sesi wajib diisi!' }); return; }
-    if (!form.material_id) { setDialog({ type: 'error', message: 'Pilih materi!' }); return; }
-    if (form.target_mode === 'role' && form.target_roles.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 role!' }); return; }
-    if (form.target_mode === 'user' && form.target_user_ids.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 anggota!' }); return; }
-    if (form.target_mode === 'division' && form.target_divisions.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 sales division!' }); return; }
+    if (!form.session_name.trim()) { setDialog({ type: 'error', message: 'Nama sesi wajib diisi.' }); return; }
+    if (!form.material_id) { setDialog({ type: 'error', message: 'Pilih materi.' }); return; }
+    if (form.target_mode === 'role' && form.target_roles.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 role.' }); return; }
+    if (form.target_mode === 'user' && form.target_user_ids.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 anggota.' }); return; }
+    if (form.target_mode === 'division' && form.target_divisions.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 sales division.' }); return; }
     if (form.open_at && form.close_at && new Date(form.open_at) >= new Date(form.close_at)) {
-      setDialog({ type: 'error', message: 'Waktu tutup harus setelah waktu buka!' }); return;
+      setDialog({ type: 'error', message: 'Waktu tutup harus setelah waktu buka.' }); return;
     }
     const mat = materials.find(m => m.id === form.material_id);
     const pool = questions.filter(q =>
@@ -133,7 +133,7 @@ export function SessionsPage({ user, onViewResults }: { user: User; onViewResult
     if (pool.length < form.question_count) {
       const batchInfo = form.batch_filter ? ` di grup "${form.batch_filter}"` : '';
       const typeLabel = form.session_type === 'essay' ? 'soal essay' : 'soal ABCD';
-      setDialog({ type: 'error', message: `Hanya ada ${pool.length} ${typeLabel}${batchInfo}. Kurangi jumlah soal atau tambah soal ${typeLabel} dulu.` }); return;
+      setDialog({ type: 'error', message: `Hanya ada ${pool.length} ${typeLabel}${batchInfo}. Kurangi jumlah soal atau tambah soal ${typeLabel} terlebih dahulu.` }); return;
     }
     const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, form.question_count);
     let resolvedTargetIds: string[] | null = null;
@@ -166,7 +166,7 @@ export function SessionsPage({ user, onViewResults }: { user: User; onViewResult
     setShowForm(false);
     setForm({ session_name: '', material_id: '', batch_filter: '', question_count: 10, timer_minutes: 30, passing_grade: 70, allow_retake: true, acak_soal: false, target_mode: 'all', target_roles: [], target_user_ids: [], target_divisions: [], open_at: '', close_at: '', session_type: 'abcd' });
     load();
-    setDialog({ type: 'success', message: 'Sesi quiz berhasil dibuat!' });
+    setDialog({ type: 'success', message: 'Sesi quiz berhasil dibuat.' });
   };
 
   const toggleActive = async (id: string, current: boolean) => {
@@ -205,7 +205,7 @@ export function SessionsPage({ user, onViewResults }: { user: User; onViewResult
           return;
         }
         load();
-        setDialog({ type: 'success', message: 'Sesi berhasil dikirim ulang dan sudah aktif!' });
+        setDialog({ type: 'success', message: 'Sesi berhasil dikirim ulang dan sudah aktif.' });
       },
     });
   };
@@ -231,12 +231,12 @@ export function SessionsPage({ user, onViewResults }: { user: User; onViewResult
 
   const handleReassign = async () => {
     if (!reassignSource) return;
-    if (!reassignForm.session_name.trim()) { setDialog({ type: 'error', message: 'Nama sesi wajib diisi!' }); return; }
-    if (reassignForm.target_mode === 'role'     && reassignForm.target_roles.length     === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 role!' }); return; }
-    if (reassignForm.target_mode === 'user'     && reassignForm.target_user_ids.length  === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 anggota!' }); return; }
-    if (reassignForm.target_mode === 'division' && reassignForm.target_divisions.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 divisi!' }); return; }
+    if (!reassignForm.session_name.trim()) { setDialog({ type: 'error', message: 'Nama sesi wajib diisi.' }); return; }
+    if (reassignForm.target_mode === 'role'     && reassignForm.target_roles.length     === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 role.' }); return; }
+    if (reassignForm.target_mode === 'user'     && reassignForm.target_user_ids.length  === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 anggota.' }); return; }
+    if (reassignForm.target_mode === 'division' && reassignForm.target_divisions.length === 0) { setDialog({ type: 'error', message: 'Pilih minimal 1 divisi.' }); return; }
     if (reassignForm.open_at && reassignForm.close_at && new Date(reassignForm.open_at) >= new Date(reassignForm.close_at)) {
-      setDialog({ type: 'error', message: 'Waktu tutup harus setelah waktu buka!' }); return;
+      setDialog({ type: 'error', message: 'Waktu tutup harus setelah waktu buka.' }); return;
     }
     let resolvedTargetIds: string[] | null = null;
     if (reassignForm.target_mode === 'role') {

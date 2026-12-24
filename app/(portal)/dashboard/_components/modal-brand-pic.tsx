@@ -51,7 +51,7 @@ export function BrandPicSettingModal({ onClose }: { onClose: () => void }) {
         );
         if (error) throw new Error(`Mapping PIC Brand gagal disimpan (${brand_name}): ${error.message}`);
       }
-      notify('success','Mapping PIC Brand disimpan!');
+      notify('success','Mapping PIC Brand disimpan.');
     } catch(e:any) { notify('error',e.message); }
     setSaving(false);
   };
@@ -61,9 +61,9 @@ export function BrandPicSettingModal({ onClose }: { onClose: () => void }) {
     return (
       <div className="flex items-center gap-3 py-2.5 border-b border-slate-100 last:border-0">
         <span className="w-24 sm:w-36 text-sm font-semibold text-slate-700 shrink-0 wrap-break-word">{brand}</span>
-        <select aria-label="— Belum ada PIC —" value={mappings[key]||''} onChange={e=>setMappings(p=>({...p,[key]:e.target.value}))}
+        <select aria-label="Belum ada PIC" value={mappings[key]||''} onChange={e=>setMappings(p=>({...p,[key]:e.target.value}))}
           className="flex-1 min-w-0 border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-teal-400 appearance-none text-ellipsis">
-          <option value="">— Belum ada PIC —</option>
+          <option value="">Belum ada PIC</option>
           {brandUsers.map(u=><option key={u.id} value={u.id}>{u.full_name} ({u.sales_division})</option>)}
         </select>
         {mappings[key] && <span className="text-[11px] text-teal-700 font-bold shrink-0"><Ikon nama="✅" ukuran="1em" className="inline-block align-[-0.12em]" /></span>}
@@ -156,7 +156,7 @@ export function BrandPicSettingContent() {
         );
         if (error) throw new Error(`Mapping PIC Brand gagal disimpan (${brand_name}): ${error.message}`);
       }
-      notify('success','Mapping PIC Brand disimpan!');
+      notify('success','Mapping PIC Brand disimpan.');
     } catch(e:any) { notify('error',e.message); }
     setSaving(false);
   };
@@ -166,9 +166,9 @@ export function BrandPicSettingContent() {
     return (
       <div className="flex items-center gap-3 py-2.5 border-b border-slate-100 last:border-0">
         <span className="w-24 sm:w-36 text-sm font-semibold text-slate-700 shrink-0 wrap-break-word">{brand}</span>
-        <select aria-label="— Belum ada PIC —" value={mappings[key]||''} onChange={e=>setMappings(p=>({...p,[key]:e.target.value}))}
+        <select aria-label="Belum ada PIC" value={mappings[key]||''} onChange={e=>setMappings(p=>({...p,[key]:e.target.value}))}
           className="flex-1 min-w-0 border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-amber-400 appearance-none text-ellipsis">
-          <option value="">— Belum ada PIC —</option>
+          <option value="">Belum ada PIC</option>
           {brandUsers.map(u=><option key={u.id} value={u.id}>{u.full_name} ({u.sales_division})</option>)}
         </select>
         {mappings[key] && <span className="text-[11px] text-amber-700 font-bold shrink-0"><Ikon nama="✅" ukuran="1em" className="inline-block align-[-0.12em]" /></span>}

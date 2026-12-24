@@ -23,7 +23,7 @@ export async function mintaResetKeAdmin(
 
   const nomor = pemohon.phone_number?.trim();
   const isi = `${pemohon.full_name ?? pemohon.username} (${pemohon.username}) lupa password dan minta dibuatkan yang baru. `
-    + `Pastikan dulu orangnya${nomor ? ` lewat nomor terdaftar ${nomor}` : ''}, lalu ubah di Account Settings.`;
+    + `Pastikan terlebih dahulu orangnya${nomor ? ` lewat nomor terdaftar ${nomor}` : ''}, lalu ubah di Account Settings.`;
   const { error } = await db.from('notifications').insert(tujuan.map(a => ({
     user_id: a.id, type: 'user', title: JUDUL, body: isi, action_url: 'admin:settings', ref_id: pemohon.id,
     created_by: pemohon.full_name ?? pemohon.username, is_read: false, created_at: new Date().toISOString(),

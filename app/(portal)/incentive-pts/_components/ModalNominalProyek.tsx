@@ -41,7 +41,7 @@ export function ModalNominalProyek({ handleSaveNominal, nominalBast, nominalProj
                 <p className="text-[11px] text-gray-500 mt-1.5">
                   {nominalBast
                     ? <>Tahapan akan jatuh di {new Date(nominalBast).getFullYear() + 1} · {new Date(nominalBast).getFullYear() + 2} · {new Date(nominalBast).getFullYear() + 3}</>
-                    : 'Biasanya terisi sendiri saat Handler klik Completed. Isi di sini kalau kosong — tanpa BAST, tahapan pencairan tidak bisa dibuat.'}
+                    : 'Biasanya terisi sendiri saat Handler klik Completed. Isi di sini bila kosong. Tanpa BAST, tahapan pencairan tidak bisa dibuat.'}
                 </p>
               </div>
 

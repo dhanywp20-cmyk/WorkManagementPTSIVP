@@ -58,9 +58,9 @@ export function SidebarRingkas({
             return (
               <button
                 key={itemIndex}
-                {...pasang(menu.title === item.name ? menu.title : `${menu.title} — ${item.name}`)}
+                {...pasang(menu.title === item.name ? menu.title : `${menu.title} - ${item.name}`)}
                 onClick={() => onMenu(item, menu.title)}
-                aria-label={menu.title === item.name ? menu.title : `${menu.title} — ${item.name}`}
+                aria-label={menu.title === item.name ? menu.title : `${menu.title} - ${item.name}`}
                 aria-current={isActive ? 'page' : undefined}
                 className="menu-3d relative w-full h-9 rounded-lg flex items-center justify-center text-base transition-all"
                 style={

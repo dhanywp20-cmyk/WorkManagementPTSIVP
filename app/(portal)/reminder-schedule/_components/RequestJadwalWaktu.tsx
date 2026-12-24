@@ -122,7 +122,7 @@ export function RequestJadwalWaktu({
         </div>
         <p className="text-xs mb-3" style={{ color: '#0e7490' }}>
           Perkiraan rentang pengerjaan di lokasi, untuk dipantau di Project Progress.
-          Boleh dikosongkan — Admin dapat menetapkannya saat menyetujui request.
+          Boleh dikosongkan. Admin dapat menetapkannya saat menyetujui request.
         </p>
         <div className="grid grid-cols-1 gap-4">
           <div>

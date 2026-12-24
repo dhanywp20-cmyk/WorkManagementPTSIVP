@@ -69,12 +69,12 @@ export function usePersetujuanAdmin(k: PersetujuanAdminKonteks) {
       : `🕐 Jadwal: *${formatDate(approveDate || approveTarget.due_date)}${(approveTime || approveTarget.due_time) ? ' · ' + (approveTime || approveTarget.due_time) : ''}*`;
 
     const teamLabel = Array.from(new Set(approveSupervisors.map(s => s.team_type))).join(' & ');
-    notify('success', `Request diarahkan ke ${teamLabel} (Supervisor: ${approveSupervisors.map(s => s.full_name).join(', ')})!`);
+    notify('success', `Request diarahkan ke ${teamLabel} (Supervisor: ${approveSupervisors.map(s => s.full_name).join(', ')}).`);
     logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'approve', module: 'reminder', target_id: approveTarget.id, target_name: approveTarget.project_name, notes: `Routed to supervisor: ${approveSupervisors.map(s => s.full_name).join(', ')}` }).catch(() => {});
 
     const supMsg =
-      `🎯 *REQUEST PERLU DI-ASSIGN — ${teamLabel}*\n\n` +
-      `Request dari Sales *${approveTarget.sales_name}* sudah disetujui Admin/Manager, silakan assign ke anggota tim kamu atau kerjakan sendiri:\n\n` +
+      `🎯 *REQUEST PERLU DI-ASSIGN - ${teamLabel}*\n\n` +
+      `Request dari Sales *${approveTarget.sales_name}* sudah disetujui Admin/Manager, silakan assign ke anggota tim Anda atau kerjakan sendiri:\n\n` +
       `📋 *Project: ${approveTarget.project_name}*\n` +
       `🏷️ Kategori: ${approveTarget.category}\n` +
       `📦 Product: ${approveTarget.product || '-'}\n` +
@@ -86,8 +86,8 @@ export function usePersetujuanAdmin(k: PersetujuanAdminKonteks) {
       createNotification({
         user_id: sup.id,
         type: 'reminder',
-        title: `🎯 Request perlu kamu assign`,
-        body: `${approveTarget.sales_name} — ${approveTarget.project_name}`,
+        title: `🎯 Request perlu Anda assign`,
+        body: `${approveTarget.sales_name} - ${approveTarget.project_name}`,
         action_url: '/reminder-schedule',
         ref_id: approveTarget.id,
         created_by: currentUser?.full_name ?? '',
@@ -97,7 +97,7 @@ export function usePersetujuanAdmin(k: PersetujuanAdminKonteks) {
     try {
       const { data: salesUser } = await supabase.from('users').select('phone_number, full_name').eq('full_name', approveTarget.sales_name).eq('role', 'guest').maybeSingle();
       if (salesUser?.phone_number) {
-        const msg = `✅ *REQUEST DISETUJUI — SEDANG DIARAHKAN KE TIM*\n\nHalo *${salesUser.full_name}*! Request kamu untuk *${approveTarget.project_name}* sudah disetujui dan sedang diarahkan ke tim *${teamLabel}*. Kamu akan diberi tahu begitu ada yang di-assign menangani.`;
+        const msg = `✅ *REQUEST DISETUJUI - SEDANG DIARAHKAN KE TIM*\n\nHalo *${salesUser.full_name}*. Request Anda untuk *${approveTarget.project_name}* sudah disetujui dan sedang diarahkan ke tim *${teamLabel}*. Anda akan diberi tahu begitu ada yang di-assign menangani.`;
         await sendFonnteWA(salesUser.phone_number, msg);
       }
     } catch { }
@@ -172,14 +172,14 @@ export function usePersetujuanAdmin(k: PersetujuanAdminKonteks) {
       ? `🕐 *Jadwal (${allApprovedDates.length} hari):* ${allApprovedDates.map(d => formatDate(d)).join(', ')}${approveTime ? ' · ' + approveTime : ''}`
       : `🕐 Jadwal: *${formatDate(approveDate || approveTarget.due_date)}${(approveTime || approveTarget.due_time) ? ' · ' + (approveTime || approveTarget.due_time) : ''}*`;
 
-    notify('success', `Request disetujui & di-assign ke ${assignee.full_name}${allApprovedDates.length > 1 ? ` (${allApprovedDates.length} hari)` : ''}!`);
+    notify('success', `Request disetujui & di-assign ke ${assignee.full_name}${allApprovedDates.length > 1 ? ` (${allApprovedDates.length} hari)` : ''}.`);
 
     if (assignee.phone_number) {
       const msg =
-        `🗓️ *JADWAL BARU — PTS IVP*
+        `🗓️ *JADWAL BARU - PTS IVP*
 
 ` +
-        `Halo *${assignee.full_name}*, kamu mendapat jadwal baru dari request Sales:
+        `Halo *${assignee.full_name}*, Anda mendapat jadwal baru dari request Sales:
 
 ` +
         `*Nama Project: ${approveTarget.project_name}*
@@ -197,7 +197,7 @@ export function usePersetujuanAdmin(k: PersetujuanAdminKonteks) {
         (approveTarget.pic_name ? `🙋 PIC: ${approveTarget.pic_name}${approveTarget.pic_phone ? ' - ' + approveTarget.pic_phone : ''}
 ` : '') +
         `
-jangan lupa peralatan & Semangat💪🏼
+Mohon siapkan peralatan yang diperlukan.
 ` +
         `🔗 ${appLink()}`;
       await sendFonnteWA(assignee.phone_number, msg, undefined, 'reminder.assigned');
@@ -209,13 +209,13 @@ jangan lupa peralatan & Semangat💪🏼
         .eq('full_name', approveTarget.sales_name).eq('role', 'guest').maybeSingle();
       if (salesUser?.phone_number) {
         const salesMsg =
-          `✅ *REQUEST JADWAL DISETUJUI — PTS IVP*
+          `✅ *REQUEST JADWAL DISETUJUI - PTS IVP*
 
 ` +
-          `Halo *${salesUser.full_name}*!
+          `Halo *${salesUser.full_name}*.
 
 ` +
-          `Request jadwal kamu untuk project:
+          `Request jadwal Anda untuk project:
 ` +
           `📋 *${approveTarget.project_name}*
 ` +
@@ -231,7 +231,7 @@ jangan lupa peralatan & Semangat💪🏼
           `${jadwalLineApprove}
 
 ` +
-          `Terima kasih! 🙏
+          `Terima kasih.
 ` +
           `🔗 ${appLink()}`;
         await sendFonnteWA(salesUser.phone_number, salesMsg);

@@ -53,7 +53,7 @@ export function TabIVP({ activeTab, getUserById, handleAddIvp, handleDeleteIvp, 
                 <label htmlFor="f-dashboard-components-modal-user-2" className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Sales Division (External)</label>
                 <select id="f-dashboard-components-modal-user-2" value={ivpDiv} onChange={e => setIvpDiv(e.target.value)}
                   className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-hidden focus:border-violet-400 focus:ring-2 focus:ring-violet-100 bg-white">
-                  <option value="">— Pilih Divisi —</option>
+                  <option value="">Pilih Divisi</option>
                   {nonIvpDivisions.map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
               </div>
@@ -62,9 +62,9 @@ export function TabIVP({ activeTab, getUserById, handleAddIvp, handleDeleteIvp, 
                 {ivpUsers.length === 0 ? (
                   <div className="text-[11px] text-rose-600 p-2 bg-rose-50 rounded-lg border border-rose-200"><IkonTeks nama="⚠" />Tidak ada akun Sales Internal.</div>
                 ) : (
-                  <select aria-label="— Pilih Sales Internal —" value={ivpUserId} onChange={e => setIvpUserId(e.target.value)}
+                  <select aria-label="Pilih Sales Internal" value={ivpUserId} onChange={e => setIvpUserId(e.target.value)}
                     className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-hidden focus:border-violet-400 focus:ring-2 focus:ring-violet-100 bg-white">
-                    <option value="">— Pilih Sales Internal —</option>
+                    <option value="">Pilih Sales Internal</option>
                     {ivpUsers.map(u => (
                       <option key={u.id} value={u.id}>{u.full_name}{!u.phone_number ? ' ⚠️' : ''}</option>
                     ))}

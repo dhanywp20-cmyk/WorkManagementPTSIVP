@@ -43,15 +43,15 @@ export interface KirimRequestKonteks {
 export function useKirimRequest(k: KirimRequestKonteks) {
   const { boqFormFile, boqRoomMap, currentUser, dueDateForm, fetchRequests, form, initialForm, isPTS, myIsInternalSales, notify, roomPhotoMap, rooms, salesGuestUsers, setBoqFormFile, setBoqRoomMap, setDueDateForm, setForm, setRoomPhotoMap, setRooms, setShowNewFormModal, setSubmitting, setSurveyPhotos, setSurveyPhotosPreviews, surveyPhotos, toStorageSafeName } = k;
   const handleSubmitForm = async () => {
-    if (!form.project_name.trim()) { notify('error', 'Nama Project wajib diisi!'); return; }
+    if (!form.project_name.trim()) { notify('error', 'Nama Project wajib diisi.'); return; }
     if (rooms.length === 0) {
-      if (form.kebutuhan.length === 0 && !form.kebutuhan_other.trim()) { notify('error', 'Pilih minimal satu Kategori Kebutuhan!'); return; }
-      if (form.solution_product.length === 0 && !form.solution_other.trim()) { notify('error', 'Pilih minimal satu Solution Product!'); return; }
+      if (form.kebutuhan.length === 0 && !form.kebutuhan_other.trim()) { notify('error', 'Pilih minimal satu Kategori Kebutuhan.'); return; }
+      if (form.solution_product.length === 0 && !form.solution_other.trim()) { notify('error', 'Pilih minimal satu Solution Product.'); return; }
     } else {
       const emptyRoomIdx = rooms.findIndex(r => r.kebutuhan.length === 0 && !r.kebutuhan_other.trim());
-      if (emptyRoomIdx >= 0) { notify('error', `Pilih Kebutuhan untuk Ruangan ${emptyRoomIdx + 2}!`); return; }
+      if (emptyRoomIdx >= 0) { notify('error', `Pilih Kebutuhan untuk Ruangan ${emptyRoomIdx + 2}.`); return; }
     }
-    if (!dueDateForm) { notify('error', 'Target Selesai wajib diisi!'); return; }
+    if (!dueDateForm) { notify('error', 'Target Selesai wajib diisi.'); return; }
     setSubmitting(true);
     try {
       let routingStatus: 'internal_review' | 'admin_review' = 'admin_review';
@@ -71,9 +71,9 @@ export function useKirimRequest(k: KirimRequestKonteks) {
           if (atasNamaExternal) internalSalesId = currentUser.id;
         }
         if (!isInternalOrMarketing && salesDivision) {
-          if (!chosenBrand) { notify('error', 'Pilih Marketing Brand dulu (MVI / IVP / Kedua Brand)!'); setSubmitting(false); return; }
+          if (!chosenBrand) { notify('error', 'Pilih Marketing Brand terlebih dahulu (MVI / IVP / Kedua Brand).'); setSubmitting(false); return; }
           const rb = await resolveBrandInternals(salesDivision, chosenBrand);
-          if (rb.missing.length > 0) { notify('error', `Divisi ${salesDivision} belum punya PIC Sales Internal untuk brand: ${rb.missing.join(' & ')}. Hubungi Admin untuk mapping dulu.`); setSubmitting(false); return; }
+          if (rb.missing.length > 0) { notify('error', `Divisi ${salesDivision} belum punya PIC Sales Internal untuk brand: ${rb.missing.join(' & ')}. Hubungi Admin untuk mapping terlebih dahulu.`); setSubmitting(false); return; }
           routingStatus = 'internal_review';
           const primary = rb.mvi ?? rb.ivp;
           internalSalesId = primary?.id ?? null;
@@ -193,17 +193,17 @@ export function useKirimRequest(k: KirimRequestKonteks) {
         const notifRef = { type: 'project' as const, action_url: '/form-require-project', ref_id: data.id, created_by: currentUser.full_name };
         if (routingStatus === 'internal_review') {
           for (const h of internalHandlers) {
-            void createNotification({ ...notifRef, user_id: h.id, title: '📩 Request design perlu review kamu',
-              body: `${currentUser.full_name} (${currentUser.sales_division || '-'}) — ${form.project_name.trim()}` });
+            void createNotification({ ...notifRef, user_id: h.id, title: '📩 Request design perlu review Anda',
+              body: `${currentUser.full_name} (${currentUser.sales_division || '-'}) - ${form.project_name.trim()}` });
           }
         } else {
           void createNotificationForAdmins({ ...notifRef, title: '🏗️ Request design baru menunggu approval',
-            body: `${currentUser.full_name} — ${form.project_name.trim()}` });
+            body: `${currentUser.full_name} - ${form.project_name.trim()}` });
         }
         const adminUsersWA = await penerimaAdminBernomor();
         if (adminUsersWA && adminUsersWA.length > 0 && routingStatus === 'internal_review') {
           const internalMsg =
-            `📩 *REQUEST DESIGN BARU - PERLU REVIEW KAMU*\n\n` +
+            `📩 *REQUEST DESIGN BARU - PERLU REVIEW ANDA*\n\n` +
             `Sales External *${currentUser.full_name}* (${currentUser.sales_division || '-'}) mengajukan request design:\n\n` +
             `📋 Project: ${form.project_name.trim()}\n` +
             `🛋️ Ruangan: ${form.room_name.trim() || '-'}\n\n` +
@@ -222,7 +222,7 @@ export function useKirimRequest(k: KirimRequestKonteks) {
         }
         if (adminUsersWA && adminUsersWA.length > 0 && routingStatus !== 'internal_review') {
           const approvalWaMsg = [
-            '🏗️ *Request Design Project \u2014 Request Baru*',
+            '🏗️ *Request Design Project - Request Baru*',
             '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501',
             `📋 *Project  :* ${form.project_name.trim()}`,
             `🛋️ *Ruangan  :* ${form.room_name.trim() || '-'}`,
@@ -245,7 +245,7 @@ export function useKirimRequest(k: KirimRequestKonteks) {
               const ccTargets = await fetchWACCTargets(currentUser.id, ccDiv);
               if (ccTargets.length > 0) {
                 const ccMsg = [
-                  `🏗️ *[CC] Request Design Baru — Divisi ${ccDiv}*`,
+                  `🏗️ *[CC] Request Design Baru - Divisi ${ccDiv}*`,
                   '━━━━━━━━━━━━━━━━━━',
                   `📋 *Project  :* ${form.project_name.trim()}`,
                   `👤 *Sales    :* ${currentUser.full_name} (${ccDiv})`,

@@ -32,7 +32,7 @@ export function useBuatPerbandingan() {
     if (salah) return salah;
     if (brosur.some(b => b.status === 'membaca')) return 'Tunggu semua brosur selesai dibaca.';
     const rusak = brosur.find(b => b.status === 'galat');
-    if (rusak) return `${rusak.galat} Hapus berkas itu dulu.`;
+    if (rusak) return `${rusak.galat} Hapus berkas itu terlebih dahulu.`;
     const urut = [...brosur].sort((a, b) => Number(b.id === unggulan) - Number(a.id === unggulan));
     return urut.map(b => ({ nama: b.nama.trim(), berkas: b.file.name, halaman: b.hasil!.halaman }));
   };

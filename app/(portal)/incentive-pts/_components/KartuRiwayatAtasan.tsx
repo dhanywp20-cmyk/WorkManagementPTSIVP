@@ -78,7 +78,7 @@ export function KartuRiwayatAtasan() {
     const sisa = milikStaff.filter(p => !diGeser.includes(p));
     const bentrok = sisa.find(p => bertumpuk(p, lamaBaru));
     if (bentrok) {
-      notify('error', `Bertumpuk dengan periode ${nama.get(bentrok.atasan_id ?? '') ?? '-'} (${fmt(bentrok.berlaku_dari, 'sejak awal')} - ${fmt(bentrok.berlaku_sampai, 'sekarang')}). Hapus periode itu dulu.`);
+      notify('error', `Bertumpuk dengan periode ${nama.get(bentrok.atasan_id ?? '') ?? '-'} (${fmt(bentrok.berlaku_dari, 'sejak awal')} - ${fmt(bentrok.berlaku_sampai, 'sekarang')}). Hapus periode itu terlebih dahulu.`);
       return;
     }
     setMenyimpan(true);
@@ -113,11 +113,11 @@ export function KartuRiwayatAtasan() {
       </summary>
       <p className="text-[11px] text-gray-500 leading-relaxed mt-2">
         Supervisor &amp; Manager sebuah proyek diambil dari atasan staff <b>pada tanggal proyek berjalan</b> (tanggal BAST,
-        atau jadwal bila BAST kosong) — bukan atasan sekarang. Setiap perubahan atasan di Struktur Organisasi tercatat
+        atau jadwal bila BAST kosong), bukan atasan sekarang. Setiap perubahan atasan di Struktur Organisasi tercatat
         otomatis mulai hari itu. Untuk staff yang <b>sudah dipindah sebelumnya</b>, catat tanggal pindahnya di sini.
       </p>
       {!tabelAda ? (
-        <p className="mt-2 text-[11px] text-amber-700">Tabel riwayat belum ada — jalankan migrasi <code>088_riwayat_atasan.sql</code>.</p>
+        <p className="mt-2 text-[11px] text-amber-700">Tabel riwayat belum ada - jalankan migrasi <code>088_riwayat_atasan.sql</code>.</p>
       ) : (
         <div className="mt-3 space-y-3">
           <select aria-label="Pilih staff" value={staffId} onChange={e => setStaffId(e.target.value)} className={pilihCls}>
@@ -136,7 +136,7 @@ export function KartuRiwayatAtasan() {
                   {periode === null ? (
                     <tr><td colSpan={5} className="px-3 py-2 text-gray-400">Memuat…</td></tr>
                   ) : milikStaff.length === 0 ? (
-                    <tr><td colSpan={5} className="px-3 py-2 text-gray-400">Belum ada riwayat — semua proyek memakai atasan sekarang.</td></tr>
+                    <tr><td colSpan={5} className="px-3 py-2 text-gray-400">Belum ada riwayat. Semua proyek memakai atasan sekarang.</td></tr>
                   ) : milikStaff.map(p => (
                     <tr key={p.id}>
                       <td className="px-3 py-1.5 font-semibold text-gray-700">{p.atasan_id ? nama.get(p.atasan_id) ?? '-' : 'tanpa atasan'}</td>

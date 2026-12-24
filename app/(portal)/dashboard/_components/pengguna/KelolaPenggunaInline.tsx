@@ -90,7 +90,7 @@ export function UserManagementInline() {
     setSaving(true);
     const { error } = await supabase.from('division_supervisor_mappings').insert([{ sales_division: atasanDiv, supervisor_id: atasanSupId }]);
     if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', 'Mapping atasan ditambahkan!'); setAtasanDiv(''); setAtasanSupId(''); await fetchAll(); }
+    else { notify('success', 'Mapping atasan ditambahkan.'); setAtasanDiv(''); setAtasanSupId(''); await fetchAll(); }
     setSaving(false);
   };
 
@@ -105,11 +105,11 @@ export function UserManagementInline() {
   const handleAddIvp = async () => {
     if (!ivpDiv || !ivpUserId) { notify('error', 'Pilih divisi dan IVP & MVI Account.'); return; }
     const dupBrand = divIvpMaps.find(m => m.sales_division === ivpDiv && (m.brand_type ?? 'MVI') === ivpBrand);
-    if (dupBrand) { notify('info', `Divisi ${ivpDiv} sudah punya Sales Internal utk brand ${ivpBrand}. Hapus dulu kalau mau ganti.`); return; }
+    if (dupBrand) { notify('info', `Divisi ${ivpDiv} sudah punya Sales Internal untuk brand ${ivpBrand}. Hapus terlebih dahulu bila mau ganti.`); return; }
     setSaving(true);
     const { error } = await supabase.from('division_ivp_mappings').insert([{ sales_division: ivpDiv, ivp_id: ivpUserId, brand_type: ivpBrand }]);
     if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', `Mapping ${ivpBrand} ditambahkan!`); setIvpDiv(''); setIvpUserId(''); await fetchAll(); }
+    else { notify('success', `Mapping ${ivpBrand} ditambahkan.`); setIvpDiv(''); setIvpUserId(''); await fetchAll(); }
     setSaving(false);
   };
 
@@ -151,7 +151,7 @@ export function UserManagementInline() {
     setSaving(true);
     const { error } = await supabase.from('product_team_map').upsert({ product_type: prodType, team_types: prodTeamTypes }, { onConflict: 'product_type' });
     if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', 'Routing tipe produk disimpan!'); setProdType(''); setProdTeamTypes([]); await fetchAll(); }
+    else { notify('success', 'Routing tipe produk disimpan.'); setProdType(''); setProdTeamTypes([]); await fetchAll(); }
     setSaving(false);
   };
   const handleDeleteProdSup = (id: string) => {
@@ -166,7 +166,7 @@ export function UserManagementInline() {
     setSavingMgr(true);
     const { error } = await supabase.from('app_settings').upsert({ key: KUNCI_PENGATURAN.MANAGER, value: managerUserId }, { onConflict: 'key' });
     if (error) notify('error', 'Gagal: ' + error.message);
-    else notify('success', 'Akun Manager disimpan!');
+    else notify('success', 'Akun Manager disimpan.');
     setSavingMgr(false);
   };
   const getSupervisorsForTeam = (teamType: string): string =>
@@ -191,7 +191,7 @@ export function UserManagementInline() {
   };
   const handleSetAtasan = async (userId: string, atasanId: string) => {
     if (atasanId && atasanId === userId) { notify('error', 'Tidak bisa menjadi atasan diri sendiri.'); return; }
-    if (atasanId && orgWouldCycle(userId, atasanId)) { notify('error', 'Ditolak — pilihan ini membuat lingkaran hierarki.'); return; }
+    if (atasanId && orgWouldCycle(userId, atasanId)) { notify('error', 'Ditolak. Pilihan ini membuat lingkaran hierarki.'); return; }
     setSaving(true);
     const { error } = await supabase.from('users').update({ atasan_id: atasanId || null }).eq('id', userId);
     if (!error && getUserById(userId)?.role?.toLowerCase() === 'guest') {
@@ -200,7 +200,7 @@ export function UserManagementInline() {
       if (galatTambah) notify('error', 'Struktur tersimpan, tapi mapping atasan per user gagal: ' + galatTambah.message);
     }
     if (error) notify('error', 'Gagal: ' + error.message + ' (pastikan migration atasan_id sudah dijalankan)');
-    else { notify('success', 'Atasan diperbarui!'); await fetchAll(); }
+    else { notify('success', 'Atasan diperbarui.'); await fetchAll(); }
     setSaving(false);
   };
   const orgChildren: Record<string, User[]> = {};

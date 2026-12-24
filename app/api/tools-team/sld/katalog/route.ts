@@ -33,7 +33,7 @@ function bacaFoto(v: unknown): { foto: string | null } | { galat: string } | nul
   if (v === null) return { foto: null };
   const m = typeof v === 'string' ? POLA_DATA_FOTO_TIM.exec(v) : null;
   if (!m) return { galat: 'Foto harus JPEG.' };
-  if (m[1].length > MAKS_FOTO_TIM) return { galat: 'Foto terlalu besar - kecilkan dulu.' };
+  if (m[1].length > MAKS_FOTO_TIM) return { galat: 'Foto terlalu besar - kecilkan terlebih dahulu.' };
   const awal = Buffer.from(m[1].slice(0, 8), 'base64');
   if (awal[0] !== 0xff || awal[1] !== 0xd8 || awal[2] !== 0xff) return { galat: 'Isi foto bukan JPEG.' };
   return { foto: m[1] };
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { count } = await db.from(TABEL).select('id', { count: 'exact', head: true }).is('dihapus_at', null);
-  if ((count ?? 0) >= MAKS_ITEM) return gagal(`Katalog tim sudah berisi ${MAKS_ITEM} object. Hapus yang tidak dipakai dulu.`);
+  if ((count ?? 0) >= MAKS_ITEM) return gagal(`Katalog tim sudah berisi ${MAKS_ITEM} object. Hapus yang tidak dipakai terlebih dahulu.`);
   const { data, error } = await db.from(TABEL)
     .insert({ ...isi, ...ubahFoto, dibuat_oleh: jaga.user.id, dibuat_oleh_nama: jaga.user.full_name ?? '', diubah_oleh_nama: jaga.user.full_name ?? '' })
     .select(KOLOM).single();

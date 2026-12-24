@@ -28,7 +28,7 @@ export function ModalReroute({ isAdmin, isSuperAdmin, rerouteSaving, rerouteTarg
           ...rosterPTS.filter(u => u.jabatan !== 'Supervisor' && bolehDitugaskanOleh(u, isAdmin || isSuperAdmin)).map(u => ({ v: u.id, l: u.full_name, grup: 'Anggota Tim' })),
         ]} />
         <p className="text-[11px] text-slate-500">
-          Kalau dialihkan ke Supervisor, request kembali ke tahap penugasan - Supervisor itu yang menentukan siapa yang
+          Bila dialihkan ke Supervisor, request kembali ke tahap penugasan - Supervisor itu yang menentukan siapa yang
           mengerjakan. Tujuannya langsung dikabari lewat WA.
         </p>
       </div>

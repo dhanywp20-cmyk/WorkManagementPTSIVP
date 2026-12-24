@@ -81,7 +81,7 @@ export function TabTambahAkun({ MenuPermissionSelector, activeTab, daftarDivisi,
             <div>
               <label htmlFor="f-dashboard-components-modal-akun-37" className="block text-xs font-bold mb-1 text-slate-600 uppercase tracking-widest">Jabatan</label>
               <select id="f-dashboard-components-modal-akun-37" value={newUser.jabatan} onChange={e => setNewUser({ ...newUser, jabatan: e.target.value })} className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-rose-200 focus:border-rose-400 bg-white">
-                <option value="">— Pilih Jabatan —</option>{JABATAN_LIST.map(j => <option key={j} value={j}>{JABATAN_CONFIG[j].icon} {j}</option>)}
+                <option value="">Pilih Jabatan</option>{JABATAN_LIST.map(j => <option key={j} value={j}>{JABATAN_CONFIG[j].icon} {j}</option>)}
               </select>
             </div>
             <div>

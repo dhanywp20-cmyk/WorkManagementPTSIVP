@@ -127,7 +127,7 @@ function PasangKunci({ dariEnv, onTerpasang }: { dariEnv: boolean; onTerpasang: 
     <section className="rounded-xl border border-slate-200 bg-white p-4">
       <label htmlFor="isian-kunci-lisensi" className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
         <KeyRound size={15} aria-hidden="true" />Pasang atau perbarui kunci
-        <Keterangan>Tempel kunci dari penyedia platform (diawali WM1.). Kunci diperiksa dulu: tanda tangan, domain server ini, dan masa berlaku. Kunci lama langsung diganti.</Keterangan>
+        <Keterangan>Tempel kunci dari penyedia platform (diawali WM1.). Kunci diperiksa terlebih dahulu: tanda tangan, domain server ini, dan masa berlaku. Kunci lama langsung diganti.</Keterangan>
       </label>
       {dariEnv ? (
         <p className="mt-2 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">

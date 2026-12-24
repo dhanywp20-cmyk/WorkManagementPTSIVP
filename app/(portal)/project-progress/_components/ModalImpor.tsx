@@ -132,7 +132,7 @@ export function ModalImpor({ buka, onTutup, onSimpan, labelSimpan = n => `Simpan
         }
       }
       if (total > BATAS_AI_BYTE) {
-        throw new Error(`Total berkas ${ukuran(total)} melebihi 4 MB. Kecilkan PDF (ekspor ulang / screenshot) atau kirim sebagian dulu.`);
+        throw new Error(`Total berkas ${ukuran(total)} melebihi 4 MB. Kecilkan PDF (ekspor ulang / screenshot) atau kirim sebagian terlebih dahulu.`);
       }
       if (aiInstruksi.trim()) form.append('instruksi', aiInstruksi.trim());
 

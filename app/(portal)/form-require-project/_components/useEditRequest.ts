@@ -140,8 +140,8 @@ export function useEditRequest(k: EditRequestKonteks) {
       }
       void createNotification({
         user_id: orang.id, type: 'project',
-        title: '🔀 Request dialihkan ke kamu',
-        body: `${rerouteTarget.project_name} — oleh ${currentUser.full_name}`,
+        title: '🔀 Request dialihkan ke Anda',
+        body: `${rerouteTarget.project_name} - oleh ${currentUser.full_name}`,
         action_url: '/form-require-project', ref_id: rerouteTarget.id,
         created_by: currentUser.full_name,
       });
@@ -158,7 +158,7 @@ export function useEditRequest(k: EditRequestKonteks) {
     if (!selectedRequest) return;
 
     const idxKosong = editRooms.findIndex(r => editNewRoomIds.includes(r.id) && r.kebutuhan.length === 0 && !r.kebutuhan_other.trim());
-    if (idxKosong >= 0) { setEditRoomIdx(idxKosong + 1); notify('error', `Pilih Kebutuhan untuk Ruangan ${idxKosong + 2}!`); return; }
+    if (idxKosong >= 0) { setEditRoomIdx(idxKosong + 1); notify('error', `Pilih Kebutuhan untuk Ruangan ${idxKosong + 2}.`); return; }
 
     const editanLama = editRooms.filter(r => !editNewRoomIds.includes(r.id));
     const ruanganBaru = editRooms.filter(r => editNewRoomIds.includes(r.id));
@@ -241,7 +241,7 @@ export function useEditRequest(k: EditRequestKonteks) {
       } catch {  }
     }
 
-    notify('success', 'Perubahan disimpan!');
+    notify('success', 'Perubahan disimpan.');
     setEditFormModal(false);
     fetchRequests();
     setSelectedRequest(prev => prev ? { ...prev, ...editFormData, due_date: editDueDate || undefined, ...(roomsPayload ? { rooms: roomsPayload } : {}) } : null);

@@ -120,7 +120,7 @@ export function DaftarKodeCadangan({ kode, onSelesai, labelSelesai = 'Sudah saya
           Unduh .txt
         </button>
       </div>
-      <button type="button" onClick={onSelesai} disabled={!disalin} className={kelasTombol} title={disalin ? undefined : 'Salin atau unduh dulu'}>
+      <button type="button" onClick={onSelesai} disabled={!disalin} className={kelasTombol} title={disalin ? undefined : 'Salin atau unduh terlebih dahulu'}>
         {labelSelesai}
       </button>
     </div>

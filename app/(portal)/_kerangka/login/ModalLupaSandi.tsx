@@ -30,7 +30,7 @@ export function ModalLupaSandi({ k }: { k: KonteksLogin }) {
             <h3 id="judul-lupa-sandi" className="lm-subjudul">{teks('judulLupa')}</h3>
             <button type="button" className="lm-tutup" aria-label={teks('tutupLupa')} onClick={() => k.setShowForgot(false)}><X size={20} aria-hidden="true" /></button>
           </div>
-          {forgotMsg && <div role="status" className={forgotMsg.type === 'error' ? 'lm-galat' : 'lm-beres'}>{forgotMsg.text}</div>}
+          {forgotMsg && <div role="status" className={forgotMsg.type === 'error' ? 'lm-galat' : 'lm-selesai'}>{forgotMsg.text}</div>}
           {forgotStep === 'terkirim' ? (
             <button type="button" className="lm-tombol lm-tombol-kedua" onClick={() => k.setShowForgot(false)}>{teks('tutupLupa')}</button>
           ) : forgotStep === 'request' ? (

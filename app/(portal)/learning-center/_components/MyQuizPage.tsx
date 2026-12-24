@@ -87,7 +87,7 @@ function QuizPlayer({ session, user, attempt, onDone, onRetake }: {
               <h2 className="text-xl sm:text-2xl font-black text-slate-800 mb-1">Jawaban Terkirim</h2>
               <p className="text-slate-500 text-sm mb-6">{session.session_name}</p>
               <p className="text-sm text-slate-600 leading-relaxed mb-8">
-                Ini adalah quiz essay. Jawabanmu sudah tersimpan dan akan dinilai manual oleh admin.
+                Ini adalah quiz essay. Jawaban Anda sudah tersimpan dan akan dinilai manual oleh admin.
                 Skor akan muncul di halaman Riwayat &amp; Nilai Saya setelah admin selesai menilai.
               </p>
               <button onClick={onDone}
@@ -100,7 +100,7 @@ function QuizPlayer({ session, user, attempt, onDone, onRetake }: {
           <div className={`w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl ${result.passed ? 'bg-emerald-100' : 'bg-rose-100'}`}>
             {result.passed ? '🎉' : '😔'}
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-800 mb-1">{result.passed ? 'Selamat, Lulus!' : 'Belum Lulus'}</h2>
+          <h2 className="text-xl sm:text-2xl font-black text-slate-800 mb-1">{result.passed ? 'Selamat, Lulus.' : 'Belum Lulus'}</h2>
           <p className="text-slate-500 text-sm mb-8">{session.session_name}</p>
           <div className={`text-5xl sm:text-7xl font-black mb-1 ${result.passed ? 'text-emerald-700' : 'text-rose-500'}`}>{result.score.toFixed(0)}</div>
           <p className="text-slate-500 text-sm mb-2">dari 100 poin</p>
@@ -218,16 +218,16 @@ function QuizPlayer({ session, user, attempt, onDone, onRetake }: {
           </div>
           <div className="p-5 space-y-2 text-[13px] leading-relaxed">
             <p className="text-slate-700">
-              Jawaban yang sudah kamu isi <strong>tetap tersimpan</strong> — {answered} dari {questions.length} soal.
+              Jawaban yang sudah Anda isi <strong>tetap tersimpan</strong> - {answered} dari {questions.length} soal.
             </p>
             {timeLeft !== null && (
               <p className="text-rose-700">
                 Tetapi <strong>waktunya terus berjalan</strong> ({fmtTimer(timeLeft)} tersisa) dan tidak
-                berhenti saat kamu keluar.
+                berhenti saat Anda keluar.
               </p>
             )}
             <p className="text-slate-500">
-              Quiz baru dinilai setelah kamu menekan <strong>Submit</strong>.
+              Quiz baru dinilai setelah Anda menekan <strong>Submit</strong>.
             </p>
           </div>
           <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
@@ -289,7 +289,7 @@ export function MyQuizPage({ user }: { user: User }) {
       const { data: prev } = await supabase.from('lc_quiz_attempts')
         .select('id').eq('user_id', user.id).eq('quiz_session_id', session.id).eq('is_submitted', true);
       if (prev && prev.length > 0) {
-        setDialog({ type: 'info', title: 'Tidak Bisa Retake', message: 'Quiz ini tidak mengizinkan retake. Kamu sudah pernah submit.' });
+        setDialog({ type: 'info', title: 'Tidak Bisa Retake', message: 'Quiz ini tidak mengizinkan retake. Anda sudah pernah submit.' });
         return;
       }
     }
@@ -324,7 +324,7 @@ export function MyQuizPage({ user }: { user: User }) {
         style={{ background: '#ffffff' }}>
         <div>
           <h1 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight"><IkonTeks nama="📝" />My Quiz</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Quiz yang tersedia untuk kamu</p>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Quiz yang tersedia untuk Anda</p>
         </div>
         <SearchInput value={search} onChange={setSearch} placeholder="Cari quiz..." />
       </div>

@@ -121,7 +121,7 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                     </div>
                     {!privileged && visibleSplits.length === 0 && (
                       <div className="rounded-xl px-4 py-6 text-center bg-gray-50 border border-gray-100">
-                        <p className="text-sm text-gray-500">Kamu tidak tercatat mendapat bagian di project ini.</p>
+                        <p className="text-sm text-gray-500">Anda tidak tercatat mendapat bagian di project ini.</p>
                       </div>
                     )}
                     <div className="space-y-1.5">
@@ -153,8 +153,8 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                     {isEstimate && (privileged || pool > 0) && (
                       <p className="text-[11px] text-amber-700 mt-1.5 italic">
                         {!pool
-                          ? '* Belum ada nominal — angka Rp akan muncul setelah input nominal.'
-                          : '* Mode belum diset (estimasi Onsite) — akan update setelah Handler klik Completed di Reminder Schedule.'}
+                          ? '* Belum ada nominal. Angka Rp akan muncul setelah input nominal.'
+                          : '* Mode belum diset (estimasi Onsite). Akan update setelah Handler klik Completed di Reminder Schedule.'}
                       </p>
                     )}
                   </div>
@@ -197,7 +197,7 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                   const myNm = (currentUser?.full_name || '').toLowerCase().trim();
                   const visDb = bisaInput(currentUser) ? detailSplits : detailSplits.filter(s => (s.user_id && s.user_id === currentUser?.id) || (!!myNm && (s.user_name || '').toLowerCase().trim() === myNm));
                   return visDb.length === 0
-                  ? <p className="text-xs text-gray-500 italic">{bisaInput(currentUser) ? 'Belum ada split. Proses batch untuk generate.' : 'Belum ada bagian tercatat untukmu.'}</p>
+                  ? <p className="text-xs text-gray-500 italic">{bisaInput(currentUser) ? 'Belum ada split. Proses batch untuk generate.' : 'Belum ada bagian tercatat untuk Anda.'}</p>
                   : visDb.map(s => {
                     const rl = ROLE_LABELS[s.role] || { label: s.role, color: '#94a3b8', bg: 'rgba(148,163,184,0.12)' };
                     return (
@@ -206,7 +206,7 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                           <span className="px-2 py-0.5 rounded-sm text-[11px] font-bold" style={{ background: rl.bg, color: rl.color }}>{rl.label}</span>
                           <span className="text-sm text-gray-700">{s.user_name || '—'}</span>
                           {s.redistribusi_dari && (
-                            <span className="text-[11px] text-pink-700">dari {s.redistribusi_dari} — {detailProject.project_name} — Tahun {detailTranches.find(t => t.id === s.tranche_id)?.tranche_number ?? '-'}</span>
+                            <span className="text-[11px] text-pink-700">dari {s.redistribusi_dari} - {detailProject.project_name} - Tahun {detailTranches.find(t => t.id === s.tranche_id)?.tranche_number ?? '-'}</span>
                           )}
                         </div>
                         <div className="text-right">
@@ -223,7 +223,7 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                 <h3 className="text-sm font-bold text-gray-700 mb-1"><IkonTeks nama="👥" />Support per Tahun Pencairan</h3>
                 <p className="text-[11px] text-gray-600 mb-2 leading-relaxed">
                   Diambil otomatis dari <strong>ticket Troubleshooting yang berstatus Solved</strong> dan dari
-                  <strong> jadwal Troubleshooting yang ditutup selesai</strong> — keduanya dibaca, karena
+                  <strong> jadwal Troubleshooting yang ditutup selesai</strong> - keduanya dibaca, karena
                   Troubleshooting memang tercatat di dua tempat. Yang menentukan tahunnya adalah tanggal
                   pekerjaan itu <strong>selesai</strong>, bukan tanggal dilaporkan. Tiap tahun dinilai ulang:
                   yang menangani boleh orang yang sama atau berbeda, dan yang tidak menangani di tahun itu
@@ -242,7 +242,7 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                         </div>
                         {th.orang.length === 0 ? (
                           <p className="text-[11px] text-gray-500 italic px-3 py-2">
-                            Belum ada Troubleshooting yang selesai di tahun ini — porsi Support tahun ini diserap PIC.
+                            Belum ada Troubleshooting yang selesai di tahun ini. Porsi Support tahun ini diserap PIC.
                           </p>
                         ) : th.orang.map(s => (
                           <div key={`${th.tahunKe}-${s.user_id}`} className="flex items-center justify-between px-3 py-1.5 border-t border-gray-50">

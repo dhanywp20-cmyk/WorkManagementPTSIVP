@@ -78,7 +78,7 @@ export function BagianProjectForm({
         </div>
         <p className="text-xs text-cyan-700 mb-3">
           Kategori ini otomatis membuat draft lokasi di <strong>Project Progress</strong>.
-          Tentukan rentang pengerjaannya di sini. Boleh dikosongkan — jadwalnya bisa diisi menyusul di Project Progress.
+          Tentukan rentang pengerjaannya di sini. Boleh dikosongkan. Jadwalnya bisa diisi menyusul di Project Progress.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField label="Mulai Pengerjaan">

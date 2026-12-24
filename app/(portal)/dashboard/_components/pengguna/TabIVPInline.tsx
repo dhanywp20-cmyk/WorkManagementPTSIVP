@@ -27,7 +27,7 @@ export function TabIVPInline({ activeTab, filteredIvpByUser, handleAddIvp, handl
       {activeTab === 'ivp' && (
         <div className="p-5 space-y-5">
           <div className="p-4 rounded-xl border border-violet-200 bg-violet-50">
-            <p className="text-xs font-bold text-violet-700 mb-2"><IkonTeks nama="➕" />Tambah Sales Handle (IVP / MVI) ke Divisi — <strong>per brand</strong></p>
+            <p className="text-xs font-bold text-violet-700 mb-2"><IkonTeks nama="➕" />Tambah Sales Handle (IVP / MVI) ke Divisi - <strong>per brand</strong></p>
             <div className="mb-3">
               <label className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Brand yang di-handle *</label>
               <div className="flex gap-2">

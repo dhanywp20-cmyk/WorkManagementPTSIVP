@@ -273,7 +273,7 @@ export default function OnboardingTour({ currentUser, visibleMenuKeys, forceShow
                 background: s.color, color: 'white', border: 'none', cursor: 'pointer',
                 boxShadow: `0 4px 14px ${s.color}40`, transition: 'opacity 0.15s',
               }}>
-                {isLast ? '🚀 Mulai Sekarang!' : 'Lanjut →'}
+                {isLast ? 'Selesai' : 'Lanjut →'}
               </button>
             </div>
           </div>

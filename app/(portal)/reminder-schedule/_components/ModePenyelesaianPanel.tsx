@@ -54,7 +54,7 @@ export function ModePenyelesaianPanel({
       <div className="px-5 py-4 bg-white border-b border-slate-100 text-slate-800 shrink-0 relative">
         <h3 className="text-slate-800 font-bold text-base"><Ikon nama="📍" ukuran="1em" className="inline-block align-[-0.12em]" /> {modeEditSaja ? 'Detail Pelaksanaan' : 'Mode Penyelesaian'}</h3>
         <p className="text-slate-500 text-[11px] mt-0.5">
-          {modeEditSaja ? 'Status tetap Completed — hanya detailnya yang disimpan' : 'Lengkapi data sebelum status jadi Completed'}
+          {modeEditSaja ? 'Status tetap Completed - hanya detailnya yang disimpan' : 'Lengkapi data sebelum status jadi Completed'}
         </p>
         <button aria-label="Tutup" onClick={batalkan}
           className="absolute top-3 right-3 w-8 h-8 rounded-kecil bg-black/5 text-slate-500 hover:text-rose-600 flex items-center justify-center font-bold text-sm">✕</button>
@@ -165,7 +165,7 @@ export function ModePenyelesaianPanel({
 
         {!modePenyelesaian && (
           <p role="status" className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-            Pilih mode pelaksanaan (ONSITE / REMOTE) di bagian atas dulu.
+            Pilih mode pelaksanaan (ONSITE / REMOTE) di bagian atas terlebih dahulu.
           </p>
         )}
         <div className="flex gap-3 pt-1">

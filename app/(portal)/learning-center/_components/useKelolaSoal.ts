@@ -67,10 +67,10 @@ export function useKelolaSoal(k: KelolaSoalKonteks) {
   };
 
   const handleAddManual = async () => {
-    if (!newQ.material_id) { setDialog({ type: 'error', message: 'Pilih materi terlebih dahulu!' }); return; }
-    if (!newQ.question.trim()) { setDialog({ type: 'error', message: 'Pertanyaan wajib diisi!' }); return; }
+    if (!newQ.material_id) { setDialog({ type: 'error', message: 'Pilih materi terlebih dahulu.' }); return; }
+    if (!newQ.question.trim()) { setDialog({ type: 'error', message: 'Pertanyaan wajib diisi.' }); return; }
     if (newQ.question_type !== 'essay' && (!newQ.option_a.trim() || !newQ.option_b.trim() || !newQ.option_c.trim() || !newQ.option_d.trim())) {
-      setDialog({ type: 'error', message: 'Semua pilihan jawaban (A, B, C, D) wajib diisi!' }); return;
+      setDialog({ type: 'error', message: 'Semua pilihan jawaban (A, B, C, D) wajib diisi.' }); return;
     }
     const mat = materials.find(m => m.id === newQ.material_id);
     const payload = newQ.question_type === 'essay'
@@ -95,7 +95,7 @@ export function useKelolaSoal(k: KelolaSoalKonteks) {
       setNewQ({ question: '', option_a: '', option_b: '', option_c: '', option_d: '', correct_answer: 'A', difficulty: 'medium', material_id: '', batch_name: '', question_type: 'abcd', model_answer: '', answer_format: 'text', gambar_url: '' });
     }
     load();
-    setDialog({ type: 'success', message: 'Soal berhasil ditambahkan!' });
+    setDialog({ type: 'success', message: 'Soal berhasil ditambahkan.' });
   };
   return { handleDelete, handleDeleteMatGroup, handleSaveEdit, handleAddManual };
 }

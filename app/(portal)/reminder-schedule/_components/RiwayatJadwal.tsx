@@ -29,7 +29,7 @@ export function RiwayatJadwal({
                 ? (guestUsers.find(g => g.username === detailReminder.created_by)?.full_name ?? detailReminder.created_by)
                 : detailReminder.sales_name) || null,
               waktu: detailReminder.created_at ?? null,
-              keterangan: `Diajukan${detailReminder.sales_division ? ` — ${detailReminder.sales_division}` : ''} · kategori ${detailReminder.category}`
+              keterangan: `Diajukan${detailReminder.sales_division ? ` - ${detailReminder.sales_division}` : ''} · kategori ${detailReminder.category}`
                 + (() => {
                   const namaPembuat = detailReminder.created_by
                     ? (guestUsers.find(g => g.username === detailReminder.created_by)?.full_name ?? detailReminder.created_by)
@@ -42,12 +42,12 @@ export function RiwayatJadwal({
               ...(detailReminder.assign_name?.trim()
                 ? [{ aksi: 'assign', oleh: detailReminder.assign_name,
                      waktu: detailReminder.due_date ?? detailReminder.created_at ?? null,
-                     keterangan: `Dikerjakan ${detailReminder.assign_name} — dari data jadwal` }]
+                     keterangan: `Dikerjakan ${detailReminder.assign_name} - dari data jadwal` }]
                 : []),
               ...(detailReminder.status === 'done'
                 ? [{ aksi: 'status_change', oleh: detailReminder.assign_name || null,
                      waktu: detailReminder.bast_date ?? detailReminder.due_date ?? null,
-                     keterangan: 'Ditandai selesai — dari data jadwal' }]
+                     keterangan: 'Ditandai selesai - dari data jadwal' }]
                 : []),
             ]} />
     

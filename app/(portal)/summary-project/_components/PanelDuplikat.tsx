@@ -58,7 +58,7 @@ export function PanelDuplikat({ currentUserName, onBerubah }: {
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <p className="text-xs text-gray-500">
-          Pilih project yang <b>dipertahankan</b>; yang satunya digabung ke sana. Lewati kalau memang project berbeda.
+          Pilih project yang <b>dipertahankan</b>; yang satunya digabung ke sana. Lewati bila memang project berbeda.
         </p>
         <label className="flex items-center gap-2 text-[11px] font-bold text-gray-500">
           Kemiripan min.

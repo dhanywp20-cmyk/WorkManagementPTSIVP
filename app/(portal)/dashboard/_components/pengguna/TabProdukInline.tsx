@@ -35,7 +35,7 @@ export function TabProdukInline({ activeTab, allUsers, getSupervisorsForTeam, ha
         <div className="p-5 space-y-5">
           <div className="p-4 rounded-xl border border-rose-200 bg-rose-50">
             <p className="text-xs font-bold text-rose-700 mb-1"><IkonTeks nama="🎯" />Routing Tipe Produk → Tim</p>
-            <Keterangan className="ml-1">Request diarahkan otomatis ke Supervisor tim sesuai tipe produk (Supervisor dicari live dari Struktur Organisasi — bukan hardcode nama). "LED &amp; LCD" boleh diarahkan ke 2 tim sekaligus (keduanya di-notify, 1 tim yang eksekusi).</Keterangan>
+            <Keterangan className="ml-1">Request diarahkan otomatis ke Supervisor tim sesuai tipe produk (Supervisor dicari live dari Struktur Organisasi, bukan hardcode nama). "LED &amp; LCD" boleh diarahkan ke 2 tim sekaligus (keduanya di-notify, 1 tim yang eksekusi).</Keterangan>
             <div className="grid grid-cols-1 formulir:grid-cols-3 gap-3">
               <div>
                 <label htmlFor="f-dashboard-components-modal-user-7" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Tipe Produk</label>
@@ -95,7 +95,7 @@ export function TabProdukInline({ activeTab, allUsers, getSupervisorsForTeam, ha
 
           <div className="p-4 rounded-xl border border-sky-200 bg-sky-50">
             <p className="text-xs font-bold text-sky-700 mb-1"><IkonTeks nama="🏷" />Sales Internal / External</p>
-            <Keterangan className="ml-1">Tandai akun Guest mana yang Sales Internal (pemilik akun, approve request dari Sales External) — dipakai pipeline, bukan tebakan dari divisi.</Keterangan>
+            <Keterangan className="ml-1">Tandai akun Guest mana yang Sales Internal (pemilik akun, approve request dari Sales External), dipakai pipeline, bukan tebakan dari divisi.</Keterangan>
             <div className="relative mb-3">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
               <input aria-label="Cari nama sales..." value={internalSearch} onChange={e => setInternalSearch(e.target.value)} placeholder="Cari nama sales..."

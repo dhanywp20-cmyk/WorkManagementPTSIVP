@@ -46,13 +46,13 @@ export function useTinjauInternal(k: TinjauInternalKonteks) {
     setInternalApproveSaving(false);
     setInternalApproveTarget(null);
     if (!allApproved) {
-      notify('success', 'Approve kamu tersimpan. Menunggu approve Sales Internal brand satunya (Kedua Brand).');
+      notify('success', 'Approve Anda tersimpan. Menunggu approve Sales Internal brand satunya (Kedua Brand).');
       logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'approve', module: 'reminder', target_id: r.id, target_name: r.project_name, notes: 'Internal review approved (menunggu reviewer kedua)' }).catch(() => {});
       fetchRemindersQuiet();
       setSaving(false);
       return;
     }
-    notify('success', 'Request diteruskan ke Admin/Manager!');
+    notify('success', 'Request diteruskan ke Admin/Manager.');
     logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'approve', module: 'reminder', target_id: r.id, target_name: r.project_name, notes: 'Internal review approved' }).catch(() => {});
     fetchRemindersQuiet();
 
@@ -72,7 +72,7 @@ export function useTinjauInternal(k: TinjauInternalKonteks) {
         `📍 *Lokasi  :* ${r.address || '-'}`,
         `✍️ *Direview:* ${currentUser?.full_name ?? '-'}`,
         '━━━━━━━━━━━━━━━━━━',
-        'Giliran kamu — silakan approve & tentukan pengerjaannya.',
+        'Giliran Anda. Silakan approve & tentukan pengerjaannya.',
         `🔗 ${appLink()}`,
       ].join('\n');
 
@@ -81,8 +81,8 @@ export function useTinjauInternal(k: TinjauInternalKonteks) {
         createNotification({
           user_id: t.id,
           type: 'reminder',
-          title: `✅ Request lolos review — perlu approval kamu`,
-          body: `${r.sales_name} — ${r.project_name}`,
+          title: `✅ Request lolos review - perlu approval Anda`,
+          body: `${r.sales_name} - ${r.project_name}`,
           action_url: '/reminder-schedule',
           ref_id: r.id,
           created_by: currentUser?.full_name ?? '',
@@ -97,7 +97,7 @@ export function useTinjauInternal(k: TinjauInternalKonteks) {
   const handleInternalRejectConfirm = async () => {
     const r = internalRejectTarget;
     if (!r) return;
-    if (!internalRejectReason.trim()) { notify('error', 'Alasan penolakan wajib diisi!'); return; }
+    if (!internalRejectReason.trim()) { notify('error', 'Alasan penolakan wajib diisi.'); return; }
     setInternalRejectSaving(true);
     const { error } = await supabase.from('reminders').update({
       status: 'cancelled',
@@ -114,7 +114,7 @@ export function useTinjauInternal(k: TinjauInternalKonteks) {
       if (salesUser?.phone_number) {
         const msg =
           `❌ *REQUEST JADWAL DITOLAK*\n\n` +
-          `Halo *${salesUser.full_name}*, request kamu untuk *${r.project_name}* ditolak oleh *${currentUser?.full_name}* (Sales Internal).\n\n` +
+          `Halo *${salesUser.full_name}*, request Anda untuk *${r.project_name}* ditolak oleh *${currentUser?.full_name}* (Sales Internal).\n\n` +
           `📝 *Alasan:* ${internalRejectReason.trim()}\n\n` +
           `Silakan hubungi ${currentUser?.full_name} atau ajukan ulang jika diperlukan.`;
         await sendFonnteWA(salesUser.phone_number, msg);
@@ -128,7 +128,7 @@ export function useTinjauInternal(k: TinjauInternalKonteks) {
   const handleAdminRejectConfirm = async () => {
     const r = adminRejectTarget;
     if (!r) return;
-    if (!adminRejectReason.trim()) { notify('error', 'Alasan penolakan wajib diisi!'); return; }
+    if (!adminRejectReason.trim()) { notify('error', 'Alasan penolakan wajib diisi.'); return; }
     setAdminRejectSaving(true);
     const { data: terubah, error } = await supabase.from('reminders').update({
       status: 'cancelled',
@@ -149,7 +149,7 @@ export function useTinjauInternal(k: TinjauInternalKonteks) {
       if (salesUser?.phone_number) {
         const msg =
           `❌ *REQUEST JADWAL DITOLAK*\n\n` +
-          `Halo *${salesUser.full_name}*, request kamu untuk *${r.project_name}* ditolak oleh *${currentUser?.full_name}*.\n\n` +
+          `Halo *${salesUser.full_name}*, request Anda untuk *${r.project_name}* ditolak oleh *${currentUser?.full_name}*.\n\n` +
           `📝 *Alasan:* ${adminRejectReason.trim()}\n\n` +
           `Silakan ajukan ulang jika diperlukan.`;
         await sendFonnteWA(salesUser.phone_number, msg);

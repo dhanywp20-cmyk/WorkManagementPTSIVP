@@ -40,7 +40,7 @@ export function TabAtasan({ ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, at
                 <label htmlFor="f-dashboard-components-modal-user-1" className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Sales Division</label>
                 <select id="f-dashboard-components-modal-user-1" value={atasanDiv} onChange={e => setAtasanDiv(e.target.value)}
                   className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-hidden focus:border-amber-400 focus:ring-2 focus:ring-amber-100 bg-white">
-                  <option value="">— Pilih Divisi —</option>
+                  <option value="">Pilih Divisi</option>
                   {nonIvpDivisions.map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
               </div>
@@ -49,9 +49,9 @@ export function TabAtasan({ ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, at
                 {supervisorCandidates.length === 0 ? (
                   <div className="text-[11px] text-rose-600 p-2 bg-rose-50 rounded-lg border border-rose-200"><IkonTeks nama="⚠" />Set jabatan user di Account Settings terlebih dahulu.</div>
                 ) : (
-                  <select aria-label="— Pilih Atasan —" value={atasanSupId} onChange={e => setAtasanSupId(e.target.value)}
+                  <select aria-label="Pilih Atasan" value={atasanSupId} onChange={e => setAtasanSupId(e.target.value)}
                     className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-hidden focus:border-amber-400 focus:ring-2 focus:ring-amber-100 bg-white">
-                    <option value="">— Pilih Atasan —</option>
+                    <option value="">Pilih Atasan</option>
                     {ATASAN_JABATAN.slice().reverse().map(tier => {
                       const list = supervisorCandidates.filter(u => u.jabatan === tier);
                       if (!list.length) return null;
@@ -60,7 +60,7 @@ export function TabAtasan({ ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, at
                         <optgroup key={tier} label={`${cfg.icon} ${tier}`}>
                           {list.map(u => (
                             <option key={u.id} value={u.id}>
-                              {u.full_name}{u.sales_division ? ` — ${u.sales_division}` : ''}
+                              {u.full_name}{u.sales_division ? ` - ${u.sales_division}` : ''}
                             </option>
                           ))}
                         </optgroup>

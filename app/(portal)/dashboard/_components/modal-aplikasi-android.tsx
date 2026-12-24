@@ -92,7 +92,7 @@ export function AplikasiAndroidInline() {
 
   const terbitkan = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!berkas) { setPesan({ tipe: 'gagal', teks: 'Pilih berkas APK dulu.' }); return; }
+    if (!berkas) { setPesan({ tipe: 'gagal', teks: 'Pilih berkas APK terlebih dahulu.' }); return; }
     const kodeN = Number(kode);
     setPesan(null);
     setProgres(0);

@@ -51,7 +51,7 @@ export function bersihkanLembar(v: unknown): Lembar | null {
 
 export function periksaHasilAV(b: Record<string, unknown>): IsianHasilAV | { galat: string } {
   const proyek_id = String(b.proyek_id ?? '');
-  if (!POLA_UUID.test(proyek_id)) return { galat: 'Pilih proyeknya dulu.' };
+  if (!POLA_UUID.test(proyek_id)) return { galat: 'Pilih proyeknya terlebih dahulu.' };
   const lembar = bersihkanLembar(b.lembar);
   if (!lembar) return { galat: 'Hasil kalkulator tidak terbaca.' };
   const judul = teks(b.judul, BATAS_HASIL.judul) || lembar.judul;

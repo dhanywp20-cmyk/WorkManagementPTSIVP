@@ -65,7 +65,7 @@ export function ImporPustaka({ jenis, ada, onTutup, onSelesai }: { jenis: JenisP
     onSelesai(`${h.baru ?? 0} entri baru, ${h.diperbarui ?? 0} diperbarui.`);
   });
   return (
-    <Modal buka onTutup={onTutup} ukuran="xl" judul={`Impor ${jenis.l.toLowerCase()} dari Excel`} keterangan="Isi template, lalu unggah. Baris dicek dulu sebelum disimpan."
+    <Modal buka onTutup={onTutup} ukuran="xl" judul={`Impor ${jenis.l.toLowerCase()} dari Excel`} keterangan="Isi template, lalu unggah. Baris dicek terlebih dahulu sebelum disimpan."
       footer={
         <div className="flex w-full flex-wrap items-center justify-end gap-2">
           <button type="button" onClick={onTutup} className={tombol}>Batal</button>

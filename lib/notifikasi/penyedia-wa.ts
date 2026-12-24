@@ -46,7 +46,7 @@ export const PENYEDIA_WA: DefinisiPenyedia[] = [
       'Cloud API hanya mengizinkan pesan teks bebas dalam 24 jam sesudah penerima '
       + 'membalas. Di luar jendela itu Meta mewajibkan template yang sudah disetujui. '
       + 'Notifikasi platform ini kebanyakan di luar jendela tersebut, jadi siapkan '
-      + 'template lebih dulu sebelum menjadikannya penyedia utama.',
+      + 'template terlebih dahulu sebelum menjadikannya penyedia utama.',
     kolom: [
       {
         kunci: 'whatsapp.meta_token',

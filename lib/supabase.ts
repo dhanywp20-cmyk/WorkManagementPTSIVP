@@ -148,7 +148,7 @@ if (process.env.NODE_ENV !== 'production') {
   const cek = periksaKonfigurasiServices();
   if (cek.servicesBelumDiset) {
     console.warn(
-      '[supabase] NEXT_PUBLIC_SUPABASE_SERVICES_URL / ANON_KEY belum di-set — ' +
+      '[supabase] NEXT_PUBLIC_SUPABASE_SERVICES_URL / ANON_KEY belum di-set. ' +
       'seluruh alur Team Services di Ticketing akan gagal.',
     );
   } else if (cek.urlSama) {

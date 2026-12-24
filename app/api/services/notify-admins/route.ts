@@ -18,7 +18,7 @@ interface RingkasanTicket {
 
 function susunPesan(t: RingkasanTicket): string {
   return [
-    '🔔 *TICKET MASUK — Servisindo*',
+    '🔔 *TICKET MASUK - Servisindo*',
     '━━━━━━━━━━━━━━━━━━',
     `📌 *Project:* ${t.project_name ?? '-'}`,
     `⚠️ *Issue:* ${t.issue_case ?? '-'}`,

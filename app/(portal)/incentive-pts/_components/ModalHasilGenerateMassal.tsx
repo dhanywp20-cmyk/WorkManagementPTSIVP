@@ -25,7 +25,7 @@ export function ModalHasilGenerateMassal({ bulkGenerateResult, setBulkGenerateRe
       <div className="space-y-3">
         <Bagian judul="Berhasil" warna="text-emerald-700" isi={bulkGenerateResult.berhasil} />
         <Bagian judul="Dilewati - sudah ada tahapan" warna="text-amber-700" isi={bulkGenerateResult.dilewati} />
-        <Bagian judul="Gagal" warna="text-rose-700" isi={bulkGenerateResult.gagal.map(g => `${g.nama} — ${g.alasan}`)} />
+        <Bagian judul="Gagal" warna="text-rose-700" isi={bulkGenerateResult.gagal.map(g => `${g.nama} - ${g.alasan}`)} />
       </div>
     </Modal>
   );

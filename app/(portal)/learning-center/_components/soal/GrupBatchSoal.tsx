@@ -111,7 +111,7 @@ export function GrupBatchSoal({ batchKeys, buangDraf, bukaTambahDiGrup, expanded
                     <div className="sticky top-0 z-20 -mx-3 -mt-3 mb-1 px-3 py-2.5 flex items-center gap-2 flex-wrap border-b"
                       style={{ background: '#fffbeb', borderColor: '#fde68a' }}>
                       <span className="text-[11px] font-bold text-amber-900 flex-1 min-w-[140px] leading-snug">
-                        Urutan diubah — belum disimpan.
+                        Urutan diubah. Belum disimpan.
                       </span>
                       <button type="button" disabled={sedangMenyimpan}
                         onClick={() => buangDraf(expandKey)}
@@ -174,7 +174,7 @@ export function GrupBatchSoal({ batchKeys, buangDraf, bukaTambahDiGrup, expanded
                               <span className="font-bold">Kunci referensi: </span>{q.model_answer}
                             </div>
                           ) : (
-                            <p className="text-xs text-slate-500 italic mb-2.5">Tidak ada kunci referensi — dinilai manual sepenuhnya oleh admin.</p>
+                            <p className="text-xs text-slate-500 italic mb-2.5">Tidak ada kunci referensi. Dinilai manual sepenuhnya oleh admin.</p>
                           )
                         ) : (
                         <div className="grid grid-cols-2 gap-1.5 mb-2.5">

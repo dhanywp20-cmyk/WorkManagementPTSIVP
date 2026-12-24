@@ -74,9 +74,9 @@ export function useUbahStatusRequest(k: UbahStatusRequestKonteks) {
       for (const u of penerima.values()) {
         const dia = u.id === currentUser.id;
         const pesan = (selesai && dia)
-          ? ['🎉 *Terima Kasih!*', garis,
-             `Halo *${u.full_name}*, request design ini sudah kamu tandai *Selesai*.`,
-             ringkas, garis, 'Terima kasih atas kerja kerasnya! 🙌',
+          ? ['✅ *Pekerjaan Selesai*', garis,
+             `Halo *${u.full_name}*, request design ini sudah Anda tandai *Selesai*.`,
+             ringkas, garis, 'Terima kasih.',
              `🔗 ${appLink()}`].join('\n')
           : [selesai ? '✅ *REQUEST DESIGN SELESAI*' : '🔄 *STATUS REQUEST DESIGN DIPERBARUI*', garis,
              `Halo *${u.full_name}*, status request berubah menjadi *${newStatus}* oleh *${currentUser.full_name}*:`,

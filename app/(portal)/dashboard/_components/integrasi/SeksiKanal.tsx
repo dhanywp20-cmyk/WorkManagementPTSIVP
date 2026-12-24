@@ -129,7 +129,7 @@ export function SeksiKanal({ cariEvent, cocokCari, kategori, p, seksi, setCariEv
                                 <div className="text-[12.5px] text-slate-700 truncate flex items-center gap-1.5">
                                   <span className="truncate">{e.label}</span>
                                   {!eventTersambung(e.key) && (
-                                    <span title="Titik pengirimannya belum menyebutkan kunci event ini — centang di baris ini belum berpengaruh, yang berlaku hanya saklar induk kanal di atas."
+                                    <span title="Titik pengirimannya belum menyebutkan kunci event ini. Centang di baris ini belum berpengaruh, yang berlaku hanya saklar induk kanal di atas."
                                       className="shrink-0 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
                                       style={{ background: 'rgba(245,158,11,0.14)', color: '#b45309' }}>
                                       belum aktif
@@ -139,7 +139,7 @@ export function SeksiKanal({ cariEvent, cocokCari, kategori, p, seksi, setCariEv
                                 <div className="text-[10px] text-slate-500 font-mono truncate">{e.key}</div>
                                 {dipilih.length > 0 && berlaku.length === 0 && (
                                   <div className="text-[11px] text-amber-700 font-semibold mt-0.5">
-                                    kanalnya dimatikan di atas — tidak terkirim
+                                    kanalnya dimatikan di atas. Tidak terkirim
                                   </div>
                                 )}
                               </div>
@@ -147,7 +147,7 @@ export function SeksiKanal({ cariEvent, cocokCari, kategori, p, seksi, setCariEv
                                 const on = dipilih.includes(k.key);
                                 return (
                                   <button key={k.key} type="button" onClick={() => toggleEvent(e.key, k.key)}
-                                    aria-label={`${e.label} — ${k.label}`} aria-pressed={on}
+                                    aria-label={`${e.label} - ${k.label}`} aria-pressed={on}
                                     className="flex justify-center">
                                     <span className="w-[18px] h-[18px] rounded-[5px] border-2 flex items-center justify-center transition-colors"
                                       style={{

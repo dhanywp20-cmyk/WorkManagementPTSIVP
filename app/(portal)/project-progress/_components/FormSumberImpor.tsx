@@ -113,7 +113,7 @@ export function FormSumberImpor({
             ) : (
               <p className="text-[11.5px] leading-relaxed" style={{ color: TEMA.samar }}>
                 AI menyusun checklist per produk (pasang, kabel, setting, tes). Hasilnya muncul di kotak teks untuk Anda periksa
-                dan ubah dulu - belum ada yang tersimpan. Berkas tidak disimpan di server.
+                dan ubah terlebih dahulu - belum ada yang tersimpan. Berkas tidak disimpan di server.
               </p>
             )}
           </div>

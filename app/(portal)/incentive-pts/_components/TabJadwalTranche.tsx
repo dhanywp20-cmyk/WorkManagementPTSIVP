@@ -92,7 +92,7 @@ export function TabJadwalTranche() {
                                 <span className={menyimpang ? 'font-bold text-amber-700' : ''}>{t.payment_year}</span>
                                 {menyimpang && (
                                   <span title={`Menurut skema seharusnya ${seharusnya} (BAST ${bast} + tahun ke-${tahunKe}). `
-                                    + 'Tahapan ini kemungkinan dibuat sebelum aturannya diperbaiki — hapus tahapannya lalu Generate ulang.'}
+                                    + 'Tahapan ini kemungkinan dibuat sebelum aturannya diperbaiki. Hapus tahapannya lalu Generate ulang.'}
                                     className="px-1.5 py-0.5 rounded-sm text-[11px] font-bold bg-amber-100 text-amber-700 whitespace-nowrap cursor-help">
                                     <IkonTeks nama="⚠" />harusnya {seharusnya}
                                   </span>

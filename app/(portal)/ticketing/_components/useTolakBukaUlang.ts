@@ -45,7 +45,7 @@ export function useTolakBukaUlang(k: TolakBukaUlangKonteks) {
 
   const confirmReject = async () => {
     if (!rejectTargetTicket) return;
-    if (!rejectReason.trim()) { notify("error", "Mohon isi alasan penolakan!"); return; }
+    if (!rejectReason.trim()) { notify("error", "Mohon isi alasan penolakan."); return; }
     try {
       setUploading(true);
       const { error } = await supabase
@@ -63,7 +63,7 @@ export function useTolakBukaUlang(k: TolakBukaUlangKonteks) {
               user_id: creatorUser.id,
               type: 'ticket',
               title: `❌ Ticket ditolak`,
-              body: `${rejectTargetTicket.project_name} — ${rejectReason.trim().slice(0, 80)}`,
+              body: `${rejectTargetTicket.project_name} - ${rejectReason.trim().slice(0, 80)}`,
               action_url: '/ticketing',
               ref_id: rejectTargetTicket.id,
               created_by: currentUser?.full_name || 'Admin',
@@ -76,7 +76,7 @@ export function useTolakBukaUlang(k: TolakBukaUlangKonteks) {
               message: [
                 '❌ *TICKET DITOLAK*',
                 '━━━━━━━━━━━━━━━━━━',
-                `Halo *${creatorUser.full_name}*, ticket kamu ditolak oleh *${currentUser?.full_name || 'Admin'}*:`,
+                `Halo *${creatorUser.full_name}*, ticket Anda ditolak oleh *${currentUser?.full_name || 'Admin'}*:`,
                 `📌 *Project :* ${rejectTargetTicket.project_name}`,
                 `⚠️ *Issue   :* ${rejectTargetTicket.issue_case}`,
                 `📝 *Alasan  :* ${rejectReason.trim()}`,
@@ -125,21 +125,21 @@ export function useTolakBukaUlang(k: TolakBukaUlangKonteks) {
           .eq("username", rhTM.username).maybeSingle() : { data: null };
         if (reopenHandler?.phone_number) {
           const waMsg = [
-            "🔓 *Ticket Re-opened ke Kamu*",
+            "🔓 *Ticket Re-opened ke Anda*",
             "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
             `Halo *${reopenHandler?.full_name || "Handler"}*, ticket dibuka kembali:`,
             "",
             `📌 *Project :* ${reopenTargetTicket.project_name}`,
             `⚠️ *Issue   :* ${reopenTargetTicket.issue_case}`,
             "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
-            "Mohon segera ditangani. Semangat! 💪",
+            "Mohon segera ditangani.",
             `🔗 ${appLink()}`,
           ].join("\n");
           await sendWANotif({ type: "reminder_wa", event: "ticket.reopened", target: reopenHandler.phone_number, message: waMsg });
         }
       } catch { }
       await fetchData();
-      setLoadingMessage("✅ Ticket berhasil dibuka kembali!");
+      setLoadingMessage("✅ Ticket berhasil dibuka kembali.");
       setTimeout(() => {
         setShowLoadingPopup(false);
         setUploading(false);

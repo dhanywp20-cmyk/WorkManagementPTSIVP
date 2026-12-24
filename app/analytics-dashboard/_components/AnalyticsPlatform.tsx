@@ -187,9 +187,9 @@ export function AnalyticsPlatform({
                       <Row key={p.id} dot="#7c3aed" title={p.project_name} sub={`${p.sales_name} · ${fmtD(p.created_at)}`} badge="PENDING" badgeBg="#faf5ff" badgeColor="#6d28d9" badgeBorder="#e9d5ff" />
                     ))}
                   </Panel>
-                  <Panel title={`My Tasks — ${user.full_name.split(' ')[0]}`} icon="📋" color="#059669" borderClr="rgba(5,150,105,0.22)">
+                  <Panel title={`My Tasks - ${user.full_name.split(' ')[0]}`} icon="📋" color="#059669" borderClr="rgba(5,150,105,0.22)">
                     {!(stats?.myTodayReminders?.length) && !(stats?.myOpenTickets?.length)
-                      ? <Empty emoji="🎉" msg="Tidak ada task aktif untukmu" />
+                      ? <Empty emoji="🎉" msg="Tidak ada task aktif untuk Anda" />
                       : <>
                           {(stats?.myTodayReminders ?? []).map(r => (<Row key={r.id} dot="#059669" title={r.project_name} sub={`📅 ${r.category} · Hari ini`} badge="TODAY" badgeBg="#d1fae5" badgeColor="#065f46" badgeBorder="#6ee7b7" />))}
                           {(stats?.myOpenTickets ?? []).map(t => (<Row key={t.id} dot={t.status==='Overdue'?'#dc2626':'#059669'} title={t.project_name} sub={`🎫 Tiket · ${t.status}`} badge={t.status} badgeBg={t.status==='Overdue'?'#fee2e2':'#d1fae5'} badgeColor={t.status==='Overdue'?'#991b1b':'#065f46'} badgeBorder={t.status==='Overdue'?'#fca5a5':'#6ee7b7'} />))}

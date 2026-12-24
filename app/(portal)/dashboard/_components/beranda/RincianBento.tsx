@@ -25,7 +25,7 @@ export function UbinMenunggu({ d, antrean, openMenu }: Sel & { antrean: BarisAnt
   const total = antrean.reduce((n, a) => n + a.jumlah, 0);
   const tampil = antrean.slice(0, ANTREAN_TAMPIL);
   return (
-    <KartuAngka d={d} judul="Menunggu keputusan" nilai={total} satuan={total ? 'hal perlu ditindak' : 'semua beres'} warnaNilai={total ? '#b45309' : undefined}>
+    <KartuAngka d={d} judul="Menunggu keputusan" nilai={total} satuan={total ? 'hal perlu ditindak' : 'semua selesai'} warnaNilai={total ? '#b45309' : undefined}>
       {total === 0 ? <p className="bb-catatan text-emerald-700">✓ Tidak ada antrean yang tertunda.</p> : (
         <div className="flex flex-col -mb-1">
           {tampil.map(a => (
@@ -146,7 +146,7 @@ export function KartuNilaiSales({ d, s, openMenu }: Sel & { s: SorotanModul; ope
   if (!r) return null;
   return (
     <Kartu judul="Nilai dari Sales" d={d} onBuka={() => openMenu('form-bast')}
-      kalimat={r.jumlah === 0 ? undefined : <>Rata-rata {fmtId(r.rata)} dari 5 — {r.rata >= 4.5 ? 'sangat memuaskan' : r.rata >= 4 ? 'memuaskan' : r.rata >= 3 ? 'cukup, perlu dijaga' : 'perlu perbaikan'}.</>}>
+      kalimat={r.jumlah === 0 ? undefined : <>Rata-rata {fmtId(r.rata)} dari 5 - {r.rata >= 4.5 ? 'sangat memuaskan' : r.rata >= 4 ? 'memuaskan' : r.rata >= 3 ? 'cukup, perlu dijaga' : 'perlu perbaikan'}.</>}>
       {r.jumlah === 0 ? <Kosong teks="Belum ada review." /> : (
         <>
           <div className="flex items-baseline gap-1.5 mb-2.5">

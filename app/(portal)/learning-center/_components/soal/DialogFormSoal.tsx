@@ -30,7 +30,7 @@ export function DialogFormSoal({ handleAddManual, materials, modeGrup, newQ, set
               <p className="text-[11px] font-bold text-emerald-800 uppercase tracking-widest mb-0.5">Disimpan ke</p>
               <p className="text-[13px] text-emerald-900 leading-snug">
                 <span className="font-bold">
-                  {materials.find(m => m.id === newQ.material_id)?.materi_name ?? '— materi belum dipilih —'}
+                  {materials.find(m => m.id === newQ.material_id)?.materi_name ?? 'materi belum dipilih'}
                 </span>
                 {' · '}
                 {newQ.batch_name.trim()
@@ -96,7 +96,7 @@ export function DialogFormSoal({ handleAddManual, materials, modeGrup, newQ, set
                 {(newQ.answer_format ?? 'text') === 'image' && (
                   <p className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 mt-2 leading-relaxed">
                     Peserta akan diminta mengunggah foto. Fotonya dikecilkan di perangkat peserta
-                    sebelum dikirim, jadi tidak memberatkan kuota — foto 5 MB dari kamera ponsel
+                    sebelum dikirim, jadi tidak memberatkan kuota. Foto 5 MB dari kamera ponsel
                     menjadi sekitar 250 KB.
                   </p>
                 )}
@@ -104,7 +104,7 @@ export function DialogFormSoal({ handleAddManual, materials, modeGrup, newQ, set
               <div>
                 <label htmlFor="f-learning-center-components-questionspage-9" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
                   Kunci / Referensi Jawaban
-                  <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">Optional — hanya untuk bantu admin menilai, tidak dilihat peserta</span>
+                  <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">Optional, hanya untuk bantu admin menilai, tidak dilihat peserta</span>
                 </label>
                 <textarea id="f-learning-center-components-questionspage-9" value={newQ.model_answer} onChange={e => setNewQ(p => ({ ...p, model_answer: e.target.value }))}
                   rows={3} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400 resize-none"

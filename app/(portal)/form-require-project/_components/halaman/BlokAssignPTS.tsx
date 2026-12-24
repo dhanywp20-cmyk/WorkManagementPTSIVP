@@ -26,7 +26,7 @@ export function BlokAssignPTS({ assignModal, currentUser, fetchMessages, fetchRe
           onClose={() => setAssignModal({ open: false, req: null, roomIdx: 0 })}
           onAssigned={() => {
             setAssignModal({ open: false, req: null, roomIdx: 0 });
-            notify('success', `Request diproses!`);
+            notify('success', `Request diproses.`);
             fetchRequests();
             if (selectedRequest?.id === assignModal.req?.id) {
               if (assignModal.roomIdx === 0) {

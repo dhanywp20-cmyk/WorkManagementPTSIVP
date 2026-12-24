@@ -4,8 +4,8 @@ const t = <const K extends string>(kunci: K, label: string, bawaan: string, cata
   kolom('teks', kunci, label, bawaan, catatan ? { catatan } : {});
 
 const formMasuk = [
-  t('judulKartuLogin', 'Judul kartu', 'Selamat datang'),
-  t('subjudulKartuLogin', 'Kalimat di bawah judul', 'Masuk ke akun Anda untuk melanjutkan.'),
+  t('judulKartuLogin', 'Judul kartu', 'Login'),
+  t('subjudulKartuLogin', 'Kalimat di bawah judul', 'Gunakan akun yang terdaftar.'),
   t('tabMasukLogin', 'Tab masuk', 'Masuk'),
   t('tabDaftarLogin', 'Tab daftar', 'Daftar akun'),
   t('labelEmailLogin', 'Label email', 'Email'),
@@ -15,11 +15,11 @@ const formMasuk = [
   t('lihatSandiLogin', 'Tombol mata (pembaca layar)', 'Tampilkan password'),
   t('tutupSandiLogin', 'Tombol mata saat terbuka', 'Sembunyikan password'),
   t('lupaSandiLogin', 'Tautan lupa password', 'Lupa password?'),
-  t('tombolLogin', 'Tombol masuk', 'Masuk ke Portal'),
+  t('tombolLogin', 'Tombol masuk', 'Masuk'),
   t('tombolCekLogin', 'Tombol saat memeriksa', 'Memeriksa akun…'),
-  t('kepalaKartuLogin', 'Catatan di bawah tombol', 'Akses khusus tim PTS & mitra internal'),
+  t('kepalaKartuLogin', 'Catatan di bawah tombol', 'Akses terbatas untuk tim PTS dan mitra terdaftar'),
   t('berhasilLogin', 'Judul saat berhasil', 'Login berhasil'),
-  t('subBerhasilLogin', 'Kalimat saat berhasil', 'Membuka portal…'),
+  t('subBerhasilLogin', 'Kalimat saat berhasil', 'Memuat dashboard…'),
   t('kakiLogin', 'Teks hak cipta', '© {tahun} {perusahaan} · {kredit}', '{tahun}, {perusahaan}, dan {kredit} terisi otomatis.'),
 ] as const;
 
@@ -49,7 +49,7 @@ const formDaftar = [
   t('tombolDaftar', 'Tombol daftar', 'Daftar akun'),
   t('tombolProsesDaftar', 'Tombol saat mendaftar', 'Mendaftarkan…'),
   t('berhasilDaftar', 'Judul saat berhasil daftar', 'Pendaftaran berhasil'),
-  t('teksBerhasilDaftar', 'Kalimat berhasil daftar', 'Akun Anda akan diverifikasi admin. Anda dihubungi setelah akun diaktifkan.'),
+  t('teksBerhasilDaftar', 'Kalimat berhasil daftar', 'Akun akan diverifikasi oleh admin. Pemberitahuan dikirim setelah akun aktif.'),
   t('teksBerhasilKodeDaftar', 'Kalimat berhasil daftar dengan kode acara', 'Akun Anda langsung aktif untuk Learning Center. Silakan masuk sekarang.'),
   t('kembaliDaftar', 'Tombol kembali', 'Kembali ke halaman masuk'),
 ] as const;
@@ -101,18 +101,18 @@ const duaFaktor = [
 ] as const;
 
 const pesan = [
-  t('pesanSalahLogin', 'Email / password salah', 'Email atau password salah!'),
+  t('pesanSalahLogin', 'Email / password salah', 'Email atau password salah.'),
   t('pesanGagalLogin', 'Login gagal', 'Login gagal. Coba lagi.'),
-  t('pesanNamaDaftar', 'Nama kosong', 'Nama lengkap wajib diisi!'),
-  t('pesanEmailDaftar', 'Email kosong', 'Email wajib diisi!'),
+  t('pesanNamaDaftar', 'Nama kosong', 'Nama lengkap wajib diisi.'),
+  t('pesanEmailDaftar', 'Email kosong', 'Email wajib diisi.'),
   t('pesanFormatDaftar', 'Format email salah', 'Masukkan alamat email yang valid (contoh: nama@perusahaan.com).'),
-  t('pesanPanjangDaftar', 'Password terlalu pendek', 'Password minimal 8 karakter!'),
-  t('pesanKapitalDaftar', 'Password tanpa huruf kapital', 'Password harus mengandung minimal 1 huruf kapital!'),
-  t('pesanAngkaDaftar', 'Password tanpa angka', 'Password harus mengandung minimal 1 angka!'),
-  t('pesanUlangDaftar', 'Konfirmasi tidak sama', 'Konfirmasi password tidak cocok!'),
-  t('pesanDivisiDaftar', 'Divisi belum dipilih', 'Pilih divisi!'),
+  t('pesanPanjangDaftar', 'Password terlalu pendek', 'Password minimal 8 karakter.'),
+  t('pesanKapitalDaftar', 'Password tanpa huruf kapital', 'Password harus mengandung minimal 1 huruf kapital.'),
+  t('pesanAngkaDaftar', 'Password tanpa angka', 'Password harus mengandung minimal 1 angka.'),
+  t('pesanUlangDaftar', 'Konfirmasi tidak sama', 'Konfirmasi password tidak cocok.'),
+  t('pesanDivisiDaftar', 'Divisi belum dipilih', 'Pilih divisi.'),
   t('pesanTipeDaftar', 'Tipe PTS belum dipilih', 'Pilih tipe PTS!'),
-  t('pesanUnitDaftar', 'Divisi Sales belum dipilih', 'Pilih sales division!'),
+  t('pesanUnitDaftar', 'Divisi Sales belum dipilih', 'Pilih sales division.'),
   t('pesanGagalDaftar', 'Pendaftaran gagal', 'Pendaftaran gagal.'),
   t('pesanAkunLupa', 'Reset: akun kosong', 'Masukkan email atau username.'),
   t('pesanKirimLupa', 'Reset: gagal kirim', 'Gagal mengirim OTP.'),

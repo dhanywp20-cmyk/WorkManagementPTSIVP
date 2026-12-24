@@ -161,7 +161,7 @@ async function main() {
   const msg1 = k1.find(q => q.tabel === 'project_messages' && q.op === 'insert');
   cek('handler: Approved -> In Progress tersimpan', r1.ok === true && JSON.stringify(upd1?.nilai) === '{"status":"in_progress"}', JSON.stringify(r1));
   cek('pesan chat sama dengan aplikasi', JSON.stringify(msg1?.nilai).includes('🔄 Status diupdate menjadi: IN PROGRESS'));
-  cek('badge in-app ke requester (notifyProjectStatusChange)', e1.inApp.some(n => n.user_id === 's-1' && n.title === '🏗️ BCA Menara — 🔄 Sedang Diproses'));
+  cek('badge in-app ke requester (notifyProjectStatusChange)', e1.inApp.some(n => n.user_id === 's-1' && n.title === '🏗️ BCA Menara - 🔄 Sedang Diproses'));
   cek('WA ke Sales: STATUS REQUEST DESIGN DIPERBARUI, event project.updated',
     e1.wa.some(w => w.target === '0815' && w.pesan.includes('*STATUS REQUEST DESIGN DIPERBARUI*') && w.event === 'project.updated'));
   cek('audit status_change', e1.audit.some(a => a.action === 'status_change' && a.old_value === 'approved' && a.new_value === 'in_progress'));
@@ -192,8 +192,8 @@ async function main() {
   cek('admin approve & assign: nama + uuid handler, status approved', r5.ok === true
     && JSON.stringify(upd5?.nilai).includes('"assign_name":"Budi","assign_user_id":"u-2","status":"approved"'), JSON.stringify(upd5?.nilai));
   cek('pesan sistem approve', JSON.stringify(k5.find(q => q.tabel === 'project_messages')?.nilai).includes('✅ Request diapprove oleh Admin Satu. Assigned ke Tim PTS: Budi.'));
-  cek('WA ke handler (project.assigned) + badge', e5.wa.some(w => w.target === '0814' && w.event === 'project.assigned' && w.pesan.includes('Assigned ke Kamu'))
-    && e5.inApp.some(n => n.user_id === 'u-2' && n.title === '🏗️ Request design di-assign ke kamu'));
+  cek('WA ke handler (project.assigned) + badge', e5.wa.some(w => w.target === '0814' && w.event === 'project.assigned' && w.pesan.includes('Assigned ke Anda'))
+    && e5.inApp.some(n => n.user_id === 'u-2' && n.title === '🏗️ Request design di-assign ke Anda'));
 
   const e6 = efekTiruan();
   const { db: d6, kueri: k6 } = klienTiruan(jawabReq(dasarReq));
@@ -268,10 +268,10 @@ async function main() {
   cek('approve: Pending + handler, dijaga status Waiting Approval', r16.ok === true
     && JSON.stringify(upd16?.nilai) === '{"status":"Pending","assign_name":"Budi"}' && upd16!.filter.includes('eq:status,Waiting Approval'));
   cek('Sales pembuat dikabari & handler dapat WA', e16.inApp.some(n => n.user_id === 's-1' && n.title === '🎫 Ticket disetujui')
-    && e16.wa.some(w => w.target === '0814' && w.pesan.includes('Ticket Assigned ke Kamu')));
+    && e16.wa.some(w => w.target === '0814' && w.pesan.includes('Ticket Assigned ke Anda')));
   const e17 = efekTiruan();
   const r17 = await jalankanAksi('tiket_setujui', { id: menunggu.id, handler: 'Budi' }, ctx(klienTiruan(jawabTiket(menunggu, 0)).db, admin, e17.efek));
-  cek('sudah diproses penyetuju lain (0 baris): gagal tanpa kabar', !r17.ok && /sudah diproses lebih dulu/.test(String(r17.galat)) && e17.wa.length === 0);
+  cek('sudah diproses penyetuju lain (0 baris): gagal tanpa kabar', !r17.ok && /sudah diproses sebelumnya/.test(String(r17.galat)) && e17.wa.length === 0);
   const dirouting = { ...menunggu, status: 'Pending', routing_status: 'supervisor_assign', assigned_supervisor_id: 'sup-1' };
   const { db: d18, kueri: k18 } = klienTiruan(jawabTiket(dirouting));
   const r18 = await jalankanAksi('tiket_setujui', { id: menunggu.id, handler: 'saya' },

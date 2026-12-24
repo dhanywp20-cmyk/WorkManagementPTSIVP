@@ -73,7 +73,7 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
       new_value: `${formatDate(newDate)} ${newTime}`.trim(),
       notes: reason ? `Re-schedule: ${reason}` : 'Re-schedule',
     }).catch(() => {});
-    notify('success', `Jadwal berhasil dipindah ke ${formatDate(newDate)}!`);
+    notify('success', `Jadwal berhasil dipindah ke ${formatDate(newDate)}.`);
     try {
       const { data: handlerUser } = await supabase
         .from('users').select('phone_number, full_name')
@@ -82,7 +82,7 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
       if (handlerUser?.phone_number) {
         const msg =
           `📅 *JADWAL DIUBAH*\n\n` +
-          `Halo *${handlerUser.full_name}*, jadwal kamu telah di-reschedule:\n\n` +
+          `Halo *${handlerUser.full_name}*, jadwal Anda telah di-reschedule:\n\n` +
           `*Project: ${rescheduleTarget.project_name}*\n` +
           `*Kategori: ${rescheduleTarget.category}*\n` +
           `📦 *Product: ${rescheduleTarget.product ?? '-'}*\n` +
@@ -119,7 +119,7 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
 
     const msg =
       `📋 *REMINDER JADWAL*\n\n` +
-      `Halo *${handlerData.full_name}*, ada jadwal yang perlu kamu kerjakan:\n\n` +
+      `Halo *${handlerData.full_name}*, ada jadwal yang perlu Anda kerjakan:\n\n` +
       `*Nama Project: ${r.project_name}*\n` +
       `*Deskripsi: ${r.description}*\n` +
       `*Kategori: ${r.category}*\n` +
@@ -135,7 +135,7 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
 
     const result = await sendFonnteWA(handlerData.phone_number, msg, { reminderType: 'manual', reminderId: r.id }, 'reminder.new_schedule');
     setSendingWA(null);
-    if (result.ok) notify('success', `WA berhasil dikirim ke ${handlerData.full_name}!`);
+    if (result.ok) notify('success', `WA berhasil dikirim ke ${handlerData.full_name}.`);
     else notify('error', `Gagal kirim WA: ${result.reason ?? 'Unknown error'}`);
   };
 
@@ -149,7 +149,7 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
       const titleStyle = { font:{name:'Arial',bold:true,sz:14,color:{rgb:'0E7490'}}, alignment:{horizontal:'left',vertical:'center'} };
       const COLS = 14;
       const data: any[][] = [
-        [{ v:'\uD83D\uDDD3\uFE0F Request Schedule \u2014 PTS IVP', t:'s', s:titleStyle }, ...Array(COLS-1).fill({v:'',t:'s',s:{}})],
+        [{ v:'\uD83D\uDDD3\uFE0F Request Schedule - PTS IVP', t:'s', s:titleStyle }, ...Array(COLS-1).fill({v:'',t:'s',s:{}})],
         [{ v:`Tanggal Export: ${exportDate} | Total: ${filteredReminders.length} data`, t:'s', s:{font:{name:'Arial',sz:10,color:{rgb:'6B7280'}}} }, ...Array(COLS-1).fill({v:'',t:'s',s:{}})],
         Array(COLS).fill({v:'',t:'s',s:{}}),
         ['No','Project','Product','Kategori','Sales','Divisi','Assign To','Status','Prioritas','Tanggal','Waktu','PIC','Telepon PIC','Catatan'].map(h=>({v:h,t:'s',s:hdr})),
@@ -174,7 +174,7 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, '\uD83D\uDDD3\uFE0F Request Schedule');
       XLSX.writeFile(wb, `ReminderSchedule_PTS_${tanggalLokal()}.xlsx`, { bookType:'xlsx', type:'binary', cellStyles:true });
-      notify('success', 'Export Excel berhasil!');
+      notify('success', 'Export Excel berhasil.');
     };
     loadXLSX(runExport, () => notify('error', 'Gagal memuat library Excel.'));
   };

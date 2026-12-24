@@ -23,13 +23,13 @@ function AnalyticStat({ accent, label, value, subs, perhatian, beres, onBuka }: 
 }) {
   return (
     <button type="button" onClick={onBuka} data-perhatian={perhatian?.nada}
-      title={perhatian ? `${perhatian.jumlah} ${perhatian.label} — buka ${label}` : `Buka ${label}`}
+      title={perhatian ? `${perhatian.jumlah} ${perhatian.label} - buka ${label}` : `Buka ${label}`}
       className="bb-stat rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 relative overflow-hidden text-left w-full">
       <span className="absolute left-0 top-0 bottom-0 w-1" style={{ background: accent, opacity: perhatian ? 1 : 0.55 }} />
       <div className="flex items-start justify-between gap-2">
         <div className="text-2xl sm:text-3xl sm:leading-9 font-black tabular-nums leading-none" style={{ color: '#0f172a' }}>{value}</div>
         {perhatian ? <span className="bb-stat-pil" data-nada={perhatian.nada}><i aria-hidden="true" />{perhatian.jumlah} {perhatian.label}</span>
-          : beres && value > 0 ? <span className="bb-stat-pil" data-nada="hijau">✓ Beres</span> : null}
+          : beres && value > 0 ? <span className="bb-stat-pil" data-nada="hijau">✓ Selesai</span> : null}
       </div>
       <div className="text-[11px] sm:text-[13px] font-bold mt-1 leading-tight" style={{ color: '#1e293b' }}>{label}</div>
       <div className="flex gap-2 sm:gap-3 mt-2 sm:mt-2.5">

@@ -96,11 +96,11 @@ export function useFormLaporan(k: FormLaporanKonteks) {
   const handleSave = async () => {
     const targetUserId = isAdmin ? formUserId : currentUser?.id ?? '';
     const targetUser = teamUsers.find(u => u.id === targetUserId) ?? currentUser;
-    if (!formDate) { notify('error', 'Tanggal wajib dipilih!'); return; }
-    if (!targetUserId) { notify('error', 'Pilih anggota team!'); return; }
+    if (!formDate) { notify('error', 'Tanggal wajib dipilih.'); return; }
+    if (!targetUserId) { notify('error', 'Pilih anggota team.'); return; }
     if (!editingId) {
       const existing = await fetchExistingReport(targetUserId, formDate);
-      if (existing) { notify('error', `Report ${targetUser?.full_name} tgl ${formatDate(formDate)} sudah ada!`); return; }
+      if (existing) { notify('error', `Report ${targetUser?.full_name} tgl ${formatDate(formDate)} sudah ada.`); return; }
     }
     setSaving(true);
     if (isAdmin && teamEntries.length) {
@@ -130,7 +130,7 @@ export function useFormLaporan(k: FormLaporanKonteks) {
     if (!result.ok) { notify('error', 'Gagal menyimpan: ' + result.error); setSaving(false); return; }
     hapusDraf();
     void logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: editingId ? 'update' : 'create', module: 'daily-report', target_id: editingId ?? formDate, target_name: `Report ${targetUser?.full_name} - ${formDate}` });
-    notify('success', editingId ? 'Report diperbarui!' : 'Report berhasil disimpan!');
+    notify('success', editingId ? 'Report diperbarui.' : 'Report berhasil disimpan.');
     setSaving(false); setFormOpen(false); setEditingId(null);
     loadReports(); loadLiveData();
   };

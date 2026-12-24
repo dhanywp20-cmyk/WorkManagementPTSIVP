@@ -34,7 +34,7 @@ export function FilterProyekInsentif() {
           )}
           <div className="flex items-center gap-2 flex-wrap">
             {bisaInput(currentUser) && (
-              <span className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200"><IkonTeks nama="✏" />Kamu bisa input nominal</span>
+              <span className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200"><IkonTeks nama="✏" />Anda bisa input nominal</span>
             )}
             {bisaInput(currentUser) && <PanelEksporSummary />}
             {kandidatMassal.length > 0 && (
@@ -70,10 +70,10 @@ export function FilterProyekInsentif() {
               </p>
               <p className="text-[11px] text-amber-800 leading-relaxed mt-0.5">
                 Nama proyeknya sama dan tanggal BAST-nya berdekatan (selisih maksimal 7 hari),
-                tapi jadwalnya terpisah — biasanya Konfigurasi dan Training yang dijadwalkan
+                tapi jadwalnya terpisah. Biasanya Konfigurasi dan Training yang dijadwalkan
                 di hari berbeda dan ditutup dengan dua BAST berurutan. Selama belum
                 digabungkan, masing-masing punya pool nominal sendiri.
-                <b> Periksa dulu:</b> kalau ini memang dua kontrak berbeda, biarkan terpisah.
+                <b> Periksa terlebih dahulu:</b> bila ini memang dua kontrak berbeda, biarkan terpisah.
               </p>
             </div>
             <div className="divide-y divide-amber-200">
@@ -105,14 +105,14 @@ export function FilterProyekInsentif() {
               <p className="text-[11px] text-sky-800 leading-relaxed mt-0.5">
                 {tanpaMode.length > 0 && (
                   <>
-                    <b>{tanpaMode.length} proyek tanpa mode penyelesaian</b> (Remote/Onsite) — proyek ini
+                    <b>{tanpaMode.length} proyek tanpa mode penyelesaian</b> (Remote/Onsite) - proyek ini
                     akan <b>gagal</b> saat Process Batch karena porsinya tidak bisa dihitung.
                     Isi dari Request Schedule, atau lewat tombol Input Nominal.{' '}
                   </>
                 )}
                 {tanpaBrand.length > 0 && (
                   <>
-                    <b>{tanpaBrand.length} proyek tanpa brand</b> — masih ikut terhitung, tapi terlihat
+                    <b>{tanpaBrand.length} proyek tanpa brand</b> - masih ikut terhitung, tapi terlihat
                     oleh semua petugas apa pun lingkup brand-nya. Klik lencana brand di baris proyeknya
                     untuk menetapkan MVI / IVP / Kedua Brand.
                   </>

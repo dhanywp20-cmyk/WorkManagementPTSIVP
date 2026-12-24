@@ -90,7 +90,7 @@ export function useSimpanJadwal(k: SimpanJadwalKonteks) {
       const teamTypeMap: Record<string, string> = { ivp: 'Team PTS IVP', mvi: 'Team PTS MVI', ump: 'Team PTS UMP' };
       const bulkLabelMap: Record<string, string> = { ivp: 'PTS IVP', mvi: 'PTS MVI', ump: 'PTS UMP' };
       const targets = teamUsers.filter(u => u.team_type === teamTypeMap[bulkTarget] && u.jabatan !== 'Manager');
-      if (targets.length === 0) { notify('error', 'Tidak ada anggota team yang ditemukan!'); return; }
+      if (targets.length === 0) { notify('error', 'Tidak ada anggota team yang ditemukan.'); return; }
       setSaving(true);
       const payloads = targets.flatMap(u => allDates.map(d => ({
         ...formData,
@@ -109,7 +109,7 @@ export function useSimpanJadwal(k: SimpanJadwalKonteks) {
           .select('id, project_name, address, sales_name, sales_division, assign_name, due_date, category, progress_start_date, progress_target_date'));
       if (bulkErr) { notify('error', 'Gagal menyimpan: ' + bulkErr.message); setSaving(false); return; }
       void syncNewRemindersToProgress((bulkRows ?? []) as ReminderSnapshot[]);
-      notify('success', `${payloads.length} reminder dibuat untuk Tim ${bulkLabelMap[bulkTarget]}${allDates.length > 1 ? ` (${allDates.length} hari)` : ''}!`);
+      notify('success', `${payloads.length} reminder dibuat untuk Tim ${bulkLabelMap[bulkTarget]}${allDates.length > 1 ? ` (${allDates.length} hari)` : ''}.`);
       for (const u of targets) {
         if (u.phone_number) {
           const msg = pesanJadwalBaru(u.full_name, formData, jadwalLine, appLink());
@@ -142,10 +142,10 @@ export function useSimpanJadwal(k: SimpanJadwalKonteks) {
         supervisor: alihKeSupervisor ? teamUsers.find(u => u.id === alihKeSupervisor[1]) : null,
         salesUserId, pelaku: currentUser,
         sinkronProgress: async rows => { void syncNewRemindersToProgress(rows); },
-        lapor: { tersimpan: n => notify('success', n > 1 ? `${n} reminder dibuat!` : 'Reminder ditambahkan!') },
+        lapor: { tersimpan: n => notify('success', n > 1 ? `${n} reminder dibuat.` : 'Reminder ditambahkan.') },
       });
       if (!hasil.ok) { notify('error', hasil.galat); setSaving(false); return; }
-      if (hasil.waPelaksana?.ok) notify('success', `WA notifikasi terkirim ke ${hasil.waPelaksana.nama}!`);
+      if (hasil.waPelaksana?.ok) notify('success', `WA notifikasi terkirim ke ${hasil.waPelaksana.nama}.`);
       setSaving(false);
       setShowFormModal(false);
       setView('list');
@@ -252,8 +252,8 @@ export function useSimpanJadwal(k: SimpanJadwalKonteks) {
         if (supUser?.id) {
           void createNotification({
             user_id: supUser.id, type: 'reminder',
-            title: '🔀 Jadwal dialihkan ke kamu',
-            body: `${formData.project_name} — pilih anggota tim yang mengerjakan`,
+            title: '🔀 Jadwal dialihkan ke Anda',
+            body: `${formData.project_name} - pilih anggota tim yang mengerjakan`,
             action_url: '/reminder-schedule', ref_id: editingReminder.id,
             created_by: currentUser?.full_name ?? 'Admin',
           });
@@ -264,7 +264,7 @@ export function useSimpanJadwal(k: SimpanJadwalKonteks) {
         if (assignee.full_name === currentUser?.full_name) {
           void createNotification({
             user_id: assignee.id, type: 'reminder',
-            title: '✏️ Jadwal kamu diperbarui',
+            title: '✏️ Jadwal Anda diperbarui',
             body: `${formData.project_name}`,
             action_url: '/reminder-schedule', ref_id: editingReminder.id,
             created_by: currentUser?.full_name ?? 'Admin',
@@ -286,7 +286,7 @@ export function useSimpanJadwal(k: SimpanJadwalKonteks) {
         }
       }
     }
-    notify('success', 'Reminder diperbarui!');
+    notify('success', 'Reminder diperbarui.');
 
     setSaving(false);
     setShowFormModal(false);

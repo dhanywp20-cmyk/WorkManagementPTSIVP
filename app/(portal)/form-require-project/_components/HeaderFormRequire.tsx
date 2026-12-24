@@ -17,7 +17,7 @@ export interface HeaderFormRequireProps {
 export function HeaderFormRequire({ bellDropdownOpen, handleOpenDetail, pimpinan, requests, setBellDropdownOpen, setShowNewFormModal }: HeaderFormRequireProps) {
   return (
     <>
-      <PageHeader icon="🏗️" title="Request Design Project" subtitle="IVP Product — AV Solution Request">
+      <PageHeader icon="🏗️" title="Request Design Project" subtitle="IVP Product - AV Solution Request">
         {(() => {
           const activeTickets = requests.filter(r => r.status === 'pending' || r.status === 'approved' || r.status === 'in_progress');
           if (activeTickets.length === 0) return null;

@@ -75,22 +75,22 @@ export function periksaSkema(sk: SkemaInsentif): MasalahSkema[] {
 
   const kategori = (sk.kategoriProyek ?? []).map(k => k.trim()).filter(Boolean);
   if (kategori.length === 0) {
-    masalah.push({ bidang: 'kategoriProyek', pesan: 'Minimal satu kategori proyek harus diisi — tanpa itu tidak ada proyek yang masuk daftar Incentive.' });
+    masalah.push({ bidang: 'kategoriProyek', pesan: 'Minimal satu kategori proyek harus diisi. Tanpa itu tidak ada proyek yang masuk daftar Incentive.' });
   }
   if (new Set(kategori.map(k => k.toLowerCase())).size !== kategori.length) {
     masalah.push({ bidang: 'kategoriProyek', pesan: 'Ada kategori proyek yang kembar.' });
   }
 
   const totalPorsi = bulat(sk.porsi.reduce((t, p) => t + (p.persen || 0), 0));
-  if (totalPorsi !== 100) masalah.push({ bidang: 'porsi', pesan: `Total porsi ${totalPorsi}% — harus tepat 100%.` });
+  if (totalPorsi !== 100) masalah.push({ bidang: 'porsi', pesan: `Total porsi ${totalPorsi}%. Harus tepat 100%.` });
 
   const kunci = sk.porsi.map(p => p.peran.trim().toLowerCase());
   if (new Set(kunci).size !== kunci.length) masalah.push({ bidang: 'porsi', pesan: 'Ada kunci peran yang kembar.' });
   if (kunci.some(k => !k)) masalah.push({ bidang: 'porsi', pesan: 'Ada peran tanpa kunci.' });
-  if (!kunci.includes('pic')) masalah.push({ bidang: 'porsi', pesan: 'Peran "pic" wajib ada — ia penerima utama.' });
+  if (!kunci.includes('pic')) masalah.push({ bidang: 'porsi', pesan: 'Peran "pic" wajib ada. Ia penerima utama.' });
 
   const totalTanpa = bulat(Object.values(sk.tanpaSupport).reduce((t, n) => t + (n || 0), 0));
-  if (totalTanpa !== 100) masalah.push({ bidang: 'tanpaSupport', pesan: `Total porsi tanpa support ${totalTanpa}% — harus tepat 100%.` });
+  if (totalTanpa !== 100) masalah.push({ bidang: 'tanpaSupport', pesan: `Total porsi tanpa support ${totalTanpa}%. Harus tepat 100%.` });
   for (const k of Object.keys(sk.tanpaSupport)) {
     if (!kunci.includes(k)) masalah.push({ bidang: 'tanpaSupport', pesan: `Peran "${k}" tidak ada di daftar porsi.` });
   }
@@ -101,7 +101,7 @@ export function periksaSkema(sk: SkemaInsentif): MasalahSkema[] {
   ] as const) {
     const total = bulat(Object.values(peta ?? {}).reduce((t, n) => t + (n || 0), 0));
     if (total !== 100) {
-      masalah.push({ bidang: 'managerSebagaiPic', pesan: `Manager-sebagai-PIC (${nama}) ${total}% — harus tepat 100%.` });
+      masalah.push({ bidang: 'managerSebagaiPic', pesan: `Manager-sebagai-PIC (${nama}) ${total}%. Harus tepat 100%.` });
     }
   }
 
@@ -115,7 +115,7 @@ export function periksaSkema(sk: SkemaInsentif): MasalahSkema[] {
     ] as const) {
       const total = bulat(Object.values(peta ?? {}).reduce((t, n) => t + (n || 0), 0));
       if (total !== 100) {
-        masalah.push({ bidang: 'porsiRemote', pesan: `Porsi Remote (${nama}) ${total}% — harus tepat 100%.` });
+        masalah.push({ bidang: 'porsiRemote', pesan: `Porsi Remote (${nama}) ${total}%. Harus tepat 100%.` });
       }
       for (const k of Object.keys(peta ?? {})) {
         if (k !== 'installer' && !kunci.includes(k)) {
@@ -134,7 +134,7 @@ export function periksaSkema(sk: SkemaInsentif): MasalahSkema[] {
     ] as const) {
       const total = bulat(Object.values(peta ?? {}).reduce((t, n) => t + (n || 0), 0));
       if (total !== 100) {
-        masalah.push({ bidang: 'supervisorSebagaiPic', pesan: `Supervisor-sebagai-PIC (${nama}) ${total}% — harus tepat 100%.` });
+        masalah.push({ bidang: 'supervisorSebagaiPic', pesan: `Supervisor-sebagai-PIC (${nama}) ${total}%. Harus tepat 100%.` });
       }
       for (const k of Object.keys(peta ?? {})) {
         if (k !== 'installer' && !kunci.includes(k)) {
@@ -147,19 +147,19 @@ export function periksaSkema(sk: SkemaInsentif): MasalahSkema[] {
   if (sk.installerAktif && (sk.installerRemotePersen || 0) <= 0) {
     masalah.push({
       bidang: 'installer',
-      pesan: 'PTS Daerah dinyalakan tapi porsinya 0% — isi porsinya, atau matikan saklarnya.',
+      pesan: 'PTS Daerah dinyalakan tapi porsinya 0%. Isi porsinya, atau matikan saklarnya.',
     });
   }
   if (sk.jendelaSupportBulan < 0) masalah.push({ bidang: 'jendela', pesan: 'Jendela penilaian support tidak boleh negatif.' });
 
   const totalTranche = bulat(sk.tranche.reduce((t, x) => t + (x.persen || 0), 0));
-  if (totalTranche !== 100) masalah.push({ bidang: 'tranche', pesan: `Total tahapan pencairan ${totalTranche}% — harus tepat 100%.` });
+  if (totalTranche !== 100) masalah.push({ bidang: 'tranche', pesan: `Total tahapan pencairan ${totalTranche}%. Harus tepat 100%.` });
   if (!sk.tranche.length) masalah.push({ bidang: 'tranche', pesan: 'Minimal ada satu tahapan pencairan.' });
   const tahunKeList = sk.tranche.map(x => x.tahunKe);
   if (new Set(tahunKeList).size !== tahunKeList.length) {
     masalah.push({
       bidang: 'tranche',
-      pesan: 'Ada dua tahapan dengan "Tahun ke-" yang sama — satu tahun pencairan akan hilang. Tiap tahapan harus punya "Tahun ke-" berbeda.',
+      pesan: 'Ada dua tahapan dengan "Tahun ke-" yang sama. Satu tahun pencairan akan hilang. Tiap tahapan harus punya "Tahun ke-" berbeda.',
     });
   }
   if (sk.tranche.some(x => x.tahunKe < 1)) {

@@ -64,9 +64,9 @@ export function IsianGenerateSoal({ batchName, genCount, genDiff, genExtraPrompt
           <select id="f-learning-center-components-questionspage-5" value={genDiff} onChange={e => setGenDiff(e.target.value as any)}
             className="w-full border border-violet-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-violet-400 bg-white">
             <option value="mixed">Mixed (Campuran)</option>
-            <option value="easy">Easy — Mudah</option>
-            <option value="medium">Medium — Sedang</option>
-            <option value="hard">Hard — Sulit</option>
+            <option value="easy">Easy - Mudah</option>
+            <option value="medium">Medium - Sedang</option>
+            <option value="hard">Hard - Sulit</option>
           </select>
         </div>
         <div>
@@ -79,7 +79,7 @@ export function IsianGenerateSoal({ batchName, genCount, genDiff, genExtraPrompt
               setDialog({
                 type: 'error',
                 title: 'PDF Terlalu Besar',
-                message: `File "${f.name}" berukuran ${(f.size / 1_000_000).toFixed(1)} MB, maksimal ${(MAX_PDF_BYTES / 1_000_000).toFixed(1)} MB. Kompres dulu atau pakai PDF yang lebih kecil.`,
+                message: `File "${f.name}" berukuran ${(f.size / 1_000_000).toFixed(1)} MB, maksimal ${(MAX_PDF_BYTES / 1_000_000).toFixed(1)} MB. Kompres terlebih dahulu atau pakai PDF yang lebih kecil.`,
               });
               e.target.value = '';
               setPdfFile(null);

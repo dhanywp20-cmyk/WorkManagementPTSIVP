@@ -16,7 +16,7 @@ export function RiwayatDetail({ selectedRequest }: RiwayatDetailProps) {
           awal={{
             oleh: selectedRequest.requester_name || null,
             waktu: selectedRequest.created_at ?? null,
-            keterangan: `Request diajukan${selectedRequest.sales_division ? ` — ${selectedRequest.sales_division}` : ''}`
+            keterangan: `Request diajukan${selectedRequest.sales_division ? ` - ${selectedRequest.sales_division}` : ''}`
               + (selectedRequest.sales_name && selectedRequest.sales_name !== selectedRequest.requester_name
                 ? ` · atas nama Sales ${selectedRequest.sales_name}` : ''),
           }} />

@@ -49,7 +49,7 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
   const lbl = "block text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-1.5";
 
   const handleSave = async () => {
-    if (!form.tanggal||!form.nama_pts||!form.project_name) { setError('Tanggal, Nama PTS, dan Project wajib diisi!'); return; }
+    if (!form.tanggal||!form.nama_pts||!form.project_name) { setError('Tanggal, Nama PTS, dan Project wajib diisi.'); return; }
     setSaving(true); setUploading(true); setError('');
     try {
       let suratUrl  = form.foto_surat_url;
@@ -103,7 +103,7 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
             <span className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{background:'linear-gradient(135deg,#f59e0b,#d97706)'}}>{isEdit?'✏️':asal?'📥':'➕'}</span>
             <div>
               <h2 className="font-bold text-gray-900">{isEdit?'Edit Movement Log':asal?'Catat Barang Kembali':'Tambah Movement Log'}</h2>
-              {asal && <p className="text-[11.5px] text-gray-500">Keluar {fmtDate(asal.tanggal)} · {asal.project_name || '-'} — log Masuk ditautkan & pinjaman ditandai kembali.</p>}
+              {asal && <p className="text-[11.5px] text-gray-500">Keluar {fmtDate(asal.tanggal)} · {asal.project_name || '-'} - log Masuk ditautkan & pinjaman ditandai kembali.</p>}
             </div>
           </div>
           <button aria-label="Tutup" onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">✕</button>
@@ -128,7 +128,7 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
 
           <div className="p-4 rounded-xl space-y-3" style={{background:'#fffbeb',border:'1px solid #fde68a'}}>
             <p className="text-[11px] font-bold uppercase tracking-widest text-amber-700">
-              {isMasuk?'📥 PTS = Penerima — Pengirim adalah Pihak Luar':'📤 PTS = Pengirim — Penerima adalah Pihak Luar'}
+              {isMasuk?'📥 PTS = Penerima - Pengirim adalah Pihak Luar':'📤 PTS = Pengirim - Penerima adalah Pihak Luar'}
             </p>
             <div><label htmlFor="f-unit-movement-components-addeditmodal-2" className={lbl}>{isMasuk?'👤 Nama PTS (Penerima)':'👤 Nama PTS (Pengirim)'}</label>
               <select id="f-unit-movement-components-addeditmodal-2" className={inp+" cursor-pointer"} value={form.nama_pts} onChange={e=>set('nama_pts',e.target.value)}>
@@ -180,7 +180,7 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
                 min={form.tanggal}/>
               {adalahPinjaman(form.event) && !form.expected_return_date ? (
                 <p className="text-[11px] text-red-700 mt-1 font-semibold">
-                  <IkonTeks nama="⚠" />Event {form.event} biasanya pinjaman — isi tanggal kembali supaya muncul di pengingat Open Loan &amp; Dashboard.
+                  <IkonTeks nama="⚠" />Event {form.event} biasanya pinjaman. Isi tanggal kembali supaya muncul di pengingat Open Loan &amp; Dashboard.
                 </p>
               ) : (
                 <p className="text-[11px] text-amber-700 mt-1 font-medium">

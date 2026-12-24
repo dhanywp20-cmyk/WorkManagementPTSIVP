@@ -81,7 +81,7 @@ export function FormRuanganUtama({
               const pic = brandPicMappings.find(m => m.brand_type==='display' && m.brand_name===brand);
               setForm(prev => ({...prev, brand_display:brand, brand_display_pic_id:pic?.pic_user_id||'', brand_display_pic_name:pic?.pic_user_name||''}));
             }} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-amber-400 appearance-none">
-              <option value="">— Pilih Brand Display —</option>
+              <option value="">Pilih Brand Display</option>
               {denganNilai(merekDisplay, form.brand_display).map(b => <option key={b} value={b}>{b}</option>)}
             </select>
             {form.brand_display && form.brand_display_pic_name && <p className="mt-1 text-[11px] text-amber-700 font-semibold bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1"><IkonTeks nama="👤" />PIC: {form.brand_display_pic_name}</p>}
@@ -94,7 +94,7 @@ export function FormRuanganUtama({
             const pic = brandPicMappings.find(m => m.brand_type==='display' && m.brand_name===brand);
             setForm(prev => ({...prev, brand_display_2:brand, brand_display_2_pic_id:pic?.pic_user_id||'', brand_display_2_pic_name:pic?.pic_user_name||''}));
           }} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-amber-400">
-            <option value="">— Pilih Brand Display 2 —</option>
+            <option value="">Pilih Brand Display 2</option>
             {denganNilai(merekDisplay, form.brand_display_2).map(b => <option key={b} value={b}>{b}</option>)}
           </select>
           {form.brand_display_2 && form.brand_display_2_pic_name && <p className="mt-1 text-[11px] text-amber-700 font-semibold bg-amber-50 border border-amber-200 rounded-sm px-2 py-1"><IkonTeks nama="👤" />PIC: {form.brand_display_2_pic_name}</p>}
@@ -107,7 +107,7 @@ export function FormRuanganUtama({
               const pic = brandPicMappings.find(m => m.brand_type==='middleware' && m.brand_name===brand);
               setForm(prev => ({...prev, brand_middleware:brand, brand_middleware_pic_id:pic?.pic_user_id||'', brand_middleware_pic_name:pic?.pic_user_name||''}));
             }} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-hidden focus:border-violet-400 appearance-none">
-              <option value="">— Pilih Brand Middleware —</option>
+              <option value="">Pilih Brand Middleware</option>
               {denganNilai(merekMiddleware, form.brand_middleware).map(b => <option key={b} value={b}>{b}</option>)}
             </select>
             {form.brand_middleware && form.brand_middleware_pic_name && <p className="mt-1 text-[11px] text-violet-700 font-semibold bg-violet-50 border border-violet-200 rounded-lg px-2.5 py-1"><IkonTeks nama="👤" />PIC: {form.brand_middleware_pic_name}</p>}

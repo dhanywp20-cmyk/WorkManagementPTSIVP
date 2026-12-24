@@ -131,8 +131,8 @@ export function DaftarJadwalHp({
                 <button aria-label={`Sync ${r.project_name} ke Incentive PTS`}
                   onClick={() => syncKeIncentive(r)} disabled={syncing === r.id}
                   title={diluarIncentive(r)
-                    ? 'Sedang DI LUAR Incentive PTS — klik untuk memasukkannya kembali'
-                    : 'Sudah masuk Incentive PTS — klik untuk memastikan ulang'}
+                    ? 'Sedang DI LUAR Incentive PTS. Klik untuk memasukkannya kembali'
+                    : 'Sudah masuk Incentive PTS - klik untuk memastikan ulang'}
                   className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center transition-all disabled:opacity-50 border ${
                     diluarIncentive(r)
                       ? 'bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border-amber-300'

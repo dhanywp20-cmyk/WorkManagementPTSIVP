@@ -187,7 +187,7 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, opsi }: {
           {ada('piket') && <article className={`${KARTU} bb-sel-piket`} data-aksen="kuning" style={urutan(4, kol.piket)}>
             <KepalaKartu judul="Piket Showroom" onBuka={() => openMenu('picket-showroom')} />
             <p className="text-[12px] font-semibold text-slate-500 -mt-1 mb-2.5">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-            {piketLibur ? <p className="flex-1 grid place-items-center text-[12.5px] text-slate-500 py-3">Akhir pekan — tidak ada piket.</p> : <div className="flex flex-col gap-1.5 flex-1">
+            {piketLibur ? <p className="flex-1 grid place-items-center text-[12.5px] text-slate-500 py-3">Akhir pekan. Tidak ada piket.</p> : <div className="flex flex-col gap-1.5 flex-1">
               {piket.map(p => (
                 <div key={p.tim} className="bb-piket-baris">
                   <span>{p.tim}</span>

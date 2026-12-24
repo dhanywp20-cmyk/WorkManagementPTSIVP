@@ -35,7 +35,7 @@ export function DivisiSalesInline() {
   const hapus = (nama: string) => {
     const jumlah = terpakai[nama] ?? 0;
     if (jumlah > 0) {
-      beritahu('gagal', `"${nama}" masih dipakai ${jumlah} akun. Pindahkan akunnya dulu.`);
+      beritahu('gagal', `"${nama}" masih dipakai ${jumlah} akun. Pindahkan akunnya terlebih dahulu.`);
       return;
     }
     setDivisi(d => d.filter(x => x !== nama));

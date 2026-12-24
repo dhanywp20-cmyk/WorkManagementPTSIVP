@@ -59,7 +59,7 @@ export function KartuInfoDetail({ detailDueStatus, detailRoomAssignName, detailS
                 <p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">
                   {selectedRequest.requester_name}
                   {selectedRequest.sales_name && selectedRequest.sales_name !== selectedRequest.requester_name && (
-                    <span className="text-xs font-normal text-gray-500"> — atas nama Sales {selectedRequest.sales_name}</span>
+                    <span className="text-xs font-normal text-gray-500"> - atas nama Sales {selectedRequest.sales_name}</span>
                   )}
                 </p>
               </div>

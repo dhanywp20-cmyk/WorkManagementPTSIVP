@@ -67,19 +67,19 @@ export const tiketBuat: Aksi = async (a, k) => {
         if (m) approvers.push({ id: (m as Orang).id, phone_number: (m as Orang).phone_number ?? '', full_name: (m as Orang).full_name });
       }
     } catch {  }
-    const pesan = ['🔔 *Request Ticket Baru — Menunggu Approval*', GARIS,
+    const pesan = ['🔔 *Request Ticket Baru - Menunggu Approval*', GARIS,
       `📌 *Project  :* ${project}`, `⚠️ *Issue    :* ${issue}`,
       `👤 *Requester:* ${u.full_name || '-'} (${u.username || '-'})`, `📅 *Tanggal  :* ${tanggal || '-'}`, GARIS,
       'Silakan buka dashboard untuk *Approve / Reject*.', `🔗 ${appLink()}`].join('\n');
     const hasil = await Promise.all(approvers.filter(x => x.phone_number).map(x => kirimWA(k, x.phone_number, pesan, 'ticket.approval_needed')));
     dikabari += hasil.filter(Boolean).length;
     for (const x of approvers) if (x.id) await k.efek.inApp({ user_id: x.id, type: 'ticket', title: '🔔 Ticket baru menunggu approval',
-      body: `${project} — ${issue}`, action_url: '/ticketing', ref_id: id, created_by: u.full_name || '' });
+      body: `${project} - ${issue}`, action_url: '/ticketing', ref_id: id, created_by: u.full_name || '' });
     const ccDiv = salesDiv ?? u.sales_division ?? '';
     if (ccDiv) {
       const cc = await targetCC(k, u.id, ccDiv);
       if (cc.length) {
-        const ccMsg = [`🔔 *[CC] Ticket Baru — Divisi ${ccDiv}*`, GARIS, `📌 *Project  :* ${project}`, `⚠️ *Issue    :* ${issue}`,
+        const ccMsg = [`🔔 *[CC] Ticket Baru - Divisi ${ccDiv}*`, GARIS, `📌 *Project  :* ${project}`, `⚠️ *Issue    :* ${issue}`,
           `👤 *Sales    :* ${u.full_name || '-'} (${ccDiv})`, `📅 *Tanggal  :* ${tanggal || '-'}`, GARIS,
           `📋 *CC ke   :* ${cc.map(t => t.name + (t.relation === 'ivp_handler' ? ' (IVP)' : '')).join(', ')}`, `🔗 ${appLink()}`].join('\n');
         dikabari += (await Promise.all(cc.map(t => kirimWA(k, t.phone, ccMsg, 'ticket.approval_needed')))).filter(Boolean).length;
@@ -87,18 +87,18 @@ export const tiketBuat: Aksi = async (a, k) => {
     }
   }
   if (sup) {
-    await k.efek.inApp({ user_id: sup.id, type: 'ticket', title: '🎯 Ticket perlu kamu assign', body: `${project} — ${issue}`,
+    await k.efek.inApp({ user_id: sup.id, type: 'ticket', title: '🎯 Ticket perlu Anda assign', body: `${project} - ${issue}`,
       action_url: '/ticketing', ref_id: id, created_by: u.full_name || '' });
     if (await kirimWA(k, sup.phone_number, ['🎯 *Ticket Perlu Di-assign ke Tim*', GARIS,
-      `Halo *${sup.full_name}*, ${u.full_name} meneruskan ticket — silakan assign ke anggota tim / kerjakan sendiri:`,
+      `Halo *${sup.full_name}*, ${u.full_name} meneruskan ticket. Silakan assign ke anggota tim / kerjakan sendiri:`,
       `📌 *Project :* ${project}`, `⚠️ *Issue   :* ${issue}`, GARIS, `🔗 ${appLink()}`].join('\n'), 'ticket.routed_supervisor')) dikabari++;
   }
   if (handler && !self) {
-    if (await kirimWA(k, handler.phone_number, ['🎫 *Ticket Baru Assigned ke Kamu*', GARIS,
-      `Halo *${handler.full_name}*, ada ticket baru untukmu:`, '',
+    if (await kirimWA(k, handler.phone_number, ['🎫 *Ticket Baru Assigned ke Anda*', GARIS,
+      `Halo *${handler.full_name}*, ada ticket baru untuk Anda:`, '',
       `📌 *Project :* ${project}`, `⚠️ *Issue   :* ${issue}`, `📝 *Deskripsi:* ${data.description || '-'}`,
       `🔢 *SN Unit :* ${data.sn_unit || '-'}`, `📱 *Customer:* ${data.customer_phone || '-'}`, `👤 *Sales   :* ${salesNama || '-'}`,
-      `📅 *Tanggal :* ${tanggal || '-'}`, GARIS, 'Mohon segera ditangani. Semangat! 💪', `🔗 ${appLink()}`].join('\n'), 'ticket.assigned')) dikabari++;
+      `📅 *Tanggal :* ${tanggal || '-'}`, GARIS, 'Mohon segera ditangani.', `🔗 ${appLink()}`].join('\n'), 'ticket.assigned')) dikabari++;
   }
   return { ok: true, id, project, status: data.status, handler: assignName || null, supervisor: sup?.full_name ?? null, dikabari };
 };
@@ -142,9 +142,9 @@ export const tiketSetujui: Aksi = async (a, k) => {
     if (self) await k.efek.inApp(notif(u.id));
     else {
       await k.efek.inApp(notif(h!.id));
-      wa = await kirimWA(k, h!.phone_number, ['🎫 *Ticket Assigned ke Kamu*', GARIS,
-        `Halo *${h!.full_name || nm}*, kamu di-assign Supervisor *${u.full_name}*:`,
-        `📌 *Project :* ${t.project_name}`, `⚠️ *Issue   :* ${t.issue_case}`, GARIS, 'Mohon segera ditangani. Semangat! 💪',
+      wa = await kirimWA(k, h!.phone_number, ['🎫 *Ticket Assigned ke Anda*', GARIS,
+        `Halo *${h!.full_name || nm}*, Anda di-assign Supervisor *${u.full_name}*:`,
+        `📌 *Project :* ${t.project_name}`, `⚠️ *Issue   :* ${t.issue_case}`, GARIS, 'Mohon segera ditangani.',
         `🔗 ${appLink()}`].join('\n'), 'ticket.assigned');
     }
     await audit(k, { action: 'assign', module: 'ticket', target_id: t.id, target_name: t.project_name, new_value: nm });
@@ -164,11 +164,11 @@ export const tiketSetujui: Aksi = async (a, k) => {
     const { data: rows, error: e } = await db.from('tickets').update({ status: 'Pending', assign_name: '',
       routing_status: 'supervisor_assign', assigned_supervisor_id: s.id }).eq('id', t.id).eq('status', 'Waiting Approval').select('id');
     if (e) return gagal(e.message);
-    if (!rows || rows.length === 0) return gagal('Ticket ini sudah diproses lebih dulu (mungkin oleh admin lain).');
-    await k.efek.inApp({ user_id: s.id, type: 'ticket', title: '🎯 Ticket perlu kamu assign', body: `${t.project_name} — ${t.issue_case}`,
+    if (!rows || rows.length === 0) return gagal('Ticket ini sudah diproses sebelumnya (mungkin oleh admin lain).');
+    await k.efek.inApp({ user_id: s.id, type: 'ticket', title: '🎯 Ticket perlu Anda assign', body: `${t.project_name} - ${t.issue_case}`,
       action_url: '/ticketing', ref_id: t.id, created_by: u.full_name || '' });
     const wa = await kirimWA(k, s.phone_number, ['🎯 *Ticket Perlu Di-assign ke Tim*', GARIS,
-      `Halo *${s.full_name}*, ticket sudah diapprove Admin — silakan assign ke anggota tim / kerjakan sendiri:`,
+      `Halo *${s.full_name}*, ticket sudah diapprove Admin. Silakan assign ke anggota tim / kerjakan sendiri:`,
       `📌 *Project :* ${t.project_name}`, `⚠️ *Issue   :* ${t.issue_case}`, GARIS, `🔗 ${appLink()}`].join('\n'), 'ticket.routed_supervisor');
     await audit(k, { action: 'approve', module: 'ticket', target_id: t.id, target_name: t.project_name, notes: `Routed to supervisor: ${s.full_name}` });
     return { ok: true, tiket: t.project_name, diteruskan_ke_supervisor: s.full_name, wa_supervisor: wa };
@@ -185,12 +185,12 @@ export const tiketSetujui: Aksi = async (a, k) => {
   const { data: rows, error: e } = await db.from('tickets').update({ status: 'Pending', assign_name: h.full_name })
     .eq('id', t.id).eq('status', 'Waiting Approval').select('id');
   if (e) return gagal(e.message);
-  if (!rows || rows.length === 0) return gagal('Ticket ini sudah diproses lebih dulu (mungkin oleh admin lain).');
+  if (!rows || rows.length === 0) return gagal('Ticket ini sudah diproses sebelumnya (mungkin oleh admin lain).');
   const { data: pembuat } = t.created_by
     ? await db.from('users').select('id, role, sales_division').eq('username', t.created_by).maybeSingle() : { data: null };
   const cr = pembuat as { id: string; role: string | null; sales_division: string | null } | null;
   if (cr && cr.role === 'guest') {
-    await k.efek.inApp({ user_id: cr.id, type: 'ticket', title: '🎫 Ticket disetujui', body: `${t.project_name} — ditugaskan ke ${h.full_name}`,
+    await k.efek.inApp({ user_id: cr.id, type: 'ticket', title: '🎫 Ticket disetujui', body: `${t.project_name} - ditugaskan ke ${h.full_name}`,
       action_url: '/ticketing', ref_id: t.id, created_by: u.full_name || '' });
   }
   const { data: hu } = await db.from('users').select('id, phone_number, full_name').eq('username', h.username).maybeSingle();
@@ -198,16 +198,16 @@ export const tiketSetujui: Aksi = async (a, k) => {
   if (hx?.id) await k.efek.inApp({ user_id: hx.id, type: 'ticket', title: `🎫 Tiket baru ditugaskan ke ${h.full_name}`,
     body: `Project: ${t.project_name}`, action_url: '/ticketing', ref_id: t.id, created_by: u.full_name ?? 'Admin' });
   await audit(k, { action: 'assign', module: 'ticket', target_id: t.id, target_name: t.project_name, new_value: h.full_name });
-  const wa = await kirimWA(k, hx?.phone_number, ['🎫 *Ticket Assigned ke Kamu*', GARIS,
-    `Halo *${hx?.full_name || 'Handler'}*, ada ticket untukmu:`, '',
+  const wa = await kirimWA(k, hx?.phone_number, ['🎫 *Ticket Assigned ke Anda*', GARIS,
+    `Halo *${hx?.full_name || 'Handler'}*, ada ticket untuk Anda:`, '',
     `📌 *Project :* ${t.project_name}`, `⚠️ *Issue   :* ${t.issue_case}`, `📅 *Tanggal :* ${t.date || '-'}`, GARIS,
-    'Mohon segera ditangani. Semangat! 💪', `🔗 ${appLink()}`].join('\n'), 'ticket.assigned');
+    'Mohon segera ditangani.', `🔗 ${appLink()}`].join('\n'), 'ticket.assigned');
   const ccDiv = t.sales_division ?? cr?.sales_division ?? '';
   let cc = 0;
   if (ccDiv && cr?.id) {
     const tg = await targetCC(k, cr.id, ccDiv);
     if (tg.length) {
-      const msg = [`✅ *[CC] Ticket Diapprove — Divisi ${ccDiv}*`, GARIS, `📌 *Project  :* ${t.project_name}`, `⚠️ *Issue    :* ${t.issue_case}`,
+      const msg = [`✅ *[CC] Ticket Diapprove - Divisi ${ccDiv}*`, GARIS, `📌 *Project  :* ${t.project_name}`, `⚠️ *Issue    :* ${t.issue_case}`,
         `👷 *Handler  :* ${h.full_name}`, GARIS, `📋 *CC ke   :* ${tg.map(x => x.name + (x.relation === 'ivp_handler' ? ' (IVP)' : '')).join(', ')}`,
         `🔗 ${appLink()}`].join('\n');
       cc = (await Promise.all(tg.map(x => kirimWA(k, x.phone, msg, 'ticket.approval_needed')))).filter(Boolean).length;

@@ -123,7 +123,7 @@ export function PopupNotifikasi({
   if (!(showNotificationPopup)) return null;
   const tutup = () => setShowNotificationPopup(false);
   return (
-    <Modal buka onTutup={tutup} judul="Reminder Kamu" keterangan={`${myReminders.length} reminder aktif yang ditugaskan ke kamu`}
+    <Modal buka onTutup={tutup} judul="Reminder Anda" keterangan={`${myReminders.length} reminder aktif yang ditugaskan ke Anda`}
       footer={<TombolModal onClick={tutup}>Tutup</TombolModal>}>
       <div className="space-y-2">
         {myReminders.map(r => <KartuReminder key={r.id} r={r} onBuka={() => { setDetailReminder(r); tutup(); }} />)}
@@ -145,13 +145,13 @@ export function PopupLonceng({
   const tutup = () => setShowBellPopup(false);
   const n = (a: string) => perluAksiSaya.filter(x => x.alasan === a).length;
   const ringkas = [
-    n('Perlu kamu tugaskan ke tim') && `${n('Perlu kamu tugaskan ke tim')} perlu ditugaskan`,
-    n('Menunggu persetujuan kamu') && `${n('Menunggu persetujuan kamu')} perlu persetujuan`,
-    n('Perlu review kamu') && `${n('Perlu review kamu')} perlu review`,
-    n('Dikerjakan kamu') && `${n('Dikerjakan kamu')} dikerjakan kamu`,
+    n('Perlu Anda tugaskan ke tim') && `${n('Perlu Anda tugaskan ke tim')} perlu ditugaskan`,
+    n('Menunggu persetujuan Anda') && `${n('Menunggu persetujuan Anda')} perlu persetujuan`,
+    n('Perlu review Anda') && `${n('Perlu review Anda')} perlu review`,
+    n('Dikerjakan Anda') && `${n('Dikerjakan Anda')} dikerjakan Anda`,
   ].filter(Boolean).join(' · ') || 'Tidak ada yang menunggu';
   return (
-    <Modal buka onTutup={tutup} judul="Perlu Tindakan Kamu" keterangan={ringkas}
+    <Modal buka onTutup={tutup} judul="Perlu Tindakan Anda" keterangan={ringkas}
       footer={<TombolModal onClick={tutup}>Tutup</TombolModal>}>
       <div className="space-y-2">
         {myActiveReminders.length === 0 ? (

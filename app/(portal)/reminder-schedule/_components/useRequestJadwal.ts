@@ -63,7 +63,7 @@ export function useRequestJadwal(k: RequestJadwalKonteks) {
       const brand: Brand = chosenBrand ?? 'MVI';
       const res = await resolveBrandInternals(salesDivision, brand);
       if (res.missing.length > 0) {
-        notify('error', `Divisi ${salesDivision} belum punya PIC Sales Internal untuk brand: ${res.missing.join(' & ')}. Hubungi Admin untuk mapping dulu.`);
+        notify('error', `Divisi ${salesDivision} belum punya PIC Sales Internal untuk brand: ${res.missing.join(' & ')}. Hubungi Admin untuk mapping terlebih dahulu.`);
         return;
       }
       routingStatus = 'internal_review';
@@ -143,13 +143,13 @@ export function useRequestJadwal(k: RequestJadwalKonteks) {
         action: 'create', module: 'reminder',
         target_id: row.id, target_name: row.project_name ?? data.project_name,
         notes: (atasNamaLain ? `Diinput atas nama Sales ${effectiveSalesName}` : 'Request diajukan Sales')
-          + `${salesDivision ? ` (${salesDivision})` : ''} — kategori ${data.category}, usulan ${formatDate(d0)}`,
+          + `${salesDivision ? ` (${salesDivision})` : ''} - kategori ${data.category}, usulan ${formatDate(d0)}`,
       }).catch(() => {});
     }
 
     notify('success', routingStatus === 'internal_review'
-      ? `Request dikirim! Menunggu review ${internalHandlers[0]?.full_name ?? 'Sales Internal'} terlebih dahulu.`
-      : (allDates.length > 1 ? `${allDates.length} request jadwal berhasil dikirim! Menunggu approval Admin.` : 'Request jadwal berhasil dikirim! Menunggu approval Admin.'));
+      ? `Request dikirim. Menunggu review ${internalHandlers[0]?.full_name ?? 'Sales Internal'} terlebih dahulu.`
+      : (allDates.length > 1 ? `${allDates.length} request jadwal berhasil dikirim. Menunggu approval Admin.` : 'Request jadwal berhasil dikirim. Menunggu approval Admin.'));
     setShowRequestModal(false);
     setProyekLamaTerpilih(null);
     fetchRemindersQuiet();
@@ -159,7 +159,7 @@ export function useRequestJadwal(k: RequestJadwalKonteks) {
 
       if (routingStatus === 'internal_review') {
         const internalMsg =
-          `📩 *REQUEST JADWAL BARU — PERLU REVIEW KAMU*\n\n` +
+          `📩 *REQUEST JADWAL BARU - PERLU REVIEW ANDA*\n\n` +
           `Sales External *${currentUser.full_name}* (${salesDivision}) mengajukan request jadwal:\n\n` +
           `📋 *Project: ${data.project_name}*\n` +
           `🏷️ Kategori: ${data.category}\n` +
@@ -174,8 +174,8 @@ export function useRequestJadwal(k: RequestJadwalKonteks) {
           createNotification({
             user_id: h.id,
             type: 'reminder',
-            title: `📩 Request jadwal perlu review kamu`,
-            body: `${currentUser.full_name} (${salesDivision}) — ${data.project_name}`,
+            title: `📩 Request jadwal perlu review Anda`,
+            body: `${currentUser.full_name} (${salesDivision}) - ${data.project_name}`,
             action_url: '/reminder-schedule',
             ref_id: dibuat?.[0]?.id,
             created_by: currentUser.full_name,
@@ -194,7 +194,7 @@ export function useRequestJadwal(k: RequestJadwalKonteks) {
         const managerTargets = await fetchManagerTargets();
         if ((admins && admins.length > 0) || managerTargets.length > 0) {
           const msg =
-            `📩 *REQUEST JADWAL BARU — PTS IVP*\n\n` +
+            `📩 *REQUEST JADWAL BARU - PTS IVP*\n\n` +
             `Sales *${currentUser.full_name}* mengajukan request jadwal:\n\n` +
             `📋 *Project: ${data.project_name}*\n` +
             `🏷️ Kategori: ${data.category}\n` +
@@ -215,7 +215,7 @@ export function useRequestJadwal(k: RequestJadwalKonteks) {
         createNotificationForAdmins({
           type: 'reminder',
           title: `📩 Request jadwal baru menunggu approval`,
-          body: `${currentUser.full_name} — ${data.project_name}`,
+          body: `${currentUser.full_name} - ${data.project_name}`,
           action_url: '/reminder-schedule',
           ref_id: dibuat?.[0]?.id,
           created_by: currentUser.full_name,
@@ -224,8 +224,8 @@ export function useRequestJadwal(k: RequestJadwalKonteks) {
           createNotification({
             user_id: mgr.id,
             type: 'reminder',
-            title: `📩 Request jadwal baru menunggu approval kamu`,
-            body: `${currentUser.full_name} — ${data.project_name}`,
+            title: `📩 Request jadwal baru menunggu approval Anda`,
+            body: `${currentUser.full_name} - ${data.project_name}`,
             action_url: '/reminder-schedule',
             ref_id: dibuat?.[0]?.id,
             created_by: currentUser.full_name,

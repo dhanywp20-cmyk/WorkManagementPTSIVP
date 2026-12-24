@@ -33,7 +33,7 @@ export function ModalKonfirmGabung({ jalankanGabung, konfirmGabung, menggabung, 
           Bila penangannya berbeda, yang satu menjadi <b>PIC</b> dan yang lain masuk sebagai <b>Support</b> - bagiannya mengecil,
           tapi tidak hilang. Yang hilang adalah pool kedua yang memang seharusnya tidak ada.
         </KotakInfo>
-        <p className="text-slate-500 text-[12px]">Kalau ini sebenarnya dua kontrak berbeda, tekan Batal dan biarkan terpisah.</p>
+        <p className="text-slate-500 text-[12px]">Bila ini sebenarnya dua kontrak berbeda, tekan Batal dan biarkan terpisah.</p>
       </div>
     </Modal>
   );

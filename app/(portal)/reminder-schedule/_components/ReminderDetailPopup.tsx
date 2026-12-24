@@ -225,8 +225,8 @@ export function ReminderDetailPopup({ detailReminder }: { detailReminder: Remind
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wide text-amber-700">Detail Pelaksanaan Belum Diisi</p>
                   <p className="text-[11px] text-amber-700/80 mt-1 leading-relaxed">
-                    Jadwal ini sudah Completed tapi mode Onsite/Remote, tanggal BAST, dan tipe display-nya belum tercatat —
-                    di Incentive PTS akan terbaca sebagai &quot;Mode belum diset&quot;. Lengkapi di sini; statusnya tidak berubah.
+                    Jadwal ini sudah Completed tapi mode Onsite/Remote, tanggal BAST, dan tipe display-nya belum tercatat.
+                    Di Incentive PTS akan terbaca sebagai &quot;Mode belum diset&quot;. Lengkapi di sini; statusnya tidak berubah.
                   </p>
                 </div>
               </div>

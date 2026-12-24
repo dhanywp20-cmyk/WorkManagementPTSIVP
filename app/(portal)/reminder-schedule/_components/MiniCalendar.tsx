@@ -78,7 +78,7 @@ export function MiniCalendar({ reminders, calendarMonth, setCalendarMonth, selec
         return dayRems.length > 0 ? (
           <div className="border-t p-3 space-y-2" style={{ borderColor: 'rgba(0,0,0,0.08)', background: 'rgba(249,250,251,0.8)' }}>
             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-500 px-1">
-              <Ikon nama="📅" ukuran="1em" className="inline-block align-[-0.12em]" /> {formatDate(selectedCalDay)} — {dayRems.length} jadwal
+              <Ikon nama="📅" ukuran="1em" className="inline-block align-[-0.12em]" /> {formatDate(selectedCalDay)} - {dayRems.length} jadwal
             </p>
             {dayRems.map(r => (
               <div key={r.id} className="rounded-xl p-3 border"

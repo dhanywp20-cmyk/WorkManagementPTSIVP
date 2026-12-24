@@ -52,7 +52,7 @@ export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement
         if (hanyaLihat || !dipilih.length) return;
         e.preventDefault();
         const hapus = new Set(dipilih.filter(b => !b.terkunci).map(b => b.id));
-        if (!hapus.size) { setPesan('Benda terkunci - buka kunci dulu untuk menghapus.'); return; }
+        if (!hapus.size) { setPesan('Benda terkunci - buka kunci terlebih dahulu untuk menghapus.'); return; }
         setBenda(bs => bs.filter(b => !hapus.has(b.id))); setPilih(null);
         return;
       }
@@ -89,7 +89,7 @@ export function usePintasanEdit(a: AlatDesain, akar: React.RefObject<HTMLElement
         const t = transformasiTerakhir();
         if (t && !t.salin) {
           const bisa = new Set(dipilih.filter(b => !b.terkunci).map(b => b.id));
-          if (!bisa.size) { setPesan('Benda terkunci - buka kunci dulu untuk mengulang transformasi.'); return; }
+          if (!bisa.size) { setPesan('Benda terkunci - buka kunci terlebih dahulu untuk mengulang transformasi.'); return; }
           setBenda(bs => bs.map(b => (bisa.has(b.id) ? terapkanTransformasi(b, t, batas) : b)));
           setPesan(`Ctrl+D mengulang: ${labelTransformasi(t)}.`);
           return;

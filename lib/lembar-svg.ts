@@ -254,7 +254,7 @@ export function svgLembar(l: Lembar): string {
   }
   y += 18;
   out.push(garis(TEPI, y + 0.75, TEPI + ISI, y + 0.75, '#e2e8f0', BINGKAI),
-    tulis({ x: TEPI, y: y + 11.5, baris: [l.kaki ?? 'IndoVisual Professional Tools — AV Solution Tools'], uk: 10, warna: '#94a3b8', lh: 13.3 }),
+    tulis({ x: TEPI, y: y + 11.5, baris: [l.kaki ?? 'IndoVisual Professional Tools - AV Solution Tools'], uk: 10, warna: '#94a3b8', lh: 13.3 }),
     tulis({ x: TEPI + ISI, y: y + 11.5, baris: [`Dicetak: ${dicetak}`], uk: 10, warna: '#94a3b8', lh: 13.3, anchor: 'end' }));
   const H = Math.ceil(y + 11.5 + 13.3 + 24), W = LEBAR_LEMBAR_SVG;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`

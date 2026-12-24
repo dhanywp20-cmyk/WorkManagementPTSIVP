@@ -21,7 +21,7 @@ export function ModalHapusMassalReview({ selectedIds, setSelectedIds, setBulkCon
         <div className="bg-white rounded-kartu shadow-modal max-w-sm w-full overflow-hidden">
           <KepalaModal judul={`Hapus ${selectedIds.size} Review?`} keterangan="Tindakan ini tidak dapat dibatalkan." onTutup={() => setBulkConfirm(false)} />
           <div className="p-6">
-            <p className="text-sm text-gray-600 mb-5">Kamu akan menghapus <strong>{selectedIds.size} review</strong> yang dipilih secara permanen.</p>
+            <p className="text-sm text-gray-600 mb-5">Anda akan menghapus <strong>{selectedIds.size} review</strong> yang dipilih secara permanen.</p>
             <div className="flex gap-3">
               <button onClick={() => setBulkConfirm(false)} className="tombol-kedua flex-1 py-2.5 rounded-kontrol font-bold text-sm">Batal</button>
               <button onClick={async () => {

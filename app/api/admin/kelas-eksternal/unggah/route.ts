@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   const berkas = form?.get('berkas');
   const j = form?.get('jenis');
   const jenis = j === 'latar' || j === 'soal' ? j : 'logo';
-  if (!(berkas instanceof File)) return jawab({ error: 'Pilih gambar dulu.' }, 400);
+  if (!(berkas instanceof File)) return jawab({ error: 'Pilih gambar terlebih dahulu.' }, 400);
   const ext = JENIS_BERKAS[berkas.type];
   if (!ext) return jawab({ error: 'Gambarnya harus PNG, JPG, atau WebP.' }, 400);
   if (berkas.size > BATAS[jenis]) return jawab({ error: `Ukurannya ${(berkas.size / 1048576).toFixed(1)} MB, batasnya ${BATAS[jenis] / 1048576} MB.` }, 400);

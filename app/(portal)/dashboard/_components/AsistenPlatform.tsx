@@ -179,7 +179,7 @@ export function AsistenPlatform({ modul, atasan, onMulaiTur }: {
                   {pesan.length === 0 && (
                     <div className="space-y-3">
                       <p className="text-[12.5px] text-slate-600 leading-relaxed">
-                        Halo! Saya bisa membantu mencari tiket, jadwal, progres project, Daily Report, solusi dari tiket lama, dan cara memakai setiap menu.
+                        Halo. Saya bisa membantu mencari tiket, jadwal, progres project, Daily Report, solusi dari tiket lama, dan cara memakai setiap menu.
                         Data yang saya tampilkan sama dengan yang boleh Anda lihat di platform.
                       </p>
                       <div className="flex flex-wrap gap-1.5">

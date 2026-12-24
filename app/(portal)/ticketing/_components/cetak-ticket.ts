@@ -36,7 +36,7 @@ async function htmlIssueTambahan(ticketId: string): Promise<string> {
     const info = [i.product && `Produk: ${i.product}`, i.sn_unit && `SN: ${i.sn_unit}`].filter(Boolean).join(' · ');
     return `<div style="padding:10px 14px;border-bottom:1px solid #e2e8f0;page-break-inside:avoid">
       <div style="display:flex;justify-content:space-between;gap:8px">
-        <div style="font-size:12px;font-weight:700">#${i.nomor} — ${i.issue_case}</div>
+        <div style="font-size:12px;font-weight:700">#${i.nomor} - ${i.issue_case}</div>
         <div style="font-size:11px;font-weight:700;color:${i.status === 'Solved' ? '#059669' : '#d97706'}">${i.status}</div>
       </div>
       ${info ? `<div style="font-size:11px;color:#64748b;margin-top:2px">${info}</div>` : ''}
@@ -97,7 +97,7 @@ export async function cetakTicket(asli: Ticket, opsi: { tanpaSales?: boolean } =
 
   const printContent = `<!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
-<title>Ticket Report — ${ticket.project_name}</title>
+<title>Ticket Report - ${ticket.project_name}</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #fff; font-size: 13px; }
@@ -107,7 +107,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #
 .header-left p { font-size: 11px; opacity: 0.85; }
 .header-right { text-align: right; font-size: 11px; opacity: 0.85; line-height: 1.8; }
 /* Dulu di sini ada .status-pill: latar rgba(255,255,255,0.92) dengan tulisan
-   putih — praktis putih di atas putih, jadi teksnya tidak pernah terbaca.
+   putih - praktis putih di atas putih, jadi teksnya tidak pernah terbaca.
    Latar bulat itu dibuang seluruhnya di laporan ini; statusnya cukup teks. */
 .status-line { font-size: 11px; font-weight: 700; margin-top: 6px; opacity: 1; }
 .section { border: 1.5px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px; overflow: hidden; page-break-inside: avoid; }
@@ -140,7 +140,7 @@ table.log { width: 100%; border-collapse: collapse; }
 <!-- HEADER -->
 <div class="header">
   <div class="header-left">
-    <h1>🎫 Report Troubleshooting — IVP</h1>
+    <h1>🎫 Report Troubleshooting - IVP</h1>
     <p>Ticket ID: ${ticket.id?.substring(0,8).toUpperCase()}</p>
     <div class="status-line">PTS: ${statusLabel}${ticket.services_status ? " &nbsp;·&nbsp; Services: " + ticket.services_status : ""}</div>
   </div>
@@ -196,7 +196,7 @@ ${issueTambahan}
 
 <!-- ACTIVITY LOG -->
 <div class="section log-section">
-  <div class="section-title">📋 Activity Log — Riwayat Penanganan</div>
+  <div class="section-title">📋 Activity Log - Riwayat Penanganan</div>
   ${activityRows ? `
   <table class="log">
     <thead>
@@ -221,7 +221,7 @@ ${ticket.photo_url ? `
 
 <!-- FOOTER -->
 <div class="footer">
-  <div>🎫 IndoVisual Professional Tools — Ticket Troubleshooting System</div>
+  <div>🎫 IndoVisual Professional Tools - Ticket Troubleshooting System</div>
   <div>Dicetak: ${printDate} | Status: ${ticket.status}${catatanServices}</div>
 </div>
 

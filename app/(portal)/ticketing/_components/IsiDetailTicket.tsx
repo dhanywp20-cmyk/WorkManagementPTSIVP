@@ -34,8 +34,8 @@ export function IsiDetailTicket({
         <div className="mx-4 mt-3 rounded-xl p-3 flex items-center gap-3" style={{ background: "rgba(245,158,11,0.1)", border: "1.5px solid rgba(245,158,11,0.4)" }}>
           <span className="text-2xl"><Ikon nama="🎯" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold text-amber-800">Ticket ini menunggu kamu tugaskan ke tim</p>
-            <p className="text-[11px] text-amber-700">Sudah disetujui Admin — pilih anggota tim atau kerjakan sendiri.</p>
+            <p className="text-xs font-bold text-amber-800">Ticket ini menunggu Anda tugaskan ke tim</p>
+            <p className="text-[11px] text-amber-700">Sudah disetujui Admin. Pilih anggota tim atau kerjakan sendiri.</p>
           </div>
           <TombolTugaskan ukuran="kecil" className="shrink-0" onClick={() => { setSupAssignTicket(selectedTicket); setSupAssignTo(""); }}>Tugaskan Tim</TombolTugaskan>
         </div>
@@ -48,7 +48,7 @@ export function IsiDetailTicket({
             <p className="text-[11px] text-indigo-700">
               {bolehReroute(selectedTicket)
                 ? 'Betulkan detail atau alihkan ke supervisor/tim lain.'
-                : 'Detail bisa dibetulkan. Pengalihan tidak tersedia — pengerjaannya sudah jalan.'}
+                : 'Detail bisa dibetulkan. Pengalihan tidak tersedia. Pengerjaannya sudah jalan.'}
             </p>
           </div>
           <button onClick={() => bukaAdminEdit(selectedTicket)}

@@ -31,8 +31,8 @@ export function TanyaLanjutanModal({
             </div>
             <p className="text-slate-700">Jadwal yang sedang dibuat ini bagian dari proyek yang sama, atau pekerjaan terpisah?</p>
             <p className="text-[11.5px] text-slate-500">
-              Kalau satu proyek, keduanya dihitung <b>satu pool insentif</b>. Kalau terpisah,
-              masing-masing punya poolnya sendiri — pilih ini untuk kontrak yang berbeda.
+              Bila satu proyek, keduanya dihitung <b>satu pool insentif</b>. Bila terpisah,
+              masing-masing punya poolnya sendiri. Pilih ini untuk kontrak yang berbeda.
             </p>
           </div>
     </Modal>
@@ -58,17 +58,17 @@ export function PilihTipeReminderModal({
                 <span className="text-2xl shrink-0"><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-slate-800">
-                    {buatUntukGuest ? 'Project Lama Anda — Satu BAST' : 'Project Lama — Satu BAST'}
+                    {buatUntukGuest ? 'Project Lama Anda - Satu BAST' : 'Project Lama - Satu BAST'}
                   </p>
                   <p className="text-[12px] text-slate-500 leading-relaxed mt-0.5">
                     {buatUntukGuest
-                      ? 'Pernah Anda ajukan sebelumnya (mis. sudah Konfigurasi, sekarang tambah Training). Cari namanya — alamat, PIC, dan produk otomatis terisi.'
-                      : 'Pernah dijadwalkan sebelumnya (mis. sudah Konfigurasi, sekarang tambah Training). Cari namanya — alamat, PIC, produk, sales, dan brand otomatis terisi.'}
+                      ? 'Pernah Anda ajukan sebelumnya (mis. sudah Konfigurasi, sekarang tambah Training). Cari namanya. Alamat, PIC, dan produk otomatis terisi.'
+                      : 'Pernah dijadwalkan sebelumnya (mis. sudah Konfigurasi, sekarang tambah Training). Cari namanya. Alamat, PIC, produk, sales, dan brand otomatis terisi.'}
                   </p>
                   <p className="text-[11px] font-semibold text-emerald-700 mt-1.5">
                     {buatUntukGuest
-                      ? '✓ Disarankan — kalau serah-terimanya nanti satu BAST dengan yang lama. Hanya project Anda sendiri yang tampil di pencarian.'
-                      : '✓ Disarankan — kalau serah-terimanya nanti satu BAST dengan jadwal lama'}
+                      ? '✓ Disarankan bila serah terima memakai satu BAST dengan yang lama. Hanya project Anda sendiri yang tampil di pencarian.'
+                      : '✓ Disarankan bila serah terima memakai satu BAST dengan jadwal lama'}
                   </p>
                 </div>
               </div>
@@ -131,7 +131,7 @@ export function CariProyekLamaModal({
                 {carianProyek.trim()
                   ? (buatUntukGuest
                       ? <>Tidak ada project Anda bernama &quot;{carianProyek.trim()}&quot;. Pencarian ini hanya mencakup project yang pernah Anda ajukan sendiri - coba potongan nama yang lebih pendek, atau tekan Kembali dan pilih Project Baru.</>
-                      : <>Tidak ada project bernama &quot;{carianProyek.trim()}&quot; dalam jangkauan akun kamu. Coba potongan nama yang lebih pendek, atau tekan Kembali dan pilih Project Baru.</>)
+                      : <>Tidak ada project bernama &quot;{carianProyek.trim()}&quot; dalam jangkauan akun Anda. Coba potongan nama yang lebih pendek, atau tekan Kembali dan pilih Project Baru.</>)
                   : (buatUntukGuest ? 'Belum ada project yang pernah Anda ajukan.' : 'Belum ada project tercatat.')}
               </p>
             )}

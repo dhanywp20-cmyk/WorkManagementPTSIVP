@@ -41,7 +41,7 @@ export function ModalBuatFolder({ folderForm, folders, saveFolder, saving, setFo
             })}
           </div>
           <p className="text-[11px] text-slate-500 mt-1.5">
-            Emoji folder mengikuti kategori yang dipilih — tidak diketik sendiri, supaya
+            Emoji folder mengikuti kategori yang dipilih. Tidak diketik sendiri, supaya
             folder sejenis selalu berikon sama.
           </p>
         </Field>
@@ -50,9 +50,9 @@ export function ModalBuatFolder({ folderForm, folders, saveFolder, saving, setFo
             className="w-full h-11 rounded-xl cursor-pointer p-1 border border-gray-200 bg-gray-50" />
         </Field>
         <Field label="Parent Folder (opsional)">
-          <select aria-label="— Root (tidak ada parent) —" className={inputCls} value={folderForm.parent_id}
+          <select aria-label="Root (tidak ada parent)" className={inputCls} value={folderForm.parent_id}
             onChange={e=>setFolderForm(p=>({...p,parent_id:e.target.value}))}>
-            <option value="">— Root (tidak ada parent) —</option>
+            <option value="">Root (tidak ada parent)</option>
             {folders.filter(f=>!f.parent_id).map(f=><option key={f.id} value={f.id}>{f.icon} {f.name}</option>)}
           </select>
         </Field>

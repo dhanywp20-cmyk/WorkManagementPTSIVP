@@ -30,7 +30,7 @@ export function usePerancang(awal: PanelRancangan) {
   const tambah = (j: JenisRancangan, label: string, jumlah: number) => {
     const { panel: p, kurang } = tambahPort(kini, { j, label }, jumlah);
     catat(p, new Set(p.port.map((_, i) => i).slice(kini.port.length)));
-    if (kurang) setPesan(`${kurang} colokan tidak muat. Tambah tinggi panel atau rapikan dulu yang sudah ada.`);
+    if (kurang) setPesan(`${kurang} colokan tidak muat. Tambah tinggi panel atau rapikan terlebih dahulu yang sudah ada.`);
   };
   const salin = () => {
     let p = kini;

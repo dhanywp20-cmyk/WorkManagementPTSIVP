@@ -22,7 +22,7 @@ export function siapkanSinkronInsentif(k: KonteksSinkronInsentif) {
     setSyncing(null);
     if (error) {
       notify('error', /does not exist/i.test(error.message)
-        ? 'Fitur ini belum aktif — Admin perlu menjalankan sql/incentive-keluarkan-proyek.sql lebih dulu.'
+        ? 'Fitur ini belum aktif. Admin perlu menjalankan sql/incentive-keluarkan-proyek.sql terlebih dahulu.'
         : 'Gagal sync: ' + error.message);
       return;
     }
@@ -42,7 +42,7 @@ export function siapkanSinkronInsentif(k: KonteksSinkronInsentif) {
     notify(r.bast_date ? 'success' : 'error',
       r.bast_date
         ? `"${r.project_name}" kembali masuk daftar Incentive PTS.`
-        : `"${r.project_name}" kembali masuk daftar Incentive PTS, tapi BAST-nya masih kosong — `
+        : `"${r.project_name}" kembali masuk daftar Incentive PTS, tapi BAST-nya masih kosong - `
           + 'tahapan pencairan tidak akan bisa dibuat sampai Tanggal BAST diisi lewat '
           + '💲 Input Nominal di layar Incentive PTS.');
     await fetchRemindersQuiet();

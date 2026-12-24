@@ -35,7 +35,7 @@ function Pratinjau({ requestId, t, kunci }: { requestId: string; t: TautanScreen
           </p>
           {kunci && (
             <p className="mt-0.5 text-amber-800">
-              🔒 {/Completed/.test(kunci) ? 'Ruangan sudah Completed, jadi Perbarui terkunci. Ubah status ruangan dulu, tekan Perbarui, lalu set Completed lagi.' : `Perbarui belum bisa: ${kunci}`}
+              🔒 {/Completed/.test(kunci) ? 'Ruangan sudah Completed, jadi Perbarui terkunci. Ubah status ruangan terlebih dahulu, tekan Perbarui, lalu set Completed lagi.' : `Perbarui belum bisa: ${kunci}`}
             </p>
           )}
         </div>

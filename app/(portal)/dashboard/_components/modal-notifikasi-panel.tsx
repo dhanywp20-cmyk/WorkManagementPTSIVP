@@ -40,7 +40,7 @@ export function PanelNotifBagian({ bagian, onTutup, onItemClick }: {
         <div className="px-4 py-3 flex items-center justify-between border-b border-slate-100">
           <div>
             <p className="text-sm font-bold text-slate-900">Notifikasi</p>
-            <p className="text-[11px] text-slate-500">{total > 0 ? `${total} belum ditindaklanjuti` : 'Semua sudah beres'}</p>
+            <p className="text-[11px] text-slate-500">{total > 0 ? `${total} belum ditindaklanjuti` : 'Semua sudah selesai'}</p>
           </div>
           <button type="button" onClick={onTutup} aria-label="Tutup"
             className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100">

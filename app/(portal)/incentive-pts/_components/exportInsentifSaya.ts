@@ -30,7 +30,7 @@ export async function exportInsentifSaya(data: DataExportInsentifSaya) {
 
   ws.mergeCells('A1:F1');
   const cTitle = ws.getCell('A1');
-  cTitle.value = `Insentif Saya — ${userName}${keterangan && keterangan !== 'semua tahun' ? ` (${keterangan})` : ' (Semua Tahun)'}`;
+  cTitle.value = `Insentif Saya - ${userName}${keterangan && keterangan !== 'semua tahun' ? ` (${keterangan})` : ' (Semua Tahun)'}`;
   cTitle.font = { bold: true, size: 13, name: 'Arial' };
   cTitle.alignment = { horizontal: 'center', vertical: 'middle' };
   ws.getRow(1).height = 22;
@@ -72,7 +72,7 @@ export async function exportInsentifSaya(data: DataExportInsentifSaya) {
       no: i + 1,
       project: b.project?.project_name ?? '—',
       peran: b.split.redistribusi_dari
-        ? `Redistribusi dari ${b.split.redistribusi_dari} — Tahun ${b.tranche?.tranche_number ?? '-'}`
+        ? `Redistribusi dari ${b.split.redistribusi_dari} - Tahun ${b.tranche?.tranche_number ?? '-'}`
         : (ROLE_LABEL[b.split.role] ?? b.split.role),
       tahun: b.tranche?.payment_year ?? '—',
       status: b.tranche ? (STATUS_LABEL[b.tranche.status] ?? b.tranche.status) : '—',

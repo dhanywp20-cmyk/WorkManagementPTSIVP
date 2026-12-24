@@ -98,7 +98,7 @@ export function useIssueTiket(ticketId: string | null, aktif = true) {
 
   const tambah = useCallback(async (ticket: Ticket, isian: IsianIssueBaru, u: User) => {
     const issue_case = isian.issue_case.trim();
-    if (!issue_case) throw new Error('Isi nama issue / kasusnya dulu.');
+    if (!issue_case) throw new Error('Isi nama issue / kasusnya terlebih dahulu.');
     for (let coba = 0; coba < 3; coba++) {
       const { data: akhir } = await supabase.from('ticket_issues').select('nomor')
         .eq('ticket_id', ticket.id).order('nomor', { ascending: false }).limit(1);

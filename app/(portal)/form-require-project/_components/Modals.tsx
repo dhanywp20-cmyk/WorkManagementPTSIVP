@@ -80,7 +80,7 @@ export function NewFormModal({
   <ModalPortal>
     <div role="dialog" aria-modal="true" className="form-hp fixed inset-0 flex items-center justify-center z-1100 p-4" style={LATAR_MODAL}>
       <div className={`${KARTU_MODAL} w-full max-w-[1500px] h-full max-h-full flex flex-col overflow-hidden`}>
-        <KepalaModal judul="Form Equipment Request — IVP & MVI" keterangan={<>Requester: <span className="font-bold">{currentUser.full_name}</span></>} onTutup={onClose} />
+        <KepalaModal judul="Form Equipment Request - IVP & MVI" keterangan={<>Requester: <span className="font-bold">{currentUser.full_name}</span></>} onTutup={onClose} />
 
         <div className="flex-1 min-h-0 overflow-y-auto satulayar:overflow-hidden bg-gray-50">
           <div className="p-5 grid grid-cols-1 satulayar:grid-cols-3 gap-4 satulayar:h-full satulayar:overflow-hidden">

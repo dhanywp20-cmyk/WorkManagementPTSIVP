@@ -52,13 +52,13 @@ export function RequestJadwalProyek({
     {isInternalSales && (
       <div>
         <label className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
-          SBU <span className="normal-case text-slate-500 font-medium tracking-normal">(opsional — buat atas nama Sales External)</span>
+          SBU <span className="normal-case text-slate-500 font-medium tracking-normal">(opsional - buat atas nama Sales External)</span>
         </label>
         <SalesPicker
           value={form.sbu_name ?? ''}
           users={externalSalesUsers}
           onChange={(name, division, userId) => f({ sbu_name: name, sbu_division: division, sbu_user_id: userId })}
-          placeholder="— Pilih Sales External (opsional) —"
+          placeholder="Pilih Sales External (opsional)"
           triggerClassName="rounded-xl px-4 py-3"
           triggerStyle={inputStyle}
           dropdownZIndex={130}
@@ -113,7 +113,7 @@ export function RequestJadwalProyek({
         value={form.project_name}
         onChange={e => f({ project_name: e.target.value })}
         className={inputCls} style={inputStyle}
-        placeholder="Contoh: PT. Maju Bersama — Instalasi LED Wall"
+        placeholder="Contoh: PT. Maju Bersama - Instalasi LED Wall"
       />
     </div>
     

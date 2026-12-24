@@ -10,7 +10,7 @@ cek('kotak Analytics Saya bisa diklik membuka menunya', /<button type="button" o
 cek('label jumlah aktif/pending tampil di pojok kotak', /className="bb-stat-pil" data-nada=\{perhatian\.nada\}/.test(w) && /perlu\(data\.schedule\.active, 'aktif'\)/.test(w));
 cek('Design: pending dulu, lalu diproses', /perlu\(data\.project\.pending, 'pending'\) \?\? perlu\(data\.project\.progress, 'diproses'\)/.test(w));
 cek('Ticket overdue = merah, lalu aktif', /perlu\(data\.ticket\.overdue, 'overdue', 'merah'\) \?\? perlu\(data\.ticket\.open, 'aktif'\)/.test(w) && /overdue: tk\.filter\(t => t\.status === 'Overdue'\)/.test(w));
-cek('tidak ada yang terbuka = ✓ Beres (hijau)', /data-nada="hijau">✓ Beres/.test(w));
+cek('tidak ada yang terbuka = ✓ Selesai (hijau)', /data-nada="hijau">✓ Selesai/.test(w));
 cek('gaya: bingkai & warna lembut per tingkat, tanpa warna mentah inline di kotak', /\.bb-stat\[data-perhatian="kuning"\] \{[^}]*border-color/.test(css) && /\.bb-stat\[data-perhatian="merah"\]/.test(css) && !/style=\{\{ background: '#ffffff'/.test(w));
 cek('tanpa query tambahan (hemat egress)', (w.match(/supabase\.from\(/g) ?? []).length === 4);
 

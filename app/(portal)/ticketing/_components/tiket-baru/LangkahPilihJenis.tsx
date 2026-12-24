@@ -23,10 +23,10 @@ export function LangkahPilihJenis({ onClose, setLangkah, switchProjectType }: La
                   <p className="text-sm font-bold text-slate-800">Project yang sudah ada</p>
                   <p className="text-[12px] text-slate-500 leading-relaxed mt-0.5">
                     Pernah dikonfigurasi atau di-training dan tercatat di Request Schedule.
-                    Cari namanya — alamat, PIC, produk, dan sales otomatis terisi.
+                    Cari namanya. Alamat, PIC, produk, dan sales otomatis terisi.
                   </p>
                   <p className="text-[11px] font-semibold text-emerald-700 mt-1.5">
-                    ✓ Disarankan — ticket tertaut ke jadwal aslinya
+                    ✓ Disarankan. Ticket tertaut ke jadwal aslinya
                   </p>
                 </div>
               </div>

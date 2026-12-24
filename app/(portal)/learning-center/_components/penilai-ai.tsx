@@ -18,7 +18,7 @@ export async function generateWithGemini(
 ): Promise<string> {
   if (pdfFile && pdfFile.size > MAX_PDF_BYTES) {
     throw new Error(
-      `PDF terlalu besar (${(pdfFile.size / 1_000_000).toFixed(1)} MB, maks ${(MAX_PDF_BYTES / 1_000_000).toFixed(1)} MB). Coba PDF yang lebih kecil atau kompres dulu.`
+      `PDF terlalu besar (${(pdfFile.size / 1_000_000).toFixed(1)} MB, maks ${(MAX_PDF_BYTES / 1_000_000).toFixed(1)} MB). Coba PDF yang lebih kecil atau kompres terlebih dahulu.`
     );
   }
   const parts: any[] = [];
@@ -124,7 +124,7 @@ export async function gradeEssayWithAI(
 SOAL:
 ${question}
 
-${modelAnswer ? `KUNCI REFERENSI (acuan admin, bukan satu-satunya jawaban benar):\n${modelAnswer}\n` : '(Tidak ada kunci referensi — nilai berdasar kelayakan & kelengkapan jawaban secara umum.)\n'}
+${modelAnswer ? `KUNCI REFERENSI (acuan admin, bukan satu-satunya jawaban benar):\n${modelAnswer}\n` : '(Tidak ada kunci referensi. Nilai berdasar kelayakan & kelengkapan jawaban secara umum.)\n'}
 JAWABAN PESERTA:
 ${studentAnswer || '(kosong / tidak dijawab)'}
 

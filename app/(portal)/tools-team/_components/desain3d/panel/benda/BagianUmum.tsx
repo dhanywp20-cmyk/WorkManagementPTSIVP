@@ -31,7 +31,7 @@ export function BagianUmum({ c }: { c: KonteksAtur }) {
     const maks = Math.max(0, plafon - b.h);
     set({ elev: Math.min(maks, v) });
     setTahanPlafon(v > maks + 0.005
-      ? { id: b.id, teks: `Dari lantai ditahan ${f(maks)} m: tinggi ${f(b.h)} m + ${f(v)} m melewati plafon ${f(plafon)} m. Naikkan Plafon di panel Ruang dulu (minimal ${f(b.h + v)} m).` }
+      ? { id: b.id, teks: `Dari lantai ditahan ${f(maks)} m: tinggi ${f(b.h)} m + ${f(v)} m melewati plafon ${f(plafon)} m. Naikkan Plafon di panel Ruang terlebih dahulu (minimal ${f(b.h + v)} m).` }
       : null);
   };
   return (

@@ -44,8 +44,8 @@ export function ModalDetailRequest() {
               <div className="mx-4 my-2 px-4 py-3 rounded-xl flex items-center gap-3 border-2 border-amber-300" style={{ background: 'rgba(254,243,199,0.9)' }}>
                 <span className="text-2xl shrink-0"><Ikon nama="⚠" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
                 <div>
-                  <p className="text-sm font-bold text-amber-800">Sales Division belum diset di akun kamu!</p>
-                  <p className="text-xs text-amber-700 mt-0.5">Hubungi admin untuk set <strong>Sales Division</strong> di profil akunmu. Tanpa ini, request tidak bisa di-link ke IVP Sales internal.</p>
+                  <p className="text-sm font-bold text-amber-800">Sales Division belum diset di akun Anda.</p>
+                  <p className="text-xs text-amber-700 mt-0.5">Hubungi admin untuk set <strong>Sales Division</strong> di profil akun Anda. Tanpa ini, request tidak bisa di-link ke IVP Sales internal.</p>
                 </div>
               </div>
             )}
@@ -140,8 +140,8 @@ export function ModalDetailRequest() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                       </svg>
                       <div>
-                        <p className="text-sm font-bold text-blue-700">Request ini di-assign ke kamu</p>
-                        <p className="text-xs text-blue-600 mt-0.5">Klik <strong>Mulai In Progress</strong> di atas untuk memulai pengerjaan. Setelah in progress, kamu dapat update status dan berkomunikasi via chat.</p>
+                        <p className="text-sm font-bold text-blue-700">Request ini di-assign ke Anda</p>
+                        <p className="text-xs text-blue-600 mt-0.5">Klik <strong>Mulai In Progress</strong> di atas untuk memulai pengerjaan. Setelah in progress, Anda dapat update status dan berkomunikasi via chat.</p>
                       </div>
                     </div>
                   )}

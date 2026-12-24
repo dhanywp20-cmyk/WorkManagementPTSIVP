@@ -120,7 +120,7 @@ export const legendaTampak2D = (t: Tampak2D, o: Opsi2D) => [
   o.teks && o.ketSinar && t.ukur.some(u => u.awalan) ? `<span style="color:${WARNA_UKUR}">L = jarak lempar lensa ke bidang gambar</span>` : '',
   o.kipas && t.vent.some(v => v.jenis === 'buang') ? `<span style="color:${WARNA_BUANG}">➜ exhaust</span>` : '',
   o.kipas && t.vent.some(v => v.jenis === 'masuk') ? `<span style="color:${WARNA_MASUK}">➜ intake</span>` : '',
-  o.penggaris && o.teks && t.penggaris.length ? `<span style="color:${WARNA_PENGGARIS}">— garis ukur manual</span>` : '',
+  o.penggaris && o.teks && t.penggaris.length ? `<span style="color:${WARNA_PENGGARIS}">-- garis ukur manual</span>` : '',
 ].filter(Boolean).join(' &nbsp; ');
 
 export const namaArah = (t: Tampak2D) => t.judul ?? `Tampak ${(ARAH_TAMPAK.find(x => x.v === t.arah)?.l ?? t.arah).toLowerCase()}`;

@@ -106,7 +106,7 @@ export function useEditAdminTicket(k: EditAdminTicketKonteks) {
       if (adaReroute && targetNama && targetNama === currentUser?.full_name && currentUser?.id) {
         void createNotification({
           user_id: currentUser.id, type: 'ticket',
-          title: '🔀 Kamu alihkan ticket ini ke diri sendiri',
+          title: '🔀 Anda alihkan ticket ini ke diri sendiri',
           body: `${adminEditForm.project_name ?? t.project_name}`,
           action_url: '/ticketing', ref_id: t.id, created_by: currentUser.full_name ?? 'Admin',
         });
@@ -120,8 +120,8 @@ export function useEditAdminTicket(k: EditAdminTicketKonteks) {
           if (u?.id) {
             void createNotification({
               user_id: u.id, type: 'ticket',
-              title: adaReroute ? '🔀 Ticket dialihkan ke kamu' : '✏️ Detail ticket diperbarui',
-              body: `${adminEditForm.project_name ?? t.project_name} — oleh ${currentUser?.full_name ?? 'Admin'}`,
+              title: adaReroute ? '🔀 Ticket dialihkan ke Anda' : '✏️ Detail ticket diperbarui',
+              body: `${adminEditForm.project_name ?? t.project_name} - oleh ${currentUser?.full_name ?? 'Admin'}`,
               action_url: '/ticketing', ref_id: t.id, created_by: currentUser?.full_name ?? 'Admin',
             });
           }

@@ -152,7 +152,7 @@ export function SLD() {
       const per = x.dok.perangkat.find(q => q.id === p.id);
       setKonfirmasi({
         message: `Pakai gambar dari clipboard sebagai foto "${per?.nama || 'perangkat'}"?`,
-        description: 'Gambar yang ditempel (Ctrl+V) menjadi foto perangkat ini dan hanya tersimpan di browser Anda. Bila maksudnya menempel item, pilih Batal lalu salin item dengan Ctrl+C dulu.',
+        description: 'Gambar yang ditempel (Ctrl+V) menjadi foto perangkat ini dan hanya tersimpan di browser Anda. Bila maksudnya menempel item, pilih Batal lalu salin item dengan Ctrl+C terlebih dahulu.',
         confirmLabel: 'Pakai sebagai foto',
         onConfirm: () => kompresGambar(f).then(g => aRef.current.pasangFotoKe(p.id, g, 'Tempelan')).catch(err => setPesan({ t: err instanceof Error ? err.message : 'Foto gagal ditempel.', galat: true })),
       });
@@ -173,7 +173,7 @@ export function SLD() {
   };
   const ganti = (judul: string, f: () => void) => {
     if (!semuaPerangkat(a.proyek).length && !a.dok.kabel.length) { f(); return; }
-    setKonfirmasi({ message: judul, description: 'Diagram yang sedang dibuka akan diganti. Ekspor dulu bila masih diperlukan.', confirmLabel: 'Ganti', danger: true, onConfirm: f });
+    setKonfirmasi({ message: judul, description: 'Diagram yang sedang dibuka akan diganti. Ekspor terlebih dahulu bila masih diperlukan.', confirmLabel: 'Ganti', danger: true, onConfirm: f });
   };
 
   const dibukaRef = useRef(false);
@@ -195,7 +195,7 @@ export function SLD() {
     setSheet(1);
     setPesan(masuk
       ? { t: `${masuk} perangkat dari ${t.sumber} ditambahkan ke diagram${lewat ? ` (${lewat} tidak muat, batas perangkat tercapai)` : ''}. Rapikan posisinya lalu hubungkan dengan alat Kabel.` }
-      : { t: 'Diagram sudah penuh - hapus atau pindah ke ruang lain dulu.', galat: true });
+      : { t: 'Diagram sudah penuh - hapus atau pindah ke ruang lain terlebih dahulu.', galat: true });
   }, a.siap);
 
   if (!a.siap) return <div className="h-[420px] grid place-items-center text-sm text-slate-500">Memuat SLD...</div>;
@@ -223,7 +223,7 @@ export function SLD() {
         ...(banyak ? { kategori: b.judul } : {}),
       }))),
     });
-    if (!n) setPesan({ t: 'BOQ masih kosong - tambahkan perangkat dulu.', galat: true });
+    if (!n) setPesan({ t: 'BOQ masih kosong - tambahkan perangkat terlebih dahulu.', galat: true });
   };
   return (
     <div data-tanpa-miring className={penuh ? 'fixed top-0 right-0 bottom-0 left-0 z-[900] bg-slate-100 p-2 flex flex-col gap-2' : 'space-y-3'}>

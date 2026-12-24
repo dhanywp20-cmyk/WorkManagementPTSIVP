@@ -64,7 +64,7 @@ export function terapkanRedistribusi(args: {
     if (!keluar.has(s.user_id) || PERAN_TANPA_REDISTRIBUSI.includes(s.role)) { hasil.push(s); continue; }
     const penerima = penerimaAktif(anggota, kelompokPTS, keluar, hariIni);
     if (penerima.length === 0 || s.amount <= 0) {
-      peringatan.push(`${s.user_name} sudah tidak aktif, tetapi tidak ada anggota Tim PTS aktif untuk menerima bagiannya — bagian tetap dicatat atas namanya.`);
+      peringatan.push(`${s.user_name} sudah tidak aktif, tetapi tidak ada anggota Tim PTS aktif untuk menerima bagiannya. Bagian tetap dicatat atas namanya.`);
       hasil.push(s);
       continue;
     }

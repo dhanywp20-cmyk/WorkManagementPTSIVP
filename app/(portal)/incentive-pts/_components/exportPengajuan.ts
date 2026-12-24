@@ -64,7 +64,7 @@ export async function bangunWorkbookSummary(data: DataSummary, sk: SkemaInsentif
   const cTitle = ws.getCell(row, KOL.no);
   const judulProyek = batchYearLabel != null ? `Project Batch Tahun Bayar ${batchYearLabel}`
     : tahunFilter != null ? `Project BAST ${tahunFilter}` : 'Semua Project';
-  cTitle.value = `Summary Incentive PTS IVP — ${judulProyek}${judulBrandEkspor(data.brand)}${sufiksTahun}`;
+  cTitle.value = `Summary Incentive PTS IVP - ${judulProyek}${judulBrandEkspor(data.brand)}${sufiksTahun}`;
   cTitle.font = { bold: true, size: 14, name: 'Arial' };
   cTitle.alignment = { horizontal: 'center', vertical: 'middle' };
   ws.mergeCells(row, KOL.no, row, KOL_TERAKHIR);

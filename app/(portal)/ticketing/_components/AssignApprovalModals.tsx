@@ -15,7 +15,7 @@ export function BulkDeleteConfirmModal({
         <TombolModal onClick={onCancel}>Batal</TombolModal>
         <TombolModal jenis="bahaya" onClick={onConfirm}>Ya, Hapus Permanen</TombolModal>
       </>}>
-      <p className="text-sm text-slate-600">Kamu akan menghapus <strong>{jumlah} ticket</strong> yang dipilih secara permanen dari sistem.</p>
+      <p className="text-sm text-slate-600">Anda akan menghapus <strong>{jumlah} ticket</strong> yang dipilih secara permanen dari sistem.</p>
     </Modal>
   );
 }

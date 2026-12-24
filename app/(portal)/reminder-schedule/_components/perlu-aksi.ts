@@ -15,13 +15,13 @@ export function hitungPerluAksi(reminders: Reminder[], currentUser: TeamUser | n
   for (const r of reminders) {
     if (r.status === 'done' || r.status === 'cancelled') continue;
     if (r.routing_status === 'supervisor_assign' && r.assigned_supervisor_id === currentUser.id) {
-      tambah(r, 'Perlu kamu tugaskan ke tim', '#f59e0b');
+      tambah(r, 'Perlu Anda tugaskan ke tim', '#f59e0b');
     } else if (r.routing_status === 'admin_review' && (isAdmin || isManager)) {
-      tambah(r, 'Menunggu persetujuan kamu', '#dc2626');
+      tambah(r, 'Menunggu persetujuan Anda', '#dc2626');
     } else if (isMyReviewStage(r)) {
-      tambah(r, 'Perlu review kamu', '#8b5cf6');
+      tambah(r, 'Perlu review Anda', '#8b5cf6');
     } else if (r.assigned_to === currentUser.username) {
-      tambah(r, 'Dikerjakan kamu', '#0891b2');
+      tambah(r, 'Dikerjakan Anda', '#0891b2');
     }
   }
   return hasil;

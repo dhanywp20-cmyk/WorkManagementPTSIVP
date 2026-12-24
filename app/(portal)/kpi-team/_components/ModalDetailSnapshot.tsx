@@ -48,7 +48,7 @@ export function ModalDetailSnapshot({ kpiSnapshots, selectedSnapMember, setSelec
                 </button>
               </div>
               <div className="p-4 space-y-3">
-                <div className="text-[11px] text-slate-500 text-center italic"><Ikon nama="📅" ukuran="1em" className="inline-block align-[-0.12em]" /> {snap.period_label} — Data dibekukan pada {new Date(snap.created_at).toLocaleDateString('id-ID')}</div>
+                <div className="text-[11px] text-slate-500 text-center italic"><Ikon nama="📅" ukuran="1em" className="inline-block align-[-0.12em]" /> {snap.period_label} - Data dibekukan pada {new Date(snap.created_at).toLocaleDateString('id-ID')}</div>
                 <div className="grid grid-cols-4 gap-2">
                   {[
                     { label: 'Ticketing', val: m.tickScore, color: '#ef4444', icon: '🎫', bg: '#fef2f2' },

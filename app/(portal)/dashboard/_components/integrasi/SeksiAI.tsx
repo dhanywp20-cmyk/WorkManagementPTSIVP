@@ -38,13 +38,13 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
               </div>
               <div>
                 <label htmlFor="f-dashboard-components-modal-integrasi-3" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                  Arahan topik <span className="normal-case tracking-normal font-normal text-slate-400">— opsional</span>
+                  Arahan topik <span className="normal-case tracking-normal font-normal text-slate-400">(opsional)</span>
                 </label>
                 <textarea id="f-dashboard-components-modal-integrasi-3" value={ai.arahan} rows={3} onChange={e => setAi(x => ({ ...x, arahan: e.target.value }))}
                   placeholder={'Contoh:\nUtamakan topik konfigurasi videowall dan troubleshooting sinyal HDMI/HDBaseT.\nHindari pertanyaan tentang sejarah merek atau harga.'}
                   className="w-full text-xs px-2.5 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:border-sky-400 leading-relaxed" />
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Ditambahkan pada instruksi AI, bukan menggantinya — aturan bentuk soal tetap dipegang platform.
+                  Ditambahkan pada instruksi AI, bukan menggantinya. Aturan bentuk soal tetap dipegang platform.
                 </p>
               </div>
               <div>
@@ -54,7 +54,7 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
                 <input id="f-dashboard-components-modal-integrasi-4" type="range" min={0} max={2} step={0.1} value={ai.suhu} aria-label="Variasi soal"
                   onChange={e => setAi(x => ({ ...x, suhu: Number(e.target.value) }))} className="w-full accent-sky-500" />
                 <div className="flex justify-between text-[10px] text-slate-500">
-                  <span>0 — taat pada materi</span><span>2 — banyak variasi</span>
+                  <span>0 - taat pada materi</span><span>2 - banyak variasi</span>
                 </div>
               </div>
             </div>
@@ -98,7 +98,7 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
               </div>
               <div>
                 <label htmlFor="f-dashboard-components-modal-integrasi-5" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                  Arahan penilaian <span className="normal-case tracking-normal font-normal text-slate-400">— opsional</span>
+                  Arahan penilaian <span className="normal-case tracking-normal font-normal text-slate-400">(opsional)</span>
                 </label>
                 <textarea id="f-dashboard-components-modal-integrasi-5" value={penilai.arahan} rows={3} onChange={e => setPenilai(x => ({ ...x, arahan: e.target.value }))}
                   placeholder={'Contoh:\nHargai jawaban yang benar secara konsep walau istilahnya tidak baku.\nJangan mengurangi nilai karena ejaan.'}
@@ -112,7 +112,7 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
                   aria-label="Ketaatan penilaian pada kunci referensi"
                   onChange={e => setPenilai(x => ({ ...x, suhu: Number(e.target.value) }))} className="w-full accent-violet-500" />
                 <div className="flex justify-between text-[10px] text-slate-500">
-                  <span>0 — taat pada kunci</span><span>2 — longgar</span>
+                  <span>0 - taat pada kunci</span><span>2 - longgar</span>
                 </div>
               </div>
               <label className="flex items-start gap-2 cursor-pointer">
@@ -123,7 +123,7 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
                   <b>Nilai otomatis saat halaman penilaian dibuka</b>
                   <span className="block text-[11px] text-slate-500 mt-0.5">
                     Mati secara bawaan. Bila dinyalakan, sekadar <em>membuka</em> jawaban seorang peserta sudah
-                    memakai jatah — termasuk saat penilai hanya ingin membacanya.
+                    memakai jatah, termasuk saat penilai hanya ingin membacanya.
                   </span>
                 </span>
               </label>

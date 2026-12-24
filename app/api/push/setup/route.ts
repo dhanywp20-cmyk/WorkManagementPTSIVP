@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   if (sudahAda && !force) {
     return NextResponse.json({
       ok: false,
-      alasan: 'Push notification sudah aktif. Membuat kunci baru akan memutus SEMUA perangkat yang sudah mendaftar - konfirmasi dulu sebelum mengulang.',
+      alasan: 'Push notification sudah aktif. Membuat kunci baru akan memutus SEMUA perangkat yang sudah mendaftar - konfirmasi terlebih dahulu sebelum mengulang.',
       sudahAktif: true,
     }, { status: 409 });
   }

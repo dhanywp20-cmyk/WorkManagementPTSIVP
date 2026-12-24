@@ -203,7 +203,7 @@ export function AdminDashboard({ user }: { user: User }) {
         style={{ background: '#ffffff' }}>
         <div>
           <h1 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight"><IkonTeks nama="📊" />Dashboard</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Selamat datang, {user.full_name}</p>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{user.full_name}</p>
         </div>
         <SearchInput value={search} onChange={setSearch} placeholder="Cari aktivitas..." />
       </div>

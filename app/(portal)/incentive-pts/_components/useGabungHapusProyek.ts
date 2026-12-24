@@ -52,8 +52,8 @@ export function useGabungHapusProyek(k: GabungHapusProyekKonteks) {
       const idTerkunci = new Set(terkunci.map(t => t.project_id));
       const nama = target.filter(p => idTerkunci.has(p.id)).map(p => p.project_name);
       notify('error',
-        `Tidak bisa dikeluarkan — tahapan pencairannya sudah diproses/dibayar: ${nama.join(', ')}. ` +
-        'Batalkan dulu tahapannya bila memang keliru.');
+        `Tidak bisa dikeluarkan. Tahapan pencairannya sudah diproses/dibayar: ${nama.join(', ')}. ` +
+        'Batalkan terlebih dahulu tahapannya bila memang keliru.');
       return;
     }
     setKonfirmHapus(target);

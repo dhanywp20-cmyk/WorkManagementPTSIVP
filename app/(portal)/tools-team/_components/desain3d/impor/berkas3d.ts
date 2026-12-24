@@ -191,7 +191,7 @@ async function muat(THREE: typeof T, format: Format, f: File, semua: File[], man
     case 'ply': {
       const { PLYLoader } = await import('three/examples/jsm/loaders/PLYLoader.js');
       const geo = new PLYLoader(manajer).parse(await f.arrayBuffer());
-      if (!geo.index) throw new GalatImpor('PLY ini berupa titik (point cloud) tanpa permukaan. Buat mesh dulu (mis. di MeshLab: Surface Reconstruction), lalu ekspor ulang.');
+      if (!geo.index) throw new GalatImpor('PLY ini berupa titik (point cloud) tanpa permukaan. Buat mesh terlebih dahulu (mis. di MeshLab: Surface Reconstruction), lalu ekspor ulang.');
       return meshPolos(THREE, geo, f.name);
     }
     case '3ds': {

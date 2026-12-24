@@ -70,8 +70,8 @@ export function useAksiStatus(k: AksiStatusKonteks) {
       action: 'delete', module: 'reminder',
       target_id: deleteTarget.id, target_name: deleteTarget.project_name,
       notes: hari.length > 1
-        ? `Dihapus — jadwal ${hari.length} hari (${formatDate(hari[0])} s/d ${formatDate(hari[hari.length - 1])}), status ${deleteTarget.status}`
-        : `Dihapus — jadwal ${formatDate(deleteTarget.due_date)}, status ${deleteTarget.status}`,
+        ? `Dihapus - jadwal ${hari.length} hari (${formatDate(hari[0])} s/d ${formatDate(hari[hari.length - 1])}), status ${deleteTarget.status}`
+        : `Dihapus - jadwal ${formatDate(deleteTarget.due_date)}, status ${deleteTarget.status}`,
     }).catch(() => {});
     notify('success', hari.length > 1 ? `Jadwal dihapus (${hari.length} hari).` : 'Reminder dihapus.');
     setDetailReminder(null);
@@ -93,7 +93,7 @@ export function useAksiStatus(k: AksiStatusKonteks) {
 
   const handleResendFormReview = async (r: Reminder) => {
     if (!r.sales_name?.trim()) {
-      notify('error', 'Reminder ini tidak memiliki Sales yang terpilih!');
+      notify('error', 'Reminder ini tidak memiliki Sales yang terpilih.');
       return;
     }
     const isTrigger = (REVIEW_TRIGGER_CATEGORIES as readonly string[]).includes(r.category);
@@ -102,7 +102,7 @@ export function useAksiStatus(k: AksiStatusKonteks) {
       return;
     }
     if (r.status !== 'done') {
-      notify('error', 'Status reminder harus Completed untuk mengirim form review!');
+      notify('error', 'Status reminder harus Completed untuk mengirim form review.');
       return;
     }
 
@@ -120,7 +120,7 @@ export function useAksiStatus(k: AksiStatusKonteks) {
       const resolvedGuest = guestFromDb ?? guestUsers.find(g => g.full_name === salesName) ?? null;
 
       if (!resolvedGuest) {
-        notify('error', `Guest dengan nama "${salesName}" tidak ditemukan di database!`);
+        notify('error', `Guest dengan nama "${salesName}" tidak ditemukan di database.`);
         setResendingFormReview(false);
         return;
       }
@@ -170,8 +170,8 @@ export function useAksiStatus(k: AksiStatusKonteks) {
 
       if (resolvedGuest.phone_number) {
         const guestMsg =
-          `⭐ *FORM REVIEW — PTS IVP*\n\n` +
-          `Halo *${resolvedGuest.full_name}*!\n\n` +
+          `⭐ *FORM REVIEW - PTS IVP*\n\n` +
+          `Halo *${resolvedGuest.full_name}*.\n\n` +
           `Jadwal *${r.category}* untuk project:\n` +
           `*Kategori: ${r.category}*\n` +
           `*Team kami: ${r.assign_name}*\n` +
@@ -182,9 +182,9 @@ export function useAksiStatus(k: AksiStatusKonteks) {
           `telah selesai dilaksanakan oleh tim kami.\n\n` +
           `Mohon berikan penilaian / review Anda melalui dashboard:\n` +
           `🔗 ${appLink()}\n\n` +
-          `Terima kasih! 🙏`;
+          `Terima kasih.`;
         const waResult = await sendFonnteWA(resolvedGuest.phone_number, guestMsg, undefined, 'reminder.form_review_sent');
-        if (waResult.ok) notify('success', `Form review & WA berhasil dikirim ke ${resolvedGuest.full_name}!`);
+        if (waResult.ok) notify('success', `Form review & WA berhasil dikirim ke ${resolvedGuest.full_name}.`);
         else notify('success', `Form review OK. WA gagal: ${waResult.reason ?? 'unknown'}`);
       } else {
         notify('success', `Form review dibuat untuk ${resolvedGuest.full_name}. (Nomor WA tidak ada)`);

@@ -124,7 +124,7 @@ export function htmlLembar(l: Lembar): string {
   const dicetak = new Date().toLocaleString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const html = `<!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
-<title>${esc(l.judul)} — ${esc(l.subjudul)}</title>
+<title>${esc(l.judul)} - ${esc(l.subjudul)}</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 @page { size: A4${l.mendatar ? ' landscape' : ''}; margin: 12mm; }
@@ -179,7 +179,7 @@ ${l.seksi.map(seksiHtml).join('\n')}
 <div class="akhir">
 ${l.catatan ? `<p class="catatan">${esc(l.catatan)}</p>` : ''}
 ${l.tandaTangan?.length ? `<div class="ttd">${l.tandaTangan.map(t => `<div><div class="l">${esc(t.label)}</div><div class="n">${esc(t.nama ?? '')}</div></div>`).join('')}</div>` : ''}
-<div class="footer"><div>${esc(l.kaki ?? 'IndoVisual Professional Tools — AV Solution Tools')}</div><div>Dicetak: ${esc(dicetak)}</div></div>
+<div class="footer"><div>${esc(l.kaki ?? 'IndoVisual Professional Tools - AV Solution Tools')}</div><div>Dicetak: ${esc(dicetak)}</div></div>
 </div>
 </div><script${atributNonce()}>${l.mendatar ? skripPas(273, 186) : skripPas(186, 273)}</script></body></html>`;
   return html;

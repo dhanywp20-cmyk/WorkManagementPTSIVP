@@ -71,7 +71,7 @@ export function TombolLabelQr({ d, kelas }: { d: DokChecklist; kelas: string }) 
               <span>Satu label per unit sesuai Qty (barang tanpa SN, maks 50 per barang) - mis. 10 pcs speaker → 10 stiker bernomor 1/10 … 10/10.</span>
             </label>
             {calon.length >= MAKS_LABEL && <p className="text-[12.5px] font-semibold text-amber-700">Dibatasi {MAKS_LABEL} label per cetak.</p>}
-            {!calon.length && <p className="text-[12.5px] text-slate-500">Belum ada barang yang cocok - isi SN dulu atau pilih &quot;Semua barang&quot;.</p>}
+            {!calon.length && <p className="text-[12.5px] text-slate-500">Belum ada barang yang cocok - isi SN terlebih dahulu atau pilih &quot;Semua barang&quot;.</p>}
             {galat && <p role="alert" className="text-[12.5px] font-semibold text-rose-700">{galat}</p>}
           </div>
         </Modal>

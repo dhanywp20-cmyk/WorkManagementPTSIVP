@@ -250,7 +250,7 @@ export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
           type: 'reminder' as const,
           title: r.project_name,
           subtitle: (r.routing_status === 'admin_review' && !r.assigned_to)
-            ? `✅ Perlu approval kamu · ${r.category} · ${r.due_date}`
+            ? `✅ Perlu approval Anda · ${r.category} · ${r.due_date}`
             : `🗓️ ${r.category} · ${r.due_date}${r.sales_name ? ' · ' + r.sales_name : ''}`,
           time: r.created_at,
           url: '/reminder-schedule',
@@ -290,7 +290,7 @@ export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
           type: 'reminder' as const,
           title: r.project_name,
           subtitle: needsApprovalIds.has(r.id)
-            ? `✅ Perlu approval kamu · ${r.category} · ${r.due_date}`
+            ? `✅ Perlu approval Anda · ${r.category} · ${r.due_date}`
             : needsAssignIds.has(r.id)
             ? `🎯 Perlu di-assign · ${r.category} · ${r.due_date}`
             : `🗓️ ${r.category} · ${r.due_date}`,
@@ -319,7 +319,7 @@ export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
           type: 'reminder' as const,
           title: r.project_name,
           subtitle: reviewIds.has(r.id)
-            ? `🔍 Perlu review kamu · ${r.category} · ${r.due_date}`
+            ? `🔍 Perlu review Anda · ${r.category} · ${r.due_date}`
             : `🗓️ ${r.category} · ${r.due_date}`,
           time: r.created_at,
           url: '/reminder-schedule',

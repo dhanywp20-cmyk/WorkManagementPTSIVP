@@ -27,7 +27,7 @@ export function ModalGenerateTranche({ generateProject, generating, handleGenera
             <p className="text-sm text-gray-500 mb-4">BAST: <strong>{generateProject.bast_date}</strong> · Pool: <strong className="text-emerald-700">{formatRupiah(generateProject.incentive_value || 0)}</strong></p>
             {(() => {
               if (!skema) return <PemuatTeks label="Memuat skema insentif…" className="mb-6" />;
-              if (!generateProject.bast_date) return <p className="text-sm text-amber-700 mb-6"><IkonTeks nama="⚠" />BAST belum diisi - isi lewat 💲 Input Nominal dulu.</p>;
+              if (!generateProject.bast_date) return <p className="text-sm text-amber-700 mb-6"><IkonTeks nama="⚠" />BAST belum diisi - isi lewat 💲 Input Nominal terlebih dahulu.</p>;
               const pool = generateProject.incentive_value || 0;
               const pctInst = petaPorsiBerlaku(
                 skema, generateProject.mode_penyelesaian === 'remote', true,
@@ -49,7 +49,7 @@ export function ModalGenerateTranche({ generateProject, generating, handleGenera
                         </div>
                         {installerDiSini && (
                           <div className="flex justify-between items-baseline gap-2 flex-wrap mt-1 pt-1 border-t border-gray-100">
-                            <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-sm">+ PTS Daerah — lunas sekali</span>
+                            <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-sm">+ PTS Daerah - lunas sekali</span>
                             <span className="text-sm text-amber-700 font-bold">{pctInst}% · {formatRupiah(Math.round(pool * pctInst / 100))}</span>
                           </div>
                         )}
@@ -58,7 +58,7 @@ export function ModalGenerateTranche({ generateProject, generating, handleGenera
                   })}
                   {pctInst > 0 && (
                     <p className="text-[11px] text-gray-500 leading-relaxed pt-1">
-                      Porsi PTS Daerah {pctInst}% dipotong dari pool lebih dulu; sisa {100 - pctInst}% milik Tim PTS
+                      Porsi PTS Daerah {pctInst}% dipotong dari pool terlebih dahulu; sisa {100 - pctInst}% milik Tim PTS
                       itulah yang dipecah {daftar.map(t => `${t.percentage}%`).join(' / ')} selama {daftar.length} tahun.
                     </p>
                   )}

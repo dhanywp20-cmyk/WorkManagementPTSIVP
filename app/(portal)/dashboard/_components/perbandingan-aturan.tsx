@@ -56,7 +56,7 @@ export function AturanPerbandinganInline() {
     <div className="p-4 space-y-5 max-w-3xl">
       <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
         <span><span className="block text-[14px] font-bold text-slate-900">Wajib verifikasi</span>
-          <span className="block text-[12px] text-slate-500">PDF dari akun di luar daftar "Unduh langsung" harus disetujui verifikator dulu</span></span>
+          <span className="block text-[12px] text-slate-500">PDF dari akun di luar daftar "Unduh langsung" harus disetujui verifikator terlebih dahulu</span></span>
         <input type="checkbox" className="w-5 h-5" checked={a.wajibVerifikasi} onChange={e => set({ wajibVerifikasi: e.target.checked })} />
       </label>
       <div>

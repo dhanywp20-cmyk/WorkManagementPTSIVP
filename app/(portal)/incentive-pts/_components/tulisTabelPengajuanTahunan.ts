@@ -128,7 +128,7 @@ export function tulisTabelPengajuanTahunan(k: KonteksTulisTabelPengajuanTahunan)
   });
   redistribusiList.forEach(inst => {
     const r = row;
-    selGabung(ws, r, KOL_REKAP.nama, `Redistribusi dari ${inst.dari} — ${inst.proyek} — Tahun ${inst.tahap}`,
+    selGabung(ws, r, KOL_REKAP.nama, `Redistribusi dari ${inst.dari} - ${inst.proyek} - Tahun ${inst.tahap}`,
       { isi: REDISTRIBUSI_FILL });
     selGabung(ws, r, KOL_REKAP.peran, 'Dibagi rata ke Tim PTS aktif', { isi: REDISTRIBUSI_FILL });
 

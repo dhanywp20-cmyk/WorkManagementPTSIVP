@@ -51,7 +51,7 @@ export function IsiSoalKuis({ answers, current, gambarJawaban, handleAnswer, han
                 {gambarJawaban[q.id] ? (
                   <div className="rounded-xl border-2 border-emerald-300 bg-emerald-50 p-3">
                     <div className="flex items-start gap-3">
-                      <img src={gambarJawaban[q.id]} alt="Pratinjau jawaban kamu"
+                      <img src={gambarJawaban[q.id]} alt="Pratinjau jawaban Anda"
                         className="w-24 h-24 object-cover rounded-lg border border-emerald-200 shrink-0" />
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-emerald-700">✓ Foto jawaban tersimpan</p>
@@ -66,7 +66,7 @@ export function IsiSoalKuis({ answers, current, gambarJawaban, handleAnswer, han
                     <p className="text-3xl mb-1"><Ikon nama="📷" ukuran="1em" className="inline-block align-[-0.12em]" /></p>
                     <p className="text-sm font-semibold text-slate-600">Belum ada foto jawaban</p>
                     <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                      Gambar jawabanmu di kertas, lalu foto dan unggah di sini.
+                      Gambar jawaban Anda di kertas, lalu foto dan unggah di sini.
                     </p>
                   </div>
                 )}
@@ -83,7 +83,7 @@ export function IsiSoalKuis({ answers, current, gambarJawaban, handleAnswer, han
                     }} />
                 </label>
                 <p className="text-[11px] text-slate-500 text-center leading-relaxed">
-                  Foto dikecilkan otomatis di perangkatmu sebelum dikirim, jadi hemat kuota.
+                  Foto dikecilkan otomatis di perangkat Anda sebelum dikirim, jadi hemat kuota.
                 </p>
               </div>
             ) : isEssay ? (
@@ -94,7 +94,7 @@ export function IsiSoalKuis({ answers, current, gambarJawaban, handleAnswer, han
                 onBlur={e => handleAnswer(q.id, e.target.value)}
                 rows={8}
                 className="w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-hidden focus:border-slate-500 resize-y"
-                placeholder="Tulis jawaban essay kamu di sini..."
+                placeholder="Tulis jawaban essay Anda di sini..."
               />
             ) : (['A','B','C','D'] as const).map(opt => {
               const val = (q as any)[`option_${opt.toLowerCase()}`];

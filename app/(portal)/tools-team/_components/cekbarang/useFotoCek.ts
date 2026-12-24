@@ -45,7 +45,7 @@ export function useFotoCek(idItem: string[], onGalat: (t: string) => void) {
 
   const tambah = useCallback(async (id: string, berkas: File[]) => {
     const slot = MAKS_FOTO - (peta.current[id]?.length ?? 0);
-    if (slot <= 0) { galat.current(`Maksimal ${MAKS_FOTO} foto per barang - hapus salah satu dulu.`); return; }
+    if (slot <= 0) { galat.current(`Maksimal ${MAKS_FOTO} foto per barang - hapus salah satu terlebih dahulu.`); return; }
     try {
       const baru = await Promise.all(berkas.slice(0, slot).map(kecilkanFoto));
       tulis(id, [...(peta.current[id] ?? []), ...baru].slice(0, MAKS_FOTO));

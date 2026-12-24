@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     const baru: ProdukTim = { ...p.data, id: crypto.randomUUID(), oleh: jaga.user.full_name ?? '', olehId: jaga.user.id, dibuat: new Date().toISOString() };
     const t = await ubahSetelanBersama(db, KUNCI_PRODUK, nilai => {
       const daftar = bacaDaftarProduk(nilai);
-      if (daftar.length >= MAKS_PRODUK) return { batal: `Katalog penuh (maks ${MAKS_PRODUK} produk). Hapus produk yang tidak terpakai dulu.` };
+      if (daftar.length >= MAKS_PRODUK) return { batal: `Katalog penuh (maks ${MAKS_PRODUK} produk). Hapus produk yang tidak terpakai terlebih dahulu.` };
       return { tulis: { daftar: [baru, ...daftar] }, hasil: null };
     });
     if (!t.ok) return gagal(t.alasan, t.status);

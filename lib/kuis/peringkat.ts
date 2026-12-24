@@ -131,7 +131,7 @@ export function hitungPeringkat(
           aku: true, disisipkan: true,
         }
       : {
-          rank: 0, nama: 'Kamu', quiz: 0, avg: 0, avgWaktu: 0, lulus: 0, flags: 0,
+          rank: 0, nama: 'Anda', quiz: 0, avg: 0, avgWaktu: 0, lulus: 0, flags: 0,
           aku: true, disisipkan: true, belumDinilai: true,
         });
   }

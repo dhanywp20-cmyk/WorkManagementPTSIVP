@@ -86,7 +86,7 @@ async function tiketAktivitas(a: Record<string, unknown>, k: KonteksAksi): Promi
       : `Status tidak bisa diubah dari ${t.status} ke ${baru}.`);
   }
   const catatan = teks(a.catatan, 2000);
-  if (wajibCatatan(t.status, baru) && !catatan) return gagal(catatanSaja ? 'Isi catatannya dulu.' : 'Catatan wajib diisi untuk status ini.');
+  if (wajibCatatan(t.status, baru) && !catatan) return gagal(catatanSaja ? 'Isi catatannya terlebih dahulu.' : 'Catatan wajib diisi untuk status ini.');
 
   const jadwalTgl = baru === 'Onsite' ? tglSah(a.jadwal_tanggal) : null;
   const jadwalJam = jadwalTgl ? (jamSah(a.jadwal_jam) ?? '08:00') : null;

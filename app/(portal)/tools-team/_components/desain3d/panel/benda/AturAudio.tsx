@@ -56,7 +56,7 @@ export function AturAudio({ c }: { c: KonteksAtur }) {
             <p className="text-[12px] text-slate-600 leading-relaxed">
               Tinggi per modul {Math.round(hm * 1000)} mm · total lengkung {f(tiltLADari(b) + (n - 1) * sudutModulLA(b), 1)}°.
               {dekat !== null && jauh !== null
-                ? <> Sumbu modul jatuh di telinga penonton ({f(TINGGI_DENGAR)} m di atas lantai / tribun) dari <b>{f(dekat, 1)} m</b> sampai <b>{f(jauh, 1)} m</b>{keDinding ? ` (${keDinding} modul teratas menabrak dinding / plafon lebih dulu)` : berkas.length < n ? ` (${n - berkas.length} modul teratas mengarah ke jauh)` : ''}.</>
+                ? <> Sumbu modul jatuh di telinga penonton ({f(TINGGI_DENGAR)} m di atas lantai / tribun) dari <b>{f(dekat, 1)} m</b> sampai <b>{f(jauh, 1)} m</b>{keDinding ? ` (${keDinding} modul teratas menabrak dinding / plafon lebih dahulu)` : berkas.length < n ? ` (${n - berkas.length} modul teratas mengarah ke jauh)` : ''}.</>
                 : <> Sumbu modul belum turun ke tinggi telinga - tambah kemiringan atas / sudut antar modul agar suara menjangkau penonton.</>}
             </p>
           </div>

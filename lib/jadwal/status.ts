@@ -73,11 +73,10 @@ export async function ubahStatusJadwal(db: SupabaseClient, efek: EfekSamping, p:
         if (h?.phone_number) {
           const msg =
             `✅ *JADWAL SELESAI*\n\n` +
-            `Terima kasih *${h.full_name}*!\n` +
+            `Terima kasih *${h.full_name}*.\n` +
             `Jadwal *${reminder.project_name}* sudah *Selesai*.\n` +
             `📦 *Product: ${reminder.product ?? '-'}*\n` +
-            `🏷️ ${reminder.category} · ${formatDate(reminder.due_date)}\n` +
-            `\nTetap semangat! 💪`;
+            `🏷️ ${reminder.category} · ${formatDate(reminder.due_date)}\n`;
           await efek.wa(h.phone_number, msg, 'reminder.updated');
         }
 
@@ -132,8 +131,8 @@ export async function ubahStatusJadwal(db: SupabaseClient, efek: EfekSamping, p:
 
                 if (resolvedGuest?.phone_number) {
                   const guestMsg =
-                    `⭐ *REVIEW DIMINTA — PTS IVP*\n\n` +
-                    `Halo *${resolvedGuest.full_name}*!\n\n` +
+                    `⭐ *REVIEW DIMINTA - PTS IVP*\n\n` +
+                    `Halo *${resolvedGuest.full_name}*.\n\n` +
                     `Jadwal *${reminder.category}* untuk project:\n` +
                     `*Kategori: ${reminder.category}*\n` +
                     `*Team kami: ${reminder.assign_name}*\n` +
@@ -143,7 +142,7 @@ export async function ubahStatusJadwal(db: SupabaseClient, efek: EfekSamping, p:
                     `telah selesai dilaksanakan oleh tim kami.\n\n` +
                     `Mohon berikan penilaian / review Anda melalui dashboard:\n` +
                     `🔗 ${appLink()}\n\n` +
-                    `Terima kasih! 🙏`;
+                    `Terima kasih.`;
                   await efek.wa(resolvedGuest.phone_number, guestMsg, 'reminder.form_review_sent');
                 }
               }
@@ -179,13 +178,13 @@ export interface IsianPelaksanaan {
 }
 
 export function galatPelaksanaan(i: IsianPelaksanaan): string | null {
-  if (!i.mode) return 'Pilih mode penyelesaian terlebih dahulu!';
-  if (!i.bastDate) return 'Tanggal BAST wajib diisi!';
-  if (!i.displayType) return 'Tipe Display wajib dipilih (LED / LCD / Mix)!';
-  if (i.requiresControllerAuto && !i.controllerBrand) return 'Pilih brand Controller Automation (Cue / Extron / Wyrestorm)!';
+  if (!i.mode) return 'Pilih mode penyelesaian terlebih dahulu.';
+  if (!i.bastDate) return 'Tanggal BAST wajib diisi.';
+  if (!i.displayType) return 'Tipe Display wajib dipilih (LED / LCD / Mix).';
+  if (i.requiresControllerAuto && !i.controllerBrand) return 'Pilih brand Controller Automation (Cue / Extron / Wyrestorm).';
   if (i.mode === 'remote') {
-    if (!i.installerName.trim()) return 'PTS Daerah wajib diisi untuk mode Remote!';
-    if (!i.installerDaerah.trim()) return 'Daerah wajib diisi untuk mode Remote!';
+    if (!i.installerName.trim()) return 'PTS Daerah wajib diisi untuk mode Remote.';
+    if (!i.installerDaerah.trim()) return 'Daerah wajib diisi untuk mode Remote.';
   }
   return null;
 }

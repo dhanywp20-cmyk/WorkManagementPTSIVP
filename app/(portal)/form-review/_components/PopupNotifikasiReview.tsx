@@ -49,8 +49,8 @@ export function PopupNotifikasiReview({ isTeam, myPendingReviews, setDetailRevie
   if (!showNotificationPopup) return null;
   return (
     <DaftarReviewTertunda reviews={myPendingReviews} isTeam={isTeam}
-      judul={isTeam ? 'Review Belum Diisi Guest' : 'Review Menunggu Kamu'}
-      keterangan={isTeam ? `${myPendingReviews.length} jadwal kamu belum di-review oleh Guest` : `${myPendingReviews.length} form review yang perlu kamu isi`}
+      judul={isTeam ? 'Review Belum Diisi Guest' : 'Review Menunggu Anda'}
+      keterangan={isTeam ? `${myPendingReviews.length} jadwal Anda belum di-review oleh Guest` : `${myPendingReviews.length} form review yang perlu Anda isi`}
       kosong={isTeam ? 'Semua Guest sudah mengisi review' : 'Semua review sudah diisi'}
       onBuka={r => { setDetailReview(r); setShowNotificationPopup(false); }} onTutup={() => setShowNotificationPopup(false)} />
   );

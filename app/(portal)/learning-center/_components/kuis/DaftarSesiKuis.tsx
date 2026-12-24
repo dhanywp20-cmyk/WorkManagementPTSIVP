@@ -36,7 +36,7 @@ export function DaftarSesiKuis({ activeAttempts, filteredSessions, handleStart, 
           const tombol = alreadyDone ? (
             <button disabled
               className="px-5 py-2.5 text-sm font-bold rounded-xl bg-slate-200 text-slate-500 cursor-not-allowed w-full formulir:w-auto"
-              title="Quiz ini sudah kamu kerjakan dan tidak bisa diulang">
+              title="Quiz ini sudah Anda kerjakan dan tidak bisa diulang">
               <IkonTeks nama="✅" />Selesai
             </button>
           ) : (

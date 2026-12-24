@@ -3,6 +3,7 @@ import { supabase } from '../supabase';
 import { type Merek, MEREK_BAWAAN, FIELD_LOGIN, KUNCI_MEREK, KUNCI_DIVISI } from './bawaan';
 import { hexAtau } from './login';
 import { KUNCI_NAMA_MENU, type NamaMenu, rapikanNamaMenu } from './nama-menu';
+import { buangTeksUsang, KUNCI_VERSI_TEKS, VERSI_TEKS } from './teks-usang';
 export { type Merek, MEREK_BAWAAN, FIELD_LOGIN, KUNCI_MEREK, KUNCI_DIVISI };
 
 export const DIVISI_BAWAAN: string[] = [
@@ -115,7 +116,8 @@ export function muatMerek(): Promise<void> {
 
 export function muatUlangMerek(): Promise<void> { pemuatan = null; return muatMerek(); }
 
-function bersihkanMerek(isi: Partial<Merek>): Partial<Merek> {
+function bersihkanMerek(tersimpan: Partial<Merek>): Partial<Merek> {
+  const isi = buangTeksUsang(tersimpan);
   const hasil: Partial<Merek> = {};
   for (const kunci of Object.keys(MEREK_BAWAAN) as (keyof Merek)[]) {
     const nilai = isi[kunci];
@@ -161,7 +163,7 @@ export async function simpanMerek(baru: Merek): Promise<{ error: string | null }
     if (nilai && (nilai !== MEREK_BAWAAN[kunci] || selaluDisimpan.has(kunci))) ringkas[kunci] = nilai;
   }
   const { error } = await supabase.from('app_settings')
-    .upsert({ key: KUNCI_MEREK, value: JSON.stringify(ringkas) }, { onConflict: 'key' });
+    .upsert({ key: KUNCI_MEREK, value: JSON.stringify({ ...ringkas, [KUNCI_VERSI_TEKS]: VERSI_TEKS }) }, { onConflict: 'key' });
   if (error) return { error: error.message };
   merekSekarang = { ...MEREK_BAWAAN, ...ringkas };
   tulisSimpanan(SIMPAN_MEREK, merekSekarang);

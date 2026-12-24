@@ -55,10 +55,10 @@ export async function kabarkanTicketSelesai(
     for (const u of semua.values()) {
       const dia = u.id === penutupAkun?.id;
       const pesan = dia
-        ? ['🎉 *Terima Kasih!*', garis,
-           `Halo *${u.full_name}*, ticket ini sudah kamu tutup sebagai *Solved*.`,
+        ? ['✅ *Pekerjaan Selesai*', garis,
+           `Halo *${u.full_name}*, ticket ini sudah Anda tutup sebagai *Solved*.`,
            ringkas, garis,
-           'Terima kasih atas kerja kerasnya! 🙌',
+           'Terima kasih.',
            `🔗 ${appLink()}`].join('\n')
         : ['✅ *Ticket Selesai*', garis,
            `Halo *${u.full_name}*, ticket berikut sudah diselesaikan oleh *${penutup}*:`,
@@ -69,8 +69,8 @@ export async function kabarkanTicketSelesai(
       if (u.phone_number) kirim.push(efek.wa(u.phone_number, pesan));
       kirim.push(efek.inApp({
         user_id: u.id, type: 'ticket',
-        title: dia ? '🎉 Terima kasih — ticket selesai' : '✅ Ticket selesai',
-        body: `${t.project_name} — ${t.issue_case}`,
+        title: dia ? '✅ Ticket selesai' : '✅ Ticket selesai',
+        body: `${t.project_name} - ${t.issue_case}`,
         action_url: '/ticketing', ref_id: t.id,
         created_by: penutup,
       }));

@@ -54,7 +54,7 @@ export async function DELETE(request: NextRequest) {
 
   if (projectId) {
     if (paid > 0) {
-      return NextResponse.json({ error: `Proyek ini punya ${paid} tahapan berstatus Paid — pembagiannya tidak boleh dihapus.` }, { status: 409 });
+      return NextResponse.json({ error: `Proyek ini punya ${paid} tahapan berstatus Paid. Pembagiannya tidak boleh dihapus.` }, { status: 409 });
     }
     const { data: hapus, error } = await supabase
       .from('incentive_splits').delete().eq('project_id', projectId).select('id');

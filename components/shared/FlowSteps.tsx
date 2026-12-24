@@ -94,7 +94,7 @@ export function FlowSteps({
       {tahapSekarang && !dibatalkan && (
         <p className="text-[11px] mt-3 pt-2.5" style={{ borderTop: '1px solid rgba(8,145,178,0.15)', color: '#0e7490' }}>
           Menunggu <strong>{tahapSekarang.pelaku || tahapSekarang.label}</strong>
-          {tahapSekarang.pelaku ? ` — ${tahapSekarang.label}` : ''}
+          {tahapSekarang.pelaku ? ` - ${tahapSekarang.label}` : ''}
         </p>
       )}
       {dibatalkan && (

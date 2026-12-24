@@ -130,7 +130,7 @@ export async function notifyReminderApproved(
     user_id: requesterId,
     type: 'reminder',
     title: `✅ Jadwal disetujui`,
-    body: `${projectName} — ${dueDate}. Ditangani oleh ${approvedBy}.`,
+    body: `${projectName} - ${dueDate}. Ditangani oleh ${approvedBy}.`,
     action_url: '/reminder-schedule',
     ref_id: reminderId,
     created_by: approvedBy,
@@ -151,7 +151,7 @@ export async function notifyProjectStatusChange(
   await createNotification({
     user_id: requesterId,
     type: 'project',
-    title: `🏗️ ${projectName} — ${statusLabels[newStatus] ?? newStatus}`,
+    title: `🏗️ ${projectName} - ${statusLabels[newStatus] ?? newStatus}`,
     body: `Status diperbarui oleh ${changedBy}`,
     action_url: '/form-require-project',
     ref_id: projectId,
@@ -166,7 +166,7 @@ export async function notifyKPIAlert(
     user_id: userId,
     type: 'kpi',
     title: `📊 Perhatian: KPI Score rendah`,
-    body: `Score KPI kamu saat ini ${score.toFixed(1)}%. Tingkatkan aktivitas untuk memperbaiki score.`,
+    body: `Score KPI Anda saat ini ${score.toFixed(1)}%. Tingkatkan aktivitas untuk memperbaiki score.`,
     action_url: '/kpi-team',
     created_by: 'System',
   });

@@ -254,7 +254,7 @@ export function LayarHost({ kelas, onTutup, onHasil }: { kelas: KelasEksternal; 
                       <div className="h-full rounded-full bg-[#7ee081]" style={{ width: `${(h.jumlahMenjawab / Math.max(1, h.pemain.length)) * 100}%`, transition: 'width .4s' }} />
                     </div>
                   </div>
-                  {waktuHabis && <p className="text-[18px] font-black">Waktu habis!</p>}
+                  {waktuHabis && <p className="text-[18px] font-black">Waktu habis.</p>}
                 </div>
                 <div className="text-center">
                   <p className="text-[64px] font-black tabular-nums leading-none">{h.jumlahMenjawab}</p>
@@ -303,7 +303,7 @@ export function LayarHost({ kelas, onTutup, onHasil }: { kelas: KelasEksternal; 
 
         {h && tahap === 'selesai' && (
           <div className="m-auto w-full max-w-5xl space-y-5 text-center">
-            <p className="text-[38px] font-black drop-shadow-sm">Selamat untuk para juara!</p>
+            <p className="text-[38px] font-black drop-shadow-sm">Selamat untuk para juara.</p>
             {(h.papan ?? []).length > 0
               ? <Podium juara={(h.papan ?? []).slice(0, 3)} besar />
               : <p className="text-[16px] font-bold text-white/80">Tidak ada pemain yang menjawab.</p>}

@@ -45,9 +45,9 @@ export function DaftarRequest() {
             setFilterStatus('all'); setFilterYear('all'); setFilterMonth('all');
           }}
           icon="🏗️"
-          judulKosong={isIVPGuest ? 'Belum ada request untuk akun kamu' : 'Belum ada request'}
+          judulKosong={isIVPGuest ? 'Belum ada request untuk akun Anda' : 'Belum ada request'}
           deskripsiKosong={isIVPGuest
-            ? 'Admin akan menghubungkan request dari sales external ke akun IVP kamu saat ada project baru.'
+            ? 'Admin akan menghubungkan request dari sales external ke akun IVP Anda saat ada project baru.'
             : 'Request project yang diajukan akan muncul di sini.'}
           aksiKosong={!isPTS && !pimpinan ? { label: '+ Buat Request Pertama', onClick: () => setShowNewFormModal(true) } : undefined}
         />

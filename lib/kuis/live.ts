@@ -130,7 +130,7 @@ export function transisiLive(k: StatusLive, aksi: AksiLive, sekarang = Date.now(
     case 'live_lewati':
     case 'live_tutup_soal':
     case 'live_lanjut':
-      if (dijeda) return { galat: 'Kuis sedang dijeda - tekan Lanjutkan dulu.' };
+      if (dijeda) return { galat: 'Kuis sedang dijeda - tekan Lanjutkan terlebih dahulu.' };
       if (j.tahap === 'siap' || j.tahap === 'soal') return geser(sekarang - TOLERANSI_MS);
       if (j.tahap === 'hasil') return geser(sekarang - TOLERANSI_MS - HASIL_MS);
       if (j.tahap === 'papan') {

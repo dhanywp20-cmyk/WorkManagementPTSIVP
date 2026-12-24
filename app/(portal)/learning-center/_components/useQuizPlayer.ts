@@ -85,7 +85,7 @@ export function useQuizPlayer(k: QuizPlayerKonteks) {
           setDialog({
             type: 'warning',
             title: 'Peringatan Tab Switch',
-            message: `Kamu telah berpindah tab sebanyak ${next} kali. Data ini direkam oleh admin.`,
+            message: `Anda telah berpindah tab sebanyak ${next} kali. Data ini direkam oleh admin.`,
           });
         }
       }
@@ -172,7 +172,7 @@ export function useQuizPlayer(k: QuizPlayerKonteks) {
       if (!error) setSavedAnswers(p => ({ ...p, [questionId]: answer }));
     }
     if (error) {
-      setDialog({ type: 'error', title: 'Jawaban Gagal Tersimpan', message: `Jawaban belum tersimpan ke server (${error.message}). Coba ketik ulang atau periksa koneksi internet kamu sebelum lanjut.` });
+      setDialog({ type: 'error', title: 'Jawaban Gagal Tersimpan', message: `Jawaban belum tersimpan ke server (${error.message}). Coba ketik ulang atau periksa koneksi internet Anda sebelum lanjut.` });
       return false;
     }
     return true;
@@ -206,7 +206,7 @@ export function useQuizPlayer(k: QuizPlayerKonteks) {
         tab_switches: tabSwitchesRef.current, grading_status: 'pending_review',
       }).eq('id', attempt.id);
       if (error) {
-        setDialog({ type: 'error', title: 'Submit Gagal', message: `Jawabanmu sudah tersimpan, tapi status submit gagal disimpan (${error.message}). Coba klik Submit sekali lagi.` });
+        setDialog({ type: 'error', title: 'Submit Gagal', message: `Jawaban Anda sudah tersimpan, tapi status submit gagal disimpan (${error.message}). Coba klik Submit sekali lagi.` });
         return;
       }
       setResult({ score: 0, correct: 0, passed: false, pendingReview: true }); setSubmitted(true);

@@ -105,14 +105,14 @@ kondisi_barang,expected_return_date,return_confirmed,checkout_reference_id';
     setDeleting(false); setDeleteConfirm(null);
     if (error) { notify('error','Gagal hapus: '+error.message); return; }
     void logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'delete', module: 'movement', target_id: deleteConfirm.id, target_name: deleteConfirm.project_name ?? '' });
-    notify('success','Log berhasil dihapus!'); fetchLogs();
+    notify('success','Log berhasil dihapus.'); fetchLogs();
   };
 
   const handleMarkReturned = async (log: MovementLog) => {
     const {error} = await supabase.from('movement_logs').update({return_confirmed:true}).eq('id',log.id);
     if (error) { notify('error','Gagal menandai kembali: '+error.message); return; }
     void logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'update', module: 'movement', target_id: log.id, target_name: log.project_name ?? '', notes: 'Tandai barang sudah kembali' });
-    notify('success','Barang ditandai sudah kembali!'); fetchLogs();
+    notify('success','Barang ditandai sudah kembali.'); fetchLogs();
   };
 
   const isAdmin   = hasFullAccess(currentUser);
@@ -150,7 +150,7 @@ kondisi_barang,expected_return_date,return_confirmed,checkout_reference_id';
       const cell = (v: any) => ({ v: v ?? '-', t: 's', s: { font: { name: 'Arial', sz: 10 }, alignment: { vertical: 'center', wrapText: true }, border: garisAbu } });
       const title = { font: { name: 'Arial', bold: true, sz: 14, color: { rgb: '92400E' } }, alignment: { horizontal: 'left', vertical: 'center' } };
       const data: any[][] = [
-        [{ v: '📦 UNIT MOVEMENT LOG — PTS IVP', t: 's', s: title }, ...Array(8).fill({ v: '', t: 's', s: {} })],
+        [{ v: '📦 UNIT MOVEMENT LOG - PTS IVP', t: 's', s: title }, ...Array(8).fill({ v: '', t: 's', s: {} })],
         [{ v: `Tanggal Export: ${exportDate}`, t: 's', s: { font: { name: 'Arial', sz: 10, color: { rgb: '6B7280' } } } }, ...Array(8).fill({ v: '', t: 's', s: {} })],
         Array(9).fill({ v: '', t: 's', s: {} }),
         [

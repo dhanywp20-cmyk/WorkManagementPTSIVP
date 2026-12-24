@@ -119,7 +119,7 @@ export function KodeAcaraInline() {
       if (!res.ok) { setPesan({ tipe: 'galat', teks: isi.error ?? 'Gagal menyimpan.' }); return; }
       const baru = { ...form, kode: form.kode.trim(), dariEnv: false };
       setForm(baru); setAwal(baru);
-      setPesan({ tipe: 'ok', teks: 'Tersimpan. Berlaku seketika — tidak perlu deploy ulang.' });
+      setPesan({ tipe: 'ok', teks: 'Tersimpan. Berlaku seketika. Tidak perlu deploy ulang.' });
     } catch {
       setPesan({ tipe: 'galat', teks: 'Gagal menghubungi server.' });
     } finally { setSimpan(false); }
@@ -185,8 +185,8 @@ export function KodeAcaraInline() {
             <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
               <p className="text-xs text-sky-900 leading-relaxed">
                 <strong>Nilai ini masih dibaca dari variabel lingkungan Vercel</strong> (REGISTER_BYPASS_*), karena belum
-                pernah disimpan dari layar ini. Begitu kamu menekan Simpan, yang dipakai adalah nilai di sini dan
-                variabel lingkungannya tidak lagi berpengaruh — kamu boleh menghapusnya dari Vercel setelah itu.
+                pernah disimpan dari layar ini. Begitu Anda menekan Simpan, yang dipakai adalah nilai di sini dan
+                variabel lingkungannya tidak lagi berpengaruh. Anda boleh menghapusnya dari Vercel setelah itu.
               </p>
             </div>
           )}
@@ -203,8 +203,8 @@ export function KodeAcaraInline() {
               <span className="block text-sm font-bold text-slate-800">Aktifkan pendaftaran lewat Kode Acara</span>
               <span className="block text-xs text-slate-500 mt-0.5">
                 {form.aktif
-                  ? 'Menyala — pendaftar yang memasukkan kode di bawah langsung bisa login.'
-                  : 'Mati — semua pendaftar menunggu persetujuan admin seperti biasa.'}
+                  ? 'Menyala. Pendaftar yang memasukkan kode di bawah langsung bisa login.'
+                  : 'Mati. Semua pendaftar menunggu persetujuan admin seperti biasa.'}
               </span>
             </span>
           </label>
@@ -235,7 +235,7 @@ export function KodeAcaraInline() {
               </div>
             </div>
             <p className="text-[11px] text-slate-500 mt-1.5">
-              Minimal 6 karakter. Tombol Acak menghindari 0/O dan 1/I/L — pasangan yang paling sering tertukar saat kode
+              Minimal 6 karakter. Tombol Acak menghindari 0/O dan 1/I/L. Pasangan yang paling sering tertukar saat kode
               dibacakan lalu diketik ulang di ponsel.
             </p>
           </div>
@@ -263,8 +263,8 @@ export function KodeAcaraInline() {
               )}
             </div>
             <p className="text-[11px] text-slate-500 mt-1.5">
-              Lewat waktu ini kode ditolak walau saklarnya masih menyala. Kosong = berlaku sampai kamu mematikannya
-              sendiri — yang gampang terlupa setelah acara bubar.
+              Lewat waktu ini kode ditolak walau saklarnya masih menyala. Kosong = berlaku sampai Anda mematikannya
+              sendiri. Isi waktu ini agar kode tidak tetap aktif setelah acara selesai.
             </p>
           </div>
 
@@ -273,7 +273,7 @@ export function KodeAcaraInline() {
               Link &amp; QR Code Pendaftaran
             </label>
             {!awal?.kode?.trim() ? (
-              <p className="text-sm text-slate-500">Isi dan simpan Kode Acara dulu untuk membuat link pendaftarannya.</p>
+              <p className="text-sm text-slate-500">Isi dan simpan Kode Acara terlebih dahulu untuk membuat link pendaftarannya.</p>
             ) : (
               <div className="flex flex-col sm:flex-row items-start gap-4">
                 {gambarQr ? (

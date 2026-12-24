@@ -34,7 +34,7 @@ function FormTambahIssue({ onSimpan, onBatal }: { onSimpan: (i: IsianIssueBaru) 
   const [simpan, setSimpan] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
   const kirim = async () => {
-    if (!isi.issue_case.trim()) { setGalat('Isi nama issue / kasusnya dulu.'); return; }
+    if (!isi.issue_case.trim()) { setGalat('Isi nama issue / kasusnya terlebih dahulu.'); return; }
     setSimpan(true); setGalat(null);
     try { await onSimpan(isi); } catch (e) { setGalat(pesanGalat(e)); } finally { setSimpan(false); }
   };
@@ -83,7 +83,7 @@ function FormUpdateIssue({ issue, onSimpan, onBatal }: {
   const notesWajib = bukaUlang || (isi.new_status !== '' && wajibCatatan(issue.status, isi.new_status));
   const konteks: KonteksTemplate = { status: isi.new_status, produk: issue.product, sn: issue.sn_unit, kasus: issue.issue_case, bukaUlang };
   const kirim = async () => {
-    if (!isi.new_status) { setGalat('Pilih status dulu.'); return; }
+    if (!isi.new_status) { setGalat('Pilih status terlebih dahulu.'); return; }
     if (notesWajib && !isi.notes.trim()) { setGalat('Notes wajib diisi.'); return; }
     setSimpan(true); setGalat(null);
     try { await onSimpan(isi); } catch (e) { setGalat(pesanGalat(e)); } finally { setSimpan(false); }

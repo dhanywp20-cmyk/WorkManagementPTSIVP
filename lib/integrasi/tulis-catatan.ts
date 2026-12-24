@@ -63,16 +63,16 @@ export const catatanReview: Aksi = async (a, k) => {
   let wa = false;
   if (c.author_id) {
     const label = aksi === 'approved' ? '✅ Disetujui' : aksi === 'rejected' ? '❌ Ditolak' : '🔄 Perlu Revisi';
-    await k.efek.inApp({ user_id: c.author_id, type: 'system', title: `📄 Tech Note ${label}`, body: `"${c.title}" — ${catatan || 'Tanpa catatan'}`,
+    await k.efek.inApp({ user_id: c.author_id, type: 'system', title: `📄 Tech Note ${label}`, body: `"${c.title}" - ${catatan || 'Tanpa catatan'}`,
       action_url: '/tech-note', ref_id: id, created_by: u.full_name ?? '' });
     try {
       const { data: p } = await db.from('users').select('full_name, phone_number').eq('id', c.author_id).maybeSingle();
       const penulis = p as { full_name: string; phone_number: string | null } | null;
       if (penulis?.phone_number) {
         wa = await kirimWA(k, penulis.phone_number, [`📄 *TECH NOTE ${label.replace(/^[^\s]+\s/, '').toUpperCase()}*`, GARIS,
-          `Halo *${penulis.full_name}*, catatan teknismu sudah direview oleh *${u.full_name}*:`,
+          `Halo *${penulis.full_name}*, catatan teknis Anda sudah direview oleh *${u.full_name}*:`,
           `📌 *Judul  :* ${c.title}`, `📝 *Catatan:* ${catatan || 'Tanpa catatan'}`, GARIS,
-          aksi === 'approved' ? 'Terima kasih sudah berbagi — catatanmu kini bisa dipakai tim. 🙌' : 'Silakan ditindaklanjuti lalu ajukan kembali.',
+          aksi === 'approved' ? 'Catatan sudah tersedia untuk seluruh tim.' : 'Silakan ditindaklanjuti lalu ajukan kembali.',
           `🔗 ${appLink('/tech-note')}`].join('\n'));
       }
     } catch {  }

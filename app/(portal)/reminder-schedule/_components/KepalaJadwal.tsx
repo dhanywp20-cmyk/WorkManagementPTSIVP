@@ -60,7 +60,7 @@ export function KepalaJadwal({ canAddReminder, isGuest, mulaiBuatReminder, mulai
             </button>
             {pendingReviewCount > 0 && (
               <span className="text-[11px] font-semibold text-amber-700 flex items-center gap-1">
-                <IkonTeks nama="⚠" />Selesaikan {pendingReviewCount} form review dulu
+                <IkonTeks nama="⚠" />Selesaikan {pendingReviewCount} form review terlebih dahulu
               </span>
             )}
           </div>

@@ -80,7 +80,7 @@ export function exportToExcel(allRows:PiketRow[], kegiatanList:KegiatanEntry[], 
       const topProdukEx=prodArrEx[0]?.[0]||'-';
 
       const data: Sel[][] = [
-        [cell(`📊 PIKET SHOWROOM — DASHBOARD REPORT${periodLabel?' · '+periodLabel:''}`,titleStyle),...row0(COLS-1,titleStyle)],
+        [cell(`📊 PIKET SHOWROOM - DASHBOARD REPORT${periodLabel?' · '+periodLabel:''}`,titleStyle),...row0(COLS-1,titleStyle)],
         [cell(`Tanggal Export: ${exportDate}${periodLabel?' · Periode: '+periodLabel:''}`,subTitleStyle),...row0(COLS-1)],
         row0(COLS),
         [ctr('RINGKASAN STATISTIK',secHdr),...row0(COLS-1,secHdr)],
@@ -242,7 +242,7 @@ export function exportToExcel(allRows:PiketRow[], kegiatanList:KegiatanEntry[], 
       const headers=['No.','Tanggal','Hari','PIC','Tamu Instansi','Nama Sales','Division','Produk','Kebutuhan'];
       const COLS=headers.length;
       const data: Sel[][]=[
-        [cell('🏢 DATA DEMO PRODUCT — PIKET SHOWROOM',{...titleStyle,font:{name:'Arial',bold:true,sz:14,color:{rgb:'1E40AF'}}}),...row0(COLS-1)],
+        [cell('🏢 DATA DEMO PRODUCT - PIKET SHOWROOM',{...titleStyle,font:{name:'Arial',bold:true,sz:14,color:{rgb:'1E40AF'}}}),...row0(COLS-1)],
         [cell(`Total Demo: ${demoKg.length} · Export: ${exportDate}`,subTitleStyle),...row0(COLS-1)],
         row0(COLS),
         headers.map(h=>ctr(h,hdrBlue)),
@@ -280,7 +280,7 @@ export function exportToExcel(allRows:PiketRow[], kegiatanList:KegiatanEntry[], 
       const headers=['No.','Tanggal','Hari','PIC','Jenis Kegiatan','Jam Mulai','Jam Selesai','Produk','Keterangan'];
       const COLS=headers.length;
       const data: Sel[][]=[
-        [cell('🔧 KEGIATAN LAIN — RnD / MAINTENANCE / SHOOTING MARKOM',{...titleStyle,font:{name:'Arial',bold:true,sz:14,color:{rgb:'7C3AED'}}}),...row0(COLS-1)],
+        [cell('🔧 KEGIATAN LAIN - RnD / MAINTENANCE / SHOOTING MARKOM',{...titleStyle,font:{name:'Arial',bold:true,sz:14,color:{rgb:'7C3AED'}}}),...row0(COLS-1)],
         [cell(`Total: ${lainKg.length} kegiatan · Export: ${exportDate}`,subTitleStyle),...row0(COLS-1)],
         row0(COLS),
         headers.map(h=>ctr(h,{...hdrStyle,fill:{fgColor:{rgb:'7C3AED'},patternType:'solid'}})),
@@ -332,7 +332,7 @@ export function exportToExcel(allRows:PiketRow[], kegiatanList:KegiatanEntry[], 
       const headers=['No.','Tanggal','Hari','PIC','Kegiatan','Jam Mulai','Jam Selesai','Nama Barang','Watt','Durasi (jam)','Estimasi Wh'];
       const COLS=headers.length;
       const data: Sel[][]=[
-        [cell('⚡ BEBAN DAYA TAMBAHAN — Produk di Luar List Default',{...titleStyle,font:{name:'Arial',bold:true,sz:14,color:{rgb:'B45309'}}}),...row0(COLS-1)],
+        [cell('⚡ BEBAN DAYA TAMBAHAN - Produk di Luar List Default',{...titleStyle,font:{name:'Arial',bold:true,sz:14,color:{rgb:'B45309'}}}),...row0(COLS-1)],
         [cell(`Total: ${plRows.length} unit · Export: ${exportDate}`,subTitleStyle),...row0(COLS-1)],
         row0(COLS),
         headers.map(h=>ctr(h,{...hdrStyle,fill:{fgColor:{rgb:'B45309'},patternType:'solid'}})),

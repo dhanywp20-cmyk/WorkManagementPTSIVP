@@ -49,7 +49,7 @@ export function KontrolAdminDetail({ detailDueStatus, detailRoomIdx, detailRoomS
             {detailRoomStatus !== 'pending' && detailRoomStatus !== 'rejected' && (
               <button onClick={() => setAssignModal({ open: true, req: selectedRequest, roomIdx: detailRoomIdx })}
                 className="w-full bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 py-2 rounded-xl text-sm font-bold transition-all">
-                <IkonTeks nama="👥" />Re-assign Tim PTS{detailRoomIdx > 0 ? ` — ${(selectedRequest.rooms||[])[detailRoomIdx - 1]?.room_name || `Ruangan ${detailRoomIdx + 1}`}` : ''}
+                <IkonTeks nama="👥" />Re-assign Tim PTS{detailRoomIdx > 0 ? ` - ${(selectedRequest.rooms||[])[detailRoomIdx - 1]?.room_name || `Ruangan ${detailRoomIdx + 1}`}` : ''}
               </button>
             )}
           </div>

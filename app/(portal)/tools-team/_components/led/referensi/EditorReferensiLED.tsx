@@ -42,7 +42,7 @@ export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: Referens
     const urutBrand = brands.map(b => b.nama);
     const modulUrut = [...r.modul].sort((a, b) => urutBrand.indexOf(brandModul(a)) - urutBrand.indexOf(brandModul(b)) || a.pitch - b.pitch);
     return {
-      judul: 'Referensi LED — brand, modul & hardware',
+      judul: 'Referensi LED - brand, modul & hardware',
       subjudul: keteranganSumber,
       kepala: [],
       seksi: [

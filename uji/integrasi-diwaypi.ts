@@ -231,7 +231,7 @@ async function ujiTiketSelesai(tiketDasar: Record<string, unknown> & { id: strin
   cek('WA hanya ke yang punya nomor', e.wa.map(w => w.target).sort().join() === '0811,0812,0813', JSON.stringify(e.wa.map(w => w.target)));
   const keSaya = e.wa.find(w => w.target === '0812')?.pesan ?? '';
   const keSales = e.wa.find(w => w.target === '0811')?.pesan ?? '';
-  cek('penutup menerima ucapan terima kasih', keSaya.includes('🎉 *Terima Kasih!*') && keSaya.includes('sudah kamu tutup sebagai *Solved*'));
+  cek('penutup dikabari bahwa ticket selesai', keSaya.includes('✅ *Pekerjaan Selesai*') && keSaya.includes('sudah Anda tutup sebagai *Solved*'));
   cek('pihak lain: "diselesaikan oleh" + catatan', keSales.includes('sudah diselesaikan oleh *Dhany*') && keSales.includes('📝 *Catatan :* beres'));
   cek('jadwal tiket ikut ditutup dilaporkan', r.jadwal_ditutup === 1);
 
@@ -364,10 +364,10 @@ async function ujiJadwalBuat() {
     && x.assign_user_id === 'u-1' && x.created_by === 'dhany'));
   cek('Sales dinormalkan ke akun + uuid + divisi', rows.every(x => x.sales_name === 'Budi Guest' && x.sales_user_id === 'g-1' && x.sales_division === 'Div A'));
   cek('kategori resmi & tanpa timeline Project Progress', rows.every(x => x.category === 'Demo Product' && x.progress_start_date === null && x.status === 'pending'));
-  cek('audit create per baris', e.audit.filter(a => a.action === 'create' && a.notes === 'Dibuat langsung oleh admin — kategori Demo Product').length === 2);
+  cek('audit create per baris', e.audit.filter(a => a.action === 'create' && a.notes === 'Dibuat langsung oleh admin - kategori Demo Product').length === 2);
   const wa = e.wa[0];
   cek('WA "JADWAL BARU" ke pelaksana dengan baris 2 hari', e.wa.length === 1 && wa.target === '0812' && wa.event === 'reminder.assigned'
-    && wa.pesan.startsWith('🗓️ *JADWAL BARU — PTS IVP*') && wa.pesan.includes('🕐 *Jadwal (2 hari):*') && wa.pesan.includes('· 10:00'));
+    && wa.pesan.startsWith('🗓️ *JADWAL BARU - PTS IVP*') && wa.pesan.includes('🕐 *Jadwal (2 hari):*') && wa.pesan.includes('· 10:00'));
 
   const { db: db2, kueri: k2 } = klienBuat();
   const e2 = efekTiruan();

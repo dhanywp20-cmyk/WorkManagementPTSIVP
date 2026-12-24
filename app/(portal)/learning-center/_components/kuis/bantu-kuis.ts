@@ -5,12 +5,12 @@ export type QuizQuestion = Omit<Question, 'correct_answer' | 'model_answer'>;
 export function terjemahkanGalatUnggah(pesan?: string): string {
   const p = pesan ?? 'Gagal mengunggah.';
   if (/row-level security|violates row/i.test(p)) {
-    return 'Penyimpanan gambar belum diizinkan di server. Ini bukan kesalahan kamu — '
+    return 'Penyimpanan gambar belum diizinkan di server. Ini bukan kesalahan Anda. '
       + 'hubungi admin untuk menjalankan sql/perbaikan-unggah-jawaban-gambar.sql. '
-      + 'Jawaban lain yang sudah kamu isi tetap tersimpan.';
+      + 'Jawaban lain yang sudah Anda isi tetap tersimpan.';
   }
   if (/bucket not found|not found/i.test(p)) {
-    return 'Tempat penyimpanan gambar belum dibuat di server. Hubungi admin — '
+    return 'Tempat penyimpanan gambar belum dibuat di server. Hubungi admin. '
       + 'jalankan sql/learning-center-essay-gambar.sql.';
   }
   if (/exceeded the maximum allowed size|payload too large|413/i.test(p)) {

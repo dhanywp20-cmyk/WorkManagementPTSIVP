@@ -71,7 +71,7 @@ export function AdminEditModal({
               <label className={LABEL} style={{ color: "#94a3b8" }}>{label}</label>
               <select aria-label={label} value={nilai} onChange={e => ubah(k, e.target.value)} disabled={adminEditSaving}
                 className="w-full rounded-xl px-3 py-2.5 text-sm text-slate-800 outline-hidden focus:ring-2 focus:ring-red-500/40" style={GAYA_PILIH}>
-                <option value="">— pilih —</option>
+                <option value="">pilih</option>
                 {pilihan.map(o => <option key={o} value={o}>{o}</option>)}
               </select>
             </div>
@@ -81,7 +81,7 @@ export function AdminEditModal({
           <label className={LABEL} style={{ color: "#94a3b8" }}>Brand</label>
           <select aria-label="Brand" value={teks(f.brand)} onChange={e => ubah('brand', e.target.value)} disabled={adminEditSaving}
             className="w-full rounded-xl px-3 py-2.5 text-sm text-slate-800 outline-hidden focus:ring-2 focus:ring-red-500/40" style={GAYA_PILIH}>
-            <option value="">— pilih —</option>
+            <option value="">pilih</option>
             {BRAND_OPTIONS.map(b => <option key={b.value} value={b.value}>{b.label}</option>)}
           </select>
         </div>

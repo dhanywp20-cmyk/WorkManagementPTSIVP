@@ -45,7 +45,7 @@ export const TeamMonitoringWidget: React.FC<WidgetProps> = ({ openMenu }) => {
           </div>
           <div className="mt-4 pt-3 border-t border-slate-100">
             {belum.length === 0 ? (
-              <p className="text-xs font-semibold text-green-700 flex items-center"><IkonTeks nama="🎉" />Semua tim punya Daily Report atau aktivitas hari ini!</p>
+              <p className="text-xs font-semibold text-green-700 flex items-center"><IkonTeks nama="🎉" />Semua tim punya Daily Report atau aktivitas hari ini.</p>
             ) : (
               <>
                 <p className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: WARNA_STATUS.kosong }}>Belum isi & tanpa aktivitas ({belum.length})</p>

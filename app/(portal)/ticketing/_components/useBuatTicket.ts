@@ -33,9 +33,9 @@ export interface BuatTicketKonteks {
 export function useBuatTicket(k: BuatTicketKonteks) {
   const { currentUser, fetchData, getJakartaDateString, isManagerPTS, newTicket, notify, setLoadingMessage, setNewTicket, setShowLoadingPopup, setShowNewTicket, setUploading, teamMembers, users } = k;
   const createTicket = async () => {
-    if (!newTicket.project_name || !newTicket.issue_case) { notify("error", "Project name and Issue case must be filled!"); return; }
+    if (!newTicket.project_name || !newTicket.issue_case) { notify("error", "Project name and Issue case must be filled."); return; }
     const isElevated = currentUser?.role === "admin" || currentUser?.role === "superadmin" || isManagerPTS;
-    if (isElevated && !newTicket.assign_name) { notify("error", "Tentukan penanganan: pilih Team PTS, Supervisor, atau kerjakan sendiri!"); return; }
+    if (isElevated && !newTicket.assign_name) { notify("error", "Tentukan penanganan: pilih Team PTS, Supervisor, atau kerjakan sendiri."); return; }
     try {
       setUploading(true);
       setShowLoadingPopup(true);
@@ -143,7 +143,7 @@ export function useBuatTicket(k: BuatTicketKonteks) {
           } catch { }
           if (approvers.length > 0) {
             const waMsg = [
-              "🔔 *Request Ticket Baru \u2014 Menunggu Approval*",
+              "🔔 *Request Ticket Baru - Menunggu Approval*",
               "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
               `📌 *Project  :* ${newTicket.project_name}`,
               `⚠️ *Issue    :* ${newTicket.issue_case}`,
@@ -159,7 +159,7 @@ export function useBuatTicket(k: BuatTicketKonteks) {
               )
             );
             if (insertedTicket?.id) {
-              approvers.forEach(a => { if (a.id) void createNotification({ user_id: a.id, type: 'ticket', title: '🔔 Ticket baru menunggu approval', body: `${newTicket.project_name} — ${newTicket.issue_case}`, action_url: '/ticketing', ref_id: insertedTicket.id, created_by: currentUser?.full_name || '' }); });
+              approvers.forEach(a => { if (a.id) void createNotification({ user_id: a.id, type: 'ticket', title: '🔔 Ticket baru menunggu approval', body: `${newTicket.project_name} - ${newTicket.issue_case}`, action_url: '/ticketing', ref_id: insertedTicket.id, created_by: currentUser?.full_name || '' }); });
             }
           }
         } catch { }
@@ -169,7 +169,7 @@ export function useBuatTicket(k: BuatTicketKonteks) {
             const ccTargets = await fetchWACCTargets(currentUser.id, ccDiv);
             if (ccTargets.length > 0) {
               const ccMsg = [
-                `🔔 *[CC] Ticket Baru — Divisi ${ccDiv}*`,
+                `🔔 *[CC] Ticket Baru - Divisi ${ccDiv}*`,
                 "━━━━━━━━━━━━━━━━━━",
                 `📌 *Project  :* ${newTicket.project_name}`,
                 `⚠️ *Issue    :* ${newTicket.issue_case}`,
@@ -192,9 +192,9 @@ export function useBuatTicket(k: BuatTicketKonteks) {
           const { data: supUser } = supMember?.username
             ? await supabase.from("users").select("id, phone_number, full_name").eq("username", supMember.username).maybeSingle()
             : { data: null };
-          if (supUser?.id) void createNotification({ user_id: supUser.id, type: 'ticket', title: '🎯 Ticket perlu kamu assign', body: `${newTicket.project_name} — ${newTicket.issue_case}`, action_url: '/ticketing', ref_id: insertedTicket.id, created_by: currentUser?.full_name || '' });
+          if (supUser?.id) void createNotification({ user_id: supUser.id, type: 'ticket', title: '🎯 Ticket perlu Anda assign', body: `${newTicket.project_name} - ${newTicket.issue_case}`, action_url: '/ticketing', ref_id: insertedTicket.id, created_by: currentUser?.full_name || '' });
           if (supUser?.phone_number) {
-            const waMsg = ["🎯 *Ticket Perlu Di-assign ke Tim*", "━━━━━━━━━━━━━━━━━━", `Halo *${supUser.full_name || supName}*, ${currentUser?.full_name} meneruskan ticket — silakan assign ke anggota tim / kerjakan sendiri:`, `📌 *Project :* ${newTicket.project_name}`, `⚠️ *Issue   :* ${newTicket.issue_case}`, "━━━━━━━━━━━━━━━━━━", `🔗 ${appLink()}`].join("\n");
+            const waMsg = ["🎯 *Ticket Perlu Di-assign ke Tim*", "━━━━━━━━━━━━━━━━━━", `Halo *${supUser.full_name || supName}*, ${currentUser?.full_name} meneruskan ticket. Silakan assign ke anggota tim / kerjakan sendiri:`, `📌 *Project :* ${newTicket.project_name}`, `⚠️ *Issue   :* ${newTicket.issue_case}`, "━━━━━━━━━━━━━━━━━━", `🔗 ${appLink()}`].join("\n");
             await sendWANotif({ type: "reminder_wa", event: "ticket.routed_supervisor", target: supUser.phone_number, message: waMsg });
           }
         } catch { }
@@ -209,9 +209,9 @@ export function useBuatTicket(k: BuatTicketKonteks) {
             .eq("username", eTM.username).maybeSingle() : { data: null };
           if (handlerInfo?.phone_number) {
             const waMsg = [
-              "🎫 *Ticket Baru Assigned ke Kamu*",
+              "🎫 *Ticket Baru Assigned ke Anda*",
               "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
-              `Halo *${handlerInfo.full_name}*, ada ticket baru untukmu:`,
+              `Halo *${handlerInfo.full_name}*, ada ticket baru untuk Anda:`,
               "",
               `📌 *Project :* ${newTicket.project_name}`,
               `⚠️ *Issue   :* ${newTicket.issue_case}`,
@@ -221,7 +221,7 @@ export function useBuatTicket(k: BuatTicketKonteks) {
               `👤 *Sales   :* ${newTicket.sales_name || "-"}`,
               `📅 *Tanggal :* ${newTicket.date || "-"}`,
               "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
-              "Mohon segera ditangani. Semangat! 💪",
+              "Mohon segera ditangani.",
               `🔗 ${appLink()}`,
             ].join("\n");
             await sendWANotif({ type: "reminder_wa", event: "ticket.assigned", target: handlerInfo.phone_number, message: waMsg });
@@ -237,7 +237,7 @@ export function useBuatTicket(k: BuatTicketKonteks) {
       });
       setShowNewTicket(false);
       await fetchData();
-      const successMsg = isElevated ? "✅ Ticket saved successfully!" : "✅ Ticket submitted! Waiting for Admin approval.";
+      const successMsg = isElevated ? "✅ Ticket saved successfully." : "✅ Ticket submitted. Waiting for Admin approval.";
       setLoadingMessage(successMsg);
       setTimeout(() => { setShowLoadingPopup(false); setUploading(false); }, 1500);
     } catch (err) {

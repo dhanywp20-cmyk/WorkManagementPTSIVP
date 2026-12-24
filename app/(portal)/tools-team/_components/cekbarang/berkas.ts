@@ -48,7 +48,7 @@ async function dariPdf(f: File): Promise<ItemBarang[]> {
   try {
     let dok: Awaited<typeof tugas.promise>;
     try { dok = await tugas.promise; } catch (e) {
-      if ((e as { name?: string })?.name === 'PasswordException') throw new Error(`${f.name}: PDF terkunci kata sandi - buka kuncinya dulu.`);
+      if ((e as { name?: string })?.name === 'PasswordException') throw new Error(`${f.name}: PDF terkunci kata sandi - buka kuncinya terlebih dahulu.`);
       throw new Error(`${f.name}: PDF rusak / tidak bisa dibaca.`);
     }
     const halaman: PotongPdf[][] = [];

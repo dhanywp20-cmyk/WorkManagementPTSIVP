@@ -20,7 +20,7 @@ interface Props {
 
 export function SalesPicker({
   value, users, onChange,
-  placeholder = '— Pilih Sales —',
+  placeholder = 'Pilih Sales',
   triggerClassName = '',
   triggerStyle,
   dropdownZIndex = 55,
@@ -86,7 +86,7 @@ export function SalesPicker({
                   onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onChange('', '', null); setOpen(false); setQ(''); } }}
                   onClick={() => { onChange('', '', null); setOpen(false); setQ(''); }}
                 >
-                  — Kosongkan —
+                  Kosongkan
                 </div>
               )}
               {!filtered.length && (

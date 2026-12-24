@@ -27,7 +27,7 @@ export async function bacaTeksPdf(berkas: File, sinyal?: AbortSignal): Promise<H
     dok = await tugas.promise;
   } catch (e) {
     const nama = (e as { name?: string })?.name;
-    if (nama === 'PasswordException') throw new Error(`${berkas.name}: PDF terkunci kata sandi - buka kuncinya dulu.`);
+    if (nama === 'PasswordException') throw new Error(`${berkas.name}: PDF terkunci kata sandi - buka kuncinya terlebih dahulu.`);
     throw new Error(`${berkas.name}: PDF rusak / tidak bisa dibaca.`);
   }
   const halaman: string[] = [];

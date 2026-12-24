@@ -30,7 +30,7 @@ export function ModalHapusMassal({ bulkConfirm, notify, selectedIds, setBulkConf
         <TombolModal onClick={() => setBulkConfirm(false)}>Batal</TombolModal>
         <TombolModal jenis="bahaya" onClick={() => { void hapus(); }}>Ya, Hapus Permanen</TombolModal>
       </>}>
-      <p className="text-sm text-slate-600">Kamu akan menghapus <strong>{selectedIds.size} request project</strong> yang dipilih secara permanen.</p>
+      <p className="text-sm text-slate-600">Anda akan menghapus <strong>{selectedIds.size} request project</strong> yang dipilih secara permanen.</p>
     </Modal>
   );
 }

@@ -98,10 +98,10 @@ export function AccountSettingsInline() {
     const { error } = await adminUpdateUser(approvingUser.id, { role, team_type, sales_division, allowed_menus: approveMenus });
     setSaving(false);
     if (error) { notify('error', 'Gagal approve: ' + error.message); return; }
-    notify('success', `Akun ${approvingUser.full_name} berhasil disetujui!`);
+    notify('success', `Akun ${approvingUser.full_name} berhasil disetujui.`);
     const admin = getSession<User>();
     logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'approve', module: 'user', target_id: approvingUser.id, target_name: approvingUser.full_name, new_value: role }).catch(() => {});
-    void createNotification({ user_id: approvingUser.id, type: 'user', title: '✅ Akun kamu telah disetujui', body: `Selamat! Akun ${approvingUser.full_name} sudah aktif. Silakan login.`, action_url: '/dashboard', created_by: admin?.full_name ?? '' });
+    void createNotification({ user_id: approvingUser.id, type: 'user', title: '✅ Akun Anda telah disetujui', body: `Selamat. Akun ${approvingUser.full_name} sudah aktif. Silakan login.`, action_url: '/dashboard', created_by: admin?.full_name ?? '' });
     setApprovingUser(null); setApproveMenus(DEFAULT_MENU_KEYS); fetchUsers();
   };
 
@@ -117,12 +117,12 @@ export function AccountSettingsInline() {
   };
 
   const handleAddUser = async () => {
-    if (!newUser.username || !newUser.password || !newUser.full_name) { notify('error', 'Semua field wajib diisi!'); return; }
-    if (!newUser.divisi) { notify('error', 'Divisi wajib dipilih!'); return; }
-    if (newUser.divisi === 'PTS' && !newUser.pts_type) { notify('error', 'Tipe PTS wajib dipilih!'); return; }
-    if (newUser.divisi === 'Sales' && !newUser.sales_division) { notify('error', 'Sales Division wajib diisi!'); return; }
+    if (!newUser.username || !newUser.password || !newUser.full_name) { notify('error', 'Semua field wajib diisi.'); return; }
+    if (!newUser.divisi) { notify('error', 'Divisi wajib dipilih.'); return; }
+    if (newUser.divisi === 'PTS' && !newUser.pts_type) { notify('error', 'Tipe PTS wajib dipilih.'); return; }
+    if (newUser.divisi === 'Sales' && !newUser.sales_division) { notify('error', 'Sales Division wajib diisi.'); return; }
     const isCabangBaru2 = kelompokPTSList.find(k => k.label === newUser.pts_type)?.cabang === true;
-    if (newUser.divisi === 'PTS' && isCabangBaru2 && !newUser.pts_daerah.trim()) { notify('error', 'Alamat Daerah wajib diisi untuk PTS Cabang!'); return; }
+    if (newUser.divisi === 'PTS' && isCabangBaru2 && !newUser.pts_daerah.trim()) { notify('error', 'Alamat Daerah wajib diisi untuk PTS Cabang.'); return; }
 
     let role = 'guest';
     let team_type: string | null = null;
@@ -155,7 +155,7 @@ export function AccountSettingsInline() {
     }
     setSaving(false);
     if (error) { notify('error', 'Gagal menambah akun: ' + error.message); return; }
-    notify('success', 'Akun berhasil ditambahkan!');
+    notify('success', 'Akun berhasil ditambahkan.');
     sendWelcomeWA(newUser.phone_number, newUser.full_name, newUser.username, newUser.password);
     const admin = getSession<User>(); void logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'create', module: 'user', target_name: newUser.full_name, notes: `Tambah akun: ${newUser.username}` });
     setNewUser({ username: '', password: '', full_name: '', role: 'guest', team_type: '', phone_number: '', sales_division: '', jabatan: '', allowed_menus: DEFAULT_MENU_KEYS, divisi: '', pts_type: '', pts_daerah: '' });
@@ -165,7 +165,7 @@ export function AccountSettingsInline() {
   const handleSaveEdit = async () => {
     if (!editingUser) return;
     const isCabangEdit2 = editDivisi === 'PTS' && kelompokPTSList.find(k => k.label === editPtsType)?.cabang === true;
-    if (isCabangEdit2 && !editPtsDaerah.trim()) { notify('error', 'Alamat Daerah wajib diisi untuk PTS Cabang!'); return; }
+    if (isCabangEdit2 && !editPtsDaerah.trim()) { notify('error', 'Alamat Daerah wajib diisi untuk PTS Cabang.'); return; }
     const passwordBaru = (editingUser.password ?? '').trim();
     if (passwordBaru) {
       if (passwordBaru.length < 8) { notify('error', 'Password minimal 8 karakter.'); return; }

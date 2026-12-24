@@ -59,9 +59,9 @@ export async function POST(req: NextRequest) {
   for (const o of masuk) { const c = periksaObjekSaya(o); if (c.ok) sah.push(c.data); else ditolak.push(c.alasan); }
   if (!sah.length) return gagal(ditolak[0] ?? 'Objek tidak sah.');
   const k = await kuota(db, jaga.user.id);
-  if (k.objek + sah.length > MAKS_OBJEK_PER_AKUN) return gagal(`Objek saya penuh (maks ${MAKS_OBJEK_PER_AKUN}) - hapus yang tidak dipakai dulu.`);
+  if (k.objek + sah.length > MAKS_OBJEK_PER_AKUN) return gagal(`Objek saya penuh (maks ${MAKS_OBJEK_PER_AKUN}) - hapus yang tidak dipakai terlebih dahulu.`);
   const jumlahModel = sah.filter(o => o.model).length;
-  if (k.model + jumlahModel > MAKS_MODEL_PER_AKUN) return gagal(`Model 3D di Objek saya maksimal ${MAKS_MODEL_PER_AKUN} - hapus model yang tidak dipakai dulu.`);
+  if (k.model + jumlahModel > MAKS_MODEL_PER_AKUN) return gagal(`Model 3D di Objek saya maksimal ${MAKS_MODEL_PER_AKUN} - hapus model yang tidak dipakai terlebih dahulu.`);
   if (jumlahModel) {
     const { data: semuaModel } = await db.from(TABEL).select('ukuran_model').gt('ukuran_model', 0);
     const terpakai = ((semuaModel ?? []) as { ukuran_model: number }[]).reduce((s, r) => s + r.ukuran_model, 0);

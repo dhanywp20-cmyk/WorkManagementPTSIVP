@@ -21,7 +21,7 @@ export function TotalPersen({ nilai }: { nilai: number }) {
       }}>
       {pas
         ? `Total ${bulat}% ✓`
-        : `Total ${bulat}% — ${selisih > 0 ? `lebih ${selisih}` : `kurang ${Math.abs(selisih)}`}%`}
+        : `Total ${bulat}% - ${selisih > 0 ? `lebih ${selisih}` : `kurang ${Math.abs(selisih)}`}%`}
     </span>
   );
 }
@@ -51,13 +51,13 @@ export function SeksiDaerahRemote({ sk, ubah, pratinjau }: {
 }) {
   return (
     <Seksi no="3" judul="PTS Daerah &amp; Mode Remote" warna="#2563eb"
-      ket="Dinaikkan ke sini karena porsi Remote adalah AKIBAT langsung dari setelan PTS Daerah — keduanya harus terbaca bersamaan.">
+      ket="Dinaikkan ke sini karena porsi Remote adalah AKIBAT langsung dari setelan PTS Daerah. Keduanya harus terbaca bersamaan.">
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,22rem)_1fr] gap-3 items-stretch">
     <div className="rounded-xl border border-gray-200 bg-white overflow-hidden h-full flex flex-col">
       <div className="px-4 sm:px-5 py-3 border-b border-gray-100 flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h3 className="font-bold text-gray-800 text-sm"><IkonTeks nama="🔧" />Pembagian untuk PTS Daerah</h3>
-          <p className="text-[11px] text-gray-500">Porsinya dipotong dari pool lebih dulu; sisanya dibagi ke Tim PTS.</p>
+          <p className="text-[11px] text-gray-500">Porsinya dipotong dari pool terlebih dahulu; sisanya dibagi ke Tim PTS.</p>
         </div>
         <label className="flex items-center gap-2 text-xs font-bold text-gray-700 cursor-pointer">
           <input type="checkbox" checked={sk.installerAktif}
@@ -70,7 +70,7 @@ export function SeksiDaerahRemote({ sk, ubah, pratinjau }: {
       {!sk.installerAktif ? (
         <p className="px-4 sm:px-5 py-4 text-xs text-gray-500 leading-relaxed">
           PTS Daerah <strong>tidak</strong> mendapat porsi insentif. Nama & daerahnya tetap dicatat
-          dari Request Schedule — pencatatan rekam jejak tidak bergantung pada pembagian uang.
+          dari Request Schedule. Pencatatan rekam jejak tidak bergantung pada pembagian uang.
         </p>
       ) : (
         <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -113,9 +113,9 @@ export function SeksiDaerahRemote({ sk, ubah, pratinjau }: {
           <div className="min-w-0">
           <h3 className="font-bold text-gray-800 text-sm"><IkonTeks nama="🔧" />Pola Pembagian saat PTS Daerah Aktif</h3>
           <p className="text-[11px] text-gray-500 leading-relaxed">
-            Porsi PTS Daerah <strong>{persenInstaller(sk, true)}%</strong> dipotong dari pool lebih dulu;
+            Porsi PTS Daerah <strong>{persenInstaller(sk, true)}%</strong> dipotong dari pool terlebih dahulu;
             sisa <strong>{(100 - persenInstaller(sk, true)).toFixed(2).replace(/\.00$/, '')}%</strong> dibagi
-            ke Tim PTS menurut porsi di atas. Angka di bawah dihitung otomatis — ubah porsi dasarnya
+            ke Tim PTS menurut porsi di atas. Angka di bawah dihitung otomatis. Ubah porsi dasarnya
             dan ini ikut berubah.
           </p>
           </div>
@@ -159,7 +159,7 @@ export function SeksiDaerahRemote({ sk, ubah, pratinjau }: {
               );
             })}
             <p className="md:col-span-2 text-[11px] text-gray-500 leading-relaxed">
-              Angka ini dipakai <strong>apa adanya</strong> — tidak dikali apa pun, dan porsi PTS Daerah
+              Angka ini dipakai <strong>apa adanya</strong> - tidak dikali apa pun, dan porsi PTS Daerah
               diambil dari baris di tabel ini, bukan dari kolom &quot;Porsi PTS Daerah&quot; di atas.
               Kedua tabel wajib berjumlah tepat 100% sebelum bisa disimpan.
             </p>
@@ -170,7 +170,7 @@ export function SeksiDaerahRemote({ sk, ubah, pratinjau }: {
             ['Ada Support PTS di tahun itu', pratinjau(true, true, false),
               'Porsi Support dibagi rata ke semua yang menangani Troubleshooting pada tahun bersangkutan.'],
             ['TIDAK ada Support PTS di tahun itu', pratinjau(true, false, false),
-              'Memakai angka "Bila Tidak Ada Support" di atas, lalu dikali sisa pool. Porsi Support diserap sesuai pengaturan itu — untuk tahun itu saja; tahun lain dinilai ulang sendiri.'],
+              'Memakai angka "Bila Tidak Ada Support" di atas, lalu dikali sisa pool. Porsi Support diserap sesuai pengaturan itu, untuk tahun itu saja; tahun lain dinilai ulang sendiri.'],
           ] as const).map(([judul, hasil, ket]) => {
             const totalPct = hasil.reduce((n, h) => n + h.percentage, 0);
             const pas = Math.abs(totalPct - 100) < 0.01;
@@ -229,7 +229,7 @@ export function SeksiAturanPencairan({ sk, ubah, totalTranche }: {
           </label>
           <select id="f-incentive-pts-components-schemetab-2" value={sk.hangusSupervisorKe} onChange={e => ubah({ hangusSupervisorKe: e.target.value })}
             aria-label="Tujuan porsi Supervisor yang hangus" className={inputKecil}>
-            <option value="">— hangus, tanpa penerima —</option>
+            <option value="">hangus, tanpa penerima</option>
             {sk.porsi.filter(p => p.peran !== 'supervisor').map(p => (
               <option key={p.peran} value={p.peran}>{p.label}</option>
             ))}
@@ -241,12 +241,12 @@ export function SeksiAturanPencairan({ sk, ubah, totalTranche }: {
             const asal = sk.porsi.find(p => p.peran === tujuan)?.persen ?? 0;
             return (
               <p className="mt-1.5 text-[11px] text-violet-800 bg-violet-50 border border-violet-200 rounded-lg px-2.5 py-1.5 leading-relaxed">
-                Baris <strong>Supervisor hilang</strong> dari pembagian — orang yang sama tidak dibayar
+                Baris <strong>Supervisor hilang</strong> dari pembagian. Orang yang sama tidak dibayar
                 dua kali.{' '}
                 {tujuan && label
                   ? <>Porsinya <strong>{spv}%</strong> pindah ke <strong>{label}</strong>, sehingga peran itu
                       menerima <strong>{asal}% + {spv}% = {asal + spv}%</strong> pada proyek tersebut.</>
-                  : <>Porsinya <strong>{spv}%</strong> tidak diberikan ke siapa pun — sisa porsi lain
+                  : <>Porsinya <strong>{spv}%</strong> tidak diberikan ke siapa pun. Sisa porsi lain
                       dinaikkan sebanding supaya totalnya tetap 100%.</>}
               </p>
             );
@@ -254,7 +254,7 @@ export function SeksiAturanPencairan({ sk, ubah, totalTranche }: {
         </div>
         <div className="sm:col-span-2">
           <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-            Manager sebagai PIC — porsi per tahun pencairan
+            Manager sebagai PIC. Porsi per tahun pencairan
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {([
@@ -276,7 +276,7 @@ export function SeksiAturanPencairan({ sk, ubah, totalTranche }: {
                         <input type="number" min={0} max={100} step="0.01" value={peta[b.k] ?? 0}
                           onChange={e => ubah({ managerSebagaiPic: { ...sk.managerSebagaiPic,
                             [kunciPeta]: { ...peta, [b.k]: parseFloat(e.target.value) || 0 } } })}
-                          aria-label={`Manager sebagai PIC — ${b.l} (${judul})`} className={`${inputKecil} pr-6`} />
+                          aria-label={`Manager sebagai PIC - ${b.l} (${judul})`} className={`${inputKecil} pr-6`} />
                         <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-500" aria-hidden="true">%</span>
                       </div>
                     </div>
@@ -289,7 +289,7 @@ export function SeksiAturanPencairan({ sk, ubah, totalTranche }: {
         <div className="sm:col-span-2 rounded-xl border border-violet-100 bg-violet-50/40 p-2.5">
           <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
             <span className="text-[11px] font-black uppercase tracking-widest text-violet-700">
-              Supervisor merangkap PIC — tabel porsi tersendiri
+              Supervisor merangkap PIC. Tabel porsi tersendiri
             </span>
             <label className="flex items-center gap-2 text-xs font-bold text-gray-700 cursor-pointer shrink-0">
               <input type="checkbox" checked={sk.supervisorSebagaiPic.aktif}
@@ -302,10 +302,10 @@ export function SeksiAturanPencairan({ sk, ubah, totalTranche }: {
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {([
-                  ['remote', 'tanpaSupport', 'Remote — tanpa Support'],
-                  ['remote', 'adaSupport', 'Remote — ada Support'],
-                  ['onsite', 'tanpaSupport', 'Onsite — tanpa Support'],
-                  ['onsite', 'adaSupport', 'Onsite — ada Support'],
+                  ['remote', 'tanpaSupport', 'Remote - tanpa Support'],
+                  ['remote', 'adaSupport', 'Remote - ada Support'],
+                  ['onsite', 'tanpaSupport', 'Onsite - tanpa Support'],
+                  ['onsite', 'adaSupport', 'Onsite - ada Support'],
                 ] as const).map(([kunciMode, kunciPeta, judul]) => {
                   const peta = sk.supervisorSebagaiPic[kunciMode][kunciPeta];
                   const total = Object.values(peta).reduce((t, n) => t + (n || 0), 0);
@@ -347,9 +347,9 @@ export function SeksiAturanPencairan({ sk, ubah, totalTranche }: {
             </>
           ) : (
             <p className="text-[11px] text-violet-800 leading-relaxed">
-              Saklar mati — Supervisor-sebagai-PIC memakai aturan &quot;Aturan Khusus&quot; di atas: porsi
+              Saklar mati. Supervisor-sebagai-PIC memakai aturan &quot;Aturan Khusus&quot; di atas: porsi
               koordinasinya <strong>dialihkan ke {sk.porsi.find(p => p.peran === sk.hangusSupervisorKe)?.label ?? '(hangus)'}</strong>,
-              di atas peta PIC-staff-biasa yang sama — tidak dibedakan Remote/Onsite atau ada/tidaknya Support.
+              di atas peta PIC-staff-biasa yang sama. Tidak dibedakan Remote/Onsite atau ada/tidaknya Support.
             </p>
           )}
         </div>

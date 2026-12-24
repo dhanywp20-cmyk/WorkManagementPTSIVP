@@ -79,13 +79,13 @@ export function AssignPTSModal({
     }]);
     if (sup?.phone_number) {
       const lines = [
-        '🎯 *Request Design — Perlu Di-assign ke Tim*',
+        '🎯 *Request Design - Perlu Di-assign ke Tim*',
         '━━━━━━━━━━━━━━━━━━',
         `📋 Project  : ${req.project_name}`,
         `🏢 Sales    : ${req.sales_name || '-'} (${req.sales_division || '-'})`,
         `👤 Requester: ${req.requester_name}`,
         '━━━━━━━━━━━━━━━━━━',
-        'Sudah diapprove Admin/Manager — silakan assign ke anggota tim kamu atau kerjakan sendiri.',
+        'Sudah diapprove Admin/Manager. Silakan assign ke anggota tim Anda atau kerjakan sendiri.',
         `🔗 ${appLink()}`,
       ].join('\n');
       await sendWANotif({ type: 'reminder_wa', target: sup.phone_number, message: lines , event: 'project.routed_supervisor' });
@@ -93,8 +93,8 @@ export function AssignPTSModal({
     if (sup?.id) {
       void createNotification({
         user_id: sup.id, type: 'project',
-        title: '🎯 Request perlu kamu assign',
-        body: `${req.sales_name || '-'} — ${req.project_name}`,
+        title: '🎯 Request perlu Anda assign',
+        body: `${req.sales_name || '-'} - ${req.project_name}`,
         action_url: '/form-require-project', ref_id: req.id,
         created_by: currentUser.full_name,
       });
@@ -156,22 +156,22 @@ export function AssignPTSModal({
 
       if (calonHandler.phone_number && calonHandler.id !== currentUser.id) {
         const lines = [
-          '🏗️ *request design Project — Assigned ke Kamu*',
+          '🏗️ *Request Design Project - Assigned ke Anda*',
           '━━━━━━━━━━━━━━━━━━',
           `📋 Project  : ${req.project_name}`,
           `🛋️ Ruangan  : ${req.room_name || '-'}`,
           `🏢 Sales    : ${req.sales_name || '-'} (${req.sales_division || '-'})`,
           `👤 Requester: ${req.requester_name}`,
           '━━━━━━━━━━━━━━━━━━',
-          'Segera proses dan update status ya! 💪',
+          'Mohon diproses dan perbarui statusnya.',
           `🔗 ${appLink()}`,
         ].join('\n');
         await sendWANotif({ type: 'reminder_wa', target: calonHandler.phone_number, message: lines , event: 'project.assigned' });
       }
       void createNotification({
         user_id: calonHandler.id, type: 'project',
-        title: calonHandler.id === currentUser.id ? '🏗️ Kamu assign request ini ke diri sendiri' : '🏗️ Request design di-assign ke kamu',
-        body: `${req.project_name} — ${req.room_name || '-'}`,
+        title: calonHandler.id === currentUser.id ? '🏗️ Anda assign request ini ke diri sendiri' : '🏗️ Request design di-assign ke Anda',
+        body: `${req.project_name} - ${req.room_name || '-'}`,
         action_url: '/form-require-project', ref_id: req.id,
         created_by: currentUser.full_name,
       });
@@ -236,7 +236,7 @@ export function AssignPTSModal({
             ]} />
         )}
 
-        <KotakInfo nada="baik">WA notifikasi otomatis dikirim ke <strong>Tim PTS</strong> yang ditugaskan (kecuali kamu sendiri).</KotakInfo>
+        <KotakInfo nada="baik">WA notifikasi otomatis dikirim ke <strong>Tim PTS</strong> yang ditugaskan (kecuali Anda sendiri).</KotakInfo>
 
         {formErr && <KotakInfo nada="bahaya">{formErr}</KotakInfo>}
       </div>

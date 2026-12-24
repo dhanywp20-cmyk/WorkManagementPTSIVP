@@ -87,7 +87,7 @@ export function FormEditAkunInline({ MenuPermissionSelector, daftarDivisi, editA
         <div>
           <label htmlFor="f-dashboard-components-modal-akun-28" className="block text-xs font-bold mb-1 text-slate-600 uppercase tracking-widest">Jabatan</label>
           <select id="f-dashboard-components-modal-akun-28" value={editingUser.jabatan || ''} onChange={e => setEditingUser({ ...editingUser, jabatan: e.target.value })} className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-rose-200 focus:border-rose-400 bg-white">
-            <option value="">— Pilih Jabatan —</option>{JABATAN_LIST.map(j => <option key={j} value={j}>{JABATAN_CONFIG[j].icon} {j}</option>)}
+            <option value="">Pilih Jabatan</option>{JABATAN_LIST.map(j => <option key={j} value={j}>{JABATAN_CONFIG[j].icon} {j}</option>)}
           </select>
         </div>
         <div>
@@ -115,7 +115,7 @@ export function FormEditAkunInline({ MenuPermissionSelector, daftarDivisi, editA
             </div>
             <p className="text-[11px] text-slate-500 mt-1.5">
               Full Access memberi akses setara admin pada modul <strong>data</strong> (Ticketing,
-              Request Schedule, Piket Showroom, KPI Team, dll) — termasuk edit detail &amp; re-route.
+              Request Schedule, Piket Showroom, KPI Team, dll), termasuk edit detail &amp; re-route.
               Hak kelola akun tetap hanya admin/superadmin.
             </p>
           </div>
@@ -142,7 +142,7 @@ export function FormEditAkunInline({ MenuPermissionSelector, daftarDivisi, editA
             <p className="text-[11px] text-slate-500 mt-1.5">
               Menentukan apakah namanya ditawarkan saat assign pekerjaan di <strong>Ticketing,
               Reminder Schedule, dan Request Design</strong>. Matikan untuk akun yang perannya
-              menyetujui &amp; mengarahkan — ia tetap bisa approve, re-route, dan melihat semuanya.
+              menyetujui &amp; mengarahkan. Ia tetap bisa approve, re-route, dan melihat semuanya.
             </p>
             <label className="block text-xs font-bold mt-4 mb-1 text-slate-600 uppercase tracking-widest"><IkonTeks nama="📅" />Tanggal Resign / Nonaktif</label>
             <div className="flex gap-2 items-center">
@@ -163,10 +163,10 @@ export function FormEditAkunInline({ MenuPermissionSelector, daftarDivisi, editA
         {editingUser.role !== 'team' && modulBoleh('picket-showroom') && (
           <div className="formulir:col-span-3 space-y-3">
             <div>
-            <label className="block text-xs font-bold mb-1 text-slate-600 uppercase tracking-widest"><IkonTeks nama="🏪" />Piket Showroom — Yang Dilihat</label>
+            <label className="block text-xs font-bold mb-1 text-slate-600 uppercase tracking-widest"><IkonTeks nama="🏪" />Piket Showroom - Yang Dilihat</label>
             <div className="flex gap-2">
               {([
-                { v: 'semua'   as const, icon: '🏪', label: 'Semua catatan', desc: 'Bawaan — seluruh catatan tamu showroom' },
+                { v: 'semua'   as const, icon: '🏪', label: 'Semua catatan', desc: 'Bawaan - seluruh catatan tamu showroom' },
                 { v: 'lingkup' as const, icon: '🔒', label: 'Sesuai divisi', desc: 'Dibatasi: hanya atas namanya / divisinya' },
               ]).map(o => {
                 const aktif = (editingUser.piket_akses === 'lingkup' ? 'lingkup' : 'semua') === o.v;
@@ -184,10 +184,10 @@ export function FormEditAkunInline({ MenuPermissionSelector, daftarDivisi, editA
             </div>
             </div>
             <div>
-              <label className="block text-xs font-bold mb-1 text-slate-600 uppercase tracking-widest"><IkonTeks nama="✍" />Piket Showroom — Yang Boleh Dilakukan</label>
+              <label className="block text-xs font-bold mb-1 text-slate-600 uppercase tracking-widest"><IkonTeks nama="✍" />Piket Showroom - Yang Boleh Dilakukan</label>
               <div className="flex gap-2">
                 {([
-                  { v: false, icon: '👁', label: 'Lihat & export saja', desc: 'Bawaan — tidak bisa mengisi, menyunting, atau menghapus' },
+                  { v: false, icon: '👁', label: 'Lihat & export saja', desc: 'Bawaan - tidak bisa mengisi, menyunting, atau menghapus' },
                   { v: true,  icon: '✍', label: 'Boleh mengisi & menyunting', desc: 'Bisa mengisi / menyunting kegiatan piket' },
                 ]).map(o => {
                   const aktif = (editingUser.piket_ubah === true) === o.v;
@@ -216,7 +216,7 @@ export function FormEditAkunInline({ MenuPermissionSelector, daftarDivisi, editA
             <div className="flex gap-2">
               {([
                 { v: false, icon: '👤', label: 'Akun biasa',   desc: 'Melihat sesuai peran & divisinya' },
-                { v: true,  icon: '👔', label: 'Viewer — lihat semua', desc: 'Semua daftar terlihat, hanya baca (tanpa tambah/ubah/hapus)' },
+                { v: true,  icon: '👔', label: 'Viewer - lihat semua', desc: 'Semua daftar terlihat, hanya baca (tanpa tambah/ubah/hapus)' },
               ]).map(o => {
                 const aktif = (editingUser.pimpinan === true) === o.v;
                 return (

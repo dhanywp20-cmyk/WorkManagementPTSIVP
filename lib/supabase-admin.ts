@@ -31,7 +31,7 @@ export function getAdminClient(): SupabaseClient<Database> {
     if (!sudahDiperingatkan) {
       sudahDiperingatkan = true;
       console.error(
-        '[supabase-admin] SUPABASE_SERVICE_ROLE_KEY belum di-set — route server ' +
+        '[supabase-admin] SUPABASE_SERVICE_ROLE_KEY belum di-set. Route server ' +
         'berjalan memakai ANON key dan TIDAK melewati RLS. Pasang key-nya, lalu ' +
         'set REQUIRE_SERVICE_ROLE=1 supaya kondisi ini tidak terulang diam-diam.',
       );

@@ -130,7 +130,7 @@ export async function unduhPaketRequest({ selectedRequest, attachments, ccLabel,
     const isiScreen = await isiSeksiScreen(selectedRequest.id, await tautanScreenTerbaru(selectedRequest.id, screen));
     const formHtml = `<!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
-<title>Request Design Project — ${selectedRequest.project_name}</title>
+<title>Request Design Project - ${selectedRequest.project_name}</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', sans-serif; color: #1e293b; background: #fff; padding: 32px; font-size: 13px; }
@@ -153,7 +153,7 @@ body { font-family: 'Segoe UI', sans-serif; color: #1e293b; background: #fff; pa
 </head>
 <body>
 <div class="header">
-<h1>🏗️ Form Equipment Request — IVP</h1>
+<h1>🏗️ Form Equipment Request - IVP</h1>
 <p>Dicetak: ${new Date().toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' })} &nbsp;|&nbsp; <span class="status-badge" style="background:rgba(255,255,255,0.2);color:white;border-color:rgba(255,255,255,0.92)">${sc2.label}</span></p>
 </div>
 
@@ -194,12 +194,12 @@ ${(selectedRequest.kebutuhan||[]).includes('Signage') ? `
 <div class="section-title">🔌 Source & Peripheral</div>
 <div class="chips">${[...(selectedRequest.source||[]),selectedRequest.source_other].filter(Boolean).map(i=>`<span class="chip">${i}</span>`).join('')||'<span class="chip no">—</span>'}</div>
 <div class="grid">
-  <div class="field"><label>Camera Conference</label><p>${selectedRequest.camera_conference === 'Yes' ? `Ya — ${selectedRequest.camera_jumlah||''} unit (${selectedRequest.camera_tracking?.join(', ')||''})` : 'Tidak'}</p></div>
-  <div class="field"><label>Audio System</label><p>${selectedRequest.audio_system === 'Yes' ? `Ya — ${selectedRequest.audio_mixer||''} | ${selectedRequest.audio_detail?.join(', ')||''}` : 'Tidak'}</p></div>
-  <div class="field"><label>Wallplate Input</label><p>${selectedRequest.wallplate_input === 'Yes' ? `Ya — ${selectedRequest.wallplate_jumlah||''} unit` : 'Tidak'}</p></div>
-  <div class="field"><label>Tabletop Input</label><p>${selectedRequest.tabletop_input === 'Yes' ? `Ya — ${selectedRequest.tabletop_jumlah||''} unit` : 'Tidak'}</p></div>
-  <div class="field"><label>Wireless Presentation</label><p>${selectedRequest.wireless_presentation === 'Yes' ? `Ya — ${selectedRequest.wireless_mode?.join(', ')||''}, Dongle: ${selectedRequest.wireless_dongle}` : 'Tidak'}</p></div>
-  <div class="field"><label>Controller / Automation</label><p>${selectedRequest.controller_automation === 'Yes' ? `Ya — ${selectedRequest.controller_type?.join(', ')||''}` : 'Tidak'}</p></div>
+  <div class="field"><label>Camera Conference</label><p>${selectedRequest.camera_conference === 'Yes' ? `Ya - ${selectedRequest.camera_jumlah||''} unit (${selectedRequest.camera_tracking?.join(', ')||''})` : 'Tidak'}</p></div>
+  <div class="field"><label>Audio System</label><p>${selectedRequest.audio_system === 'Yes' ? `Ya - ${selectedRequest.audio_mixer||''} | ${selectedRequest.audio_detail?.join(', ')||''}` : 'Tidak'}</p></div>
+  <div class="field"><label>Wallplate Input</label><p>${selectedRequest.wallplate_input === 'Yes' ? `Ya - ${selectedRequest.wallplate_jumlah||''} unit` : 'Tidak'}</p></div>
+  <div class="field"><label>Tabletop Input</label><p>${selectedRequest.tabletop_input === 'Yes' ? `Ya - ${selectedRequest.tabletop_jumlah||''} unit` : 'Tidak'}</p></div>
+  <div class="field"><label>Wireless Presentation</label><p>${selectedRequest.wireless_presentation === 'Yes' ? `Ya - ${selectedRequest.wireless_mode?.join(', ')||''}, Dongle: ${selectedRequest.wireless_dongle}` : 'Tidak'}</p></div>
+  <div class="field"><label>Controller / Automation</label><p>${selectedRequest.controller_automation === 'Yes' ? `Ya - ${selectedRequest.controller_type?.join(', ')||''}` : 'Tidak'}</p></div>
 </div>
 </div>
 
@@ -214,7 +214,7 @@ ${(selectedRequest.kebutuhan||[]).includes('Signage') ? `
 ${seksiSld}
 ${htmlSeksiScreen(isiScreen, namaRuangSld)}
 ${htmlSeksiDesain3D(desain3d, i => (i === 0 ? selectedRequest.room_name : selectedRequest.rooms?.[i - 1]?.room_name)?.trim() || `Ruangan ${i + 1}`)}
-<p style="font-size:10px;color:#94a3b8;text-align:center;margin-top:16px">Request Design Project — IndoVisual Pratama · ${new Date().toLocaleDateString('id-ID')}</p>
+<p style="font-size:10px;color:#94a3b8;text-align:center;margin-top:16px">Request Design Project - IndoVisual Pratama · ${new Date().toLocaleDateString('id-ID')}</p>
 </body></html>`;
     zipFiles.push({ name: `${folderName}/01_Form_Detail_${projectSlug}.html`, data: enc.encode(formHtml) });
 

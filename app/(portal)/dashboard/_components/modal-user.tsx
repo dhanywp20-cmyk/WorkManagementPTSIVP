@@ -106,7 +106,7 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
         if (error) { notify('error', 'Gagal: ' + error.message); setCcSaving(false); return; }
       }
       void terhapus;
-      notify('success', 'CC mapping disimpan!');
+      notify('success', 'CC mapping disimpan.');
       await fetchAll();
     } catch (e) { notify('error', pesanGalat(e)); }
     setCcSaving(false);
@@ -119,7 +119,7 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
     setSaving(true);
     const { error } = await supabase.from('division_supervisor_mappings').insert([{ sales_division: atasanDiv, supervisor_id: atasanSupId }]);
     if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', 'Mapping atasan ditambahkan!'); setAtasanDiv(''); setAtasanSupId(''); await fetchAll(); }
+    else { notify('success', 'Mapping atasan ditambahkan.'); setAtasanDiv(''); setAtasanSupId(''); await fetchAll(); }
     setSaving(false);
   };
 
@@ -134,11 +134,11 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
   const handleAddIvp = async () => {
     if (!ivpDiv || !ivpUserId) { notify('error', 'Pilih divisi dan IVP & MVI Account.'); return; }
     const dupBrand = divIvpMaps.find(m => m.sales_division === ivpDiv && (m.brand_type ?? 'MVI') === ivpBrand);
-    if (dupBrand) { notify('info', `Divisi ${ivpDiv} sudah punya Sales Internal utk brand ${ivpBrand}. Hapus dulu kalau mau ganti.`); return; }
+    if (dupBrand) { notify('info', `Divisi ${ivpDiv} sudah punya Sales Internal untuk brand ${ivpBrand}. Hapus terlebih dahulu bila mau ganti.`); return; }
     setSaving(true);
     const { error } = await supabase.from('division_ivp_mappings').insert([{ sales_division: ivpDiv, ivp_id: ivpUserId, brand_type: ivpBrand }]);
     if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', `Mapping ${ivpBrand} ditambahkan!`); setIvpDiv(''); setIvpUserId(''); await fetchAll(); }
+    else { notify('success', `Mapping ${ivpBrand} ditambahkan.`); setIvpDiv(''); setIvpUserId(''); await fetchAll(); }
     setSaving(false);
   };
 
@@ -295,7 +295,7 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
                           <span className="text-teal-700 ml-1">
                             otomatis CC ke {JABATAN_CC_RULES[selectedJabatan as JabatanType].length > 0
                               ? JABATAN_CC_RULES[selectedJabatan as JabatanType].join(', ')
-                              : '(tidak ada — level tertinggi)'}
+                              : '(tidak ada - level tertinggi)'}
                           </span>
                         </div>
                       )}
@@ -334,7 +334,7 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
                                   <p className="text-[11px] text-slate-500">{u.jabatan}{u.sales_division ? ` · ${u.sales_division}` : ''}</p>
                                   {u.phone_number
                                     ? <p className="text-[11px] text-emerald-700"><Ikon nama="📱" ukuran="1em" className="inline-block align-[-0.12em]" /> {maskPhone(u.phone_number)}</p>
-                                    : <p className="text-[11px] text-rose-600"><IkonTeks nama="⚠" />No WA — tidak akan di-CC</p>}
+                                    : <p className="text-[11px] text-rose-600"><IkonTeks nama="⚠" />No WA - tidak akan di-CC</p>}
                                 </div>
                               </button>
                             );

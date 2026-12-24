@@ -20,7 +20,7 @@ const pesanPelaku = (k: KonteksAksi, reqId: string, message: string) =>
 async function kabarStatusProject(k: KonteksAksi, requesterId: string | null, r: RequestDesain, status: string) {
   if (!requesterId) return;
   const label: Record<string, string> = { approved: '✅ Disetujui', rejected: '❌ Ditolak', in_progress: '🔄 Sedang Diproses', completed: '🎉 Selesai' };
-  await k.efek.inApp({ user_id: requesterId, type: 'project', title: `🏗️ ${r.project_name} — ${label[status] ?? status}`,
+  await k.efek.inApp({ user_id: requesterId, type: 'project', title: `🏗️ ${r.project_name} - ${label[status] ?? status}`,
     body: `Status diperbarui oleh ${k.u.full_name}`, action_url: '/form-require-project', ref_id: r.id, created_by: k.u.full_name ?? '' });
 }
 
@@ -46,10 +46,10 @@ export const desainAssign: Aksi = async (a, k) => {
     if (error) return gagal(`Gagal route: ${error.message}`);
     if (!data || data.length === 0) return gagal('Gagal route: perubahan ditolak sistem (RLS). Hubungi admin.');
     await pesanSistem(k, r.id, `✅ Request diapprove oleh ${u.full_name} & diteruskan ke Supervisor ${sup.full_name ?? '-'} untuk di-assign ke tim.`);
-    const wa = await kirimWA(k, sup.phone_number, ['🎯 *Request Design — Perlu Di-assign ke Tim*', GARIS,
+    const wa = await kirimWA(k, sup.phone_number, ['🎯 *Request Design - Perlu Di-assign ke Tim*', GARIS,
       `📋 Project  : ${r.project_name}`, `🏢 Sales    : ${r.sales_name || '-'} (${r.sales_division || '-'})`, `👤 Requester: ${r.requester_name}`, GARIS,
-      'Sudah diapprove Admin/Manager — silakan assign ke anggota tim kamu atau kerjakan sendiri.', `🔗 ${appLink()}`].join('\n'), 'project.routed_supervisor');
-    await k.efek.inApp({ user_id: sup.id, type: 'project', title: '🎯 Request perlu kamu assign', body: `${r.sales_name || '-'} — ${r.project_name}`,
+      'Sudah diapprove Admin/Manager. Silakan assign ke anggota tim Anda atau kerjakan sendiri.', `🔗 ${appLink()}`].join('\n'), 'project.routed_supervisor');
+    await k.efek.inApp({ user_id: sup.id, type: 'project', title: '🎯 Request perlu Anda assign', body: `${r.sales_name || '-'} - ${r.project_name}`,
       action_url: '/form-require-project', ref_id: r.id, created_by: u.full_name ?? '' });
     await audit(k, { action: 'approve', module: 'project', target_id: r.id, target_name: r.project_name, notes: `Route ke Supervisor ${sup.full_name}` });
     return { ok: true, request: r.project_name, diteruskan_ke_supervisor: sup.full_name, wa_supervisor: wa };
@@ -81,13 +81,13 @@ export const desainAssign: Aksi = async (a, k) => {
   await pesanSistem(k, r.id, `✅ Request diapprove oleh ${u.full_name}. Assigned ke Tim PTS: ${h.full_name}.`);
   let wa = false;
   if (h.phone_number && h.id !== u.id) {
-    wa = await kirimWA(k, h.phone_number, ['🏗️ *request design Project — Assigned ke Kamu*', GARIS,
+    wa = await kirimWA(k, h.phone_number, ['🏗️ *Request Design Project - Assigned ke Anda*', GARIS,
       `📋 Project  : ${r.project_name}`, `🛋️ Ruangan  : ${r.room_name || '-'}`, `🏢 Sales    : ${r.sales_name || '-'} (${r.sales_division || '-'})`,
-      `👤 Requester: ${r.requester_name}`, GARIS, 'Segera proses dan update status ya! 💪', `🔗 ${appLink()}`].join('\n'), 'project.assigned');
+      `👤 Requester: ${r.requester_name}`, GARIS, 'Mohon diproses dan perbarui statusnya.', `🔗 ${appLink()}`].join('\n'), 'project.assigned');
   }
   await k.efek.inApp({ user_id: h.id, type: 'project',
-    title: h.id === u.id ? '🏗️ Kamu assign request ini ke diri sendiri' : '🏗️ Request design di-assign ke kamu',
-    body: `${r.project_name} — ${r.room_name || '-'}`, action_url: '/form-require-project', ref_id: r.id, created_by: u.full_name ?? '' });
+    title: h.id === u.id ? '🏗️ Anda assign request ini ke diri sendiri' : '🏗️ Request design di-assign ke Anda',
+    body: `${r.project_name} - ${r.room_name || '-'}`, action_url: '/form-require-project', ref_id: r.id, created_by: u.full_name ?? '' });
   await audit(k, { action: 'assign', module: 'project', target_id: r.id, target_name: r.project_name, new_value: h.full_name,
     notes: i > 0 ? `Ruangan ${namaRuangan(r, i)}` : undefined });
   return { ok: true, request: r.project_name, ruangan: namaRuangan(r, i), handler: h.full_name, wa_handler: wa };
@@ -130,8 +130,8 @@ export const desainStatus: Aksi = async (a, k) => {
     for (const o of penerima.values()) {
       const dia = o.id === u.id;
       const pesan = (selesai && dia)
-        ? ['🎉 *Terima Kasih!*', GARIS, `Halo *${o.full_name}*, request design ini sudah kamu tandai *Selesai*.`, ringkas, GARIS,
-          'Terima kasih atas kerja kerasnya! 🙌', `🔗 ${appLink()}`].join('\n')
+        ? ['✅ *Pekerjaan Selesai*', GARIS, `Halo *${o.full_name}*, request design ini sudah Anda tandai *Selesai*.`, ringkas, GARIS,
+          'Terima kasih.', `🔗 ${appLink()}`].join('\n')
         : [selesai ? '✅ *REQUEST DESIGN SELESAI*' : '🔄 *STATUS REQUEST DESIGN DIPERBARUI*', GARIS,
           `Halo *${o.full_name}*, status request berubah menjadi *${baru}* oleh *${u.full_name}*:`, ringkas, GARIS, `🔗 ${appLink()}`].join('\n');
       if (await kirimWA(k, o.phone_number, pesan, 'project.updated')) wa++;
@@ -147,7 +147,7 @@ export const desainTolak: Aksi = async (a, k) => {
   const { r, hak } = x;
   if (!hak.tolak) return gagal('Tolak hanya untuk Admin/Full Access saat request Pending, atau Sales Internal pengulasnya.');
   const alasan = teks(a.alasan, 1000);
-  if (!alasan) return gagal('Alasan penolakan wajib diisi!');
+  if (!alasan) return gagal('Alasan penolakan wajib diisi.');
   const { data, error } = await k.db.from('project_requests').update({ status: 'rejected', rejection_reason: alasan }).eq('id', r.id).select('id');
   if (error) return gagal('Gagal reject: ' + error.message);
   if (!data || data.length === 0) return gagal('Gagal reject: perubahan ditolak sistem (RLS).');
@@ -155,9 +155,9 @@ export const desainTolak: Aksi = async (a, k) => {
   let wa = false;
   try {
     const { data: req } = await k.db.from('users').select('phone_number').eq('id', r.requester_id ?? '').maybeSingle();
-    wa = await kirimWA(k, (req as { phone_number?: string } | null)?.phone_number, `❌ *Request Design — Request Ditolak*
+    wa = await kirimWA(k, (req as { phone_number?: string } | null)?.phone_number, `❌ *Request Design - Request Ditolak*
 
-Halo *${r.requester_name}*, request kamu ditolak:
+Halo *${r.requester_name}*, request Anda ditolak:
 
 📋 *Project:* ${r.project_name}
 📝 *Alasan:* ${alasan}
@@ -193,11 +193,11 @@ export const desainReviewInternal: Aksi = async (a, k) => {
   try {
     const admins = await penerimaAdminServer(k.db);
     const msg = `✅ *REQUEST DESIGN LOLOS REVIEW SALES INTERNAL*\n\n`
-      + `Request dari *${r.sales_name}* untuk *${r.project_name}* sudah di-review oleh *${u.full_name}* — silakan diproses/di-assign.\n`
+      + `Request dari *${r.sales_name}* untuk *${r.project_name}* sudah di-review oleh *${u.full_name}* - silakan diproses/di-assign.\n`
       + `🔗 ${appLink()}`;
     wa = (await Promise.all(admins.filter(x => x.phone_number).map(x => kirimWA(k, x.phone_number, msg, 'project.approval_needed')))).filter(Boolean).length;
     for (const ad of admins) if (ad.id) await k.efek.inApp({ user_id: ad.id, type: 'project', title: '✅ Request lolos review Sales Internal',
-      body: `${r.sales_name} — ${r.project_name}`, action_url: '/form-require-project', ref_id: r.id, created_by: u.full_name ?? '' });
+      body: `${r.sales_name} - ${r.project_name}`, action_url: '/form-require-project', ref_id: r.id, created_by: u.full_name ?? '' });
   } catch {  }
   return { ok: true, request: r.project_name, diteruskan_ke_admin: true, wa_terkirim: wa };
 };

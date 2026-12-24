@@ -141,7 +141,7 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
                     <button type="button" title="Posisi, pan, tilt & zoom tetap - lens shift diatur supaya gambar tepat di tengah layar (dalam batas lensa)"
                       onClick={() => {
                         const h = shiftOtomatis(b, semua, ruang);
-                        if (!h) { setPesanShift({ id: b.id, teks: 'Tidak ada layar di depan lensa - arahkan proyektor ke layar dulu.' }); return; }
+                        if (!h) { setPesanShift({ id: b.id, teks: 'Tidak ada layar di depan lensa - arahkan proyektor ke layar terlebih dahulu.' }); return; }
                         set({ offsetLensa: h.offsetLensa, geserLensaH: h.geserLensaH });
                         const cm = (m: number) => Math.round(Math.abs(m) * 100);
                         const sisa = [cm(h.sisaV) >= 1 ? `${cm(h.sisaV)} cm terlalu ${h.sisaV > 0 ? 'tinggi' : 'rendah'}` : '', cm(h.sisaH) >= 1 ? `${cm(h.sisaH)} cm ke ${h.sisaH > 0 ? 'kanan' : 'kiri'}` : ''].filter(Boolean);

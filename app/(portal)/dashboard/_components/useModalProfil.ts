@@ -151,7 +151,7 @@ export function useModalProfil(k: ModalProfilKonteks) {
       if (!berhasil) return;
       hentikanAutoHubung();
       setAutoHubung('diam');
-      setPesanTelegram({ tipe: 'ok', teks: 'Telegram terhubung! Notifikasi akan masuk ke chat itu.' });
+      setPesanTelegram({ tipe: 'ok', teks: 'Telegram terhubung. Notifikasi akan masuk ke chat itu.' });
       const { data } = await ambilProfil(currentUser.id);
       if (data) { setUserData(data); setSession(data); }
     };
@@ -191,7 +191,7 @@ export function useModalProfil(k: ModalProfilKonteks) {
     const { error } = await supabase.from('users').update({ phone_number: phoneInput.trim() }).eq('id', currentUser.id);
     if (error) { notify('error', 'Gagal menyimpan nomor telepon.'); }
     else {
-      notify('success', 'Nomor WhatsApp berhasil diperbarui!');
+      notify('success', 'Nomor WhatsApp berhasil diperbarui.');
       setEditPhone(false);
       const { data } = await ambilProfil(currentUser.id);
       if (data) { setUserData(data); setSession(data); }
@@ -226,7 +226,7 @@ export function useModalProfil(k: ModalProfilKonteks) {
     });
     const result = await res.json();
     if (!res.ok) { notify('error', result.error || 'Gagal mengubah password.'); }
-    else { notify('success', 'Password berhasil diubah!'); setEditPassword(false); setPasswordInput(''); setConfirmPassword(''); }
+    else { notify('success', 'Password berhasil diubah.'); setEditPassword(false); setPasswordInput(''); setConfirmPassword(''); }
     setSaving(false);
   };
 

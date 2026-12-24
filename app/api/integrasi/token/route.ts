@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   const { count } = await db.from('token_integrasi').select('id', { count: 'exact', head: true })
     .eq('user_id', jaga.user.id).is('dicabut', null);
   if ((count ?? 0) >= MAKS_TOKEN_PER_USER) {
-    return NextResponse.json({ error: `Maksimal ${MAKS_TOKEN_PER_USER} token aktif. Cabut yang tidak dipakai dulu.` }, { status: 400 });
+    return NextResponse.json({ error: `Maksimal ${MAKS_TOKEN_PER_USER} token aktif. Cabut yang tidak dipakai terlebih dahulu.` }, { status: 400 });
   }
   const token = buatTokenMentah();
   const cakupan = body.tulis === true ? ['baca', 'tulis'] : ['baca'];

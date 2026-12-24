@@ -59,7 +59,7 @@ export function useModePenyelesaian(k: ModePenyelesaianKonteks) {
   };
 
   const handleModeConfirm = async () => {
-    if (!detailReminder) { notify('error', 'Pilih mode penyelesaian terlebih dahulu!'); return; }
+    if (!detailReminder) { notify('error', 'Pilih mode penyelesaian terlebih dahulu.'); return; }
     const isian: IsianPelaksanaan = {
       mode: modePenyelesaian, installerName, installerUserId, installerDaerah, bastDate,
       displayType, requiresMiddleware, requiresControllerAuto, controllerBrand,
@@ -78,7 +78,7 @@ export function useModePenyelesaian(k: ModePenyelesaianKonteks) {
 
     if (modeEditSaja) {
       setModeEditSaja(false);
-      notify('success', 'Detail pelaksanaan tersimpan!');
+      notify('success', 'Detail pelaksanaan tersimpan.');
       await fetchRemindersQuiet();
       setDetailReminder(prev => prev ? { ...prev, ...isiPenyelesaian } as Reminder : null);
     } else {

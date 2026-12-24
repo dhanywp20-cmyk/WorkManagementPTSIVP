@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   if (body?.aksi === 'atur') {
     const wajibAdmin = body?.wajibAdmin === true;
     if (wajibAdmin && !(await baca2FA(db, jaga.user.id))?.aktif) {
-      return NextResponse.json({ error: 'Aktifkan 2FA akun Anda dulu (Profil → Keamanan).' }, { status: 409 });
+      return NextResponse.json({ error: 'Aktifkan 2FA akun Anda terlebih dahulu (Profil → Keamanan).' }, { status: 409 });
     }
     const { error } = await db.from('app_settings')
       .upsert({ key: KUNCI_PENGATURAN_2FA, value: JSON.stringify({ wajibAdmin }) }, { onConflict: 'key' });

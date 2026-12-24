@@ -94,7 +94,7 @@ export default function ChecklistSharePage() {
       const baru = new Map(hasil.items.map(i => [i.id, i]));
       setDetail(d => d && { ...d, items: d.items.map(i => baru.get(i.id) ?? i) });
       t.reset();
-      beritahu('success', `${hasil.items.length} item tersimpan. Terima kasih!`);
+      beritahu('success', `${hasil.items.length} item tersimpan. Terima kasih.`);
     } catch (e) {
       beritahu('error', `${e instanceof Error ? e.message : 'Gagal menyimpan.'} Perubahan Anda masih ada - coba Simpan lagi.`);
     } finally {
@@ -204,7 +204,7 @@ export default function ChecklistSharePage() {
             )}
 
             <div className="flex items-center justify-between gap-2 px-1">
-              <p className="text-[11.5px]" style={{ color: TEMA.samar }}>Centang / ⚠ kendala dulu, lalu tekan Simpan sekali · 📷 foto langsung tersimpan</p>
+              <p className="text-[11.5px]" style={{ color: TEMA.samar }}>Centang / ⚠ kendala terlebih dahulu, lalu tekan Simpan sekali · 📷 foto langsung tersimpan</p>
               <label className="flex items-center gap-2 text-[12.5px] font-semibold cursor-pointer" style={{ color: NETRAL.tinta2 }}>
                 <input type="checkbox" checked={sembunyikan} onChange={e => setSembunyikan(e.target.checked)} className="w-4 h-4 accent-blue-600" />
                 Sembunyikan selesai

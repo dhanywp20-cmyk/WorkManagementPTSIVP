@@ -79,7 +79,7 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
       await new Promise(res => setTimeout(res, 500));
     }
     setLokal(null);
-    setPesan('Koneksi terputus - tekan jawabanmu lagi.');
+    setPesan('Koneksi terputus - tekan jawaban Anda lagi.');
   };
 
   const masuk = async () => {
@@ -106,9 +106,9 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
           {buka ? (
             <form className="w-full max-w-sm rounded-2xl bg-white p-4 shadow-2xl flex flex-col gap-3 text-slate-900"
               onSubmit={e => { e.preventDefault(); if (bisaMasuk && !sibuk) void masuk(); }}>
-              <label htmlFor="nama-kuis" className="sr-only">Nama kamu</label>
+              <label htmlFor="nama-kuis" className="sr-only">Nama Anda</label>
               <input id="nama-kuis" value={nama} onChange={e => setNama(e.target.value)} maxLength={80} autoComplete="name" autoFocus
-                placeholder="Nama kamu"
+                placeholder="Nama Anda"
                 className="w-full h-14 rounded-xl border-2 border-slate-300 px-4 text-center text-[20px] font-extrabold outline-hidden focus:border-slate-900" />
               <IsianTambahan isian={info.kelas.isianPeserta} nilai={isian} ubah={setIsian} gaya="kuis" />
               <button type="submit" disabled={sibuk || !bisaMasuk}
@@ -127,7 +127,7 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
             {info.kelas.jumlahSoal} soal · {info.kelas.detikPerSoal} detik per soal · {live.jumlahPemain} pemain
           </p>
           {buka && live.tahap !== 'lobi' && (
-            <p className="rounded-full bg-black/25 px-4 py-1.5 text-[12.5px] font-bold">Kuis sedang berjalan - kamu langsung ikut di soal berikutnya.</p>
+            <p className="rounded-full bg-black/25 px-4 py-1.5 text-[12.5px] font-bold">Kuis sedang berjalan - Anda langsung ikut di soal berikutnya.</p>
           )}
         </main>
       </LatarKuis>
@@ -162,8 +162,8 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
         <main className="flex-1 flex flex-col px-3 pt-4 pb-24">
           {tahap === 'lobi' && (
             <div className="m-auto text-center space-y-4 max-w-sm">
-              <p className="text-[30px] font-black leading-tight drop-shadow-sm">Kamu sudah masuk!</p>
-              <p className="text-[15px] font-bold text-white/85">Lihat namamu di layar</p>
+              <p className="text-[30px] font-black leading-tight drop-shadow-sm">Anda sudah terdaftar</p>
+              <p className="text-[15px] font-bold text-white/85">Lihat nama Anda di layar</p>
               <PutaranMemuat ukuran={56} warna="#fff" className="block mx-auto" />
               <p className="text-[14px] font-bold text-white/85">Menunggu admin menekan <span className="font-black text-white">Mulai</span>…</p>
               <p className="text-[12px] text-white/70">Biarkan halaman ini terbuka. Soal muncul serentak untuk semua.</p>
@@ -207,7 +207,7 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
                     <p className="text-[18px] font-extrabold leading-snug wrap-break-word">{live.soal?.pilihan[pilihanku]}</p>
                   </div>
                   <p className="text-[26px] font-black drop-shadow-sm">Jawaban terkirim!</p>
-                  <p className="text-[14px] font-bold text-white/85">Cepat juga kamu… tunggu hasilnya.</p>
+                  <p className="text-[14px] font-bold text-white/85">Menunggu hasil jawaban peserta lain.</p>
                 </>
               ) : (
                 <>
@@ -268,12 +268,12 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
               {(live.papan ?? []).length > 0 && <Podium juara={(live.papan ?? []).slice(0, 3)} />}
               {posisi && (
                 <div className="rounded-2xl bg-white text-slate-900 p-4 shadow-xl">
-                  <p className="text-[13px] font-bold text-slate-500">Peringkat kamu</p>
+                  <p className="text-[13px] font-bold text-slate-500">Peringkat Anda</p>
                   <p className="text-[34px] font-black tabular-nums leading-tight">{posisi.peringkat}<span className="text-[16px] text-slate-500"> dari {posisi.jumlah}</span></p>
                   <p className="text-[14px] font-bold text-slate-600 tabular-nums">{formatPoin(posisi.poin)} poin · {posisi.benar} dari {live.total} benar</p>
                 </div>
               )}
-              <p className="text-[12.5px] font-bold text-white/80">Terima kasih sudah ikut!</p>
+              <p className="text-[12.5px] font-bold text-white/80">Terima kasih atas partisipasinya.</p>
             </div>
           )}
         </main>
@@ -294,7 +294,7 @@ function KeteranganPosisi({ posisi }: { posisi: { peringkat: number; jumlah: num
       <p className="text-[13px] font-bold text-white/85">
         {posisi.atas
           ? <>{formatPoin(posisi.atas.selisih)} poin di belakang <span className="font-black text-white">{posisi.atas.nama}</span></>
-          : posisi.poin > 0 ? 'Kamu memimpin!' : 'Ayo, kejar di soal berikutnya!'}
+          : posisi.poin > 0 ? 'Anda di peringkat pertama' : 'Skor diperbarui di soal berikutnya'}
       </p>
     </div>
   );

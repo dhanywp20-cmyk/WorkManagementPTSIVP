@@ -133,7 +133,7 @@ export function ScorePage({ user }: { user: User }) {
             <tr>
               <th className="px-5 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-widest">Quiz</th>
               <th className="px-5 py-3 text-center text-xs font-bold text-slate-600 uppercase tracking-widest whitespace-nowrap"
-                title="Peringkat kamu DI SESI INI SAJA. Angka ini tidak ikut berubah ketika ada sesi quiz lain berjalan.">
+                title="Peringkat Anda DI SESI INI SAJA. Angka ini tidak ikut berubah ketika ada sesi quiz lain berjalan.">
                 Peringkat Sesi
               </th>
               <th className="px-5 py-3 text-center text-xs font-bold text-slate-600 uppercase tracking-widest">Skor</th>
@@ -191,7 +191,7 @@ export function ScorePage({ user }: { user: User }) {
         style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(16px)' }}>
         <div>
           <h1 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight">Dashboard Saya</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Analitik performa quiz kamu</p>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Analitik performa quiz Anda</p>
         </div>
         <SearchInput value={search} onChange={setSearch} placeholder="Cari sesi atau materi..." />
       </div>
@@ -237,10 +237,10 @@ export function ScorePage({ user }: { user: User }) {
             </div>
 
             <div>
-              <SectionHeader><IkonTeks nama="🏆" />Peringkat — {user.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'Semua'}</SectionHeader>
+              <SectionHeader><IkonTeks nama="🏆" />Peringkat - {user.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'Semua'}</SectionHeader>
               <p className="text-[11px] text-slate-600 mb-3 -mt-1 leading-relaxed bg-white/90 border border-slate-200 rounded-xl px-3 py-2 shadow-xs backdrop-blur-xs">
-                Urutan: <b className="text-slate-700">skor rata-rata</b> tertinggi dulu → kalau seri,{' '}
-                <b className="text-slate-700">waktu pengerjaan</b> tercepat menang → kalau keduanya sama persis,
+                Urutan: <b className="text-slate-700">skor rata-rata</b> tertinggi terlebih dahulu → bila seri,{' '}
+                <b className="text-slate-700">waktu pengerjaan</b> tercepat menang → bila keduanya sama persis,
                 peringkatnya <b className="text-slate-700">kembar</b> (nomor yang sama, bukan diacak).
                 Peringkat dihitung ulang tiap halaman dibuka dan hasilnya selalu sama untuk data yang sama.
               </p>
@@ -262,7 +262,7 @@ export function ScorePage({ user }: { user: User }) {
                   <p className="text-xs text-slate-500 mt-1">
                     {peringkat?.divisi
                       ? (peringkat.divisiTotal ? `dari ${peringkat.divisiTotal} peserta divisi ${peringkat.divisi}` : `Belum ada peserta lain di divisi ${peringkat.divisi}`)
-                      : 'Divisi belum diset di profil kamu'}
+                      : 'Divisi belum diset di profil Anda'}
                   </p>
                 </div>
                 )}
@@ -294,7 +294,7 @@ export function ScorePage({ user }: { user: User }) {
                             {r.aku ? (
                               <>
                                 <span className="font-semibold text-sm text-indigo-700">{r.nama}</span>
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 bg-indigo-100 text-indigo-600 rounded-full border border-indigo-200">KAMU</span>
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 bg-indigo-100 text-indigo-600 rounded-full border border-indigo-200">ANDA</span>
                                 {r.belumDinilai && (
                                   <span className="text-[10px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded-full border border-amber-200">BELUM DINILAI</span>
                                 )}

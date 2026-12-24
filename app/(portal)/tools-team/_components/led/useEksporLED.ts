@@ -55,12 +55,12 @@ export function useEksporLED(K: KeadaanLED) {
     const hwBaris: Info[] = modeHw === 'manual'
       ? [satu('Hardware (pilihan manual)', teksHw ? `${teksHw}${multi ? perHw : ' / screen'}` : '—', true)]
       : [
-        ...(hw.vp ? [satu('Opsi A · All-in-one', `${hw.vp.qty}× ${hw.vp.hw.nama}${multi ? perHw : ' / screen'} — ${hw.vp.hw.ket}`, true)] : []),
-        ...(hw.kartu ? [satu('Opsi B · Sending card', `${hw.kartu.qty}× ${hw.kartu.hw.nama}${multi ? perHw : ' / screen'} + video processor — ${hw.kartu.hw.ket}`)] : []),
+        ...(hw.vp ? [satu('Opsi A · All-in-one', `${hw.vp.qty}× ${hw.vp.hw.nama}${multi ? perHw : ' / screen'} - ${hw.vp.hw.ket}`, true)] : []),
+        ...(hw.kartu ? [satu('Opsi B · Sending card', `${hw.kartu.qty}× ${hw.kartu.hw.nama}${multi ? perHw : ' / screen'} + video processor - ${hw.kartu.hw.ket}`)] : []),
       ];
     return {
       judul: 'LED Configurator',
-      subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
+      subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' - '),
       kepala: [['Tanggal', tanggal], ['Dibuat oleh', pembuat]],
       seksi: [
         { judul: 'Informasi project', jenis: 'info',
@@ -125,7 +125,7 @@ export function useEksporLED(K: KeadaanLED) {
 
   const lembarBom = (): Lembar => ({
     judul: adaHarga ? 'Penawaran LED Display' : 'Daftar Material LED Display',
-    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
+    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' - '),
     kepala: [['Tanggal', tanggal], ['Dibuat oleh', pembuat]],
     seksi: [
       { judul: 'Layar', jenis: 'info',
@@ -147,7 +147,7 @@ export function useEksporLED(K: KeadaanLED) {
   const namaFile = [project, customer].filter(Boolean).join(' - ') || `LED ${u.kode} ${f(h.lebarM)}x${f(h.tinggiM)} m`;
   const lembarDaya = (): Lembar => ({
     judul: 'Power Connection LED',
-    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
+    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' - '),
     kepala: [['Tanggal', tanggal], ['Dibuat oleh', pembuat]],
     seksi: [
       { judul: 'Layar & listrik', jenis: 'info',
@@ -172,12 +172,12 @@ export function useEksporLED(K: KeadaanLED) {
   ].filter(Boolean).join('\n');
   const lembarKoneksi = (): Lembar => ({
     judul: 'Screen Connection LED',
-    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
+    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' - '),
     kepala: [['Tanggal', tanggal], ['Dibuat oleh', pembuat]],
     seksi: [
       { judul: 'Layar', jenis: 'info',
         kiri: [
-          { label: 'Project', nilai: [project, customer].filter(Boolean).join(' — ') || '—' },
+          { label: 'Project', nilai: [project, customer].filter(Boolean).join(' - ') || '—' },
           ...(multi
             ? [{ label: 'LED', nilai: `${ledMulti} · ${hTotal.screen} screen, 1 video processor` },
               { label: 'Screen', nilai: daftarLayar.map(x => `${x.nama}${modulCampur ? ` ${x.lbl}` : ''} ${x.kolom}×${x.baris} (${x.h.resX}×${x.h.resY} px)`).join(' · '), sorot: true }]

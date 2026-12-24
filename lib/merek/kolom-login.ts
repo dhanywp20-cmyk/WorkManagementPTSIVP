@@ -28,18 +28,18 @@ const latar = [
 ] as const;
 
 const kiri = [
-  kolom('teks', 'judulBesarLogin', 'Judul besar, baris 1', 'Dari request sampai beres,'),
-  kolom('teks', 'judulBesarLogin2', 'Judul besar, baris 2', 'semua lewat sini.'),
-  kolom('area', 'subjudulLogin', 'Kalimat di bawah judul', 'Catat request, atur jadwal, kerjakan bareng tim, lalu laporkan. Semuanya tanpa pindah-pindah aplikasi.', { baris: 3 }),
+  kolom('teks', 'judulBesarLogin', 'Judul besar, baris 1', 'Pengelolaan Proyek'),
+  kolom('teks', 'judulBesarLogin2', 'Judul besar, baris 2', 'dan Layanan Teknis'),
+  kolom('area', 'subjudulLogin', 'Kalimat di bawah judul', 'Portal internal untuk pengajuan request, penjadwalan, penanganan ticket, dan pelaporan pekerjaan.', { baris: 3 }),
   kolom('geser', 'ukuranJudulLogin', 'Ukuran judul besar', '58', { min: 32, maks: 84, langkah: 1, satuan: 'px' }),
-  kolom('area', 'alurLogin', 'Langkah alur kerja', 'Request masuk\nDijadwalkan\nDikerjakan tim\nLaporan & BAST', { baris: 4, catatan: 'Satu langkah per baris.' }),
+  kolom('area', 'alurLogin', 'Langkah alur kerja', 'Request\nPenjadwalan\nPelaksanaan\nLaporan & BAST', { baris: 4, catatan: 'Satu langkah per baris.' }),
   kolom('area', 'modulLogin', 'Daftar modul', [
-    '🗓️ | Request Schedule | Atur jadwal kunjungan & pekerjaan tim',
-    '🎫 | Ticket Troubleshooting | Lapor kendala, pantau sampai tuntas',
-    '🏢 | Design Project | Permintaan desain project dari Sales',
-    '🖥️ | AV Solution Tools | LED configurator, kalkulator AV & single line diagram',
+    '🗓️ | Request Schedule | Penjadwalan kunjungan dan pekerjaan tim',
+    '🎫 | Ticket Troubleshooting | Pelaporan dan penanganan kendala teknis',
+    '🏢 | Design Project | Pengajuan desain proyek oleh Sales',
+    '🖥️ | AV Solution Tools | Konfigurasi LED, kalkulator AV, dan single line diagram',
   ].join('\n'), { baris: 4, catatan: 'Satu modul per baris: ikon | Judul | Keterangan. Ikon berupa emoji dan boleh dikosongkan.' }),
-  kolom('teks', 'labelModulLainLogin', 'Label modul lain', 'Juga di portal:'),
+  kolom('teks', 'labelModulLainLogin', 'Label modul lain', 'Modul lainnya:'),
   kolom('teks', 'modulLainLogin', 'Modul lain (pisahkan dengan koma)', 'Daily Report, Project Progress, Learning Center, KPI Team'),
 ] as const;
 
@@ -77,7 +77,7 @@ const animasi = [
   kolom('warna', 'latarHuruf1Login', 'Latar huruf, atas', '#f4f8ff'),
   kolom('warna', 'latarHuruf2Login', 'Latar huruf, bawah', '#dfeafe'),
   kolom('teks', 'sapaanLogin', 'Sapaan', 'Selamat datang, {nama}', { catatan: '{nama} = nama depan pengguna, {salam} = salam sesuai jam.' }),
-  kolom('teks', 'subSapaanLogin', 'Kalimat di bawah sapaan', 'Menyiapkan dashboard Anda…'),
+  kolom('teks', 'subSapaanLogin', 'Kalimat di bawah sapaan', 'Memuat dashboard…'),
   kolom('teks', 'salamWaktuLogin', 'Isi {salam} (pagi | siang | sore | malam)', 'Selamat pagi | Selamat siang | Selamat sore | Selamat malam'),
   kolom('warna', 'latarSapaan1Login', 'Latar sapaan, atas', '#2450a6'),
   kolom('warna', 'latarSapaan2Login', 'Latar sapaan, bawah', '#12306f'),

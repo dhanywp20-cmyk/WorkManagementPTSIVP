@@ -99,15 +99,15 @@ export async function POST(request: NextRequest) {
         if (res.status === 429) {
           return errJson(
             penilai
-              ? `Jatah harian model "${model}" habis. Jatah dihitung per model, jadi pilih model lain di daftar "Penilai AI" di atas — jatahnya masih utuh. Model ringan (flash-lite) biasanya paling longgar. Bisa juga nilai manual: saran AI memang tidak pernah jadi nilai akhir.`
-              : `Jatah harian model "${model}" habis. Jatah dihitung per model — pilih model lain di Admin Panel → Integrations, jatahnya terpisah. Model ringan (flash-lite) biasanya paling longgar.`,
+              ? `Jatah harian model "${model}" habis. Jatah dihitung per model, jadi pilih model lain di daftar "Penilai AI" di atas. Jatahnya masih utuh. Model ringan (flash-lite) biasanya paling longgar. Bisa juga nilai manual: saran AI memang tidak pernah jadi nilai akhir.`
+              : `Jatah harian model "${model}" habis. Jatah dihitung per model. Pilih model lain di Admin Panel → Integrations, jatahnya terpisah. Model ringan (flash-lite) biasanya paling longgar.`,
             429,
           );
         }
         if (res.status === 404) {
           return errJson(
             `Model "${model}" tidak ada pada token ini (bukan soal jatah habis). ` +
-            `Pilih dari daftar model ${penilai ? 'di bilah "Penilai AI"' : 'di Admin Panel → Integrations'} — ` +
+            `Pilih dari daftar model ${penilai ? 'di bilah "Penilai AI"' : 'di Admin Panel → Integrations'} - ` +
             `daftarnya dibaca langsung dari Google, jadi isinya pasti tersedia.`,
             404,
           );

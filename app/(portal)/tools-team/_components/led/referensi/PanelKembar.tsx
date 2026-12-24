@@ -20,8 +20,8 @@ export function PanelKembar({ refLED, onSebelumTunjuk }: { refLED: ReferensiLED;
   return (
     <section id="ref-kembar" aria-label="Baris kembar" className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-[12.5px] text-rose-900">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p><b>{kembar.length} nama tercatat kembar.</b> Bereskan dulu sebelum dikirim ke tim.</p>
-        {tim.bolehTambah && <button type="button" onClick={() => bereskan()} className="rounded-lg bg-rose-700 px-3 py-1.5 text-[12.5px] font-bold text-white hover:bg-rose-800">Bereskan semua</button>}
+        <p><b>{kembar.length} nama tercatat kembar.</b> Selesaikan terlebih dahulu sebelum dikirim ke tim.</p>
+        {tim.bolehTambah && <button type="button" onClick={() => bereskan()} className="rounded-lg bg-rose-700 px-3 py-1.5 text-[12.5px] font-bold text-white hover:bg-rose-800">Selesaikan semua</button>}
       </div>
       <ul className="max-h-60 space-y-1.5 overflow-y-auto">
         {kembar.map(k => (

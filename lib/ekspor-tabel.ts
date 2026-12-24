@@ -78,7 +78,7 @@ export function lembarTabel<T>(asli: Ekspor<T>): Lembar {
     seksi: [{ judul: e.judul, jenis: 'tabel', kepala: e.kolom.map(k => k.judul),
       isi: e.baris.map(r => e.kolom.map(k => String(teks(k.ambil(r))))),
       rataKanan: e.kolom.flatMap((k, i) => (k.angka ? [i] : [])) }],
-    warna: e.warna, kaki: `Work Management PTS IVP — ${e.menu}`, mendatar: e.kolom.length > 6,
+    warna: e.warna, kaki: `Work Management PTS IVP - ${e.menu}`, mendatar: e.kolom.length > 6,
   };
 }
 

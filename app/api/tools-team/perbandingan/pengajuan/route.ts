@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
   const k = periksaKartu(body?.data);
   if (!k.ok) return gagal(k.alasan);
   const { count } = await db.from(TABEL).select('id', { count: 'exact', head: true }).eq('dibuat_oleh', u.id).eq('status', 'menunggu');
-  if ((count ?? 0) >= aturan.maksMenunggu) return gagal(`Masih ada ${count} pengajuan menunggu verifikasi - tunggu diproses dulu.`, 429);
+  if ((count ?? 0) >= aturan.maksMenunggu) return gagal(`Masih ada ${count} pengajuan menunggu verifikasi - tunggu diproses terlebih dahulu.`, 429);
   const judul = k.data.judul || k.data.produk.map(p => p.nama).join(' vs ');
   const { data: baru, error } = await db.from(TABEL).insert({ dibuat_oleh: u.id, dibuat_nama: u.full_name, judul, data: k.data as unknown as Json }).select('id').single();
   if (error || !baru) return gagal('Gagal menyimpan pengajuan.', 500);
@@ -107,7 +107,7 @@ export async function PATCH(req: NextRequest) {
   if (body.aksi === 'setujui' && body.data !== undefined) {
     const k = periksaKartu(body.data);
     if (!k.ok) return gagal(k.alasan);
-    if (jumlahCek(k.data)) return gagal('Masih ada nilai bertanda "cek" - putuskan dulu sebelum menyetujui.');
+    if (jumlahCek(k.data)) return gagal('Masih ada nilai bertanda "cek" - putuskan terlebih dahulu sebelum menyetujui.');
     ubah.data = k.data;
   }
   if (body.aksi === 'tolak' && !catatan) return gagal('Tulis alasan penolakan supaya pengaju tahu yang harus diperbaiki.');

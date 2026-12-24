@@ -30,14 +30,14 @@ export interface TambahAktivitasKonteks {
 export function useTambahAktivitas(k: TambahAktivitasKonteks) {
   const { currentUser, fetchData, fetchOverdueSettings, getOverdueSetting, kabarkanTicketSelesai, newActivity, notify, selectedTicket, setLoadingMessage, setNewActivity, setSelectedTicket, setShowLoadingPopup, setShowUpdateForm, setTickets, setUploading, teamMembers, tutupJadwalTicket } = k;
   const addActivity = async () => {
-    if (!selectedTicket) { notify("error", "No ticket selected!"); return; }
-    if (!newActivity.new_status) { notify("error", "Pilih status dulu."); return; }
+    if (!selectedTicket) { notify("error", "No ticket selected."); return; }
+    if (!newActivity.new_status) { notify("error", "Pilih status terlebih dahulu."); return; }
     const SERVICES_SIMPLE = ["Warranty", "Out Of Warranty", "Waiting PO from Sales", "Submit RMA", "Waiting sparepart"];
     const isSvcSimple = teamMembers.find((m) => (m.username || "").toLowerCase() === (currentUser?.username || "").toLowerCase())?.team_type === "Team Services" && SERVICES_SIMPLE.includes(newActivity.new_status);
     const timServices = teamMembers.find((m) => (m.username || "").toLowerCase() === (currentUser?.username || "").toLowerCase())?.team_type === "Team Services";
     const catatanSaja = !timServices && newActivity.new_status === selectedTicket.status;
     const noteOptional = timServices ? isSvcSimple : !wajibCatatan(selectedTicket.status, newActivity.new_status);
-    if (!noteOptional && !newActivity.notes.trim()) { notify("error", catatanSaja ? "Isi catatannya dulu." : "Notes must be filled!"); return; }
+    if (!noteOptional && !newActivity.notes.trim()) { notify("error", catatanSaja ? "Isi catatannya terlebih dahulu." : "Notes must be filled."); return; }
     if (!timServices && !updateSah(selectedTicket.status, newActivity.new_status)) {
       notify("error", `Status tidak bisa diubah dari ${selectedTicket.status} ke ${newActivity.new_status}.`); return;
     }
@@ -46,12 +46,12 @@ export function useTambahAktivitas(k: TambahAktivitasKonteks) {
     const isServicesTeam = teamType === "Team Services";
     const validStatusesPTS = ["Waiting Approval", "Pending", "Call", "Onsite", "In Progress", "Pending Action", "Solved"];
     if (isServicesTeam) {
-      if (!(SERVICES_STATUSES as readonly string[]).includes(newActivity.new_status)) { notify("error", "Status tidak valid untuk Team Services!"); return; }
+      if (!(SERVICES_STATUSES as readonly string[]).includes(newActivity.new_status)) { notify("error", "Status tidak valid untuk Team Services."); return; }
     } else {
-      if (!catatanSaja && !validStatusesPTS.includes(newActivity.new_status)) { notify("error", "Invalid status!"); return; }
+      if (!catatanSaja && !validStatusesPTS.includes(newActivity.new_status)) { notify("error", "Invalid status."); return; }
       if (newActivity.new_status === "Solved") {
         const terbuka = await hitungIssueTerbuka(selectedTicket.id);
-        if (terbuka > 0) { notify("error", `Masih ada ${terbuka} issue tambahan yang belum Solved. Selesaikan dulu di section Issue / Kasus.`); return; }
+        if (terbuka > 0) { notify("error", `Masih ada ${terbuka} issue tambahan yang belum Solved. Selesaikan terlebih dahulu di section Issue / Kasus.`); return; }
       }
     }
     try {
@@ -199,7 +199,7 @@ export function useTambahAktivitas(k: TambahAktivitasKonteks) {
               });
             } catch {  }
           } else {
-            notify("error", `Catatan tersimpan, tapi ticket GAGAL dikirim ke Team Services (${mirrorPesan}). Ticket masih di PTS — coba assign ulang.`);
+            notify("error", `Catatan tersimpan, tapi ticket GAGAL dikirim ke Team Services (${mirrorPesan}). Ticket masih di PTS. Coba assign ulang.`);
           }
         }
 
@@ -307,7 +307,7 @@ export function useTambahAktivitas(k: TambahAktivitasKonteks) {
         extend_days: "",
       });
       await fetchData();
-      setLoadingMessage("✅ Status updated successfully!");
+      setLoadingMessage("✅ Status updated successfully.");
       setTimeout(() => { setShowLoadingPopup(false); setUploading(false); setShowUpdateForm(false); }, 1500);
     } catch (err) {
       setShowLoadingPopup(false);

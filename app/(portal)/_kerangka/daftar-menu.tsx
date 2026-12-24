@@ -11,7 +11,7 @@ export const DAFTAR_MENU: MenuItem[] = [
   {
     title: 'Tech Note R&D', icon: '📝', key: 'tech-note',
     gradient: 'from-pink-700 via-pink-600 to-rose-500',
-    description: 'Platform dokumentasi teknikal & R&D — KPI 10%',
+    description: 'Platform dokumentasi teknikal & R&D - KPI 10%',
     items: [{ name: 'Tech Note', url: '/tech-note', icon: '📝', internal: true, embed: true }]
   },
   {

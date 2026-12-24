@@ -43,7 +43,7 @@ export function IsiInsentif() {
                 )}
               </div>
               {mySplitsInYear.length === 0 ? (
-                <p className="text-xs text-gray-500">Belum ada bagian insentif tercatat untuk kamu di periode ini.</p>
+                <p className="text-xs text-gray-500">Belum ada bagian insentif tercatat untuk Anda di periode ini.</p>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>

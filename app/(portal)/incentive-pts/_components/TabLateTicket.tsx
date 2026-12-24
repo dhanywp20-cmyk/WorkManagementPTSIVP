@@ -63,7 +63,7 @@ export function TabLateTicket() {
       <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
         <div className="px-5 py-4 border-b border-gray-200" style={{ background: 'linear-gradient(135deg,rgba(245,158,11,0.08),rgba(234,88,12,0.05))' }}>
           <h2 className="font-bold text-gray-800"><IkonTeks nama="🕐" />Late Ticket Queue</h2>
-          <p className="text-xs text-gray-500 mt-0.5">Ticket Troubleshooting yang masuk setelah cutoff project induk — dilampirkan ke tranche berikutnya yang belum dibayar.</p>
+          <p className="text-xs text-gray-500 mt-0.5">Ticket Troubleshooting yang masuk setelah cutoff project induk. Dilampirkan ke tranche berikutnya yang belum dibayar.</p>
         </div>
         <div className="px-5 py-3 border-b border-gray-100 flex items-center justify-between gap-2">
           <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Menunggu dilampirkan</p>

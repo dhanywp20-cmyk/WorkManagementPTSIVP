@@ -55,7 +55,7 @@ export function useMateriPage(k: MateriPageKonteks) {
 
   const handleSave = async () => {
     if (!form.materi_name.trim()) {
-      setDialog({ type: 'error', message: 'Nama materi wajib diisi!' });
+      setDialog({ type: 'error', message: 'Nama materi wajib diisi.' });
       return;
     }
     setUploading(true);
@@ -73,7 +73,7 @@ export function useMateriPage(k: MateriPageKonteks) {
     }
     setShowForm(false);
     load();
-    setDialog({ type: 'success', message: 'Materi berhasil ditambahkan!' });
+    setDialog({ type: 'success', message: 'Materi berhasil ditambahkan.' });
   };
 
   const handleDelete = (id: string) => {

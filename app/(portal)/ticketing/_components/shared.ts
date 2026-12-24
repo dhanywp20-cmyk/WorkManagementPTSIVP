@@ -188,7 +188,7 @@ export function ringkasPenanganan(t: {
     || !!t.services_status
     || logs.some(l => l.assigned_to_services);
 
-  const catatanServices = keServices ? ` — dengan catatan: di-assign ke ${TEAM_SERVICES}` : '';
+  const catatanServices = keServices ? ` - dengan catatan: di-assign ke ${TEAM_SERVICES}` : '';
 
   return {
     handlerPTS,

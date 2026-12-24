@@ -43,11 +43,11 @@ export function pesanSebar(h: HasilSebar): string {
 export function sendWelcomeWA(phone: string | null | undefined, fullName: string, username: string, password: string) {
   if (!phone) return;
   const msg =
-    `🎉 *Akun Baru — PTS Portal*\n\n` +
-    `Halo *${fullName}*, akun kamu sudah dibuat oleh Admin:\n\n` +
+    `🎉 *Akun Baru - PTS Portal*\n\n` +
+    `Halo *${fullName}*, akun Anda sudah dibuat oleh Admin:\n\n` +
     `👤 Username: ${username}\n` +
     `🔑 Password: ${password}\n\n` +
-    `Silakan login & segera ganti password kamu.\n` +
+    `Silakan login & segera ganti password Anda.\n` +
     `🔗 ${appLink()}`;
   void kirimNotifikasi({
     event: 'system.account_created',

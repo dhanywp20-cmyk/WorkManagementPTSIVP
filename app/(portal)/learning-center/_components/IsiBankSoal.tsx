@@ -28,7 +28,7 @@ export function IsiBankSoal() {
             <p className="text-xs text-amber-900 leading-relaxed">
               <strong>Pengaturan urutan soal belum aktif.</strong> Jalankan{' '}
               <code className="px-1 py-0.5 rounded-sm bg-amber-100 font-mono text-[11px]">sql/learning-center-urutan-soal.sql</code>{' '}
-              di Supabase, lalu muat ulang halaman ini — tombol panah naik/turun akan muncul di tiap soal.
+              di Supabase, lalu muat ulang halaman ini. Tombol panah naik/turun akan muncul di tiap soal.
             </p>
           </div>
         )}

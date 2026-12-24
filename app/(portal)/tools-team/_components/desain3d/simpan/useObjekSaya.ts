@@ -77,7 +77,7 @@ export function useObjekSaya(K: KeadaanDesain) {
     void _id; void _x; void _z; void _r;
     let model: string | undefined;
     if (b.jenis === 'model') {
-      if (!modelKunci) return 'Berkas model ini tidak ada di memori - impor ulang berkasnya dulu.';
+      if (!modelKunci) return 'Berkas model ini tidak ada di memori - impor ulang berkasnya terlebih dahulu.';
       model = (await glbDari(modelKunci)) ?? undefined;
       if (!model) return 'Model 3D gagal dikemas.';
       if (model.length > MAKS_BYTE_MODEL) return `Model ${(model.length / 1.37 / 1048576).toFixed(1)} MB terlalu besar untuk Objek saya (maks ±1,5 MB) - simpan lewat Simpan .glb.`;

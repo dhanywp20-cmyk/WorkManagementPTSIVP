@@ -201,12 +201,12 @@ updated_at';
     const isDemo = editingReview.review_category === 'Demo Product';
 
     if (isDemo) {
-      if (!reviewFormData.product_demo?.trim()) { notify('error', 'Product wajib diisi!'); return; }
-      if (!reviewFormData.grade_product_knowledge) { notify('error', 'Grade Product Knowledge wajib diisi!'); return; }
+      if (!reviewFormData.product_demo?.trim()) { notify('error', 'Product wajib diisi.'); return; }
+      if (!reviewFormData.grade_product_knowledge) { notify('error', 'Grade Product Knowledge wajib diisi.'); return; }
     } else {
-      if (!reviewFormData.product_bast?.trim()) { notify('error', 'Product wajib diisi!'); return; }
-      if (!reviewFormData.grade_training_customer) { notify('error', 'Grade Training Customer wajib diisi!'); return; }
-      if (!reviewFormData.grade_product_knowledge_bast) { notify('error', 'Grade Product Knowledge wajib diisi!'); return; }
+      if (!reviewFormData.product_bast?.trim()) { notify('error', 'Product wajib diisi.'); return; }
+      if (!reviewFormData.grade_training_customer) { notify('error', 'Grade Training Customer wajib diisi.'); return; }
+      if (!reviewFormData.grade_product_knowledge_bast) { notify('error', 'Grade Product Knowledge wajib diisi.'); return; }
     }
 
     setSaving(true);
@@ -249,7 +249,7 @@ updated_at';
     setSaving(false);
 
     if (error) { notify('error', 'Gagal menyimpan: ' + error.message); return; }
-    notify('success', 'Review berhasil disimpan!');
+    notify('success', 'Review berhasil disimpan.');
 
     try {
       const penerima = new Map<string, { id: string; full_name: string; phone_number: string | null }>();
@@ -278,7 +278,7 @@ updated_at';
         void createNotification({
           user_id: u.id, type: 'system',
           title: '📝 Form Review sudah diisi',
-          body: `${editingReview.project_name} — ${editingReview.assign_name || ''}`.trim(),
+          body: `${editingReview.project_name} - ${editingReview.assign_name || ''}`.trim(),
           action_url: '/form-review', ref_id: editingReview.id,
           created_by: currentUser?.full_name ?? '',
         });

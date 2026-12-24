@@ -84,7 +84,7 @@ export function PanelCara({ a }: { a: AlatRuangKoneksi }) {
                     </button>
                   );
                 })}
-                {!nPortManual && <span className="text-[12px] text-slate-500">Belum ada port - tambah port dulu.</span>}
+                {!nPortManual && <span className="text-[12px] text-slate-500">Belum ada port - tambah port terlebih dahulu.</span>}
               </div>
               {pAktif && (
                 <p className="text-[11.5px] text-slate-600 mt-1.5">

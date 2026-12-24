@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
 
   const form = await request.formData().catch(() => null);
   const berkas = form?.get('berkas');
-  if (!(berkas instanceof File)) return galat('Pilih gambar dulu.');
+  if (!(berkas instanceof File)) return galat('Pilih gambar terlebih dahulu.');
   const ext = JENIS_BERKAS[berkas.type];
   if (!ext) return galat('Gambarnya harus PNG, JPG, atau WebP.');
   if (berkas.size > BATAS_LATAR_SHARE) {

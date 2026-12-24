@@ -22,7 +22,7 @@ export interface TugaskanSupervisorKonteks {
 export function useTugaskanSupervisor(k: TugaskanSupervisorKonteks) {
   const { currentUser, fetchData, notify, setSupAssignSaving, setSupAssignTicket, setSupAssignTo, supAssignTicket, supAssignTo, teamMembers } = k;
   const handleSupervisorAssignTicket = async () => {
-    if (!supAssignTicket || !supAssignTo) { notify("error", "Pilih anggota tim atau kerjakan sendiri!"); return; }
+    if (!supAssignTicket || !supAssignTo) { notify("error", "Pilih anggota tim atau kerjakan sendiri."); return; }
     setSupAssignSaving(true);
     try {
       const isSelf = supAssignTo === "SELF";
@@ -44,13 +44,13 @@ export function useTugaskanSupervisor(k: TugaskanSupervisorKonteks) {
           if (handlerUser?.id) notifyTicketAssigned(handlerUser.id, assigneeName, supAssignTicket.id, supAssignTicket.project_name, currentUser?.full_name ?? 'Supervisor').catch(() => {});
           if (handlerUser?.phone_number) {
             const waMsg = [
-              "🎫 *Ticket Assigned ke Kamu*",
+              "🎫 *Ticket Assigned ke Anda*",
               "━━━━━━━━━━━━━━━━━━",
-              `Halo *${handlerUser.full_name || assigneeName}*, kamu di-assign Supervisor *${currentUser?.full_name}*:`,
+              `Halo *${handlerUser.full_name || assigneeName}*, Anda di-assign Supervisor *${currentUser?.full_name}*:`,
               `📌 *Project :* ${supAssignTicket.project_name}`,
               `⚠️ *Issue   :* ${supAssignTicket.issue_case}`,
               "━━━━━━━━━━━━━━━━━━",
-              "Mohon segera ditangani. Semangat! 💪",
+              "Mohon segera ditangani.",
               `🔗 ${appLink()}`,
             ].join("\n");
             await sendWANotif({ type: "reminder_wa", event: "ticket.assigned", target: handlerUser.phone_number, message: waMsg });
@@ -60,7 +60,7 @@ export function useTugaskanSupervisor(k: TugaskanSupervisorKonteks) {
       logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'assign', module: 'ticket', target_id: supAssignTicket.id, target_name: supAssignTicket.project_name, new_value: assigneeName }).catch(() => {});
       setSupAssignTicket(null); setSupAssignTo("");
       await fetchData();
-      notify("success", isSelf ? "Kamu jadi handler ticket ini!" : `Ticket di-assign ke ${assigneeName}`);
+      notify("success", isSelf ? "Anda jadi handler ticket ini." : `Ticket di-assign ke ${assigneeName}`);
     } catch (err) { notify("error", "Error: " + pesanGalat(err)); }
     finally { setSupAssignSaving(false); }
   };

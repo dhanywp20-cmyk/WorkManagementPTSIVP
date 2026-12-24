@@ -39,8 +39,8 @@ export function ModalApproveInternal({ formatDate, handleInternalApproveProject,
         </div>
         {t.internal_sales_id_2 && (
           <KotakInfo>
-            Request ini <strong>Kedua Brand</strong> - perlu persetujuan dua Sales Internal. Kalau yang satunya belum,
-            request menunggu dia dulu sebelum diteruskan ke Admin.
+            Request ini <strong>Kedua Brand</strong> - perlu persetujuan dua Sales Internal. Bila yang satunya belum,
+            request menunggu dia terlebih dahulu sebelum diteruskan ke Admin.
           </KotakInfo>
         )}
       </div>

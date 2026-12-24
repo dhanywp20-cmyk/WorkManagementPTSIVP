@@ -170,7 +170,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
               <span className="block text-[13.5px] font-bold text-slate-800">Telegram Anda belum terhubung</span>
               <span className="block text-[12px] text-slate-600 mt-0.5 leading-relaxed">
                 Notifikasi jadwal baru, assign tugas, dan approval belum bisa masuk ke Telegram.
-                Cukup sekali hubungkan — tidak perlu diulang.
+                Cukup sekali hubungkan. Tidak perlu diulang.
               </span>
             </span>
             <button type="button" onClick={() => setTutupAjakan(true)}

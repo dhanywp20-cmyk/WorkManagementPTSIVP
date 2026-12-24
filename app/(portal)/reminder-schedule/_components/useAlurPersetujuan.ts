@@ -110,28 +110,28 @@ export function useAlurPersetujuan(k: AlurPersetujuanKonteks) {
       ? `🕐 *Jadwal (${allDates.length} hari):* ${allDates.map(d => formatDate(d)).join(', ')}${r.due_time ? ' · ' + r.due_time : ''}`
       : `🕐 Jadwal: *${formatDate(r.due_date)}${r.due_time ? ' · ' + r.due_time : ''}*`;
 
-    notify('success', isSelf ? 'Kamu jadi PIC proyek ini!' : `Berhasil di-assign ke ${assignee.full_name}!`);
+    notify('success', isSelf ? 'Anda jadi PIC proyek ini.' : `Berhasil di-assign ke ${assignee.full_name}.`);
     logAudit({ user_id: currentUser.id, user_name: currentUser.full_name, action: 'assign', module: 'reminder', target_id: r.id, target_name: r.project_name, new_value: assignee.full_name }).catch(() => {});
     setSupervisorAssignTarget(null); setSupervisorAssignBatchSiblings([]); setSupervisorAssignTo('');
     fetchRemindersQuiet();
 
     createNotification({
       user_id: assignee.id, type: 'reminder',
-      title: isSelf ? '🗓️ Kamu jadi PIC jadwal ini' : '🗓️ Jadwal di-assign ke kamu',
-      body: `${r.project_name} — ${r.category}`,
+      title: isSelf ? '🗓️ Anda jadi PIC jadwal ini' : '🗓️ Jadwal di-assign ke Anda',
+      body: `${r.project_name} - ${r.category}`,
       action_url: '/reminder-schedule', ref_id: r.id,
       created_by: currentUser.full_name,
     }).catch(() => {});
     if (!isSelf && assignee.phone_number) {
       const msg =
-        `🗓️ *JADWAL BARU — PTS IVP*\n\n` +
-        `Halo *${assignee.full_name}*, kamu di-assign Supervisor *${currentUser.full_name}* untuk jadwal:\n\n` +
+        `🗓️ *JADWAL BARU - PTS IVP*\n\n` +
+        `Halo *${assignee.full_name}*, Anda di-assign Supervisor *${currentUser.full_name}* untuk jadwal:\n\n` +
         `*Nama Project: ${r.project_name}*\n` +
         `🏷️ Kategori: ${r.category}\n` +
         `📦 Product: ${r.product || '-'}\n` +
         `📍 Lokasi: ${r.address || '-'}\n` +
         `${jadwalLine}\n\n` +
-        `jangan lupa peralatan & Semangat💪🏼\n` +
+        `Mohon siapkan peralatan yang diperlukan.\n` +
         `🔗 ${appLink()}`;
       await sendFonnteWA(assignee.phone_number, msg, undefined, 'reminder.assigned');
     }
@@ -139,7 +139,7 @@ export function useAlurPersetujuan(k: AlurPersetujuanKonteks) {
     try {
       const { data: salesUser } = await supabase.from('users').select('phone_number, full_name').eq('full_name', r.sales_name).eq('role', 'guest').maybeSingle();
       if (salesUser?.phone_number) {
-        const msg = `✅ *JADWAL DI-ASSIGN — PTS IVP*\n\nHalo *${salesUser.full_name}*! Request kamu untuk *${r.project_name}* akan ditangani oleh *${assignee.full_name}*.\n${jadwalLine}`;
+        const msg = `✅ *JADWAL DI-ASSIGN - PTS IVP*\n\nHalo *${salesUser.full_name}*. Request Anda untuk *${r.project_name}* akan ditangani oleh *${assignee.full_name}*.\n${jadwalLine}`;
         await sendFonnteWA(salesUser.phone_number, msg);
       }
     } catch { }

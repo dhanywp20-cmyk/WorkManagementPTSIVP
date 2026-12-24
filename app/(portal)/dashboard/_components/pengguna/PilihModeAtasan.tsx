@@ -6,7 +6,7 @@ export function PilihModeAtasan({ activeTab, setActiveTab, jumlahGrup, jumlahUse
   if (activeTab !== 'atasan' && activeTab !== 'user_cc') return null;
   const pilihan = [
     { tab: 'atasan' as const, judul: `Per Grup (${jumlahGrup})`, isi: 'Atasan untuk semua anggota satu grup / divisi.' },
-    { tab: 'user_cc' as const, judul: `Per User (${jumlahUser})`, isi: 'Atasan khusus satu orang — mengalahkan atasan grup. Dipakai untuk lingkup tim, CC WA & Struktur Organisasi.' },
+    { tab: 'user_cc' as const, judul: `Per User (${jumlahUser})`, isi: 'Atasan khusus satu orang. Mengalahkan atasan grup. Dipakai untuk lingkup tim, CC WA & Struktur Organisasi.' },
   ];
   return (
     <div className="px-5 pt-4 shrink-0">

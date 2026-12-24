@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
   if (!hasServiceRole()) {
     peringatan.push(
       'Route server berjalan memakai ANON key (SUPABASE_SERVICE_ROLE_KEY kosong). ' +
-      'Semua operasi tepercaya — baca hash password, kelola sesi, kelola akun — ' +
+      'Semua operasi tepercaya. Baca hash password, kelola sesi, kelola akun. ' +
       'tunduk pada RLS seperti pengunjung biasa.',
     );
   } else if (!serviceRoleWajib()) {
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
     );
   }
   if (svc.servicesBelumDiset) {
-    peringatan.push('Basis data Services belum terkonfigurasi — alur assign ke Team Services akan gagal.');
+    peringatan.push('Basis data Services belum terkonfigurasi. Alur assign ke Team Services akan gagal.');
   } else if (svc.urlSama) {
     peringatan.push(
       'URL basis data utama dan Services SAMA. Mirror ticket ke Services DB tidak ' +
@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       siap: false,
       tahap: 'secret',
-      pesan: 'SUPABASE_JWT_SECRET belum terbaca aplikasi. Pastikan sudah diset DAN aplikasi sudah di-deploy ulang — perubahan environment variable tidak berlaku sampai deploy berikutnya.',
+      pesan: 'SUPABASE_JWT_SECRET belum terbaca aplikasi. Pastikan sudah diset DAN aplikasi sudah di-deploy ulang. Perubahan environment variable tidak berlaku sampai deploy berikutnya.',
       env, envKurang, peringatan,
     });
   }
@@ -116,7 +116,7 @@ export async function GET(request: NextRequest) {
   if (status === 401) {
     return NextResponse.json({
       siap: false, tahap: 'rahasia', status,
-      pesan: 'PostgREST MENOLAK token. Rahasianya tidak cocok — pastikan yang disalin adalah nilai dari tab "Legacy JWT Secret", bukan Key ID di daftar JWT Signing Keys.',
+      pesan: 'PostgREST MENOLAK token. Rahasianya tidak cocok. Pastikan yang disalin adalah nilai dari tab "Legacy JWT Secret", bukan Key ID di daftar JWT Signing Keys.',
       balasan: body,
     });
   }
@@ -124,7 +124,7 @@ export async function GET(request: NextRequest) {
   if (status === 404) {
     return NextResponse.json({
       siap: false, tahap: 'fungsi', status,
-      pesan: 'Rahasia SUDAH BENAR — token diterima PostgREST. Yang kurang tinggal fungsi debug_jwt_claims; jalankan bagian 0 dari sql/rls-project-progress.sql.',
+      pesan: 'Rahasia SUDAH BENAR. Token diterima PostgREST. Yang kurang tinggal fungsi debug_jwt_claims; jalankan bagian 0 dari sql/rls-project-progress.sql.',
     });
   }
 

@@ -57,7 +57,7 @@ export function SeksiTim({ belumTG, seksi, tim }: SeksiTimProps) {
             </div>
             <div className="mt-2.5 rounded-lg px-3 py-2.5 text-[11.5px] leading-relaxed"
               style={{ background: '#f8fafc', border: '1px solid #e2e8f0', color: '#475569' }}>
-              <b>Kolom Telegram hanya bisa diisi oleh orangnya sendiri.</b> Admin tidak bisa mengisikannya —
+              <b>Kolom Telegram hanya bisa diisi oleh orangnya sendiri.</b> Admin tidak bisa mengisikannya.
               Telegram baru menerbitkan Chat ID setelah orang itu menekan Start di bot.
             </div>
           </div>

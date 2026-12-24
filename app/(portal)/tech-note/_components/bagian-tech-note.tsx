@@ -64,7 +64,7 @@ export function TechNoteKPISummary({ technotes, currentUser, year }:
     return (
       <div className="rounded-2xl p-4 mb-5 shadow-xs" style={{ background: '#ffffff', border: '1.5px solid #fce7f3', borderLeft: '4px solid #ec4899' }}>
         <div className="text-[11px] font-bold uppercase tracking-wider text-rose-600 mb-3">
-          <IkonTeks nama="📝" />Ringkasan KPI R&D Tech Note {year} — Semua Tim
+          <IkonTeks nama="📝" />Ringkasan KPI R&D Tech Note {year} - Semua Tim
         </div>
         <div className="grid grid-cols-3 gap-3">
           {[
@@ -98,7 +98,7 @@ export function TechNoteKPISummary({ technotes, currentUser, year }:
         </div>
         <div className="rounded-xl p-3 text-center border shadow-xs" style={{ borderColor:'#fef3c7' }}>
           <div className="text-lg sm:text-2xl font-black text-amber-700">{myPendingCount}</div>
-          <div className="text-[11px] text-slate-500 font-medium mt-0.5">Milik Saya — Pending</div>
+          <div className="text-[11px] text-slate-500 font-medium mt-0.5">Milik Saya - Pending</div>
         </div>
       </div>
     </div>
@@ -280,7 +280,7 @@ export function TechNotePageInner() {
     if (!dirty) { tutup(); return; }
     setConfirmState({
       message: 'Tutup tanpa menyimpan?',
-      description: 'Ada isian yang belum disimpan. Kalau ditutup sekarang, isian itu hilang.',
+      description: 'Ada isian yang belum disimpan. Bila ditutup sekarang, isian itu hilang.',
       confirmLabel: 'Tutup tanpa simpan',
       danger: true,
       onConfirm: () => { setConfirmState(null); tutup(); },

@@ -191,7 +191,7 @@ export function FormUpdateTicket({
           <button onClick={addActivity}
             disabled={uploading || newActivity.new_status === "" || (notesWajib && !newActivity.notes.trim())}
             className="tombol-utama w-full py-2.5 rounded-kontrol font-bold transition-all text-sm">
-            {uploading ? "⏳ Menyimpan..." : newActivity.new_status === "" ? "Pilih status dulu" : "💾 Simpan Activity"}
+            {uploading ? "⏳ Menyimpan..." : newActivity.new_status === "" ? "Pilih status terlebih dahulu" : "💾 Simpan Activity"}
           </button>
         </div>
       </div>

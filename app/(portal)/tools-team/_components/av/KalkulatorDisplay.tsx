@@ -111,7 +111,7 @@ export function KalkulatorDisplay() {
 
   const lembar = (): Lembar => ({
     judul: `${adaHarga ? 'Penawaran' : 'Daftar Material'} ${judulAlat}`,
-    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' — '),
+    subjudul: [project || 'Tanpa nama project', customer].filter(Boolean).join(' - '),
     kepala: [['Tanggal', tanggal]],
     seksi: [
       jenis === 'videowall'

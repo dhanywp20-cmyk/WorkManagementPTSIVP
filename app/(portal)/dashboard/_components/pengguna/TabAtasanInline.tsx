@@ -56,7 +56,7 @@ export function TabAtasanInline(props: TabAtasanInlineProps) {
               </div>
             </div>
           </div>
-          <p className="text-[11px] text-slate-500 -mt-2">Atasan grup berlaku untuk semua anggota. Anggota yang punya <strong>atasan per user</strong> memakai atasan itu saja (mengalahkan atasan grup) — cocok untuk grup dengan beberapa supervisor yang timnya terpisah.</p>
+          <p className="text-[11px] text-slate-500 -mt-2">Atasan grup berlaku untuk semua anggota. Anggota yang punya <strong>atasan per user</strong> memakai atasan itu saja (mengalahkan atasan grup). Cocok untuk grup dengan beberapa supervisor yang timnya terpisah.</p>
           <div className="grid grid-cols-1 formulir:grid-cols-2 gap-3">
             {filteredAtasanByDiv.map(([div, maps]) => (
               <div key={div} className="rounded-xl border border-amber-200 overflow-hidden">

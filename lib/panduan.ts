@@ -13,7 +13,7 @@ export const PANDUAN: Panduan[] = [
     judul: 'Beranda',
     guna: 'Ringkasan kerja Anda hari ini dan kondisi tim dalam satu layar.',
     langkah: [
-      'Mulai dari kartu Agenda Saya: tab "Perlu tindakan" berisi yang harus dikerjakan lebih dulu.',
+      'Mulai dari kartu Agenda Saya: tab "Perlu tindakan" berisi yang harus dikerjakan terlebih dahulu.',
       'Tab "Hari ini" dan "Mendatang" menampilkan jadwal yang jatuh hari ini dan 5 hari ke depan.',
       'Klik sebuah item untuk langsung membuka halaman terkait.',
       'Tombol pintas di bawah kartu Agenda membuka pekerjaan yang paling sering dipakai.',
@@ -26,7 +26,7 @@ export const PANDUAN: Panduan[] = [
   {
     kunci: 'ticketing',
     judul: 'Ticket Troubleshooting',
-    guna: 'Mencatat dan menyelesaikan keluhan unit di lokasi customer sampai tuntas.',
+    guna: 'Mencatat dan menyelesaikan keluhan unit di lokasi customer.',
     langkah: [
       'Klik "New Ticket", isi project, kasus (issue case), produk, dan deskripsi masalah. Lampirkan foto bila ada.',
       'Tiket baru berstatus Waiting Approval sampai disetujui dan di-assign ke handler.',
@@ -89,8 +89,8 @@ export const PANDUAN: Panduan[] = [
     ],
     tips: [
       'Centang & kendala baru terkirim saat tombol Simpan ditekan; jamnya tetap jam saat diklik. Riwayatnya ada di panel Riwayat pengerjaan.',
-      'Hasil AI selalu diperiksa dulu di kotak teks sebelum disimpan - AI bisa salah membaca diagram.',
-      'Kartu "Ada kendala" dan "Terlambat" di ringkasan menyaring proyek yang perlu ditangani lebih dulu.',
+      'Hasil AI selalu diperiksa terlebih dahulu di kotak teks sebelum disimpan - AI bisa salah membaca diagram.',
+      'Kartu "Ada kendala" dan "Terlambat" di ringkasan menyaring proyek yang perlu ditangani terlebih dahulu.',
       'Checklist yang target-nya dekat/lewat atau berkendala masuk Agenda Beranda dan ringkasan pagi orang yang di-assign.',
       'Hanya admin yang bisa membuat dan menghapus proyek/checklist; Team melihat semua proyek, Sales melihat proyeknya sendiri.',
     ],

@@ -190,7 +190,7 @@ export function useAksiTechNote(k: AksiTechNoteKonteks) {
     void logAudit({ user_id: currentUser.id, user_name: currentUser.full_name ?? '', action: approvalForm.action === 'approved' ? 'approve' : 'reject', module: 'tech-note', target_id: approveModal.id, target_name: approveModal.title, notes: approvalForm.note || undefined });
     if (approveModal.author_id) {
       const actionLabel = approvalForm.action === 'approved' ? '✅ Disetujui' : approvalForm.action === 'rejected' ? '❌ Ditolak' : '🔄 Perlu Revisi';
-      void createNotification({ user_id: approveModal.author_id, type: 'system', title: `📄 Tech Note ${actionLabel}`, body: `"${approveModal.title}" — ${approvalForm.note || 'Tanpa catatan'}`, action_url: '/tech-note', ref_id: approveModal.id, created_by: currentUser.full_name ?? '' });
+      void createNotification({ user_id: approveModal.author_id, type: 'system', title: `📄 Tech Note ${actionLabel}`, body: `"${approveModal.title}" - ${approvalForm.note || 'Tanpa catatan'}`, action_url: '/tech-note', ref_id: approveModal.id, created_by: currentUser.full_name ?? '' });
 
       try {
         const { data: penulis } = await supabase.from('users')
@@ -202,12 +202,12 @@ export function useAksiTechNote(k: AksiTechNoteKonteks) {
             message: [
               `📄 *TECH NOTE ${actionLabel.replace(/^[^\s]+\s/, '').toUpperCase()}*`,
               '━━━━━━━━━━━━━━━━━━',
-              `Halo *${penulis.full_name}*, catatan teknismu sudah direview oleh *${currentUser.full_name}*:`,
+              `Halo *${penulis.full_name}*, catatan teknis Anda sudah direview oleh *${currentUser.full_name}*:`,
               `📌 *Judul  :* ${approveModal.title}`,
               `📝 *Catatan:* ${approvalForm.note || 'Tanpa catatan'}`,
               '━━━━━━━━━━━━━━━━━━',
               approvalForm.action === 'approved'
-                ? 'Terima kasih sudah berbagi — catatanmu kini bisa dipakai tim. 🙌'
+                ? 'Catatan sudah tersedia untuk seluruh tim.'
                 : 'Silakan ditindaklanjuti lalu ajukan kembali.',
               `🔗 ${appLink('/tech-note')}`,
             ].join('\n'),

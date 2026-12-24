@@ -39,7 +39,7 @@ export function eksporExcel({ filteredTickets, currentUserTeamType, stats, isTic
     const exportDate = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
     {
       const COLS = 5;
-      const dashTitle = isServicesExport ? "📊 TICKET REPORT — TEAM SERVICES" : "📊 TICKET REPORT — DASHBOARD ANALYTICS";
+      const dashTitle = isServicesExport ? "📊 TICKET REPORT - TEAM SERVICES" : "📊 TICKET REPORT - DASHBOARD ANALYTICS";
       const data: Sel[][] = [
         [c(dashTitle, titleStyle), ...row(COLS - 1)],
         [c(`Tanggal Export: ${exportDate}`, { font: { name: "Arial", sz: 10, color: { rgb: "6B7280" } } }), ...row(COLS - 1)],
@@ -89,7 +89,7 @@ export function eksporExcel({ filteredTickets, currentUserTeamType, stats, isTic
     {
       const headers = ["No.", "Project Name", "Alamat", "Nama & Telepon Customer", "Sales", "Issue / Masalah", "Deskripsi", "SN Unit", "Product", "Handler (Assigned To)", "Status PTS", "Status Services", "Current Team", "Tgl Ticket", "Dibuat Oleh", "Dibuat Pada", "Jumlah Activity Log"];
       const COLS = headers.length;
-      const data: Sel[][] = [[c(isServicesExport ? "📋 DATA TICKET — TEAM SERVICES" : "📋 DATA SEMUA TICKET", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)], row(COLS), headers.map((h) => c(h, hdrStyle))];
+      const data: Sel[][] = [[c(isServicesExport ? "📋 DATA TICKET - TEAM SERVICES" : "📋 DATA SEMUA TICKET", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)], row(COLS), headers.map((h) => c(h, hdrStyle))];
       exportTickets.forEach((t: Ticket, idx: number) => {
         const rs = idx % 2 === 0 ? cellStyle : altStyle;
         const overdue = isTicketOverdue(t);
@@ -113,7 +113,7 @@ export function eksporExcel({ filteredTickets, currentUserTeamType, stats, isTic
     {
       const headers = ["No.", "Project Name", "Issue", "Status Ticket", "Handler", "Team", "Action Taken", "Notes", "Status Baru", "Ke Services?", "File Lampiran", "Waktu Activity"];
       const COLS = headers.length;
-      const data: Sel[][] = [[c(isServicesExport ? "📝 ACTIVITY LOG — TEAM SERVICES" : "📝 DETAIL ACTIVITY LOG", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)], row(COLS), headers.map((h) => c(h, hdrStyle))];
+      const data: Sel[][] = [[c(isServicesExport ? "📝 ACTIVITY LOG - TEAM SERVICES" : "📝 DETAIL ACTIVITY LOG", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)], row(COLS), headers.map((h) => c(h, hdrStyle))];
       let rowIdx = 0;
       exportTickets.forEach((ticket: Ticket) => {
         if (!ticket.activity_logs || ticket.activity_logs.length === 0) {

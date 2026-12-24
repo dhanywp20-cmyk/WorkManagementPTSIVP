@@ -35,7 +35,7 @@ export function AnalyticsPage() {
         <section>
           <div className="flex items-center justify-between flex-wrap gap-3 mb-1">
             <h3 className="text-[11px] font-bold uppercase tracking-widest inline-flex items-center bg-white/90 text-slate-700 px-3 py-1.5 rounded-full shadow-xs backdrop-blur-xs">
-              <IkonTeks nama="🏆" />Top Performers — {TEAM_FILTER_CONFIG[activeTeam].label}
+              <IkonTeks nama="🏆" />Top Performers - {TEAM_FILTER_CONFIG[activeTeam].label}
             </h3>
             <div className="flex items-center gap-2">
               {nationalAvg !== null && (

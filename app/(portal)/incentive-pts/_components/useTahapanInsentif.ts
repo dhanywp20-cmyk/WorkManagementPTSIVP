@@ -72,25 +72,25 @@ export function useTahapanInsentif(k: TahapanInsentifKonteks) {
     }
     const bastMasihKosong = !(nominalBast || nominalProject.bast_date);
     if (bastMasihKosong) {
-      notify('error', `Nominal ${formatRupiah(Number(nominalValue))} tersimpan, tapi BAST masih kosong — `
-        + 'isi Tanggal BAST di atas dulu, baru tombol Generate Tahapan akan muncul.');
+      notify('error', `Nominal ${formatRupiah(Number(nominalValue))} tersimpan, tapi BAST masih kosong - `
+        + 'isi Tanggal BAST di atas terlebih dahulu, baru tombol Generate Tahapan akan muncul.');
     } else {
       notify('success', bastBerubah
-        ? `Nominal ${formatRupiah(Number(nominalValue))} & tanggal BAST tersimpan!`
-        : `Nominal ${formatRupiah(Number(nominalValue))} berhasil disimpan!`);
+        ? `Nominal ${formatRupiah(Number(nominalValue))} & tanggal BAST tersimpan.`
+        : `Nominal ${formatRupiah(Number(nominalValue))} berhasil disimpan.`);
     }
     setSavingNominal(false); setNominalProject(null); setNominalValue(''); setNominalBast('');
     loadAll();
   };
 
   const handleGenerateTranches = async () => {
-    if (!generateProject?.bast_date) { notify('error', 'BAST belum ada — isi lewat tombol 💲 Input Nominal pada proyek ini.'); return; }
+    if (!generateProject?.bast_date) { notify('error', 'BAST belum ada. Isi lewat tombol 💲 Input Nominal pada proyek ini.'); return; }
     setGenerating(true);
 
     const { data: sudahAda } = await supabase
       .from('incentive_tranches').select('id').eq('project_id', generateProject.id).limit(1);
     if (sudahAda && sudahAda.length > 0) {
-      notify('error', 'Tahapan untuk proyek ini sudah pernah dibuat. Hapus dulu yang lama bila ingin dibuat ulang.');
+      notify('error', 'Tahapan untuk proyek ini sudah pernah dibuat. Hapus terlebih dahulu yang lama bila ingin dibuat ulang.');
       setGenerating(false); setShowGenerateModal(false); setGenerateProject(null);
       return;
     }
@@ -178,7 +178,7 @@ export function useTahapanInsentif(k: TahapanInsentifKonteks) {
         ? `Batch ${batalBatch} dibatalkan: ${hasil.jumlah} tahapan kembali Pending`
           + (hasil.dilewati ? `, ${hasil.dilewati} dilewati karena sudah Paid.` : '.')
         : `Tidak ada yang bisa dibatalkan di ${batalBatch}`
-          + (hasil.dilewati ? ` — ${hasil.dilewati} tahapan sudah berstatus Paid.` : '.'));
+          + (hasil.dilewati ? ` - ${hasil.dilewati} tahapan sudah berstatus Paid.` : '.'));
     setBatalBatch(null); setKetikBatalBatch('');
     loadAll();
   };
@@ -195,7 +195,7 @@ export function useTahapanInsentif(k: TahapanInsentifKonteks) {
       target_id: hapusTahapan.id, target_name: hapusTahapan.project_name ?? '',
       old_value: `${hasil.jumlah} tahapan pencairan`,
       new_value: 'tanpa tahapan',
-      notes: 'Tahapan dihapus lewat tombol Hapus Tahapan — nominal proyek kembali bisa disunting.',
+      notes: 'Tahapan dihapus lewat tombol Hapus Tahapan. Nominal proyek kembali bisa disunting.',
     });
     notify('success', `${hasil.jumlah} tahapan "${hapusTahapan.project_name}" dihapus. Nominal terbuka lagi.`);
     setHapusTahapan(null); setKetikHapusTahapan('');

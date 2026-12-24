@@ -180,7 +180,7 @@ export function NewTicketModal({ onClose, form, setForm, uploading, currentUser,
         onClick={() => { if (isExternalGuest && !form.brand) return; onSubmit(); }}
         loading={uploading}
         disabled={isExternalGuest && !form.brand}
-        blockedLabel={isExternalGuest && !form.brand ? "Pilih Brand dulu" : undefined}
+        blockedLabel={isExternalGuest && !form.brand ? "Pilih Brand terlebih dahulu" : undefined}
       />
     </>}>
           <div className="grid grid-cols-1 satulayar:grid-cols-3 gap-5">

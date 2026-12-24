@@ -87,11 +87,11 @@ export function RequestJadwalModal({
   const f = (patch: Partial<JadwalRequest>) => setForm(prev => ({ ...prev, ...patch }));
 
   const handleSubmit = async () => {
-    if (!form.project_name.trim()) { setFormErr('Nama project wajib diisi!'); return; }
-    if (!form.address.trim()) { setFormErr('Lokasi project wajib diisi!'); return; }
-    if (!isInternalSales && !form.brand) { setFormErr('Pilih Brand dulu (MVI / IVP / Kedua Brand)!'); return; }
-    if (!form.product_type) { setFormErr('Pilih tipe produk dulu (LED / LCD·Middleware / LED & LCD)!'); return; }
-    if (!form.due_date) { setFormErr('Tanggal wajib diisi!'); return; }
+    if (!form.project_name.trim()) { setFormErr('Nama project wajib diisi.'); return; }
+    if (!form.address.trim()) { setFormErr('Lokasi project wajib diisi.'); return; }
+    if (!isInternalSales && !form.brand) { setFormErr('Pilih Brand terlebih dahulu (MVI / IVP / Kedua Brand).'); return; }
+    if (!form.product_type) { setFormErr('Pilih tipe produk terlebih dahulu (LED / LCD·Middleware / LED & LCD).'); return; }
+    if (!form.due_date) { setFormErr('Tanggal wajib diisi.'); return; }
     setFormErr('');
     setSubmitting(true);
     try {
@@ -169,7 +169,7 @@ export function RequestJadwalModal({
               <p className="text-[11px] text-amber-700 leading-relaxed mt-0.5">
                 Request akan masuk sebagai <strong>Pending</strong> ke Admin.
                 Admin akan mereview, menyetujui, dan mengassign ke anggota Team PTS IVP.
-                Kamu akan mendapat notifikasi setelah disetujui (WhatsApp/Telegram, sesuai kanal yang aktif).
+                Anda akan mendapat notifikasi setelah disetujui (WhatsApp/Telegram, sesuai kanal yang aktif).
               </p>
             </div>
           </div>

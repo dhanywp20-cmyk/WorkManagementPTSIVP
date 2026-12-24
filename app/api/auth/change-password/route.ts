@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
         : cred.password_hash === currentPassword;
 
       if (!valid) {
-        return NextResponse.json({ error: 'Password lama salah!' }, { status: 401 });
+        return NextResponse.json({ error: 'Password lama salah.' }, { status: 401 });
       }
     }
 

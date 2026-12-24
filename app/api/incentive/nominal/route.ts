@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
   if (galatTahapan) return NextResponse.json({ error: 'Gagal memeriksa tahapan pencairan. Coba lagi.' }, { status: 503 });
   if (adaTahapan && adaTahapan.length > 0) {
     return NextResponse.json({
-      error: 'Nominal terkunci — tahapan pencairan proyek ini sudah dibuat. Hapus tahapannya lebih dulu bila nominalnya memang keliru.',
+      error: 'Nominal terkunci. Tahapan pencairan proyek ini sudah dibuat. Hapus tahapannya terlebih dahulu bila nominalnya memang keliru.',
     }, { status: 409 });
   }
 

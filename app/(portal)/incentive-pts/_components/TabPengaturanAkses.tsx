@@ -18,7 +18,7 @@ export function TabPengaturanAkses() {
           <div className="px-5 py-4 border-b border-gray-200" style={{ background: 'linear-gradient(135deg,rgba(99,102,241,0.08),rgba(139,92,246,0.05))' }}>
             <h2 className="font-bold text-gray-800"><IkonTeks nama="⚙" />Akses Incentive PTS</h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Tingkat akses tiap orang diatur di sini — tidak ada lagi yang ditentukan dari kode.
+              Tingkat akses tiap orang diatur di sini. Tidak ada lagi yang ditentukan dari kode.
               Role <strong>admin</strong> selalu Konfigurasi penuh dan selalu melihat semua brand.
             </p>
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">

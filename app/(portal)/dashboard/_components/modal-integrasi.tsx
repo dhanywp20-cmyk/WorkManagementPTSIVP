@@ -38,7 +38,7 @@ export function BlokToken({
         <span className="text-[11px] font-bold text-slate-600 flex-1">{judul}</span>
         {status?.terisi && status.dariEnv ? (
           <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700"
-            title="Nilai bawaan dari variabel lingkungan server. Sudah aktif — isi di sini hanya bila ingin menggantinya.">
+            title="Nilai bawaan dari variabel lingkungan server. Sudah aktif. Isi di sini hanya bila ingin menggantinya.">
             bawaan {status.penanda}
           </span>
         ) : status?.terisi ? (
@@ -52,7 +52,7 @@ export function BlokToken({
       <div className="flex gap-1.5">
         <input
           type="password" value={nilai} onChange={e => setNilai(e.target.value)}
-          placeholder={status?.dariEnv ? 'pakai bawaan server — isi untuk menggantinya…'
+          placeholder={status?.dariEnv ? 'pakai bawaan server - isi untuk menggantinya…'
                        : status?.terisi ? 'isi untuk mengganti…' : 'tempel token di sini'}
           autoComplete="new-password"
           className="flex-1 min-w-0 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-hidden focus:border-sky-400" />
@@ -119,9 +119,9 @@ export function IntegrasiInline() {
     try {
       const isi = kanal === 'telegram'
         ? (aksi === 'cek' ? { aksi: 'cek' }
-           : { chatId: p.telegramChatId, pesan: '✅ Tes dari Work Management — integrasi Telegram berhasil.' })
+           : { chatId: p.telegramChatId, pesan: '✅ Tes dari Work Management. Integrasi Telegram berhasil.' })
         : (aksi === 'cek' ? { aksi: 'cek' }
-           : { target: waTujuan, pesan: '✅ Tes dari Work Management — integrasi WhatsApp berhasil.' });
+           : { target: waTujuan, pesan: '✅ Tes dari Work Management. Integrasi WhatsApp berhasil.' });
       const r = await fetch(`/api/notifikasi/${kanal}`, {
         method: 'POST', credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -167,7 +167,7 @@ export function IntegrasiInline() {
         setChatTerdeteksi(j.chat);
         setPesanKanal(s => ({
           ...s,
-          telegram: { tipe: 'ok', teks: `${j.chat!.length} percakapan terbaca — pilih salah satu di bawah.` },
+          telegram: { tipe: 'ok', teks: `${j.chat!.length} percakapan terbaca. Pilih salah satu di bawah.` },
         }));
       } else {
         setChatTerdeteksi(null);

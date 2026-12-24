@@ -41,9 +41,9 @@ export function ModalPengaturanKPI({ kpiSettings, saveKpiSettings, setKpiSetting
             </div>
             <div className="p-6 space-y-5">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wide"><IkonTeks nama="🎓" />Learning Center — Batas Nilai Minimum</label>
+                <label className="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wide"><IkonTeks nama="🎓" />Learning Center - Batas Nilai Minimum</label>
                 <div className="flex items-center gap-3">
-                  <input aria-label="🎓 Learning Center — Batas Nilai Minimum" type="range" min={40} max={85} step={5} value={kpiSettings.lcMinScore}
+                  <input aria-label="🎓 Learning Center - Batas Nilai Minimum" type="range" min={40} max={85} step={5} value={kpiSettings.lcMinScore}
                     onChange={e => setKpiSettings(p => ({ ...p, lcMinScore: Number(e.target.value) }))}
                     className="flex-1 accent-violet-600" />
                   <span className="text-lg font-black text-violet-600 w-12 text-right">&lt;{kpiSettings.lcMinScore}</span>
@@ -51,9 +51,9 @@ export function ModalPengaturanKPI({ kpiSettings, saveKpiSettings, setKpiSetting
                 <div className="text-xs text-slate-500 mt-1">Nilai di bawah ini dianggap tidak lulus KPI LC</div>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wide"><IkonTeks nama="📝" />R&D Tech Note — Target per Tahun</label>
+                <label className="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wide"><IkonTeks nama="📝" />R&D Tech Note - Target per Tahun</label>
                 <div className="flex items-center gap-3">
-                  <input aria-label="📝 R&D Tech Note — Target per Tahun" type="range" min={1} max={8} step={1} value={kpiSettings.rndTarget}
+                  <input aria-label="📝 R&D Tech Note - Target per Tahun" type="range" min={1} max={8} step={1} value={kpiSettings.rndTarget}
                     onChange={e => setKpiSettings(p => ({ ...p, rndTarget: Number(e.target.value) }))}
                     className="flex-1 accent-pink-600" />
                   <span className="text-lg font-black text-pink-600 w-12 text-right">{kpiSettings.rndTarget}x</span>

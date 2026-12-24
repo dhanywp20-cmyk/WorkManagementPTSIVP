@@ -45,7 +45,7 @@ export function useIntegrasi() {
       const r = await fetch(`/api/push/setup${paksa ? '?force=1' : ''}`, { method: 'POST', credentials: 'include' });
       const j = await r.json() as { ok?: boolean; alasan?: string };
       if (j?.ok) {
-        setPushPesan({ tipe: 'ok', teks: paksa ? 'Kunci baru dibuat. Semua perangkat lama perlu mendaftar ulang.' : 'Push notification aktif!' });
+        setPushPesan({ tipe: 'ok', teks: paksa ? 'Kunci baru dibuat. Semua perangkat lama perlu mendaftar ulang.' : 'Push notification aktif.' });
         await muatPushInfo();
       } else {
         setPushPesan({ tipe: 'gagal', teks: j?.alasan ?? 'Gagal mengaktifkan.' });

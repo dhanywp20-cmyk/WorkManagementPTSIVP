@@ -19,7 +19,7 @@ export interface AkunTicketingKonteks {
 export function useAkunTicketing(k: AkunTicketingKonteks) {
   const { changePassword, fetchData, newUser, notify, selectedUserForPassword, setChangePassword, setNewUser, setSelectedUserForPassword, users } = k;
   const createUser = async () => {
-    if (!newUser.username || !newUser.password || !newUser.full_name) { notify("error", "All fields must be filled!"); return; }
+    if (!newUser.username || !newUser.password || !newUser.full_name) { notify("error", "All fields must be filled."); return; }
     const lowerUsername = newUser.username.toLowerCase();
     let finalTeamType = newUser.team_type;
     if (newUser.role === "guest") finalTeamType = "Guest";
@@ -36,17 +36,17 @@ export function useAkunTicketing(k: AkunTicketingKonteks) {
       }
       setNewUser({ username: "", password: "", full_name: "", team_member: "", role: "team", team_type: "Team PTS IVP" });
       await fetchData();
-      notify("success", "User created successfully!");
+      notify("success", "User created successfully.");
     } catch (err) { notify("error", "Error: " + pesanGalat(err)); }
   };
 
   const updatePassword = async () => {
-    if (!selectedUserForPassword) { notify("error", "Select user first!"); return; }
-    if (!changePassword.current || !changePassword.new || !changePassword.confirm) { notify("error", "All fields must be filled!"); return; }
-    if (changePassword.new !== changePassword.confirm) { notify("error", "New password does not match!"); return; }
+    if (!selectedUserForPassword) { notify("error", "Select user first."); return; }
+    if (!changePassword.current || !changePassword.new || !changePassword.confirm) { notify("error", "All fields must be filled."); return; }
+    if (changePassword.new !== changePassword.confirm) { notify("error", "New password does not match."); return; }
     try {
       const selectedUser = users.find((u) => u.id === selectedUserForPassword);
-      if (!selectedUser) { notify("error", "User not found!"); return; }
+      if (!selectedUser) { notify("error", "User not found."); return; }
       const res = await fetch('/api/auth/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -54,7 +54,7 @@ export function useAkunTicketing(k: AkunTicketingKonteks) {
       });
       const result = await res.json();
       if (!res.ok) { notify("error", result.error || "Gagal mengubah password."); return; }
-      notify("success", "Password changed successfully!");
+      notify("success", "Password changed successfully.");
       setChangePassword({ current: "", new: "", confirm: "" });
       setSelectedUserForPassword("");
     } catch (err) { notify("error", "Error: " + pesanGalat(err)); }

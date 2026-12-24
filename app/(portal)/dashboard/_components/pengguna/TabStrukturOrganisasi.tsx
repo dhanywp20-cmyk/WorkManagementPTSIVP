@@ -48,7 +48,7 @@ export function TabStrukturOrganisasi({ ORG_GROUP_STYLE, activeTab, allUsers, ha
         return (
           <div className="p-5 space-y-4">
             <div className="px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200">
-              <p className="text-xs font-bold text-emerald-800 mb-1"><IkonTeks nama="🏛" />Struktur Organisasi — satu tempat untuk semua divisi</p>
+              <p className="text-xs font-bold text-emerald-800 mb-1"><IkonTeks nama="🏛" />Struktur organisasi seluruh divisi</p>
               <Keterangan className="ml-1">Atur atasan langsung setiap orang (Sales, Marketing, PTS) dalam satu pohon Direktur → Staff. Satu atasan bisa membawahi banyak orang. Klik nama untuk mengubah atasannya.</Keterangan>
             </div>
 
@@ -120,10 +120,10 @@ export function TabStrukturOrganisasi({ ORG_GROUP_STYLE, activeTab, allUsers, ha
                     </div>
                     {isSel && (
                       <div style={{ marginLeft: depth * 18 + 30 }} className="my-1 p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-                        <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-widest mb-1.5">Atur atasan langsung — {u.full_name}</p>
-                        <select aria-label="— Tidak ada (puncak / Direktur) —" value={u.atasan_id || ''} onChange={e => { handleSetAtasan(u.id, e.target.value); setOrgSelectedId(''); }} disabled={saving}
+                        <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-widest mb-1.5">Atur atasan langsung - {u.full_name}</p>
+                        <select aria-label="Tidak ada (puncak / Direktur)" value={u.atasan_id || ''} onChange={e => { handleSetAtasan(u.id, e.target.value); setOrgSelectedId(''); }} disabled={saving}
                           className="w-full border border-emerald-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-emerald-200 bg-white">
-                          <option value="">— Tidak ada (puncak / Direktur) —</option>
+                          <option value="">Tidak ada (puncak / Direktur)</option>
                           {allUsers.filter(c => c.id !== u.id).slice().sort((a, b) => orgTierOf(b) - orgTierOf(a) || a.full_name.localeCompare(b.full_name, 'id')).map(c => (
                             <option key={c.id} value={c.id}>{c.full_name}{c.jabatan ? ` · ${c.jabatan}` : ''} ({orgGroupOf(c)})</option>
                           ))}

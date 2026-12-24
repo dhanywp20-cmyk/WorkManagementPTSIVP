@@ -44,8 +44,8 @@ export function ReminderFormModal({ editingReminder, formData, setFormData, savi
   const fd = (patch: Partial<ReminderForm>) => { setFormData({ ...formData, ...patch }); };
 
   function handleSubmit() {
-    if (!formData.product_type) { setErr('Pilih tipe produk dulu (LED / LCD·Middleware / LED & LCD).'); return; }
-    if (!formData.brand) { setErr('Pilih Brand dulu (MVI / IVP / Kedua Brand) — menentukan Finance mana yang boleh melihat nominalnya.'); return; }
+    if (!formData.product_type) { setErr('Pilih tipe produk terlebih dahulu (LED / LCD·Middleware / LED & LCD).'); return; }
+    if (!formData.brand) { setErr('Pilih Brand terlebih dahulu (MVI / IVP / Kedua Brand). Menentukan Finance mana yang boleh melihat nominalnya.'); return; }
     setErr('');
     onSubmit();
   }

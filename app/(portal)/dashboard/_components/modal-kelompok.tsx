@@ -76,7 +76,7 @@ export function KelompokSettingInline() {
       lonceng: k.lonceng.filter(l => l === 'jadwal'),
     });
     if (perluDisesuaikan) {
-      beritahu('ok', `${k.label} ditandai PTS Cabang — "Bisa Ditugaskan" dimatikan dan loncengnya disisakan Jadwal saja. Ubah lagi kalau memang perlu.`);
+      beritahu('ok', `${k.label} ditandai PTS Cabang. "Bisa Ditugaskan" dimatikan dan loncengnya disisakan Jadwal saja. Ubah lagi bila memang perlu.`);
     }
   };
 
@@ -103,7 +103,7 @@ export function KelompokSettingInline() {
 
   const hapus = (k: Kelompok) => {
     const jumlah = terpakai[k.nama] ?? 0;
-    if (jumlah > 0) { beritahu('gagal', `"${k.label}" masih dipakai ${jumlah} akun. Pindahkan akunnya dulu.`); return; }
+    if (jumlah > 0) { beritahu('gagal', `"${k.label}" masih dipakai ${jumlah} akun. Pindahkan akunnya terlebih dahulu.`); return; }
     setDaftar(d => d.filter(x => x.nama !== k.nama));
   };
 
@@ -115,7 +115,7 @@ export function KelompokSettingInline() {
     const perluTerapkan = daftar.filter(k =>
       k.nama && (terpakai[k.nama] ?? 0) > 0 && dashboardTerpakai[k.nama] !== k.dashboard);
     beritahu('ok', perluTerapkan.length > 0
-      ? `Tersimpan. Tapi menu akun yang SUDAH ADA belum ikut berubah — tekan "Terapkan" pada baris ${perluTerapkan.map(k => k.label).join(', ')}.`
+      ? `Tersimpan. Tapi menu akun yang SUDAH ADA belum ikut berubah. Tekan "Terapkan" pada baris ${perluTerapkan.map(k => k.label).join(', ')}.`
       : 'Tersimpan. Lonceng ikut berubah tanpa perlu deploy.');
   };
 
@@ -194,7 +194,7 @@ export function KelompokSettingInline() {
                           return (
                             <button type="button" onClick={() => terapkanKeAkun(k)} disabled={menerapkan === k.nama}
                               title={belumSelaras
-                                ? `${jumlah} akun di ${k.label} masih memakai menu lama — tekan untuk menyamakannya`
+                                ? `${jumlah} akun di ${k.label} masih memakai menu lama - tekan untuk menyamakannya`
                                 : `Samakan menu ${jumlah} akun yang sudah ada di ${k.label} dengan pilihan ini`}
                               className={`text-[11px] font-bold px-1.5 py-1 rounded-lg border disabled:opacity-50 transition-all whitespace-nowrap ${belumSelaras
                                 ? 'border-amber-400 bg-amber-50 text-amber-700 hover:bg-amber-100'
@@ -232,7 +232,7 @@ export function KelompokSettingInline() {
             <div className="flex gap-2">
               <input value={namaBaru} onChange={e => setNamaBaru(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); tambah(); } }}
-                placeholder="mis. SBY — jadi &quot;Team PTS SBY&quot;"
+                placeholder="mis. SBY, jadi &quot;Team PTS SBY&quot;"
                 className="flex-1 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-hidden focus:border-slate-400 bg-white" />
               <button type="button" onClick={tambah}
                 className="tombol-utama px-4 py-2.5 rounded-kontrol text-xs font-bold shrink-0 hover:opacity-90 transition-all">
@@ -245,9 +245,9 @@ export function KelompokSettingInline() {
               </p>
             )}
             <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
-              Namanya harus sama persis dengan isi kolom <span className="font-mono">team_type</span> di akun —
+              Namanya harus sama persis dengan isi kolom <span className="font-mono">team_type</span> di akun;
               itulah yang dicocokkan seluruh platform. Awalan &quot;Team PTS &quot; ditambahkan otomatis
-              (awalan yang sudah kamu ketik tidak akan dobel).
+              (awalan yang sudah Anda ketik tidak akan dobel).
             </p>
           </div>
 
@@ -266,7 +266,7 @@ export function KelompokSettingInline() {
       </div>
 
       <p className="text-[11px] text-slate-500 leading-relaxed">
-        Kelompok yang tidak bisa ditugaskan tetap punya loncengnya sendiri — Team PTS UMP misalnya, yang
+        Kelompok yang tidak bisa ditugaskan tetap punya loncengnya sendiri. Team PTS UMP misalnya, yang
         pekerjaannya di Piket Showroom, hanya perlu lonceng Reminder. Siapa yang membawahi kelompok mana
         diatur terpisah di User Management → Lingkup Manager.
       </p>

@@ -218,7 +218,7 @@ export function useUlasanJawaban(k: UlasanJawabanKonteks) {
       if (!error) {
         const { data: cekAttempt } = await supabase.from('lc_quiz_attempts').select('grading_status').eq('id', selectedAttempt.id).single();
         if (cekAttempt?.grading_status === 'graded') {
-          setDialog({ type: 'error', message: 'Essay ini baru saja dinilai oleh admin lain - nilai kamu TIDAK disimpan supaya tidak saling menimpa. Muat ulang untuk melihat nilai terbaru.' });
+          setDialog({ type: 'error', message: 'Essay ini baru saja dinilai oleh admin lain - nilai Anda TIDAK disimpan supaya tidak saling menimpa. Muat ulang untuk melihat nilai terbaru.' });
           return;
         }
       }
@@ -226,14 +226,14 @@ export function useUlasanJawaban(k: UlasanJawabanKonteks) {
       return;
     }
     setSelectedAttempt((p) => p && ({ ...p, score: finalScore, passed, grading_status: 'graded' }));
-    setDialog({ type: 'success', message: 'Nilai essay berhasil disimpan!' });
+    setDialog({ type: 'success', message: 'Nilai essay berhasil disimpan.' });
 
     const judulSesi = selectedAttempt?.lc_quiz_sessions?.session_name;
     if (selectedAttempt?.user_id) void createNotification({
       user_id: selectedAttempt.user_id,
       type: 'system',
-      title: passed ? '✅ Essay kamu sudah dinilai — Lulus' : '📋 Essay kamu sudah dinilai',
-      body: `${judulSesi ? `"${judulSesi}" — ` : ''}Skor: ${Math.round(finalScore)}${passed ? '' : ', belum lulus'}. Cek Riwayat & Nilai Saya.`,
+      title: passed ? '✅ Essay Anda sudah dinilai - Lulus' : '📋 Essay Anda sudah dinilai',
+      body: `${judulSesi ? `"${judulSesi}" - ` : ''}Skor: ${Math.round(finalScore)}${passed ? '' : ', belum lulus'}. Cek Riwayat & Nilai Saya.`,
       action_url: '/learning-center',
       created_by: grader?.full_name ?? 'Admin',
     });

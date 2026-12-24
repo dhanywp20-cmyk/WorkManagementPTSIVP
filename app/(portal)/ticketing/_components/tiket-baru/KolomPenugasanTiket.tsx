@@ -41,13 +41,13 @@ export function KolomPenugasanTiket({ canAssignDirect, currentUser, externalSale
             <span className="text-sm font-bold tracking-wide text-slate-700">SBU (Sales External)</span>
           </div>
           <label className="block text-[11px] font-bold mb-1.5 tracking-widest uppercase" style={{ color: "#94a3b8" }}>
-            SBU <span className="normal-case text-gray-500 font-medium tracking-normal">(opsional — atas nama Sales External)</span>
+            SBU <span className="normal-case text-gray-500 font-medium tracking-normal">(opsional - atas nama Sales External)</span>
           </label>
           <SalesPicker
             value={form.sales_name}
             users={externalSalesUsers}
             onChange={(name, div, id) => set({ sales_name: name, sales_division: div, sales_user_id: id })}
-            placeholder="— Pilih Sales External (opsional) —"
+            placeholder="Pilih Sales External (opsional)"
             triggerClassName="rounded-xl px-4 py-3 cursor-pointer"
             triggerStyle={{ background: "rgba(255,255,255,0.90)", border: "1px solid rgba(0,0,0,0.12)" }}
           />
@@ -95,10 +95,10 @@ export function KolomPenugasanTiket({ canAssignDirect, currentUser, externalSale
           <label className="block text-[11px] font-bold mb-1.5 tracking-widest uppercase" style={{ color: "#94a3b8" }}>Tugaskan ke *</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2">👨‍💼</span>
-            <select aria-label="— Pilih penanganan —" value={form.assign_name} onChange={e => set({ assign_name: e.target.value })}
+            <select aria-label="Pilih penanganan" value={form.assign_name} onChange={e => set({ assign_name: e.target.value })}
               className="w-full rounded-xl pl-9 pr-4 py-2.5 text-sm outline-hidden transition-all text-slate-800 focus:ring-2 focus:ring-red-500/40 appearance-none cursor-pointer"
               style={{ background: "rgba(255,255,255,0.90)", border: "1px solid rgba(0,0,0,0.12)" }}>
-              <option value="">{edit ? "— Biarkan seperti sekarang —" : "— Pilih penanganan —"}</option>
+              <option value="">{edit ? "Biarkan seperti sekarang" : "Pilih penanganan"}</option>
               <option value="SELF">Saya kerjakan sendiri</option>
               <optgroup label="👷 Assign langsung ke Team PTS">
                 {teamPTSMembers.map(m => <option key={m.id} value={m.name}>{m.name}</option>)}

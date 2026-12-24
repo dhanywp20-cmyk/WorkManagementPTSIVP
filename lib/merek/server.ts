@@ -1,6 +1,7 @@
 
 import { getAdminClient } from '@/lib/supabase-admin';
 import { MEREK_BAWAAN, KUNCI_MEREK, type Merek } from '@/lib/merek/bawaan';
+import { buangTeksUsang } from '@/lib/merek/teks-usang';
 
 export interface MerekManifest {
   namaPlatform: string;
@@ -13,7 +14,7 @@ export async function bacaMerekServer(): Promise<Merek> {
     const { data } = await getAdminClient().from('app_settings').select('value').eq('key', KUNCI_MEREK).maybeSingle();
     const mentah: unknown = data?.value;
     const isi = (typeof mentah === 'string' ? JSON.parse(mentah) : mentah ?? {}) as Record<string, unknown>;
-    const terisi = Object.entries(isi).filter(([k, v]) => k in MEREK_BAWAAN && typeof v === 'string' && v.trim());
+    const terisi = Object.entries(buangTeksUsang(isi)).filter(([k, v]) => k in MEREK_BAWAAN && typeof v === 'string' && v.trim());
     return { ...MEREK_BAWAAN, ...Object.fromEntries(terisi) };
   } catch {
     return { ...MEREK_BAWAAN };

@@ -30,12 +30,12 @@ export const LOGIN_STUDIO: Record<string, string> = {
   warnaTiraiLogin: '#03201a',
   pekatTiraiLogin: '0.45',
 
-  judulBesarLogin: 'Semua pekerjaan tim,',
-  judulBesarLogin2: 'dalam satu ruang kerja.',
-  subjudulLogin: 'Request, jadwal, tiket, dan laporan tersusun dalam satu alur. Tim tahu apa yang dikerjakan, atasan melihat progresnya.',
+  judulBesarLogin: 'Manajemen Pekerjaan',
+  judulBesarLogin2: 'dan Layanan Tim',
+  subjudulLogin: 'Sistem internal untuk request, penjadwalan, penanganan ticket, dan pelaporan pekerjaan.',
   ukuranJudulLogin: '46',
-  alurLogin: 'Request\nJadwal\nPengerjaan\nLaporan',
-  labelModulLainLogin: 'Juga tersedia:',
+  alurLogin: 'Request\nPenjadwalan\nPelaksanaan\nLaporan',
+  labelModulLainLogin: 'Modul lainnya:',
 
   warnaTeksLogin: '#ffffff',
   warnaTeks2Login: '#c9e7db',
@@ -67,7 +67,7 @@ export const LOGIN_STUDIO: Record<string, string> = {
   warnaSapaanLogin: '#ffffff',
   warnaSubSapaanLogin: '#bfe5d5',
 
-  judulKartuLogin: 'Masuk ke ruang kerja',
+  judulKartuLogin: 'Login',
   subjudulKartuLogin: 'Gunakan akun yang diberikan admin.',
   tombolLogin: 'Masuk',
   judulDaftarLogin: 'Daftar akun',

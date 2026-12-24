@@ -91,7 +91,7 @@ export async function buatJadwal(db: SupabaseClient, efek: EfekSamping, p: {
       user_id: p.pelaku?.id ?? '', user_name: p.pelaku?.full_name ?? '',
       action: 'create', module: 'reminder',
       target_id: row.id, target_name: row.project_name ?? formData.project_name,
-      notes: `Dibuat langsung oleh admin — kategori ${formData.category}`,
+      notes: `Dibuat langsung oleh admin - kategori ${formData.category}`,
     }));
   }
   p.lapor?.tersimpan?.(allDates.length);
@@ -102,7 +102,7 @@ export async function buatJadwal(db: SupabaseClient, efek: EfekSamping, p: {
       latar.push(efek.wa(supUser.phone_number, [
         '🎯 *Jadwal Perlu Di-assign ke Tim*',
         '━━━━━━━━━━━━━━━━━━',
-        `Halo *${supUser.full_name}*, kamu dapat jadwal dari *${oleh}*:`,
+        `Halo *${supUser.full_name}*, Anda dapat jadwal dari *${oleh}*:`,
         `📌 *Project :* ${formData.project_name}`,
         `🏷️ *Kategori:* ${formData.category}`,
         `📍 *Lokasi  :* ${formData.address || '-'}`,
@@ -115,8 +115,8 @@ export async function buatJadwal(db: SupabaseClient, efek: EfekSamping, p: {
     if (supUser?.id) {
       latar.push(efek.inApp({
         user_id: supUser.id, type: 'reminder',
-        title: '🎯 Jadwal perlu kamu assign',
-        body: `${formData.project_name} — dari ${oleh}`,
+        title: '🎯 Jadwal perlu Anda assign',
+        body: `${formData.project_name} - dari ${oleh}`,
         action_url: '/reminder-schedule',
         ref_id: barisBaru[0]?.id,
         created_by: oleh,

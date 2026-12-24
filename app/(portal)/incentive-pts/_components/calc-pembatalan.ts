@@ -54,7 +54,7 @@ export async function hapusTahapanProyek(projectId: string): Promise<HasilPembat
   if (sudahDibayar > 0) {
     return {
       jumlah: 0, dilewati: sudahDibayar,
-      error: { message: `Proyek ini punya ${sudahDibayar} tahapan berstatus Paid — tahapannya tidak boleh dihapus.` },
+      error: { message: `Proyek ini punya ${sudahDibayar} tahapan berstatus Paid. Tahapannya tidak boleh dihapus.` },
     };
   }
   if (baris.length === 0) return { jumlah: 0, dilewati: 0, error: null };

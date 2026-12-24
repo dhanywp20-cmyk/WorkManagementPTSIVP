@@ -24,8 +24,8 @@ export function DaftarAkunEvent({
             {daftar.length} akun terdaftar lewat kode acara
           </p>
           <p className="text-xs text-slate-500 mt-0.5">
-            Ditandai <code className="font-mono text-[11px]">daftar_via_event</code> di kolomnya sendiri — bukan
-            di dalam divisi atau tim — jadi akunnya tetap terdata persis seperti akun yang dibuat admin.
+            Ditandai <code className="font-mono text-[11px]">daftar_via_event</code> di kolomnya sendiri, bukan
+            di dalam divisi atau tim, jadi akunnya tetap terdata persis seperti akun yang dibuat admin.
           </p>
         </div>
         <button type="button" onClick={() => ambil()} disabled={muat} title="Muat ulang daftar pendaftar"

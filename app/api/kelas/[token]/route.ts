@@ -137,7 +137,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ token: str
     }
 
     const peserta = await muatPeserta(db, kelas.id, req);
-    if (!peserta) return galat('Isi nama Anda dulu.', 401);
+    if (!peserta) return galat('Isi nama Anda terlebih dahulu.', 401);
 
     if (kelas.jenis === 'live') {
       if (aksi !== 'jawab') return galat('Kuis ini dipandu langsung oleh admin.', 409);

@@ -53,13 +53,13 @@ export function KolomInfoProyekBaru({ currentUser, dueDateForm, form, isInternal
           {isInternalSalesGuest && (
             <div className="md:col-span-2">
               <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">
-                SBU <span className="normal-case text-gray-500 font-medium tracking-normal">(opsional — atas nama Sales External)</span>
+                SBU <span className="normal-case text-gray-500 font-medium tracking-normal">(opsional - atas nama Sales External)</span>
               </label>
               <SalesPicker
                 value={form.sales_name}
                 users={salesGuestUsers.filter(u => !u.is_internal_sales && u.id !== currentUser.id)}
                 onChange={(name, div) => setForm(prev => ({ ...prev, sales_name: name, sales_division: div }))}
-                placeholder="— Pilih Sales External (opsional) —"
+                placeholder="Pilih Sales External (opsional)"
                 triggerClassName="border-2 border-gray-200 rounded-xl px-3 py-2.5 bg-white cursor-pointer hover:border-teal-400 transition-all"
               />
               {form.sales_name && (

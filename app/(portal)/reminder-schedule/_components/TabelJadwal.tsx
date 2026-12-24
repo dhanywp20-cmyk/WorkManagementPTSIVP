@@ -219,7 +219,7 @@ export function TabelJadwal({
                           <IkonTeks nama="🔍" />Review: {guestUsers.find(g => g.id === group[0].internal_sales_id)?.full_name ?? '—'}
                         </span>
                       : <span className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 text-[10px] font-bold text-white" style={{ background: '#2563eb' }}
-                          title={group[0].created_by ? `Diinput oleh: ${group[0].created_by}${group[0].sales_name ? ` — atas nama Sales: ${group[0].sales_name}` : ''}` : undefined}>
+                          title={group[0].created_by ? `Diinput oleh: ${group[0].created_by}${group[0].sales_name ? ` - atas nama Sales: ${group[0].sales_name}` : ''}` : undefined}>
                           <IkonTeks nama="📩" />Req. Sales
                         </span>
                   )}
@@ -288,8 +288,8 @@ export function TabelJadwal({
                       <button aria-label={`Sync ${group[0].project_name} ke Incentive PTS`}
                         onClick={() => syncKeIncentive(group[0])} disabled={syncing === group[0].id}
                         title={diluarIncentive(group[0])
-                          ? 'Sedang DI LUAR Incentive PTS — klik untuk memasukkannya kembali'
-                          : 'Sudah masuk Incentive PTS — klik untuk memastikan ulang'}
+                          ? 'Sedang DI LUAR Incentive PTS. Klik untuk memasukkannya kembali'
+                          : 'Sudah masuk Incentive PTS - klik untuk memastikan ulang'}
                         className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center transition-all disabled:opacity-50 border ${
                           diluarIncentive(group[0])
                             ? 'bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border-amber-300'

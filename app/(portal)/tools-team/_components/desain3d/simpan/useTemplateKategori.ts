@@ -132,7 +132,7 @@ export function useTemplateKategori(K: KeadaanDesain, aksi: ReturnType<typeof us
   };
 
   const jadikanDefault = (id: KategoriRuang) => {
-    if (!benda.length) { setStatusSimpan({ teks: 'Kanvas masih kosong - susun desainnya dulu sebelum dijadikan template.', nada: 'galat' }); return; }
+    if (!benda.length) { setStatusSimpan({ teks: 'Kanvas masih kosong - susun desainnya terlebih dahulu sebelum dijadikan template.', nada: 'galat' }); return; }
     setKonfirmasi({
       message: `Jadikan isi kanvas template default "${judulKategori(id)}"?`, confirmLabel: 'Jadikan default',
       description: `Semua pengguna yang memilih kategori ini akan mendapat isi kanvas Anda sekarang${daftar[id] ? ', menggantikan template Admin sebelumnya' : ''}. Template bawaan aplikasi tetap bisa dikembalikan kapan saja.`,

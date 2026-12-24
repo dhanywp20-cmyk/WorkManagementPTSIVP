@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
   if (!berkas.length && !lampiran.length) return galat('Lampirkan minimal satu berkas: wiring diagram, foto rak, atau daftar perangkat.');
   if (berkas.length > BATAS_JUMLAH) return galat(`Maksimal ${BATAS_JUMLAH} berkas sekali proses.`);
   const total = berkas.reduce((n, b) => n + b.size, 0);
-  if (total > BATAS_TOTAL) return galat('Total berkas melebihi 4 MB. Kecilkan PDF / gambar, atau kirim sebagian dulu.');
+  if (total > BATAS_TOTAL) return galat('Total berkas melebihi 4 MB. Kecilkan PDF / gambar, atau kirim sebagian terlebih dahulu.');
   for (const b of berkas) {
     if (!JENIS_BERKAS.has(b.type)) return galat(`"${b.name}" tidak didukung. Pakai PDF, PNG, JPG, atau WEBP.`);
   }

@@ -57,11 +57,11 @@ export function galatIsianJadwal(
   f: { project_name: string; assigned_to: string; due_date: string; address: string; sales_name?: string | null; category: string },
   perluPelaksana: boolean,
 ): string | null {
-  if (!f.project_name.trim()) return 'Nama project wajib diisi!';
-  if (perluPelaksana && !f.assigned_to) return 'Pilih anggota team!';
-  if (!f.due_date) return 'Tanggal wajib diisi!';
-  if (!f.address.trim()) return 'Lokasi Project wajib diisi!';
-  if (!f.sales_name?.trim()) return 'Pilih Sales wajib diisi!';
+  if (!f.project_name.trim()) return 'Nama project wajib diisi.';
+  if (perluPelaksana && !f.assigned_to) return 'Pilih anggota team.';
+  if (!f.due_date) return 'Tanggal wajib diisi.';
+  if (!f.address.trim()) return 'Lokasi Project wajib diisi.';
+  if (!f.sales_name?.trim()) return 'Pilih Sales wajib diisi.';
   return null;
 }
 
@@ -75,8 +75,8 @@ export function pesanJadwalBaru(namaPenerima: string, f: {
   project_name: string; description: string; product?: string | null; category: string; address: string;
   sales_name: string; sales_division?: string | null; pic_name?: string | null; pic_phone?: string | null; notes?: string | null;
 }, jadwalLine: string, tautan: string): string {
-  return `🗓️ *JADWAL BARU — PTS IVP*\n\n` +
-    `Halo *${namaPenerima}*, kamu mendapat jadwal baru:\n\n` +
+  return `🗓️ *JADWAL BARU - PTS IVP*\n\n` +
+    `Halo *${namaPenerima}*, Anda mendapat jadwal baru:\n\n` +
     `*Nama Project: ${f.project_name}*\n` +
     `*Deskripsi: ${f.description}*\n` +
     `📦 *Product: ${f.product}*\n` +
@@ -88,5 +88,5 @@ export function pesanJadwalBaru(namaPenerima: string, f: {
     (f.notes ? `📝 Catatan: ${f.notes}\n\n` : '') +
     `-\n` +
     `Link Dashboard: ${tautan}\n` +
-    `jangan lupa peralatan & Semangat💪🏼`;
+    `Mohon siapkan peralatan yang diperlukan.`;
 }

@@ -105,7 +105,7 @@ export function SeksiWhatsApp({ hapusRahasia, koneksi, p, pesanKanal, rahasia, s
             </div>
             <PesanKotak pesan={pesanKanal.whatsapp ?? null} />
             <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
-              Tekan <b>Simpan</b> dulu setelah berpindah penyedia — tes memakai penyedia yang tersimpan.
+              Tekan <b>Simpan</b> terlebih dahulu setelah berpindah penyedia. Tes memakai penyedia yang tersimpan.
             </p>
             {!p.aktif.whatsapp && (
               <div className="mt-2 rounded-lg px-2.5 py-2 text-[11px] font-semibold leading-relaxed"

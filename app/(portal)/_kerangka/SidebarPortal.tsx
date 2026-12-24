@@ -35,7 +35,7 @@ export function SidebarPortal({
   const gayaIni = matte ? NAMA_GAYA.matte : NAMA_GAYA.glass;
   const gayaLain = matte ? NAMA_GAYA.glass : NAMA_GAYA.matte;
   const labelGaya = `Ganti ke ${gayaLain} mode`;
-  const judulGaya = `${gayaIni} mode — klik untuk ${gayaLain}`;
+  const judulGaya = `${gayaIni} mode - klik untuk ${gayaLain}`;
   return (
         <div
       className={`
@@ -104,7 +104,7 @@ export function SidebarPortal({
                 onClick={onAdminPanel}
                 className="relative w-9 h-9 rounded-lg flex items-center justify-center transition-all"
                 style={{ color: '#94a3b8' }}
-                title={pendingUsers > 0 ? `Admin Panel — ${pendingUsers} user menunggu persetujuan` : 'Admin Panel'}
+                title={pendingUsers > 0 ? `Admin Panel - ${pendingUsers} user menunggu persetujuan` : 'Admin Panel'}
                 onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#4338ca'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(99,102,241,0.1)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = '#94a3b8'; (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; }}
               >

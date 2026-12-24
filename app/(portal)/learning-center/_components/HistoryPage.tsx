@@ -38,7 +38,7 @@ export function HistoryPage({ user }: { user: User }) {
         style={{ background: '#ffffff' }}>
         <div>
           <h1 className="text-base sm:text-xl font-bold text-slate-800 tracking-tight"><IkonTeks nama="🕐" />Riwayat Quiz</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Semua quiz yang pernah kamu ikuti</p>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Semua quiz yang pernah Anda ikuti</p>
         </div>
         <SearchInput value={search} onChange={setSearch} placeholder="Cari sesi atau materi..." />
       </div>

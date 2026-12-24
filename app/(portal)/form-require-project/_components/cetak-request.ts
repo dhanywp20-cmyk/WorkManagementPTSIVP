@@ -31,7 +31,7 @@ export async function cetakRequest(asli: ProjectRequest, ccLabel: string, desain
 
   const printContent = `<!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
-<title>Request Design Project — ${selectedRequest.project_name}</title>
+<title>Request Design Project - ${selectedRequest.project_name}</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #fff; font-size: 13px; }
@@ -70,7 +70,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #
 <!-- HEADER -->
 <div class="header">
   <div class="header-left">
-    <h1>🏗️ Request Design Project — IVP</h1>
+    <h1>🏗️ Request Design Project - IVP</h1>
     <p>Request ID: ${selectedRequest.id?.substring(0,8).toUpperCase()}</p>
     <div class="status-pill">Status: ${statusLabel}</div>
   </div>
@@ -144,14 +144,14 @@ body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #
     <div>
       ${(selectedRequest.kebutuhan||[]).includes('Signage') ? infoBox('Jumlah Input', selectedRequest.jumlah_input || '—') : ''}
       ${infoBox('Source', [...(selectedRequest.source||[]), selectedRequest.source_other].filter(Boolean).join(', ') || '—')}
-      ${infoBox('Wallplate Input', selectedRequest.wallplate_input === 'Yes' ? `Ya — ${selectedRequest.wallplate_jumlah} unit` : 'Tidak')}
-      ${infoBox('Tabletop Input', selectedRequest.tabletop_input === 'Yes' ? `Ya — ${selectedRequest.tabletop_jumlah} unit` : 'Tidak')}
+      ${infoBox('Wallplate Input', selectedRequest.wallplate_input === 'Yes' ? `Ya - ${selectedRequest.wallplate_jumlah} unit` : 'Tidak')}
+      ${infoBox('Tabletop Input', selectedRequest.tabletop_input === 'Yes' ? `Ya - ${selectedRequest.tabletop_jumlah} unit` : 'Tidak')}
     </div>
     <div>
       ${(selectedRequest.kebutuhan||[]).includes('Signage') ? infoBox('Jumlah Output', selectedRequest.jumlah_output || '—') : ''}
-      ${infoBox('Camera Conference', selectedRequest.camera_conference === 'Yes' ? `Ya — ${selectedRequest.camera_jumlah} unit, ${selectedRequest.camera_tracking?.join(', ')||''}` : 'Tidak')}
-      ${infoBox('Audio System', selectedRequest.audio_system === 'Yes' ? `Ya — ${selectedRequest.audio_mixer}, ${selectedRequest.audio_detail?.join(', ')||''}` : 'Tidak')}
-      ${infoBox('Wireless Presentation', selectedRequest.wireless_presentation === 'Yes' ? `Ya — ${selectedRequest.wireless_mode?.join(', ')}, Dongle: ${selectedRequest.wireless_dongle}` : 'Tidak')}
+      ${infoBox('Camera Conference', selectedRequest.camera_conference === 'Yes' ? `Ya - ${selectedRequest.camera_jumlah} unit, ${selectedRequest.camera_tracking?.join(', ')||''}` : 'Tidak')}
+      ${infoBox('Audio System', selectedRequest.audio_system === 'Yes' ? `Ya - ${selectedRequest.audio_mixer}, ${selectedRequest.audio_detail?.join(', ')||''}` : 'Tidak')}
+      ${infoBox('Wireless Presentation', selectedRequest.wireless_presentation === 'Yes' ? `Ya - ${selectedRequest.wireless_mode?.join(', ')}, Dongle: ${selectedRequest.wireless_dongle}` : 'Tidak')}
     </div>
   </div>
 </div>
@@ -161,7 +161,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #
   <div class="section-title green">📐 Controller & Ruangan</div>
   <div class="grid2">
     <div>
-      ${infoBox('Controller / Automation', selectedRequest.controller_automation === 'Yes' ? `Ya — ${selectedRequest.controller_type?.join(', ')||''}` : 'Tidak')}
+      ${infoBox('Controller / Automation', selectedRequest.controller_automation === 'Yes' ? `Ya - ${selectedRequest.controller_type?.join(', ')||''}` : 'Tidak')}
       ${infoBox('Ukuran Ruangan (P×L×T)', selectedRequest.ukuran_ruangan || '—')}
     </div>
     <div>
@@ -177,7 +177,7 @@ ${htmlSeksiDesain3D(desain3d, i => (i === 0 ? selectedRequest.room_name : select
 
 <!-- FOOTER -->
 <div class="footer">
-  <div>🏗️ IndoVisual Professional Tools — Request Design Project</div>
+  <div>🏗️ IndoVisual Professional Tools - Request Design Project</div>
   <div>Dicetak: ${printDate} | Status: ${selectedRequest.status.replace('_',' ').toUpperCase()}</div>
 </div>
 

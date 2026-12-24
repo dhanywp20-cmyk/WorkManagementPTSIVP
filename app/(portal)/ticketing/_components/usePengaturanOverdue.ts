@@ -24,7 +24,7 @@ export function usePengaturanOverdue(k: PengaturanOverdueKonteks) {
 
   const saveOverdueSetting = async () => {
     if (!overdueTargetTicket) return;
-    if (!overdueForm.due_hours || parseInt(overdueForm.due_hours) < 1) { notify("error", "Isi jumlah jam overdue (minimal 1 jam)!"); return; }
+    if (!overdueForm.due_hours || parseInt(overdueForm.due_hours) < 1) { notify("error", "Isi jumlah jam overdue (minimal 1 jam)."); return; }
     try {
       const existing = getOverdueSetting(overdueTargetTicket.id);
       const payload: any = { ticket_id: overdueTargetTicket.id, set_by: currentUser?.username || "", due_date: null, due_hours: parseInt(overdueForm.due_hours) };

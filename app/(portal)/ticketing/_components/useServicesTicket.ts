@@ -39,7 +39,7 @@ export function useServicesTicket(k: ServicesTicketKonteks) {
         const { error: svcErr } = await supabaseServices.from("tickets").update({ services_status: "Pending", status: "Pending" }).eq("id", ticket.id);
         if (svcErr) throw svcErr;
       } catch (e) {
-        notify("error", `Status di basis data Services gagal diperbarui (${pesanGalat(e) ?? "penyebab tidak diketahui"}). Kedua sisi bisa berbeda — periksa ticket ini.`);
+        notify("error", `Status di basis data Services gagal diperbarui (${pesanGalat(e) ?? "penyebab tidak diketahui"}). Kedua sisi bisa berbeda. Periksa ticket ini.`);
       }
       await supabaseServices.from("activity_logs").insert([{
         ticket_id: ticket.id,
@@ -71,7 +71,7 @@ export function useServicesTicket(k: ServicesTicketKonteks) {
           void createNotification({
             user_id: u.id, type: 'ticket',
             title: '🤝 Ticket diterima Team Services',
-            body: `${ticket.project_name} — ${ticket.issue_case}`,
+            body: `${ticket.project_name} - ${ticket.issue_case}`,
             action_url: '/ticketing', ref_id: ticket.id,
             created_by: currentUser?.full_name ?? '',
           });
@@ -79,7 +79,7 @@ export function useServicesTicket(k: ServicesTicketKonteks) {
       } catch {  }
 
       await fetchData();
-      setLoadingMessage("✅ Ticket diterima oleh Team Services!");
+      setLoadingMessage("✅ Ticket diterima oleh Team Services.");
       setTimeout(() => { setShowLoadingPopup(false); setUploading(false); setShowServicesApprovalModal(false); setServicesApprovalTicket(null); }, 1500);
     } catch (err) { setShowLoadingPopup(false); setUploading(false); notify("error", "Error: " + pesanGalat(err)); }
   };
@@ -148,7 +148,7 @@ export function useServicesTicket(k: ServicesTicketKonteks) {
               `⚠️ *Issue   :* ${ticket.issue_case}`,
               `↩️ *Oleh    :* ${currentUser?.full_name || 'Team Services'}`,
               '━━━━━━━━━━━━━━━━━━',
-              'Team Services tidak dapat menanganinya — penanganan kembali ke PTS.',
+              'Team Services tidak dapat menanganinya. Penanganan kembali ke PTS.',
               `🔗 ${appLink()}`,
             ].join('\n');
             for (const u of penerima.values()) {
@@ -156,7 +156,7 @@ export function useServicesTicket(k: ServicesTicketKonteks) {
               void createNotification({
                 user_id: u.id, type: 'ticket',
                 title: '↩️ Ticket dikembalikan ke PTS',
-                body: `${ticket.project_name} — ${ticket.issue_case}`,
+                body: `${ticket.project_name} - ${ticket.issue_case}`,
                 action_url: '/ticketing', ref_id: ticket.id,
                 created_by: currentUser?.full_name ?? '',
               });

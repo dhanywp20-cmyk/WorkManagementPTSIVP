@@ -14,7 +14,7 @@ export function TabelDivisiLC({
   return (
     <>{divisionStats.length > 0 && (
       <section>
-        <h3 className="text-[11px] font-bold uppercase tracking-widest mb-1 inline-flex items-center bg-white/90 text-slate-700 px-3 py-1.5 rounded-full shadow-xs backdrop-blur-xs"><IkonTeks nama="🏢" />Top Performers — Sales Division</h3>
+        <h3 className="text-[11px] font-bold uppercase tracking-widest mb-1 inline-flex items-center bg-white/90 text-slate-700 px-3 py-1.5 rounded-full shadow-xs backdrop-blur-xs"><IkonTeks nama="🏢" />Top Performers - Sales Division</h3>
         <p className="text-xs text-slate-500 mb-4 ml-1">Ranking performa per divisi penjualan, diurutkan berdasarkan rata-rata nilai</p>
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden overflow-x-auto">
           <table className="w-full text-sm table-zebra">

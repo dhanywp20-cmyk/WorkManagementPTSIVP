@@ -69,7 +69,7 @@ export function usePesanLampiran(k: PesanLampiranKonteks) {
     const { data: urlData } = supabase.storage.from('project-files').getPublicUrl(filePath);
     await supabase.from('project_attachments').insert([{ request_id: selectedRequest.id, message_id: null, file_name: taggedName, file_url: urlData.publicUrl, file_type: toUpload.type, file_size: toUpload.size, uploaded_by: currentUser.full_name, attachment_category: 'general' }]);
     setUploadingFile(false);
-    notify('success', `File "${file.name}" berhasil diupload!`);
+    notify('success', `File "${file.name}" berhasil diupload.`);
     fetchAttachments(selectedRequest.id);
     const roomLabelChat = detailRoomIdx > 0 ? (selectedRequest.rooms?.[detailRoomIdx - 1]?.room_name?.trim() || `Ruangan ${detailRoomIdx + 1}`) : null;
     await supabase.from('project_messages').insert([{ request_id: selectedRequest.id, sender_id: currentUser.id, sender_name: currentUser.full_name, sender_role: currentUser.role ?? '', message: `${roomLabelChat ? `[${roomLabelChat}] ` : ''}📎 Melampirkan file: ${file.name}` }]);
@@ -93,7 +93,7 @@ export function usePesanLampiran(k: PesanLampiranKonteks) {
     const { data: urlData } = supabase.storage.from('project-files').getPublicUrl(filePath);
     await supabase.from('project_attachments').insert([{ request_id: selectedRequest.id, message_id: null, file_name: taggedName, file_url: urlData.publicUrl, file_type: toUpload.type, file_size: toUpload.size, uploaded_by: currentUser.full_name, attachment_category: category, revision_version: revisionNum }]);
     setUploadingCategory(null);
-    notify('success', `${label} Rev-${revisionNum} berhasil diupload!`);
+    notify('success', `${label} Rev-${revisionNum} berhasil diupload.`);
     fetchAttachments(selectedRequest.id);
     const roomLabelChat = detailRoomIdx > 0 ? (selectedRequest.rooms?.[detailRoomIdx - 1]?.room_name?.trim() || `Ruangan ${detailRoomIdx + 1}`) : null;
     await supabase.from('project_messages').insert([{

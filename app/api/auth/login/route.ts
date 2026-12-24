@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     const user = await muatUserMasuk(supabase, { username });
     if (!user) {
       await catatPercobaan(supabase, username, ip, false);
-      return NextResponse.json({ error: 'Username atau password salah!' }, { status: 401 });
+      return NextResponse.json({ error: 'Username atau password salah.' }, { status: 401 });
     }
 
     const { data: cred } = await supabase
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
 
     if (!valid) {
       await catatPercobaan(supabase, username, ip, false);
-      return NextResponse.json({ error: 'Username atau password salah!' }, { status: 401 });
+      return NextResponse.json({ error: 'Username atau password salah.' }, { status: 401 });
     }
 
     if (akunTertunda(user)) {

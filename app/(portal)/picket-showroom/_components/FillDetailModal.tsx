@@ -125,7 +125,7 @@ export function FillDetailModal({row,onClose,onSaved,currentUser}:{row:PiketRow;
       const{error:upErr}=await supabase.from('piket_schedules').update(updatePayload).eq('id',row.id);
       if(upErr) console.warn('Gagal update piket_schedules:',upErr.message);
 
-      notify('success','Data tersimpan!');
+      notify('success','Data tersimpan.');
       setTimeout(()=>{onSaved();onClose();},700);
     }catch(e:any){notify('error','Gagal: '+e.message);}
     setSaving(false);
@@ -138,7 +138,7 @@ export function FillDetailModal({row,onClose,onSaved,currentUser}:{row:PiketRow;
         <div className="px-6 py-5 bg-white border-b border-slate-100 text-slate-800 rounded-t-2xl shrink-0 relative">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">Hari Piket</p>
-            <h2 className="text-lg font-bold text-slate-800"><IkonTeks nama="✍" />Detail Piket — {row.day_of_week}</h2>
+            <h2 className="text-lg font-bold text-slate-800"><IkonTeks nama="✍" />Detail Piket - {row.day_of_week}</h2>
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1.5 mb-0.5">Tanggal · PIC</p>
             <p className="text-slate-600 text-xs">{new Date(row.day_date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})} · {[row.pic_ivp_name,row.pic_ump_name,row.pic_mvi_name].filter(Boolean).join(' / ')||'Belum ada PIC'}</p>
           </div>
@@ -201,7 +201,7 @@ export function FillDetailModal({row,onClose,onSaved,currentUser}:{row:PiketRow;
                   )}
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold mb-1.5 tracking-widest uppercase text-slate-500"><IkonTeks nama="⚡" />Produk Lain (di luar list) — beban daya</label>
+                  <label className="block text-[11px] font-bold mb-1.5 tracking-widest uppercase text-slate-500"><IkonTeks nama="⚡" />Produk Lain (di luar list) - beban daya</label>
                   {entry.produk_lain.length===0&&(
                     <p className="text-[11px] text-slate-500 mb-2">Tambah bila ada unit temporer di luar list. Beban dayanya dicatat (Watt); jam hidupnya mengikuti jam mulai/selesai kegiatan ini.</p>
                   )}
@@ -243,9 +243,9 @@ export function FillDetailModal({row,onClose,onSaved,currentUser}:{row:PiketRow;
                       </div>
                       <div>
                         <label className="block text-[11px] font-bold mb-1.5 tracking-widest uppercase text-slate-500"><IkonTeks nama="🏷" />Division</label>
-                        <select aria-label="— Pilih Division —" value={entry.sales_division} onChange={e=>upd(idx,{sales_division:e.target.value})}
+                        <select aria-label="Pilih Division" value={entry.sales_division} onChange={e=>upd(idx,{sales_division:e.target.value})}
                           className="w-full rounded-xl px-3 py-2.5 text-sm outline-hidden bg-white" style={{border:'1px solid rgba(0,0,0,0.12)'}}>
-                          <option value="">— Pilih Division —</option>
+                          <option value="">Pilih Division</option>
                           {daftarDivisi.map(d=><option key={d} value={d}>{d}</option>)}
                         </select>
                       </div>
@@ -282,9 +282,9 @@ export function FillDetailModal({row,onClose,onSaved,currentUser}:{row:PiketRow;
                       <div>
                         <label className="block text-[11px] font-bold mb-1.5 tracking-widest uppercase text-slate-500"><IkonTeks nama="👥" />Team yang RnD</label>
                         <div className="flex items-center gap-2">
-                          <select aria-label="— Pilih Team —" value={entry.team_rnd} onChange={e=>upd(idx,{team_rnd:e.target.value})}
+                          <select aria-label="Pilih Team" value={entry.team_rnd} onChange={e=>upd(idx,{team_rnd:e.target.value})}
                             className="flex-1 rounded-xl px-3 py-2.5 text-sm outline-hidden bg-white" style={{border:'1px solid rgba(0,0,0,0.12)'}}>
-                            <option value="">— Pilih Team —</option>
+                            <option value="">Pilih Team</option>
                             {kelompokPTSList.map(k=>{
                               const anggota=ptUsers.filter(u=>u.team_type===k.nama);
                               if(anggota.length===0) return null;

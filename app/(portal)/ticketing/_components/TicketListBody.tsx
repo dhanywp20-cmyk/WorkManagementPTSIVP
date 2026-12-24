@@ -183,7 +183,7 @@ export function TicketListBody() {
                   </td>
                   <td className="px-3 py-3 align-middle">
                     <div className="flex items-start gap-1">
-                      {isActiveOverdue && <span className="mt-0.5 shrink-0" title="Overdue!"><Ico name="alert" className="w-3.5 h-3.5 text-red-500" /></span>}
+                      {isActiveOverdue && <span className="mt-0.5 shrink-0" title="Overdue."><Ico name="alert" className="w-3.5 h-3.5 text-red-500" /></span>}
                       <div className="font-bold text-gray-800 text-sm wrap-break-word leading-tight">{ticket.project_name}</div>
                     </div>
                     {ticket.address && (

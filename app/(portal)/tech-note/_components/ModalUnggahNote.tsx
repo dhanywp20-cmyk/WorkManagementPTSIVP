@@ -50,9 +50,9 @@ export function ModalUnggahNote({ canManage, closeUploadModal, editingNote, fold
               onChange={e=>setUploadForm(p=>({...p,product:e.target.value}))} placeholder="cth: Newline NT-86" />
           </Field>
           <Field label="Folder *">
-            <select aria-label="— Pilih Folder —" className={inputCls} value={uploadForm.folder_id}
+            <select aria-label="Pilih Folder" className={inputCls} value={uploadForm.folder_id}
               onChange={e=>setUploadForm(p=>({...p,folder_id:e.target.value}))}>
-              <option value="">— Pilih Folder —</option>
+              <option value="">Pilih Folder</option>
               {folders.map(f=><option key={f.id} value={f.id}>{f.icon} {f.name}</option>)}
             </select>
           </Field>
@@ -67,7 +67,7 @@ export function ModalUnggahNote({ canManage, closeUploadModal, editingNote, fold
             <p className="text-[11.5px] text-slate-500 mt-1">
               {linkBerubah
                 ? 'Link baru akan menggantikan link lama.'
-                : 'Upload file revisi ke OneDrive lalu tempel link barunya di sini. Kalau file lama ditimpa di link yang sama, link ini boleh dibiarkan.'}
+                : 'Upload file revisi ke OneDrive lalu tempel link barunya di sini. Bila file lama ditimpa di link yang sama, link ini boleh dibiarkan.'}
             </p>
           )}
         </Field>

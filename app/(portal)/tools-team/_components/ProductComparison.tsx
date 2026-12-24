@@ -155,7 +155,7 @@ export function ProductComparison() {
                 {mode.jenis !== 'baru' && <button type="button" onClick={() => { setKartu(null); keTab(mode.jenis === 'lihat' ? mode.asal : 'pengajuan'); setMode({ jenis: 'baru' }); }} className={`${tombol} text-slate-600 hover:bg-slate-100`}>Kembali</button>}
                 <div className="ml-auto flex flex-wrap items-center gap-2">
                   {mode.jenis === 'baru' && p.peran?.langsung && (
-                    <TombolUnduh disabled={cek > 0 || (!!kerja && kerja !== 'unduh')} sibuk={kerja === 'unduh'} judul={cek > 0 ? 'Putuskan dulu semua nilai bertanda cek' : undefined}
+                    <TombolUnduh disabled={cek > 0 || (!!kerja && kerja !== 'unduh')} sibuk={kerja === 'unduh'} judul={cek > 0 ? 'Putuskan terlebih dahulu semua nilai bertanda cek' : undefined}
                       pilih={f => void jalankan('unduh', () => unduhBanding(kartu, f))} />
                   )}
                   {mode.jenis === 'baru' && p.peran && !p.peran.langsung && (

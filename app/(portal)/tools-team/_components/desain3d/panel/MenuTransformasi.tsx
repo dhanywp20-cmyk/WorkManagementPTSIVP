@@ -54,7 +54,7 @@ export function MenuTransformasi({ a }: { a: AlatDesain }) {
     const kedua = pilihLain.length ? benda.find(b => b.id === pilihLain[0]) : null;
     const pusat: [number, number] = lingkar.pusat === 'kedua' && kedua ? [kedua.x, kedua.z] : [k.x0 + k.p / 2, k.l / 2];
     const salinan = larikMelingkar(terpilih, pusat, Number(lingkar.jumlah) || 2, Number(lingkar.busur.replace(',', '.')) || 360, lingkar.hadap);
-    if (!salinan.length) { setPesan('Benda tepat di titik pusat - geser dulu agar ada jari-jari lingkaran.'); return; }
+    if (!salinan.length) { setPesan('Benda tepat di titik pusat - geser terlebih dahulu agar ada jari-jari lingkaran.'); return; }
     salinan.forEach(c => salinGambarIds(terpilih.id, c.id));
     setBenda(bs => [...bs, ...salinan]);
     setPilihan(terpilih.id, salinan.map(b => b.id));

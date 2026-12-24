@@ -39,7 +39,7 @@ export function PerancangPanel({ hw, contoh, onTutup, onPakai, onHapus }: {
     else if (v.startsWith('r:')) { const p = PANEL_CONTROLLER.find(x => x.model === v.slice(2)); if (p) a.ganti(dariPanelResmi(p)); }
     else { const p = contoh[Number(v.slice(2))]?.panel; if (p) a.ganti(p); }
   };
-  const keterangan = tanpaLan ? 'Belum ada colokan LAN LED. Tambahkan dulu supaya port yang terpakai bisa diberi warna.'
+  const keterangan = tanpaLan ? 'Belum ada colokan LAN LED. Tambahkan terlebih dahulu supaya port yang terpakai bisa diberi warna.'
     : a.lan !== hw.port ? `Ada ${a.lan} port LAN LED. Kolom Port LAN ikut berubah dari ${hw.port} menjadi ${a.lan}.` : `${a.lan} port LAN LED, sama dengan kolom Port LAN.`;
   return (
     <>

@@ -28,7 +28,7 @@ export function MenuEkspor({ a }: { a: AlatDesain }) {
       sumber: `BOM Desain 3D${namaDesain ? ` · ${namaDesain}` : ''}`,
       barang: bomSekarang().filter(b => b.jumlah > 0).map(b => ({ nama: b.item, spek: b.ukuran, qty: b.jumlah, satuan: b.satuan, kategori: b.kategori, ket: b.catatan })),
     });
-    if (!n) setPesan('BOM masih kosong - tambahkan perangkat ke ruang dulu.');
+    if (!n) setPesan('BOM masih kosong - tambahkan perangkat ke ruang terlebih dahulu.');
   };
   const kelompok: { judul: string; ket?: string; item: Item[] }[] = [
     { judul: 'Gambar PNG', ket: 'Isi foto (label, ukuran, sinar) ikut pilihan di "Cetak lembar A4…". Resolusi 2× layar.', item: [

@@ -74,13 +74,13 @@ export function SchemeTab({ olehNama, notify }: {
       <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
         <h2 className="font-bold text-gray-800 text-base"><IkonTeks nama="🧮" />Skema Pembagian Insentif</h2>
         <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-          Seluruh angka pembagian diambil dari halaman ini — bukan dari kode. Mengubah porsi,
+          Seluruh angka pembagian diambil dari halaman ini, bukan dari kode. Mengubah porsi,
           menambah peran baru, atau menghidupkan kembali porsi PTS Daerah cukup dilakukan
           di sini; perhitungan berikutnya langsung mengikuti.
         </p>
         <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-3 leading-relaxed">
           Perubahan berlaku untuk perhitungan <strong>selanjutnya</strong>. Tranche yang sudah
-          diproses tidak dihitung ulang — angkanya sudah menjadi catatan pembayaran.
+          diproses tidak dihitung ulang. Angkanya sudah menjadi catatan pembayaran.
         </p>
       </div>
 
@@ -118,7 +118,7 @@ export function SchemeTab({ olehNama, notify }: {
               <p className="text-[11px] text-amber-800 leading-relaxed">
                 <strong>Perhatian.</strong> Menghapus sebuah kategori membuat proyek berkategori itu
                 hilang dari daftar Incentive. Tahapan &amp; pembagian yang sudah terlanjur dibuat
-                <strong> tidak</strong> ikut terhapus — datanya tetap ada, hanya tidak lagi tampil di daftar.
+                <strong> tidak</strong> ikut terhapus. Datanya tetap ada, hanya tidak lagi tampil di daftar.
                 Kembalikan kategorinya untuk memunculkannya lagi.
               </p>
             </div>
@@ -193,7 +193,7 @@ export function SchemeTab({ olehNama, notify }: {
           <div className="sm:col-span-3 rounded-lg bg-sky-50 border border-sky-200 px-3 py-2">
             <p className="text-[11px] text-sky-800 leading-relaxed">
               <strong>Support dinilai per tahun pencairan.</strong> Yang menangani ticket
-              Troubleshooting pada tahun berjalan ikut dibagi pada pencairan tahun itu — tahun
+              Troubleshooting pada tahun berjalan ikut dibagi pada pencairan tahun itu. Tahun
               berikutnya dinilai ulang, dan yang menangani boleh orang yang sama atau berbeda.
               Bila suatu tahun tidak ada Troubleshooting sama sekali, porsi Support tahun itu
               memakai angka <strong>tanpa support</strong> di atas. Rentang tiap tahun mengikuti
@@ -213,7 +213,7 @@ export function SchemeTab({ olehNama, notify }: {
         ket="Dihitung dengan mesin yang sama seperti proses pencairan sesungguhnya.">
       <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
         <div className="px-4 sm:px-5 py-3 border-b border-gray-100">
-          <h3 className="font-bold text-gray-800 text-sm">Pratinjau — pool {rp(CONTOH)}</h3>
+          <h3 className="font-bold text-gray-800 text-sm">Pratinjau - pool {rp(CONTOH)}</h3>
           <p className="text-[11px] text-gray-500">Dihitung dengan mesin yang sama seperti proses pencairan sesungguhnya.</p>
         </div>
         <div className="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -276,12 +276,12 @@ export function SchemeTab({ olehNama, notify }: {
       </Seksi>
 
       <Seksi no="6" judul="Riwayat Skema" warna="#64748b"
-        ket="Tiap penyimpanan membuat versi baru — versi lama tidak ditimpa.">
+        ket="Tiap penyimpanan membuat versi baru. Versi lama tidak ditimpa.">
       <div className="rounded-xl border border-gray-200 bg-white overflow-hidden h-full flex flex-col">
         <div className="px-4 sm:px-5 py-3 border-b border-gray-100">
           <h3 className="font-bold text-gray-800 text-sm"><IkonTeks nama="🕘" />Riwayat Skema</h3>
           <p className="text-[11px] text-gray-500 leading-relaxed">
-            Tiap penyimpanan membuat versi baru — versi lama tidak ditimpa. Proyek yang tahapannya
+            Tiap penyimpanan membuat versi baru. Versi lama tidak ditimpa. Proyek yang tahapannya
             sudah dibuat tetap dibayar memakai skema yang berlaku saat itu, jadi mengubah porsi di
             sini tidak pernah mengubah proyek yang sedang berjalan.
           </p>
@@ -314,7 +314,7 @@ export function SchemeTab({ olehNama, notify }: {
       {masalah.length > 0 && (
         <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4">
           <p className="text-xs font-bold text-rose-700 mb-1.5">
-            <IkonTeks nama="⚠" />Skema belum seimbang — belum bisa disimpan:
+            <IkonTeks nama="⚠" />Skema belum seimbang - belum bisa disimpan:
           </p>
           <ul className="text-xs text-rose-600 space-y-0.5 list-disc pl-4">
             {masalah.map((m, i) => <li key={i}>{m.pesan}</li>)}

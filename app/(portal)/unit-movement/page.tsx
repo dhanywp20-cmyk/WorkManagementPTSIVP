@@ -52,10 +52,10 @@ function UnitMovementPageInner() {
       {viewLog&&<ViewModal log={viewLog} onClose={()=>setViewLog(null)}/>}
       {editLog!==undefined&&<AddEditModal log={editLog} currentUser={currentUser!} teamMembers={teamMembers}
         onClose={()=>setEditLog(undefined)}
-        onSave={()=>{setEditLog(undefined);fetchLogs();notify('success',editLog?'Log diperbarui!':'Log ditambahkan!');}}/>}
+        onSave={()=>{setEditLog(undefined);fetchLogs();notify('success',editLog?'Log diperbarui.':'Log ditambahkan.');}}/>}
       {kembaliLog&&<AddEditModal kembaliDari={kembaliLog} currentUser={currentUser!} teamMembers={teamMembers}
         onClose={()=>setKembaliLog(null)}
-        onSave={()=>{setKembaliLog(null);fetchLogs();notify('success','Barang dicatat kembali & pinjaman ditutup!');}}/>}
+        onSave={()=>{setKembaliLog(null);fetchLogs();notify('success','Barang dicatat kembali & pinjaman ditutup.');}}/>}
       {deleteConfirm&&(
       <ModalPortal>
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-1100 flex items-center justify-center p-4" style={{background:'rgba(0,0,0,0.6)',backdropFilter:'blur(6px)'}}>
@@ -74,7 +74,7 @@ function UnitMovementPageInner() {
 
       <Toast notif={notif} />
 
-      <PageHeader icon="🚚" title="Unit Movement Log" subtitle="PTS IVP — Equipment Tracking">
+      <PageHeader icon="🚚" title="Unit Movement Log" subtitle="PTS IVP - Equipment Tracking">
         {canAddLog&&(
           <button onClick={()=>setEditLog(null)}
             className="tombol-utama flex items-center gap-2 px-4 py-2 rounded-kontrol text-sm font-bold transition-all hover:opacity-90">
@@ -99,7 +99,7 @@ function UnitMovementPageInner() {
             <div className="flex items-center gap-3 px-5 py-3" style={{background:'rgba(239,68,68,0.07)',borderBottom:'1px solid rgba(239,68,68,0.15)'}}>
               <span className="text-base select-none animate-pulse"><Ikon nama="⚠" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
               <span className="font-bold text-sm text-red-700 flex-1">
-                Open Loan — {openLoans.length} barang belum dikembalikan (lewat tanggal)
+                Open Loan - {openLoans.length} barang belum dikembalikan (lewat tanggal)
               </span>
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">{openLoans.length}</span>
             </div>

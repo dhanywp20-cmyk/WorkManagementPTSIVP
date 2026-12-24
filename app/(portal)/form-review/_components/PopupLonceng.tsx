@@ -15,7 +15,7 @@ export function PopupLonceng({ isTeam, myActivePendingReviews, setDetailReview, 
   if (!showBellPopup) return null;
   return (
     <DaftarReviewTertunda reviews={myActivePendingReviews} isTeam={isTeam}
-      judul={isTeam ? 'Review Belum Diisi Guest' : 'Review Aktif Kamu'}
+      judul={isTeam ? 'Review Belum Diisi Guest' : 'Review Aktif Anda'}
       keterangan={`${myActivePendingReviews.length} belum diisi`}
       kosong={isTeam ? 'Semua Guest sudah mengisi review' : 'Semua review sudah diisi'}
       onBuka={r => { setDetailReview(r); setShowBellPopup(false); }} onTutup={() => setShowBellPopup(false)} />

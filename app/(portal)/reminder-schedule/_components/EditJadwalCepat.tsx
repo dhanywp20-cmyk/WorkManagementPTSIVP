@@ -114,7 +114,7 @@ export function EditJadwalCepat({
               style={{ borderColor: 'rgba(16,185,129,0.5)' }}>
               <span className="text-2xl"><Ikon nama="📷" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
               <span className="text-xs font-bold text-emerald-700">Klik untuk upload foto</span>
-              <span className="text-[11px] text-gray-500">JPG, PNG, WEBP — maks. 10MB</span>
+              <span className="text-[11px] text-gray-500">JPG, PNG, WEBP. Maks. 10MB</span>
             </button>
           )}
         </div>

@@ -97,7 +97,7 @@ export function ScheduleModal({weekStart,users,currentUser,onClose,onSaved}:{wee
           if(error){notify('error',`Gagal ${day} ${wk}: ${error.message}`);setSaving(false);return;}
         }
       }
-      notify('success','Jadwal 2 minggu tersimpan!');
+      notify('success','Jadwal 2 minggu tersimpan.');
       setTimeout(()=>{onSaved();onClose();},800);
     }catch(e:any){notify('error','Gagal: '+e.message);}
     setSaving(false);
@@ -112,7 +112,7 @@ export function ScheduleModal({weekStart,users,currentUser,onClose,onSaved}:{wee
         <div className="px-6 py-5 rounded-t-2xl bg-white border-b border-slate-100">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-800"><IkonTeks nama="📋" />Atur Jadwal Piket — 2 Minggu</h2>
+              <h2 className="text-lg font-bold text-slate-800"><IkonTeks nama="📋" />Atur Jadwal Piket - 2 Minggu</h2>
               <p className="text-slate-500 text-xs mt-0.5">{fmtWk(weekStart)} &amp; {fmtWk(week2Start)}</p>
             </div>
             <button aria-label="Tutup" onClick={onClose} className="w-8 h-8 rounded-kecil flex items-center justify-center text-slate-500 hover:text-rose-600 bg-black/5 font-bold shrink-0">
@@ -152,9 +152,9 @@ export function ScheduleModal({weekStart,users,currentUser,onClose,onSaved}:{wee
                           {isToday(date)&&<span className="absolute -top-2 left-2 text-[10px] font-bold px-1 py-0.5 rounded-sm text-white z-10" style={{background:dc.accent}}>TODAY</span>}
                           <div className="flex items-center gap-1.5 p-1.5 rounded-xl border" style={{borderColor:`${dc.accent}25`,background:'white'}}>
                             {tc&&<div className="w-1.5 h-1.5 rounded-full shrink-0" style={{background:tc.dot}}/>}
-                            <select aria-label="— Belum —" value={assign[wk]?.[day]||''} onChange={e=>setAssign(p=>({...p,[wk]:{...p[wk],[day]:e.target.value}}))}
+                            <select aria-label="Belum" value={assign[wk]?.[day]||''} onChange={e=>setAssign(p=>({...p,[wk]:{...p[wk],[day]:e.target.value}}))}
                               className="flex-1 text-[11px] outline-hidden bg-transparent min-w-0 py-1">
-                              <option value="">— Belum —</option>
+                              <option value="">Belum</option>
                               {kelompokPTSList.map(k=>{
                                 const anggota=users.filter(u=>u.team_type===k.nama);
                                 if(anggota.length===0) return null;

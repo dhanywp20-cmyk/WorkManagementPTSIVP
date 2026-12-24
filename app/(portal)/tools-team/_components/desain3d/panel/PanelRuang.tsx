@@ -221,7 +221,7 @@ export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tam
               Benda yang menempel dinding tetap menempel, perangkat plafon tetap di plafon, susunan meja-kursi tetap di tengah ruang - walau ukuran ruang berbeda.
             </p>
             <label className="mt-2 flex items-center gap-2 text-[12.5px] text-slate-700">
-              <input type="checkbox" className="w-4 h-4" checked={gantiIsi} onChange={e => setGantiIsi(e.target.checked)} /> Kosongkan ruang tujuan dulu
+              <input type="checkbox" className="w-4 h-4" checked={gantiIsi} onChange={e => setGantiIsi(e.target.checked)} /> Kosongkan ruang tujuan terlebih dahulu
             </label>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {kotakRuang.flatMap((_, i) => kotakRuang.map((__, t) => [i, t] as const)).filter(([i, t]) => i !== t && (kotakRuang.length <= 2 || Math.abs(i - t) === 1)).map(([i, t]) => (
