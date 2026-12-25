@@ -48,6 +48,8 @@
   },
   "overrides": {
     "uuid": "^11.1.0",
-    "postcss": "$postcss"
+    "postcss": "$postcss",
+    "image-size": "~2.0.4",
+    "unzipper": "^0.12.5"
   }
 }
