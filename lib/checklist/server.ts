@@ -1,3 +1,4 @@
+import { semuaBaris } from '@/lib/umum/semua-baris';
 import type { NextRequest } from 'next/server';
 import { aktivitasProyek, type ItemSelesai } from '@/lib/checklist/ringkasan';
 import { NextResponse } from 'next/server';
@@ -80,18 +81,6 @@ export async function cariChecklistShare(token: string): Promise<{ db: Db; id: s
 const KOLOM_PROYEK = 'id,nama,client,deskripsi,sales_name,sales_division,status,start_date,target_date,origin,share_aktif,share_token,share_latar,dibuat_oleh_nama,created_at,updated_at';
 const KOLOM_DAFTAR = 'id,proyek_id,judul,keterangan,sumber,share_aktif,share_token,start_date,target_date,urutan,origin,dibuat_oleh_nama,created_at,updated_at';
 export const KOLOM_ITEM = 'id,daftar_id,bagian_id,kelompok,teks,catatan,urutan,selesai,selesai_oleh,selesai_pada,selesai_lewat,kendala,kendala_catatan,kendala_oleh,kendala_pada,foto_url,foto_thumb_url';
-
-async function semuaBaris<T>(buat: (dari: number, sampai: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<T[]> {
-  const hasil: T[] = [];
-  for (let dari = 0; ; dari += 1000) {
-    const { data, error } = await buat(dari, dari + 999);
-    if (error) throw new Error(error.message);
-    const rows = (data ?? []) as T[];
-    hasil.push(...rows);
-    if (rows.length < 1000) break;
-  }
-  return hasil;
-}
 
 export async function supportPerDaftar(db: Db, ids: string[]): Promise<Map<string, string>> {
   if (!ids.length) return new Map();
