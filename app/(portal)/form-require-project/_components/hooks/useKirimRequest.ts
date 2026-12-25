@@ -1,17 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { penerimaAdminBernomor } from '@/lib/notifikasi/penerima-admin';
 import type { RoomDetail, User } from '../shared';
 import type { InitialFormType } from '../form-baru/NewFormModal';
 import { periksaIsian, simpanRequest, type PilihanSales } from '../kirim/data-request';
-import {
-  catatRequestBaru, kabariAdmin, kabariDalamAplikasi, kabariPICBrand, kabariReviewer, kabariTembusanDivisi,
-  type KabarRequest,
-} from '../kirim/kabar-request';
-import {
-  lampirkanBoqAwal, lampirkanBoqRuangan, lampirkanFotoRuangan, lampirkanFotoSurvey, type TujuanLampiran,
-} from '../kirim/lampiran-awal';
+import { catatRequestBaru, type KabarRequest } from '../kirim/kabar-request';
+import type { TujuanLampiran } from '../kirim/lampiran-awal';
+import { pesanLampiranGagal, selesaikanRequestBaru } from '../kirim/sesudah-kirim';
 import { muatSalesInternal, tentukanRute } from '../kirim/rute-persetujuan';
 
 export interface KirimRequestKonteks {
@@ -39,25 +34,6 @@ export function useKirimRequest({
   const [roomPhotoMap, setRoomPhotoMap] = useState<Record<string, File[]>>({});
   const [boqRoomMap, setBoqRoomMap] = useState<Record<string, File | null>>({});
 
-  const lampirkanBerkasUtama = async (tujuan: TujuanLampiran) => {
-    try { await lampirkanFotoSurvey(tujuan, surveyPhotos); }
-    catch { notify('error', 'Request berhasil dikirim, tapi sebagian foto survey gagal diupload. Upload manual lewat detail request setelah ini.'); }
-    if (!boqFormFile) return;
-    try { await lampirkanBoqAwal(tujuan, boqFormFile); }
-    catch { notify('error', 'Request berhasil dikirim, tapi file BOQ awal gagal diupload. Upload manual lewat detail request setelah ini.'); }
-  };
-
-  const kabariPihakTerkait = async (kabar: KabarRequest, tujuan: TujuanLampiran) => {
-    kabariDalamAplikasi(kabar);
-    const admin = await penerimaAdminBernomor();
-    if (!admin.length) return;
-    await (kabar.rute.status === 'internal_review' ? kabariReviewer(kabar, admin) : kabariAdmin(kabar, admin));
-    try { await kabariTembusanDivisi(kabar); } catch { }
-    try { await lampirkanFotoRuangan(tujuan, rooms, roomPhotoMap); } catch { }
-    try { await lampirkanBoqRuangan(tujuan, rooms, boqRoomMap); } catch { }
-    try { await kabariPICBrand(kabar, rooms); } catch { }
-  };
-
   const kosongkanForm = () => {
     setForm(initialForm); setDueDateForm(''); setSurveyPhotos([]); setSurveyPhotosPreviews([]); setBoqFormFile(null);
     setRooms([]); setRoomPhotoMap({}); setBoqRoomMap({});
@@ -78,14 +54,17 @@ export function useKirimRequest({
         isPTS, salesInternal: myIsInternalSales, daftarSales: salesGuestUsers,
       });
       if (error) { notify('error', 'Gagal submit form: ' + error.message); return; }
+      let lampiranGagal: string[] = [];
       if (data?.id) {
         const kabar: KabarRequest = { idRequest: data.id, form, pengguna: currentUser, rute, salesInternal };
         const tujuan: TujuanLampiran = { idRequest: data.id, pengunggah: currentUser.full_name, namaAman: toStorageSafeName };
         await catatRequestBaru(kabar, isi);
-        await lampirkanBerkasUtama(tujuan);
-        await kabariPihakTerkait(kabar, tujuan);
+        lampiranGagal = await selesaikanRequestBaru(kabar, tujuan, {
+          fotoSurvey: surveyPhotos, boqAwal: boqFormFile, ruangan: rooms, fotoRuangan: roomPhotoMap, boqRuangan: boqRoomMap,
+        });
       }
-      notify('success', rute.status === 'internal_review'
+      if (lampiranGagal.length) notify('error', pesanLampiranGagal(lampiranGagal));
+      else notify('success', rute.status === 'internal_review'
         ? `✅ Form berhasil dikirim! ⏳ Menunggu review ${salesInternal[0]?.full_name ?? 'Sales Internal'} terlebih dahulu.`
         : '✅ Form berhasil dikirim! ⏳ Menunggu approval dari Superadmin.');
       kosongkanForm();

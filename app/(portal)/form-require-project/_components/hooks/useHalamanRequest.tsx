@@ -126,9 +126,11 @@ export function useHalamanRequest({ currentUser }: HalamanRequestKonteks) {
   }, []);
   const [brandPicMappings, setBrandPicMappings] = useState<BrandPicMapping[]>([]);
 
+  const jamNotif = useRef<number | undefined>(undefined);
   const notify = useCallback((type: 'success' | 'error' | 'info', msg: string) => {
     setNotification({ type, msg });
-    setTimeout(() => setNotification(null), 4000);
+    window.clearTimeout(jamNotif.current);
+    jamNotif.current = window.setTimeout(() => setNotification(null), type === 'error' ? 10_000 : 4000);
   }, []);
 
   const { fetchRequests, fetchMessages, fetchAttachments, loading } = useMuatRequest({
