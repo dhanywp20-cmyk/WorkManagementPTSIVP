@@ -1,11 +1,12 @@
 import { readFileSync } from 'fs';
 import { bacaGaya } from './bantu/gaya';
+import { bacaKerangka } from './bantu/sumber';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
   if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama}`); }
 }
-const kp = (readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8'));
+const kp = bacaKerangka();
 const css = bacaGaya();
 
 console.log('\n1. Sorotan langsung saat diklik');

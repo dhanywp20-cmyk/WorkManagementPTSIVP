@@ -7,6 +7,7 @@ import {
 import { bersihkanAturProduk } from '../lib/tools/desain-ruang';
 import { bersihkanAturObjek } from '../lib/tools/objek-saya';
 import { AWAL_HALO, EKSPOSUR_MIN, eksposurLayar, gulungTerang, kuatHalo, PUTIH_LAYAR } from '../app/(portal)/tools-team/_components/desain3d/mesin/cahaya/proyektor-nyata';
+import { bacaSinar } from './bantu/sumber';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -68,13 +69,13 @@ cek('panel layar proyektor: pilihan "Permukaan layar proyektor", bukan "Konten l
 cek('adegan tidak lagi memberi konten ke layar proyektor di mode apa pun; TV / IFP / videowall / LED tetap memakai konten sendiri',
   /x\.jenis === 'layar' \? null : x\.konten === 'gambar' \? gambarLayar\.current\.get\(x\.id\) \?\? null : teksturKonten\(THREE, x\)/.test(adegan) && !/layarPolos/.test(adegan));
 
-const sinarSrc = readFileSync(`${dir}mesin/cahaya/sinar.ts`, 'utf8');
+const sinarSrc = bacaSinar();
 cek('gambar konten proyektor selalu diproyeksikan saat "Sinar proyektor" aktif; "Sinar nyata" hanya gaya sinar di udara',
   /const gambarNyata = sinar && daftarProj\.length > 0 && menyala\.length <= batasProyektorNyata\(m\), nyata = gambarNyata && sinarNyata;/.test(sinarSrc)
-  && /if \(gambarNyata\) bahanKerucut\.opacity = Math\.sqrt\(aturLampuProyektor\(/.test(sinarSrc) && !/if \(nyata\) aturLampuProyektor/.test(sinarSrc));
-cek('mode marker: isian warna penanda tidak menutupi gambar konten (hanya untuk proyektor mati)', /const adaIsi = gambarNyata && p\.konten !== 'mati';/.test(sinarSrc) && /if \(!bg\.isi\) \{/.test(sinarSrc));
+  && /if \(k\.gambarNyata\) k\.bahanKerucut\.opacity = Math\.sqrt\(aturLampuProyektor\(/.test(sinarSrc) && !/if \((?:k\.)?nyata\) aturLampuProyektor/.test(sinarSrc));
+cek('mode marker: isian warna penanda tidak menutupi gambar konten (hanya untuk proyektor mati)', /const adaIsi = k\.gambarNyata && p\.konten !== 'mati';/.test(sinarSrc) && /if \(!bg\.isi\) \{/.test(sinarSrc));
 cek('kerucut marker ikut eksposur; eksposur ditahan selama diseret & dihitung ulang saat dilepas',
-  /bahanKerucut\.opacity = Math\.sqrt\(aturLampuProyektor\(m, lampu, kasar, menyeret\)\)/.test(sinarSrc) && /addEventListener\('dragging-changed', lepas\)/.test(adegan));
+  /bahanKerucut\.opacity = Math\.sqrt\(aturLampuProyektor\(m, lampu, k\.kasar, k\.menyeret\)\)/.test(sinarSrc) && /addEventListener\('dragging-changed', lepas\)/.test(adegan));
 
 console.log('\n4. Pantulan gambar ke ruangan & silau (5.000 vs 35.000 lm, ruang gelap)');
 const rGelap: Ruang = { ...ruang, cahaya: 'gelap' };

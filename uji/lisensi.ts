@@ -136,7 +136,7 @@ const baca = (p: string) => readFileSync(p, 'utf8');
     && /modulBoleh\('picket-showroom'\) && \(/.test(baca('app/(portal)/dashboard/_components/akun/FormEditAkunInline.tsx')));
   cek('server pemilik: banner merah & penyaringan menu tidak pernah aktif', /if \(!WAJIB_LISENSI \|\| !s \|\| s\.pemilik\) return null/.test(baca('components/fitur/Lisensi.tsx'))
     && /if \(!WAJIB_LISENSI \|\| typeof window === 'undefined'\) return true/.test(baca('lib/lisensi/klien.ts')));
-  cek('notifikasi pribadi yang menaut ke menu di luar lisensi disembunyikan', /filter\(n => urlBoleh\(n\.action_url\)\)/.test(baca('app/(portal)/dashboard/_components/notifikasi/useMuatNotifikasi.ts')));
+  cek('notifikasi pribadi yang menaut ke menu di luar lisensi disembunyikan', /filter\(n => urlBoleh\(n\.action_url\)\)/.test(baca('app/(portal)/dashboard/_components/notifikasi/sumber/pribadi.ts')));
 
   console.log('\nServer pemilik vs paket pelanggan');
   const pemilik = await statusLisensi('work-management-ptsivp.vercel.app', false);

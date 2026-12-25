@@ -3,6 +3,7 @@ import {
   bendaBaru, cakupanProyektor, cekRuangGerak, hasilPadaJarak, isiDariKatalog, lengkapiDariKatalog, perluDataResmi, type KatalogTdc, type ModelTdc, daftarRuang, KATEGORI_RUANG, luberLayar, masukkanKeLayar, permukaanBenda, sinarProyektor, permukaanPersegi, permukaanRuang, proyektorKeLayar,
   templateRuang, type Benda, type Ruang, bolaBidang, mataPilot, lensaDari,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
+import { bacaSinar } from './bantu/sumber';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
@@ -110,7 +111,7 @@ for (const [nama, ruang] of RUANG) {
 
 console.log('\n4. Tepi cahaya & Mask ke bidang');
 {
-  const sinar = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/cahaya/sinar.ts', 'utf8');
+  const sinar = bacaSinar();
   cek('sel di tepi layar / bidang (sudut di permukaan berbeda) dipecah halus, bukan dibuang (zigzag)',
     /const satuSel = \(q: \(Kena \| null\)\[\]\): q is Kena\[\] => q\.every\(x => !!x && x\.id === q\[0\]!\.id && sePermukaan\(q\[0\]!, x\)\)/.test(sinar)
     && /else tepiHalus\(s4,/.test(sinar));
@@ -136,13 +137,13 @@ console.log('\n4. Tepi cahaya & Mask ke bidang');
     /side: THREE\.FrontSide, blending: THREE\.AdditiveBlending/.test(sinar) && !/LineSegments/.test(sinar));
   cek('zona blending dipotong halus: bingkai lawan + sudut datang kedua lensa (COS_MIN)',
     /cos\(A\.O\) - COS_MIN, cos\(B\.O\) - COS_MIN/.test(readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/cahaya/blending.ts', 'utf8')));
-  cek('Mask ke bidang: hanya cahaya di layar / bidang yang digambar', /const bolehId = \(id: string \| null\) => !diBenda\(id\) && \(!mask \|\| diBidang\(id\)\)/.test(sinar));
+  cek('Mask ke bidang: hanya cahaya di layar / bidang yang digambar', /const bolehZona = \(id: string \| null\) => !p\.maskBidang \|\| diBidang\(id\);/.test(sinar) && /const bolehId = \(id: string \| null\) => !diBenda\(id\) && bolehZona\(id\);/.test(sinar));
   cek('semua template termasuk simulator 225° (Opsi 2, 3, 4): sinar nyata tanpa Mask - cahaya lewat tepi layar tetap jatuh ke dinding / lantai, tidak disembunyikan',
     KATEGORI_RUANG.every(k => proyektorDi(templateRuang(k.id).benda).every(p => !p.maskBidang))
     && [1, 2, 3].every(o => proyektorDi(templateRuang('simulator', o).benda).every(p => !p.maskBidang)));
   cek('terang cahaya per titik mengikuti jarak² & sudut datang (bukan warna rata di semua permukaan)',
     /return Math\.max\(0\.05, cosT\) \/ \(cosA \*\* 3 \* d2\);/.test(sinar) && /vertexColors: true, opacity: bg\.opasitas/.test(sinar) && /q\.map\(x => faktor\(x\.p, x\.n\)\)/.test(sinar));
-  const mesin = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/useMesin.ts', 'utf8');
+  const mesin = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/gizmo-seret.ts', 'utf8');
   cek('putar gizmo > 90°: sudut dibaca dari arah muka benda (quaternion), bukan rotation.y',
     /new THREE\.Vector3\(0, 0, 1\)\.applyQuaternion\(o\.quaternion\)/.test(mesin) && !/o\.rotation\.y \* 180/.test(mesin));
   cek('Objek Saya ikut menyimpan pilihan Mask', /maskBidang: 'bool'/.test(readFileSync('lib/tools/objek-saya.ts', 'utf8')));

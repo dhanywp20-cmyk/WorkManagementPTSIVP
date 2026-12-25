@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'fs';
 import { bolehMuatUlang, galatBerkasTidakTermuat, JEDA_MUAT_ULANG_MS } from '../lib/galat/berkas';
+import { bacaKerangka } from './bantu/sumber';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -30,10 +31,10 @@ cek("muat ulang otomatis: penanda lama '1' tidak mengunci selamanya", bolehMuatU
 cek('LayarGalat menyimpan waktu, bukan penanda sekali-seumur-tab', /bolehMuatUlang\(sessionStorage\.getItem\(KUNCI_MUAT_ULANG\), Date\.now\(\)\)/.test(readFileSync('components/sistem/LayarGalat.tsx', 'utf8')));
 
 console.log('\n2b. Sesi panjang di Chrome: pindah menu tidak macet, tidak menumpuk');
-const kerangka = (readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8'));
+const kerangka = bacaKerangka();
 cek('perpindahan menu yang menggantung 12 dtk -> muat penuh ke alamat tujuan', /window\.location\.assign\(url\)/.test(kerangka) && /\}, 12_000\);/.test(kerangka) && /urlTujuan\.current = url/.test(kerangka));
 cek('ResizeObserver area isi dipasang sekali per elemen (bukan tiap render)', /\}, \[isiEl\]\);/.test(kerangka) && /ref=\{setIsiEl\}/.test(kerangka) && !/isiRef/.test(kerangka));
-cek('Desain 3D melepas konteks WebGL saat ditutup (batas ±16 konteks per tab)', /renderer\.forceContextLoss\(\)/.test(readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/useMesin.ts', 'utf8')));
+cek('Desain 3D melepas konteks WebGL saat ditutup (batas ±16 konteks per tab)', /renderer\.forceContextLoss\(\)/.test(readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/panggung.ts', 'utf8')));
 
 console.log('\n3. /api/health publik dan ringan');
 const proxy = readFileSync('proxy.ts', 'utf8');

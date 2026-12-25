@@ -11,7 +11,7 @@ function semua(dir: string): string[] {
   });
 }
 const KECUALI = ['_kerangka/LayarMasuk.tsx'];
-const KECUALI_TUTUP = ['dashboard/_components/profil/UserProfileModal.tsx'];
+const KECUALI_TUTUP = ['dashboard/_components/profil/KepalaProfil.tsx'];
 const ditulis = (f: string, daftar: string[]) => daftar.some(k => f.replace(/\\/g, '/').endsWith(k));
 const berkas = semua('app/(portal)').filter(f => !ditulis(f, KECUALI)).map(f => ({ f, s: readFileSync(f, 'utf8') }));
 

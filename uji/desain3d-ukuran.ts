@@ -113,7 +113,7 @@ console.log('\n7. Proyektor tertanam di plafon / dinding (hanya lensa di dalam r
     j.z + j.d / 2 > k3.l && Math.abs(lensa(j)[2] - (k3.l - m)) < 1e-9);
   const dlm = jepitProyektor({ ...p0, x: 4, z: 3, elev: 2 }, k3.p, k3.l, k3.t);
   cek('posisi di dalam ruang tidak diubah', dlm.x === 4 && dlm.z === 3 && dlm.elev === 2);
-  const mesin = readFileSync(`${D3}/mesin/useMesin.ts`, 'utf8');
+  const mesin = readFileSync(`${D3}/mesin/gizmo-seret.ts`, 'utf8');
   cek('seret (gizmo): proyektor dijepit lewat lensanya, benda lain tetap utuh di dalam ruang',
     /jepitProyektor\(\{ \.\.\.b0, x, z, rot, elev: Math\.max\(0, o\.position\.y\) \}, bt\.x, bt\.z, plafon\)/.test(mesin) && /proyektor \? v : Math\.min\(bt\.x, Math\.max\(0, v\)\)/.test(mesin));
   const posisiP = readFileSync(`${D3}/panel/benda/PosisiProyektor.tsx`, 'utf8');

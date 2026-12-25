@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { ModalPortal } from '@/components';
-import { supabase, User, Material, Question, FolderNode, buildFolderTree, AppDialog, DialogState } from '../shared';
+import { User, Material, FolderNode, AppDialog, DialogState } from '../shared';
 import { ambilDaftarModel, type ModelAI } from './PenilaiAI';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { HeaderBankSoal } from './HeaderBankSoal';
@@ -17,6 +17,8 @@ import { IsiBankSoal } from './IsiBankSoal';
 import { KepalaTambahSoal } from './KepalaTambahSoal';
 import { PilihModelGen } from './PilihModelGen';
 import { KonteksBankSoal } from './KonteksBankSoal';
+import { useDataSoal } from './useDataSoal';
+import { useFolderSoal } from './useFolderSoal';
 
 export const FOLDER_COLORS = [
   { gradient: 'linear-gradient(135deg,#3b82f6,#4f46e5)', light: '#dbeafe', icon: '#3b82f6' },
@@ -41,8 +43,6 @@ export const DIFF_LABEL: Record<string, string> = { easy: 'Mudah', medium: 'Seda
 export interface SisiBanding { model: string; rows: Record<string, unknown>[]; galat: string }
 
 export function QuestionsPage({ user }: { user: User }) {
-  const [questions, setQuestions] = useState<Question[]>([]);
-  const [materials, setMaterials] = useState<Material[]>([]);
   const [selectedMat, setSelectedMat] = useState<string>('');
 
   const [modeBanding, setModeBanding] = useState(false);
@@ -61,67 +61,17 @@ export function QuestionsPage({ user }: { user: User }) {
   const [selectedSubFolder, setSelectedSubFolder] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [dialog, setDialog] = useState<DialogState>(null);
-  const [renameFolder, setRenameFolder] = useState<{ oldName: string; newName: string } | null>(null);
   const [expandedBatches, setExpandedBatches] = useState<Set<string>>(new Set());
-  const [renameSaving, setRenameSaving] = useState(false);
-
-  const handleDeleteFolder = (fKey: string) => {
-    const fNode = folderTree.children[fKey];
-    if (!fNode) return;
-    const collectMats = (n: FolderNode): Material[] => [...n.materials, ...Object.values(n.children).flatMap(c => collectMats(c))];
-    const matIds = collectMats(fNode).map(m => m.id);
-    const qCount = questions.filter(q => matIds.includes(q.material_id)).length;
-    setDialog({
-      type: 'confirm',
-      title: 'Hapus Soal Folder',
-      message: `Semua ${qCount} soal dalam folder "${fKey}" akan dihapus permanen. Lanjutkan?`,
-      confirmLabel: 'Hapus Semua',
-      onConfirm: async () => {
-        if (matIds.length > 0) {
-          const qIds = questions.filter(q => matIds.includes(q.material_id)).map(q => q.id);
-          if (qIds.length > 0) await supabase.from('lc_answers').delete().in('question_id', qIds);
-          const { error } = await supabase.from('lc_questions').delete().in('material_id', matIds);
-          if (error) { setDialog({ type: 'error', title: 'Gagal Hapus', message: 'Error: ' + error.message }); return; }
-        }
-        load();
-      },
-    });
-  };
-
-  const handleRenameFolder = async () => {
-    if (!renameFolder || !renameFolder.newName.trim()) return;
-    const { oldName, newName } = renameFolder;
-    if (oldName === newName.trim()) { setRenameFolder(null); return; }
-    setRenameSaving(true);
-    const affected = materials.filter(m => m.folder_path === oldName || m.folder_path?.startsWith(oldName + '/'));
-    await Promise.all(affected.map(m =>
-      supabase.from('lc_materials').update({ folder_path: m.folder_path!.replace(oldName, newName.trim()) }).eq('id', m.id)
-    ));
-    setRenameSaving(false);
-    setRenameFolder(null);
-    if (selectedFolder === oldName) setSelectedFolder(newName.trim());
-    if (selectedSubFolder === oldName) setSelectedSubFolder(newName.trim());
-    load();
-  };
-
-  const load = useCallback(async () => {
-    const { data: mats } = await supabase.from('lc_materials').select('*').order('materi_name');
-    setMaterials((mats ?? []) as Material[]);
-    let q = supabase.from('lc_questions').select('*').order('created_at', { ascending: false });
-    if (selectedMat) q = q.eq('material_id', selectedMat);
-    const { data } = await q;
-    setQuestions((data ?? []) as Question[]);
-  }, [selectedMat]);
-  useEffect(() => { load(); }, [load]);
 
   useEffect(() => {
     setSelectedMat('');
     setShowGenerate(false);
   }, [selectedFolder, selectedSubFolder]);
-
-  const folderTree = buildFolderTree(materials);
-  const rootFolders = Object.keys(folderTree.children).sort();
-  const rootMaterials = folderTree.materials;
+  const { questions, materials, load, folderTree, rootFolders, rootMaterials } = useDataSoal({ selectedMat });
+  const { renameFolder, setRenameFolder, renameSaving, handleDeleteFolder, handleRenameFolder } = useFolderSoal({
+    folderTree, questions, setDialog, load, materials, selectedFolder, setSelectedFolder, selectedSubFolder,
+    setSelectedSubFolder,
+  });
 
   const getMaterialsInView = (): Material[] => {
     if (selectedFolder === null) return [];

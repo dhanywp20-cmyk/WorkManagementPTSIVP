@@ -1,14 +1,10 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { KUNCI_PENGATURAN } from '@/lib/pengaturan/kunci';
 import { useSearchParams } from 'next/navigation';
-import { supabase } from '@/lib/supabase/klien';
 import { hitungReviewMenggantung } from '@/lib/review/gerbang-review';
-import { clearSession, getSession } from '@/lib/auth/sesi';
 import { muatKategoriInsentif } from '@/lib/incentive/scheme';
 import { syncRemindersToProjectProgress, triggersProjectProgress, type ReminderSnapshot } from '@/lib/checklist/sinkron-progress';
-import { kutipNilai, cobaIdentitas } from '@/lib/pengguna/identitas';
 import { Status, Reminder, TeamUser, GuestUser, resolveSupervisorsForProductType } from '../shared';
 import { useAlurPersetujuan } from './useAlurPersetujuan';
 import { useAksiStatus } from './useAksiStatus';
@@ -26,6 +22,7 @@ import { hitungPerluAksi } from '../daftar/perlu-aksi';
 import { buatFormKosong } from '../formulir/form-kosong';
 import { siapkanSinkronInsentif } from '../data/siapkan-sinkron-insentif';
 import { useBukaJadwalDariTautan } from './useBukaJadwalDariTautan';
+import { useSesiJadwal } from './useSesiJadwal';
 
 export function useHalamanJadwal() {
   const searchParams = useSearchParams();
@@ -135,84 +132,14 @@ export function useHalamanJadwal() {
     setShowRequestModal,
   });
 
-  useEffect(() => {
-    const user = getSession<TeamUser>();
-    if (!user) {
-      const target = window.top !== window ? window.top : window;
-      if (target) target.location.href = '/dashboard';
-      return;
-    }
-    setCurrentUser(user);
-    setLoginTime(Date.now());
-
-    Promise.all([
-      fetchTeamUsers(),
-      fetchGuestUsers(),
-      fetchPTSCabangUsers(),
-      fetchRemindersQuiet(user),
-    ]).then(() => {
-      setAppReady(true);
-      if (user && (user.role === 'team' || user.role === 'admin')) {
-        cobaIdentitas(async pakaiUuid => await supabase
-          .from('reminders')
-          .select('*')
-          .or(pakaiUuid
-            ? `assign_user_id.eq.${user.id},assigned_to.eq.${kutipNilai(user.username)}`
-            : `assigned_to.eq.${kutipNilai(user.username)}`)
-          .neq('status', 'done')
-          .neq('status', 'cancelled')
-          .order('due_date', { ascending: true }))
-          .then(({ data: activeData }: { data: any[] | null }) => {
-            const active = (activeData ?? []) as Reminder[];
-            if (active.length > 0) {
-              setMyReminders(active);
-              setTimeout(() => setShowNotificationPopup(true), 800);
-            }
-          });
-      }
-    });
-
-    const ch = supabase.channel('reminders-rt')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'reminders' }, () => {
-        const u = getSession<TeamUser>() ?? user;
-        fetchRemindersQuiet(u);
-      })
-      .subscribe();
-
-    return () => { supabase.removeChannel(ch); };
-  }, []);
-
-  useEffect(() => {
-    const checkSession = () => {
-      const valid = getSession();
-      if (!valid) {
-        clearSession();
-        const target = window.top !== window ? window.top : window;
-        if (target) target.location.href = '/dashboard';
-      }
-    };
-    checkSession();
-    const interval = setInterval(checkSession, 60000);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    supabase.from('app_settings').select('value').eq('key', KUNCI_PENGATURAN.MANAGER).maybeSingle()
-      .then((res: { data: { value: unknown } | null }) => { const v = res.data?.value; if (v) setManagerUserId(String(v).replace(/^"|"$/g, '')); });
-  }, []);
-
-  useEffect(() => {
-    if (!currentUser?.id) return;
-    supabase.from('users').select('jabatan, is_internal_sales').eq('id', currentUser.id).maybeSingle()
-      .then((res: { data: { jabatan: string | null; is_internal_sales: boolean | null } | null }) => {
-        setMyJabatan(res.data?.jabatan ?? '');
-        setMyIsInternalSales(!!res.data?.is_internal_sales);
-      });
-  }, [currentUser?.id]);
-
   const { fetchTeamUsers, fetchGuestUsers, fetchPTSCabangUsers } = useMuatPengguna({ setGuestUsers, setPtsCabangUsers, setTeamUsers });
 
   const { fetchRemindersQuiet, fetchReminders, listLoading, fetchError, setFetchError } = useMuatJadwal({ currentUser, managerUserId, setReminders });
+  useSesiJadwal({
+    setCurrentUser, setLoginTime, fetchTeamUsers, fetchGuestUsers, fetchPTSCabangUsers, fetchRemindersQuiet,
+    setAppReady, setMyReminders, setShowNotificationPopup, setManagerUserId, currentUser, setMyJabatan,
+    setMyIsInternalSales,
+  });
 
   const [syncing, setSyncing] = useState<string | null>(null);
 

@@ -4,6 +4,7 @@ import { type Benda, bendaBaru, bolaBidang, daftarRuang, lengkungDari, type Ruan
 import { bangunBidang, bangunObjek } from '../app/(portal)/tools-team/_components/desain3d/bangun/mapping';
 import { buatPenembak } from '../app/(portal)/tools-team/_components/desain3d/mesin/penembak';
 import { buatPenjagaBayangan } from '../app/(portal)/tools-team/_components/desain3d/mesin/cahaya/bayangan-hemat';
+import { bacaSinar } from './bantu/sumber';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -86,13 +87,13 @@ cek('lampu proyektor diputar / sudut berubah -> dihitung ulang', langkah(() => {
 cek('benda disembunyikan -> dihitung ulang', langkah(() => { kotak.visible = false; }) && langkah(() => { kotak.visible = true; }));
 cek('garis bantu / sinar tanpa bayangan bergerak -> tidak dihitung ulang', !langkah(() => { bantu.position.y = 2; }));
 cek('benda baru berbayangan -> dihitung ulang', langkah(() => { const b = kotak.clone(); b.position.z = 2; s2.add(b); }));
-const mesin = readFileSync(`${D}mesin/useMesin.ts`, 'utf8');
+const mesin = readFileSync(`${D}mesin/putaran-render.ts`, 'utf8');
 cek('loop render memakai penjaga bayangan; ekspor & pratinjau memaksa bayangan terbaru',
   /jagaBayangan\(\); renderer\.render\(scene, kamera\)/.test(mesin) && /shadowMap\.needsUpdate = true;\r?\n\s+m\.renderer\.render/.test(readFileSync(`${D}ekspor/useEkspor.ts`, 'utf8'))
   && /shadowMap\.needsUpdate = true;\r?\n\s+m\.renderer\.render/.test(readFileSync(`${D}simpan/useSimpanDesain.ts`, 'utf8')));
 
 console.log('\n3. Sinar nyata memakai penembak cepat');
-const sinarTs = readFileSync(`${D}mesin/cahaya/sinar.ts`, 'utf8'), blend = readFileSync(`${D}mesin/cahaya/blending.ts`, 'utf8');
+const sinarTs = bacaSinar(), blend = readFileSync(`${D}mesin/cahaya/blending.ts`, 'utf8');
 cek('sinar & blending tidak lagi memakai Raycaster three.js', !/Raycaster/.test(sinarTs) && !/Raycaster/.test(blend) && /buatPenembak\(THREE, sasaran\)/.test(sinarTs));
 cek('info blending proyektor ber-Mask hanya dihitung di layar (bukan di pesawat / dinding yang tidak disinari)', /return h && \(!p\.maskBidang \|\| diBidang\(h\.id\)\) \? \[h\.p\.x, h\.p\.y, h\.p\.z\] : null;/.test(sinarTs));
 

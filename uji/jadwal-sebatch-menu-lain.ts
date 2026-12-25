@@ -28,7 +28,7 @@ cek(/const jadwalUnik = satuPerJadwal\(reminders\)/.test(dkpi) && /total:jadwalU
 cek(/jumlah:reminders\.filter\(\(r\) =>r\.due_date===kunci/.test(dkpi), 'Dashboard KPI: beban per hari tetap per hari');
 const req = baca('lib/jadwal/hitung-request.ts');
 cek(/jumlahJadwal\(data/.test(req), 'hitungan Request Sales per jadwal');
-cek(/hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/_kerangka/useKerangkaPortal.ts')) && /hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/dashboard/_components/beranda/useSorotanModul.ts')), 'badge sidebar & Beranda memakai hitungan yang sama');
+cek(/hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/_kerangka/useJumlahPersetujuan.ts')) && /hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/dashboard/_components/beranda/useSorotanModul.ts')), 'badge sidebar & Beranda memakai hitungan yang sama');
 cek(/satuPerJadwal\(\(remRes\.data/.test(baca('app/(portal)/dashboard/_components/widgets/SalesAnalyticsWidget.tsx')), 'widget Sales Analytics per jadwal');
 const an = baca('app/analytics-dashboard/_components/useAnalyticsPlatform.ts');
 cek(/pendingReminders = jadwalUnik\.filter/.test(an) && /due_date === today\)/.test(an), 'Analytics Dashboard: pending per jadwal, jadwal hari ini tetap per hari');

@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef, useCallback, useTransition } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { supabase, SESI_HABIS } from '@/lib/supabase/klien';
 import { setSession, clearSession, getSession, verifySessionFromCookie, cekSesiServer } from '@/lib/auth/sesi';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
-import type { PrefetchKind } from 'next/dist/client/components/router-reducer/router-reducer-types';
 import type { User, MenuItem } from '../dashboard/_components/shared';
 import { tujuanLanjutAman } from '@/lib/umum/tujuan-lanjut';
 import { DAFTAR_MENU, LEARNING_KEYS, PROJECT_KEYS, INTERNAL_DAILY_KEYS } from './DaftarMenu';
@@ -17,6 +16,9 @@ import { catatPemakaian } from '@/lib/sistem/pemakaian';
 import { pasangMiring3D } from '@/lib/tampilan/miring-3d';
 import { useLisensi } from '@/components/fitur/Lisensi';
 import { modulBoleh } from '@/lib/lisensi/klien';
+import { usePindahMenu } from './usePindahMenu';
+import { useJumlahPersetujuan } from './useJumlahPersetujuan';
+import { usePramuatMenu } from './usePramuatMenu';
 
 export type KonteksKerangka = ReturnType<typeof useKerangkaPortal>;
 
@@ -24,29 +26,7 @@ export function useKerangkaPortal(adaSesi: boolean) {
   const router = useRouter();
   const jalurAlamat = usePathname() ?? '/dashboard';
   const pathname = jalurAlamat === '/' ? '/dashboard' : jalurAlamat;
-  const [tujuanMenu, setTujuanMenu] = useState<string | null>(null);
-  const [jalurPindah, setJalurPindah] = useState<string | null>(null);
-  const [sedangPindah, mulaiPindah] = useTransition();
-  const urlTujuan = useRef<string | null>(null);
-  const jalurSorot = tujuanMenu ?? pathname;
-  const aktifUrl = (url: string) => jalurSorot === url || jalurSorot.startsWith(url + '/');
-  const berandaTersorot = jalurSorot === '/dashboard';
-  const pindahKe = useCallback((url: string) => {
-    const jalur = url.split('?')[0];
-    setJalurPindah(jalur);
-    if (jalur !== pathname) { setTujuanMenu(jalur); urlTujuan.current = url; }
-    mulaiPindah(() => router.push(url));
-  }, [pathname, router]);
-  useEffect(() => { setTujuanMenu(null); urlTujuan.current = null; }, [pathname]);
-  useEffect(() => {
-    if (!tujuanMenu) return;
-    const t = setTimeout(() => {
-      const url = urlTujuan.current;
-      setTujuanMenu(null);
-      if (url && navigator.onLine !== false) window.location.assign(url);
-    }, 12_000);
-    return () => clearTimeout(t);
-  }, [tujuanMenu]);
+  const { setTujuanMenu, jalurPindah, sedangPindah, urlTujuan, aktifUrl, berandaTersorot, pindahKe } = usePindahMenu({ pathname, router });
   const merek = useMerek();
   const autoNavigatedRef = useRef(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -76,8 +56,6 @@ export function useKerangkaPortal(adaSesi: boolean) {
 
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [adminPanelTab, setAdminPanelTab] = useState<'settings' | 'userManagement' | 'picBrand'>('settings');
-  const [pendingUsers, setPendingUsers] = useState(0);
-  const [pendingRequests, setPendingRequests] = useState(0);
   const [showUserProfile, setShowUserProfile] = useState(false);
   const [layarPenuh, setLayarPenuh] = useState(false);
   const [isiEl, setIsiEl] = useState<HTMLDivElement | null>(null);
@@ -206,34 +184,7 @@ export function useKerangkaPortal(adaSesi: boolean) {
       const u = it.url.split('?')[0];
       return !!jalurPindah && (jalurPindah === u || jalurPindah.startsWith(u + '/'));
     }))?.title;
-  const daftarPrefetch = visibleMenuItems.flatMap(m => m.items)
-    .filter(it => it.internal || (it.embed && !it.external)).map(it => it.url.split('?')[0]);
-  const kunciPrefetch = [...new Set(daftarPrefetch)].join('|');
-  useEffect(() => {
-    if (!currentUser || !kunciPrefetch) return;
-    const hemat = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (hemat) return;
-    const KUNCI = 'prefetch-menu-terakhir';
-    try {
-      const terakhir = Number(sessionStorage.getItem(KUNCI) || 0);
-      if (Date.now() - terakhir < 30 * 60 * 1000) return;
-      sessionStorage.setItem(KUNCI, String(Date.now()));
-    } catch {  }
-    const urls = ['/dashboard', ...kunciPrefetch.split('|')];
-    let batal = false, i = 0;
-    const tunda = (fn: () => void) => ('requestIdleCallback' in window
-      ? window.requestIdleCallback(fn, { timeout: 3000 })
-      : setTimeout(fn, 300));
-    const lanjut = () => {
-      if (batal || i >= urls.length) return;
-      try { router.prefetch(urls[i], { kind: 'full' as PrefetchKind }); } catch {  }
-      i++;
-      tunda(lanjut);
-    };
-    const awal = setTimeout(() => tunda(lanjut), 2000);
-    return () => { batal = true; clearTimeout(awal); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser?.id, kunciPrefetch]);
+  usePramuatMenu({ visibleMenuItems, currentUser, router });
 
   useEffect(() => {
     const handleMsg = (e: MessageEvent) => {
@@ -318,34 +269,7 @@ export function useKerangkaPortal(adaSesi: boolean) {
     && (currentUser?.allowed_menus ?? []).includes('dashboard');
   const canAccessKPI = isFullAccess || isPTSSupervisor || isSalesSupervisor || hasTeamDashboardAccess || isPimpinan(currentUser);
 
-  useEffect(() => {
-    if (!isFullAccess) return;
-
-    const refreshPendingCount = () => {
-      Promise.all([
-        supabase.from('users')
-          .select('id', { count: 'exact', head: true })
-          .eq('team_type', 'Pending Approval'),
-        import('@/lib/jadwal/hitung-request').then(m => m.hitungRequestSalesTertunda()),
-      ]).then(([userRes, jumlahRequest]) => {
-        setPendingUsers((userRes).count ?? 0);
-        setPendingRequests(jumlahRequest ?? 0);
-      });
-    };
-
-    refreshPendingCount();
-
-    const ch = supabase.channel('admin-pending-count-rt')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'reminders' }, () => {
-        setTimeout(refreshPendingCount, 400);
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'users' }, () => {
-        setTimeout(refreshPendingCount, 400);
-      })
-      .subscribe();
-
-    return () => { supabase.removeChannel(ch); };
-  }, [isFullAccess]);
+  const { pendingUsers, pendingRequests } = useJumlahPersetujuan({ isFullAccess });
 
   const projectMenuItems = visibleMenuItems.filter(m => PROJECT_KEYS.includes(m.key));
   const internalMenuItems = visibleMenuItems.filter(m => INTERNAL_DAILY_KEYS.includes(m.key));

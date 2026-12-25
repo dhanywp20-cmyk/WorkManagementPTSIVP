@@ -33,7 +33,7 @@ console.log('\n2. Pantulan lingkungan simetris: dinding berhadapan menerima caha
   const muat = ps.every(p => Math.abs(p.x) < cangkang.scale.x / 2 && Math.abs(p.z) < cangkang.scale.z / 2);
   cek('ruang pantul di tengah & memuat semua panel (tidak ada lampu tertutup dinding)', cangkang.position.x === 0 && cangkang.position.z === 0 && muat);
   cek('kotak perabot pantulan tidak digandakan', sim.children.filter(o => (o as THREE.Mesh).isMesh && ((o as THREE.Mesh).material as THREE.Material & { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial && ((o as THREE.Mesh).material as THREE.Material).side !== THREE.BackSide).length === 0);
-  const src = readFileSync(`${D3}mesin/useMesin.ts`, 'utf8');
+  const src = readFileSync(`${D3}mesin/panggung.ts`, 'utf8');
   cek('adegan memakai pantulan simetris', /pmrem\.fromScene\(pantul, 0\.04\)/.test(src) && /lingkunganSimetris\(THREE, ruangPantul\)/.test(src));
 }
 

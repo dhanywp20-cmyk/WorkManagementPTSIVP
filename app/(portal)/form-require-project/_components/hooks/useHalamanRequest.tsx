@@ -3,15 +3,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase/klien';
-import { isPimpinan, muatIdPimpinan } from '@/lib/pengguna/pimpinan';
+import { muatIdPimpinan } from '@/lib/pengguna/pimpinan';
 import { ViewIconBtn, DeleteIconBtn, type ConfirmState } from '@/components';
-import { hasFullAccess } from '@/lib/pengguna/wewenang';
-import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
-import { User, ProjectRequest, BrandPicMapping, ProjectMessage, ProjectAttachment, getRoomAssignName, type KategoriLampiran } from '../shared';
-import { muatTautanDesain3D, type TautanDesain3D, type IzinRuang } from '../alat/desain-3d-request';
-import { muatTautanSld, type DataSld } from '../alat/sld-request';
-import { muatTautanScreen, type DataScreen } from '../alat/screen-connection-request';
-import { useSegarkanSaatKembali } from '@/lib/tampilan/useSegarkanSaatKembali';
+import { User, ProjectRequest, BrandPicMapping, ProjectMessage, ProjectAttachment, type KategoriLampiran } from '../shared';
 import { Toast as ToastBersama } from '@/components/dialog/Toast';
 import { useKirimRequest } from './useKirimRequest';
 import { useAksiPersetujuan } from './useAksiPersetujuan';
@@ -23,6 +17,8 @@ import { useStatistikRequest } from '../halaman/useStatistikRequest';
 import { useEfekHalamanRequest } from '../halaman/useEfekHalamanRequest';
 import { useFilterRequest } from './useFilterRequest';
 import { buatFormAwal } from '../form-baru/buat-form-awal';
+import { useTautanAlat } from './useTautanAlat';
+import { useHakRequest } from './useHakRequest';
 
 export interface HalamanRequestKonteks {
   currentUser: User;
@@ -90,33 +86,10 @@ export function useHalamanRequest({ currentUser }: HalamanRequestKonteks) {
   const [showUploadChoice, setShowUploadChoice] = useState(false);
   const activeRequestIdRef = useRef<string | null>(null);
   const [activeAttachTab, setActiveAttachTab] = useState<'all' | KategoriLampiran>('all');
-  const [desain3d, setDesain3d] = useState<{ tautan: TautanDesain3D[]; izin: IzinRuang[]; galat?: string } | null>(null);
-  const desain3dTools = desain3d?.tautan ?? [];
-  const [mintaPilih3D, setMintaPilih3D] = useState(0);
-  const idRequestTerpilih = selectedRequest?.id;
-  const muatDesain3D = useCallback(async (id: string) => {
-    const h = await muatTautanDesain3D(id);
-    setDesain3d(prev => ('galat' in h ? { tautan: prev?.tautan ?? [], izin: prev?.izin ?? [], galat: h.galat } : h));
-  }, []);
-  const [sld, setSld] = useState<DataSld | null>(null);
-  const sldTools = sld?.tautan ?? [];
-  const [mintaPilihSld, setMintaPilihSld] = useState(0);
-  const muatSld = useCallback(async (id: string) => {
-    const h = await muatTautanSld(id);
-    setSld(prev => ('tautan' in h ? h : { tautan: prev?.tautan ?? [], izin: prev?.izin ?? [], galat: h.galat }));
-  }, []);
-  const [screen, setScreen] = useState<DataScreen | null>(null);
-  const screenTools = screen?.tautan ?? [];
-  const [mintaPilihScreen, setMintaPilihScreen] = useState(0);
-  const muatScreen = useCallback(async (id: string) => {
-    const h = await muatTautanScreen(id);
-    setScreen(prev => ('tautan' in h ? h : { tautan: prev?.tautan ?? [], izin: prev?.izin ?? [], galat: h.galat }));
-  }, []);
-  useEffect(() => {
-    setDesain3d(null); setSld(null); setScreen(null);
-    if (idRequestTerpilih) { void muatDesain3D(idRequestTerpilih); void muatSld(idRequestTerpilih); void muatScreen(idRequestTerpilih); }
-  }, [idRequestTerpilih, muatDesain3D, muatSld, muatScreen]);
-  useSegarkanSaatKembali(() => { if (idRequestTerpilih) void muatScreen(idRequestTerpilih); }, 2000);
+  const {
+    desain3d, desain3dTools, mintaPilih3D, setMintaPilih3D, muatDesain3D, sld, sldTools, mintaPilihSld,
+    setMintaPilihSld, muatSld, screen, screenTools, mintaPilihScreen, setMintaPilihScreen, muatScreen,
+  } = useTautanAlat({ selectedRequest });
   const [detailRoomIdx, setDetailRoomIdx] = useState(0);
   const [detailMobileTab, setDetailMobileTab] = useState<'info' | 'chat'>('info');
   const [statusUpdateModal, setStatusUpdateModal] = useState<{ open: boolean; req: ProjectRequest | null; roomIdx: number }>({ open: false, req: null, roomIdx: 0 });
@@ -126,34 +99,10 @@ export function useHalamanRequest({ currentUser }: HalamanRequestKonteks) {
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
   const [downloadingPackage, setDownloadingPackage] = useState(false);
   const [bellDropdownOpen, setBellDropdownOpen] = useState(false);
-
-  const role = currentUser.role?.toLowerCase().trim() ?? '';
-  const isPTS = PERAN_INTERNAL.includes(role);
-  const pimpinan = isPimpinan(currentUser);
-  const isTeamPTS = role === 'team_pts' || role === 'team';
-  const isSuperAdmin = role === 'superadmin';
-  const isAdmin = role === 'admin';
-  const bisaKelolaRequest = isAdmin || isSuperAdmin || hasFullAccess(currentUser as never);
-
-  const bolehEditRequest = (req: ProjectRequest): boolean =>
-    !pimpinan && (bisaKelolaRequest
-    || req.requester_id === currentUser.id
-    || (!!currentUser.full_name && req.sales_name === currentUser.full_name)
-    || (!!currentUser.full_name && req.assign_name === currentUser.full_name)
-    || (!!currentUser.full_name && req.ivp_assignee === currentUser.full_name));
-
-  const bolehRerouteRequest = (r: ProjectRequest) =>
-    !['in_progress', 'completed', 'rejected'].includes(r.status ?? '');
-  const isIVPGuest = role === 'guest' && !pimpinan && (currentUser.sales_division === 'IVP' || currentUser.sales_division === 'MVI');
-  const isNonIVPGuest = role === 'guest' && !pimpinan && currentUser.sales_division !== 'IVP';
-  const canSetInProgress = (req: ProjectRequest, roomIdx: number) =>
-    isPTS && (bisaKelolaRequest || getRoomAssignName(req, roomIdx) === currentUser.full_name);
-  const canInternalApproveProject = (req: ProjectRequest) => {
-    if (req.routing_status !== 'internal_review') return false;
-    if (currentUser.id === req.internal_sales_id && !req.internal_approved_at) return true;
-    if (currentUser.id === req.internal_sales_id_2 && !req.internal_approved_at_2) return true;
-    return false;
-  };
+  const {
+    role, isPTS, pimpinan, isTeamPTS, isSuperAdmin, isAdmin, bisaKelolaRequest, bolehEditRequest,
+    bolehRerouteRequest, isIVPGuest, isNonIVPGuest, canSetInProgress, canInternalApproveProject,
+  } = useHakRequest({ currentUser });
 
   const { initialForm } = buatFormAwal({ isPTS, currentUser });
 

@@ -46,7 +46,7 @@ console.log('\nTerpasang di tampilan');
 cek('sidebar & kartu dashboard memakai nama sendiri', /terapkanNamaMenu\(DAFTAR_MENU, namaMenuKustom\)/.test(baca('app/(portal)/_kerangka/useKerangkaPortal.ts')));
 cek('judul halaman modul ikut berganti tanpa galat hidrasi', /gantiTeksMenu\(namaKustom, judulBawaan\)/.test(baca('components/ui/PageHeader.tsx')) && /suppressHydrationWarning/.test(baca('components/ui/PageHeader.tsx')));
 cek('layar memuat ikut berganti', /gantiTeksMenu\(useNamaMenu\(\), message\)/.test(baca('components/ui/LoadingScreen.tsx')));
-cek('pemilih menu di form akun & profil ikut berganti', /labelMenuSemua\(\)/.test(baca('app/(portal)/dashboard/_components/akun/AccountSettingsInline.tsx')) && /labelMenu\(k\)/.test(baca('app/(portal)/dashboard/_components/profil/UserProfileModal.tsx')));
+cek('pemilih menu di form akun & profil ikut berganti', /labelMenuSemua\(\)/.test(baca('app/(portal)/dashboard/_components/akun/AccountSettingsInline.tsx')) && /labelMenu\(k\)/.test(baca('app/(portal)/dashboard/_components/profil/KartuHakAkses.tsx')));
 cek('tab Nama Menu ada di Admin Panel', /activeSection === 'namaMenu' && <NamaMenuInline \/>/.test(baca('app/(portal)/dashboard/_components/admin/AdminPanelModal.tsx')));
 cek('nama menu dimuat bersama pengaturan merek', /KUNCI_MEREK, KUNCI_DIVISI, KUNCI_NAMA_MENU/.test(baca('lib/merek/inti.ts')));
 

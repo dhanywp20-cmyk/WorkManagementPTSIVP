@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import {
   type Benda, bendaBaru, bolaBidang, daftarRuang, kedalamanBidang, mataPilot, type Ruang, templateRuang, terapkanUkuran, ubahLebarBidang, ukuranBidang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
+import { bacaSinar } from './bantu/sumber';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -57,7 +58,7 @@ cek('Ukuran produk: Lebar (mm) layar lengkung / bola mengubah bentuk layar (dulu
 cek('panel layar: Lebar layar selalu tampil, juga untuk busur >= 180° (layar bola 225°)', !/busurPenuh/.test(panel) && /setUkuran\(ubahLebarBidang\(b, v\)\)/.test(panel));
 
 console.log('\n4. Sinar nyata di udara');
-const sinar = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/cahaya/sinar.ts', 'utf8');
+const sinar = bacaSinar();
 const udara = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/cahaya/sinar-udara.ts', 'utf8');
 cek('cahaya di udara putih lembut (bukan kipas kaca berwarna): additive, memudar dari lensa ke layar, tepi frustum melembut',
   /blending: THREE\.AdditiveBlending, toneMapped: false/.test(udara) && /vWarna\.a \* hadap \* hadap/.test(udara) && /nyata \? bahanSinarUdara\(THREE\)/.test(sinar)

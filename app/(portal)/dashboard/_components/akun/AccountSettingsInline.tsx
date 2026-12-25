@@ -1,14 +1,11 @@
 'use client';
-import { adminCreateUser, adminSetAccessLevel, adminUpdateUser } from '@/lib/pengguna/kelola-akun';
 import { logAudit } from '@/lib/audit/catat';
 import { getSession } from '@/lib/auth/sesi';
 import { supabase } from '@/lib/supabase/klien';
 import { useEffect, useState } from 'react';
 
-import { createNotification } from '@/lib/notifikasi/dalam-aplikasi';
-
 import { ConfirmDialog, type ConfirmState, Paginasi, Username, usePaginasi } from '@/components';
-import { labelKelompokPTS, teamTypeDariLabelPTS, useKelompokPTS } from '@/lib/kelompok/inti';
+import { labelKelompokPTS, useKelompokPTS } from '@/lib/kelompok/inti';
 import { useDivisiSales } from '@/lib/merek/inti';
 import { ALL_MENU_KEYS, DEFAULT_MENU_KEYS, menuAkunTersedia, SALES_MENU_KEYS, User, labelMenuSemua } from '../shared';
 
@@ -18,8 +15,10 @@ import { TabAkunTertunda } from './TabAkunTertunda';
 import { TabTambahAkun } from './TabTambahAkun';
 import { useKunciLogin } from './useKunciLogin';
 import { LencanaKunci, TombolBukaKunci } from './KunciLogin';
-import { pesanSebar, propagateUserRename, sendWelcomeWA } from './BantuAkun';
 import { InlineSpinner } from '@/components/ui/LoadingScreen';
+import { usePersetujuanAkun } from './usePersetujuanAkun';
+import { useEditAkun } from './useEditAkun';
+import { useTambahAkun } from './useTambahAkun';
 
 export function paketMenuKelompok(labelPTS: string, daftar: { label: string; dashboard: 'team' | 'sales' }[]): string[] {
   return daftar.find(k => k.label === labelPTS)?.dashboard === 'sales'
@@ -40,24 +39,11 @@ export function AccountSettingsInline() {
   const [users, setUsers] = useState<User[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(true);
   const [activeTab, setActiveTab] = useState<'list' | 'add' | 'pending'>('list');
-  const [editingUser, setEditingUser] = useState<User | null>(null);
-  const [editOrig, setEditOrig] = useState<{ username: string; full_name: string } | null>(null);
-  const [editDivisi, setEditDivisi] = useState('');
-  const [editPtsType, setEditPtsType] = useState('');
-  const [editPtsDaerah, setEditPtsDaerah] = useState('');
   const [saving, setSaving] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [newUser, setNewUser] = useState({
-    username: '', password: '', full_name: '', role: 'guest', team_type: '', phone_number: '', sales_division: '', jabatan: '', allowed_menus: DEFAULT_MENU_KEYS, divisi: '', pts_type: '', pts_daerah: '',
-  });
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
   const [pendingUsers, setPendingUsers] = useState<User[]>([]);
-  const [approvingUser, setApprovingUser] = useState<User | null>(null);
-  const [approveMenus, setApproveMenus] = useState<string[]>(DEFAULT_MENU_KEYS);
-  const [editAccessLevel, setEditAccessLevel] = useState<'full' | 'guest'>('guest');
-  const [editPimpinanAwal, setEditPimpinanAwal] = useState(false);
-  const [editBisaDitugaskan, setEditBisaDitugaskan] = useState(true);
 
   const menuLabels = labelMenuSemua();
 
@@ -86,136 +72,15 @@ export function AccountSettingsInline() {
     setLoadingUsers(false);
   };
 
-  const handleApproveUser = async () => {
-    if (!approvingUser) return;
-    setSaving(true);
-    const sd = approvingUser.sales_division ?? '';
-    let role = 'guest'; let team_type: string | null = null; let sales_division: string | null = null;
-    const timDariLabel = teamTypeDariLabelPTS(sd);
-    if (timDariLabel) { role = 'team'; team_type = timDariLabel; }
-    else if (sd.startsWith('Marketing:')) { role = 'guest'; team_type = 'Marketing'; sales_division = sd.replace('Marketing:', '') || null; }
-    else { role = 'guest'; team_type = 'Guest'; sales_division = sd || null; }
-    const { error } = await adminUpdateUser(approvingUser.id, { role, team_type, sales_division, allowed_menus: approveMenus });
-    setSaving(false);
-    if (error) { notify('error', 'Gagal approve: ' + error.message); return; }
-    notify('success', `Akun ${approvingUser.full_name} berhasil disetujui.`);
-    const admin = getSession<User>();
-    logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'approve', module: 'user', target_id: approvingUser.id, target_name: approvingUser.full_name, new_value: role }).catch(() => {});
-    void createNotification({ user_id: approvingUser.id, type: 'user', title: '✅ Akun Anda telah disetujui', body: `Selamat. Akun ${approvingUser.full_name} sudah aktif. Silakan login.`, action_url: '/dashboard', created_by: admin?.full_name ?? '' });
-    setApprovingUser(null); setApproveMenus(DEFAULT_MENU_KEYS); fetchUsers();
-  };
+  const { approvingUser, setApprovingUser, approveMenus, setApproveMenus, handleApproveUser, handleRejectUser } = usePersetujuanAkun({ setSaving, notify, fetchUsers, setConfirmState });
 
-  const handleRejectUser = (userId: string, name: string) => {
-    setConfirmState({ message: `Tolak & hapus pendaftaran "${name}"?`, description: 'Tindakan ini tidak bisa dibatalkan.', danger: true, confirmLabel: 'Tolak', onConfirm: async () => {
-      const { error } = await supabase.from('users').delete().eq('id', userId);
-      if (error) { notify('error', 'Gagal menolak.'); return; }
-      notify('success', `Pendaftaran ${name} ditolak.`);
-      const admin = getSession<User>();
-      logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'reject', module: 'user', target_id: userId, target_name: name }).catch(() => {});
-      fetchUsers();
-    }});
-  };
+  const { newUser, setNewUser, handleAddUser } = useTambahAkun({ notify, kelompokPTSList, setSaving, setActiveTab, fetchUsers });
 
-  const handleAddUser = async () => {
-    if (!newUser.username || !newUser.password || !newUser.full_name) { notify('error', 'Semua field wajib diisi.'); return; }
-    if (!newUser.divisi) { notify('error', 'Divisi wajib dipilih.'); return; }
-    if (newUser.divisi === 'PTS' && !newUser.pts_type) { notify('error', 'Tipe PTS wajib dipilih.'); return; }
-    if (newUser.divisi === 'Sales' && !newUser.sales_division) { notify('error', 'Sales Division wajib diisi.'); return; }
-    const isCabangBaru2 = kelompokPTSList.find(k => k.label === newUser.pts_type)?.cabang === true;
-    if (newUser.divisi === 'PTS' && isCabangBaru2 && !newUser.pts_daerah.trim()) { notify('error', 'Alamat Daerah wajib diisi untuk PTS Cabang.'); return; }
-
-    let role = 'guest';
-    let team_type: string | null = null;
-    const peranKhusus: Record<string, unknown> =
-      newUser.divisi === 'Administrator' ? { access_level: 'full', kpi_enabled: false }
-      : newUser.divisi === 'Viewer' ? { pimpinan: true }
-      : {};
-    if (newUser.divisi === 'Administrator') {
-      role = 'admin';
-    } else if (newUser.divisi === 'Viewer') {
-      role = 'guest'; team_type = 'Guest';
-    } else if (newUser.divisi === 'PTS') {
-      role = 'team';
-      team_type = teamTypeDariLabelPTS(newUser.pts_type);
-    } else if (newUser.divisi === 'Sales') {
-      role = 'guest'; team_type = 'Guest';
-    } else if (newUser.divisi === 'Marketing') {
-      role = 'guest'; team_type = 'Marketing';
-    }
-
-    setSaving(true);
-    const isInternalSales = newUser.divisi === 'Marketing' || (newUser.divisi === 'Sales' && ['IVP', 'MVI', 'MLDS'].includes(newUser.sales_division));
-    const insertPayload: Record<string, unknown> = { username: newUser.username, full_name: newUser.full_name, role, team_type, allowed_menus: newUser.allowed_menus, jabatan: newUser.jabatan || null, phone_number: newUser.phone_number || null, sales_division: (newUser.divisi === 'Sales' || newUser.divisi === 'Marketing') ? (newUser.sales_division || null) : null, is_internal_sales: isInternalSales, pts_daerah: isCabangBaru2 ? newUser.pts_daerah.trim() : null, ...peranKhusus };
-    const { id: createdId, error } = await adminCreateUser(insertPayload);
-    if (!error && createdId && newUser.password) {
-      await fetch('/api/auth/set-credential', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: createdId, password: newUser.password }),
-      });
-    }
-    setSaving(false);
-    if (error) { notify('error', 'Gagal menambah akun: ' + error.message); return; }
-    notify('success', 'Akun berhasil ditambahkan.');
-    sendWelcomeWA(newUser.phone_number, newUser.full_name, newUser.username, newUser.password);
-    const admin = getSession<User>(); void logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'create', module: 'user', target_name: newUser.full_name, notes: `Tambah akun: ${newUser.username}` });
-    setNewUser({ username: '', password: '', full_name: '', role: 'guest', team_type: '', phone_number: '', sales_division: '', jabatan: '', allowed_menus: DEFAULT_MENU_KEYS, divisi: '', pts_type: '', pts_daerah: '' });
-    setActiveTab('list'); fetchUsers();
-  };
-
-  const handleSaveEdit = async () => {
-    if (!editingUser) return;
-    const isCabangEdit2 = editDivisi === 'PTS' && kelompokPTSList.find(k => k.label === editPtsType)?.cabang === true;
-    if (isCabangEdit2 && !editPtsDaerah.trim()) { notify('error', 'Alamat Daerah wajib diisi untuk PTS Cabang.'); return; }
-    const passwordBaru = (editingUser.password ?? '').trim();
-    if (passwordBaru) {
-      if (passwordBaru.length < 8) { notify('error', 'Password minimal 8 karakter.'); return; }
-      if (!/[A-Z]/.test(passwordBaru)) { notify('error', 'Password harus mengandung minimal 1 huruf kapital.'); return; }
-      if (!/[0-9]/.test(passwordBaru)) { notify('error', 'Password harus mengandung minimal 1 angka.'); return; }
-    }
-    setSaving(true);
-    let role = editingUser.role;
-    let team_type: string | null = editingUser.team_type ?? null;
-    if (editDivisi) {
-      if (editDivisi === 'PTS') {
-        role = 'team';
-        team_type = teamTypeDariLabelPTS(editPtsType);
-      } else if (editDivisi === 'Sales') { role = 'guest'; team_type = 'Guest'; }
-      else if (editDivisi === 'Marketing') { role = 'guest'; team_type = 'Marketing'; }
-    }
-    const updatePayload: Record<string, unknown> = { username: editingUser.username, full_name: editingUser.full_name, role, team_type, allowed_menus: editingUser.allowed_menus ?? ALL_MENU_KEYS, jabatan: editingUser.jabatan ?? null, phone_number: editingUser.phone_number ?? null, sales_division: (editDivisi === 'Sales' || editDivisi === 'Marketing') ? (editingUser.sales_division ?? null) : null,
-      ...(editDivisi ? { is_internal_sales: editDivisi === 'Marketing' || (editDivisi === 'Sales' && ['IVP', 'MVI', 'MLDS'].includes(editingUser.sales_division ?? '')) } : {}),
-      ...(editDivisi === 'PTS' ? { pts_daerah: isCabangEdit2 ? editPtsDaerah.trim() : null } : {}),
-      piket_akses: role === 'team' ? null : (editingUser.piket_akses === 'lingkup' ? 'lingkup' : null),
-      piket_ubah: role === 'team' ? false : editingUser.piket_ubah === true,
-      bisa_ditugaskan: editBisaDitugaskan,
-      tanggal_nonaktif: role === 'team' ? (editingUser.tanggal_nonaktif || null) : null,
-      ...((editingUser.pimpinan === true) !== editPimpinanAwal ? { pimpinan: role === 'team' ? false : editingUser.pimpinan === true } : {}) };
-    const { error } = await adminUpdateUser(editingUser.id, updatePayload);
-    if (error) { setSaving(false); notify('error', 'Gagal menyimpan: ' + error.message); return; }
-
-    const aksesLama = editingUser.access_level === 'full' ? 'full' : 'guest';
-    if (role === 'team' && editAccessLevel !== aksesLama) {
-      const { error: eAkses } = await adminSetAccessLevel(editingUser.id, editAccessLevel);
-      if (eAkses) { setSaving(false); notify('error', 'Data tersimpan, tapi akses gagal diubah: ' + eAkses.message); return; }
-    }
-
-    if (passwordBaru) {
-      const resPw = await fetch('/api/auth/change-password', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: editingUser.id, newPassword: passwordBaru }),
-      });
-      if (!resPw.ok) {
-        const j = await resPw.json().catch(() => ({}));
-        setSaving(false); notify('error', 'Data tersimpan, tapi password gagal diubah: ' + (j.error || resPw.status)); return;
-      }
-    }
-
-    const sebar = await propagateUserRename(editingUser, editOrig);
-    setSaving(false);
-    notify(sebar.taraf === 'ok' ? 'success' : 'error', pesanSebar(sebar));
-    const admin = getSession<User>(); void logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'update', module: 'user', target_id: editingUser.id, target_name: editingUser.full_name });
-    setEditingUser(null); setEditDivisi(''); setEditPtsType(''); setEditPtsDaerah(''); fetchUsers(); void muatKunci();
-  };
+  const {
+    editingUser, setEditingUser, setEditOrig, editDivisi, setEditDivisi, editPtsType, setEditPtsType, editPtsDaerah,
+    setEditPtsDaerah, editAccessLevel, setEditAccessLevel, setEditPimpinanAwal, editBisaDitugaskan,
+    setEditBisaDitugaskan, handleSaveEdit,
+  } = useEditAkun({ kelompokPTSList, notify, setSaving, fetchUsers, muatKunci });
 
   const handleDeleteUser = (userId: string, name: string) => {
     setConfirmState({ message: `Hapus akun "${name}"?`, description: 'Tindakan ini tidak bisa dibatalkan.', danger: true, confirmLabel: 'Hapus', onConfirm: async () => {

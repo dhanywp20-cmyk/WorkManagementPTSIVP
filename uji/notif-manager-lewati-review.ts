@@ -7,7 +7,8 @@ function cek(nama: string, syarat: boolean) {
 const baca = (p: string) => readFileSync(p, 'utf8');
 
 console.log('\n1. Notifikasi request design baru');
-const kirim = baca('app/(portal)/form-require-project/_components/hooks/useKirimRequest.ts');
+const kirim = baca('app/(portal)/form-require-project/_components/kirim/kabar-request.ts')
+  + baca('app/(portal)/form-require-project/_components/kirim/rute-persetujuan.ts');
 cek('admin + Full Access dapat badge in-app (createNotificationForAdmins)', /createNotificationForAdmins\(\{[\s\S]*?Request design baru menunggu approval/.test(kirim));
 cek('Sales Internal reviewer dapat badge in-app', /createNotification\(\{ \.\.\.notifRef, user_id: h\.id/.test(kirim));
 cek('id reviewer ikut dimuat', /select\('id, full_name, phone_number'\)/.test(kirim));
@@ -26,7 +27,8 @@ for (const f of ['daftar/ReminderListBody', 'detail/ReminderDetailPopup']) {
 }
 const header = baca('app/(portal)/form-require-project/_components/detail/HeaderDetail.tsx');
 cek('Design detail: Setujui tampil untuk bisaKelolaRequest tanpa kunci internal_review', /\{bisaKelolaRequest && detailIsPending && \(/.test(header));
-const halaman = (baca('app/(portal)/form-require-project/page.tsx') + baca('app/(portal)/form-require-project/_components/hooks/useHalamanRequest.tsx'));
+const halaman = (baca('app/(portal)/form-require-project/page.tsx') + baca('app/(portal)/form-require-project/_components/hooks/useHalamanRequest.tsx')
+  + baca('app/(portal)/form-require-project/_components/hooks/useHakRequest.ts'));
 cek('Design daftar: Setujui tanpa kunci internal_review', /\{bisaKelolaRequest && req\.status === 'pending' && \(/.test(halaman));
 cek('bisaKelolaRequest = admin/superadmin/Full Access (bukan jabatan)', /const bisaKelolaRequest = isAdmin \|\| isSuperAdmin \|\| hasFullAccess\(/.test(halaman));
 const assign = baca('app/(portal)/form-require-project/_components/modal/AssignPTSModal.tsx');

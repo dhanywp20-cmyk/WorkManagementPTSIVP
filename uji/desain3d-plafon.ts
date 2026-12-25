@@ -116,7 +116,7 @@ console.log('\n8. Bangun plafon 3D');
 
 console.log('\n9. Kabel ke mesin & panel');
 {
-  const mesin = readFileSync(`${D3}mesin/useMesin.ts`, 'utf8'), adegan = readFileSync(`${D3}mesin/useAdegan.ts`, 'utf8');
+  const mesin = readFileSync(`${D3}mesin/panggung.ts`, 'utf8'), adegan = readFileSync(`${D3}mesin/useAdegan.ts`, 'utf8');
   const kamera = readFileSync(`${D3}mesin/useKamera.ts`, 'utf8'), panel = readFileSync(`${D3}panel/PanelRuang.tsx`, 'utf8');
   const posisi = readFileSync(`${D3}panel/benda/PosisiProyektor.tsx`, 'utf8'), plafon = readFileSync(`${D3}panel/benda/PlafonProyektor.tsx`, 'utf8');
   cek('tampak plafon diatur tiap render dari posisi kamera', mesin.includes('scene.onBeforeRender') && mesin.includes('aturTampakPlafon(grupPlafon'));
