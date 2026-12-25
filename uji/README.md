@@ -16,8 +16,9 @@ dengan Node.
 
 | Bidang | Berkas |
 |---|---|
-| Hak akses dan keamanan | `keamanan-api`, `keamanan-halaman`, `dua-faktor`, `lingkup-project`, `cari-reminder`, `telegram-privasi`, `pimpinan` |
+| Hak akses dan keamanan | `keamanan-api`, `keamanan-halaman`, `dua-faktor`, `lingkup-project`, `cari-reminder`, `telegram-privasi`, `pimpinan`, `sesi-*` |
 | Insentif dan KPI | `insentif-*`, `incentive-*`, `supervisor-jadi-pic`, `support-rekap`, `tahun-support`, `kpi-*`, `atasan-*` |
+| Request project | `request-lampiran` |
 | Ticketing dan jadwal | `tiket-*`, `eskalasi-*`, `jadwal-*`, `alur-status-ticket` |
 | Learning Center | `kuis-*`, `kelas-eksternal`, `peringkat-quiz`, `sertifikat`, `urutan-soal` |
 | Desain 3D dan AV | `desain3d*`, `led-*`, `av-*`, `proyektor-*`, `sld*` |

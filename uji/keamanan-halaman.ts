@@ -73,7 +73,7 @@ async function main() {
   const tata = baca('app/layout.tsx'), portal = baca('app/(portal)/layout.tsx'), gerbang = baca('app/(portal)/_kerangka/GerbangPortal.tsx'), kait = baca('app/(portal)/_kerangka/useKerangkaPortal.ts');
   cek('skrip tema awal membawa kode acak', /<script nonce=\{nonce\}/.test(tata));
   cek('server menentukan ada tidaknya cookie sesi', /cookies\(\)\)\.get\('ivp_session'\)/.test(portal) && /<GerbangPortal adaSesi=\{adaSesi\}>/.test(portal));
-  cek('tanpa cookie: langsung login, tidak bertanya sesi ke server', /if \(!adaSesi\) \{ if \(parsed\) clearSession\(\); return; \}\n\s*if \(!parsed\) parsed = await verifySessionFromCookie/.test(kait) && /useState\(adaSesi\)/.test(kait));
+  cek('tanpa cookie: langsung login, tidak bertanya sesi ke server', /if \(!adaSesi\) \{ if \(parsed\) clearSession\(\); return; \}\n\s*if \(!parsed\) parsed = await sambungSesi/.test(kait) && /useState\(adaSesi\)/.test(kait));
   cek('kode dashboard tidak ikut terunduh bersama login', !/^import (?!type)[^\n]*KerangkaPortal'/m.test(gerbang.replace(/^import \{ useKerangkaPortal[^\n]*$/m, '')) && /import\('\.\/KerangkaPortal'\)/.test(gerbang));
   tanamPengaturanAwal([{ key: 'merek', value: JSON.stringify({ namaPlatform: 'Merek Uji', warnaUtama: 5, asing: 'x' }) }]);
   cek('merek dari server langsung terpakai, isi aneh diabaikan', merek().namaPlatform === 'Merek Uji' && merek().warnaUtama === MEREK_BAWAAN.warnaUtama && !('asing' in merek()));

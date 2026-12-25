@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { supabase, SESI_HABIS } from '@/lib/supabase/klien';
-import { setSession, clearSession, getSession, verifySessionFromCookie, cekSesiServer } from '@/lib/auth/sesi';
+import { setSession, clearSession, getSession, sambungSesi, cekSesiServer } from '@/lib/auth/sesi';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import type { User, MenuItem } from '../dashboard/_components/shared';
@@ -45,6 +45,7 @@ export function useKerangkaPortal(adaSesi: boolean) {
     window.setTimeout(() => setDasborMuncul(false), 1200);
   }, [router]);
   const [loading, setLoading] = useState(adaSesi);
+  const [serverPutus, setServerPutus] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const [tourVisible, setTourVisible] = useState(false);
   const [tourHighlightKey, setTourHighlightKey] = useState<string | null>(null);
@@ -215,7 +216,7 @@ export function useKerangkaPortal(adaSesi: boolean) {
     const load = async () => {
       let parsed = getSession<User>();
       if (!adaSesi) { if (parsed) clearSession(); return; }
-      if (!parsed) parsed = await verifySessionFromCookie<User>();
+      if (!parsed) parsed = await sambungSesi<User>({ dibatalkan: () => batal, saatPutus: setServerPutus });
       if (batal) return;
       if (!parsed) { setLoading(false); return; }
       autoNavigatedRef.current = true;
@@ -275,7 +276,7 @@ export function useKerangkaPortal(adaSesi: boolean) {
   const internalMenuItems = visibleMenuItems.filter(m => INTERNAL_DAILY_KEYS.includes(m.key));
   const learningMenuItems = visibleMenuItems.filter(m => LEARNING_KEYS.includes(m.key));
   return {
-    loading, merek, isLoggedIn, setCurrentUser, autoNavigatedRef, masukKeDashboard, currentUser, setShowSidebar,
+    loading, serverPutus, merek, isLoggedIn, setCurrentUser, autoNavigatedRef, masukKeDashboard, currentUser, setShowSidebar,
     pindahKe, handleNotifNavigate, showSidebar, setShowUserProfile, handleLogout, layarPenuh, berandaTersorot, visibleMenuItems,
     aktifUrl, isFullAccess, pendingRequests, handleMenuClick, isAdmin, pendingUsers, setAdminPanelTab, setShowAdminPanel,
     showAdminPanel, adminPanelTab, showUserProfile, dasborMuncul, tourVisible, modulAktif, asistenAtasan, setShowTour,

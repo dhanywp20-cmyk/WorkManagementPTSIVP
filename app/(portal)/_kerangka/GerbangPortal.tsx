@@ -35,7 +35,7 @@ const siapkanKerangka = () => { muatKerangka().catch(() => {}); };
 
 export function GerbangPortal({ adaSesi, children }: { adaSesi: boolean; children: React.ReactNode }) {
   const p = useKerangkaPortal(adaSesi);
-  const { loading, merek, isLoggedIn, setCurrentUser, autoNavigatedRef, masukKeDashboard, lisensi } = p;
+  const { loading, serverPutus, merek, isLoggedIn, setCurrentUser, autoNavigatedRef, masukKeDashboard, lisensi } = p;
   const merekSiap = useMerekSiap();
   const siap = useKerangkaSiap(adaSesi || isLoggedIn);
 
@@ -45,6 +45,15 @@ export function GerbangPortal({ adaSesi, children }: { adaSesi: boolean; childre
         <div className="flex flex-col items-center gap-5" style={{ animation: 'fadeIn 400ms ease 200ms both' }}>
           <LogoMerek ukuran="lg" />
           <div role="status" aria-label="Memuat" className="pemuat-bilah w-28" style={{ '--merek-utama': merek.warnaUtama } as React.CSSProperties} />
+          {loading && serverPutus && (
+            <div role="alert" className="flex flex-col items-center gap-3 px-6 text-center text-sm text-slate-600">
+              <p>Server belum dapat dihubungi. Sesi Anda tetap tersimpan dan akan tersambung kembali secara otomatis.</p>
+              <button type="button" onClick={() => window.location.reload()}
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-700 hover:bg-slate-50">
+                Coba sekarang
+              </button>
+            </div>
+          )}
         </div>
       </div>
     );

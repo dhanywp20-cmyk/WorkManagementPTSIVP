@@ -55,19 +55,39 @@ export function getSession<T = Record<string, unknown>>(): T | null {
   }
 }
 
-export async function verifySessionFromCookie<T = Record<string, unknown>>(): Promise<T | null> {
+async function verifySessionFromCookie<T>(): Promise<T | 'habis' | 'gagal'> {
   try {
     const res = await fetch('/api/auth/session', { credentials: 'include' });
-    if (!res.ok) return null;
+    if (res.status === 401) return 'habis';
+    if (!res.ok) return 'gagal';
     const { user, db_token } = await res.json();
-    if (user) {
-      setSession(user);
-      setDbToken(db_token ?? null);
-    }
-    return user ?? null;
+    if (!user) return 'habis';
+    setSession(user);
+    setDbToken(db_token ?? null);
+    return user;
   } catch {
-    return null;
+    return 'gagal';
   }
+}
+
+const JEDA_SAMBUNG_MS = [2000, 4000, 8000, 15_000];
+
+export interface OpsiSambung {
+  dibatalkan: () => boolean;
+  saatPutus: (putus: boolean) => void;
+  jedaMs?: number[];
+}
+
+export async function sambungSesi<T = Record<string, unknown>>({ dibatalkan, saatPutus, jedaMs = JEDA_SAMBUNG_MS }: OpsiSambung): Promise<T | null> {
+  for (let percobaan = 0; !dibatalkan(); percobaan++) {
+    const hasil = await verifySessionFromCookie<T>();
+    if (dibatalkan()) return null;
+    saatPutus(hasil === 'gagal');
+    if (hasil === 'habis') return null;
+    if (hasil !== 'gagal') return hasil;
+    await new Promise(lanjut => setTimeout(lanjut, jedaMs[Math.min(percobaan, jedaMs.length - 1)]));
+  }
+  return null;
 }
 
 export async function cekSesiServer(): Promise<'sah' | 'habis' | 'gagal'> {

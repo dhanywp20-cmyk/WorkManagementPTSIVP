@@ -23,6 +23,9 @@ integrasi (WhatsApp, Telegram, AI).
 - Verifikasi dua langkah (TOTP) tersedia dan dapat diwajibkan untuk admin.
 - Token sesi dibuat acak dan hanya hash SHA-256-nya yang disimpan di server. Cookie sesi
   memakai `HttpOnly`, `Secure`, dan `SameSite=Lax`, serta berlaku 30 hari.
+- Bila database tidak dapat dihubungi, `/api/auth/session` membalas 503 tanpa data pengguna dan
+  tanpa token. Akses tidak diberikan, dan sesi yang masih sah tidak dihapus. Balasan 401 hanya
+  untuk sesi yang tidak ada, kedaluwarsa, atau akunnya belum aktif.
 - Kode reset kata sandi berlaku 10 menit dan disimpan sebagai hash.
 
 ### Hak akses

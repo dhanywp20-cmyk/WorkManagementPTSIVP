@@ -30,7 +30,7 @@ cek('setLoading(false) SEBELUM kueri profil', iTampil > 0 && iProfil > iTampil);
 cek('profil & pimpinan dimuat bersamaan (Promise.all)', /Promise\.all\(\[\s*supabase\.from\('users'\)\.select\('id,username/.test(load));
 cek('objek user hanya diganti bila isinya berubah', /beda \? \{ \.\.\.lama, \.\.\.segar \} : lama/.test(load));
 cek('efek dibatalkan saat unmount', /useEffect\(\(\) => \{\s+let batal = false;\s+const load = async/.test(portal) && /load\(\);\s+return \(\) => \{ batal = true; \};/.test(portal));
-cek('sesi tab dipakai lebih dulu, cookie hanya bila kosong', /let parsed = getSession<User>\(\);\s*if \(!adaSesi\) \{[^\n]*return; \}\s*if \(!parsed\) parsed = await verifySessionFromCookie/.test(load));
+cek('sesi tab dipakai lebih dulu, cookie hanya bila kosong', /let parsed = getSession<User>\(\);\s*if \(!adaSesi\) \{[^\n]*return; \}\s*if \(!parsed\) parsed = await sambungSesi/.test(load));
 cek('layar memuat tanpa kartu & tertunda 200 ms', /animation: 'fadeIn 400ms ease 200ms both'/.test(portal) && !/Memuat portal\.\.\./.test(portal));
 
 console.log('\n3. Animasi sukses login');
