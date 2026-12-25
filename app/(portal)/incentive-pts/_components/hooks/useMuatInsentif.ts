@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import {
   IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, fetchIncentiveProjects, fetchTranches, fetchVisibleSplits,
   fetchSupportFromTickets, jendelaSupportTahap, fetchLateTickets, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek,
@@ -10,24 +11,26 @@ import { type CurrentUser } from '../aturan-halaman';
 
 export interface MuatInsentifKonteks {
   allUsers: CurrentUser[];
-  setAllSplits: import("react").Dispatch<import("react").SetStateAction<IncentiveSplit[]>>;
-  setAllUsers: import("react").Dispatch<import("react").SetStateAction<CurrentUser[]>>;
-  setDetailProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-  setDetailSplits: import("react").Dispatch<import("react").SetStateAction<IncentiveSplit[]>>;
-  setDetailSupports: import("react").Dispatch<import("react").SetStateAction<{ tahunKe: number; dari: string | null; sampai: string | null; orang: { user_id: string; user_name: string; }[]; }[]>>;
-  setDetailTranches: import("react").Dispatch<import("react").SetStateAction<IncentiveTranche[]>>;
-  setLateTickets: import("react").Dispatch<import("react").SetStateAction<LateTicketLink[]>>;
-  setLoading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setProjects: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[]>>;
-  setPtsTeamMappings: import("react").Dispatch<import("react").SetStateAction<{ staff_user_id: string; supervisor_user_id: string; }[]>>;
-  setSkema: import("react").Dispatch<import("react").SetStateAction<SkemaInsentif | null>>;
-  setSupportMap: import("react").Dispatch<import("react").SetStateAction<Map<string, Set<string>>>>;
-  setTranches: import("react").Dispatch<import("react").SetStateAction<(IncentiveTranche & { project: IncentiveProjectRow; })[]>>;
+  setAllSplits: Dispatch<SetStateAction<IncentiveSplit[]>>;
+  setAllUsers: Dispatch<SetStateAction<CurrentUser[]>>;
+  setDetailProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+  setDetailSplits: Dispatch<SetStateAction<IncentiveSplit[]>>;
+  setDetailSupports: Dispatch<SetStateAction<{ tahunKe: number; dari: string | null; sampai: string | null; orang: { user_id: string; user_name: string; }[]; }[]>>;
+  setDetailTranches: Dispatch<SetStateAction<IncentiveTranche[]>>;
+  setLateTickets: Dispatch<SetStateAction<LateTicketLink[]>>;
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  setProjects: Dispatch<SetStateAction<IncentiveProjectRow[]>>;
+  setPtsTeamMappings: Dispatch<SetStateAction<{ staff_user_id: string; supervisor_user_id: string; }[]>>;
+  setSkema: Dispatch<SetStateAction<SkemaInsentif | null>>;
+  setSupportMap: Dispatch<SetStateAction<Map<string, Set<string>>>>;
+  setTranches: Dispatch<SetStateAction<(IncentiveTranche & { project: IncentiveProjectRow; })[]>>;
   skema: SkemaInsentif | null;
 }
 
-export function useMuatInsentif(k: MuatInsentifKonteks) {
-  const { allUsers, setAllSplits, setAllUsers, setDetailProject, setDetailSplits, setDetailSupports, setDetailTranches, setLateTickets, setLoading, setProjects, setPtsTeamMappings, setSkema, setSupportMap, setTranches, skema } = k;
+export function useMuatInsentif({
+  allUsers, setAllSplits, setAllUsers, setDetailProject, setDetailSplits, setDetailSupports, setDetailTranches,
+  setLateTickets, setLoading, setProjects, setPtsTeamMappings, setSkema, setSupportMap, setTranches, skema,
+}: MuatInsentifKonteks) {
   const loadAll = async () => {
     setLoading(true);
     const [projRes, trancheRes, splitRes, lateRes, sk] = await Promise.all([

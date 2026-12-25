@@ -1,10 +1,11 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 
 export interface ModalHasilGenerateMassalProps {
   bulkGenerateResult: { tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null;
-  setBulkGenerateResult: import("react").Dispatch<import("react").SetStateAction<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
+  setBulkGenerateResult: Dispatch<SetStateAction<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
 }
 
 function Bagian({ judul, warna, isi }: { judul: string; warna: string; isi: string[] }) {

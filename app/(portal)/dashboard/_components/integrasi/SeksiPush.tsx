@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { type StatusRahasia } from './IntegrasiInline';
 import { Ikon } from '@/components/ui/Ikon';
 import { type ConfirmState } from '@/components';
@@ -13,7 +14,7 @@ export interface SeksiPushProps {
   pushPesan: { tipe: "ok" | "gagal"; teks: string; } | null;
   rahasia: Record<string, StatusRahasia>;
   seksi: "kanal" | "wa" | "tg" | "push" | "tim" | "ai";
-  setConfirmState: import("react").Dispatch<import("react").SetStateAction<ConfirmState | null>>;
+  setConfirmState: Dispatch<SetStateAction<ConfirmState | null>>;
   simpanRahasia: (kunci: string, nilai: string) => Promise<void>;
 }
 

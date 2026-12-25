@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { PageHeader } from '@/components';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { Reminder } from '../shared';
@@ -11,7 +12,7 @@ export interface KepalaJadwalProps {
   mulaiRequestJadwal: () => void;
   myActiveReminders: Reminder[];
   pendingReviewCount: number;
-  setShowBellPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setShowBellPopup: Dispatch<SetStateAction<boolean>>;
   view: "list" | "form";
 }
 

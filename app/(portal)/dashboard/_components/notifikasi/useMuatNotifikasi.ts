@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, type Dispatch, type SetStateAction } from 'react';
 import { urlBoleh } from '@/lib/lisensi/klien';
 import { ingat } from '@/lib/umum/cache-singkat';
 import { supabase } from '@/lib/supabase/klien';
@@ -19,17 +19,20 @@ export interface MuatNotifikasiKonteks {
   kunciLingkup: string;
   lingkupKu: string[];
   roleLC: string;
-  setPersonalNotifs: import("react").Dispatch<import("react").SetStateAction<NotificationItem[]>>;
-  setPutaranMuat: import("react").Dispatch<import("react").SetStateAction<number>>;
-  setReminderNotifs: import("react").Dispatch<import("react").SetStateAction<NotificationItem[]>>;
-  setRequireNotifs: import("react").Dispatch<import("react").SetStateAction<NotificationItem[]>>;
-  setReviewNotifs: import("react").Dispatch<import("react").SetStateAction<NotificationItem[]>>;
-  setTicketNotifs: import("react").Dispatch<import("react").SetStateAction<NotificationItem[]>>;
+  setPersonalNotifs: Dispatch<SetStateAction<NotificationItem[]>>;
+  setPutaranMuat: Dispatch<SetStateAction<number>>;
+  setReminderNotifs: Dispatch<SetStateAction<NotificationItem[]>>;
+  setRequireNotifs: Dispatch<SetStateAction<NotificationItem[]>>;
+  setReviewNotifs: Dispatch<SetStateAction<NotificationItem[]>>;
+  setTicketNotifs: Dispatch<SetStateAction<NotificationItem[]>>;
   teamType: string;
 }
 
-export function useMuatNotifikasi(k: MuatNotifikasiKonteks) {
-  const { batasiLingkup, bolehJadwal, bolehRequire, bolehReview, bolehTiket, currentUser, isAdmin, kunciLingkup, lingkupKu, roleLC, setPersonalNotifs, setPutaranMuat, setReminderNotifs, setRequireNotifs, setReviewNotifs, setTicketNotifs, teamType } = k;
+export function useMuatNotifikasi({
+  batasiLingkup, bolehJadwal, bolehRequire, bolehReview, bolehTiket, currentUser, isAdmin, kunciLingkup, lingkupKu,
+  roleLC, setPersonalNotifs, setPutaranMuat, setReminderNotifs, setRequireNotifs, setReviewNotifs, setTicketNotifs,
+  teamType,
+}: MuatNotifikasiKonteks) {
   const fetchAll = useCallback(async () => {
     let assignedName: string = currentUser.full_name;
     let memberTeamType: string = teamType;

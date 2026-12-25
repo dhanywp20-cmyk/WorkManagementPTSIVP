@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon } from '@/components/ui/Ikon';
 import { SalesPicker } from '@/components';
 import { BRAND_OPTIONS } from '@/lib/proyek/brand-routing';
@@ -12,8 +13,8 @@ export interface KolomInfoProyekBaruProps {
   form: InitialFormType;
   isInternalSalesGuest: boolean;
   salesGuestUsers: { id: string; full_name: string; username: string; sales_division?: string; is_internal_sales?: boolean; }[];
-  setDueDateForm: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setForm: import("react").Dispatch<import("react").SetStateAction<InitialFormType>>;
+  setDueDateForm: Dispatch<SetStateAction<string>>;
+  setForm: Dispatch<SetStateAction<InitialFormType>>;
 }
 
 export function KolomInfoProyekBaru({ currentUser, dueDateForm, form, isInternalSalesGuest, salesGuestUsers, setDueDateForm, setForm }: KolomInfoProyekBaruProps) {

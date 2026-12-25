@@ -1,13 +1,14 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { Question } from '../shared';
 
 export interface KepalaTambahSoalProps {
   questions: Question[];
   rootFolders: string[];
-  setShowAddManual: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowGenerate: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setShowAddManual: Dispatch<SetStateAction<boolean>>;
+  setShowGenerate: Dispatch<SetStateAction<boolean>>;
 }
 
 export function KepalaTambahSoal({ questions, rootFolders, setShowAddManual, setShowGenerate }: KepalaTambahSoalProps) {

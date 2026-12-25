@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { bisaDiklik } from '@/components/ui/bisa-diklik';
 import { ReviewForm } from './shared';
@@ -7,8 +8,8 @@ import { ReviewForm } from './shared';
 export interface PopupNotifikasiReviewProps {
   isTeam: boolean;
   myPendingReviews: ReviewForm[];
-  setDetailReview: import("react").Dispatch<import("react").SetStateAction<ReviewForm | null>>;
-  setShowNotificationPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setDetailReview: Dispatch<SetStateAction<ReviewForm | null>>;
+  setShowNotificationPopup: Dispatch<SetStateAction<boolean>>;
   showNotificationPopup: boolean;
 }
 

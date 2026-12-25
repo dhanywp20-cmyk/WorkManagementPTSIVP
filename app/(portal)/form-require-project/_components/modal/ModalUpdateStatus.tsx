@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { User, ProjectRequest, getRoomStatus, getRoomAssignName, statusConfig } from '../shared';
 
@@ -10,8 +11,8 @@ export interface ModalUpdateStatusProps {
   handleStatusUpdate: (req: ProjectRequest, newStatus: string, roomIdx?: number) => Promise<void>;
   isTeamPTS: boolean;
   selectedNewStatus: string;
-  setSelectedNewStatus: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setStatusUpdateModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; roomIdx: number; }>>;
+  setSelectedNewStatus: Dispatch<SetStateAction<string>>;
+  setStatusUpdateModal: Dispatch<SetStateAction<{ open: boolean; req: ProjectRequest | null; roomIdx: number; }>>;
   statusUpdateModal: { open: boolean; req: ProjectRequest | null; roomIdx: number; };
 }
 

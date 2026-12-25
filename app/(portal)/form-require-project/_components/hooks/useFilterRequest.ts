@@ -12,8 +12,9 @@ export interface FilterRequestKonteks {
   searchQuery: string;
 }
 
-export function useFilterRequest(k: FilterRequestKonteks) {
-  const { filterStatus, filterYear, filterMonth, filterHandler, searchQuery } = k;
+export function useFilterRequest({
+  filterStatus, filterYear, filterMonth, filterHandler, searchQuery,
+}: FilterRequestKonteks) {
   const [searchSales, setSearchSales] = useState(() => {
     try { return sessionStorage.getItem('frp_searchSales') || ''; } catch { return ''; }
   });

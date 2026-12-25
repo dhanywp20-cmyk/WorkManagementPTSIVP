@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { User, QuizSession } from '../shared';
@@ -12,10 +13,10 @@ export interface ModalAlihkanSesiProps {
   reassignSource: QuizSession | null;
   reassigning: boolean;
   roleLabel: Record<string, string>;
-  setCariAnggotaUlang: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setCariDivisiUlang: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setReassignForm: import("react").Dispatch<import("react").SetStateAction<{ session_name: string; timer_minutes: number; passing_grade: number; allow_retake: boolean; acak_soal: boolean; target_mode: "all" | "role" | "user" | "division"; target_roles: string[]; target_user_ids: string[]; target_divisions: string[]; open_at: string; close_at: string; }>>;
-  setShowReassign: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setCariAnggotaUlang: Dispatch<SetStateAction<string>>;
+  setCariDivisiUlang: Dispatch<SetStateAction<string>>;
+  setReassignForm: Dispatch<SetStateAction<{ session_name: string; timer_minutes: number; passing_grade: number; allow_retake: boolean; acak_soal: boolean; target_mode: "all" | "role" | "user" | "division"; target_roles: string[]; target_user_ids: string[]; target_divisions: string[]; open_at: string; close_at: string; }>>;
+  setShowReassign: Dispatch<SetStateAction<boolean>>;
   showReassign: boolean;
   teamUsers: User[];
   uniqueDivisions: any[];

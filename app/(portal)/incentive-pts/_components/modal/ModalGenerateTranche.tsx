@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { ModalPortal } from '@/components';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { IncentiveProjectRow, generateTranches, petaPorsiBerlaku, type SkemaInsentif, formatRupiah } from '../perhitungan';
@@ -9,8 +10,8 @@ export interface ModalGenerateTrancheProps {
   generateProject: IncentiveProjectRow | null;
   generating: boolean;
   handleGenerateTranches: () => Promise<void>;
-  setGenerateProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-  setShowGenerateModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setGenerateProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+  setShowGenerateModal: Dispatch<SetStateAction<boolean>>;
   showGenerateModal: boolean;
   skema: SkemaInsentif | null;
 }

@@ -20,8 +20,7 @@ export interface DetailChecklistKonteks {
   onKembali: () => void;
 }
 
-export function useDetailChecklist(k: DetailChecklistKonteks) {
-  const { id, onBerubah, namaSaya, beritahu, onKembali } = k;
+export function useDetailChecklist({ id, onBerubah, namaSaya, beritahu, onKembali }: DetailChecklistKonteks) {
   const [detail, setDetail] = useState<ChecklistDetail | null>(null);
   const [galat, setGalat] = useState('');
   const [sedangId, setSedangId] = useState<string | null>(null);

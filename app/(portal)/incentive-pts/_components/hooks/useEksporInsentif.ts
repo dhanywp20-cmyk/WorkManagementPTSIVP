@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { managerUtama } from '@/lib/notifikasi/penerima-admin';
 import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, ambilSumberSupport, supportUntukProyek } from '../perhitungan';
 import { type CurrentUser } from '../aturan-halaman';
@@ -13,16 +14,18 @@ export interface EksporInsentifKonteks {
   mySplitsInYear: IncentiveSplit[];
   notify: (type: "success" | "error", msg: string) => void;
   projects: IncentiveProjectRow[];
-  setExporting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setExportingSaya: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setExporting: Dispatch<SetStateAction<boolean>>;
+  setExportingSaya: Dispatch<SetStateAction<boolean>>;
   pilihanEkspor: PilihanEkspor;
   tahunAktif: number;
   trancheById: Map<string, IncentiveTranche & { project: IncentiveProjectRow; }>;
   tranches: (IncentiveTranche & { project: IncentiveProjectRow; })[];
 }
 
-export function useEksporInsentif(k: EksporInsentifKonteks) {
-  const { allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, pilihanEkspor, tahunAktif, trancheById, tranches } = k;
+export function useEksporInsentif({
+  allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, pilihanEkspor,
+  tahunAktif, trancheById, tranches,
+}: EksporInsentifKonteks) {
   const lingkupBrand = currentUser?.incentive_brand_scope;
   const calonEkspor = proyekUntukEkspor(projects, new Set(tranches.map(t => t.project_id)), pilihanEkspor, lingkupBrand);
   const siapkanDataExport = async () => {

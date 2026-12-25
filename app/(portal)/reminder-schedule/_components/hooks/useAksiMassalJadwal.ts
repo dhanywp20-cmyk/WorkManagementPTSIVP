@@ -1,21 +1,21 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { Reminder } from '../shared';
 
 export interface AksiMassalJadwalKonteks {
   filteredReminders: Reminder[];
   notify: (type: "success" | "error", msg: string) => void;
-  selectedIds: Set<string>;
-  setBulkConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setBulkDeleting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setReminders: import("react").Dispatch<import("react").SetStateAction<Reminder[]>>;
-  setSelectMode: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSelectedIds: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
+  setReminders: Dispatch<SetStateAction<Reminder[]>>;
 }
 
-export function useAksiMassalJadwal(k: AksiMassalJadwalKonteks) {
-  const { filteredReminders, notify, selectedIds, setBulkConfirm, setBulkDeleting, setReminders, setSelectMode, setSelectedIds } = k;
+export function useAksiMassalJadwal({ filteredReminders, notify, setReminders }: AksiMassalJadwalKonteks) {
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+  const [selectMode, setSelectMode] = useState(false);
+  const [bulkConfirm, setBulkConfirm] = useState(false);
+
   const jalankanBulkDelete = async () => {
     setBulkConfirm(false); setBulkDeleting(true);
     const ids = Array.from(selectedIds);
@@ -37,5 +37,8 @@ export function useAksiMassalJadwal(k: AksiMassalJadwalKonteks) {
   const toggleSelectAll = () => setSelectedIds(prev =>
     prev.size === filteredReminders.length ? new Set() : new Set(filteredReminders.map(r => r.id))
   );
-  return { jalankanBulkDelete, toggleSelectId, toggleSelectAll };
+  return {
+    jalankanBulkDelete, toggleSelectId, toggleSelectAll, selectedIds, setSelectedIds, bulkDeleting, selectMode,
+    setSelectMode, bulkConfirm, setBulkConfirm,
+  };
 }

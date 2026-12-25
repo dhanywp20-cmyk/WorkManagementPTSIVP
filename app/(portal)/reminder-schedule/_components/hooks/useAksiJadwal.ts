@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { Reminder, TeamUser, PRIORITY_CONFIG, STATUS_CONFIG, formatDate, sendFonnteWA } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
 import { logAudit } from '@/lib/audit/catat';
@@ -13,18 +14,20 @@ export interface AksiJadwalKonteks {
   filteredReminders: Reminder[];
   notify: (type: "success" | "error", msg: string) => void;
   reminders: Reminder[];
-  rescheduleTarget: Reminder | null;
-  setDetailReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setEditingReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setExtraDates: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-  setFormData: import("react").Dispatch<import("react").SetStateAction<Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">>>;
-  setRescheduleTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setSendingWA: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setShowFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setDetailReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setEditingReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setExtraDates: Dispatch<SetStateAction<string[]>>;
+  setFormData: Dispatch<SetStateAction<Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">>>;
+  setShowFormModal: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useAksiJadwal(k: AksiJadwalKonteks) {
-  const { currentUser, fetchRemindersQuiet, filteredReminders, notify, reminders, rescheduleTarget, setDetailReminder, setEditingReminder, setExtraDates, setFormData, setRescheduleTarget, setSendingWA, setShowFormModal } = k;
+export function useAksiJadwal({
+  currentUser, fetchRemindersQuiet, filteredReminders, notify, reminders, setDetailReminder, setEditingReminder,
+  setExtraDates, setFormData, setShowFormModal,
+}: AksiJadwalKonteks) {
+  const [rescheduleTarget, setRescheduleTarget] = useState<Reminder | null>(null);
+  const [sendingWA, setSendingWA]           = useState<string | null>(null);
+
   const openEdit = (r: Reminder) => {
     setEditingReminder(r);
     const sebatch = r.batch_id ? reminders.filter(x => x.batch_id === r.batch_id) : [r];
@@ -178,5 +181,5 @@ export function useAksiJadwal(k: AksiJadwalKonteks) {
     };
     loadXLSX(runExport, () => notify('error', 'Gagal memuat library Excel.'));
   };
-  return { openEdit, handleReschedule, handleSendWA, handleExportExcel };
+  return { openEdit, handleReschedule, handleSendWA, handleExportExcel, rescheduleTarget, setRescheduleTarget, sendingWA };
 }

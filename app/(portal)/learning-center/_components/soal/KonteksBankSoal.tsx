@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type JSX, type Dispatch, type SetStateAction } from 'react';
 import { Material, Question, FolderNode, DialogState } from '../shared';
 
 export interface NilaiKonteksBankSoal {
@@ -9,7 +9,7 @@ export interface NilaiKonteksBankSoal {
     editQ: Question | null;
     expandedBatches: Set<string>;
     filteredQuestions: Question[];
-    generatePanelJSX: import("react").JSX.Element;
+    generatePanelJSX: JSX.Element;
     kolomUrutanAda: boolean;
     menyimpanUrutan: string | null;
     questions: Question[];
@@ -22,12 +22,12 @@ export interface NilaiKonteksBankSoal {
     viewMaterials: Material[];
   };
   ubah: {
-    setDialog: import("react").Dispatch<import("react").SetStateAction<DialogState>>;
-    setEditQ: import("react").Dispatch<import("react").SetStateAction<Question | null>>;
-    setExpandedBatches: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
-    setRenameFolder: import("react").Dispatch<import("react").SetStateAction<{ oldName: string; newName: string; } | null>>;
-    setSelectedMat: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setSelectedSubFolder: import("react").Dispatch<import("react").SetStateAction<string | null>>;
+    setDialog: Dispatch<SetStateAction<DialogState>>;
+    setEditQ: Dispatch<SetStateAction<Question | null>>;
+    setExpandedBatches: Dispatch<SetStateAction<Set<string>>>;
+    setRenameFolder: Dispatch<SetStateAction<{ oldName: string; newName: string; } | null>>;
+    setSelectedMat: Dispatch<SetStateAction<string>>;
+    setSelectedSubFolder: Dispatch<SetStateAction<string | null>>;
   };
   aksi: {
     buangDraf: (kunci: string) => void;

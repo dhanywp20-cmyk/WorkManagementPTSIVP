@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components';
 import { ReviewForm } from './shared';
 
@@ -7,9 +8,9 @@ export interface ModalHapusReviewProps {
   deleteConfirmText: string;
   deleteTarget: ReviewForm | null;
   handleDelete: () => Promise<void>;
-  setDeleteConfirmText: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDeleteTarget: import("react").Dispatch<import("react").SetStateAction<ReviewForm | null>>;
-  setShowDeleteModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setDeleteConfirmText: Dispatch<SetStateAction<string>>;
+  setDeleteTarget: Dispatch<SetStateAction<ReviewForm | null>>;
+  setShowDeleteModal: Dispatch<SetStateAction<boolean>>;
   showDeleteModal: boolean;
 }
 

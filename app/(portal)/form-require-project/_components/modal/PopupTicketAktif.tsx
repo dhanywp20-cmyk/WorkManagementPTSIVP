@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { ProjectRequest, statusConfig } from '../shared';
 
@@ -7,7 +8,7 @@ export interface PopupTicketAktifProps {
   formatDueDate: (dt: string) => string;
   handleOpenDetail: (req: ProjectRequest) => Promise<void>;
   requests: ProjectRequest[];
-  setShowTicketPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setShowTicketPopup: Dispatch<SetStateAction<boolean>>;
   showTicketPopup: boolean;
 }
 

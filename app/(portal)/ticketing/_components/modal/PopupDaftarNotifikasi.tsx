@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { bisaDiklik } from '@/components/ui/bisa-diklik';
 import { Ticket, formatDateTime, statusColors } from '../shared';
@@ -8,9 +9,9 @@ export interface PopupDaftarNotifikasiProps {
   currentUserTeamType: string;
   isTicketOverdue: (ticket: Ticket) => boolean;
   notifications: Ticket[];
-  setSelectedTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setShowNotifications: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowTicketDetailPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setSelectedTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setShowNotifications: Dispatch<SetStateAction<boolean>>;
+  setShowTicketDetailPopup: Dispatch<SetStateAction<boolean>>;
   showNotifications: boolean;
 }
 

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { supabase } from '@/lib/supabase/klien';
 import { ProjectRequest } from '../shared';
@@ -14,8 +15,8 @@ export interface KontrolAdminDetailProps {
   isTeamPTS: boolean;
   notify: (type: "success" | "error" | "info", msg: string) => void;
   selectedRequest: ProjectRequest;
-  setAssignModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; roomIdx: number; }>>;
-  setSelectedRequest: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
+  setAssignModal: Dispatch<SetStateAction<{ open: boolean; req: ProjectRequest | null; roomIdx: number; }>>;
+  setSelectedRequest: Dispatch<SetStateAction<ProjectRequest | null>>;
 }
 
 export function KontrolAdminDetail({ detailDueStatus, detailRoomIdx, detailRoomStatus, fetchRequests, formatDueDate, isPTS, isTeamPTS, notify, selectedRequest, setAssignModal, setSelectedRequest }: KontrolAdminDetailProps) {

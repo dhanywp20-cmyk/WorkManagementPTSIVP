@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import type { TablesUpdate } from '@/types/database';
 import { Reminder, TeamUser, sendFonnteWA, fetchManagerTargets } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
@@ -16,19 +17,22 @@ export interface TinjauInternalKonteks {
   internalRejectReason: string;
   internalRejectTarget: Reminder | null;
   notify: (type: "success" | "error", msg: string) => void;
-  setAdminRejectReason: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setAdminRejectSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setAdminRejectTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setInternalApproveSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setInternalApproveTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setInternalRejectReason: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInternalRejectSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setInternalRejectTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setAdminRejectReason: Dispatch<SetStateAction<string>>;
+  setAdminRejectSaving: Dispatch<SetStateAction<boolean>>;
+  setAdminRejectTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setInternalApproveSaving: Dispatch<SetStateAction<boolean>>;
+  setInternalApproveTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setInternalRejectReason: Dispatch<SetStateAction<string>>;
+  setInternalRejectSaving: Dispatch<SetStateAction<boolean>>;
+  setInternalRejectTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setSaving: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useTinjauInternal(k: TinjauInternalKonteks) {
-  const { adminRejectReason, adminRejectTarget, currentUser, fetchRemindersQuiet, internalRejectReason, internalRejectTarget, notify, setAdminRejectReason, setAdminRejectSaving, setAdminRejectTarget, setInternalApproveSaving, setInternalApproveTarget, setInternalRejectReason, setInternalRejectSaving, setInternalRejectTarget, setSaving } = k;
+export function useTinjauInternal({
+  adminRejectReason, adminRejectTarget, currentUser, fetchRemindersQuiet, internalRejectReason, internalRejectTarget,
+  notify, setAdminRejectReason, setAdminRejectSaving, setAdminRejectTarget, setInternalApproveSaving,
+  setInternalApproveTarget, setInternalRejectReason, setInternalRejectSaving, setInternalRejectTarget, setSaving,
+}: TinjauInternalKonteks) {
   const handleInternalApprove = async (r: Reminder) => {
     setSaving(true);
     setInternalApproveSaving(true);

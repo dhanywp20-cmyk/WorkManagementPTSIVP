@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Status, Reminder, TeamUser, GuestUser, INCENTIVE_TRIGGER_CATEGORIES } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
 import { compressImage } from '@/lib/dokumen/kompres-gambar';
@@ -15,28 +16,32 @@ export interface UbahStatusKonteks {
   notify: (type: "success" | "error", msg: string) => void;
   pendingStatus: Status | null;
   reminders: Reminder[];
-  setBastDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setControllerBrand: import("react").Dispatch<import("react").SetStateAction<"cue" | "extron" | "wyrestorm" | null>>;
-  setDetailReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setDisplayType: import("react").Dispatch<import("react").SetStateAction<"led" | "lcd" | "mix" | null>>;
-  setInstallerDaerah: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInstallerName: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInstallerUserId: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setModeEditSaja: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setModePenyelesaian: import("react").Dispatch<import("react").SetStateAction<"onsite" | "remote" | null>>;
-  setPendingPhotoUrl: import("react").Dispatch<import("react").SetStateAction<string | undefined>>;
-  setPendingStatus: import("react").Dispatch<import("react").SetStateAction<Status | null>>;
-  setRequiresControllerAuto: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setRequiresMiddleware: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowModeModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setStatusPhoto: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setStatusPhotoPreview: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setUpdatingStatus: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setBastDate: Dispatch<SetStateAction<string>>;
+  setControllerBrand: Dispatch<SetStateAction<"cue" | "extron" | "wyrestorm" | null>>;
+  setDetailReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setDisplayType: Dispatch<SetStateAction<"led" | "lcd" | "mix" | null>>;
+  setInstallerDaerah: Dispatch<SetStateAction<string>>;
+  setInstallerName: Dispatch<SetStateAction<string>>;
+  setInstallerUserId: Dispatch<SetStateAction<string | null>>;
+  setModeEditSaja: Dispatch<SetStateAction<boolean>>;
+  setModePenyelesaian: Dispatch<SetStateAction<"onsite" | "remote" | null>>;
+  setPendingPhotoUrl: Dispatch<SetStateAction<string | undefined>>;
+  setPendingStatus: Dispatch<SetStateAction<Status | null>>;
+  setRequiresControllerAuto: Dispatch<SetStateAction<boolean>>;
+  setRequiresMiddleware: Dispatch<SetStateAction<boolean>>;
+  setShowModeModal: Dispatch<SetStateAction<boolean>>;
+  setStatusPhoto: Dispatch<SetStateAction<File | null>>;
+  setStatusPhotoPreview: Dispatch<SetStateAction<string | null>>;
+  setUpdatingStatus: Dispatch<SetStateAction<boolean>>;
   statusPhoto: File | null;
 }
 
-export function useUbahStatus(k: UbahStatusKonteks) {
-  const { currentUser, detailReminder, fetchRemindersQuiet, guestUsers, notify, pendingStatus, reminders, setBastDate, setControllerBrand, setDetailReminder, setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian, setPendingPhotoUrl, setPendingStatus, setRequiresControllerAuto, setRequiresMiddleware, setShowModeModal, setStatusPhoto, setStatusPhotoPreview, setUpdatingStatus, statusPhoto } = k;
+export function useUbahStatus({
+  currentUser, detailReminder, fetchRemindersQuiet, guestUsers, notify, pendingStatus, reminders, setBastDate,
+  setControllerBrand, setDetailReminder, setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId,
+  setModeEditSaja, setModePenyelesaian, setPendingPhotoUrl, setPendingStatus, setRequiresControllerAuto,
+  setRequiresMiddleware, setShowModeModal, setStatusPhoto, setStatusPhotoPreview, setUpdatingStatus, statusPhoto,
+}: UbahStatusKonteks) {
   const handleStatusChange = async (id: string, status: Status, photoUrl?: string) => {
     const sebelum = reminders.find(r => r.id === id);
 

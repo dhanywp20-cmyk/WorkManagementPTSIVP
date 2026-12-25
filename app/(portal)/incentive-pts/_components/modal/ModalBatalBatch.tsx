@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components';
 import { IncentiveProjectRow, IncentiveTranche } from '../perhitungan';
 
@@ -8,8 +9,8 @@ export interface ModalBatalBatchProps {
   jalankanBatalBatch: () => Promise<void>;
   ketikBatalBatch: string;
   membatalkan: boolean;
-  setBatalBatch: import("react").Dispatch<import("react").SetStateAction<number | null>>;
-  setKetikBatalBatch: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setBatalBatch: Dispatch<SetStateAction<number | null>>;
+  setKetikBatalBatch: Dispatch<SetStateAction<string>>;
   tranches: (IncentiveTranche & { project: IncentiveProjectRow; })[];
 }
 

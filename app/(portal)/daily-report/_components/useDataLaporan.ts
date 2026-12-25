@@ -24,8 +24,10 @@ export interface DataLaporanKonteks {
   teamUsers: TeamUser[];
 }
 
-export function useDataLaporan(k: DataLaporanKonteks) {
-  const { filterCategory, filterDate, filterDivision, filterHandler, filterProduct, filterSource, filterStatus, filterUser, lihatSemua, liveReminders, liveTickets, reports, searchProject, teamUsers } = k;
+export function useDataLaporan({
+  filterCategory, filterDate, filterDivision, filterHandler, filterProduct, filterSource, filterStatus, filterUser,
+  lihatSemua, liveReminders, liveTickets, reports, searchProject, teamUsers,
+}: DataLaporanKonteks) {
   const allRows = useMemo<FlatRow[]>(() => {
     const rows: FlatRow[] = [];
 

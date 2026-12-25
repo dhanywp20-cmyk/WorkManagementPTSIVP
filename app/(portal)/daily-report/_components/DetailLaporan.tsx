@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch } from 'react';
 import { Ikon } from '@/components/ui/Ikon';
 import { avc, ini, type FlatRow } from './BantuHalaman';
 import { Username } from '@/components';
@@ -15,7 +16,7 @@ export interface DetailLaporanProps {
   pimpinan: boolean;
   reports: DailyReport[];
   row: FlatRow;
-  setModalRow: import("react").Dispatch<any>;
+  setModalRow: Dispatch<any>;
 }
 
 export function DetailLaporan({ badge, c, linkedReport, openEditForm, openNewForm, pimpinan, reports, row, setModalRow }: DetailLaporanProps) {

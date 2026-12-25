@@ -10,7 +10,6 @@ import { muatKategoriInsentif } from '@/lib/incentive/scheme';
 import { syncRemindersToProjectProgress, triggersProjectProgress, type ReminderSnapshot } from '@/lib/checklist/sinkron-progress';
 import { kutipNilai, cobaIdentitas } from '@/lib/pengguna/identitas';
 import { Status, Reminder, TeamUser, GuestUser, resolveSupervisorsForProductType } from '../shared';
-import { type JadwalRequest } from '../permintaan/RequestJadwalModal';
 import { useAlurPersetujuan } from './useAlurPersetujuan';
 import { useAksiStatus } from './useAksiStatus';
 import { useSimpanJadwal } from './useSimpanJadwal';
@@ -43,10 +42,7 @@ export function useHalamanJadwal() {
   const [myIsInternalSales, setMyIsInternalSales] = useState(false);
   const [guestUsers, setGuestUsers]         = useState<GuestUser[]>([]);
   const [reminders, setReminders]           = useState<Reminder[]>([]);
-  const [listLoading, setListLoading]       = useState(false);
-  const [fetchError, setFetchError]         = useState<string|null>(null);
   const [saving, setSaving]                 = useState(false);
-  const [rescheduleTarget, setRescheduleTarget] = useState<Reminder | null>(null);
 
   const [view, setView]                     = useState<'list' | 'form'>('list');
   const [showFormModal, setShowFormModal]   = useState(false);
@@ -60,19 +56,7 @@ export function useHalamanJadwal() {
       return baru ? { ...prev, ...baru } : prev;
     });
   }, [reminders]);
-
-  const [tanyaLanjutan, setTanyaLanjutan] = useState<{
-    nama: string;
-    sebelumnya: Reminder[];
-    lanjut: (grup: string | null) => void;
-  } | null>(null);
-
-  const [langkahBuat, setLangkahBuat] = useState<'pilih' | 'cari' | null>(null);
-  const [buatUntukGuest, setBuatUntukGuest] = useState(false);
-  const [carianProyek, setCarianProyek] = useState('');
-  const [praPilihProyek, setPraPilihProyek] = useState<Reminder | null>(null);
   const [proyekLamaTerpilih, setProyekLamaTerpilih] = useState<Reminder[] | null>(null);
-  const [praFillGuest, setPraFillGuest] = useState<Partial<JadwalRequest> | null>(null);
 
   useEffect(() => {
     const q = searchParams.get('q');
@@ -85,32 +69,11 @@ export function useHalamanJadwal() {
     muatKategoriInsentif().then(() => { if (hidup) setKategoriDimuat(true); }).catch(() => {});
     return () => { hidup = false; };
   }, []);
-  const [searchDivisionSales, setSearchDivisionSales]       = useState('');
-  const [searchTeamHandler, setSearchTeamHandler] = useState('');
-  const [filterCategory, setFilterCategory] = useState<string>('all');
-  const [searchProduct, setSearchProduct] = useState('');
-  const [productFilter, setProductFilter] = useState<string | null>(null);
 
   const [calendarMonth, setCalendarMonth]   = useState(new Date());
   const [toast, setToast]                   = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
-  const [selectedCalDay, setSelectedCalDay] = useState<string | null>(null);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [bulkDeleting, setBulkDeleting] = useState(false);
-  const [selectMode, setSelectMode] = useState(false);
-  const [bulkConfirm, setBulkConfirm] = useState(false);
-  const [bulkTarget, setBulkTarget] = useState<'none' | 'ivp' | 'mvi' | 'ump'>('none');
   const [extraDates, setExtraDates] = useState<string[]>([]);
   const [calOnlyDay, setCalOnlyDay]         = useState<string | null>(null);
-  const [sendingWA, setSendingWA]           = useState<string | null>(null);
-
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [deleteTarget, setDeleteTarget]       = useState<Reminder | null>(null);
-  const [deleteConfirmText, setDeleteConfirmText] = useState('');
-
-  const [pendingStatus, setPendingStatus]   = useState<Status | null>(null);
-  const [statusPhoto, setStatusPhoto]       = useState<File | null>(null);
-  const [statusPhotoPreview, setStatusPhotoPreview] = useState<string | null>(null);
-  const [updatingStatus, setUpdatingStatus] = useState(false);
   const statusPhotoRef = useRef<HTMLInputElement>(null);
 
   const {
@@ -122,9 +85,6 @@ export function useHalamanJadwal() {
   } = useStateModePenyelesaian();
 
   const [showRequestModal, setShowRequestModal] = useState(false);
-  const [jumlahReviewSiap, setJumlahReviewSiap] = useState(false);
-  const pintasanTerpakai = useRef(false);
-  const [pendingReviewCount, setPendingReviewCount] = useState(0);
 
   const {
     approveTarget, setApproveTarget, approveBatchSiblings, setApproveBatchSiblings, approveAssignTo, setApproveAssignTo,
@@ -168,17 +128,12 @@ export function useHalamanJadwal() {
   const [formData, setFormData] = useState(emptyForm);
 
   const {
-    hasilCarianProyek, mulaiBuatReminder, mulaiRequestJadwal, konfirmasiProyekLama,
+    hasilCarianProyek, mulaiBuatReminder, mulaiRequestJadwal, konfirmasiProyekLama, langkahBuat, setLangkahBuat,
+    buatUntukGuest, carianProyek, setCarianProyek, praPilihProyek, setPraPilihProyek, praFillGuest, setPraFillGuest,
   } = useProyekLama({
-    buatUntukGuest, carianProyek, emptyForm, praPilihProyek, reminders, setBuatUntukGuest, setCarianProyek, setEditingReminder,
-    setExtraDates, setFormData, setLangkahBuat, setPraFillGuest, setPraPilihProyek, setProyekLamaTerpilih, setShowFormModal,
+    emptyForm, reminders, setEditingReminder, setExtraDates, setFormData, setProyekLamaTerpilih, setShowFormModal,
     setShowRequestModal,
   });
-
-  const [filterStatus, setFilterStatus]     = useState<Status | 'all'>('all');
-  const [filterYear, setFilterYear]         = useState<string>('all');
-  const [searchProject, setSearchProject]   = useState('');
-  const [searchSales, setSearchSales]       = useState('');
 
   useEffect(() => {
     const user = getSession<TeamUser>();
@@ -257,48 +212,50 @@ export function useHalamanJadwal() {
 
   const { fetchTeamUsers, fetchGuestUsers, fetchPTSCabangUsers } = useMuatPengguna({ setGuestUsers, setPtsCabangUsers, setTeamUsers });
 
-  const { fetchRemindersQuiet, fetchReminders } = useMuatJadwal({ currentUser, managerUserId, setFetchError, setListLoading, setReminders });
+  const { fetchRemindersQuiet, fetchReminders, listLoading, fetchError, setFetchError } = useMuatJadwal({ currentUser, managerUserId, setReminders });
 
   const [syncing, setSyncing] = useState<string | null>(null);
 
   const { syncKeIncentive } = siapkanSinkronInsentif({ setSyncing, notify, fetchRemindersQuiet, currentUser });
 
-  const {
-    resolveGrupInsentif, handleSave,
-  } = useSimpanJadwal({
-    bulkTarget, currentUser, editingReminder, emptyForm, extraDates, fetchRemindersQuiet, formData, guestUsers, notify,
-    progressTimelinePayload, proyekLamaTerpilih, reminders, setBulkTarget, setEditingReminder, setExtraDates, setFormData,
-    setProyekLamaTerpilih, setSaving, setShowFormModal, setTanyaLanjutan, setView, syncNewRemindersToProgress, teamUsers,
+  const { resolveGrupInsentif, handleSave, tanyaLanjutan, setTanyaLanjutan, bulkTarget, setBulkTarget } = useSimpanJadwal({
+    currentUser, editingReminder, emptyForm, extraDates, fetchRemindersQuiet, formData, guestUsers, notify,
+    progressTimelinePayload, proyekLamaTerpilih, reminders, setEditingReminder, setExtraDates, setFormData,
+    setProyekLamaTerpilih, setSaving, setShowFormModal, setView, syncNewRemindersToProgress, teamUsers,
   });
 
   const {
     handleDelete, openDeleteModal, handleConfirmStatusUpdate, bukaEditDetailPelaksanaan, handleModeConfirm,
-    handleResendFormReview,
+    handleResendFormReview, showDeleteModal, setShowDeleteModal, deleteTarget, setDeleteTarget, deleteConfirmText,
+    setDeleteConfirmText, pendingStatus, setPendingStatus, statusPhoto, setStatusPhoto, statusPhotoPreview,
+    setStatusPhotoPreview, updatingStatus,
   } = useAksiStatus({
-    bastDate, controllerBrand, currentUser, deleteTarget, detailReminder, displayType, fetchRemindersQuiet, guestUsers,
-    installerDaerah, installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl, pendingStatus,
-    reminders, requiresControllerAuto, requiresMiddleware, setBastDate, setControllerBrand, setDeleteConfirmText, setDeleteTarget,
-    setDetailReminder, setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja,
-    setModePenyelesaian, setPendingPhotoUrl, setPendingStatus, setRequiresControllerAuto, setRequiresMiddleware,
-    setResendingFormReview, setSavingMode, setShowDeleteModal, setShowModeModal, setStatusPhoto, setStatusPhotoPreview,
-    setUpdatingStatus, statusPhoto,
+    bastDate, controllerBrand, currentUser, detailReminder, displayType, fetchRemindersQuiet, guestUsers,
+    installerDaerah, installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl,
+    reminders, requiresControllerAuto, requiresMiddleware, setBastDate, setControllerBrand, setDetailReminder,
+    setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian,
+    setPendingPhotoUrl, setRequiresControllerAuto, setRequiresMiddleware, setResendingFormReview, setSavingMode,
+    setShowModeModal,
   });
 
   const {
-    availableYears, filteredReminders, groupedReminders, todayCount, pendingCount, doneCount, totalCount, projectPieData, salesPieData, teamPtsPieData, productPieData, isAdmin, teamUsersDitawarkan, isManager, canApproveAssign,
-    isMyReviewStage, bolehEditReminder, canInternalApprove, canAddReminder, isGuest,
-  } = useTurunanJadwal({
-    currentUser, filterCategory, filterStatus, filterYear, managerUserId, productFilter, reminders, searchDivisionSales,
-    searchProduct, searchProject, searchSales, searchTeamHandler, selectedCalDay, teamUsers,
-  });
-
-  const { jalankanBulkDelete, toggleSelectAll } = useAksiMassalJadwal({ filteredReminders, notify, selectedIds, setBulkConfirm, setBulkDeleting, setReminders, setSelectMode, setSelectedIds });
+    availableYears, filteredReminders, groupedReminders, todayCount, pendingCount, doneCount, totalCount,
+    projectPieData, salesPieData, teamPtsPieData, productPieData, isAdmin, teamUsersDitawarkan, isManager,
+    canApproveAssign, isMyReviewStage, bolehEditReminder, canInternalApprove, canAddReminder, isGuest,
+    searchDivisionSales, setSearchDivisionSales, searchTeamHandler, setSearchTeamHandler, filterCategory,
+    setFilterCategory, searchProduct, setSearchProduct, productFilter, setProductFilter, selectedCalDay,
+    setSelectedCalDay, filterStatus, setFilterStatus, filterYear, setFilterYear, searchProject, setSearchProject,
+    searchSales, setSearchSales,
+  } = useTurunanJadwal({ currentUser, managerUserId, reminders, teamUsers });
 
   const {
-    openEdit, handleReschedule, handleSendWA, handleExportExcel,
-  } = useAksiJadwal({
-    currentUser, fetchRemindersQuiet, filteredReminders, notify, reminders, rescheduleTarget, setDetailReminder,
-    setEditingReminder, setExtraDates, setFormData, setRescheduleTarget, setSendingWA, setShowFormModal,
+    jalankanBulkDelete, toggleSelectAll, selectedIds, setSelectedIds, bulkDeleting, selectMode, setSelectMode,
+    bulkConfirm, setBulkConfirm,
+  } = useAksiMassalJadwal({ filteredReminders, notify, setReminders });
+
+  const { openEdit, handleReschedule, handleSendWA, handleExportExcel, rescheduleTarget, setRescheduleTarget, sendingWA } = useAksiJadwal({
+    currentUser, fetchRemindersQuiet, filteredReminders, notify, reminders, setDetailReminder, setEditingReminder,
+    setExtraDates, setFormData, setShowFormModal,
   });
 
   useEffect(() => {
@@ -307,9 +264,9 @@ export function useHalamanJadwal() {
       .then(n => { setPendingReviewCount(n); setJumlahReviewSiap(true); });
   }, [isGuest, currentUser?.full_name]);
 
-  useBukaJadwalDariTautan({
-    currentUser, searchParams, pintasanTerpakai, isGuest, jumlahReviewSiap, pendingReviewCount, mulaiRequestJadwal, setToast,
-    canAddReminder, mulaiBuatReminder, reminders, setDetailReminder,
+  const { setJumlahReviewSiap, pendingReviewCount, setPendingReviewCount } = useBukaJadwalDariTautan({
+    currentUser, searchParams, isGuest, mulaiRequestJadwal, setToast, canAddReminder, mulaiBuatReminder, reminders,
+    setDetailReminder,
   });
 
   useEffect(() => {

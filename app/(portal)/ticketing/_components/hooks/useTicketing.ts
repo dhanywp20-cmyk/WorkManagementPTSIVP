@@ -10,10 +10,9 @@ import { hasFullAccess } from "@/lib/pengguna/wewenang";
 import {
   User, TeamMember, Ticket, OverdueSetting, getDeadline as getDeadlineShared, isTicketOverdue as isTicketOverdueShared,
   getOverdueSetting as getOverdueSettingShared, getWarrantyInfo as getWarrantyInfoShared,
-  bolehUpdateTicket as bolehUpdateTicketShared, JEDA_DATA_PENDUKUNG_MS, TAHUN_TERBARU, rentangTiket,
+  bolehUpdateTicket as bolehUpdateTicketShared, JEDA_DATA_PENDUKUNG_MS, rentangTiket
 } from '../shared';
-import { type NewTicketForm } from '../tiket-baru/NewTicketModal';
-import { getJakartaDateString, formTiketAwal, formAktivitasAwal, formPenggunaAwal, formSandiAwal } from '../tiket-baru/form-awal-tiket';
+import { getJakartaDateString } from '../tiket-baru/form-awal-tiket';
 import { usePengaturanOverdue } from './usePengaturanOverdue';
 import { tiketNotifikasiSaya, useTiketMenunggu } from '../data/tiket-saya';
 import { ambilTiketTertentu, ambilTiketUntuk } from '../data/data-ticket';
@@ -54,37 +53,16 @@ export function useTicketing() {
   const [reopenTargetTicket, setReopenTargetTicket] = useState<Ticket | null>(null);
   const [reopenAssignee, setReopenAssignee] = useState("");
   const [reopenNotes, setReopenNotes] = useState("");
-  const [reopenServicesTarget, setReopenServicesTarget] = useState<Ticket | null>(null);
-  const [reopeningServices, setReopeningServices] = useState(false);
-  const [showRejectModal, setShowRejectModal] = useState(false);
-  const [rejectTargetTicket, setRejectTargetTicket] = useState<Ticket | null>(null);
-  const [rejectReason, setRejectReason] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteTargetTicket, setDeleteTargetTicket] = useState<Ticket | null>(null);
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
   const [overdueTargetTicket, setOverdueTargetTicket] = useState<Ticket | null>(null);
   const [overdueForm, setOverdueForm] = useState({ due_hours: "48" });
-  const [handlerFilter, setHandlerFilter] = useState<string | null>(null);
-  const [salesDivisionFilter, setSalesDivisionFilter] = useState<string | null>(null);
-  const [productFilter, setProductFilter] = useState<string | null>(null);
-  const [searchProduct, setSearchProduct] = useState("");
   const [showReminderSchedule, setShowReminderSchedule] = useState(false);
-  const [showApprovalModal, setShowApprovalModal] = useState(false);
   const [approvalTicket, setApprovalTicket] = useState<Ticket | null>(null);
   const [approvalAssignee, setApprovalAssignee] = useState("");
   const [approvalAssignees, setApprovalAssignees] = useState<Record<string, string>>({});
-  const [approvingId, setApprovingId] = useState<string | null>(null);
-  const [supAssignTicket, setSupAssignTicket] = useState<Ticket | null>(null);
-  const [adminEditTicket, setAdminEditTicket] = useState<Ticket | null>(null);
-  const [adminEditForm,   setAdminEditForm]   = useState<Record<string, unknown>>({});
-  const [adminRerouteTo,  setAdminRerouteTo]  = useState('');
-  const [adminEditSaving, setAdminEditSaving] = useState(false);
-  const [supAssignTo, setSupAssignTo] = useState("");
-  const [supAssignSaving, setSupAssignSaving] = useState(false);
   const [projectReminders, setProjectReminders] = useState<Record<string, { due_date: string; assign_name: string; assigned_to: string; category: string; warranty_years?: number | null }[]>>({});
-  const [showServicesApprovalModal, setShowServicesApprovalModal] = useState(false);
-  const [, setServicesApprovalTicket] = useState<Ticket | null>(null);
-  const [showNewTicket, setShowNewTicket] = useState(false);
   const [showAccountSettings, setShowAccountSettings] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
   const selectedIdRef = useRef<string | null>(null); selectedIdRef.current = selectedTicket?.id ?? null;
@@ -95,10 +73,6 @@ export function useTicketing() {
   const [uploading, setUploading] = useState(false);
   const [showLoadingPopup, setShowLoadingPopup] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState("");
-  const [searchProject, setSearchProject] = useState("");
-  const [searchSalesName, setSearchSalesName] = useState("");
-  const [filterYear, setFilterYear] = useState<string>(TAHUN_TERBARU);
-  const [filterStatus, setFilterStatus] = useState("All");
   const [selectedHandlerTeam, setSelectedHandlerTeam] = useState<"PTS" | "Services">("PTS");
 
   useEffect(() => {
@@ -131,26 +105,9 @@ export function useTicketing() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState<Ticket[]>([]);
   const [showNotificationPopup, setShowNotificationPopup] = useState(false);
-  const [showUpdateForm, setShowUpdateForm] = useState(false);
-  const [showActivitySummary, setShowActivitySummary] = useState(false);
-  const [summaryTicket, setSummaryTicket] = useState<Ticket | null>(null);
-  const [selectedUserForPassword, setSelectedUserForPassword] = useState("");
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [bulkDeleting, setBulkDeleting] = useState(false);
-  const [selectMode, setSelectMode] = useState(false);
-  const [bulkConfirm, setBulkConfirm] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
   const [, ] = useState({ guestUsername: "", projectName: "" });
   const ITEMS_PER_PAGE: typeof BARIS_PER_HALAMAN = BARIS_PER_HALAMAN;
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const [newTicket, setNewTicket] = useState<NewTicketForm>(formTiketAwal());
-
-  const [newActivity, setNewActivity] = useState(formAktivitasAwal());
-
-  const [newUser, setNewUser] = useState(formPenggunaAwal());
-
-  const [changePassword, setChangePassword] = useState(formSandiAwal());
 
   const checkSessionTimeout = () => {
     if (!getSession()) {
@@ -213,7 +170,10 @@ export function useTicketing() {
     }
   };
 
-  const { createTicket } = useBuatTicket({ currentUser, fetchData, getJakartaDateString, isManagerPTS, newTicket, notify, setLoadingMessage, setNewTicket, setShowLoadingPopup, setShowNewTicket, setUploading, teamMembers, users });
+  const { createTicket, showNewTicket, setShowNewTicket, newTicket, setNewTicket } = useBuatTicket({
+    currentUser, fetchData, getJakartaDateString, isManagerPTS, notify, setLoadingMessage, setShowLoadingPopup,
+    setUploading, teamMembers, users,
+  });
 
   const fetchProjectReminders = async (_ticketList?: Ticket[]) => {
     try {
@@ -247,60 +207,71 @@ export function useTicketing() {
     if (!masihAdaLain) setShowApprovalModal(false);
   };
 
-  const { jalankanApproveTicket } = useApproveTicket({ approvalAssignee, approvalAssignees, approvalTicket, currentUser, fetchData, notify, selesaikanSatuApproval, setApprovingId, setUploading, teamMembers, users });
+  const { jalankanApproveTicket, approvingId } = useApproveTicket({
+    approvalAssignee, approvalAssignees, approvalTicket, currentUser, fetchData, notify, selesaikanSatuApproval,
+    setUploading, teamMembers, users,
+  });
 
   const { currentUserTeamType, pendingApprovalTickets, pendingServicesApprovalTickets } = useTiketMenunggu({ currentUser, isManagerPTS, teamMembers, tickets });
 
   const {
-    muatLogPenuh, denganLogPenuh, bukaDetailTicket, bukaRingkasanAktivitas, bukaApprovalUntukTicket, bukaReopenTicket,
-    bukaDeleteTicket, bukaOverdueSetting,
+    muatLogPenuh, denganLogPenuh, bukaDetailTicket, bukaRingkasanAktivitas, bukaApprovalUntukTicket,
+    bukaReopenTicket, bukaDeleteTicket, bukaOverdueSetting, showApprovalModal, setShowApprovalModal,
+    showActivitySummary, setShowActivitySummary, summaryTicket, setSummaryTicket,
   } = useBukaTicket({
-    fetchProjectReminders, getOverdueSetting, pendingApprovalTickets, setApprovalAssignee, setApprovalAssignees, setApprovalTicket,
-    setDeleteConfirmText, setDeleteTargetTicket, setOverdueForm, setOverdueTargetTicket, setReopenAssignee, setReopenNotes,
-    setReopenTargetTicket, setSelectedTicket, setShowActivitySummary, setShowApprovalModal, setShowDeleteModal,
-    setShowOverdueSetting, setShowReopenModal, setShowTicketDetailPopup, setSummaryTicket,
+    fetchProjectReminders, getOverdueSetting, pendingApprovalTickets, setApprovalAssignee, setApprovalAssignees,
+    setApprovalTicket, setDeleteConfirmText, setDeleteTargetTicket, setOverdueForm, setOverdueTargetTicket,
+    setReopenAssignee, setReopenNotes, setReopenTargetTicket, setSelectedTicket, setShowDeleteModal,
+    setShowOverdueSetting, setShowReopenModal, setShowTicketDetailPopup,
   });
 
-  const { handleSupervisorAssignTicket } = useTugaskanSupervisor({ currentUser, fetchData, notify, setSupAssignSaving, setSupAssignTicket, setSupAssignTo, supAssignTicket, supAssignTo, teamMembers });
+  const { handleSupervisorAssignTicket, supAssignTicket, setSupAssignTicket, supAssignTo, setSupAssignTo, supAssignSaving } = useTugaskanSupervisor({ currentUser, fetchData, notify, teamMembers });
 
-  const { bukaAdminEdit, simpanAdminEdit } = useEditAdminTicket({ adminEditForm, adminEditTicket, adminRerouteTo, currentUser, fetchData, notify, setAdminEditForm, setAdminEditSaving, setAdminEditTicket, setAdminRerouteTo, teamMembers });
+  const {
+    bukaAdminEdit, simpanAdminEdit, adminEditTicket, setAdminEditTicket, adminEditForm, setAdminEditForm,
+    adminRerouteTo, setAdminRerouteTo, adminEditSaving,
+  } = useEditAdminTicket({ currentUser, fetchData, notify, teamMembers });
 
   const { deleteTicket } = useHapusTicket({ currentUser, deleteTargetTicket, fetchData, fetchOverdueSettings, getOverdueSetting, notify, setDeleteConfirmText, setDeleteTargetTicket, setLoadingMessage, setShowDeleteModal, setShowLoadingPopup, setUploading });
 
   const { kabarkanTicketSelesai, tutupJadwalTicket } = useSelesaiTicket({ currentUser, notify });
 
   const {
-    rejectTicket, confirmReject, reopenTicket, reopenServicesTicket,
+    rejectTicket, confirmReject, reopenTicket, reopenServicesTicket, reopenServicesTarget, setReopenServicesTarget,
+    reopeningServices, showRejectModal, setShowRejectModal, rejectTargetTicket, setRejectTargetTicket, rejectReason,
+    setRejectReason,
   } = useTolakBukaUlang({
-    currentUser, currentUserTeamType, fetchData, notify, rejectReason, rejectTargetTicket, reopenAssignee, reopenNotes,
-    reopenServicesTarget, reopenTargetTicket, setLoadingMessage, setRejectReason, setRejectTargetTicket, setReopenAssignee,
-    setReopenNotes, setReopenServicesTarget, setReopenTargetTicket, setReopeningServices, setSelectedTicket, setShowLoadingPopup,
-    setShowRejectModal, setShowReopenModal, setShowTicketDetailPopup, setUploading, teamMembers, tutupJadwalTicket, users,
+    currentUser, currentUserTeamType, fetchData, notify, reopenAssignee, reopenNotes, reopenTargetTicket,
+    setLoadingMessage, setReopenAssignee, setReopenNotes, setReopenTargetTicket, setSelectedTicket,
+    setShowLoadingPopup, setShowReopenModal, setShowTicketDetailPopup, setUploading, teamMembers, tutupJadwalTicket,
+    users,
+  });
+
+  const { addActivity, showUpdateForm, setShowUpdateForm, newActivity, setNewActivity } = useTambahAktivitas({
+    currentUser, fetchData, fetchOverdueSettings, getOverdueSetting, kabarkanTicketSelesai, notify, selectedTicket,
+    setLoadingMessage, setSelectedTicket, setShowLoadingPopup, setTickets, setUploading, teamMembers,
+    tutupJadwalTicket,
   });
 
   const {
-    addActivity,
-  } = useTambahAktivitas({
-    currentUser, fetchData, fetchOverdueSettings, getOverdueSetting, kabarkanTicketSelesai, newActivity, notify, selectedTicket,
-    setLoadingMessage, setNewActivity, setSelectedTicket, setShowLoadingPopup, setShowUpdateForm, setTickets, setUploading,
-    teamMembers, tutupJadwalTicket,
-  });
-
-  const { createUser, updatePassword } = useAkunTicketing({ changePassword, fetchData, newUser, notify, selectedUserForPassword, setChangePassword, setNewUser, setSelectedUserForPassword, users });
+    createUser, updatePassword, selectedUserForPassword, setSelectedUserForPassword, newUser, setNewUser,
+    changePassword, setChangePassword,
+  } = useAkunTicketing({ fetchData, notify, users });
 
   const {
-    filteredTickets, totalPages, paginatedTickets, stats, salesDivisionStats, productStats, availableYears, teamPTSMembers, supervisorMembers,
-  } = useDaftarTicket({
-    ITEMS_PER_PAGE, currentPage, currentUser, currentUserTeamType, filterStatus, filterYear, handlerFilter, isTicketOverdue,
-    overdueSettings, productFilter, salesDivisionFilter, searchProduct, searchProject, searchSalesName, setCurrentPage,
-    teamMembers, tickets,
-  });
+    filteredTickets, totalPages, paginatedTickets, stats, salesDivisionStats, productStats, availableYears,
+    teamPTSMembers, supervisorMembers, handlerFilter, setHandlerFilter, salesDivisionFilter, setSalesDivisionFilter,
+    productFilter, setProductFilter, searchProduct, setSearchProduct, searchProject, setSearchProject,
+    searchSalesName, setSearchSalesName, filterYear, setFilterYear, filterStatus, setFilterStatus, currentPage,
+    setCurrentPage,
+  } = useDaftarTicket({ ITEMS_PER_PAGE, currentUser, currentUserTeamType, isTicketOverdue, overdueSettings, teamMembers, tickets });
 
   const {
-    toggleSelectId, toggleSelectAll, jalankanEksporExcel, jalankanCetakTicket, jalankanBulkDelete,
+    toggleSelectId, toggleSelectAll, jalankanEksporExcel, jalankanCetakTicket, jalankanBulkDelete, selectedIds,
+    setSelectedIds, bulkDeleting, selectMode, setSelectMode, bulkConfirm, setBulkConfirm,
   } = useAksiMassalTicket({
-    currentUserTeamType, denganLogPenuh, filteredTickets, isTicketOverdue, muatLogPenuh, notify, selectedIds, setBulkConfirm,
-    setBulkDeleting, setSelectMode, setSelectedIds, setTickets, stats, tickets,
+    currentUserTeamType, denganLogPenuh, filteredTickets, isTicketOverdue, muatLogPenuh, notify, setTickets, stats,
+    tickets,
   });
 
   useEffect(() => {
@@ -360,7 +331,7 @@ export function useTicketing() {
   const canApproveAssign = canAccessAccountSettings || isManagerPTS;
   const canManageTickets = canApproveAssign;
 
-  const { approveServicesTicket, rejectServicesTicket } = useServicesTicket({ currentUser, fetchData, notify, setConfirmState, setLoadingMessage, setServicesApprovalTicket, setShowLoadingPopup, setShowServicesApprovalModal, setUploading, users });
+  const { approveServicesTicket, rejectServicesTicket, showServicesApprovalModal, setShowServicesApprovalModal } = useServicesTicket({ currentUser, fetchData, notify, setConfirmState, setLoadingMessage, setShowLoadingPopup, setUploading, users });
   return {
     loading, currentUser, currentUserTeamType, teamMembers, users, bolehUpdateTicket, canApproveAssign, canManageTickets,
     fetchData, fetchError, filteredTickets, getOverdueSetting, getWarrantyInfo, isTicketOverdue, paginatedTickets, setFetchError,

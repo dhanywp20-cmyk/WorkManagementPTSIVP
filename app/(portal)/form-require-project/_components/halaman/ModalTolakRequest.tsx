@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { ModalTolak } from '@/components';
 import { ProjectRequest } from '../shared';
 
@@ -8,8 +9,8 @@ export interface ModalTolakRequestProps {
   rejectModal: { open: boolean; req: ProjectRequest | null; };
   rejectNote: string;
   rejectSaving: boolean;
-  setRejectModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; }>>;
-  setRejectNote: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setRejectModal: Dispatch<SetStateAction<{ open: boolean; req: ProjectRequest | null; }>>;
+  setRejectNote: Dispatch<SetStateAction<string>>;
 }
 
 export function ModalTolakRequest({ handleRejectConfirm, rejectModal, rejectNote, rejectSaving, setRejectModal, setRejectNote }: ModalTolakRequestProps) {

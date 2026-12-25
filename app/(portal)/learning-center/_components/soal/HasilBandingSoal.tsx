@@ -1,12 +1,13 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { IkonTeks } from '@/components/ui/Ikon';
 import type { SisiBanding } from './QuestionsPage';
 
 export interface HasilBandingSoalProps {
   generating: boolean;
   hasilBanding: { a: SisiBanding; b: SisiBanding; } | null;
-  setHasilBanding: import("react").Dispatch<import("react").SetStateAction<{ a: SisiBanding; b: SisiBanding; } | null>>;
+  setHasilBanding: Dispatch<SetStateAction<{ a: SisiBanding; b: SisiBanding; } | null>>;
   simpanHasil: (rows: Record<string, unknown>[]) => Promise<void>;
 }
 

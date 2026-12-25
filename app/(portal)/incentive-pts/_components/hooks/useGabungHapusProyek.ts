@@ -2,7 +2,7 @@
 
 import { IncentiveProjectRow, satukanProyek, type KandidatGabung, setProyekDikeluarkan, tahapanSudahJalan } from '../perhitungan';
 import { logAudit } from '@/lib/audit/catat';
-import { useState } from 'react';
+import { useState, type Dispatch, type SetStateAction } from 'react';
 import { type CurrentUser } from '../aturan-halaman';
 
 export interface GabungHapusProyekKonteks {
@@ -10,12 +10,13 @@ export interface GabungHapusProyekKonteks {
   konfirmGabung: KandidatGabung | null;
   loadAll: () => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
-  setKonfirmGabung: import("react").Dispatch<import("react").SetStateAction<KandidatGabung | null>>;
-  setMenggabung: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setKonfirmGabung: Dispatch<SetStateAction<KandidatGabung | null>>;
+  setMenggabung: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useGabungHapusProyek(k: GabungHapusProyekKonteks) {
-  const { currentUser, konfirmGabung, loadAll, notify, setKonfirmGabung, setMenggabung } = k;
+export function useGabungHapusProyek({
+  currentUser, konfirmGabung, loadAll, notify, setKonfirmGabung, setMenggabung,
+}: GabungHapusProyekKonteks) {
   const jalankanGabung = async () => {
     if (!konfirmGabung) return;
     setMenggabung(true);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import type { TablesUpdate } from '@/types/database';
 import { sendWANotif, User, TeamMember, Ticket, TICKET_ADMIN_FIELDS } from '../shared';
 import { bandingkan, ringkasPerubahan, pesanWAPerubahan } from '@/lib/audit/perubahan';
@@ -11,21 +12,18 @@ import { pesanGalat } from '@/lib/galat/pesan';
 import { compressImage } from '@/lib/dokumen/kompres-gambar';
 
 export interface EditAdminTicketKonteks {
-  adminEditForm: Record<string, unknown>;
-  adminEditTicket: Ticket | null;
-  adminRerouteTo: string;
   currentUser: User | null;
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
-  setAdminEditForm: import("react").Dispatch<import("react").SetStateAction<Record<string, unknown>>>;
-  setAdminEditSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setAdminEditTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setAdminRerouteTo: import("react").Dispatch<import("react").SetStateAction<string>>;
   teamMembers: TeamMember[];
 }
 
-export function useEditAdminTicket(k: EditAdminTicketKonteks) {
-  const { adminEditForm, adminEditTicket, adminRerouteTo, currentUser, fetchData, notify, setAdminEditForm, setAdminEditSaving, setAdminEditTicket, setAdminRerouteTo, teamMembers } = k;
+export function useEditAdminTicket({ currentUser, fetchData, notify, teamMembers }: EditAdminTicketKonteks) {
+  const [adminEditTicket, setAdminEditTicket] = useState<Ticket | null>(null);
+  const [adminEditForm,   setAdminEditForm]   = useState<Record<string, unknown>>({});
+  const [adminRerouteTo,  setAdminRerouteTo]  = useState('');
+  const [adminEditSaving, setAdminEditSaving] = useState(false);
+
   const bukaAdminEdit = (t: Ticket) => {
     const isi: Record<string, unknown> = {};
     for (const f of TICKET_ADMIN_FIELDS) isi[f.key] = (t as unknown as Record<string, unknown>)[f.key] ?? '';
@@ -146,5 +144,8 @@ export function useEditAdminTicket(k: EditAdminTicketKonteks) {
       notify('error', 'Gagal menyimpan: ' + pesanGalat(err));
     } finally { setAdminEditSaving(false); }
   };
-  return { bukaAdminEdit, simpanAdminEdit };
+  return {
+    bukaAdminEdit, simpanAdminEdit, adminEditTicket, setAdminEditTicket, adminEditForm, setAdminEditForm,
+    adminRerouteTo, setAdminRerouteTo, adminEditSaving,
+  };
 }

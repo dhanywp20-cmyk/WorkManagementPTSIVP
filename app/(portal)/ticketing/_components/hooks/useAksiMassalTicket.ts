@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { ActivityLog, Ticket } from '../shared';
 import { eksporExcel } from '../data/ekspor-excel';
 import { cetakTicket } from '../data/cetak-ticket';
@@ -12,18 +13,20 @@ export interface AksiMassalTicketKonteks {
   isTicketOverdue: (ticket: Ticket) => boolean;
   muatLogPenuh: (idTiket: string[]) => Promise<Record<string, ActivityLog[]>>;
   notify: (type: "success" | "error", msg: string) => void;
-  selectedIds: Set<string>;
-  setBulkConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setBulkDeleting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSelectMode: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSelectedIds: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
-  setTickets: import("react").Dispatch<import("react").SetStateAction<Ticket[]>>;
+  setTickets: Dispatch<SetStateAction<Ticket[]>>;
   stats: { total: number; pending: number; processing: number; solved: number; overdue: number; solvedOverdue: number; statusData: { name: string; value: number; color: string; }[]; handlerData: { name: string; tickets: number; team: string; }[]; };
   tickets: Ticket[];
 }
 
-export function useAksiMassalTicket(k: AksiMassalTicketKonteks) {
-  const { currentUserTeamType, denganLogPenuh, filteredTickets, isTicketOverdue, muatLogPenuh, notify, selectedIds, setBulkConfirm, setBulkDeleting, setSelectMode, setSelectedIds, setTickets, stats, tickets } = k;
+export function useAksiMassalTicket({
+  currentUserTeamType, denganLogPenuh, filteredTickets, isTicketOverdue, muatLogPenuh, notify, setTickets, stats,
+  tickets,
+}: AksiMassalTicketKonteks) {
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+  const [selectMode, setSelectMode] = useState(false);
+  const [bulkConfirm, setBulkConfirm] = useState(false);
+
   const toggleSelectId = (id: string) => setSelectedIds(prev => {
     const n = new Set(prev);
     n.has(id) ? n.delete(id) : n.add(id);
@@ -60,5 +63,8 @@ export function useAksiMassalTicket(k: AksiMassalTicketKonteks) {
     else notify("error", "Gagal: " + error.message);
     setBulkDeleting(false);
   };
-  return { toggleSelectId, toggleSelectAll, jalankanEksporExcel, jalankanCetakTicket, jalankanBulkDelete };
+  return {
+    toggleSelectId, toggleSelectAll, jalankanEksporExcel, jalankanCetakTicket, jalankanBulkDelete, selectedIds,
+    setSelectedIds, bulkDeleting, selectMode, setSelectMode, bulkConfirm, setBulkConfirm,
+  };
 }

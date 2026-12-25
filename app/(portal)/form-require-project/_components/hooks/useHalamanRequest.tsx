@@ -7,8 +7,7 @@ import { isPimpinan, muatIdPimpinan } from '@/lib/pengguna/pimpinan';
 import { ViewIconBtn, DeleteIconBtn, type ConfirmState } from '@/components';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
-import { User, ProjectRequest, RoomDetail, BrandPicMapping, ProjectMessage, ProjectAttachment, getRoomAssignName, type KategoriLampiran } from '../shared';
-import { InitialFormType } from '../form-baru/NewFormModal';
+import { User, ProjectRequest, BrandPicMapping, ProjectMessage, ProjectAttachment, getRoomAssignName, type KategoriLampiran } from '../shared';
 import { muatTautanDesain3D, type TautanDesain3D, type IzinRuang } from '../alat/desain-3d-request';
 import { muatTautanSld, type DataSld } from '../alat/sld-request';
 import { muatTautanScreen, type DataScreen } from '../alat/screen-connection-request';
@@ -29,22 +28,14 @@ export interface HalamanRequestKonteks {
   currentUser: User;
 }
 
-export function useHalamanRequest(k: HalamanRequestKonteks) {
-  const { currentUser } = k;
+export function useHalamanRequest({ currentUser }: HalamanRequestKonteks) {
   const searchParams = useSearchParams();
   const [appReady, setAppReady] = useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
-  const [showNewFormModal, setShowNewFormModal] = useState(false);
-  const statusUpdatingRef = useRef<Set<string>>(new Set());
   const [requests, setRequests] = useState<ProjectRequest[]>([]);
   const [selectedRequest, setSelectedRequest] = useState<ProjectRequest | null>(null);
   const [messages, setMessages] = useState<ProjectMessage[]>([]);
   const [attachments, setAttachments] = useState<ProjectAttachment[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [msgText, setMsgText] = useState('');
-  const [sendingMsg, setSendingMsg] = useState(false);
-  const [uploadingFile, setUploadingFile] = useState(false);
   const [notification, setNotification] = useState<{ type: 'success' | 'error' | 'info'; msg: string } | null>(null);
   const [, setUnreadCount] = useState(0);
   const [filterStatus, setFilterStatus] = useState<string>(() => {
@@ -98,7 +89,6 @@ export function useHalamanRequest(k: HalamanRequestKonteks) {
   const screenFileRef = useRef<HTMLInputElement>(null);
   const [showUploadChoice, setShowUploadChoice] = useState(false);
   const activeRequestIdRef = useRef<string | null>(null);
-  const [uploadingCategory, setUploadingCategory] = useState<KategoriLampiran | null>(null);
   const [activeAttachTab, setActiveAttachTab] = useState<'all' | KategoriLampiran>('all');
   const [desain3d, setDesain3d] = useState<{ tautan: TautanDesain3D[]; izin: IzinRuang[]; galat?: string } | null>(null);
   const desain3dTools = desain3d?.tautan ?? [];
@@ -129,48 +119,13 @@ export function useHalamanRequest(k: HalamanRequestKonteks) {
   useSegarkanSaatKembali(() => { if (idRequestTerpilih) void muatScreen(idRequestTerpilih); }, 2000);
   const [detailRoomIdx, setDetailRoomIdx] = useState(0);
   const [detailMobileTab, setDetailMobileTab] = useState<'info' | 'chat'>('info');
-  const [chatRoomFilter, setChatRoomFilter] = useState<string>('all');
-  const [rejectModal, setRejectModal] = useState<{ open: boolean; req: ProjectRequest | null }>({ open: false, req: null });
-  const [rejectNote, setRejectNote] = useState('');
-  const [rejectSaving, setRejectSaving] = useState(false);
-  const [deleteModal, setDeleteModal] = useState<{ open: boolean; req: ProjectRequest | null }>({ open: false, req: null });
-  const [deleteConfirmText, setDeleteConfirmText] = useState('');
-  const [deleting, setDeleting] = useState(false);
-  const [editFormModal, setEditFormModal] = useState(false);
   const [statusUpdateModal, setStatusUpdateModal] = useState<{ open: boolean; req: ProjectRequest | null; roomIdx: number }>({ open: false, req: null, roomIdx: 0 });
   const [selectedNewStatus, setSelectedNewStatus] = useState<string>('');
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [bulkDeleting, setBulkDeleting] = useState(false);
   const [selectMode, setSelectMode] = useState(false);
   const [bulkConfirm, setBulkConfirm] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
   const [downloadingPackage, setDownloadingPackage] = useState(false);
-  const [assignModal, setAssignModal] = useState<{ open: boolean; req: ProjectRequest | null; roomIdx: number }>({ open: false, req: null, roomIdx: 0 });
-  const [internalApproveTarget, setInternalApproveTarget] = useState<ProjectRequest | null>(null);
-  const [internalApproveSaving, setInternalApproveSaving] = useState(false);
-  const [ticketPopupShown, setTicketPopupShown] = useState(false);
-  const [showTicketPopup, setShowTicketPopup] = useState(false);
   const [bellDropdownOpen, setBellDropdownOpen] = useState(false);
-  const [editDueDate, setEditDueDate] = useState('');
-  const [editFormData, setEditFormData] = useState({
-    project_name: '', room_name: '', project_location: '', sales_name: '', sales_division: '',
-    sales_user_id: null as string | null,
-    kebutuhan: [] as string[], kebutuhan_other: '',
-    solution_product: [] as string[], solution_other: '',
-    layout_signage: [] as string[], jaringan_cms: [] as string[],
-    jumlah_input: '', jumlah_output: '',
-    source: [] as string[], source_other: '',
-    camera_conference: 'No', camera_jumlah: '', camera_tracking: [] as string[],
-    audio_system: 'No', audio_mixer: '', audio_detail: [] as string[],
-    wallplate_input: 'No', wallplate_jumlah: '',
-    tabletop_input: 'No', tabletop_jumlah: '',
-    wireless_presentation: 'No', wireless_mode: [] as string[], wireless_dongle: 'No',
-    controller_automation: 'No', controller_type: [] as string[],
-    ukuran_ruangan: '', suggest_tampilan: '', keterangan_lain: '',
-  });
-  const [editRooms, setEditRooms] = useState<RoomDetail[]>([]);
-  const [editRoomIdx, setEditRoomIdx] = useState(0);
-  const [editNewRoomIds, setEditNewRoomIds] = useState<string[]>([]);
 
   const role = currentUser.role?.toLowerCase().trim() ?? '';
   const isPTS = PERAN_INTERNAL.includes(role);
@@ -220,15 +175,6 @@ export function useHalamanRequest(k: HalamanRequestKonteks) {
       if (data) setBrandPicMappings(data as BrandPicMapping[]);
     });
   }, []);
-
-  const [form, setForm] = useState<InitialFormType>(initialForm);
-  const [dueDateForm, setDueDateForm] = useState('');
-  const [surveyPhotos, setSurveyPhotos] = useState<File[]>([]);
-  const [surveyPhotosPreviews, setSurveyPhotosPreviews] = useState<string[]>([]);
-  const [boqFormFile, setBoqFormFile] = useState<File | null>(null);
-  const [rooms, setRooms] = useState<RoomDetail[]>([]);
-  const [roomPhotoMap, setRoomPhotoMap] = useState<Record<string, File[]>>({});
-  const [boqRoomMap, setBoqRoomMap] = useState<Record<string, File | null>>({});
   const [brandPicMappings, setBrandPicMappings] = useState<BrandPicMapping[]>([]);
 
   const notify = useCallback((type: 'success' | 'error' | 'info', msg: string) => {
@@ -236,9 +182,15 @@ export function useHalamanRequest(k: HalamanRequestKonteks) {
     setTimeout(() => setNotification(null), 4000);
   }, []);
 
-  const { fetchRequests, fetchMessages, fetchAttachments } = useMuatRequest({ currentUser, isIVPGuest, isPTS, isTeamPTS, notify, pimpinan, setAppReady, setAttachments, setLastSeenMap, setLoading, setMessages, setPtsMembersList, setRequests, setUnreadMsgMap });
+  const { fetchRequests, fetchMessages, fetchAttachments, loading } = useMuatRequest({
+    currentUser, isIVPGuest, isPTS, isTeamPTS, notify, pimpinan, setAppReady, setAttachments, setLastSeenMap,
+    setMessages, setPtsMembersList, setRequests, setUnreadMsgMap,
+  });
 
-  useEfekHalamanRequest({ activeRequestIdRef, appReady, currentUser, fetchAttachments, fetchRequests, isIVPGuest, isPTS, messages, messagesEndRef, requests, selectedRequest, setMessages, setShowTicketPopup, setTicketPopupShown, setUnreadCount, setUnreadMsgMap, ticketPopupShown });
+  const { showTicketPopup, setShowTicketPopup } = useEfekHalamanRequest({
+    activeRequestIdRef, appReady, currentUser, fetchAttachments, fetchRequests, isIVPGuest, isPTS, messages,
+    messagesEndRef, requests, selectedRequest, setMessages, setUnreadCount, setUnreadMsgMap,
+  });
 
   const formatFileSize = (bytes: number) =>
     bytes < 1024 ? bytes + ' B' : bytes < 1048576 ? (bytes / 1024).toFixed(1) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB';
@@ -318,40 +270,41 @@ export function useHalamanRequest(k: HalamanRequestKonteks) {
   const NotifToast = () => <ToastBersama notif={notification} />;
 
   const {
-    handleSubmitForm,
-  } = useKirimRequest({
-    boqFormFile, boqRoomMap, currentUser, dueDateForm, fetchRequests, form, initialForm, isPTS, myIsInternalSales, notify,
-    roomPhotoMap, rooms, salesGuestUsers, setBoqFormFile, setBoqRoomMap, setDueDateForm, setForm, setRoomPhotoMap, setRooms,
-    setShowNewFormModal, setSubmitting, setSurveyPhotos, setSurveyPhotosPreviews, surveyPhotos, toStorageSafeName,
-  });
+    handleSubmitForm, showNewFormModal, setShowNewFormModal, submitting, form, setForm, dueDateForm, setDueDateForm,
+    surveyPhotos, setSurveyPhotos, surveyPhotosPreviews, setSurveyPhotosPreviews, boqFormFile, setBoqFormFile, rooms,
+    setRooms, roomPhotoMap, setRoomPhotoMap, boqRoomMap, setBoqRoomMap,
+  } = useKirimRequest({ currentUser, fetchRequests, initialForm, isPTS, myIsInternalSales, notify, salesGuestUsers, toStorageSafeName });
 
   const {
-    toggleSelectId, toggleSelectAll, handleApprove, handleInternalApproveProject, handleReject, handleResubmit, handleRejectConfirm, handleDeleteConfirm, handleDeleteAttachment,
+    toggleSelectId, toggleSelectAll, handleApprove, handleInternalApproveProject, handleReject, handleResubmit,
+    handleRejectConfirm, handleDeleteConfirm, handleDeleteAttachment, rejectModal, setRejectModal, rejectNote,
+    setRejectNote, rejectSaving, deleteModal, setDeleteModal, deleteConfirmText, setDeleteConfirmText, deleting,
+    selectedIds, setSelectedIds, bulkDeleting, setBulkDeleting, assignModal, setAssignModal, internalApproveTarget,
+    setInternalApproveTarget, internalApproveSaving,
   } = useAksiPersetujuan({
-    currentUser, deleteModal, displayFileName, fetchMessages, fetchRequests, filteredRequests, notify, rejectModal, rejectNote,
-    rejectSaving, selectedIds, selectedRequest, setAssignModal, setAttachments, setBulkDeleting, setConfirmState,
-    setDeleteConfirmText, setDeleteModal, setDeleting, setInternalApproveSaving, setInternalApproveTarget, setRejectModal,
-    setRejectNote, setRejectSaving, setRequests, setSelectedIds, setSelectedRequest, setShowDetailModal,
+    currentUser, displayFileName, fetchMessages, fetchRequests, filteredRequests, notify, selectedRequest,
+    setAttachments, setConfirmState, setRequests, setSelectedRequest, setShowDetailModal,
   });
 
-  const { handleStatusUpdate } = useUbahStatusRequest({ currentUser, fetchMessages, fetchRequests, notify, selectedRequest, setSelectedRequest, statusUpdatingRef });
+  const { handleStatusUpdate } = useUbahStatusRequest({ currentUser, fetchMessages, fetchRequests, notify, selectedRequest, setSelectedRequest });
 
   const {
-    handleOpenEditForm, editCur, editUpd, editRoomAktifBaru, handleEditAddRoom, handleEditRemoveNewRoom, simpanReroute, handleEditFormSubmit,
+    handleOpenEditForm, editCur, editUpd, editRoomAktifBaru, handleEditAddRoom, handleEditRemoveNewRoom,
+    simpanReroute, handleEditFormSubmit, editFormModal, setEditFormModal, editDueDate, setEditDueDate, editFormData,
+    setEditFormData, editRooms, editRoomIdx, setEditRoomIdx, editNewRoomIds,
   } = useEditRequest({
-    currentUser, detailRoomIdx, editDueDate, editFormData, editNewRoomIds, editRoomIdx, editRooms, fetchMessages, fetchRequests,
-    notify, rerouteTarget, rerouteTo, rosterPTS, selectedRequest, setDetailRoomIdx, setEditDueDate, setEditFormData,
-    setEditFormModal, setEditNewRoomIds, setEditRoomIdx, setEditRooms, setRerouteSaving, setRerouteTarget, setRerouteTo,
-    setSelectedRequest,
+    currentUser, detailRoomIdx, fetchMessages, fetchRequests, notify, rerouteTarget, rerouteTo, rosterPTS,
+    selectedRequest, setDetailRoomIdx, setRerouteSaving, setRerouteTarget, setRerouteTo, setSelectedRequest,
   });
 
   const {
     handleSendMessage, handleFileUpload, handleCategoryUpload, handleOpenDetail, getCCLabel, handleCloseDetail,
+    msgText, setMsgText, sendingMsg, uploadingFile, uploadingCategory, chatRoomFilter, setChatRoomFilter,
   } = usePesanLampiran({
-    activeRequestIdRef, attachments, chatRoomFilter, currentUser, detailRoomIdx, fetchAttachments, fetchMessages, getFileRoomIdx,
-    internalSalesNames, isIVPGuest, isPTS, msgText, notify, selectedRequest, setAttachments, setChatRoomFilter, setDetailMobileTab,
-    setDetailRoomIdx, setInternalSalesNames, setMessages, setMsgText, setSelectedRequest, setSendingMsg, setShowDetailModal,
-    setUnreadMsgMap, setUploadingCategory, setUploadingFile, toStorageSafeName,
+    activeRequestIdRef, attachments, currentUser, detailRoomIdx, fetchAttachments, fetchMessages, getFileRoomIdx,
+    internalSalesNames, isIVPGuest, isPTS, notify, selectedRequest, setAttachments, setDetailMobileTab,
+    setDetailRoomIdx, setInternalSalesNames, setMessages, setSelectedRequest, setShowDetailModal, setUnreadMsgMap,
+    toStorageSafeName,
   });
   return {
     appReady, selectedRequest, detailRoomIdx, getDueStatus, isIVPGuest, isNonIVPGuest, isPTS, isTeamPTS,

@@ -7,26 +7,27 @@ import { bolehDitugaskanOleh } from '@/lib/pengguna/tim';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { bolehUbahJadwal } from '@/lib/jadwal/aturan';
+import { useState } from 'react';
 
 export interface TurunanJadwalKonteks {
   currentUser: TeamUser | null;
-  filterCategory: string;
-  filterStatus: Status | "all";
-  filterYear: string;
   managerUserId: string;
-  productFilter: string | null;
   reminders: Reminder[];
-  searchDivisionSales: string;
-  searchProduct: string;
-  searchProject: string;
-  searchSales: string;
-  searchTeamHandler: string;
-  selectedCalDay: string | null;
   teamUsers: TeamUser[];
 }
 
-export function useTurunanJadwal(k: TurunanJadwalKonteks) {
-  const { currentUser, filterCategory, filterStatus, filterYear, managerUserId, productFilter, reminders, searchDivisionSales, searchProduct, searchProject, searchSales, searchTeamHandler, selectedCalDay, teamUsers } = k;
+export function useTurunanJadwal({ currentUser, managerUserId, reminders, teamUsers }: TurunanJadwalKonteks) {
+  const [searchDivisionSales, setSearchDivisionSales]       = useState('');
+  const [searchTeamHandler, setSearchTeamHandler] = useState('');
+  const [filterCategory, setFilterCategory] = useState<string>('all');
+  const [searchProduct, setSearchProduct] = useState('');
+  const [productFilter, setProductFilter] = useState<string | null>(null);
+  const [selectedCalDay, setSelectedCalDay] = useState<string | null>(null);
+  const [filterStatus, setFilterStatus]     = useState<Status | 'all'>('all');
+  const [filterYear, setFilterYear]         = useState<string>('all');
+  const [searchProject, setSearchProject]   = useState('');
+  const [searchSales, setSearchSales]       = useState('');
+
   const availableYears = Array.from(new Set(reminders.map(r => r.due_date.substring(0, 4)))).sort((a, b) => b.localeCompare(a));
 
   const filteredReminders = reminders.filter(r => {
@@ -83,5 +84,13 @@ export function useTurunanJadwal(k: TurunanJadwalKonteks) {
   };
   const canAddReminder = isAdmin || currentUser?.role === 'team';
   const isGuest = (currentUser?.role === 'guest' || currentUser?.role === 'sales') && !isPimpinan(currentUser);
-  return { availableYears, filteredReminders, groupedReminders, todayCount, pendingCount, doneCount, totalCount, sourceReminders, projectPieData, salesPieData, teamPtsPieData, productPieData, isAdmin, teamUsersDitawarkan, isManager, canApproveAssign, isMyReviewStage, bolehEditReminder, canInternalApprove, canAddReminder, isGuest };
+  return {
+    availableYears, filteredReminders, groupedReminders, todayCount, pendingCount, doneCount, totalCount,
+    sourceReminders, projectPieData, salesPieData, teamPtsPieData, productPieData, isAdmin, teamUsersDitawarkan,
+    isManager, canApproveAssign, isMyReviewStage, bolehEditReminder, canInternalApprove, canAddReminder, isGuest,
+    searchDivisionSales, setSearchDivisionSales, searchTeamHandler, setSearchTeamHandler, filterCategory,
+    setFilterCategory, searchProduct, setSearchProduct, productFilter, setProductFilter, selectedCalDay,
+    setSelectedCalDay, filterStatus, setFilterStatus, filterYear, setFilterYear, searchProject, setSearchProject,
+    searchSales, setSearchSales,
+  };
 }

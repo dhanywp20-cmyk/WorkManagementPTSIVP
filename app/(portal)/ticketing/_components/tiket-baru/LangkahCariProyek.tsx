@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon } from '@/components/ui/Ikon';
 import { Modal, TombolModal } from '@/components';
 import { type ReminderRef } from './NewTicketModal';
@@ -15,10 +16,10 @@ export interface LangkahCariProyekProps {
   reminderQuery: string;
   reminderResults: ReminderRef[];
   reminderSearching: boolean;
-  setLangkah: import("react").Dispatch<import("react").SetStateAction<"pilih" | "cari" | "form">>;
-  setPraPilih: import("react").Dispatch<import("react").SetStateAction<ReminderRef | null>>;
-  setReminderQuery: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setReminderResults: import("react").Dispatch<import("react").SetStateAction<ReminderRef[]>>;
+  setLangkah: Dispatch<SetStateAction<"pilih" | "cari" | "form">>;
+  setPraPilih: Dispatch<SetStateAction<ReminderRef | null>>;
+  setReminderQuery: Dispatch<SetStateAction<string>>;
+  setReminderResults: Dispatch<SetStateAction<ReminderRef[]>>;
   sorotPilihan: (r: ReminderRef) => void;
 }
 

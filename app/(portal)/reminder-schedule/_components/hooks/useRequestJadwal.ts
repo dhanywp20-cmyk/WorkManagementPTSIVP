@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { type JadwalRequest } from '../permintaan/RequestJadwalModal';
 import { supabase } from '@/lib/supabase/klien';
 import { setSession } from '@/lib/auth/sesi';
@@ -20,13 +21,15 @@ export interface RequestJadwalKonteks {
   notify: (type: "success" | "error", msg: string) => void;
   proyekLamaTerpilih: Reminder[] | null;
   resolveGrupInsentif: (sumber: Reminder[]) => Promise<string>;
-  setCurrentUser: import("react").Dispatch<import("react").SetStateAction<TeamUser | null>>;
-  setProyekLamaTerpilih: import("react").Dispatch<import("react").SetStateAction<Reminder[] | null>>;
-  setShowRequestModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setCurrentUser: Dispatch<SetStateAction<TeamUser | null>>;
+  setProyekLamaTerpilih: Dispatch<SetStateAction<Reminder[] | null>>;
+  setShowRequestModal: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useRequestJadwal(k: RequestJadwalKonteks) {
-  const { currentUser, fetchRemindersQuiet, guestUsers, notify, proyekLamaTerpilih, resolveGrupInsentif, setCurrentUser, setProyekLamaTerpilih, setShowRequestModal } = k;
+export function useRequestJadwal({
+  currentUser, fetchRemindersQuiet, guestUsers, notify, proyekLamaTerpilih, resolveGrupInsentif, setCurrentUser,
+  setProyekLamaTerpilih, setShowRequestModal,
+}: RequestJadwalKonteks) {
   const handleRequestJadwal = async (data: JadwalRequest) => {
     if (!currentUser) return;
 

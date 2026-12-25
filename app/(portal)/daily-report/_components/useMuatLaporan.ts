@@ -3,7 +3,7 @@
 import { supabase } from '@/lib/supabase/klien';
 import { namaKelompokPTSDitugaskan } from '@/lib/kelompok/inti';
 import { type TeamUser, type GuestUser } from '@/lib/jadwal/tampilan';
-import { useCallback } from 'react';
+import { useCallback, type Dispatch, type SetStateAction } from 'react';
 import { fetchAllReminders, fetchAllTickets, fetchReports, type ReminderActivity, type TicketActivity, type DailyReport } from './shared';
 
 export interface MuatLaporanKonteks {
@@ -11,17 +11,19 @@ export interface MuatLaporanKonteks {
   filterDate: string;
   filterUser: string;
   lihatSemua: boolean;
-  setGuestUsers: import("react").Dispatch<import("react").SetStateAction<GuestUser[]>>;
-  setLiveLoading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setLiveReminders: import("react").Dispatch<import("react").SetStateAction<(ReminderActivity & { handler_username?: string; report_date?: string; })[]>>;
-  setLiveTickets: import("react").Dispatch<import("react").SetStateAction<(TicketActivity & { handler_username?: string; report_date?: string; })[]>>;
-  setReports: import("react").Dispatch<import("react").SetStateAction<DailyReport[]>>;
-  setTeamUsers: import("react").Dispatch<import("react").SetStateAction<TeamUser[]>>;
+  setGuestUsers: Dispatch<SetStateAction<GuestUser[]>>;
+  setLiveLoading: Dispatch<SetStateAction<boolean>>;
+  setLiveReminders: Dispatch<SetStateAction<(ReminderActivity & { handler_username?: string; report_date?: string; })[]>>;
+  setLiveTickets: Dispatch<SetStateAction<(TicketActivity & { handler_username?: string; report_date?: string; })[]>>;
+  setReports: Dispatch<SetStateAction<DailyReport[]>>;
+  setTeamUsers: Dispatch<SetStateAction<TeamUser[]>>;
   teamUsers: TeamUser[];
 }
 
-export function useMuatLaporan(k: MuatLaporanKonteks) {
-  const { currentUser, filterDate, filterUser, lihatSemua, setGuestUsers, setLiveLoading, setLiveReminders, setLiveTickets, setReports, setTeamUsers, teamUsers } = k;
+export function useMuatLaporan({
+  currentUser, filterDate, filterUser, lihatSemua, setGuestUsers, setLiveLoading, setLiveReminders, setLiveTickets,
+  setReports, setTeamUsers, teamUsers,
+}: MuatLaporanKonteks) {
   const loadTeamUsers = async () => {
     const { data } = await supabase.from('users').select('id,username,full_name,role,team_type,phone_number,sales_division,allowed_menus').order('full_name');
     if (!data) return;

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { PageHeader } from '@/components';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { User, Ticket } from '../shared';
@@ -15,14 +16,14 @@ export interface KepalaTicketingProps {
   notifications: Ticket[];
   pendingApprovalTickets: Ticket[];
   pendingServicesApprovalTickets: Ticket[];
-  setApprovalAssignees: import("react").Dispatch<import("react").SetStateAction<Record<string, string>>>;
-  setNewTicket: import("react").Dispatch<import("react").SetStateAction<NewTicketForm>>;
-  setShowAccountSettings: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowApprovalModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowNewTicket: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowNotifications: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowReminderSchedule: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowServicesApprovalModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setApprovalAssignees: Dispatch<SetStateAction<Record<string, string>>>;
+  setNewTicket: Dispatch<SetStateAction<NewTicketForm>>;
+  setShowAccountSettings: Dispatch<SetStateAction<boolean>>;
+  setShowApprovalModal: Dispatch<SetStateAction<boolean>>;
+  setShowNewTicket: Dispatch<SetStateAction<boolean>>;
+  setShowNotifications: Dispatch<SetStateAction<boolean>>;
+  setShowReminderSchedule: Dispatch<SetStateAction<boolean>>;
+  setShowServicesApprovalModal: Dispatch<SetStateAction<boolean>>;
   showNewTicket: boolean;
   showNotifications: boolean;
 }

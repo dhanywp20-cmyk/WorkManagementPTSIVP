@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { logAudit } from '@/lib/audit/catat';
 import { Status, Reminder, TeamUser, GuestUser, REVIEW_TRIGGER_CATEGORIES, formatDate, sendFonnteWA } from '../shared';
@@ -13,7 +14,6 @@ export interface AksiStatusKonteks {
   bastDate: string;
   controllerBrand: "cue" | "extron" | "wyrestorm" | null;
   currentUser: TeamUser | null;
-  deleteTarget: Reminder | null;
   detailReminder: Reminder | null;
   displayType: "led" | "lcd" | "mix" | null;
   fetchRemindersQuiet: (user?: TeamUser | null) => Promise<void>;
@@ -25,37 +25,42 @@ export interface AksiStatusKonteks {
   modePenyelesaian: "onsite" | "remote" | null;
   notify: (type: "success" | "error", msg: string) => void;
   pendingPhotoUrl: string | undefined;
-  pendingStatus: Status | null;
   reminders: Reminder[];
   requiresControllerAuto: boolean;
   requiresMiddleware: boolean;
-  setBastDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setControllerBrand: import("react").Dispatch<import("react").SetStateAction<"cue" | "extron" | "wyrestorm" | null>>;
-  setDeleteConfirmText: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDeleteTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setDetailReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setDisplayType: import("react").Dispatch<import("react").SetStateAction<"led" | "lcd" | "mix" | null>>;
-  setInstallerDaerah: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInstallerName: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInstallerUserId: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setModeEditSaja: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setModePenyelesaian: import("react").Dispatch<import("react").SetStateAction<"onsite" | "remote" | null>>;
-  setPendingPhotoUrl: import("react").Dispatch<import("react").SetStateAction<string | undefined>>;
-  setPendingStatus: import("react").Dispatch<import("react").SetStateAction<Status | null>>;
-  setRequiresControllerAuto: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setRequiresMiddleware: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setResendingFormReview: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSavingMode: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowDeleteModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowModeModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setStatusPhoto: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setStatusPhotoPreview: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setUpdatingStatus: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  statusPhoto: File | null;
+  setBastDate: Dispatch<SetStateAction<string>>;
+  setControllerBrand: Dispatch<SetStateAction<"cue" | "extron" | "wyrestorm" | null>>;
+  setDetailReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setDisplayType: Dispatch<SetStateAction<"led" | "lcd" | "mix" | null>>;
+  setInstallerDaerah: Dispatch<SetStateAction<string>>;
+  setInstallerName: Dispatch<SetStateAction<string>>;
+  setInstallerUserId: Dispatch<SetStateAction<string | null>>;
+  setModeEditSaja: Dispatch<SetStateAction<boolean>>;
+  setModePenyelesaian: Dispatch<SetStateAction<"onsite" | "remote" | null>>;
+  setPendingPhotoUrl: Dispatch<SetStateAction<string | undefined>>;
+  setRequiresControllerAuto: Dispatch<SetStateAction<boolean>>;
+  setRequiresMiddleware: Dispatch<SetStateAction<boolean>>;
+  setResendingFormReview: Dispatch<SetStateAction<boolean>>;
+  setSavingMode: Dispatch<SetStateAction<boolean>>;
+  setShowModeModal: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useAksiStatus(k: AksiStatusKonteks) {
-  const { bastDate, controllerBrand, currentUser, deleteTarget, detailReminder, displayType, fetchRemindersQuiet, guestUsers, installerDaerah, installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl, pendingStatus, reminders, requiresControllerAuto, requiresMiddleware, setBastDate, setControllerBrand, setDeleteConfirmText, setDeleteTarget, setDetailReminder, setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian, setPendingPhotoUrl, setPendingStatus, setRequiresControllerAuto, setRequiresMiddleware, setResendingFormReview, setSavingMode, setShowDeleteModal, setShowModeModal, setStatusPhoto, setStatusPhotoPreview, setUpdatingStatus, statusPhoto } = k;
+export function useAksiStatus({
+  bastDate, controllerBrand, currentUser, detailReminder, displayType, fetchRemindersQuiet, guestUsers,
+  installerDaerah, installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl,
+  reminders, requiresControllerAuto, requiresMiddleware, setBastDate, setControllerBrand, setDetailReminder,
+  setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian,
+  setPendingPhotoUrl, setRequiresControllerAuto, setRequiresMiddleware, setResendingFormReview, setSavingMode,
+  setShowModeModal,
+}: AksiStatusKonteks) {
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteTarget, setDeleteTarget]       = useState<Reminder | null>(null);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [pendingStatus, setPendingStatus]   = useState<Status | null>(null);
+  const [statusPhoto, setStatusPhoto]       = useState<File | null>(null);
+  const [statusPhotoPreview, setStatusPhotoPreview] = useState<string | null>(null);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
+
   const handleDelete = async () => {
     if (!deleteTarget) return;
     const hapus = supabase.from('reminders').delete();
@@ -194,5 +199,10 @@ export function useAksiStatus(k: AksiStatusKonteks) {
     }
     setResendingFormReview(false);
   };
-  return { handleDelete, openDeleteModal, handleStatusChange, handleConfirmStatusUpdate, bukaEditDetailPelaksanaan, handleModeConfirm, handleResendFormReview };
+  return {
+    handleDelete, openDeleteModal, handleStatusChange, handleConfirmStatusUpdate, bukaEditDetailPelaksanaan,
+    handleModeConfirm, handleResendFormReview, showDeleteModal, setShowDeleteModal, deleteTarget, setDeleteTarget,
+    deleteConfirmText, setDeleteConfirmText, pendingStatus, setPendingStatus, statusPhoto, setStatusPhoto,
+    statusPhotoPreview, setStatusPhotoPreview, updatingStatus,
+  };
 }

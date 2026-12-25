@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, Modal, TombolModal } from '@/components';
 import { IncentiveProjectRow, IncentiveTranche } from '../perhitungan';
 
@@ -8,7 +9,7 @@ export interface ModalKonfirmBatchProps {
   batchProcessing: boolean;
   batchYear: number;
   handleBatchProcess: () => Promise<void>;
-  setBatchConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setBatchConfirm: Dispatch<SetStateAction<boolean>>;
   tranches: (IncentiveTranche & { project: IncentiveProjectRow; })[];
 }
 

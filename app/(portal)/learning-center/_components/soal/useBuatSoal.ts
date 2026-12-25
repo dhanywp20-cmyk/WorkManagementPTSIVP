@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState, useRef } from 'react';
 import type { TablesInsert } from '@/types/database';
 import type { SisiBanding } from './QuestionsPage';
 import { supabase, User, Material, Question, DialogState } from '../shared';
@@ -7,33 +8,30 @@ import { generateWithGemini } from './PenilaiAI';
 import { nomorBerikutnya } from '@/lib/kuis/urutan-soal';
 
 export interface BuatSoalKonteks {
-  batchName: string;
-  genCount: number;
-  genDiff: "easy" | "medium" | "hard" | "mixed";
-  genExtraPrompt: string;
-  genType: "abcd" | "essay";
   kolomUrutanAda: boolean;
   load: () => Promise<void>;
   materials: Material[];
-  modelBandingA: string;
-  modelBandingB: string;
-  pdfFile: File | null;
-  pdfRef: import("react").RefObject<HTMLInputElement | null>;
   questions: Question[];
   selectedMat: string;
-  setBatchName: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDialog: import("react").Dispatch<import("react").SetStateAction<DialogState>>;
-  setGenExtraPrompt: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setGenStatus: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setGenerating: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setHasilBanding: import("react").Dispatch<import("react").SetStateAction<{ a: SisiBanding; b: SisiBanding; } | null>>;
-  setPdfFile: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setShowGenerate: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setDialog: Dispatch<SetStateAction<DialogState>>;
   user: User;
 }
 
-export function useBuatSoal(k: BuatSoalKonteks) {
-  const { batchName, genCount, genDiff, genExtraPrompt, genType, kolomUrutanAda, load, materials, modelBandingA, modelBandingB, pdfFile, pdfRef, questions, selectedMat, setBatchName, setDialog, setGenExtraPrompt, setGenStatus, setGenerating, setHasilBanding, setPdfFile, setShowGenerate, user } = k;
+export function useBuatSoal({ kolomUrutanAda, load, materials, questions, selectedMat, setDialog, user }: BuatSoalKonteks) {
+  const [showGenerate, setShowGenerate] = useState(false);
+  const [genCount, setGenCount] = useState(10);
+  const [genDiff, setGenDiff] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('mixed');
+  const [genType, setGenType] = useState<'abcd' | 'essay'>('abcd');
+  const [batchName, setBatchName] = useState('');
+  const [modelBandingA, setModelBandingA] = useState('');
+  const [modelBandingB, setModelBandingB] = useState('');
+  const [hasilBanding, setHasilBanding] = useState<{ a: SisiBanding; b: SisiBanding } | null>(null);
+  const [genExtraPrompt, setGenExtraPrompt] = useState('');
+  const [generating, setGenerating] = useState(false);
+  const [genStatus, setGenStatus] = useState('');
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const pdfRef = useRef<HTMLInputElement>(null);
+
   const hasilkanSoal = async (modelPaksa?: string): Promise<Record<string, unknown>[]> => {
     if (!selectedMat) throw new Error('Pilih materi terlebih dahulu.');
     const mat = materials.find(m => m.id === selectedMat);
@@ -165,5 +163,10 @@ export function useBuatSoal(k: BuatSoalKonteks) {
       setDialog({ type: 'error', title: 'Banding Gagal', message: err.message ?? String(err) });
     }
   };
-  return { hasilkanSoal, simpanHasil, handleGenerate, handleBanding };
+  return {
+    hasilkanSoal, simpanHasil, handleGenerate, handleBanding, showGenerate, setShowGenerate, genCount, setGenCount,
+    genDiff, setGenDiff, genType, setGenType, batchName, setBatchName, modelBandingA, setModelBandingA,
+    modelBandingB, setModelBandingB, hasilBanding, setHasilBanding, genExtraPrompt, setGenExtraPrompt, generating,
+    genStatus, setGenStatus, pdfFile, setPdfFile, pdfRef,
+  };
 }

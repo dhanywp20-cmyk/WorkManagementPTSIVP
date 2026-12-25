@@ -1,5 +1,7 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
+import type { DefinisiPenyedia } from '@/lib/notifikasi/penyedia-wa';
 import { KANAL, kanalUntuk, type Kanal, type PengaturanNotifikasi } from '@/lib/notifikasi/pengaturan';
 import { KATALOG_EVENT, EVENT_TERSAMBUNG, eventTersambung, type KategoriEvent } from '@/lib/notifikasi/katalog';
 import { JUDUL_KATEGORI, Saklar } from './IntegrasiInline';
@@ -10,8 +12,8 @@ export interface SeksiKanalProps {
   kategori: KategoriEvent[];
   p: PengaturanNotifikasi;
   seksi: "kanal" | "wa" | "tg" | "push" | "tim" | "ai";
-  setCariEvent: import("react").Dispatch<import("react").SetStateAction<string>>;
-  spWA: import("@/lib/notifikasi/penyedia-wa").DefinisiPenyedia;
+  setCariEvent: Dispatch<SetStateAction<string>>;
+  spWA: DefinisiPenyedia;
   timTG: number;
   timWA: number;
   toggleEvent: (key: string, k: Kanal) => void;

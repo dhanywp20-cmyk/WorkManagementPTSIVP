@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import type { TablesUpdate } from '@/types/database';
 import { User, ProjectRequest, RoomDetail, sendWANotif, emptyRoom } from '../shared';
 import { EDIT_ROOM_LABELS, ambilFieldRuangan, namaRuangan, type EditRoomFields } from '../detail/ruangan';
@@ -14,11 +15,6 @@ import { pesanGalat } from '@/lib/galat/pesan';
 export interface EditRequestKonteks {
   currentUser: User;
   detailRoomIdx: number;
-  editDueDate: string;
-  editFormData: { project_name: string; room_name: string; project_location: string; sales_name: string; sales_division: string; sales_user_id: string | null; kebutuhan: string[]; kebutuhan_other: string; solution_product: string[]; solution_other: string; layout_signage: string[]; jaringan_cms: string[]; jumlah_input: string; jumlah_output: string; source: string[]; source_other: string; camera_conference: string; camera_jumlah: string; camera_tracking: string[]; audio_system: string; audio_mixer: string; audio_detail: string[]; wallplate_input: string; wallplate_jumlah: string; tabletop_input: string; tabletop_jumlah: string; wireless_presentation: string; wireless_mode: string[]; wireless_dongle: string; controller_automation: string; controller_type: string[]; ukuran_ruangan: string; suggest_tampilan: string; keterangan_lain: string; };
-  editNewRoomIds: string[];
-  editRoomIdx: number;
-  editRooms: RoomDetail[];
   fetchMessages: (requestId: string) => Promise<void>;
   fetchRequests: () => Promise<void>;
   notify: (type: "success" | "error" | "info", msg: string) => void;
@@ -26,21 +22,39 @@ export interface EditRequestKonteks {
   rerouteTo: string;
   rosterPTS: { id: string; full_name: string; jabatan: string | null; phone_number: string | null; team_type?: string | null; bisa_ditugaskan?: boolean | null; }[];
   selectedRequest: ProjectRequest | null;
-  setDetailRoomIdx: import("react").Dispatch<import("react").SetStateAction<number>>;
-  setEditDueDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setEditFormData: import("react").Dispatch<import("react").SetStateAction<{ project_name: string; room_name: string; project_location: string; sales_name: string; sales_division: string; sales_user_id: string | null; kebutuhan: string[]; kebutuhan_other: string; solution_product: string[]; solution_other: string; layout_signage: string[]; jaringan_cms: string[]; jumlah_input: string; jumlah_output: string; source: string[]; source_other: string; camera_conference: string; camera_jumlah: string; camera_tracking: string[]; audio_system: string; audio_mixer: string; audio_detail: string[]; wallplate_input: string; wallplate_jumlah: string; tabletop_input: string; tabletop_jumlah: string; wireless_presentation: string; wireless_mode: string[]; wireless_dongle: string; controller_automation: string; controller_type: string[]; ukuran_ruangan: string; suggest_tampilan: string; keterangan_lain: string; }>>;
-  setEditFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setEditNewRoomIds: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-  setEditRoomIdx: import("react").Dispatch<import("react").SetStateAction<number>>;
-  setEditRooms: import("react").Dispatch<import("react").SetStateAction<RoomDetail[]>>;
-  setRerouteSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setRerouteTarget: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
-  setRerouteTo: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setSelectedRequest: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
+  setDetailRoomIdx: Dispatch<SetStateAction<number>>;
+  setRerouteSaving: Dispatch<SetStateAction<boolean>>;
+  setRerouteTarget: Dispatch<SetStateAction<ProjectRequest | null>>;
+  setRerouteTo: Dispatch<SetStateAction<string>>;
+  setSelectedRequest: Dispatch<SetStateAction<ProjectRequest | null>>;
 }
 
-export function useEditRequest(k: EditRequestKonteks) {
-  const { currentUser, detailRoomIdx, editDueDate, editFormData, editNewRoomIds, editRoomIdx, editRooms, fetchMessages, fetchRequests, notify, rerouteTarget, rerouteTo, rosterPTS, selectedRequest, setDetailRoomIdx, setEditDueDate, setEditFormData, setEditFormModal, setEditNewRoomIds, setEditRoomIdx, setEditRooms, setRerouteSaving, setRerouteTarget, setRerouteTo, setSelectedRequest } = k;
+export function useEditRequest({
+  currentUser, detailRoomIdx, fetchMessages, fetchRequests, notify, rerouteTarget, rerouteTo, rosterPTS,
+  selectedRequest, setDetailRoomIdx, setRerouteSaving, setRerouteTarget, setRerouteTo, setSelectedRequest,
+}: EditRequestKonteks) {
+  const [editFormModal, setEditFormModal] = useState(false);
+  const [editDueDate, setEditDueDate] = useState('');
+  const [editFormData, setEditFormData] = useState({
+    project_name: '', room_name: '', project_location: '', sales_name: '', sales_division: '',
+    sales_user_id: null as string | null,
+    kebutuhan: [] as string[], kebutuhan_other: '',
+    solution_product: [] as string[], solution_other: '',
+    layout_signage: [] as string[], jaringan_cms: [] as string[],
+    jumlah_input: '', jumlah_output: '',
+    source: [] as string[], source_other: '',
+    camera_conference: 'No', camera_jumlah: '', camera_tracking: [] as string[],
+    audio_system: 'No', audio_mixer: '', audio_detail: [] as string[],
+    wallplate_input: 'No', wallplate_jumlah: '',
+    tabletop_input: 'No', tabletop_jumlah: '',
+    wireless_presentation: 'No', wireless_mode: [] as string[], wireless_dongle: 'No',
+    controller_automation: 'No', controller_type: [] as string[],
+    ukuran_ruangan: '', suggest_tampilan: '', keterangan_lain: '',
+  });
+  const [editRooms, setEditRooms] = useState<RoomDetail[]>([]);
+  const [editRoomIdx, setEditRoomIdx] = useState(0);
+  const [editNewRoomIds, setEditNewRoomIds] = useState<string[]>([]);
+
   const handleOpenEditForm = () => {
     if (!selectedRequest) return;
     setEditDueDate(selectedRequest.due_date || '');
@@ -252,5 +266,9 @@ export function useEditRequest(k: EditRequestKonteks) {
     ]);
     fetchMessages(selectedRequest.id);
   };
-  return { handleOpenEditForm, editCur, editUpd, editRoomAktifBaru, handleEditAddRoom, handleEditRemoveNewRoom, REQUEST_FIELDS, simpanReroute, handleEditFormSubmit };
+  return {
+    handleOpenEditForm, editCur, editUpd, editRoomAktifBaru, handleEditAddRoom, handleEditRemoveNewRoom,
+    REQUEST_FIELDS, simpanReroute, handleEditFormSubmit, editFormModal, setEditFormModal, editDueDate,
+    setEditDueDate, editFormData, setEditFormData, editRooms, editRoomIdx, setEditRoomIdx, editNewRoomIds,
+  };
 }

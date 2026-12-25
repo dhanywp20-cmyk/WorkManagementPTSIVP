@@ -1,4 +1,5 @@
 'use client';
+import type { Group } from 'three';
 import { useEffect, useRef, useState } from 'react';
 import { unduhUrl } from '@/lib/dokumen/lembar-cetak';
 import { bacaBerkasObjekSaya, berkasObjekSaya, type IsiObjekSaya, MAKS_BYTE_MODEL, periksaObjekSaya } from '@/lib/tools/objek-saya';
@@ -98,7 +99,7 @@ export function useObjekSaya(K: KeadaanDesain) {
       const m = mesin.current; if (!m) return;
       setSibuk(o.id);
       const url = await ambilModel(o.id);
-      const scene = url ? await new Promise<import('three').Group | null>(ok => new m.GLTFLoader().parse(dariBase64(url), '', g => ok(g.scene), () => ok(null))) : null;
+      const scene = url ? await new Promise<Group | null>(ok => new m.GLTFLoader().parse(dariBase64(url), '', g => ok(g.scene), () => ok(null))) : null;
       setSibuk(null);
       if (!scene) { setPesan(`Model "${o.nama}" tidak bisa dimuat.`); return; }
       modelKunci = idBaru(); modelImpor.current.set(modelKunci, scene);

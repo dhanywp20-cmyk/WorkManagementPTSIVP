@@ -1,19 +1,20 @@
 'use client';
 
+import type { JSX, Dispatch, SetStateAction } from 'react';
 import { Material, Question, FolderNode } from '../shared';
 import { Ikon } from '@/components/ui/Ikon';
 import { getFolderColor } from './QuestionsPage';
 
 export interface IsiFolderSoalProps {
   folderTree: FolderNode;
-  generatePanelJSX: import("react").JSX.Element;
+  generatePanelJSX: JSX.Element;
   handleDeleteFolder: (fKey: string) => void;
   questions: Question[];
   rootFolders: string[];
   rootMaterials: Material[];
-  setRenameFolder: import("react").Dispatch<import("react").SetStateAction<{ oldName: string; newName: string; } | null>>;
-  setSelectedFolder: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setSelectedSubFolder: import("react").Dispatch<import("react").SetStateAction<string | null>>;
+  setRenameFolder: Dispatch<SetStateAction<{ oldName: string; newName: string; } | null>>;
+  setSelectedFolder: Dispatch<SetStateAction<string | null>>;
+  setSelectedSubFolder: Dispatch<SetStateAction<string | null>>;
   showGenerate: boolean;
 }
 

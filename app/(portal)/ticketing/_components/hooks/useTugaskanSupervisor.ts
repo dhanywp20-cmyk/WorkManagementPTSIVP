@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { notifyTicketAssigned } from '@/lib/notifikasi/dalam-aplikasi';
 import { appLink } from '@/lib/sistem/app-url';
@@ -11,16 +12,14 @@ export interface TugaskanSupervisorKonteks {
   currentUser: User | null;
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
-  setSupAssignSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSupAssignTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setSupAssignTo: import("react").Dispatch<import("react").SetStateAction<string>>;
-  supAssignTicket: Ticket | null;
-  supAssignTo: string;
   teamMembers: TeamMember[];
 }
 
-export function useTugaskanSupervisor(k: TugaskanSupervisorKonteks) {
-  const { currentUser, fetchData, notify, setSupAssignSaving, setSupAssignTicket, setSupAssignTo, supAssignTicket, supAssignTo, teamMembers } = k;
+export function useTugaskanSupervisor({ currentUser, fetchData, notify, teamMembers }: TugaskanSupervisorKonteks) {
+  const [supAssignTicket, setSupAssignTicket] = useState<Ticket | null>(null);
+  const [supAssignTo, setSupAssignTo] = useState("");
+  const [supAssignSaving, setSupAssignSaving] = useState(false);
+
   const handleSupervisorAssignTicket = async () => {
     if (!supAssignTicket || !supAssignTo) { notify("error", "Pilih anggota tim atau kerjakan sendiri."); return; }
     setSupAssignSaving(true);
@@ -64,5 +63,5 @@ export function useTugaskanSupervisor(k: TugaskanSupervisorKonteks) {
     } catch (err) { notify("error", "Error: " + pesanGalat(err)); }
     finally { setSupAssignSaving(false); }
   };
-  return { handleSupervisorAssignTicket };
+  return { handleSupervisorAssignTicket, supAssignTicket, setSupAssignTicket, supAssignTo, setSupAssignTo, supAssignSaving };
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Kelompok } from '@/lib/kelompok/inti';
 import { User, JABATAN_LIST, JABATAN_CONFIG, ALL_MENU_KEYS } from '../shared';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { Ikon } from '@/components/ui/Ikon';
@@ -15,7 +16,7 @@ export interface FormEditAkunInlineProps {
   editPtsDaerah: string;
   editPtsType: string;
   editingUser: User;
-  kelompokPTSList: import("@/lib/kelompok/inti").Kelompok[];
+  kelompokPTSList: Kelompok[];
   setEditAccessLevel: React.Dispatch<React.SetStateAction<"full" | "guest">>;
   setEditBisaDitugaskan: React.Dispatch<React.SetStateAction<boolean>>;
   setEditDivisi: React.Dispatch<React.SetStateAction<string>>;

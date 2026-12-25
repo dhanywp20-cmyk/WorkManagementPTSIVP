@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import type { TablesInsert } from '@/types/database';
 import { compressImage } from '@/lib/dokumen/kompres-gambar';
 import { supabase } from '@/lib/supabase/klien';
@@ -13,25 +14,28 @@ import { sendWANotif, fetchWACCTargets, User, TeamMember } from '../shared';
 import { createNotification } from '@/lib/notifikasi/dalam-aplikasi';
 import { type NewTicketForm } from '../tiket-baru/NewTicketModal';
 import { pesanGalat } from '@/lib/galat/pesan';
+import { formTiketAwal } from '../tiket-baru/form-awal-tiket';
 
 export interface BuatTicketKonteks {
   currentUser: User | null;
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
   getJakartaDateString: () => string;
   isManagerPTS: boolean;
-  newTicket: NewTicketForm;
   notify: (type: "success" | "error", msg: string) => void;
-  setLoadingMessage: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setNewTicket: import("react").Dispatch<import("react").SetStateAction<NewTicketForm>>;
-  setShowLoadingPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowNewTicket: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setUploading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setLoadingMessage: Dispatch<SetStateAction<string>>;
+  setShowLoadingPopup: Dispatch<SetStateAction<boolean>>;
+  setUploading: Dispatch<SetStateAction<boolean>>;
   teamMembers: TeamMember[];
   users: User[];
 }
 
-export function useBuatTicket(k: BuatTicketKonteks) {
-  const { currentUser, fetchData, getJakartaDateString, isManagerPTS, newTicket, notify, setLoadingMessage, setNewTicket, setShowLoadingPopup, setShowNewTicket, setUploading, teamMembers, users } = k;
+export function useBuatTicket({
+  currentUser, fetchData, getJakartaDateString, isManagerPTS, notify, setLoadingMessage, setShowLoadingPopup,
+  setUploading, teamMembers, users,
+}: BuatTicketKonteks) {
+  const [showNewTicket, setShowNewTicket] = useState(false);
+  const [newTicket, setNewTicket] = useState<NewTicketForm>(formTiketAwal());
+
   const createTicket = async () => {
     if (!newTicket.project_name || !newTicket.issue_case) { notify("error", "Project name and Issue case must be filled."); return; }
     const isElevated = currentUser?.role === "admin" || currentUser?.role === "superadmin" || isManagerPTS;
@@ -246,5 +250,5 @@ export function useBuatTicket(k: BuatTicketKonteks) {
       notify("error", "Error: " + pesanGalat(err));
     }
   };
-  return { createTicket };
+  return { createTicket, showNewTicket, setShowNewTicket, newTicket, setNewTicket };
 }

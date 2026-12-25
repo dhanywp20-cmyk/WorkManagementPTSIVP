@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, Modal, TombolModal } from '@/components';
 import { type KandidatGabung } from '../perhitungan';
 
@@ -7,7 +8,7 @@ export interface ModalKonfirmGabungProps {
   jalankanGabung: () => Promise<void>;
   konfirmGabung: KandidatGabung | null;
   menggabung: boolean;
-  setKonfirmGabung: import("react").Dispatch<import("react").SetStateAction<KandidatGabung | null>>;
+  setKonfirmGabung: Dispatch<SetStateAction<KandidatGabung | null>>;
 }
 
 export function ModalKonfirmGabung({ jalankanGabung, konfirmGabung, menggabung, setKonfirmGabung }: ModalKonfirmGabungProps) {

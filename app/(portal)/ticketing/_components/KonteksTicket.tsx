@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type Dispatch, type SetStateAction, type RefObject } from 'react';
 import type { User, TeamMember, Ticket, OverdueSetting } from './shared';
 
 export interface NilaiKonteksTicket {
@@ -24,8 +24,8 @@ export interface NilaiKonteksTicket {
     isTicketOverdue: (ticket: Ticket) => boolean;
     loading: false;
     paginatedTickets: Ticket[];
-    setFetchError: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-    ticketListRef: import("react").RefObject<HTMLDivElement | null>;
+    setFetchError: Dispatch<SetStateAction<string | null>>;
+    ticketListRef: RefObject<HTMLDivElement | null>;
     tickets: Ticket[];
     ticketsLoading: boolean;
     uploading: boolean;
@@ -46,29 +46,29 @@ export interface NilaiKonteksTicket {
     searchProject: string;
     searchSalesName: string;
     selectedHandlerTeam: "PTS" | "Services";
-    setFilterStatus: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setFilterYear: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setHandlerFilter: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-    setProductFilter: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-    setSalesDivisionFilter: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-    setSearchProduct: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setSearchProject: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setSearchSalesName: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setSelectedHandlerTeam: import("react").Dispatch<import("react").SetStateAction<"PTS" | "Services">>;
+    setFilterStatus: Dispatch<SetStateAction<string>>;
+    setFilterYear: Dispatch<SetStateAction<string>>;
+    setHandlerFilter: Dispatch<SetStateAction<string | null>>;
+    setProductFilter: Dispatch<SetStateAction<string | null>>;
+    setSalesDivisionFilter: Dispatch<SetStateAction<string | null>>;
+    setSearchProduct: Dispatch<SetStateAction<string>>;
+    setSearchProject: Dispatch<SetStateAction<string>>;
+    setSearchSalesName: Dispatch<SetStateAction<string>>;
+    setSelectedHandlerTeam: Dispatch<SetStateAction<"PTS" | "Services">>;
   };
   halaman: {
     ITEMS_PER_PAGE: 15;
     currentPage: number;
-    setCurrentPage: import("react").Dispatch<import("react").SetStateAction<number>>;
+    setCurrentPage: Dispatch<SetStateAction<number>>;
     totalPages: number;
   };
   pilih: {
     bulkDeleting: boolean;
     selectMode: boolean;
     selectedIds: Set<string>;
-    setBulkConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-    setSelectMode: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-    setSelectedIds: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
+    setBulkConfirm: Dispatch<SetStateAction<boolean>>;
+    setSelectMode: Dispatch<SetStateAction<boolean>>;
+    setSelectedIds: Dispatch<SetStateAction<Set<string>>>;
     toggleSelectAll: () => void;
     toggleSelectId: (id: string) => void;
   };

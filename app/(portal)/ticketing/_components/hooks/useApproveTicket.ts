@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { sendWANotif, fetchWACCTargets, User, TeamMember, Ticket } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
 import { notifyTicketAssigned, createNotification } from '@/lib/notifikasi/dalam-aplikasi';
@@ -15,14 +16,17 @@ export interface ApproveTicketKonteks {
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
   selesaikanSatuApproval: (ticketId: string) => void;
-  setApprovingId: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setUploading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setUploading: Dispatch<SetStateAction<boolean>>;
   teamMembers: TeamMember[];
   users: User[];
 }
 
-export function useApproveTicket(k: ApproveTicketKonteks) {
-  const { approvalAssignee, approvalAssignees, approvalTicket, currentUser, fetchData, notify, selesaikanSatuApproval, setApprovingId, setUploading, teamMembers, users } = k;
+export function useApproveTicket({
+  approvalAssignee, approvalAssignees, approvalTicket, currentUser, fetchData, notify, selesaikanSatuApproval,
+  setUploading, teamMembers, users,
+}: ApproveTicketKonteks) {
+  const [approvingId, setApprovingId] = useState<string | null>(null);
+
   const approveTicket = async (ticketArg?: Ticket | null, assigneeArg?: string) => {
     const tk = ticketArg ?? approvalTicket;
     const asg = assigneeArg ?? approvalAssignee;
@@ -144,5 +148,5 @@ export function useApproveTicket(k: ApproveTicketKonteks) {
     if (!pilihan) { notify("error", "Pilih handler atau Supervisor terlebih dahulu."); return; }
     await approveTicket(ticket, pilihan);
   };
-  return { approveTicket, jalankanApproveTicket };
+  return { approveTicket, jalankanApproveTicket, approvingId };
 }

@@ -2,7 +2,7 @@
 
 import { todayISO, fetchReminderActivities, fetchTicketActivities, fetchExistingReport, saveReport, saveTeamEntries, type ReminderActivity, type TicketActivity, type ManualActivity, type TeamEntry, type DailyReport } from './shared';
 import { newManualKey, emptyManual, emptyTeamEntry } from './BantuHalaman';
-import { useEffect } from 'react';
+import { useEffect, type Dispatch, type SetStateAction } from 'react';
 import { formatDate } from '@/lib/jadwal/aturan';
 import { type TeamUser } from '@/lib/jadwal/tampilan';
 import { logAudit } from '@/lib/audit/catat';
@@ -24,23 +24,27 @@ export interface FormLaporanKonteks {
   notify: (type: "success" | "error", msg: string) => void;
   pulihkanDraf: (cocok: (d: { formDate: string; formUserId: string; editingId: string | null; reminderNotes: string; manualActs: ManualActivity[]; waktu: number; }) => boolean) => boolean;
   reminderNotes: string;
-  setEditingId: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setFormDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setFormLoading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setFormOpen: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setFormReminders: import("react").Dispatch<import("react").SetStateAction<ReminderActivity[]>>;
-  setFormTickets: import("react").Dispatch<import("react").SetStateAction<TicketActivity[]>>;
-  setFormUserId: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setManualActs: import("react").Dispatch<import("react").SetStateAction<ManualActivity[]>>;
-  setReminderNotes: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setTeamEntries: import("react").Dispatch<import("react").SetStateAction<TeamEntry[]>>;
+  setEditingId: Dispatch<SetStateAction<string | null>>;
+  setFormDate: Dispatch<SetStateAction<string>>;
+  setFormLoading: Dispatch<SetStateAction<boolean>>;
+  setFormOpen: Dispatch<SetStateAction<boolean>>;
+  setFormReminders: Dispatch<SetStateAction<ReminderActivity[]>>;
+  setFormTickets: Dispatch<SetStateAction<TicketActivity[]>>;
+  setFormUserId: Dispatch<SetStateAction<string>>;
+  setManualActs: Dispatch<SetStateAction<ManualActivity[]>>;
+  setReminderNotes: Dispatch<SetStateAction<string>>;
+  setSaving: Dispatch<SetStateAction<boolean>>;
+  setTeamEntries: Dispatch<SetStateAction<TeamEntry[]>>;
   teamEntries: TeamEntry[];
   teamUsers: TeamUser[];
 }
 
-export function useFormLaporan(k: FormLaporanKonteks) {
-  const { bacaDraf, currentUser, editingId, formDate, formOpen, formReminders, formTickets, formUserId, hapusDraf, isAdmin, loadLiveData, loadReports, manualActs, notify, pulihkanDraf, reminderNotes, setEditingId, setFormDate, setFormLoading, setFormOpen, setFormReminders, setFormTickets, setFormUserId, setManualActs, setReminderNotes, setSaving, setTeamEntries, teamEntries, teamUsers } = k;
+export function useFormLaporan({
+  bacaDraf, currentUser, editingId, formDate, formOpen, formReminders, formTickets, formUserId, hapusDraf, isAdmin,
+  loadLiveData, loadReports, manualActs, notify, pulihkanDraf, reminderNotes, setEditingId, setFormDate,
+  setFormLoading, setFormOpen, setFormReminders, setFormTickets, setFormUserId, setManualActs, setReminderNotes,
+  setSaving, setTeamEntries, teamEntries, teamUsers,
+}: FormLaporanKonteks) {
   const openNewForm = async () => {
     const date = todayISO();
     setFormDate(date); setFormUserId(isAdmin ? '' : currentUser?.id ?? '');

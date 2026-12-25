@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { ModalPortal } from '@/components';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { IncentiveProjectRow, persenPicBerlaku, type SkemaInsentif, formatRupiah, formatPct } from '../perhitungan';
@@ -11,9 +12,9 @@ export interface ModalNominalProyekProps {
   nominalProject: IncentiveProjectRow | null;
   nominalValue: string;
   savingNominal: boolean;
-  setNominalBast: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setNominalProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-  setNominalValue: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setNominalBast: Dispatch<SetStateAction<string>>;
+  setNominalProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+  setNominalValue: Dispatch<SetStateAction<string>>;
   skema: SkemaInsentif | null;
 }
 

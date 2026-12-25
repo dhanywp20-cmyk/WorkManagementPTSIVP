@@ -1,11 +1,13 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { SERVICES_STATUSES, User, TeamMember, Ticket, OverdueSetting } from '../shared';
 import { updateSah, wajibCatatan } from '@/lib/tiket/alur-status';
 import { supabase, supabaseServices } from '@/lib/supabase/klien';
 import { compressImage } from '@/lib/dokumen/kompres-gambar';
 import { pesanGalat } from '@/lib/galat/pesan';
 import { hitungIssueTerbuka } from '../detail/issue-tambahan';
+import { formAktivitasAwal } from '../tiket-baru/form-awal-tiket';
 
 export interface TambahAktivitasKonteks {
   currentUser: User | null;
@@ -13,22 +15,25 @@ export interface TambahAktivitasKonteks {
   fetchOverdueSettings: () => Promise<void>;
   getOverdueSetting: (ticketId: string) => OverdueSetting | undefined;
   kabarkanTicketSelesai: (t: Ticket, catatan: string) => Promise<void>;
-  newActivity: { handler_name: string; action_taken: string; notes: string; new_status: string; sn_unit: string; file: File | null; photo: File | null; assign_to_services: boolean; services_assignee: string; onsite_use_schedule: boolean; onsite_schedule_date: string; onsite_schedule_hour: string; onsite_schedule_minute: string; extend_days: string; };
   notify: (type: "success" | "error", msg: string) => void;
   selectedTicket: Ticket | null;
-  setLoadingMessage: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setNewActivity: import("react").Dispatch<import("react").SetStateAction<{ handler_name: string; action_taken: string; notes: string; new_status: string; sn_unit: string; file: File | null; photo: File | null; assign_to_services: boolean; services_assignee: string; onsite_use_schedule: boolean; onsite_schedule_date: string; onsite_schedule_hour: string; onsite_schedule_minute: string; extend_days: string; }>>;
-  setSelectedTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setShowLoadingPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowUpdateForm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setTickets: import("react").Dispatch<import("react").SetStateAction<Ticket[]>>;
-  setUploading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setLoadingMessage: Dispatch<SetStateAction<string>>;
+  setSelectedTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setShowLoadingPopup: Dispatch<SetStateAction<boolean>>;
+  setTickets: Dispatch<SetStateAction<Ticket[]>>;
+  setUploading: Dispatch<SetStateAction<boolean>>;
   teamMembers: TeamMember[];
   tutupJadwalTicket: (t: Ticket, jadi: "done" | "cancelled") => Promise<void>;
 }
 
-export function useTambahAktivitas(k: TambahAktivitasKonteks) {
-  const { currentUser, fetchData, fetchOverdueSettings, getOverdueSetting, kabarkanTicketSelesai, newActivity, notify, selectedTicket, setLoadingMessage, setNewActivity, setSelectedTicket, setShowLoadingPopup, setShowUpdateForm, setTickets, setUploading, teamMembers, tutupJadwalTicket } = k;
+export function useTambahAktivitas({
+  currentUser, fetchData, fetchOverdueSettings, getOverdueSetting, kabarkanTicketSelesai, notify, selectedTicket,
+  setLoadingMessage, setSelectedTicket, setShowLoadingPopup, setTickets, setUploading, teamMembers,
+  tutupJadwalTicket,
+}: TambahAktivitasKonteks) {
+  const [showUpdateForm, setShowUpdateForm] = useState(false);
+  const [newActivity, setNewActivity] = useState(formAktivitasAwal());
+
   const addActivity = async () => {
     if (!selectedTicket) { notify("error", "No ticket selected."); return; }
     if (!newActivity.new_status) { notify("error", "Pilih status terlebih dahulu."); return; }
@@ -315,5 +320,5 @@ export function useTambahAktivitas(k: TambahAktivitasKonteks) {
       notify("error", "Error: " + pesanGalat(err));
     }
   };
-  return { addActivity };
+  return { addActivity, showUpdateForm, setShowUpdateForm, newActivity, setNewActivity };
 }

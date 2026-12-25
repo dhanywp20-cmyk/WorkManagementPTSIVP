@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { type ModelAI } from './PenilaiAI';
 import { type SisiBanding } from './QuestionsPage';
 
@@ -8,10 +9,10 @@ export interface PilihModelGenProps {
   modeBanding: boolean;
   modelBandingA: string;
   modelBandingB: string;
-  setHasilBanding: import("react").Dispatch<import("react").SetStateAction<{ a: SisiBanding; b: SisiBanding; } | null>>;
-  setModeBanding: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setModelBandingA: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setModelBandingB: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setHasilBanding: Dispatch<SetStateAction<{ a: SisiBanding; b: SisiBanding; } | null>>;
+  setModeBanding: Dispatch<SetStateAction<boolean>>;
+  setModelBandingA: Dispatch<SetStateAction<string>>;
+  setModelBandingB: Dispatch<SetStateAction<string>>;
 }
 
 export function PilihModelGen({ daftarModelGen, modeBanding, modelBandingA, modelBandingB, setHasilBanding, setModeBanding, setModelBandingA, setModelBandingB }: PilihModelGenProps) {

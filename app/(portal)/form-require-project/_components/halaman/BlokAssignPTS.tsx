@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { AssignPTSModal } from '../form-baru/NewFormModal';
 import { supabase } from '@/lib/supabase/klien';
 import { User, ProjectRequest, RoomDetail } from '../shared';
@@ -11,8 +12,8 @@ export interface BlokAssignPTSProps {
   fetchRequests: () => Promise<void>;
   notify: (type: "success" | "error" | "info", msg: string) => void;
   selectedRequest: ProjectRequest | null;
-  setAssignModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; roomIdx: number; }>>;
-  setSelectedRequest: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
+  setAssignModal: Dispatch<SetStateAction<{ open: boolean; req: ProjectRequest | null; roomIdx: number; }>>;
+  setSelectedRequest: Dispatch<SetStateAction<ProjectRequest | null>>;
 }
 
 export function BlokAssignPTS({ assignModal, currentUser, fetchMessages, fetchRequests, notify, selectedRequest, setAssignModal, setSelectedRequest }: BlokAssignPTSProps) {

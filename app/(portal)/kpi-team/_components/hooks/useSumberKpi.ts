@@ -1,6 +1,6 @@
 'use client';
 
-import type { Dispatch, SetStateAction } from 'react';
+import { useState } from 'react';
 import { useEffect, useCallback } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { pesanGalat } from '@/lib/galat/pesan';
@@ -16,13 +16,7 @@ import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 import { hitungTelatKPI, msStempel } from '@/lib/tiket/tenggat';
 
 export interface SumberKpiKonteks {
-  scopeReady: boolean;
-  scope: Scope;
-  setLoading: Dispatch<SetStateAction<boolean>>;
   currentUser: KPIUser | null;
-  period: PeriodKey;
-  setMembers: Dispatch<SetStateAction<KPIMember[]>>;
-  setPrevMembers: Dispatch<SetStateAction<KPIMember[]>>;
 }
 
 export function pesanGagalKpi(e: { code?: string; message: string }): string {
@@ -44,8 +38,14 @@ export async function simpanPengaturanKpi(s: KPISettings): Promise<string | null
   return null;
 }
 
-export function useSumberKpi(k: SumberKpiKonteks) {
-  const { scopeReady, scope, setLoading, currentUser, period, setMembers, setPrevMembers } = k;
+export function useSumberKpi({ currentUser }: SumberKpiKonteks) {
+  const [scope,      setScope]      = useState<Scope>({ kind: 'none' });
+  const [scopeReady, setScopeReady] = useState(false);
+  const [period,  setPeriod]  = useState<PeriodKey>('Bulan Ini');
+  const [members, setMembers] = useState<KPIMember[]>([]);
+  const [prevMembers, setPrevMembers] = useState<KPIMember[]>([]);
+  const [loading, setLoading] = useState(false);
+
   const saveKpiSettings = useCallback((s: KPISettings) => simpanPengaturanKpi(s), []);
 
   const ambilSumber = useCallback(async (membersData: any[], start: string, end: string): Promise<SumberKPI> => {
@@ -188,5 +188,8 @@ export function useSumberKpi(k: SumberKpiKonteks) {
   }, [scopeReady, scope, period, buildMembers, ambilSumber, currentUser]);
 
   useEffect(() => { fetchAllData(); }, [fetchAllData]);
-  return { buildMembers, fetchAllData, saveKpiSettings };
+  return {
+    buildMembers, fetchAllData, saveKpiSettings, scope, setScope, scopeReady, setScopeReady, period, setPeriod,
+    members, prevMembers, loading,
+  };
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { supabase, supabaseServices } from '@/lib/supabase/klien';
 import { User, Ticket, OverdueSetting } from '../shared';
@@ -12,16 +13,18 @@ export interface HapusTicketKonteks {
   fetchOverdueSettings: () => Promise<void>;
   getOverdueSetting: (ticketId: string) => OverdueSetting | undefined;
   notify: (type: "success" | "error", msg: string) => void;
-  setDeleteConfirmText: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDeleteTargetTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setLoadingMessage: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setShowDeleteModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowLoadingPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setUploading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setDeleteConfirmText: Dispatch<SetStateAction<string>>;
+  setDeleteTargetTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setLoadingMessage: Dispatch<SetStateAction<string>>;
+  setShowDeleteModal: Dispatch<SetStateAction<boolean>>;
+  setShowLoadingPopup: Dispatch<SetStateAction<boolean>>;
+  setUploading: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useHapusTicket(k: HapusTicketKonteks) {
-  const { currentUser, deleteTargetTicket, fetchData, fetchOverdueSettings, getOverdueSetting, notify, setDeleteConfirmText, setDeleteTargetTicket, setLoadingMessage, setShowDeleteModal, setShowLoadingPopup, setUploading } = k;
+export function useHapusTicket({
+  currentUser, deleteTargetTicket, fetchData, fetchOverdueSettings, getOverdueSetting, notify, setDeleteConfirmText,
+  setDeleteTargetTicket, setLoadingMessage, setShowDeleteModal, setShowLoadingPopup, setUploading,
+}: HapusTicketKonteks) {
   const deleteTicket = async () => {
     if (!deleteTargetTicket) return;
     if (currentUser?.role !== 'admin' && currentUser?.role !== 'superadmin' && !hasFullAccess(currentUser)) { notify("error", "Tidak ada akses untuk menghapus ticket."); return; }

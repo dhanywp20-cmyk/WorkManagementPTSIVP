@@ -15,8 +15,9 @@ export interface MuatTechNoteKonteks {
   year: number;
 }
 
-export function useMuatTechNote(k: MuatTechNoteKonteks) {
-  const { canManage, currentUser, setFetchError, setFolders, setLoading, setTechnotes, year } = k;
+export function useMuatTechNote({
+  canManage, currentUser, setFetchError, setFolders, setLoading, setTechnotes, year,
+}: MuatTechNoteKonteks) {
   const fetchFolders = useCallback(async () => {
     const { data } = await supabase.from('tech_note_folders').select('*').order('name');
     setFolders((data ?? []) as TechNoteFolder[]);

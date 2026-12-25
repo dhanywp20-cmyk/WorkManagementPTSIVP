@@ -1,7 +1,8 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { type StatusRahasia, type StatusKoneksi } from './IntegrasiInline';
-import { PENYEDIA_WA } from '@/lib/notifikasi/penyedia-wa';
+import { PENYEDIA_WA, type DefinisiPenyedia } from '@/lib/notifikasi/penyedia-wa';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { type PengaturanNotifikasi } from '@/lib/notifikasi/pengaturan';
 import { BlokToken, LencanaStatus, PesanKotak } from './IntegrasiInline';
@@ -13,9 +14,9 @@ export interface SeksiWhatsAppProps {
   pesanKanal: Record<string, PesanKotak | null>;
   rahasia: Record<string, StatusRahasia>;
   seksi: "kanal" | "wa" | "tg" | "push" | "tim" | "ai";
-  setWaTujuan: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setWaTujuan: Dispatch<SetStateAction<string>>;
   simpanRahasia: (kunci: string, nilai: string) => Promise<void>;
-  spWA: import("@/lib/notifikasi/penyedia-wa").DefinisiPenyedia;
+  spWA: DefinisiPenyedia;
   ubah: (f: (x: PengaturanNotifikasi) => PengaturanNotifikasi) => void;
   uji: (kanal: "telegram" | "whatsapp", aksi: "cek" | "kirim") => Promise<void>;
   ujiJalan: string | null;

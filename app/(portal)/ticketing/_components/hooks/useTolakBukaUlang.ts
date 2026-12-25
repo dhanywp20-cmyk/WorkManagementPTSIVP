@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { sendWANotif, User, TeamMember, Ticket } from '../shared';
 import { supabase, supabaseServices } from '@/lib/supabase/klien';
 import { appLink } from '@/lib/sistem/app-url';
@@ -10,33 +11,35 @@ export interface TolakBukaUlangKonteks {
   currentUserTeamType: string;
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
-  rejectReason: string;
-  rejectTargetTicket: Ticket | null;
   reopenAssignee: string;
   reopenNotes: string;
-  reopenServicesTarget: Ticket | null;
   reopenTargetTicket: Ticket | null;
-  setLoadingMessage: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setRejectReason: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setRejectTargetTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setReopenAssignee: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setReopenNotes: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setReopenServicesTarget: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setReopenTargetTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setReopeningServices: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSelectedTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setShowLoadingPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowRejectModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowReopenModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowTicketDetailPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setUploading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setLoadingMessage: Dispatch<SetStateAction<string>>;
+  setReopenAssignee: Dispatch<SetStateAction<string>>;
+  setReopenNotes: Dispatch<SetStateAction<string>>;
+  setReopenTargetTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setSelectedTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setShowLoadingPopup: Dispatch<SetStateAction<boolean>>;
+  setShowReopenModal: Dispatch<SetStateAction<boolean>>;
+  setShowTicketDetailPopup: Dispatch<SetStateAction<boolean>>;
+  setUploading: Dispatch<SetStateAction<boolean>>;
   teamMembers: TeamMember[];
   tutupJadwalTicket: (t: Ticket, jadi: "done" | "cancelled") => Promise<void>;
   users: User[];
 }
 
-export function useTolakBukaUlang(k: TolakBukaUlangKonteks) {
-  const { currentUser, currentUserTeamType, fetchData, notify, rejectReason, rejectTargetTicket, reopenAssignee, reopenNotes, reopenServicesTarget, reopenTargetTicket, setLoadingMessage, setRejectReason, setRejectTargetTicket, setReopenAssignee, setReopenNotes, setReopenServicesTarget, setReopenTargetTicket, setReopeningServices, setSelectedTicket, setShowLoadingPopup, setShowRejectModal, setShowReopenModal, setShowTicketDetailPopup, setUploading, teamMembers, tutupJadwalTicket, users } = k;
+export function useTolakBukaUlang({
+  currentUser, currentUserTeamType, fetchData, notify, reopenAssignee, reopenNotes, reopenTargetTicket,
+  setLoadingMessage, setReopenAssignee, setReopenNotes, setReopenTargetTicket, setSelectedTicket,
+  setShowLoadingPopup, setShowReopenModal, setShowTicketDetailPopup, setUploading, teamMembers, tutupJadwalTicket,
+  users,
+}: TolakBukaUlangKonteks) {
+  const [reopenServicesTarget, setReopenServicesTarget] = useState<Ticket | null>(null);
+  const [reopeningServices, setReopeningServices] = useState(false);
+  const [showRejectModal, setShowRejectModal] = useState(false);
+  const [rejectTargetTicket, setRejectTargetTicket] = useState<Ticket | null>(null);
+  const [rejectReason, setRejectReason] = useState("");
+
   const rejectTicket = (ticket: Ticket) => {
     setRejectTargetTicket(ticket);
     setRejectReason("");
@@ -188,5 +191,9 @@ export function useTolakBukaUlang(k: TolakBukaUlangKonteks) {
       setReopeningServices(false);
     }
   };
-  return { rejectTicket, confirmReject, reopenTicket, reopenServicesTicket };
+  return {
+    rejectTicket, confirmReject, reopenTicket, reopenServicesTicket, reopenServicesTarget, setReopenServicesTarget,
+    reopeningServices, showRejectModal, setShowRejectModal, rejectTargetTicket, setRejectTargetTicket, rejectReason,
+    setRejectReason,
+  };
 }

@@ -16,8 +16,7 @@ export interface AnalyticsPlatformKonteks {
   onCounts: ((counts: { totalAlerts: number; auditCount: number; }) => void) | undefined;
 }
 
-export function useAnalyticsPlatform(k: AnalyticsPlatformKonteks) {
-  const { injectedUser, controlledTab, onTabChange, onCounts } = k;
+export function useAnalyticsPlatform({ injectedUser, controlledTab, onTabChange, onCounts }: AnalyticsPlatformKonteks) {
   const [user,    setUser]    = useState<User | null>(injectedUser ?? null);
   const [auth,    setAuth]    = useState<'checking' | 'ok' | 'denied'>(injectedUser ? 'ok' : 'checking');
   const [tabState, setTabState] = useState<Tab>('kpi');

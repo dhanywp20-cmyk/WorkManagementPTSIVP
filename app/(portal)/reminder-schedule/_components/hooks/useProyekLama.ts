@@ -1,31 +1,31 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, type Dispatch, type SetStateAction, useState } from 'react';
 import { Reminder } from '../shared';
 import { normalkanNama } from '@/lib/incentive/kelompok';
 import { type JadwalRequest } from '../permintaan/RequestJadwalModal';
 
 export interface ProyekLamaKonteks {
-  buatUntukGuest: boolean;
-  carianProyek: string;
   emptyForm: Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">;
-  praPilihProyek: Reminder | null;
   reminders: Reminder[];
-  setBuatUntukGuest: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setCarianProyek: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setEditingReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setExtraDates: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-  setFormData: import("react").Dispatch<import("react").SetStateAction<Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">>>;
-  setLangkahBuat: import("react").Dispatch<import("react").SetStateAction<"pilih" | "cari" | null>>;
-  setPraFillGuest: import("react").Dispatch<import("react").SetStateAction<Partial<JadwalRequest> | null>>;
-  setPraPilihProyek: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setProyekLamaTerpilih: import("react").Dispatch<import("react").SetStateAction<Reminder[] | null>>;
-  setShowFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowRequestModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setEditingReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setExtraDates: Dispatch<SetStateAction<string[]>>;
+  setFormData: Dispatch<SetStateAction<Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">>>;
+  setProyekLamaTerpilih: Dispatch<SetStateAction<Reminder[] | null>>;
+  setShowFormModal: Dispatch<SetStateAction<boolean>>;
+  setShowRequestModal: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useProyekLama(k: ProyekLamaKonteks) {
-  const { buatUntukGuest, carianProyek, emptyForm, praPilihProyek, reminders, setBuatUntukGuest, setCarianProyek, setEditingReminder, setExtraDates, setFormData, setLangkahBuat, setPraFillGuest, setPraPilihProyek, setProyekLamaTerpilih, setShowFormModal, setShowRequestModal } = k;
+export function useProyekLama({
+  emptyForm, reminders, setEditingReminder, setExtraDates, setFormData, setProyekLamaTerpilih, setShowFormModal,
+  setShowRequestModal,
+}: ProyekLamaKonteks) {
+  const [langkahBuat, setLangkahBuat] = useState<'pilih' | 'cari' | null>(null);
+  const [buatUntukGuest, setBuatUntukGuest] = useState(false);
+  const [carianProyek, setCarianProyek] = useState('');
+  const [praPilihProyek, setPraPilihProyek] = useState<Reminder | null>(null);
+  const [praFillGuest, setPraFillGuest] = useState<Partial<JadwalRequest> | null>(null);
+
   const daftarProyekLama = useMemo(() => {
     const peta = new Map<string, Reminder>();
     for (const r of reminders) {
@@ -92,5 +92,9 @@ export function useProyekLama(k: ProyekLamaKonteks) {
     }));
     setShowFormModal(true);
   };
-  return { daftarProyekLama, hasilCarianProyek, mulaiBuatReminder, mulaiRequestJadwal, konfirmasiProyekLama };
+  return {
+    daftarProyekLama, hasilCarianProyek, mulaiBuatReminder, mulaiRequestJadwal, konfirmasiProyekLama, langkahBuat,
+    setLangkahBuat, buatUntukGuest, carianProyek, setCarianProyek, praPilihProyek, setPraPilihProyek, praFillGuest,
+    setPraFillGuest,
+  };
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { type QuizQuestion } from './bantu-kuis';
 
@@ -8,7 +9,7 @@ export interface BilahNavigasiSoalProps {
   current: number;
   handleSubmit: (autoSubmit?: boolean) => Promise<void>;
   questions: QuizQuestion[];
-  setCurrent: import("react").Dispatch<import("react").SetStateAction<number>>;
+  setCurrent: Dispatch<SetStateAction<number>>;
   tabSwitches: number;
 }
 

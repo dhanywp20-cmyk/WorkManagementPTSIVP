@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { BRAND_OPTIONS } from '@/lib/proyek/brand-routing';
 import { type NewTicketForm, type ReminderRef } from './NewTicketModal';
@@ -18,7 +19,7 @@ export interface KolomInfoTiketProps {
   selectReminder: (r: ReminderRef) => void;
   selectedReminder: ReminderRef | null;
   set: (patch: Partial<NewTicketForm>) => void;
-  setSelectedReminder: import("react").Dispatch<import("react").SetStateAction<ReminderRef | null>>;
+  setSelectedReminder: Dispatch<SetStateAction<ReminderRef | null>>;
   switchProjectType: (type: "new" | "existing") => void;
   modeEdit?: boolean;
 }

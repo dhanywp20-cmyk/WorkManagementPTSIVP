@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { sendWANotif, User, Ticket } from '../shared';
 import { supabase, supabaseServices } from '@/lib/supabase/klien';
 import { appLink } from '@/lib/sistem/app-url';
@@ -12,17 +13,19 @@ export interface ServicesTicketKonteks {
   currentUser: User | null;
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
-  setConfirmState: import("react").Dispatch<import("react").SetStateAction<ConfirmState | null>>;
-  setLoadingMessage: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setServicesApprovalTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setShowLoadingPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowServicesApprovalModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setUploading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setConfirmState: Dispatch<SetStateAction<ConfirmState | null>>;
+  setLoadingMessage: Dispatch<SetStateAction<string>>;
+  setShowLoadingPopup: Dispatch<SetStateAction<boolean>>;
+  setUploading: Dispatch<SetStateAction<boolean>>;
   users: User[];
 }
 
-export function useServicesTicket(k: ServicesTicketKonteks) {
-  const { currentUser, fetchData, notify, setConfirmState, setLoadingMessage, setServicesApprovalTicket, setShowLoadingPopup, setShowServicesApprovalModal, setUploading, users } = k;
+export function useServicesTicket({
+  currentUser, fetchData, notify, setConfirmState, setLoadingMessage, setShowLoadingPopup, setUploading, users,
+}: ServicesTicketKonteks) {
+  const [showServicesApprovalModal, setShowServicesApprovalModal] = useState(false);
+  const [, setServicesApprovalTicket] = useState<Ticket | null>(null);
+
   const approveServicesTicket = async (ticket: Ticket) => {
     try {
       setUploading(true);
@@ -170,5 +173,5 @@ export function useServicesTicket(k: ServicesTicketKonteks) {
       },
     });
   };
-  return { approveServicesTicket, rejectServicesTicket };
+  return { approveServicesTicket, rejectServicesTicket, showServicesApprovalModal, setShowServicesApprovalModal };
 }

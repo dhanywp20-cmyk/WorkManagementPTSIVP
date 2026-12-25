@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, ModalSetujui, PilihPenugasan } from '@/components';
 import { bolehDitugaskanOleh } from '@/lib/pengguna/tim';
 import { ProjectRequest } from '../shared';
@@ -11,8 +12,8 @@ export interface ModalRerouteProps {
   rerouteTarget: ProjectRequest | null;
   rerouteTo: string;
   rosterPTS: { id: string; full_name: string; jabatan: string | null; phone_number: string | null; team_type?: string | null; bisa_ditugaskan?: boolean | null; }[];
-  setRerouteTarget: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
-  setRerouteTo: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setRerouteTarget: Dispatch<SetStateAction<ProjectRequest | null>>;
+  setRerouteTo: Dispatch<SetStateAction<string>>;
   simpanReroute: () => Promise<void>;
 }
 

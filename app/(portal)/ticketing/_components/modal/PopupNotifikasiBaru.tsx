@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { Ticket } from '../shared';
 import { BarisNotifikasiTicket } from './PopupDaftarNotifikasi';
@@ -8,9 +9,9 @@ export interface PopupNotifikasiBaruProps {
   currentUserTeamType: string;
   isTicketOverdue: (ticket: Ticket) => boolean;
   notifications: Ticket[];
-  setSelectedTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setShowNotificationPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowTicketDetailPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setSelectedTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setShowNotificationPopup: Dispatch<SetStateAction<boolean>>;
+  setShowTicketDetailPopup: Dispatch<SetStateAction<boolean>>;
   showNotificationPopup: boolean;
 }
 

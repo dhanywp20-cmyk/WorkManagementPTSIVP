@@ -11,8 +11,7 @@ export interface AuditKPIKonteks {
   setAuditLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export function useAuditKPI(k: AuditKPIKonteks) {
-  const { scope, scopeReady, setAudit, setAuditLoading } = k;
+export function useAuditKPI({ scope, scopeReady, setAudit, setAuditLoading }: AuditKPIKonteks) {
   const fetchAudit = useCallback(async () => {
     if (!scopeReady || scope.kind === 'none') { setAuditLoading(false); return; }
     setAuditLoading(true);

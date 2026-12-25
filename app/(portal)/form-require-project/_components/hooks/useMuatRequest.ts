@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, type Dispatch, type SetStateAction, useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { ambilBawahan } from '@/lib/pengguna/atasan';
 import { saringBrandDivisi } from '@/lib/request-desain/brand-lingkup';
@@ -13,18 +13,21 @@ export interface MuatRequestKonteks {
   isTeamPTS: boolean;
   notify: (type: "success" | "error" | "info", msg: string) => void;
   pimpinan: boolean;
-  setAppReady: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setAttachments: import("react").Dispatch<import("react").SetStateAction<ProjectAttachment[]>>;
-  setLastSeenMap: import("react").Dispatch<import("react").SetStateAction<Record<string, number>>>;
-  setLoading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setMessages: import("react").Dispatch<import("react").SetStateAction<ProjectMessage[]>>;
-  setPtsMembersList: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-  setRequests: import("react").Dispatch<import("react").SetStateAction<ProjectRequest[]>>;
-  setUnreadMsgMap: import("react").Dispatch<import("react").SetStateAction<Record<string, number>>>;
+  setAppReady: Dispatch<SetStateAction<boolean>>;
+  setAttachments: Dispatch<SetStateAction<ProjectAttachment[]>>;
+  setLastSeenMap: Dispatch<SetStateAction<Record<string, number>>>;
+  setMessages: Dispatch<SetStateAction<ProjectMessage[]>>;
+  setPtsMembersList: Dispatch<SetStateAction<string[]>>;
+  setRequests: Dispatch<SetStateAction<ProjectRequest[]>>;
+  setUnreadMsgMap: Dispatch<SetStateAction<Record<string, number>>>;
 }
 
-export function useMuatRequest(k: MuatRequestKonteks) {
-  const { currentUser, isIVPGuest, isPTS, isTeamPTS, notify, pimpinan, setAppReady, setAttachments, setLastSeenMap, setLoading, setMessages, setPtsMembersList, setRequests, setUnreadMsgMap } = k;
+export function useMuatRequest({
+  currentUser, isIVPGuest, isPTS, isTeamPTS, notify, pimpinan, setAppReady, setAttachments, setLastSeenMap,
+  setMessages, setPtsMembersList, setRequests, setUnreadMsgMap,
+}: MuatRequestKonteks) {
+  const [loading, setLoading] = useState(false);
+
   const fetchRequests = useCallback(async () => {
     setLoading(true);
     let query = supabase.from('project_requests').select('*').order('created_at', { ascending: false });
@@ -125,5 +128,5 @@ export function useMuatRequest(k: MuatRequestKonteks) {
       setAttachments(normalized);
     }
   }, []);
-  return { fetchRequests, fetchMessages, fetchAttachments };
+  return { fetchRequests, fetchMessages, fetchAttachments, loading };
 }

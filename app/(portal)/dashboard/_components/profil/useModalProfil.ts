@@ -15,8 +15,7 @@ export interface ModalProfilKonteks {
   currentUser: User;
 }
 
-export function useModalProfil(k: ModalProfilKonteks) {
-  const { currentUser } = k;
+export function useModalProfil({ currentUser }: ModalProfilKonteks) {
   const [userData, setUserData] = useState<User>(currentUser);
   const [editPhone, setEditPhone] = useState(false);
   const [phoneInput, setPhoneInput] = useState(currentUser.phone_number || '');

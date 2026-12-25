@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase/klien';
 import { logAudit } from '@/lib/audit/catat';
 import { createNotification } from '@/lib/notifikasi/dalam-aplikasi';
 import { IncentiveProjectRow, formatRupiah } from '../perhitungan';
-import { useState } from 'react';
+import { useState, type Dispatch, type SetStateAction } from 'react';
 import { setAksesIncentive, setBrandScopeIncentive } from '@/lib/incentive/akses-api';
 import { LABEL_AKSES, type TingkatAkses } from '@/lib/incentive/akses';
 import { type ConfirmState } from '@/components';
@@ -16,14 +16,16 @@ export interface PengaturanInsentifKonteks {
   loadAll: () => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
   openProjectDetail: (p: IncentiveProjectRow) => Promise<void>;
-  setAllUsers: import("react").Dispatch<import("react").SetStateAction<CurrentUser[]>>;
-  setConfirmState: import("react").Dispatch<import("react").SetStateAction<ConfirmState | null>>;
-  setMarkingPaid: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setProjects: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[]>>;
+  setAllUsers: Dispatch<SetStateAction<CurrentUser[]>>;
+  setConfirmState: Dispatch<SetStateAction<ConfirmState | null>>;
+  setMarkingPaid: Dispatch<SetStateAction<string | null>>;
+  setProjects: Dispatch<SetStateAction<IncentiveProjectRow[]>>;
 }
 
-export function usePengaturanInsentif(k: PengaturanInsentifKonteks) {
-  const { currentUser, detailProject, loadAll, notify, openProjectDetail, setAllUsers, setConfirmState, setMarkingPaid, setProjects } = k;
+export function usePengaturanInsentif({
+  currentUser, detailProject, loadAll, notify, openProjectDetail, setAllUsers, setConfirmState, setMarkingPaid,
+  setProjects,
+}: PengaturanInsentifKonteks) {
   const handleMarkPaid = async (trancheId: string, projectName: string, trancheNumber: number) => {
     setMarkingPaid(trancheId);
     const { data: terubah, error } = await supabase.from('incentive_tranches')

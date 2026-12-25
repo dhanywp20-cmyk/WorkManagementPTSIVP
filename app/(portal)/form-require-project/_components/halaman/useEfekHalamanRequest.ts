@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, type RefObject, type Dispatch, type SetStateAction, useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { User, ProjectRequest, ProjectMessage } from '../shared';
 import { tabTampak } from '@/lib/tampilan/tab-tampak';
 
 export interface EfekHalamanRequestKonteks {
-  activeRequestIdRef: import("react").RefObject<string | null>;
+  activeRequestIdRef: RefObject<string | null>;
   appReady: boolean;
   currentUser: User;
   fetchAttachments: (requestId: string) => Promise<void>;
@@ -14,19 +14,21 @@ export interface EfekHalamanRequestKonteks {
   isIVPGuest: boolean;
   isPTS: boolean;
   messages: ProjectMessage[];
-  messagesEndRef: import("react").RefObject<HTMLDivElement | null>;
+  messagesEndRef: RefObject<HTMLDivElement | null>;
   requests: ProjectRequest[];
   selectedRequest: ProjectRequest | null;
-  setMessages: import("react").Dispatch<import("react").SetStateAction<ProjectMessage[]>>;
-  setShowTicketPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setTicketPopupShown: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setUnreadCount: import("react").Dispatch<import("react").SetStateAction<number>>;
-  setUnreadMsgMap: import("react").Dispatch<import("react").SetStateAction<Record<string, number>>>;
-  ticketPopupShown: boolean;
+  setMessages: Dispatch<SetStateAction<ProjectMessage[]>>;
+  setUnreadCount: Dispatch<SetStateAction<number>>;
+  setUnreadMsgMap: Dispatch<SetStateAction<Record<string, number>>>;
 }
 
-export function useEfekHalamanRequest(k: EfekHalamanRequestKonteks) {
-  const { activeRequestIdRef, appReady, currentUser, fetchAttachments, fetchRequests, isIVPGuest, isPTS, messages, messagesEndRef, requests, selectedRequest, setMessages, setShowTicketPopup, setTicketPopupShown, setUnreadCount, setUnreadMsgMap, ticketPopupShown } = k;
+export function useEfekHalamanRequest({
+  activeRequestIdRef, appReady, currentUser, fetchAttachments, fetchRequests, isIVPGuest, isPTS, messages,
+  messagesEndRef, requests, selectedRequest, setMessages, setUnreadCount, setUnreadMsgMap,
+}: EfekHalamanRequestKonteks) {
+  const [ticketPopupShown, setTicketPopupShown] = useState(false);
+  const [showTicketPopup, setShowTicketPopup] = useState(false);
+
   useEffect(() => { fetchRequests(); }, [fetchRequests]);
 
   useEffect(() => {
@@ -107,5 +109,5 @@ export function useEfekHalamanRequest(k: EfekHalamanRequestKonteks) {
   }, [selectedRequest?.id, fetchAttachments]);
 
   useEffect(() => { messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
-  return {  };
+  return { showTicketPopup, setShowTicketPopup };
 }

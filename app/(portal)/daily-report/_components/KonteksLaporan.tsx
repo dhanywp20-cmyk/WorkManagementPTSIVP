@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import type { HasilPaginasi } from '@/components/ui/Paginasi';
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import { type DailyReport } from './shared';
 import { type FlatRow } from './BantuHalaman';
 import { type TeamUser } from '@/lib/jadwal/tampilan';
@@ -20,7 +21,7 @@ export interface NilaiKonteksLaporan {
     belumLaporHariIni: TeamUser[];
     dataEkspor: () => Ekspor<FlatRow>;
     filteredRows: FlatRow[];
-    hal: import("@/components/ui/Paginasi").HasilPaginasi<FlatRow>;
+    hal: HasilPaginasi<FlatRow>;
     liveLoading: boolean;
     loadLiveData: () => Promise<void>;
     loadReports: () => Promise<void>;
@@ -43,20 +44,20 @@ export interface NilaiKonteksLaporan {
     filterStatus: string;
     filterUser: string;
     searchProject: string;
-    setFilterCategory: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-    setFilterDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setFilterDivision: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-    setFilterHandler: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-    setFilterProduct: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-    setFilterSource: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setFilterStatus: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setFilterUser: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setSearchProject: import("react").Dispatch<import("react").SetStateAction<string>>;
+    setFilterCategory: Dispatch<SetStateAction<string[]>>;
+    setFilterDate: Dispatch<SetStateAction<string>>;
+    setFilterDivision: Dispatch<SetStateAction<string[]>>;
+    setFilterHandler: Dispatch<SetStateAction<string[]>>;
+    setFilterProduct: Dispatch<SetStateAction<string[]>>;
+    setFilterSource: Dispatch<SetStateAction<string>>;
+    setFilterStatus: Dispatch<SetStateAction<string>>;
+    setFilterUser: Dispatch<SetStateAction<string>>;
+    setSearchProject: Dispatch<SetStateAction<string>>;
   };
   aksi: {
     mintaHapus: (row: any) => void;
     openEditForm: (report: DailyReport) => Promise<void>;
-    setModalRow: import("react").Dispatch<any>;
+    setModalRow: Dispatch<any>;
   };
 }
 

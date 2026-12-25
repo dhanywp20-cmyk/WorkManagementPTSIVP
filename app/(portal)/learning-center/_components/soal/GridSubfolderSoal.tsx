@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { supabase, Question, FolderNode, DialogState } from '../shared';
 import { getFolderColor } from './QuestionsPage';
 
@@ -8,9 +9,9 @@ export interface GridSubfolderSoalProps {
   load: () => Promise<void>;
   questions: Question[];
   selectedSubFolder: string | null;
-  setDialog: import("react").Dispatch<import("react").SetStateAction<DialogState>>;
-  setRenameFolder: import("react").Dispatch<import("react").SetStateAction<{ oldName: string; newName: string; } | null>>;
-  setSelectedSubFolder: import("react").Dispatch<import("react").SetStateAction<string | null>>;
+  setDialog: Dispatch<SetStateAction<DialogState>>;
+  setRenameFolder: Dispatch<SetStateAction<{ oldName: string; newName: string; } | null>>;
+  setSelectedSubFolder: Dispatch<SetStateAction<string | null>>;
   subFolders: string[];
 }
 

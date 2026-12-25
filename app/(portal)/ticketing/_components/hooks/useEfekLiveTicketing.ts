@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, type Dispatch, type SetStateAction, type RefObject } from 'react';
 import { User, Ticket, OverdueSetting, perluDieskalasi, JEDA_POLLING_MS, JEDA_GABUNG_REALTIME_MS, MAKS_SEGAR_SEBAGIAN } from '../shared';
 import { ambilTiketTertentu, ambilLogPenuh, gabungLogTerpilih } from '../data/data-ticket';
 import { supabase, supabaseServices } from '@/lib/supabase/klien';
@@ -9,15 +9,16 @@ export interface EfekLiveTicketingKonteks {
   currentUser: User | null;
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
   overdueSettings: OverdueSetting[];
-  setSelectedTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setTickets: import("react").Dispatch<import("react").SetStateAction<Ticket[]>>;
+  setSelectedTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setTickets: Dispatch<SetStateAction<Ticket[]>>;
   tickets: Ticket[];
-  ticketsRef: import("react").RefObject<Ticket[]>;
-  selectedIdRef: import("react").RefObject<string | null>;
+  ticketsRef: RefObject<Ticket[]>;
+  selectedIdRef: RefObject<string | null>;
 }
 
-export function useEfekLiveTicketing(k: EfekLiveTicketingKonteks) {
-  const { currentUser, fetchData, overdueSettings, setSelectedTicket, setTickets, tickets, ticketsRef, selectedIdRef } = k;
+export function useEfekLiveTicketing({
+  currentUser, fetchData, overdueSettings, setSelectedTicket, setTickets, tickets, ticketsRef, selectedIdRef,
+}: EfekLiveTicketingKonteks) {
   useEffect(() => {
     if (!currentUser) return;
     const antre = { ids: new Set<string>(), penuh: false, timer: null as ReturnType<typeof setTimeout> | null };

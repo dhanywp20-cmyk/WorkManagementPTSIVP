@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import type { TablesUpdate } from '@/types/database';
 import { Reminder, TeamUser, formatDate, sendFonnteWA, type SupervisorCandidate, cleanRequestNotes } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
@@ -21,21 +22,25 @@ export interface PersetujuanAdminKonteks {
   currentUser: TeamUser | null;
   fetchRemindersQuiet: (user?: TeamUser | null) => Promise<void>;
   notify: (type: "success" | "error", msg: string) => void;
-  setApproveAssignTo: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setApproveBatchSiblings: import("react").Dispatch<import("react").SetStateAction<Reminder[]>>;
-  setApproveDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setApproveRouteSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setApproveSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setApproveSupervisors: import("react").Dispatch<import("react").SetStateAction<SupervisorCandidate[]>>;
-  setApproveTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setApproveTime: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDetailReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
+  setApproveAssignTo: Dispatch<SetStateAction<string>>;
+  setApproveBatchSiblings: Dispatch<SetStateAction<Reminder[]>>;
+  setApproveDate: Dispatch<SetStateAction<string>>;
+  setApproveRouteSaving: Dispatch<SetStateAction<boolean>>;
+  setApproveSaving: Dispatch<SetStateAction<boolean>>;
+  setApproveSupervisors: Dispatch<SetStateAction<SupervisorCandidate[]>>;
+  setApproveTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setApproveTime: Dispatch<SetStateAction<string>>;
+  setDetailReminder: Dispatch<SetStateAction<Reminder | null>>;
   syncNewRemindersToProgress: (rows: ReminderSnapshot[]) => Promise<void>;
   teamUsers: TeamUser[];
 }
 
-export function usePersetujuanAdmin(k: PersetujuanAdminKonteks) {
-  const { approveAssignTo, approveBatchSiblings, approveDate, approveStart, approveSupervisors, approveTarget, approveTarget2, approveTime, currentUser, fetchRemindersQuiet, notify, setApproveAssignTo, setApproveBatchSiblings, setApproveDate, setApproveRouteSaving, setApproveSaving, setApproveSupervisors, setApproveTarget, setApproveTime, setDetailReminder, syncNewRemindersToProgress, teamUsers } = k;
+export function usePersetujuanAdmin({
+  approveAssignTo, approveBatchSiblings, approveDate, approveStart, approveSupervisors, approveTarget,
+  approveTarget2, approveTime, currentUser, fetchRemindersQuiet, notify, setApproveAssignTo, setApproveBatchSiblings,
+  setApproveDate, setApproveRouteSaving, setApproveSaving, setApproveSupervisors, setApproveTarget, setApproveTime,
+  setDetailReminder, syncNewRemindersToProgress, teamUsers,
+}: PersetujuanAdminKonteks) {
   const handleApproveRoute = async () => {
     if (!approveTarget || approveSupervisors.length === 0) return;
     setApproveRouteSaving(true);

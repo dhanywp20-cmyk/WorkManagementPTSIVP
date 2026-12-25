@@ -1,5 +1,6 @@
 'use client';
 
+import type { RefObject, Dispatch, SetStateAction } from 'react';
 import { FormField, SectionHeader, StarRating, ModalPortal, KepalaModal, LATAR_MODAL, KARTU_MODAL } from '@/components';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { ReviewForm } from './shared';
@@ -8,18 +9,18 @@ export interface ModalFormReviewProps {
   editingReview: ReviewForm | null;
   emptyReviewForm: { product_demo: string; grade_product_knowledge: number; catatan_grade_product_knowledge: string; product_bast: string; grade_training_customer: number; catatan_grade_training_customer: string; grade_product_knowledge_bast: number; catatan_grade_product_knowledge_bast: string; foto_dokumentasi_url: string; };
   fotoPreview: string | null;
-  fotoRef: import("react").RefObject<HTMLInputElement | null>;
+  fotoRef: RefObject<HTMLInputElement | null>;
   handleSaveReview: () => Promise<void>;
   inputCls: "w-full rounded-xl px-4 py-3 text-sm outline-hidden transition-all text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-violet-500/40";
   inputStyle: { background: string; border: string; };
   reviewFormData: { product_demo: string; grade_product_knowledge: number; catatan_grade_product_knowledge: string; product_bast: string; grade_training_customer: number; catatan_grade_training_customer: string; grade_product_knowledge_bast: number; catatan_grade_product_knowledge_bast: string; foto_dokumentasi_url: string; };
   rfd: (patch: Partial<{ product_demo: string; grade_product_knowledge: number; catatan_grade_product_knowledge: string; product_bast: string; grade_training_customer: number; catatan_grade_training_customer: string; grade_product_knowledge_bast: number; catatan_grade_product_knowledge_bast: string; foto_dokumentasi_url: string; }>) => void;
   saving: boolean;
-  setEditingReview: import("react").Dispatch<import("react").SetStateAction<ReviewForm | null>>;
-  setFotoFile: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setFotoPreview: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setReviewFormData: import("react").Dispatch<import("react").SetStateAction<{ product_demo: string; grade_product_knowledge: number; catatan_grade_product_knowledge: string; product_bast: string; grade_training_customer: number; catatan_grade_training_customer: string; grade_product_knowledge_bast: number; catatan_grade_product_knowledge_bast: string; foto_dokumentasi_url: string; }>>;
-  setShowFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setEditingReview: Dispatch<SetStateAction<ReviewForm | null>>;
+  setFotoFile: Dispatch<SetStateAction<File | null>>;
+  setFotoPreview: Dispatch<SetStateAction<string | null>>;
+  setReviewFormData: Dispatch<SetStateAction<{ product_demo: string; grade_product_knowledge: number; catatan_grade_product_knowledge: string; product_bast: string; grade_training_customer: number; catatan_grade_training_customer: string; grade_product_knowledge_bast: number; catatan_grade_product_knowledge_bast: string; foto_dokumentasi_url: string; }>>;
+  setShowFormModal: Dispatch<SetStateAction<boolean>>;
   showFormModal: boolean;
 }
 

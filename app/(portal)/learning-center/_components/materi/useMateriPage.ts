@@ -11,8 +11,7 @@ export interface MateriPageKonteks {
   user: User;
 }
 
-export function useMateriPage(k: MateriPageKonteks) {
-  const { isAdmin, readOnly, user } = k;
+export function useMateriPage({ isAdmin, readOnly, user }: MateriPageKonteks) {
   const tulis = isAdmin && !readOnly;
   const [materials, setMaterials] = useState<Material[]>([]);
   const [showForm, setShowForm] = useState(false);

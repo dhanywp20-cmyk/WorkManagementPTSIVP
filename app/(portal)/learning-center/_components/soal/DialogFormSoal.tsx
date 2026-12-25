@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { Material } from '../shared';
 import { UnggahGambarSoal } from './UnggahGambarSoal';
@@ -9,7 +10,7 @@ export interface DialogFormSoalProps {
   materials: Material[];
   modeGrup: boolean;
   newQ: { question: string; option_a: string; option_b: string; option_c: string; option_d: string; correct_answer: string; difficulty: "easy" | "medium" | "hard"; material_id: string; batch_name: string; question_type: "abcd" | "essay"; model_answer: string; answer_format: "text" | "image"; gambar_url: string; };
-  setNewQ: import("react").Dispatch<import("react").SetStateAction<{ question: string; option_a: string; option_b: string; option_c: string; option_d: string; correct_answer: string; difficulty: "easy" | "medium" | "hard"; material_id: string; batch_name: string; question_type: "abcd" | "essay"; model_answer: string; answer_format: "text" | "image"; gambar_url: string; }>>;
+  setNewQ: Dispatch<SetStateAction<{ question: string; option_a: string; option_b: string; option_c: string; option_d: string; correct_answer: string; difficulty: "easy" | "medium" | "hard"; material_id: string; batch_name: string; question_type: "abcd" | "essay"; model_answer: string; answer_format: "text" | "image"; gambar_url: string; }>>;
   tutupTambahManual: () => void;
   viewMaterials: Material[];
 }

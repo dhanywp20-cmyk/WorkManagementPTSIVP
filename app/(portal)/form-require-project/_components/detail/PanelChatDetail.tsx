@@ -1,10 +1,11 @@
 'use client';
 
+import type { RefObject, Dispatch, SetStateAction } from 'react';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { User, ProjectRequest, ProjectMessage } from '../shared';
 
 export interface PanelChatDetailProps {
-  chatFileRef: import("react").RefObject<HTMLInputElement | null>;
+  chatFileRef: RefObject<HTMLInputElement | null>;
   chatRoomFilter: string;
   currentUser: User;
   detailMobileTab: "info" | "chat";
@@ -12,12 +13,12 @@ export interface PanelChatDetailProps {
   handleSendMessage: () => Promise<void>;
   isPTS: boolean;
   messages: ProjectMessage[];
-  messagesEndRef: import("react").RefObject<HTMLDivElement | null>;
+  messagesEndRef: RefObject<HTMLDivElement | null>;
   msgText: string;
   selectedRequest: ProjectRequest;
   sendingMsg: boolean;
-  setChatRoomFilter: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setMsgText: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setChatRoomFilter: Dispatch<SetStateAction<string>>;
+  setMsgText: Dispatch<SetStateAction<string>>;
   uploadingFile: boolean;
 }
 

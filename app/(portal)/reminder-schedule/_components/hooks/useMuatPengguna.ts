@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { TeamUser, GuestUser } from '../shared';
 import { bolehDitugaskanOleh } from '@/lib/pengguna/tim';
@@ -7,13 +8,12 @@ import { muatIdPimpinan } from '@/lib/pengguna/pimpinan';
 import { namaKelompokCabang } from '@/lib/kelompok/inti';
 
 export interface MuatPenggunaKonteks {
-  setGuestUsers: import("react").Dispatch<import("react").SetStateAction<GuestUser[]>>;
-  setPtsCabangUsers: import("react").Dispatch<import("react").SetStateAction<{ id: string; full_name: string; pts_daerah: string | null; }[]>>;
-  setTeamUsers: import("react").Dispatch<import("react").SetStateAction<TeamUser[]>>;
+  setGuestUsers: Dispatch<SetStateAction<GuestUser[]>>;
+  setPtsCabangUsers: Dispatch<SetStateAction<{ id: string; full_name: string; pts_daerah: string | null; }[]>>;
+  setTeamUsers: Dispatch<SetStateAction<TeamUser[]>>;
 }
 
-export function useMuatPengguna(k: MuatPenggunaKonteks) {
-  const { setGuestUsers, setPtsCabangUsers, setTeamUsers } = k;
+export function useMuatPengguna({ setGuestUsers, setPtsCabangUsers, setTeamUsers }: MuatPenggunaKonteks) {
   const fetchTeamUsers = async () => {
     const { data } = await supabase.from('users').select('id, username, full_name, role, team_type, phone_number, sales_division, allowed_menus, jabatan, bisa_ditugaskan').order('full_name');
     if (data) setTeamUsers((data as TeamUser[]).filter((u: TeamUser) => bolehDitugaskanOleh(u, true) && u.role !== 'admin' && u.role !== 'superadmin'));

@@ -20,8 +20,7 @@ export interface UlasanJawabanKonteks {
   autoOpenAttemptId: string | null | undefined;
 }
 
-export function useUlasanJawaban(k: UlasanJawabanKonteks) {
-  const { isAdminView, user, autoOpenAttemptId } = k;
+export function useUlasanJawaban({ isAdminView, user, autoOpenAttemptId }: UlasanJawabanKonteks) {
   const [attempts, setAttempts] = useState<PercobaanUlasan[]>([]);
   const [selectedAttempt, setSelectedAttempt] = useState<PercobaanUlasan | null>(null);
   const [answerDetails, setAnswerDetails] = useState<Tables<'lc_answers'>[]>([]);

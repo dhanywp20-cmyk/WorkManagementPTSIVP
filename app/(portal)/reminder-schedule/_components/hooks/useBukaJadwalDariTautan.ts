@@ -1,17 +1,14 @@
 'use client';
 
 import type { ReadonlyURLSearchParams } from 'next/navigation';
-import type { Dispatch, RefObject, SetStateAction } from 'react';
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { useEffect, useRef } from 'react';
 import { Reminder, TeamUser } from '../shared';
 
 export interface BukaJadwalDariTautanKonteks {
   currentUser: TeamUser | null;
   searchParams: ReadonlyURLSearchParams;
-  pintasanTerpakai: RefObject<boolean>;
   isGuest: boolean;
-  jumlahReviewSiap: boolean;
-  pendingReviewCount: number;
   mulaiRequestJadwal: () => void;
   setToast: Dispatch<SetStateAction<{ type: "success" | "error"; msg: string; } | null>>;
   canAddReminder: boolean;
@@ -20,9 +17,14 @@ export interface BukaJadwalDariTautanKonteks {
   setDetailReminder: Dispatch<SetStateAction<Reminder | null>>;
 }
 
-export function useBukaJadwalDariTautan(k: BukaJadwalDariTautanKonteks) {
-  const { currentUser, searchParams, pintasanTerpakai, isGuest, jumlahReviewSiap, pendingReviewCount, mulaiRequestJadwal, setToast,
-    canAddReminder, mulaiBuatReminder, reminders, setDetailReminder } = k;
+export function useBukaJadwalDariTautan({
+  currentUser, searchParams, isGuest, mulaiRequestJadwal, setToast, canAddReminder, mulaiBuatReminder, reminders,
+  setDetailReminder,
+}: BukaJadwalDariTautanKonteks) {
+  const [jumlahReviewSiap, setJumlahReviewSiap] = useState(false);
+  const pintasanTerpakai = useRef(false);
+  const [pendingReviewCount, setPendingReviewCount] = useState(0);
+
   useEffect(() => {
     if (!currentUser || searchParams.get('buat') !== '1' || pintasanTerpakai.current) return;
     if (isGuest) {
@@ -50,4 +52,6 @@ export function useBukaJadwalDariTautan(k: BukaJadwalDariTautanKonteks) {
       setDetailReminder(target);
     }
   }, [searchParams, reminders]);
+
+  return { setJumlahReviewSiap, pendingReviewCount, setPendingReviewCount };
 }

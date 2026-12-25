@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useRef } from 'react';
 import type { TablesUpdate } from '@/types/database';
 import { User, ProjectRequest, RoomDetail, sendWANotif } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
@@ -13,12 +14,12 @@ export interface UbahStatusRequestKonteks {
   fetchRequests: () => Promise<void>;
   notify: (type: "success" | "error" | "info", msg: string) => void;
   selectedRequest: ProjectRequest | null;
-  setSelectedRequest: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
-  statusUpdatingRef: import("react").RefObject<Set<string>>;
+  setSelectedRequest: Dispatch<SetStateAction<ProjectRequest | null>>;
 }
 
-export function useUbahStatusRequest(k: UbahStatusRequestKonteks) {
-  const { currentUser, fetchMessages, fetchRequests, notify, selectedRequest, setSelectedRequest, statusUpdatingRef } = k;
+export function useUbahStatusRequest({ currentUser, fetchMessages, fetchRequests, notify, selectedRequest, setSelectedRequest }: UbahStatusRequestKonteks) {
+  const statusUpdatingRef = useRef<Set<string>>(new Set());
+
   const handleStatusUpdate = async (req: ProjectRequest, newStatus: string, roomIdx: number = 0) => {
     if (statusUpdatingRef.current.has(req.id)) return;
     statusUpdatingRef.current.add(req.id);

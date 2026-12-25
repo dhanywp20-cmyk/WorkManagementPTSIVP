@@ -28,8 +28,7 @@ export interface GlobalSearchKonteks {
   onNavigate: ((url: string, query: string, type: ResultType) => void) | undefined;
 }
 
-export function useGlobalSearch(k: GlobalSearchKonteks) {
-  const { currentUser, onNavigate } = k;
+export function useGlobalSearch({ currentUser, onNavigate }: GlobalSearchKonteks) {
   const [open, setOpen]         = useState(false);
   const [query, setQuery]       = useState('');
   const [results, setResults]   = useState<SearchResult[]>([]);

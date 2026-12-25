@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { IncentiveProjectRow, formatRupiah } from '../perhitungan';
 
@@ -8,7 +9,7 @@ export interface ModalKonfirmGenerateMassalProps {
   bulkGenerating: boolean;
   labelTahun: string;
   jalankanBulkGenerate: () => Promise<void>;
-  setBulkGenerateConfirm: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[] | null>>;
+  setBulkGenerateConfirm: Dispatch<SetStateAction<IncentiveProjectRow[] | null>>;
 }
 
 export function ModalKonfirmGenerateMassal({ bulkGenerateConfirm, bulkGenerating, labelTahun, jalankanBulkGenerate, setBulkGenerateConfirm }: ModalKonfirmGenerateMassalProps) {

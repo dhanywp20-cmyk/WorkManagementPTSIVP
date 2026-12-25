@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { type StatusRahasia, type StatusKoneksi } from './IntegrasiInline';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { type PengaturanNotifikasi } from '@/lib/notifikasi/pengaturan';
@@ -16,7 +17,7 @@ export interface SeksiTelegramProps {
   pesanKanal: Record<string, PesanKotak | null>;
   rahasia: Record<string, StatusRahasia>;
   seksi: "kanal" | "wa" | "tg" | "push" | "tim" | "ai";
-  setSeksi: import("react").Dispatch<import("react").SetStateAction<"kanal" | "wa" | "tg" | "push" | "tim" | "ai">>;
+  setSeksi: Dispatch<SetStateAction<"kanal" | "wa" | "tg" | "push" | "tim" | "ai">>;
   simpanRahasia: (kunci: string, nilai: string) => Promise<void>;
   ubah: (f: (x: PengaturanNotifikasi) => PengaturanNotifikasi) => void;
   uji: (kanal: "telegram" | "whatsapp", aksi: "cek" | "kirim") => Promise<void>;

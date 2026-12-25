@@ -1,7 +1,7 @@
 'use client';
 
 import { type ManualActivity } from './shared';
-import { useEffect } from 'react';
+import { useEffect, type Dispatch, type SetStateAction } from 'react';
 import { emptyManual } from './BantuHalaman';
 import { type TeamUser } from '@/lib/jadwal/tampilan';
 
@@ -15,12 +15,14 @@ export interface DrafLaporanKonteks {
   notify: (type: "success" | "error", msg: string) => void;
   reminderNotes: string;
   saving: boolean;
-  setManualActs: import("react").Dispatch<import("react").SetStateAction<ManualActivity[]>>;
-  setReminderNotes: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setManualActs: Dispatch<SetStateAction<ManualActivity[]>>;
+  setReminderNotes: Dispatch<SetStateAction<string>>;
 }
 
-export function useDrafLaporan(k: DrafLaporanKonteks) {
-  const { currentUser, editingId, formDate, formOpen, formUserId, manualActs, notify, reminderNotes, saving, setManualActs, setReminderNotes } = k;
+export function useDrafLaporan({
+  currentUser, editingId, formDate, formOpen, formUserId, manualActs, notify, reminderNotes, saving, setManualActs,
+  setReminderNotes,
+}: DrafLaporanKonteks) {
   const kunciDraf = currentUser?.id ? `wm_dr_draf_${currentUser.id}` : '';
   type DrafDR = { formDate: string; formUserId: string; editingId: string | null; reminderNotes: string; manualActs: ManualActivity[]; waktu: number };
   const bacaDraf = (): DrafDR | null => {

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { PageHeader } from '@/components';
 import { Z } from '@/lib/tampilan/z-index';
 import { IkonTeks } from '@/components/ui/Ikon';
@@ -10,8 +11,8 @@ export interface HeaderFormRequireProps {
   handleOpenDetail: (req: ProjectRequest) => Promise<void>;
   pimpinan: boolean;
   requests: ProjectRequest[];
-  setBellDropdownOpen: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowNewFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setBellDropdownOpen: Dispatch<SetStateAction<boolean>>;
+  setShowNewFormModal: Dispatch<SetStateAction<boolean>>;
 }
 
 export function HeaderFormRequire({ bellDropdownOpen, handleOpenDetail, pimpinan, requests, setBellDropdownOpen, setShowNewFormModal }: HeaderFormRequireProps) {

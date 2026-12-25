@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { Reminder, TeamUser, GuestUser, formatDate, sendFonnteWA, type SupervisorCandidate } from '../shared';
 import { tanpaIdentitas, cobaIdentitas } from '@/lib/pengguna/identitas';
@@ -31,31 +32,31 @@ export interface AlurPersetujuanKonteks {
   notify: (type: "success" | "error", msg: string) => void;
   proyekLamaTerpilih: Reminder[] | null;
   resolveGrupInsentif: (sumber: Reminder[]) => Promise<string>;
-  setAdminRejectReason: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setAdminRejectSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setAdminRejectTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setApproveAssignTo: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setApproveBatchSiblings: import("react").Dispatch<import("react").SetStateAction<Reminder[]>>;
-  setApproveDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setApproveRouteSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setApproveSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setApproveSupervisors: import("react").Dispatch<import("react").SetStateAction<SupervisorCandidate[]>>;
-  setApproveTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setApproveTime: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setCurrentUser: import("react").Dispatch<import("react").SetStateAction<TeamUser | null>>;
-  setDetailReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setInternalApproveSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setInternalApproveTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setInternalRejectReason: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInternalRejectSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setInternalRejectTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setProyekLamaTerpilih: import("react").Dispatch<import("react").SetStateAction<Reminder[] | null>>;
-  setSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowRequestModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSupervisorAssignBatchSiblings: import("react").Dispatch<import("react").SetStateAction<Reminder[]>>;
-  setSupervisorAssignSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSupervisorAssignTarget: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setSupervisorAssignTo: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setAdminRejectReason: Dispatch<SetStateAction<string>>;
+  setAdminRejectSaving: Dispatch<SetStateAction<boolean>>;
+  setAdminRejectTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setApproveAssignTo: Dispatch<SetStateAction<string>>;
+  setApproveBatchSiblings: Dispatch<SetStateAction<Reminder[]>>;
+  setApproveDate: Dispatch<SetStateAction<string>>;
+  setApproveRouteSaving: Dispatch<SetStateAction<boolean>>;
+  setApproveSaving: Dispatch<SetStateAction<boolean>>;
+  setApproveSupervisors: Dispatch<SetStateAction<SupervisorCandidate[]>>;
+  setApproveTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setApproveTime: Dispatch<SetStateAction<string>>;
+  setCurrentUser: Dispatch<SetStateAction<TeamUser | null>>;
+  setDetailReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setInternalApproveSaving: Dispatch<SetStateAction<boolean>>;
+  setInternalApproveTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setInternalRejectReason: Dispatch<SetStateAction<string>>;
+  setInternalRejectSaving: Dispatch<SetStateAction<boolean>>;
+  setInternalRejectTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setProyekLamaTerpilih: Dispatch<SetStateAction<Reminder[] | null>>;
+  setSaving: Dispatch<SetStateAction<boolean>>;
+  setShowRequestModal: Dispatch<SetStateAction<boolean>>;
+  setSupervisorAssignBatchSiblings: Dispatch<SetStateAction<Reminder[]>>;
+  setSupervisorAssignSaving: Dispatch<SetStateAction<boolean>>;
+  setSupervisorAssignTarget: Dispatch<SetStateAction<Reminder | null>>;
+  setSupervisorAssignTo: Dispatch<SetStateAction<string>>;
   supervisorAssignBatchSiblings: Reminder[];
   supervisorAssignTarget: Reminder | null;
   supervisorAssignTo: string;
@@ -63,8 +64,17 @@ export interface AlurPersetujuanKonteks {
   teamUsers: TeamUser[];
 }
 
-export function useAlurPersetujuan(k: AlurPersetujuanKonteks) {
-  const { adminRejectReason, adminRejectTarget, approveAssignTo, approveBatchSiblings, approveDate, approveStart, approveSupervisors, approveTarget, approveTarget2, approveTime, currentUser, fetchRemindersQuiet, guestUsers, internalRejectReason, internalRejectTarget, notify, proyekLamaTerpilih, resolveGrupInsentif, setAdminRejectReason, setAdminRejectSaving, setAdminRejectTarget, setApproveAssignTo, setApproveBatchSiblings, setApproveDate, setApproveRouteSaving, setApproveSaving, setApproveSupervisors, setApproveTarget, setApproveTime, setCurrentUser, setDetailReminder, setInternalApproveSaving, setInternalApproveTarget, setInternalRejectReason, setInternalRejectSaving, setInternalRejectTarget, setProyekLamaTerpilih, setSaving, setShowRequestModal, setSupervisorAssignBatchSiblings, setSupervisorAssignSaving, setSupervisorAssignTarget, setSupervisorAssignTo, supervisorAssignBatchSiblings, supervisorAssignTarget, supervisorAssignTo, syncNewRemindersToProgress, teamUsers } = k;
+export function useAlurPersetujuan({
+  adminRejectReason, adminRejectTarget, approveAssignTo, approveBatchSiblings, approveDate, approveStart,
+  approveSupervisors, approveTarget, approveTarget2, approveTime, currentUser, fetchRemindersQuiet, guestUsers,
+  internalRejectReason, internalRejectTarget, notify, proyekLamaTerpilih, resolveGrupInsentif, setAdminRejectReason,
+  setAdminRejectSaving, setAdminRejectTarget, setApproveAssignTo, setApproveBatchSiblings, setApproveDate,
+  setApproveRouteSaving, setApproveSaving, setApproveSupervisors, setApproveTarget, setApproveTime, setCurrentUser,
+  setDetailReminder, setInternalApproveSaving, setInternalApproveTarget, setInternalRejectReason,
+  setInternalRejectSaving, setInternalRejectTarget, setProyekLamaTerpilih, setSaving, setShowRequestModal,
+  setSupervisorAssignBatchSiblings, setSupervisorAssignSaving, setSupervisorAssignTarget, setSupervisorAssignTo,
+  supervisorAssignBatchSiblings, supervisorAssignTarget, supervisorAssignTo, syncNewRemindersToProgress, teamUsers,
+}: AlurPersetujuanKonteks) {
   const { handleRequestJadwal } = useRequestJadwal({ currentUser, fetchRemindersQuiet, guestUsers, notify, proyekLamaTerpilih, resolveGrupInsentif, setCurrentUser, setProyekLamaTerpilih, setShowRequestModal });
 
   const { handleInternalApprove, handleInternalReject, handleInternalRejectConfirm, handleAdminReject, handleAdminRejectConfirm } = useTinjauInternal({ adminRejectReason, adminRejectTarget, currentUser, fetchRemindersQuiet, internalRejectReason, internalRejectTarget, notify, setAdminRejectReason, setAdminRejectSaving, setAdminRejectTarget, setInternalApproveSaving, setInternalApproveTarget, setInternalRejectReason, setInternalRejectSaving, setInternalRejectTarget, setSaving });

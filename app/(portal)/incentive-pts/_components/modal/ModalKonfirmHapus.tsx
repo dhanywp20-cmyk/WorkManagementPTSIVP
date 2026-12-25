@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { IncentiveProjectRow, formatRupiah } from '../perhitungan';
 
@@ -7,7 +8,7 @@ export interface ModalKonfirmHapusProps {
   jalankanHapus: () => Promise<void>;
   konfirmHapus: IncentiveProjectRow[] | null;
   menghapus: boolean;
-  setKonfirmHapus: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[] | null>>;
+  setKonfirmHapus: Dispatch<SetStateAction<IncentiveProjectRow[] | null>>;
 }
 
 export function ModalKonfirmHapus({ jalankanHapus, konfirmHapus, menghapus, setKonfirmHapus }: ModalKonfirmHapusProps) {

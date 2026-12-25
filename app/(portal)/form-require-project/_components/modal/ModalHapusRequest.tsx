@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components';
 import { ProjectRequest } from '../shared';
 
@@ -8,8 +9,8 @@ export interface ModalHapusRequestProps {
   deleteModal: { open: boolean; req: ProjectRequest | null; };
   deleting: boolean;
   handleDeleteConfirm: () => Promise<void>;
-  setDeleteConfirmText: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDeleteModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; }>>;
+  setDeleteConfirmText: Dispatch<SetStateAction<string>>;
+  setDeleteModal: Dispatch<SetStateAction<{ open: boolean; req: ProjectRequest | null; }>>;
 }
 
 export function ModalHapusRequest({ deleteConfirmText, deleteModal, deleting, handleDeleteConfirm, setDeleteConfirmText, setDeleteModal }: ModalHapusRequestProps) {

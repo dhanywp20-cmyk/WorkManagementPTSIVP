@@ -7,7 +7,7 @@ import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
 import { logAudit } from '@/lib/audit/catat';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { lingkupSaya, muatKelompok, namaKelompokPTS } from '@/lib/kelompok/inti';
-import { hitungSkorKPI, KPIUser, KPIMember, KPISettings, DEFAULT_KPI_SETTINGS, KPIPeriodSnapshot, Scope, PeriodKey, SortKey, SortDir, MN, getPeriodRange } from '../shared';
+import { hitungSkorKPI, KPIUser, KPIMember, KPISettings, DEFAULT_KPI_SETTINGS, KPIPeriodSnapshot, SortKey, SortDir, MN, getPeriodRange } from '../shared';
 import { pesanGagalKpi, useSumberKpi } from './useSumberKpi';
 import { pesanGalat } from '@/lib/galat/pesan';
 
@@ -15,14 +15,6 @@ export function useKpiTeam() {
   const [currentUser, setCurrentUser] = useState<KPIUser | null>(null);
   const [isLoggedIn,  setIsLoggedIn]  = useState(false);
   const [appReady,    setAppReady]    = useState(false);
-
-  const [scope,      setScope]      = useState<Scope>({ kind: 'none' });
-  const [scopeReady, setScopeReady] = useState(false);
-
-  const [period,  setPeriod]  = useState<PeriodKey>('Bulan Ini');
-  const [members, setMembers] = useState<KPIMember[]>([]);
-  const [prevMembers, setPrevMembers] = useState<KPIMember[]>([]);
-  const [loading, setLoading] = useState(false);
 
   const [sortKey, setSortKey] = useState<SortKey>('tickets');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
@@ -96,7 +88,10 @@ export function useKpiTeam() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const { buildMembers, fetchAllData, saveKpiSettings } = useSumberKpi({ scopeReady, scope, setLoading, currentUser, period, setMembers, setPrevMembers });
+  const {
+    buildMembers, fetchAllData, saveKpiSettings, scope, setScope, scopeReady, setScopeReady, period, setPeriod,
+    members, prevMembers, loading,
+  } = useSumberKpi({ currentUser });
 
   const fetchKPIMembers = useCallback(async () => {
     if (!scopeReady || scope.kind === 'none') return;

@@ -1,4 +1,5 @@
 'use client';
+import type { RefObject, Dispatch, SetStateAction } from 'react';
 import { denganNilai, useDaftarPilihan } from '@/lib/pengaturan/daftar-pilihan';
 
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
@@ -11,22 +12,22 @@ import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
 export interface FormRuanganUtamaProps {
   activeRoomIdx: number;
   boqFormFile: File | null;
-  boqRoom1Ref: import("react").RefObject<HTMLInputElement | null>;
+  boqRoom1Ref: RefObject<HTMLInputElement | null>;
   boqRoomMap: Record<string, File | null>;
   brandPicMappings: BrandPicMapping[];
   currentUser: User;
   form: InitialFormType;
   roomPhotoMap: Record<string, File[]>;
   rooms: RoomDetail[];
-  setActiveRoomIdx: import("react").Dispatch<import("react").SetStateAction<number>>;
-  setBoqFormFile: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setBoqRoomMap: import("react").Dispatch<import("react").SetStateAction<Record<string, File | null>>>;
-  setForm: import("react").Dispatch<import("react").SetStateAction<InitialFormType>>;
-  setRoomPhotoMap: import("react").Dispatch<import("react").SetStateAction<Record<string, File[]>>>;
-  setRooms: import("react").Dispatch<import("react").SetStateAction<RoomDetail[]>>;
-  setSurveyPhotos: import("react").Dispatch<import("react").SetStateAction<File[]>>;
-  setSurveyPhotosPreviews: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-  surveyPhotoRef: import("react").RefObject<HTMLInputElement | null>;
+  setActiveRoomIdx: Dispatch<SetStateAction<number>>;
+  setBoqFormFile: Dispatch<SetStateAction<File | null>>;
+  setBoqRoomMap: Dispatch<SetStateAction<Record<string, File | null>>>;
+  setForm: Dispatch<SetStateAction<InitialFormType>>;
+  setRoomPhotoMap: Dispatch<SetStateAction<Record<string, File[]>>>;
+  setRooms: Dispatch<SetStateAction<RoomDetail[]>>;
+  setSurveyPhotos: Dispatch<SetStateAction<File[]>>;
+  setSurveyPhotosPreviews: Dispatch<SetStateAction<string[]>>;
+  surveyPhotoRef: RefObject<HTMLInputElement | null>;
   surveyPhotos: File[];
   surveyPhotosPreviews: string[];
   toggleArr: (arr: string[], val: string) => string[];

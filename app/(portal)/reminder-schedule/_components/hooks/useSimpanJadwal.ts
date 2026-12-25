@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import type { TablesInsert } from '@/types/database';
 import { Reminder, TeamUser, GuestUser, newBatchId, sendFonnteWA, REMINDER_FIELDS } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
@@ -15,7 +16,6 @@ import { logAudit } from '@/lib/audit/catat';
 import { createNotification } from '@/lib/notifikasi/dalam-aplikasi';
 
 export interface SimpanJadwalKonteks {
-  bulkTarget: "none" | "ivp" | "mvi" | "ump";
   currentUser: TeamUser | null;
   editingReminder: Reminder | null;
   emptyForm: Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">;
@@ -27,21 +27,29 @@ export interface SimpanJadwalKonteks {
   progressTimelinePayload: () => { progress_start_date: string | null; progress_target_date: string | null; };
   proyekLamaTerpilih: Reminder[] | null;
   reminders: Reminder[];
-  setBulkTarget: import("react").Dispatch<import("react").SetStateAction<"none" | "ivp" | "mvi" | "ump">>;
-  setEditingReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setExtraDates: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-  setFormData: import("react").Dispatch<import("react").SetStateAction<Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">>>;
-  setProyekLamaTerpilih: import("react").Dispatch<import("react").SetStateAction<Reminder[] | null>>;
-  setSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setTanyaLanjutan: import("react").Dispatch<import("react").SetStateAction<{ nama: string; sebelumnya: Reminder[]; lanjut: (grup: string | null) => void; } | null>>;
-  setView: import("react").Dispatch<import("react").SetStateAction<"list" | "form">>;
+  setEditingReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setExtraDates: Dispatch<SetStateAction<string[]>>;
+  setFormData: Dispatch<SetStateAction<Omit<Reminder, "id" | "created_at" | "created_by" | "wa_sent_h1">>>;
+  setProyekLamaTerpilih: Dispatch<SetStateAction<Reminder[] | null>>;
+  setSaving: Dispatch<SetStateAction<boolean>>;
+  setShowFormModal: Dispatch<SetStateAction<boolean>>;
+  setView: Dispatch<SetStateAction<"list" | "form">>;
   syncNewRemindersToProgress: (rows: ReminderSnapshot[]) => Promise<void>;
   teamUsers: TeamUser[];
 }
 
-export function useSimpanJadwal(k: SimpanJadwalKonteks) {
-  const { bulkTarget, currentUser, editingReminder, emptyForm, extraDates, fetchRemindersQuiet, formData, guestUsers, notify, progressTimelinePayload, proyekLamaTerpilih, reminders, setBulkTarget, setEditingReminder, setExtraDates, setFormData, setProyekLamaTerpilih, setSaving, setShowFormModal, setTanyaLanjutan, setView, syncNewRemindersToProgress, teamUsers } = k;
+export function useSimpanJadwal({
+  currentUser, editingReminder, emptyForm, extraDates, fetchRemindersQuiet, formData, guestUsers, notify,
+  progressTimelinePayload, proyekLamaTerpilih, reminders, setEditingReminder, setExtraDates, setFormData,
+  setProyekLamaTerpilih, setSaving, setShowFormModal, setView, syncNewRemindersToProgress, teamUsers,
+}: SimpanJadwalKonteks) {
+  const [tanyaLanjutan, setTanyaLanjutan] = useState<{
+    nama: string;
+    sebelumnya: Reminder[];
+    lanjut: (grup: string | null) => void;
+  } | null>(null);
+  const [bulkTarget, setBulkTarget] = useState<'none' | 'ivp' | 'mvi' | 'ump'>('none');
+
   const resolveGrupInsentif = async (sumber: Reminder[]): Promise<string> => {
     const { grup, sebagianGagal } = await tandaiGrupInsentif(supabase, sumber);
     if (sebagianGagal) {
@@ -297,5 +305,5 @@ export function useSimpanJadwal(k: SimpanJadwalKonteks) {
     setProyekLamaTerpilih(null);
     fetchRemindersQuiet();
   };
-  return { resolveGrupInsentif, cariProyekSerupa, handleSave };
+  return { resolveGrupInsentif, cariProyekSerupa, handleSave, tanyaLanjutan, setTanyaLanjutan, bulkTarget, setBulkTarget };
 }

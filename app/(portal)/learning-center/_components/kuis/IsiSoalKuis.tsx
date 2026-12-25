@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon } from '@/components/ui/Ikon';
 import { type QuizQuestion } from './bantu-kuis';
 import { GambarSoal } from '@/components/fitur/GambarSoal';
@@ -14,8 +15,8 @@ export interface IsiSoalKuisProps {
   q: QuizQuestion;
   questions: QuizQuestion[];
   savedAnswers: Record<string, string>;
-  setAnswers: import("react").Dispatch<import("react").SetStateAction<Record<string, string>>>;
-  setCurrent: import("react").Dispatch<import("react").SetStateAction<number>>;
+  setAnswers: Dispatch<SetStateAction<Record<string, string>>>;
+  setCurrent: Dispatch<SetStateAction<number>>;
   unggah: string | null;
 }
 

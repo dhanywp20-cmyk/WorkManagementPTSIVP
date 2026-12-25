@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { Reminder, TeamUser } from '../shared';
 import { ambilReminderUntuk } from '../data/data-reminder';
 import { getSession } from '@/lib/auth/sesi';
@@ -8,13 +9,13 @@ import { pesanGalat } from '@/lib/galat/pesan';
 export interface MuatJadwalKonteks {
   currentUser: TeamUser | null;
   managerUserId: string;
-  setFetchError: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setListLoading: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setReminders: import("react").Dispatch<import("react").SetStateAction<Reminder[]>>;
+  setReminders: Dispatch<SetStateAction<Reminder[]>>;
 }
 
-export function useMuatJadwal(k: MuatJadwalKonteks) {
-  const { currentUser, managerUserId, setFetchError, setListLoading, setReminders } = k;
+export function useMuatJadwal({ currentUser, managerUserId, setReminders }: MuatJadwalKonteks) {
+  const [listLoading, setListLoading]       = useState(false);
+  const [fetchError, setFetchError]         = useState<string|null>(null);
+
   const fetchRemindersForUser = (activeUser: TeamUser | null): Promise<Reminder[]> => ambilReminderUntuk(activeUser, managerUserId);
 
   const fetchRemindersQuiet = async (user?: TeamUser | null) => {
@@ -37,5 +38,5 @@ export function useMuatJadwal(k: MuatJadwalKonteks) {
     }
     setListLoading(false);
   };
-  return { fetchRemindersForUser, fetchRemindersQuiet, fetchReminders };
+  return { fetchRemindersForUser, fetchRemindersQuiet, fetchReminders, listLoading, fetchError, setFetchError };
 }

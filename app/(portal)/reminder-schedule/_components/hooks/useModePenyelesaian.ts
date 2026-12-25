@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Status, Reminder, TeamUser } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
 import { galatPelaksanaan, simpanDetailPelaksanaan, type IsianPelaksanaan } from '@/lib/jadwal/status';
@@ -21,27 +22,33 @@ export interface ModePenyelesaianKonteks {
   pendingPhotoUrl: string | undefined;
   requiresControllerAuto: boolean;
   requiresMiddleware: boolean;
-  setBastDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setControllerBrand: import("react").Dispatch<import("react").SetStateAction<"cue" | "extron" | "wyrestorm" | null>>;
-  setDetailReminder: import("react").Dispatch<import("react").SetStateAction<Reminder | null>>;
-  setDisplayType: import("react").Dispatch<import("react").SetStateAction<"led" | "lcd" | "mix" | null>>;
-  setInstallerDaerah: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInstallerName: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setInstallerUserId: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setModeEditSaja: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setModePenyelesaian: import("react").Dispatch<import("react").SetStateAction<"onsite" | "remote" | null>>;
-  setPendingPhotoUrl: import("react").Dispatch<import("react").SetStateAction<string | undefined>>;
-  setPendingStatus: import("react").Dispatch<import("react").SetStateAction<Status | null>>;
-  setRequiresControllerAuto: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setRequiresMiddleware: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSavingMode: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowModeModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setStatusPhoto: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setStatusPhotoPreview: import("react").Dispatch<import("react").SetStateAction<string | null>>;
+  setBastDate: Dispatch<SetStateAction<string>>;
+  setControllerBrand: Dispatch<SetStateAction<"cue" | "extron" | "wyrestorm" | null>>;
+  setDetailReminder: Dispatch<SetStateAction<Reminder | null>>;
+  setDisplayType: Dispatch<SetStateAction<"led" | "lcd" | "mix" | null>>;
+  setInstallerDaerah: Dispatch<SetStateAction<string>>;
+  setInstallerName: Dispatch<SetStateAction<string>>;
+  setInstallerUserId: Dispatch<SetStateAction<string | null>>;
+  setModeEditSaja: Dispatch<SetStateAction<boolean>>;
+  setModePenyelesaian: Dispatch<SetStateAction<"onsite" | "remote" | null>>;
+  setPendingPhotoUrl: Dispatch<SetStateAction<string | undefined>>;
+  setPendingStatus: Dispatch<SetStateAction<Status | null>>;
+  setRequiresControllerAuto: Dispatch<SetStateAction<boolean>>;
+  setRequiresMiddleware: Dispatch<SetStateAction<boolean>>;
+  setSavingMode: Dispatch<SetStateAction<boolean>>;
+  setShowModeModal: Dispatch<SetStateAction<boolean>>;
+  setStatusPhoto: Dispatch<SetStateAction<File | null>>;
+  setStatusPhotoPreview: Dispatch<SetStateAction<string | null>>;
 }
 
-export function useModePenyelesaian(k: ModePenyelesaianKonteks) {
-  const { bastDate, controllerBrand, detailReminder, displayType, fetchRemindersQuiet, handleStatusChange, installerDaerah, installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl, requiresControllerAuto, requiresMiddleware, setBastDate, setControllerBrand, setDetailReminder, setDisplayType, setInstallerDaerah, setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian, setPendingPhotoUrl, setPendingStatus, setRequiresControllerAuto, setRequiresMiddleware, setSavingMode, setShowModeModal, setStatusPhoto, setStatusPhotoPreview } = k;
+export function useModePenyelesaian({
+  bastDate, controllerBrand, detailReminder, displayType, fetchRemindersQuiet, handleStatusChange, installerDaerah,
+  installerName, installerUserId, modeEditSaja, modePenyelesaian, notify, pendingPhotoUrl, requiresControllerAuto,
+  requiresMiddleware, setBastDate, setControllerBrand, setDetailReminder, setDisplayType, setInstallerDaerah,
+  setInstallerName, setInstallerUserId, setModeEditSaja, setModePenyelesaian, setPendingPhotoUrl, setPendingStatus,
+  setRequiresControllerAuto, setRequiresMiddleware, setSavingMode, setShowModeModal, setStatusPhoto,
+  setStatusPhotoPreview,
+}: ModePenyelesaianKonteks) {
   const bukaEditDetailPelaksanaan = (r: Reminder) => {
     setModeEditSaja(true);
     setPendingStatus(null);

@@ -11,8 +11,7 @@ export interface QuizPlayerKonteks {
   user: User;
 }
 
-export function useQuizPlayer(k: QuizPlayerKonteks) {
-  const { session, attempt, user } = k;
+export function useQuizPlayer({ session, attempt, user }: QuizPlayerKonteks) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [savedAnswers, setSavedAnswers] = useState<Record<string, string>>({});

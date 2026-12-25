@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { banyakPilihan, uraiPilihan } from '@/lib/kuis/pilihan-ganda';
 import { FilterLipat } from '@/components/ui/FilterLipat';
 import { Ikon } from '@/components/ui/Ikon';
@@ -13,12 +14,12 @@ export interface FilterRequestProps {
   ptsMembersList: string[];
   searchQuery: string;
   searchSales: string;
-  setFilterHandler: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setFilterMonth: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setFilterStatus: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setFilterYear: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setSearchQuery: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setSearchSales: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setFilterHandler: Dispatch<SetStateAction<string>>;
+  setFilterMonth: Dispatch<SetStateAction<string>>;
+  setFilterStatus: Dispatch<SetStateAction<string>>;
+  setFilterYear: Dispatch<SetStateAction<string>>;
+  setSearchQuery: Dispatch<SetStateAction<string>>;
+  setSearchSales: Dispatch<SetStateAction<string>>;
 }
 
 export function FilterRequest({ availableYears, filterHandler, filterMonth, filterStatus, filterYear, ptsMembersList, searchQuery, searchSales, setFilterHandler, setFilterMonth, setFilterStatus, setFilterYear, setSearchQuery, setSearchSales }: FilterRequestProps) {

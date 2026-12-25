@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { resolveBrandInternals, type Brand } from '@/lib/proyek/brand-routing';
 import { brandPenginputInternal } from '@/lib/request-desain/brand-lingkup';
 import { supabase } from '@/lib/supabase/klien';
@@ -13,35 +14,30 @@ import { User, RoomDetail, fetchWACCTargets, sendWANotif } from '../shared';
 import { InitialFormType } from '../form-baru/NewFormModal';
 
 export interface KirimRequestKonteks {
-  boqFormFile: File | null;
-  boqRoomMap: Record<string, File | null>;
   currentUser: User;
-  dueDateForm: string;
   fetchRequests: () => Promise<void>;
-  form: InitialFormType;
   initialForm: InitialFormType;
   isPTS: boolean;
   myIsInternalSales: boolean;
   notify: (type: "success" | "error" | "info", msg: string) => void;
-  roomPhotoMap: Record<string, File[]>;
-  rooms: RoomDetail[];
   salesGuestUsers: { id: string; full_name: string; username: string; sales_division?: string; is_internal_sales?: boolean; }[];
-  setBoqFormFile: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setBoqRoomMap: import("react").Dispatch<import("react").SetStateAction<Record<string, File | null>>>;
-  setDueDateForm: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setForm: import("react").Dispatch<import("react").SetStateAction<InitialFormType>>;
-  setRoomPhotoMap: import("react").Dispatch<import("react").SetStateAction<Record<string, File[]>>>;
-  setRooms: import("react").Dispatch<import("react").SetStateAction<RoomDetail[]>>;
-  setShowNewFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSubmitting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSurveyPhotos: import("react").Dispatch<import("react").SetStateAction<File[]>>;
-  setSurveyPhotosPreviews: import("react").Dispatch<import("react").SetStateAction<string[]>>;
-  surveyPhotos: File[];
   toStorageSafeName: (name: string) => string;
 }
 
-export function useKirimRequest(k: KirimRequestKonteks) {
-  const { boqFormFile, boqRoomMap, currentUser, dueDateForm, fetchRequests, form, initialForm, isPTS, myIsInternalSales, notify, roomPhotoMap, rooms, salesGuestUsers, setBoqFormFile, setBoqRoomMap, setDueDateForm, setForm, setRoomPhotoMap, setRooms, setShowNewFormModal, setSubmitting, setSurveyPhotos, setSurveyPhotosPreviews, surveyPhotos, toStorageSafeName } = k;
+export function useKirimRequest({
+  currentUser, fetchRequests, initialForm, isPTS, myIsInternalSales, notify, salesGuestUsers, toStorageSafeName,
+}: KirimRequestKonteks) {
+  const [showNewFormModal, setShowNewFormModal] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [form, setForm] = useState<InitialFormType>(initialForm);
+  const [dueDateForm, setDueDateForm] = useState('');
+  const [surveyPhotos, setSurveyPhotos] = useState<File[]>([]);
+  const [surveyPhotosPreviews, setSurveyPhotosPreviews] = useState<string[]>([]);
+  const [boqFormFile, setBoqFormFile] = useState<File | null>(null);
+  const [rooms, setRooms] = useState<RoomDetail[]>([]);
+  const [roomPhotoMap, setRoomPhotoMap] = useState<Record<string, File[]>>({});
+  const [boqRoomMap, setBoqRoomMap] = useState<Record<string, File | null>>({});
+
   const handleSubmitForm = async () => {
     if (!form.project_name.trim()) { notify('error', 'Nama Project wajib diisi.'); return; }
     if (rooms.length === 0) {
@@ -348,5 +344,9 @@ export function useKirimRequest(k: KirimRequestKonteks) {
     } catch { notify('error', 'Terjadi kesalahan tidak terduga. Coba lagi.'); }
     finally { setSubmitting(false); }
   };
-  return { handleSubmitForm };
+  return {
+    handleSubmitForm, showNewFormModal, setShowNewFormModal, submitting, form, setForm, dueDateForm, setDueDateForm,
+    surveyPhotos, setSurveyPhotos, surveyPhotosPreviews, setSurveyPhotosPreviews, boqFormFile, setBoqFormFile, rooms,
+    setRooms, roomPhotoMap, setRoomPhotoMap, boqRoomMap, setBoqRoomMap,
+  };
 }

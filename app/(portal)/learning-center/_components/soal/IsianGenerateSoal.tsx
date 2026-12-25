@@ -1,5 +1,6 @@
 'use client';
 
+import type { RefObject, Dispatch, SetStateAction } from 'react';
 import { Material, MAX_PDF_BYTES, DialogState } from '../shared';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
@@ -10,15 +11,15 @@ export interface IsianGenerateSoalProps {
   genExtraPrompt: string;
   materials: Material[];
   pdfFile: File | null;
-  pdfRef: import("react").RefObject<HTMLInputElement | null>;
+  pdfRef: RefObject<HTMLInputElement | null>;
   selectedMat: string;
-  setBatchName: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDialog: import("react").Dispatch<import("react").SetStateAction<DialogState>>;
-  setGenCount: import("react").Dispatch<import("react").SetStateAction<number>>;
-  setGenDiff: import("react").Dispatch<import("react").SetStateAction<"easy" | "medium" | "hard" | "mixed">>;
-  setGenExtraPrompt: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setPdfFile: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-  setSelectedMat: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setBatchName: Dispatch<SetStateAction<string>>;
+  setDialog: Dispatch<SetStateAction<DialogState>>;
+  setGenCount: Dispatch<SetStateAction<number>>;
+  setGenDiff: Dispatch<SetStateAction<"easy" | "medium" | "hard" | "mixed">>;
+  setGenExtraPrompt: Dispatch<SetStateAction<string>>;
+  setPdfFile: Dispatch<SetStateAction<File | null>>;
+  setSelectedMat: Dispatch<SetStateAction<string>>;
   viewMaterials: Material[];
 }
 

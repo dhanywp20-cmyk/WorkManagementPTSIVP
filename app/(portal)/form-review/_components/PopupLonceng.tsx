@@ -1,13 +1,14 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { ReviewForm } from './shared';
 import { DaftarReviewTertunda } from './PopupNotifikasiReview';
 
 export interface PopupLoncengProps {
   isTeam: boolean;
   myActivePendingReviews: ReviewForm[];
-  setDetailReview: import("react").Dispatch<import("react").SetStateAction<ReviewForm | null>>;
-  setShowBellPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setDetailReview: Dispatch<SetStateAction<ReviewForm | null>>;
+  setShowBellPopup: Dispatch<SetStateAction<boolean>>;
   showBellPopup: boolean;
 }
 

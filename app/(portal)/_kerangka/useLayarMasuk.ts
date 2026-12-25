@@ -19,8 +19,7 @@ export interface LayarMasukKonteks {
   merekPratinjau?: Merek;
 }
 
-export function useLayarMasuk(k: LayarMasukKonteks) {
-  const { onMasuk, onSelesai, merekPratinjau } = k;
+export function useLayarMasuk({ onMasuk, onSelesai, merekPratinjau }: LayarMasukKonteks) {
   const merekTersimpan = useMerek();
   const merek = merekPratinjau ?? merekTersimpan;
   const teks = useCallback((kunci: KunciLogin, isi?: Record<string, string>) => isiTeks(merek, merek[kunci], isi), [merek]);

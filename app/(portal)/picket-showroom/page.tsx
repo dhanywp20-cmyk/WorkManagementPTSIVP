@@ -11,7 +11,7 @@ import { MiniCalendarPopup } from './_components/MiniCalendarPopup';
 import { FillDetailModal } from './_components/FillDetailModal';
 import { ScheduleModal } from './_components/ScheduleModal';
 import { ViewDetailModal } from './_components/ViewDetailModal';
-import { exportToExcel } from './_components/excel-export';
+import { exportToExcel } from './_components/ekspor-excel';
 import { ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup } from '@/components';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { DaftarPiketHp } from './_components/DaftarPiketHp';

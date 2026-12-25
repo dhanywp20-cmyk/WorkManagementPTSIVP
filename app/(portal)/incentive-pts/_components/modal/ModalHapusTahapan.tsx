@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components';
 import { IncentiveProjectRow, IncentiveTranche } from '../perhitungan';
 
@@ -8,8 +9,8 @@ export interface ModalHapusTahapanProps {
   jalankanHapusTahapan: () => Promise<void>;
   ketikHapusTahapan: string;
   membatalkan: boolean;
-  setHapusTahapan: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-  setKetikHapusTahapan: import("react").Dispatch<import("react").SetStateAction<string>>;
+  setHapusTahapan: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+  setKetikHapusTahapan: Dispatch<SetStateAction<string>>;
   tranches: (IncentiveTranche & { project: IncentiveProjectRow; })[];
 }
 

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Modal, TombolModal } from '@/components';
 import { supabase } from '@/lib/supabase/klien';
 import { ProjectRequest } from '../shared';
@@ -8,11 +9,11 @@ export interface ModalHapusMassalProps {
   bulkConfirm: boolean;
   notify: (type: "success" | "error" | "info", msg: string) => void;
   selectedIds: Set<string>;
-  setBulkConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setBulkDeleting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setRequests: import("react").Dispatch<import("react").SetStateAction<ProjectRequest[]>>;
-  setSelectMode: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSelectedIds: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
+  setBulkConfirm: Dispatch<SetStateAction<boolean>>;
+  setBulkDeleting: Dispatch<SetStateAction<boolean>>;
+  setRequests: Dispatch<SetStateAction<ProjectRequest[]>>;
+  setSelectMode: Dispatch<SetStateAction<boolean>>;
+  setSelectedIds: Dispatch<SetStateAction<Set<string>>>;
 }
 
 export function ModalHapusMassal({ bulkConfirm, notify, selectedIds, setBulkConfirm, setBulkDeleting, setRequests, setSelectMode, setSelectedIds }: ModalHapusMassalProps) {

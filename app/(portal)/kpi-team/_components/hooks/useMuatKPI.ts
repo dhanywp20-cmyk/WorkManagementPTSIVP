@@ -17,8 +17,7 @@ export interface MuatKPIKonteks {
   setLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export function useMuatKPI(k: MuatKPIKonteks) {
-  const { currentUser, scope, scopeReady, setKpi, setLoading } = k;
+export function useMuatKPI({ currentUser, scope, scopeReady, setKpi, setLoading }: MuatKPIKonteks) {
   const fetchKPI = useCallback(async () => {
     if (!scopeReady || scope.kind === 'none') { setLoading(false); return; }
     setLoading(true);

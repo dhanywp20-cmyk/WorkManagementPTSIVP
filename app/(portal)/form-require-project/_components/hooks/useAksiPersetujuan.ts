@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import type { TablesUpdate } from '@/types/database';
 import { supabase } from '@/lib/supabase/klien';
 import { User, ProjectRequest, ProjectAttachment, sendWANotif } from '../shared';
@@ -11,37 +12,35 @@ import { type ConfirmState } from '@/components';
 
 export interface AksiPersetujuanKonteks {
   currentUser: User;
-  deleteModal: { open: boolean; req: ProjectRequest | null; };
   displayFileName: (fileName: string) => string;
   fetchMessages: (requestId: string) => Promise<void>;
   fetchRequests: () => Promise<void>;
   filteredRequests: ProjectRequest[];
   notify: (type: "success" | "error" | "info", msg: string) => void;
-  rejectModal: { open: boolean; req: ProjectRequest | null; };
-  rejectNote: string;
-  rejectSaving: boolean;
-  selectedIds: Set<string>;
   selectedRequest: ProjectRequest | null;
-  setAssignModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; roomIdx: number; }>>;
-  setAttachments: import("react").Dispatch<import("react").SetStateAction<ProjectAttachment[]>>;
-  setBulkDeleting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setConfirmState: import("react").Dispatch<import("react").SetStateAction<ConfirmState | null>>;
-  setDeleteConfirmText: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDeleteModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; }>>;
-  setDeleting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setInternalApproveSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setInternalApproveTarget: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
-  setRejectModal: import("react").Dispatch<import("react").SetStateAction<{ open: boolean; req: ProjectRequest | null; }>>;
-  setRejectNote: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setRejectSaving: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setRequests: import("react").Dispatch<import("react").SetStateAction<ProjectRequest[]>>;
-  setSelectedIds: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
-  setSelectedRequest: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
-  setShowDetailModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setAttachments: Dispatch<SetStateAction<ProjectAttachment[]>>;
+  setConfirmState: Dispatch<SetStateAction<ConfirmState | null>>;
+  setRequests: Dispatch<SetStateAction<ProjectRequest[]>>;
+  setSelectedRequest: Dispatch<SetStateAction<ProjectRequest | null>>;
+  setShowDetailModal: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useAksiPersetujuan(k: AksiPersetujuanKonteks) {
-  const { currentUser, deleteModal, displayFileName, fetchMessages, fetchRequests, filteredRequests, notify, rejectModal, rejectNote, rejectSaving, selectedIds, selectedRequest, setAssignModal, setAttachments, setBulkDeleting, setConfirmState, setDeleteConfirmText, setDeleteModal, setDeleting, setInternalApproveSaving, setInternalApproveTarget, setRejectModal, setRejectNote, setRejectSaving, setRequests, setSelectedIds, setSelectedRequest, setShowDetailModal } = k;
+export function useAksiPersetujuan({
+  currentUser, displayFileName, fetchMessages, fetchRequests, filteredRequests, notify, selectedRequest,
+  setAttachments, setConfirmState, setRequests, setSelectedRequest, setShowDetailModal,
+}: AksiPersetujuanKonteks) {
+  const [rejectModal, setRejectModal] = useState<{ open: boolean; req: ProjectRequest | null }>({ open: false, req: null });
+  const [rejectNote, setRejectNote] = useState('');
+  const [rejectSaving, setRejectSaving] = useState(false);
+  const [deleteModal, setDeleteModal] = useState<{ open: boolean; req: ProjectRequest | null }>({ open: false, req: null });
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+  const [assignModal, setAssignModal] = useState<{ open: boolean; req: ProjectRequest | null; roomIdx: number }>({ open: false, req: null, roomIdx: 0 });
+  const [internalApproveTarget, setInternalApproveTarget] = useState<ProjectRequest | null>(null);
+  const [internalApproveSaving, setInternalApproveSaving] = useState(false);
+
   const handleBulkDelete = () => {
     if (selectedIds.size === 0) return;
     setConfirmState({
@@ -223,5 +222,12 @@ Hubungi Admin untuk info lebih lanjut.
       },
     });
   };
-  return { handleBulkDelete, toggleSelectId, toggleSelectAll, handleApprove, handleInternalApproveProject, jalankanInternalApprove, handleReject, handleResubmit, handleRejectConfirm, handleDeleteConfirm, handleDeleteAttachment };
+  return {
+    handleBulkDelete, toggleSelectId, toggleSelectAll, handleApprove, handleInternalApproveProject,
+    jalankanInternalApprove, handleReject, handleResubmit, handleRejectConfirm, handleDeleteConfirm,
+    handleDeleteAttachment, rejectModal, setRejectModal, rejectNote, setRejectNote, rejectSaving, deleteModal,
+    setDeleteModal, deleteConfirmText, setDeleteConfirmText, deleting, selectedIds, setSelectedIds, bulkDeleting,
+    setBulkDeleting, assignModal, setAssignModal, internalApproveTarget, setInternalApproveTarget,
+    internalApproveSaving,
+  };
 }

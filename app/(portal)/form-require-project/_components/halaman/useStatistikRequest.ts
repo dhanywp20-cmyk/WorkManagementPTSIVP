@@ -17,8 +17,10 @@ export interface StatistikRequestKonteks {
   searchSales: string;
 }
 
-export function useStatistikRequest(k: StatistikRequestKonteks) {
-  const { filterDivision, filterHandler, filterKebutuhan, filterMonth, filterStatus, filterYear, requests, searchQuery, searchSales } = k;
+export function useStatistikRequest({
+  filterDivision, filterHandler, filterKebutuhan, filterMonth, filterStatus, filterYear, requests, searchQuery,
+  searchSales,
+}: StatistikRequestKonteks) {
   const availableYears = [...new Set(requests.map(r => new Date(r.created_at).getFullYear().toString()))].sort((a, b) => b.localeCompare(a));
 
   const filteredRequests = requests.filter(r => {

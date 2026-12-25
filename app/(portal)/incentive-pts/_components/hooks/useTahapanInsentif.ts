@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { simpanNominal } from '@/lib/incentive/nominal-api';
 import { supabase } from '@/lib/supabase/klien';
 import { logAudit } from '@/lib/audit/catat';
@@ -21,29 +22,34 @@ export interface TahapanInsentifKonteks {
   nominalProject: IncentiveProjectRow | null;
   nominalValue: string;
   notify: (type: "success" | "error", msg: string) => void;
-  setBatalBatch: import("react").Dispatch<import("react").SetStateAction<number | null>>;
-  setBatchConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setBatchProcessing: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setBulkGenerateConfirm: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[] | null>>;
-  setBulkGenerateResult: import("react").Dispatch<import("react").SetStateAction<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
-  setBulkGenerating: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setGenerateProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-  setGenerating: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setHapusTahapan: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-  setKetikBatalBatch: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setKetikHapusTahapan: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setMembatalkan: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setNominalBast: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setNominalProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-  setNominalValue: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setSavingNominal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowGenerateModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setBatalBatch: Dispatch<SetStateAction<number | null>>;
+  setBatchConfirm: Dispatch<SetStateAction<boolean>>;
+  setBatchProcessing: Dispatch<SetStateAction<boolean>>;
+  setBulkGenerateConfirm: Dispatch<SetStateAction<IncentiveProjectRow[] | null>>;
+  setBulkGenerateResult: Dispatch<SetStateAction<{ tahun: string; berhasil: string[]; gagal: { nama: string; alasan: string; }[]; dilewati: string[]; } | null>>;
+  setBulkGenerating: Dispatch<SetStateAction<boolean>>;
+  setGenerateProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+  setGenerating: Dispatch<SetStateAction<boolean>>;
+  setHapusTahapan: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+  setKetikBatalBatch: Dispatch<SetStateAction<string>>;
+  setKetikHapusTahapan: Dispatch<SetStateAction<string>>;
+  setMembatalkan: Dispatch<SetStateAction<boolean>>;
+  setNominalBast: Dispatch<SetStateAction<string>>;
+  setNominalProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+  setNominalValue: Dispatch<SetStateAction<string>>;
+  setSavingNominal: Dispatch<SetStateAction<boolean>>;
+  setShowGenerateModal: Dispatch<SetStateAction<boolean>>;
   skema: SkemaInsentif | null;
   tranches: (IncentiveTranche & { project: IncentiveProjectRow; })[];
 }
 
-export function useTahapanInsentif(k: TahapanInsentifKonteks) {
-  const { batalBatch, batchYear, bulkGenerateConfirm, currentUser, filteredProjects, generateProject, labelTahun, hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches } = k;
+export function useTahapanInsentif({
+  batalBatch, batchYear, bulkGenerateConfirm, currentUser, filteredProjects, generateProject, labelTahun,
+  hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm,
+  setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject,
+  setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast,
+  setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches,
+}: TahapanInsentifKonteks) {
   const handleSaveNominal = async () => {
     if (!nominalProject) return;
     if (!nominalValue || Number(nominalValue) <= 0) { notify('error', 'Nominal incentive harus > 0'); return; }

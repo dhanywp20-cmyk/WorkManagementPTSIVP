@@ -37,8 +37,11 @@ export interface AksiTechNoteKonteks {
   uploadSnapshotRef: React.RefObject<{ title: string; description: string; product: string; one_drive_link: string; folder_id: string; tags: string; } | null>;
 }
 
-export function useAksiTechNote(k: AksiTechNoteKonteks) {
-  const { approvalForm, approveModal, beritahu, canManage, currentUser, editingNote, fetchFolders, fetchNotes, folderForm, setApprovalForm, setApproveModal, setConfirmState, setDetailHistory, setDetailNote, setEditingNote, setFolderForm, setSaving, setShowFolderModal, setShowUploadModal, setUploadForm, uploadForm, uploadSnapshotRef } = k;
+export function useAksiTechNote({
+  approvalForm, approveModal, beritahu, canManage, currentUser, editingNote, fetchFolders, fetchNotes, folderForm,
+  setApprovalForm, setApproveModal, setConfirmState, setDetailHistory, setDetailNote, setEditingNote, setFolderForm,
+  setSaving, setShowFolderModal, setShowUploadModal, setUploadForm, uploadForm, uploadSnapshotRef,
+}: AksiTechNoteKonteks) {
   const openDetail = async (tn: TechNote) => {
     setDetailNote(tn);
     const { data } = await supabase.from('tech_note_history').select('*').eq('tech_note_id', tn.id).order('created_at');

@@ -1,11 +1,12 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon } from '@/components/ui/Ikon';
 import { Modal, TombolModal } from '@/components';
 
 export interface LangkahPilihJenisProps {
   onClose: () => void;
-  setLangkah: import("react").Dispatch<import("react").SetStateAction<"pilih" | "cari" | "form">>;
+  setLangkah: Dispatch<SetStateAction<"pilih" | "cari" | "form">>;
   switchProjectType: (type: "new" | "existing") => void;
 }
 

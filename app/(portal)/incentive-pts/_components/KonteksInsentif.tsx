@@ -1,6 +1,8 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import type { FilterProyek } from './proyek/filter-proyek';
+import type { HasilPaginasi } from '@/components/ui/Paginasi';
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, type KandidatGabung, type SkemaInsentif } from './perhitungan';
 import { type CurrentUser, type TabKey } from './aturan-halaman';
 import { type TingkatAkses } from '@/lib/incentive/akses';
@@ -31,21 +33,21 @@ export interface NilaiKonteksInsentif {
   proyek: {
     bastYearsProjects: number[];
     brandEditFor: string | null;
-    filterProyek: import('./proyek/filter-proyek').FilterProyek;
-    setFilterProyek: import("react").Dispatch<import("react").SetStateAction<import('./proyek/filter-proyek').FilterProyek>>;
+    filterProyek: FilterProyek;
+    setFilterProyek: Dispatch<SetStateAction<FilterProyek>>;
     labelTahun: string;
     pieProyek: ReturnType<typeof import('./proyek/filter-proyek').ringkasanPie>;
     filteredProjects: IncentiveProjectRow[];
-    hal: import("@/components/ui/Paginasi").HasilPaginasi<IncentiveProjectRow>;
+    hal: HasilPaginasi<IncentiveProjectRow>;
     kandidatBulkGenerate: () => IncentiveProjectRow[];
     kandidatGabung: KandidatGabung[];
     pilihHapus: Set<string>;
     searchProject: string;
-    setBrandEditFor: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-    setBulkGenerateConfirm: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow[] | null>>;
-    setKonfirmGabung: import("react").Dispatch<import("react").SetStateAction<KandidatGabung | null>>;
-    setPilihHapus: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
-    setSearchProject: import("react").Dispatch<import("react").SetStateAction<string>>;
+    setBrandEditFor: Dispatch<SetStateAction<string | null>>;
+    setBulkGenerateConfirm: Dispatch<SetStateAction<IncentiveProjectRow[] | null>>;
+    setKonfirmGabung: Dispatch<SetStateAction<KandidatGabung | null>>;
+    setPilihHapus: Dispatch<SetStateAction<Set<string>>>;
+    setSearchProject: Dispatch<SetStateAction<string>>;
     togglePilih: (id: string) => void;
   };
   tahapan: {
@@ -55,11 +57,11 @@ export interface NilaiKonteksInsentif {
     lateTickets: LateTicketLink[];
     markingPaid: string | null;
     muatUlangLampiran: () => Promise<void>;
-    setBatalBatch: import("react").Dispatch<import("react").SetStateAction<number | null>>;
-    setBatchConfirm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-    setBatchYear: import("react").Dispatch<import("react").SetStateAction<number>>;
-    setFilterYear: import("react").Dispatch<import("react").SetStateAction<number>>;
-    setKetikBatalBatch: import("react").Dispatch<import("react").SetStateAction<string>>;
+    setBatalBatch: Dispatch<SetStateAction<number | null>>;
+    setBatchConfirm: Dispatch<SetStateAction<boolean>>;
+    setBatchYear: Dispatch<SetStateAction<number>>;
+    setFilterYear: Dispatch<SetStateAction<number>>;
+    setKetikBatalBatch: Dispatch<SetStateAction<string>>;
     skema: SkemaInsentif | null;
     totalPool: number;
     tranches: (IncentiveTranche & { project: IncentiveProjectRow; })[];
@@ -69,7 +71,7 @@ export interface NilaiKonteksInsentif {
     cariUser: string;
     handleSetAkses: (userId: string, nilai: TingkatAkses) => Promise<void>;
     handleSetBrandScope: (userId: string, scope: string | null) => Promise<void>;
-    setCariUser: import("react").Dispatch<import("react").SetStateAction<string>>;
+    setCariUser: Dispatch<SetStateAction<string>>;
     muatUlang: () => Promise<void>;
   };
   ekspor: {
@@ -78,19 +80,19 @@ export interface NilaiKonteksInsentif {
     handleExportSummary: () => Promise<void>;
     calonEkspor: IncentiveProjectRow[];
     pilihanEkspor: PilihanEkspor;
-    setPilihanEkspor: import("react").Dispatch<import("react").SetStateAction<PilihanEkspor>>;
+    setPilihanEkspor: Dispatch<SetStateAction<PilihanEkspor>>;
   };
   aksi: {
     handleSetProjectBrand: (projectId: string, brand: "MVI" | "IVP" | "BOTH") => Promise<void>;
     mintaKonfirmasiHapus: (target: IncentiveProjectRow[]) => Promise<void>;
     openProjectDetail: (p: IncentiveProjectRow) => Promise<void>;
-    setGenerateProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-    setHapusTahapan: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-    setKetikHapusTahapan: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setNominalBast: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setNominalProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
-    setNominalValue: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setShowGenerateModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+    setGenerateProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+    setHapusTahapan: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+    setKetikHapusTahapan: Dispatch<SetStateAction<string>>;
+    setNominalBast: Dispatch<SetStateAction<string>>;
+    setNominalProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
+    setNominalValue: Dispatch<SetStateAction<string>>;
+    setShowGenerateModal: Dispatch<SetStateAction<boolean>>;
   };
 }
 

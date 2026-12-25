@@ -10,8 +10,7 @@ export interface SelesaiTicketKonteks {
   notify: (type: "success" | "error", msg: string) => void;
 }
 
-export function useSelesaiTicket(k: SelesaiTicketKonteks) {
-  const { currentUser, notify } = k;
+export function useSelesaiTicket({ currentUser, notify }: SelesaiTicketKonteks) {
   const kabarkanTicketSelesai = async (t: Ticket, catatan: string) => {
     await kabarkan(supabase, efekPeramban, t, catatan, currentUser);
   };

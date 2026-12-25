@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { salinBerkas } from '@/lib/umum/unggah-tahan';
 import { Ikon } from '@/components/ui/Ikon';
 import { SalesPicker } from '@/components';
@@ -21,7 +22,7 @@ export interface KolomPenugasanTiketProps {
     handlerSekarang: string;
     statusTicket: string;
     fotoSekarang?: string | null;
-    tambahan?: import("react").ReactNode;
+    tambahan?: ReactNode;
   };
 }
 

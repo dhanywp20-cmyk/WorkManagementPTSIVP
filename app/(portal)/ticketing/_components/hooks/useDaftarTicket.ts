@@ -8,26 +8,27 @@ import { isAssignablePTSTeam, bolehDitugaskanOleh, adalahAdminMurni } from '@/li
 
 export interface DaftarTicketKonteks {
   ITEMS_PER_PAGE: 15;
-  currentPage: number;
   currentUser: User | null;
   currentUserTeamType: string;
-  filterStatus: string;
-  filterYear: string;
-  handlerFilter: string | null;
   isTicketOverdue: (ticket: Ticket) => boolean;
   overdueSettings: OverdueSetting[];
-  productFilter: string | null;
-  salesDivisionFilter: string | null;
-  searchProduct: string;
-  searchProject: string;
-  searchSalesName: string;
-  setCurrentPage: import("react").Dispatch<import("react").SetStateAction<number>>;
   teamMembers: TeamMember[];
   tickets: Ticket[];
 }
 
-export function useDaftarTicket(k: DaftarTicketKonteks) {
-  const { ITEMS_PER_PAGE, currentPage, currentUser, currentUserTeamType, filterStatus, filterYear, handlerFilter, isTicketOverdue, overdueSettings, productFilter, salesDivisionFilter, searchProduct, searchProject, searchSalesName, setCurrentPage, teamMembers, tickets } = k;
+export function useDaftarTicket({
+  ITEMS_PER_PAGE, currentUser, currentUserTeamType, isTicketOverdue, overdueSettings, teamMembers, tickets,
+}: DaftarTicketKonteks) {
+  const [handlerFilter, setHandlerFilter] = useState<string | null>(null);
+  const [salesDivisionFilter, setSalesDivisionFilter] = useState<string | null>(null);
+  const [productFilter, setProductFilter] = useState<string | null>(null);
+  const [searchProduct, setSearchProduct] = useState("");
+  const [searchProject, setSearchProject] = useState("");
+  const [searchSalesName, setSearchSalesName] = useState("");
+  const [filterYear, setFilterYear] = useState<string>(TAHUN_TERBARU);
+  const [filterStatus, setFilterStatus] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
+
   const filteredTickets = useMemo(() => {
     return tickets.filter((t) => {
       const projectName = t.project_name || "";
@@ -141,5 +142,11 @@ export function useDaftarTicket(k: DaftarTicketKonteks) {
   const teamPTSMembers = useMemo(() => teamMembers.filter((m) => bolehDitugaskanOleh(m, penugasAdmin)), [teamMembers, penugasAdmin]);
   const teamServicesMembers = useMemo(() => teamMembers.filter((m) => m.team_type === "Team Services" && m.jabatan !== "Manager"), [teamMembers]);
   const supervisorMembers = useMemo(() => teamMembers.filter((m) => isAssignablePTSTeam(m.team_type) && m.jabatan === "Supervisor"), [teamMembers]);
-  return { filteredTickets, totalPages, paginatedTickets, stats, salesDivisionStats, productStats, tahunTersedia, setTahunTersedia, availableYears, uniqueProjectNames, penugasAdmin, teamPTSMembers, teamServicesMembers, supervisorMembers };
+  return {
+    filteredTickets, totalPages, paginatedTickets, stats, salesDivisionStats, productStats, tahunTersedia,
+    setTahunTersedia, availableYears, uniqueProjectNames, penugasAdmin, teamPTSMembers, teamServicesMembers,
+    supervisorMembers, handlerFilter, setHandlerFilter, salesDivisionFilter, setSalesDivisionFilter, productFilter,
+    setProductFilter, searchProduct, setSearchProduct, searchProject, setSearchProject, searchSalesName,
+    setSearchSalesName, filterYear, setFilterYear, filterStatus, setFilterStatus, currentPage, setCurrentPage,
+  };
 }

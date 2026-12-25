@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { User, Material, Question } from '../shared';
 
@@ -12,10 +13,10 @@ export interface FormSesiProps {
   questions: Question[];
   roleLabel: Record<string, string>;
   saving: boolean;
-  setCariAnggota: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setCariDivisi: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setForm: import("react").Dispatch<import("react").SetStateAction<{ session_name: string; material_id: string; batch_filter: string; question_count: number; timer_minutes: number; passing_grade: number; allow_retake: boolean; acak_soal: boolean; target_mode: "all" | "role" | "user" | "division"; target_roles: string[]; target_user_ids: string[]; target_divisions: string[]; open_at: string; close_at: string; session_type: "abcd" | "essay"; }>>;
-  setShowForm: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setCariAnggota: Dispatch<SetStateAction<string>>;
+  setCariDivisi: Dispatch<SetStateAction<string>>;
+  setForm: Dispatch<SetStateAction<{ session_name: string; material_id: string; batch_filter: string; question_count: number; timer_minutes: number; passing_grade: number; allow_retake: boolean; acak_soal: boolean; target_mode: "all" | "role" | "user" | "division"; target_roles: string[]; target_user_ids: string[]; target_divisions: string[]; open_at: string; close_at: string; session_type: "abcd" | "essay"; }>>;
+  setShowForm: Dispatch<SetStateAction<boolean>>;
   showForm: boolean;
   teamUsers: User[];
   toggleTargetDivision: (div: string) => void;

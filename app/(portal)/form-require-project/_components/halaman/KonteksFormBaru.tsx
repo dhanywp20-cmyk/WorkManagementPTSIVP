@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import { InitialFormType } from '../form-baru/NewFormModal';
 import { User, RoomDetail, BrandPicMapping } from '../shared';
 
@@ -24,15 +24,15 @@ export interface NilaiKonteksFormBaru {
     surveyPhotosPreviews: string[];
   };
   ubah: {
-    setBoqFormFile: import("react").Dispatch<import("react").SetStateAction<File | null>>;
-    setBoqRoomMap: import("react").Dispatch<import("react").SetStateAction<Record<string, File | null>>>;
-    setDueDateForm: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setForm: import("react").Dispatch<import("react").SetStateAction<InitialFormType>>;
-    setRoomPhotoMap: import("react").Dispatch<import("react").SetStateAction<Record<string, File[]>>>;
-    setRooms: import("react").Dispatch<import("react").SetStateAction<RoomDetail[]>>;
-    setShowNewFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-    setSurveyPhotos: import("react").Dispatch<import("react").SetStateAction<File[]>>;
-    setSurveyPhotosPreviews: import("react").Dispatch<import("react").SetStateAction<string[]>>;
+    setBoqFormFile: Dispatch<SetStateAction<File | null>>;
+    setBoqRoomMap: Dispatch<SetStateAction<Record<string, File | null>>>;
+    setDueDateForm: Dispatch<SetStateAction<string>>;
+    setForm: Dispatch<SetStateAction<InitialFormType>>;
+    setRoomPhotoMap: Dispatch<SetStateAction<Record<string, File[]>>>;
+    setRooms: Dispatch<SetStateAction<RoomDetail[]>>;
+    setShowNewFormModal: Dispatch<SetStateAction<boolean>>;
+    setSurveyPhotos: Dispatch<SetStateAction<File[]>>;
+    setSurveyPhotosPreviews: Dispatch<SetStateAction<string[]>>;
   };
   aksi: {
     handleSubmitForm: () => Promise<void>;

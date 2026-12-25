@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import { type TeamUser, type GuestUser } from '@/lib/jadwal/tampilan';
 import { type ReminderActivity, type TicketActivity, type ManualActivity, type TeamEntry } from './shared';
 
@@ -26,12 +26,12 @@ export interface NilaiKonteksFormLaporan {
     teamUsers: TeamUser[];
   };
   ubah: {
-    setEditingId: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-    setFormDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setFormOpen: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-    setFormUserId: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setManualActs: import("react").Dispatch<import("react").SetStateAction<ManualActivity[]>>;
-    setReminderNotes: import("react").Dispatch<import("react").SetStateAction<string>>;
+    setEditingId: Dispatch<SetStateAction<string | null>>;
+    setFormDate: Dispatch<SetStateAction<string>>;
+    setFormOpen: Dispatch<SetStateAction<boolean>>;
+    setFormUserId: Dispatch<SetStateAction<string>>;
+    setManualActs: Dispatch<SetStateAction<ManualActivity[]>>;
+    setReminderNotes: Dispatch<SetStateAction<string>>;
   };
   aksi: {
     handleSave: () => Promise<void>;

@@ -1,5 +1,6 @@
 'use client';
 
+import { type RefObject, type Dispatch, type SetStateAction, useState } from 'react';
 import { LABEL_KATEGORI } from '../dokumen/lampiran-kategori';
 import type { KategoriLampiran } from '../shared';
 import { supabase } from '@/lib/supabase/klien';
@@ -7,9 +8,8 @@ import { compressImage } from '@/lib/dokumen/kompres-gambar';
 import { User, ProjectRequest, ProjectMessage, ProjectAttachment } from '../shared';
 
 export interface PesanLampiranKonteks {
-  activeRequestIdRef: import("react").RefObject<string | null>;
+  activeRequestIdRef: RefObject<string | null>;
   attachments: ProjectAttachment[];
-  chatRoomFilter: string;
   currentUser: User;
   detailRoomIdx: number;
   fetchAttachments: (requestId: string) => Promise<void>;
@@ -18,27 +18,31 @@ export interface PesanLampiranKonteks {
   internalSalesNames: Record<string, string>;
   isIVPGuest: boolean;
   isPTS: boolean;
-  msgText: string;
   notify: (type: "success" | "error" | "info", msg: string) => void;
   selectedRequest: ProjectRequest | null;
-  setAttachments: import("react").Dispatch<import("react").SetStateAction<ProjectAttachment[]>>;
-  setChatRoomFilter: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDetailMobileTab: import("react").Dispatch<import("react").SetStateAction<"info" | "chat">>;
-  setDetailRoomIdx: import("react").Dispatch<import("react").SetStateAction<number>>;
-  setInternalSalesNames: import("react").Dispatch<import("react").SetStateAction<Record<string, string>>>;
-  setMessages: import("react").Dispatch<import("react").SetStateAction<ProjectMessage[]>>;
-  setMsgText: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setSelectedRequest: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
-  setSendingMsg: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowDetailModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setUnreadMsgMap: import("react").Dispatch<import("react").SetStateAction<Record<string, number>>>;
-  setUploadingCategory: import("react").Dispatch<import("react").SetStateAction<KategoriLampiran | null>>;
-  setUploadingFile: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setAttachments: Dispatch<SetStateAction<ProjectAttachment[]>>;
+  setDetailMobileTab: Dispatch<SetStateAction<"info" | "chat">>;
+  setDetailRoomIdx: Dispatch<SetStateAction<number>>;
+  setInternalSalesNames: Dispatch<SetStateAction<Record<string, string>>>;
+  setMessages: Dispatch<SetStateAction<ProjectMessage[]>>;
+  setSelectedRequest: Dispatch<SetStateAction<ProjectRequest | null>>;
+  setShowDetailModal: Dispatch<SetStateAction<boolean>>;
+  setUnreadMsgMap: Dispatch<SetStateAction<Record<string, number>>>;
   toStorageSafeName: (name: string) => string;
 }
 
-export function usePesanLampiran(k: PesanLampiranKonteks) {
-  const { activeRequestIdRef, attachments, chatRoomFilter, currentUser, detailRoomIdx, fetchAttachments, fetchMessages, getFileRoomIdx, internalSalesNames, isIVPGuest, isPTS, msgText, notify, selectedRequest, setAttachments, setChatRoomFilter, setDetailMobileTab, setDetailRoomIdx, setInternalSalesNames, setMessages, setMsgText, setSelectedRequest, setSendingMsg, setShowDetailModal, setUnreadMsgMap, setUploadingCategory, setUploadingFile, toStorageSafeName } = k;
+export function usePesanLampiran({
+  activeRequestIdRef, attachments, currentUser, detailRoomIdx, fetchAttachments, fetchMessages, getFileRoomIdx,
+  internalSalesNames, isIVPGuest, isPTS, notify, selectedRequest, setAttachments, setDetailMobileTab,
+  setDetailRoomIdx, setInternalSalesNames, setMessages, setSelectedRequest, setShowDetailModal, setUnreadMsgMap,
+  toStorageSafeName,
+}: PesanLampiranKonteks) {
+  const [msgText, setMsgText] = useState('');
+  const [sendingMsg, setSendingMsg] = useState(false);
+  const [uploadingFile, setUploadingFile] = useState(false);
+  const [uploadingCategory, setUploadingCategory] = useState<KategoriLampiran | null>(null);
+  const [chatRoomFilter, setChatRoomFilter] = useState<string>('all');
+
   const handleSendMessage = async () => {
     if (!msgText.trim() || !selectedRequest) return;
     if (selectedRequest.status === 'rejected') { notify('error', 'Request ini sudah ditolak. Tidak bisa mengirim pesan.'); return; }
@@ -153,5 +157,8 @@ export function usePesanLampiran(k: PesanLampiranKonteks) {
     setMessages([]);
     setAttachments([]);
   };
-  return { handleSendMessage, handleFileUpload, handleCategoryUpload, handleOpenDetail, getCCLabel, handleCloseDetail };
+  return {
+    handleSendMessage, handleFileUpload, handleCategoryUpload, handleOpenDetail, getCCLabel, handleCloseDetail,
+    msgText, setMsgText, sendingMsg, uploadingFile, uploadingCategory, chatRoomFilter, setChatRoomFilter,
+  };
 }

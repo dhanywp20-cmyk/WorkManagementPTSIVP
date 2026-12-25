@@ -1,26 +1,32 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { supabase, User, Material, Question, DialogState } from '../shared';
 import { nomorBerikutnya } from '@/lib/kuis/urutan-soal';
 
 export interface KelolaSoalKonteks {
   KOSONG_SOAL: { readonly question: ""; readonly option_a: ""; readonly option_b: ""; readonly option_c: ""; readonly option_d: ""; readonly correct_answer: "A"; readonly model_answer: ""; };
-  editQ: Question | null;
   kolomUrutanAda: boolean;
   load: () => Promise<void>;
   materials: Material[];
-  modeGrup: boolean;
-  newQ: { question: string; option_a: string; option_b: string; option_c: string; option_d: string; correct_answer: string; difficulty: "easy" | "medium" | "hard"; material_id: string; batch_name: string; question_type: "abcd" | "essay"; model_answer: string; answer_format: "text" | "image"; gambar_url: string; };
   questions: Question[];
-  setDialog: import("react").Dispatch<import("react").SetStateAction<DialogState>>;
-  setEditQ: import("react").Dispatch<import("react").SetStateAction<Question | null>>;
-  setNewQ: import("react").Dispatch<import("react").SetStateAction<{ question: string; option_a: string; option_b: string; option_c: string; option_d: string; correct_answer: string; difficulty: "easy" | "medium" | "hard"; material_id: string; batch_name: string; question_type: "abcd" | "essay"; model_answer: string; answer_format: "text" | "image"; gambar_url: string; }>>;
-  setShowAddManual: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setDialog: Dispatch<SetStateAction<DialogState>>;
   user: User;
 }
 
-export function useKelolaSoal(k: KelolaSoalKonteks) {
-  const { KOSONG_SOAL, editQ, kolomUrutanAda, load, materials, modeGrup, newQ, questions, setDialog, setEditQ, setNewQ, setShowAddManual, user } = k;
+export function useKelolaSoal({ KOSONG_SOAL, kolomUrutanAda, load, materials, questions, setDialog, user }: KelolaSoalKonteks) {
+  const [showAddManual, setShowAddManual] = useState(false);
+  const [modeGrup, setModeGrup] = useState(false);
+  const [newQ, setNewQ] = useState({
+    question: '', option_a: '', option_b: '', option_c: '', option_d: '',
+    correct_answer: 'A', difficulty: 'medium' as 'easy' | 'medium' | 'hard',
+    material_id: '', batch_name: '',
+    question_type: 'abcd' as 'abcd' | 'essay', model_answer: '',
+    answer_format: 'text' as 'text' | 'image',
+    gambar_url: '',
+  });
+  const [editQ, setEditQ] = useState<Question | null>(null);
+
   const handleDelete = (id: string) => {
     setDialog({
       type: 'confirm', title: 'Hapus Soal',
@@ -97,5 +103,8 @@ export function useKelolaSoal(k: KelolaSoalKonteks) {
     load();
     setDialog({ type: 'success', message: 'Soal berhasil ditambahkan.' });
   };
-  return { handleDelete, handleDeleteMatGroup, handleSaveEdit, handleAddManual };
+  return {
+    handleDelete, handleDeleteMatGroup, handleSaveEdit, handleAddManual, showAddManual, setShowAddManual, modeGrup,
+    setModeGrup, newQ, setNewQ, editQ, setEditQ,
+  };
 }

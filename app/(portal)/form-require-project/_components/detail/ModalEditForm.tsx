@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { SalesPicker, ModalPortal, KepalaModal, LATAR_MODAL, KARTU_MODAL } from '@/components';
 import { Z } from '@/lib/tampilan/z-index';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
@@ -24,10 +25,10 @@ export interface ModalEditFormProps {
   isPTS: boolean;
   salesGuestUsers: { id: string; full_name: string; username: string; sales_division?: string; is_internal_sales?: boolean; }[];
   selectedRequest: ProjectRequest | null;
-  setEditDueDate: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setEditFormData: import("react").Dispatch<import("react").SetStateAction<{ project_name: string; room_name: string; project_location: string; sales_name: string; sales_division: string; sales_user_id: string | null; kebutuhan: string[]; kebutuhan_other: string; solution_product: string[]; solution_other: string; layout_signage: string[]; jaringan_cms: string[]; jumlah_input: string; jumlah_output: string; source: string[]; source_other: string; camera_conference: string; camera_jumlah: string; camera_tracking: string[]; audio_system: string; audio_mixer: string; audio_detail: string[]; wallplate_input: string; wallplate_jumlah: string; tabletop_input: string; tabletop_jumlah: string; wireless_presentation: string; wireless_mode: string[]; wireless_dongle: string; controller_automation: string; controller_type: string[]; ukuran_ruangan: string; suggest_tampilan: string; keterangan_lain: string; }>>;
-  setEditFormModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setEditRoomIdx: import("react").Dispatch<import("react").SetStateAction<number>>;
+  setEditDueDate: Dispatch<SetStateAction<string>>;
+  setEditFormData: Dispatch<SetStateAction<{ project_name: string; room_name: string; project_location: string; sales_name: string; sales_division: string; sales_user_id: string | null; kebutuhan: string[]; kebutuhan_other: string; solution_product: string[]; solution_other: string; layout_signage: string[]; jaringan_cms: string[]; jumlah_input: string; jumlah_output: string; source: string[]; source_other: string; camera_conference: string; camera_jumlah: string; camera_tracking: string[]; audio_system: string; audio_mixer: string; audio_detail: string[]; wallplate_input: string; wallplate_jumlah: string; tabletop_input: string; tabletop_jumlah: string; wireless_presentation: string; wireless_mode: string[]; wireless_dongle: string; controller_automation: string; controller_type: string[]; ukuran_ruangan: string; suggest_tampilan: string; keterangan_lain: string; }>>;
+  setEditFormModal: Dispatch<SetStateAction<boolean>>;
+  setEditRoomIdx: Dispatch<SetStateAction<number>>;
 }
 
 export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModal, editNewRoomIds, editRoomAktifBaru, editRoomIdx, editRooms, editUpd, handleEditAddRoom, handleEditFormSubmit, handleEditRemoveNewRoom, isPTS, salesGuestUsers, selectedRequest, setEditDueDate, setEditFormData, setEditFormModal, setEditRoomIdx }: ModalEditFormProps) {

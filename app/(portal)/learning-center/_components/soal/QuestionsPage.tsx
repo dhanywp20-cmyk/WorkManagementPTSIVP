@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { ModalPortal } from '@/components';
 import { supabase, User, Material, Question, FolderNode, buildFolderTree, AppDialog, DialogState } from '../shared';
 import { ambilDaftarModel, type ModelAI } from './PenilaiAI';
@@ -44,27 +44,9 @@ export function QuestionsPage({ user }: { user: User }) {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [selectedMat, setSelectedMat] = useState<string>('');
-  const [showGenerate, setShowGenerate] = useState(false);
-  const [showAddManual, setShowAddManual] = useState(false);
-  const [modeGrup, setModeGrup] = useState(false);
-  const [newQ, setNewQ] = useState({
-    question: '', option_a: '', option_b: '', option_c: '', option_d: '',
-    correct_answer: 'A', difficulty: 'medium' as 'easy' | 'medium' | 'hard',
-    material_id: '', batch_name: '',
-    question_type: 'abcd' as 'abcd' | 'essay', model_answer: '',
-    answer_format: 'text' as 'text' | 'image',
-    gambar_url: '',
-  });
-  const [genCount, setGenCount] = useState(10);
-  const [genDiff, setGenDiff] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('mixed');
-  const [genType, setGenType] = useState<'abcd' | 'essay'>('abcd');
-  const [batchName, setBatchName] = useState('');
 
   const [modeBanding, setModeBanding] = useState(false);
-  const [modelBandingA, setModelBandingA] = useState('');
-  const [modelBandingB, setModelBandingB] = useState('');
   const [daftarModelGen, setDaftarModelGen] = useState<ModelAI[]>([]);
-  const [hasilBanding, setHasilBanding] = useState<{ a: SisiBanding; b: SisiBanding } | null>(null);
 
   useEffect(() => {
     ambilDaftarModel()
@@ -75,12 +57,6 @@ export function QuestionsPage({ user }: { user: User }) {
       })
       .catch(() => {  });
   }, []);
-  const [genExtraPrompt, setGenExtraPrompt] = useState('');
-  const [generating, setGenerating] = useState(false);
-  const [genStatus, setGenStatus] = useState('');
-  const [editQ, setEditQ] = useState<Question | null>(null);
-  const [pdfFile, setPdfFile] = useState<File | null>(null);
-  const pdfRef = useRef<HTMLInputElement>(null);
   const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
   const [selectedSubFolder, setSelectedSubFolder] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -185,14 +161,16 @@ export function QuestionsPage({ user }: { user: User }) {
   } as const;
 
   const {
-    simpanHasil, handleGenerate, handleBanding,
-  } = useBuatSoal({
-    batchName, genCount, genDiff, genExtraPrompt, genType, kolomUrutanAda, load, materials, modelBandingA, modelBandingB, pdfFile,
-    pdfRef, questions, selectedMat, setBatchName, setDialog, setGenExtraPrompt, setGenStatus, setGenerating, setHasilBanding,
-    setPdfFile, setShowGenerate, user,
-  });
+    simpanHasil, handleGenerate, handleBanding, showGenerate, setShowGenerate, genCount, setGenCount, genDiff,
+    setGenDiff, genType, setGenType, batchName, setBatchName, modelBandingA, setModelBandingA, modelBandingB,
+    setModelBandingB, hasilBanding, setHasilBanding, genExtraPrompt, setGenExtraPrompt, generating, genStatus,
+    setGenStatus, pdfFile, setPdfFile, pdfRef,
+  } = useBuatSoal({ kolomUrutanAda, load, materials, questions, selectedMat, setDialog, user });
 
-  const { handleDelete, handleDeleteMatGroup, handleSaveEdit, handleAddManual } = useKelolaSoal({ KOSONG_SOAL, editQ, kolomUrutanAda, load, materials, modeGrup, newQ, questions, setDialog, setEditQ, setNewQ, setShowAddManual, user });
+  const {
+    handleDelete, handleDeleteMatGroup, handleSaveEdit, handleAddManual, showAddManual, setShowAddManual, modeGrup,
+    setModeGrup, newQ, setNewQ, editQ, setEditQ,
+  } = useKelolaSoal({ KOSONG_SOAL, kolomUrutanAda, load, materials, questions, setDialog, user });
 
   const bukaTambahDiGrup = (materialId: string, batchKey: string) => {
     setNewQ({
@@ -205,10 +183,7 @@ export function QuestionsPage({ user }: { user: User }) {
 
   const tutupTambahManual = () => { setShowAddManual(false); setModeGrup(false); };
 
-  const [urutanDraf, setUrutanDraf] = useState<Record<string, string[]>>({});
-  const [menyimpanUrutan, setMenyimpanUrutan] = useState<string | null>(null);
-
-  const { susunanTampil, geserSoal, buangDraf, simpanUrutan } = useUrutanSoal({ load, setDialog, setMenyimpanUrutan, setUrutanDraf, urutanDraf });
+  const { susunanTampil, geserSoal, buangDraf, simpanUrutan, urutanDraf, menyimpanUrutan } = useUrutanSoal({ load, setDialog });
 
   const goBack = () => {
     if (selectedSubFolder) { setSelectedSubFolder(null); return; }

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { ModalPortal } from '@/components';
 import { bisaKonfig, bisaInput, type CurrentUser } from '../aturan-halaman';
 import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek, type SkemaInsentif, formatRupiah, formatPct, ROLE_LABELS, TRANCHE_STATUS } from '../perhitungan';
@@ -16,7 +17,7 @@ export interface ModalDetailProyekInsentifProps {
   konfirmasiMarkPaid: (trancheId: string, projectName: string, trancheNumber: number) => void;
   markingPaid: string | null;
   ptsTeamMappings: { staff_user_id: string; supervisor_user_id: string; }[];
-  setDetailProject: import("react").Dispatch<import("react").SetStateAction<IncentiveProjectRow | null>>;
+  setDetailProject: Dispatch<SetStateAction<IncentiveProjectRow | null>>;
   skema: SkemaInsentif | null;
 }
 

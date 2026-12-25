@@ -1,5 +1,6 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { ActivityLog, Ticket, OverdueSetting } from '../shared';
 import { supabase, supabaseServices } from '@/lib/supabase/klien';
 
@@ -7,28 +8,33 @@ export interface BukaTicketKonteks {
   fetchProjectReminders: (_ticketList?: Ticket[]) => Promise<void>;
   getOverdueSetting: (ticketId: string) => OverdueSetting | undefined;
   pendingApprovalTickets: Ticket[];
-  setApprovalAssignee: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setApprovalAssignees: import("react").Dispatch<import("react").SetStateAction<Record<string, string>>>;
-  setApprovalTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setDeleteConfirmText: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setDeleteTargetTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setOverdueForm: import("react").Dispatch<import("react").SetStateAction<{ due_hours: string; }>>;
-  setOverdueTargetTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setReopenAssignee: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setReopenNotes: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setReopenTargetTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setSelectedTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setShowActivitySummary: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowApprovalModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowDeleteModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowOverdueSetting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowReopenModal: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowTicketDetailPopup: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setSummaryTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
+  setApprovalAssignee: Dispatch<SetStateAction<string>>;
+  setApprovalAssignees: Dispatch<SetStateAction<Record<string, string>>>;
+  setApprovalTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setDeleteConfirmText: Dispatch<SetStateAction<string>>;
+  setDeleteTargetTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setOverdueForm: Dispatch<SetStateAction<{ due_hours: string; }>>;
+  setOverdueTargetTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setReopenAssignee: Dispatch<SetStateAction<string>>;
+  setReopenNotes: Dispatch<SetStateAction<string>>;
+  setReopenTargetTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setSelectedTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setShowDeleteModal: Dispatch<SetStateAction<boolean>>;
+  setShowOverdueSetting: Dispatch<SetStateAction<boolean>>;
+  setShowReopenModal: Dispatch<SetStateAction<boolean>>;
+  setShowTicketDetailPopup: Dispatch<SetStateAction<boolean>>;
 }
 
-export function useBukaTicket(k: BukaTicketKonteks) {
-  const { fetchProjectReminders, getOverdueSetting, pendingApprovalTickets, setApprovalAssignee, setApprovalAssignees, setApprovalTicket, setDeleteConfirmText, setDeleteTargetTicket, setOverdueForm, setOverdueTargetTicket, setReopenAssignee, setReopenNotes, setReopenTargetTicket, setSelectedTicket, setShowActivitySummary, setShowApprovalModal, setShowDeleteModal, setShowOverdueSetting, setShowReopenModal, setShowTicketDetailPopup, setSummaryTicket } = k;
+export function useBukaTicket({
+  fetchProjectReminders, getOverdueSetting, pendingApprovalTickets, setApprovalAssignee, setApprovalAssignees,
+  setApprovalTicket, setDeleteConfirmText, setDeleteTargetTicket, setOverdueForm, setOverdueTargetTicket,
+  setReopenAssignee, setReopenNotes, setReopenTargetTicket, setSelectedTicket, setShowDeleteModal,
+  setShowOverdueSetting, setShowReopenModal, setShowTicketDetailPopup,
+}: BukaTicketKonteks) {
+  const [showApprovalModal, setShowApprovalModal] = useState(false);
+  const [showActivitySummary, setShowActivitySummary] = useState(false);
+  const [summaryTicket, setSummaryTicket] = useState<Ticket | null>(null);
+
   const muatLogPenuh = async (idTiket: string[]): Promise<Record<string, ActivityLog[]>> => {
     const peta: Record<string, ActivityLog[]> = {};
     if (idTiket.length === 0) return peta;
@@ -88,5 +94,9 @@ export function useBukaTicket(k: BukaTicketKonteks) {
     setOverdueForm({ due_hours: existing?.due_hours ? String(existing.due_hours) : "48" });
     setShowOverdueSetting(true);
   };
-  return { muatLogPenuh, denganLogPenuh, bukaDetailTicket, bukaRingkasanAktivitas, bukaApprovalUntukTicket, bukaReopenTicket, bukaDeleteTicket, bukaOverdueSetting };
+  return {
+    muatLogPenuh, denganLogPenuh, bukaDetailTicket, bukaRingkasanAktivitas, bukaApprovalUntukTicket,
+    bukaReopenTicket, bukaDeleteTicket, bukaOverdueSetting, showApprovalModal, setShowApprovalModal,
+    showActivitySummary, setShowActivitySummary, summaryTicket, setSummaryTicket,
+  };
 }

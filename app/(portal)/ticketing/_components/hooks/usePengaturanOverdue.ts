@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { User, Ticket, OverdueSetting } from '../shared';
 import { pesanGalat } from '@/lib/galat/pesan';
@@ -10,14 +11,16 @@ export interface PengaturanOverdueKonteks {
   notify: (type: "success" | "error", msg: string) => void;
   overdueForm: { due_hours: string };
   overdueTargetTicket: Ticket | null;
-  setOverdueForm: import("react").Dispatch<import("react").SetStateAction<{ due_hours: string }>>;
-  setOverdueSettings: import("react").Dispatch<import("react").SetStateAction<OverdueSetting[]>>;
-  setOverdueTargetTicket: import("react").Dispatch<import("react").SetStateAction<Ticket | null>>;
-  setShowOverdueSetting: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setOverdueForm: Dispatch<SetStateAction<{ due_hours: string }>>;
+  setOverdueSettings: Dispatch<SetStateAction<OverdueSetting[]>>;
+  setOverdueTargetTicket: Dispatch<SetStateAction<Ticket | null>>;
+  setShowOverdueSetting: Dispatch<SetStateAction<boolean>>;
 }
 
-export function usePengaturanOverdue(k: PengaturanOverdueKonteks) {
-  const { currentUser, getOverdueSetting, notify, overdueForm, overdueTargetTicket, setOverdueForm, setOverdueSettings, setOverdueTargetTicket, setShowOverdueSetting } = k;
+export function usePengaturanOverdue({
+  currentUser, getOverdueSetting, notify, overdueForm, overdueTargetTicket, setOverdueForm, setOverdueSettings,
+  setOverdueTargetTicket, setShowOverdueSetting,
+}: PengaturanOverdueKonteks) {
   const fetchOverdueSettings = async () => {
     try { const { data } = await supabase.from("overdue_settings").select("id,ticket_id,due_date,due_hours,set_by,created_at"); if (data) setOverdueSettings(data as OverdueSetting[]); } catch { }
   };

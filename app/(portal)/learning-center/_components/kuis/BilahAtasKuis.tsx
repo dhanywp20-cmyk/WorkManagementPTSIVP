@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { QuizSession } from '../shared';
 import { type QuizQuestion } from './bantu-kuis';
 
@@ -14,7 +15,7 @@ export interface BilahAtasKuisProps {
   porsiWaktu: number;
   questions: QuizQuestion[];
   session: QuizSession;
-  setKonfirmasiKeluar: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setKonfirmasiKeluar: Dispatch<SetStateAction<boolean>>;
   timeLeft: number | null;
   tingkatWaktu: "tenang" | "waspada" | "kritis";
 }

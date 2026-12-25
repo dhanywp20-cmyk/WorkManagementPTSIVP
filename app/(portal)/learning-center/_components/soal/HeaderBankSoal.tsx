@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { Question, SearchInput } from '../shared';
 import { DIFF_BG, DIFF_BORDER, DIFF_TEXT } from './QuestionsPage';
@@ -13,9 +14,9 @@ export interface HeaderBankSoalProps {
   search: string;
   selectedFolder: string;
   selectedSubFolder: string | null;
-  setSearch: import("react").Dispatch<import("react").SetStateAction<string>>;
-  setShowAddManual: import("react").Dispatch<import("react").SetStateAction<boolean>>;
-  setShowGenerate: import("react").Dispatch<import("react").SetStateAction<boolean>>;
+  setSearch: Dispatch<SetStateAction<string>>;
+  setShowAddManual: Dispatch<SetStateAction<boolean>>;
+  setShowGenerate: Dispatch<SetStateAction<boolean>>;
 }
 
 export function HeaderBankSoal({ easyCount, filteredQuestions, goBack, hardCount, mediumCount, search, selectedFolder, selectedSubFolder, setSearch, setShowAddManual, setShowGenerate }: HeaderBankSoalProps) {

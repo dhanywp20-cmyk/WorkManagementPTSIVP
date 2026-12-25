@@ -1,18 +1,18 @@
 'use client';
 
+import { type Dispatch, type SetStateAction, useState } from 'react';
 import { supabase, Question, DialogState } from '../shared';
 import { perubahanUrutan, geser } from '@/lib/kuis/urutan-soal';
 
 export interface UrutanSoalKonteks {
   load: () => Promise<void>;
-  setDialog: import("react").Dispatch<import("react").SetStateAction<DialogState>>;
-  setMenyimpanUrutan: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-  setUrutanDraf: import("react").Dispatch<import("react").SetStateAction<Record<string, string[]>>>;
-  urutanDraf: Record<string, string[]>;
+  setDialog: Dispatch<SetStateAction<DialogState>>;
 }
 
-export function useUrutanSoal(k: UrutanSoalKonteks) {
-  const { load, setDialog, setMenyimpanUrutan, setUrutanDraf, urutanDraf } = k;
+export function useUrutanSoal({ load, setDialog }: UrutanSoalKonteks) {
+  const [urutanDraf, setUrutanDraf] = useState<Record<string, string[]>>({});
+  const [menyimpanUrutan, setMenyimpanUrutan] = useState<string | null>(null);
+
   const susunanTampil = (kunci: string, grup: Question[]): Question[] => {
     const draf = urutanDraf[kunci];
     if (!draf) return grup;
@@ -55,5 +55,5 @@ export function useUrutanSoal(k: UrutanSoalKonteks) {
     load();
     setDialog({ type: 'success', message: `Urutan ${perubahan.length} soal berhasil disimpan.` });
   };
-  return { susunanTampil, geserSoal, buangDraf, simpanUrutan };
+  return { susunanTampil, geserSoal, buangDraf, simpanUrutan, urutanDraf, menyimpanUrutan };
 }

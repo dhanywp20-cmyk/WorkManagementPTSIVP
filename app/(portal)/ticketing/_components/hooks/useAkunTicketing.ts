@@ -1,23 +1,22 @@
 'use client';
 
+import { useState } from 'react';
 import { adminCreateUser } from '@/lib/pengguna/kelola-akun';
 import { User } from '../shared';
 import { pesanGalat } from '@/lib/galat/pesan';
+import { formPenggunaAwal, formSandiAwal } from '../tiket-baru/form-awal-tiket';
 
 export interface AkunTicketingKonteks {
-  changePassword: { current: string; new: string; confirm: string; };
   fetchData: (userOverride?: User | null, silent?: boolean) => Promise<void>;
-  newUser: { username: string; password: string; full_name: string; team_member: string; role: string; team_type: string; };
   notify: (type: "success" | "error", msg: string) => void;
-  selectedUserForPassword: string;
-  setChangePassword: import("react").Dispatch<import("react").SetStateAction<{ current: string; new: string; confirm: string; }>>;
-  setNewUser: import("react").Dispatch<import("react").SetStateAction<{ username: string; password: string; full_name: string; team_member: string; role: string; team_type: string; }>>;
-  setSelectedUserForPassword: import("react").Dispatch<import("react").SetStateAction<string>>;
   users: User[];
 }
 
-export function useAkunTicketing(k: AkunTicketingKonteks) {
-  const { changePassword, fetchData, newUser, notify, selectedUserForPassword, setChangePassword, setNewUser, setSelectedUserForPassword, users } = k;
+export function useAkunTicketing({ fetchData, notify, users }: AkunTicketingKonteks) {
+  const [selectedUserForPassword, setSelectedUserForPassword] = useState("");
+  const [newUser, setNewUser] = useState(formPenggunaAwal());
+  const [changePassword, setChangePassword] = useState(formSandiAwal());
+
   const createUser = async () => {
     if (!newUser.username || !newUser.password || !newUser.full_name) { notify("error", "All fields must be filled."); return; }
     const lowerUsername = newUser.username.toLowerCase();
@@ -59,5 +58,8 @@ export function useAkunTicketing(k: AkunTicketingKonteks) {
       setSelectedUserForPassword("");
     } catch (err) { notify("error", "Error: " + pesanGalat(err)); }
   };
-  return { createUser, updatePassword };
+  return {
+    createUser, updatePassword, selectedUserForPassword, setSelectedUserForPassword, newUser, setNewUser,
+    changePassword, setChangePassword,
+  };
 }

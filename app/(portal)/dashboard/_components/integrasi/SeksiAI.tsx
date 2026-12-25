@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { type StatusRahasia } from './IntegrasiInline';
 import { type PengaturanAI, type PengaturanPenilai } from '@/lib/ai/pengaturan';
 import { BlokToken, PilihModel } from './IntegrasiInline';
@@ -10,8 +11,8 @@ export interface SeksiAIProps {
   penilai: PengaturanPenilai;
   rahasia: Record<string, StatusRahasia>;
   seksi: "kanal" | "wa" | "tg" | "push" | "tim" | "ai";
-  setAi: import("react").Dispatch<import("react").SetStateAction<PengaturanAI>>;
-  setPenilai: import("react").Dispatch<import("react").SetStateAction<PengaturanPenilai>>;
+  setAi: Dispatch<SetStateAction<PengaturanAI>>;
+  setPenilai: Dispatch<SetStateAction<PengaturanPenilai>>;
   simpanRahasia: (kunci: string, nilai: string) => Promise<void>;
 }
 

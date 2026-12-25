@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import type { HasilPaginasi } from '@/components/ui/Paginasi';
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import { ReviewForm } from './shared';
 
 export interface NilaiKonteksDaftarReview {
@@ -9,7 +10,7 @@ export interface NilaiKonteksDaftarReview {
     filterCategory: "Demo Product" | "BAST" | "all";
     filterReviewCat: "Demo Product" | "BAST" | "all";
     filteredReviews: ReviewForm[];
-    hal: import("@/components/ui/Paginasi").HasilPaginasi<ReviewForm>;
+    hal: HasilPaginasi<ReviewForm>;
     isAdmin: boolean;
     listLoading: boolean;
     reviews: ReviewForm[];
@@ -22,13 +23,13 @@ export interface NilaiKonteksDaftarReview {
     tableReviews: ReviewForm[];
   };
   ubah: {
-    setDetailReview: import("react").Dispatch<import("react").SetStateAction<ReviewForm | null>>;
-    setFetchError: import("react").Dispatch<import("react").SetStateAction<string | null>>;
-    setFilterCategory: import("react").Dispatch<import("react").SetStateAction<"Demo Product" | "BAST" | "all">>;
-    setFilterReviewCat: import("react").Dispatch<import("react").SetStateAction<"Demo Product" | "BAST" | "all">>;
-    setSearchHandler: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setSearchProject: import("react").Dispatch<import("react").SetStateAction<string>>;
-    setSearchSalesName: import("react").Dispatch<import("react").SetStateAction<string>>;
+    setDetailReview: Dispatch<SetStateAction<ReviewForm | null>>;
+    setFetchError: Dispatch<SetStateAction<string | null>>;
+    setFilterCategory: Dispatch<SetStateAction<"Demo Product" | "BAST" | "all">>;
+    setFilterReviewCat: Dispatch<SetStateAction<"Demo Product" | "BAST" | "all">>;
+    setSearchHandler: Dispatch<SetStateAction<string>>;
+    setSearchProject: Dispatch<SetStateAction<string>>;
+    setSearchSalesName: Dispatch<SetStateAction<string>>;
   };
   aksi: {
     bolehEditReview: (r: ReviewForm) => boolean;

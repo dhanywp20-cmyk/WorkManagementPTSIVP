@@ -12,7 +12,7 @@ import { bisaLihatSemuaTamu, bisaIsiKegiatan } from '@/lib/piket/akses';
 import { PiketRow, KegiatanEntry, UserRow, DayOfWeek, DAYS_OF_WEEK, KEGIATAN_COLORS, PIE_COLORS, getMonday, addDays, toKey, getDayDate, getRollingNameForDate, tulisPicPiket } from './shared';
 import { namaKelompokPTS } from '@/lib/kelompok/inti';
 import { type ConfirmState, type Notif } from '@/components';
-import { exportToExcel } from './excel-export';
+import { exportToExcel } from './ekspor-excel';
 import { pesanGalat } from '@/lib/galat/pesan';
 
 export function usePiketShowroom() {

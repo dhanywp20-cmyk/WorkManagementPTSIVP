@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { bandingkanUrutan } from '@/lib/kuis/urutan-soal';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { Material, Question, BtnEdit, BtnDelete } from '../shared';
@@ -19,8 +20,8 @@ export interface GrupBatchSoalProps {
   matColor: { gradient: string; light: string; icon: string; };
   menyimpanUrutan: string | null;
   qs: Question[];
-  setEditQ: import("react").Dispatch<import("react").SetStateAction<Question | null>>;
-  setExpandedBatches: import("react").Dispatch<import("react").SetStateAction<Set<string>>>;
+  setEditQ: Dispatch<SetStateAction<Question | null>>;
+  setExpandedBatches: Dispatch<SetStateAction<Set<string>>>;
   simpanUrutan: (kunci: string, susunan: Question[]) => Promise<void>;
   susunanTampil: (kunci: string, grup: Question[]) => Question[];
   urutanDraf: Record<string, string[]>;

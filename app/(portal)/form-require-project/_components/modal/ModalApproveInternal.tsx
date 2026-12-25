@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { KotakInfo, ModalSetujui } from '@/components';
 import { ProjectRequest } from '../shared';
 
@@ -8,7 +9,7 @@ export interface ModalApproveInternalProps {
   handleInternalApproveProject: (req: ProjectRequest) => Promise<void>;
   internalApproveSaving: boolean;
   internalApproveTarget: ProjectRequest | null;
-  setInternalApproveTarget: import("react").Dispatch<import("react").SetStateAction<ProjectRequest | null>>;
+  setInternalApproveTarget: Dispatch<SetStateAction<ProjectRequest | null>>;
 }
 
 function Baris({ label, children, tebal }: { label: string; children: React.ReactNode; tebal?: boolean }) {

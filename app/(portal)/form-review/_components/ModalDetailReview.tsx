@@ -1,5 +1,6 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { StarRating, ModalPortal } from '@/components';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { ReviewForm, formatDatetime } from './shared';
@@ -12,7 +13,7 @@ export interface ModalDetailReviewProps {
   isAdmin: boolean;
   openDeleteModal: (r: ReviewForm) => void;
   openEdit: (r: ReviewForm) => void;
-  setDetailReview: import("react").Dispatch<import("react").SetStateAction<ReviewForm | null>>;
+  setDetailReview: Dispatch<SetStateAction<ReviewForm | null>>;
 }
 
 export function ModalDetailReview({ bolehEditReview, detailReview, isAdmin, openDeleteModal, openEdit, setDetailReview }: ModalDetailReviewProps) {
