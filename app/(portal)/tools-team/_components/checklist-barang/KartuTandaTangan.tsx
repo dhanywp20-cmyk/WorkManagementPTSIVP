@@ -5,7 +5,7 @@ import { Trash2, Plus } from 'lucide-react';
 import { MAKS_PENANDA, type DokChecklist, type Penanda } from '@/lib/checklist/barang';
 import { Kartu, kelasInput, Catatan } from '../bersama/Ui';
 import { Isian, kelasTombol } from './Isian';
-import { PadTtd } from '../cekbarang/PadTtd';
+import { PadTtd } from './PadTtd';
 
 interface KartuTandaTanganProps {
   d: DokChecklist;

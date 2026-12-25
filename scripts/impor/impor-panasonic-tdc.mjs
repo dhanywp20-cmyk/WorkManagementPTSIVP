@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const [folder, versi = '2.79'] = process.argv.slice(2);
-if (!folder) { console.error('Pakai: node scripts/impor-panasonic-tdc.mjs <folder TDC> [versi]'); process.exit(1); }
+if (!folder) { console.error('Pakai: node scripts/impor/impor-panasonic-tdc.mjs <folder TDC> [versi]'); process.exit(1); }
 const teks = fs.readFileSync(path.join(folder, 'ModelData.js'), 'utf8');
 const def = fs.readFileSync(path.join(folder, 'ModelDataDef.js'), 'utf8');
 const BS = String.fromCharCode(92), QT = '"', SQ = "'";
@@ -126,7 +126,7 @@ for (const m of model) {
   });
 }
 hasil.sort((x, y) => (x.kat === 7) - (y.kat === 7) || x.n.localeCompare(y.n));
-const keluar = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'data', 'panasonic-tdc.json');
+const keluar = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'lib', 'data', 'panasonic-tdc.json');
 fs.mkdirSync(path.dirname(keluar), { recursive: true });
 fs.writeFileSync(keluar, JSON.stringify({ versi, sumber: 'Panasonic Throw Distance Calculator', model: hasil }));
 console.log(`${hasil.length} model, ${hasil.reduce((a, h) => a + h.l.length, 0)} lensa -> ${keluar} (${(fs.statSync(keluar).size / 1024).toFixed(0)} KB)`);

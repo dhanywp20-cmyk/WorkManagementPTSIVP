@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BERKAS = ['projectorSpec', 'projectorLensSpec', 'optionLensList', 'optionLensSpec', 'brightness'];
 const [sumberArg = 'https://download.epson.com.sg/tdc/V272/', versiArg] = process.argv.slice(2);
 const lokal = fs.existsSync(sumberArg) && fs.statSync(sumberArg).isDirectory();
@@ -23,7 +23,7 @@ if (!lokal) {
   fs.writeFileSync(path.join(arsip, 'SUMBER.md'), `# Epson Projector Throw Distance Simulator ${versi}
 
 Diunduh ${new Date().toISOString().slice(0, 10)} dari ${new URL('static/data/', sumberArg)} (${BERKAS.map(f => `${f}.json`).join(', ')}).
-Buat ulang katalog tanpa internet: \`node scripts/impor-epson-tdc.mjs ${path.relative(akar, arsip).split(path.sep).join('/')}\`
+Buat ulang katalog tanpa internet: \`node scripts/impor/impor-epson-tdc.mjs ${path.relative(akar, arsip).split(path.sep).join('/')}\`
 `);
 }
 

@@ -4,8 +4,8 @@ import type { Dispatch, SetStateAction } from 'react';
 import { RotateCcw, Trash2, FileSpreadsheet, FileDown } from 'lucide-react';
 import type { DokChecklist } from '@/lib/checklist/barang';
 import { kelasTombol } from './Isian';
-import { unduhExcelHasil } from '../cekbarang/berkas';
-import type { PetaFotoCek } from '../cekbarang/foto-cek';
+import { unduhExcelHasil } from './berkas';
+import type { PetaFotoCek } from './foto-cek';
 
 interface BilahAksiChecklistProps {
   dicek: number;

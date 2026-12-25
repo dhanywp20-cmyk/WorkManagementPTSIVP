@@ -9,11 +9,11 @@ import type { ConfirmState } from '@/components/dialog/ConfirmDialog';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { getSession } from '@/lib/auth/sesi';
 import { muatDraf, hariIni, KUNCI, type Saring, adapterCek } from './draf';
-import type { Impor } from '../cekbarang/PratinjauImpor';
+import type { Impor } from './PratinjauImpor';
 import { useBerkas } from '../bersama/berkas/useBerkas';
-import { useFotoCek } from '../cekbarang/useFotoCek';
+import { useFotoCek } from './useFotoCek';
 import { useTitipan } from '../bersama/antar-alat';
-import { imporBerkas, unduhPdfChecklist } from '../cekbarang/berkas';
+import { imporBerkas, unduhPdfChecklist } from './berkas';
 
 export function useChecklistBarang() {
   const [d, setD] = useState<DokChecklist>(() => muatDraf() ?? dokBaru(hariIni()));

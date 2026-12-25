@@ -50,7 +50,7 @@ SELECT bagian, hal, nilai, penilaian FROM (
                      || ' || count(*) || '' berkas ditandai'' AS c FROM sql_diterapkan',
                      false, false, '')))[1]::text, '?') END,
          CASE WHEN to_regclass('public.sql_diterapkan') IS NULL
-              THEN 'jalankan sql/urutan-penerapan.sql lalu sql/tandai-produksi.sql'
+              THEN 'jalankan sql/pemeriksaan/urutan-penerapan.sql lalu sql/pemeriksaan/tandai-produksi.sql'
               ELSE COALESCE((xpath('//c/text()', query_to_xml(
                      'SELECT ''masih menunggu: '' || string_agg(berkas, '', '' ORDER BY urutan) AS c'
                      || ' FROM sql_diterapkan WHERE diterapkan_pada IS NULL'

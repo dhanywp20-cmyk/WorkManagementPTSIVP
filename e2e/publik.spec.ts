@@ -9,7 +9,7 @@ test('/ dialihkan ke layar masuk', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.locator('#masuk-username')).toBeVisible();
-  await expect(page.locator('#f-dashboard-login-pwd')).toBeVisible();
+  await expect(page.locator('#masuk-password')).toBeVisible();
 });
 
 test('halaman terlindung tanpa login -> layar masuk', async ({ page }) => {

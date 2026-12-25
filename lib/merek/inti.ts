@@ -245,7 +245,7 @@ export async function unggahBerkasMerek(
       return { url: null, error: error.message };
     }
   }
-  return { url: null, error: 'Tidak ada bucket penyimpanan yang bisa dipakai. Jalankan sql/pengaturan-merek.sql.' };
+  return { url: null, error: 'Tidak ada bucket penyimpanan yang bisa dipakai. Jalankan sql/fitur/pengaturan-merek.sql.' };
 }
 
 export function tulisWarnaKeCSS(m: Merek = merekSekarang): void {

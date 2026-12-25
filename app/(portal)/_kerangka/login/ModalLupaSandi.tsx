@@ -47,15 +47,15 @@ export function ModalLupaSandi({ k }: { k: KonteksLogin }) {
                 {mati.length > 0 && <small className="lm-mati">{teks('kanalMatiLupa', { kanal: mati.map(sebut).join(' / ') })}</small>}
               </div>
               <p>{keAdmin ? teks('ketAdminLupa') : teks('ketLupa', { kanal })}</p>
-              {isian('f-lupa-akun', teks('contohAkunLupa'), k.forgotUsername, k.setForgotUsername, { type: 'text', autoComplete: 'username' })}
+              {isian('lupa-akun', teks('contohAkunLupa'), k.forgotUsername, k.setForgotUsername, { type: 'text', autoComplete: 'username' })}
               <button type="submit" className="lm-tombol" disabled={forgotLoading || kanalLupa === null}>{teks(forgotLoading ? 'prosesLupa' : keAdmin ? 'tombolAdminLupa' : 'tombolLupa', { kanal })}</button>
             </>
           ) : (
             <>
               <p>{teks('ketOtpLupa', { kanal })}</p>
-              {isian('f-lupa-otp', teks('contohOtpLupa'), k.forgotOtp, k.setForgotOtp, { type: 'text', inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 6 })}
-              {isian('f-lupa-baru', teks('contohBaruLupa'), k.forgotNewPwd, k.setForgotNewPwd, { type: 'password', autoComplete: 'new-password' })}
-              {isian('f-lupa-ulang', teks('contohUlangLupa'), k.forgotConfirmPwd, k.setForgotConfirmPwd, { type: 'password', autoComplete: 'new-password' })}
+              {isian('lupa-otp', teks('contohOtpLupa'), k.forgotOtp, k.setForgotOtp, { type: 'text', inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 6 })}
+              {isian('lupa-password-baru', teks('contohBaruLupa'), k.forgotNewPwd, k.setForgotNewPwd, { type: 'password', autoComplete: 'new-password' })}
+              {isian('lupa-password-ulang', teks('contohUlangLupa'), k.forgotConfirmPwd, k.setForgotConfirmPwd, { type: 'password', autoComplete: 'new-password' })}
               <div className="lm-dua">
                 <button type="button" className="lm-tombol lm-tombol-kedua" onClick={k.bukaLupaSandi}>{teks('kembaliLupa')}</button>
                 <button type="submit" className="lm-tombol" disabled={forgotLoading}>{teks(forgotLoading ? 'prosesSimpanLupa' : 'simpanLupa')}</button>

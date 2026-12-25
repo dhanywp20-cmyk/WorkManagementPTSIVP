@@ -27,7 +27,7 @@ export function gabungSkema(berkas) {
   ];
   return { lengkap: bagian.join('\n'), cron: isiSql(cron) ? cron : null };
 }
-export const KECUALI_PERSIS = ['LICENSE', 'README.md', 'DEPLOYMENT.md'];
+export const KECUALI_PERSIS = ['LICENSE', 'README.md', 'DEPLOYMENT.md', 'ARCHITECTURE.md', 'SECURITY.md'];
 
 export const berkasMasuk = f => !KECUALI_AWALAN.some(a => f.startsWith(a)) && (!f.startsWith('scripts/') || f === 'scripts/master/buat-admin.mjs') && !KECUALI_PERSIS.includes(f) && !/(^|\/)\.env(\.|$)/.test(f.replace(/\.env\.example$/, ''));
 

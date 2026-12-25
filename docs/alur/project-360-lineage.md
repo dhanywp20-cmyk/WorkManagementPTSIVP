@@ -1,7 +1,6 @@
-# Project 360 (Summary Project): alur & lineage data per menu
+# Summary Project: asal data per menu
 
-Backlog **P2-3** dari [audit Summary Project](../audit/project-summary-current-state.md). Dokumen ini menjelaskan
-**dari mana** setiap baris di Summary Project berasal dan **bagaimana** ia terhubung ke satu project.
+Dokumen ini menjelaskan asal setiap baris di Summary Project dan cara baris itu terhubung ke satu project.
 
 ## 1. Identitas project
 - Master: tabel `projects` (satu baris = satu project).
@@ -28,15 +27,15 @@ Aturan `auto` (migrasi 015):
 Urutan backfill: Request Schedule → Design → Ticket, masing-masing dari yang tertua (project baru mewarisi isian
 sales & alamat dari Request Schedule yang paling lengkap).
 
-## 3. Lineage per menu
+## 3. Asal data per menu
 | Menu | Tabel sumber | Jalur ke project | Tampil di Summary | Tautan "Buka di …" |
 |---|---|---|---|---|
 | Request Schedule | `reminders` | `project_source_links` (`reminders`) | ya | Request Schedule |
 | Ticket Troubleshooting | `tickets`, `activity_logs` | `project_source_links` (`tickets`); `tickets.reminder_id` | ya | `/ticketing?open=<id>` (lihat §4) |
-| Request Design Project | `project_requests` (+ `project_messages`, `project_attachments` via `request_id`) | `project_source_links` (`project_requests`) | ya (pesan & lampiran belum — P3-2) | Design Project |
+| Request Design Project | `project_requests` (+ `project_messages`, `project_attachments` via `request_id`) | `project_source_links` (`project_requests`) | ya, tanpa pesan dan lampiran | Design Project |
 | Form Review Demo & BAST | `form_reviews` | **ikut reminder-nya** (`reminder_id`), tidak dipetakan sendiri | ya | Form Review |
-| Project Progress | `progress_projects`, `progress_locations`, `progress_issues` | **belum** — hanya `source_reminder_id` | tidak | — (P2-2) |
-| Checklist / hasil AV Tools | `checklist_proyek`, `checklist_daftar`, `tools_av_hasil` | **belum** | tidak | — (P2-2) |
+| Project Progress | `progress_projects`, `progress_locations`, `progress_issues` | **belum** — hanya `source_reminder_id` | tidak | — |
+| Checklist / hasil AV Tools | `checklist_proyek`, `checklist_daftar`, `tools_av_hasil` | **belum** | tidak | — |
 | Insentif | `incentive_projects`, `incentive_tranches` | via `reminder_id` | tidak (di luar Summary) | — |
 | Unit Movement | `movement_logs` | hanya teks `project_name` | tidak | — (jangan dipetakan otomatis dari nama) |
 | Daily Report | `daily_reports`, `daily_report_team_entries` | hanya teks `project_name` | tidak | — |
@@ -46,9 +45,9 @@ sales & alamat dari Request Schedule yang paling lengkap).
   yang sama.
 - Ticket: `/ticketing?open=<id>` membuka detail ticket. Bila ticket **di luar jendela muat daftar** (mis. lebih dari
   12 bulan), Ticketing mengambil ticket itu saja lewat `ambilTiketTertentu` dengan aturan tampil yang sama dengan
-  daftar (P2-1). Akun guest tidak dibukakan ticket di luar daftarnya sendiri; id yang tidak sah / tidak ditemukan
+  daftar. Akun guest tidak dibukakan ticket di luar daftarnya sendiri; id yang tidak sah / tidak ditemukan
   memberi pemberitahuan, bukan layar kosong.
 
 ## 5. Mengapa jumlah di daftar bisa ≠ isi detail
 - Record terhubung ada, tetapi di luar akses akun ini (RLS / lingkup) atau sudah dihapus → detail menampilkan
-  keterangan "sebagian record tidak tampil" (Phase 1, U11).
+  keterangan "sebagian record tidak tampil".

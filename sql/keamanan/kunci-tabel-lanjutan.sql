@@ -13,7 +13,7 @@ BEGIN
     WHERE n.nspname = 'public' AND p.proname = f
   );
   IF kurang IS NOT NULL THEN
-    RAISE EXCEPTION 'Fondasi belum lengkap - fungsi belum ada: %. Jalankan sql/rls-project-progress.sql, sql/rls-lingkup-project.sql, dan sql/rls-nyalakan.sql lebih dulu.', kurang;
+    RAISE EXCEPTION 'Fondasi belum lengkap - fungsi belum ada: %. Jalankan sql/keamanan/rls-project-progress.sql, sql/keamanan/rls-lingkup-project.sql, dan sql/keamanan/rls-nyalakan.sql lebih dulu.', kurang;
   END IF;
 END $$;
 

@@ -12,16 +12,15 @@ Project harus terpisah dari DB utama (`frxdbqcojaiosjoghdqk`). Tabel yang dipaka
 
 | Tabel | Dipakai untuk | Dipakai di |
 | --- | --- | --- |
-| `tickets` | Salinan ticket yang di-assign ke Team Services | `ticketing/_components/useTambahAktivitas.ts`, `useServicesTicket.ts`, `useTolakBukaUlang.ts` |
-| `activity_logs` | Riwayat aktivitas ticket Services | `useServicesTicket.ts`, `useTambahAktivitas.ts`, `useBukaTicket.ts` |
-| `overdue_settings` | Batas overdue ticket Services | `useTambahAktivitas.ts`, `useHapusTicket.ts` |
+| `tickets` | Salinan ticket yang di-assign ke Team Services | `ticketing/_components/aktivitas/kirim-ke-services.ts`, `hooks/useServicesTicket.ts`, `hooks/useTolakBukaUlang.ts` |
+| `activity_logs` | Riwayat aktivitas ticket Services | `data/data-ticket.ts`, `hooks/useTambahAktivitas.ts`, `hooks/useServicesTicket.ts` |
+| `overdue_settings` | Batas overdue ticket Services | `data/data-ticket.ts`, `aktivitas/tindak-lanjut-status.ts`, `hooks/useHapusTicket.ts` |
 | `users` | Admin Services penerima notifikasi WA | `app/api/services/notify-admins/route.ts` |
 
 Realtime: aplikasi berlangganan kanal `svc-tickets-rt` ke tabel `tickets` dan `activity_logs`
 (`useEfekLiveTicketing.ts`). Aktifkan Realtime untuk kedua tabel itu di project Services.
 
-Kolom `tickets` yang dikirim saat mirror ada di `useTambahAktivitas.ts` (insert ke
-`supabaseServices.from("tickets")`). `id` dan `pts_ticket_id` sama dengan id ticket di DB utama.
+Kolom `tickets` yang disalin ditentukan di `aktivitas/kirim-ke-services.ts`. `id` dan `pts_ticket_id` sama dengan id ticket di DB utama.
 
 ## 2. Isi environment variable di Vercel
 

@@ -34,15 +34,15 @@ export function ModalApprovalNote({ approvalForm, approveModal, saving, setAppro
       </>}>
       <div className="space-y-4">
         <div>
-          <LabelIsian htmlFor="f-tech-note-keputusan" wajib>Keputusan</LabelIsian>
-          <select id="f-tech-note-keputusan" className={kelasIsian} value={approvalForm.action}
+          <LabelIsian htmlFor="catatan-persetujuan-keputusan" wajib>Keputusan</LabelIsian>
+          <select id="catatan-persetujuan-keputusan" className={kelasIsian} value={approvalForm.action}
             onChange={e => setApprovalForm(p => ({ ...p, action: e.target.value }))}>
             {Object.entries(AKSI).map(([v, a]) => <option key={v} value={v}>{a.opsi}</option>)}
           </select>
         </div>
         <div>
-          <LabelIsian htmlFor="f-tech-note-catatan" wajib={perluCatatan}>{perluCatatan ? 'Alasan / yang perlu diperbaiki' : 'Catatan (opsional)'}</LabelIsian>
-          <textarea id="f-tech-note-catatan" className={kelasIsian} rows={3} value={approvalForm.note}
+          <LabelIsian htmlFor="catatan-persetujuan-catatan" wajib={perluCatatan}>{perluCatatan ? 'Alasan / yang perlu diperbaiki' : 'Catatan (opsional)'}</LabelIsian>
+          <textarea id="catatan-persetujuan-catatan" className={kelasIsian} rows={3} value={approvalForm.note}
             onChange={e => setApprovalForm(p => ({ ...p, note: e.target.value }))}
             placeholder={perluCatatan ? 'Jelaskan apa yang perlu diperbaiki...' : 'Berikan komentar...'} />
         </div>

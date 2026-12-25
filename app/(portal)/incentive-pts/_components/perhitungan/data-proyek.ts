@@ -53,7 +53,7 @@ export async function fetchIncentiveProjects() {
     kolomKeluarkanAda = false;
     console.warn(
       '[incentive] kolom incentive_excluded belum ada - daftar ditampilkan utuh. ' +
-      'Jalankan sql/incentive-keluarkan-proyek.sql untuk mengaktifkan fitur "keluarkan dari Incentive".');
+      'Jalankan sql/insentif/incentive-keluarkan-proyek.sql untuk mengaktifkan fitur "keluarkan dari Incentive".');
   }
 
   const r2 = await dasar();

@@ -113,7 +113,7 @@ console.log(`\n${terbaca} dari ${TABEL.length} tabel terbaca dengan anon key.`);
 if (bocorRahasia > 0) {
   console.log(
     `\n${bocorRahasia} tabel rahasia masih terbuka. Pasang SUPABASE_SERVICE_ROLE_KEY di\n` +
-    'Vercel, deploy ulang, uji login, lalu jalankan sql/lock-credentials-rls.sql.',
+    'Vercel, deploy ulang, uji login, lalu jalankan sql/keamanan/lock-credentials-rls.sql.',
   );
 } else {
   console.log('\nTidak ada tabel kredensial/sesi yang terbaca anon.');

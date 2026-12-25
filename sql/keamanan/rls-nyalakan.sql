@@ -81,7 +81,7 @@ BEGIN
   IF kurang IS NOT NULL THEN
     RAISE EXCEPTION
       'Fondasi belum lengkap - fungsi ini belum ada: %. Jalankan '
-      'sql/rls-project-progress.sql lalu sql/rls-lingkup-project.sql bagian 1, '
+      'sql/keamanan/rls-project-progress.sql lalu sql/keamanan/rls-lingkup-project.sql bagian 1, '
       'kemudian JALANKAN ULANG berkas ini. TIDAK ADA yang diubah.', kurang;
   END IF;
 

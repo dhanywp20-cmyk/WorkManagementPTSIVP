@@ -3,11 +3,11 @@ import { CheckCheck, FileSpreadsheet, Pencil, Search, Upload } from 'lucide-reac
 import { ConfirmDialog } from '@/components/dialog/ConfirmDialog';
 import { MAKS_ITEM } from '@/lib/checklist/barang';
 import { Kartu, kelasInput, Nilai, Segmen } from './bersama/Ui';
-import { BarisBarang, GRID_CEK } from './cekbarang/BarisBarang';
-import { FormTambah } from './cekbarang/FormTambah';
-import { PratinjauImpor } from './cekbarang/PratinjauImpor';
-import { TombolLabelQr } from './cekbarang/LabelQr';
-import { unduhTemplate } from './cekbarang/berkas';
+import { BarisBarang, GRID_CEK } from './checklist-barang/BarisBarang';
+import { FormTambah } from './checklist-barang/FormTambah';
+import { PratinjauImpor } from './checklist-barang/PratinjauImpor';
+import { TombolLabelQr } from './checklist-barang/LabelQr';
+import { unduhTemplate } from './checklist-barang/berkas';
 import { BilahFile } from './bersama/berkas/BilahFile';
 import { DialogBerkas } from './bersama/berkas/DialogBerkas';
 import type { Saring } from './checklist-barang/draf';

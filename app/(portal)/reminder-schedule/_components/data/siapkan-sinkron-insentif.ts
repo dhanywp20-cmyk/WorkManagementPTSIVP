@@ -22,7 +22,7 @@ export function siapkanSinkronInsentif(k: KonteksSinkronInsentif) {
     setSyncing(null);
     if (error) {
       notify('error', /does not exist/i.test(error.message)
-        ? 'Fitur ini belum aktif. Admin perlu menjalankan sql/incentive-keluarkan-proyek.sql terlebih dahulu.'
+        ? 'Fitur ini belum aktif. Admin perlu menjalankan sql/insentif/incentive-keluarkan-proyek.sql terlebih dahulu.'
         : 'Gagal sync: ' + error.message);
       return;
     }

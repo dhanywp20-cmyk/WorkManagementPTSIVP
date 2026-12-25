@@ -5,7 +5,7 @@ DO $terapkan$
 DECLARE bentrok text;
 BEGIN
   IF to_regclass('public.identitas_usulan') IS NULL THEN
-    RAISE EXCEPTION 'Tabel identitas_usulan belum ada. Jalankan sql/identitas-uuid-usulan.sql dulu.';
+    RAISE EXCEPTION 'Tabel identitas_usulan belum ada. Jalankan sql/identitas/identitas-uuid-usulan.sql dulu.';
   END IF;
 
   SELECT string_agg(format('%s.%s = %L', tabel, kolom, nilai), '; ')

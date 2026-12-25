@@ -23,7 +23,7 @@ test.describe('menu (perlu akun uji)', () => {
     page.on('pageerror', e => galat.push(`${page.url()} :: ${e.message}`));
     await page.goto('/dashboard');
     await page.locator('#masuk-username').fill(USER!);
-    await page.locator('#f-dashboard-login-pwd').fill(PASS!);
+    await page.locator('#masuk-password').fill(PASS!);
     await page.getByRole('button', { name: /Masuk ke Portal/ }).click();
     await expect(page.getByText('Kode authenticator')).toHaveCount(0, { timeout: 5_000 }).catch(() => {});
     await expect(page.locator('#masuk-username')).toHaveCount(0, { timeout: 30_000 });

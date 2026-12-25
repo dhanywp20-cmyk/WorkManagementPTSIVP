@@ -27,9 +27,9 @@ export function FormDaftar({ k }: { k: KonteksLogin }) {
           placeholder={teks('contohNamaDaftar')} nilai={isi.full_name} ubah={v => ubah({ full_name: v })} />
         <Isian id="daftar-email" label={teks('labelEmailDaftar')} type="email" autoComplete="email"
           placeholder={teks('contohEmailDaftar')} nilai={isi.username} ubah={v => ubah({ username: v })} />
-        <IsianSandi id="f-dashboard-daftar-pwd" label={teks('labelSandiDaftar')} autoComplete="new-password" {...mata}
+        <IsianSandi id="daftar-password" label={teks('labelSandiDaftar')} autoComplete="new-password" {...mata}
           placeholder={teks('contohSandiDaftar')} nilai={isi.password} ubah={v => ubah({ password: v })} />
-        <IsianSandi id="f-dashboard-daftar-pwd2" label={teks('labelUlangDaftar')} autoComplete="new-password" {...mata}
+        <IsianSandi id="daftar-password-ulang" label={teks('labelUlangDaftar')} autoComplete="new-password" {...mata}
           placeholder={teks('contohUlangDaftar')} nilai={isi.confirm_password} ubah={v => ubah({ confirm_password: v })} />
         <Pilih id="daftar-divisi" label={teks('labelDivisiDaftar')} kosong={teks('pilihDivisiDaftar')} opsi={DIVISI}
           nilai={isi.divisi} ubah={v => ubah({ divisi: v, pts_type: '', sales_division: '' })} />

@@ -17,7 +17,7 @@ function berkas(dir: string, pola: RegExp, hasil: string[] = []): string[] {
 
 console.log('\n1. Hook tanpa return milik komponen');
 const hook = [...berkas('app', /^use[A-Z]\w*\.ts$/), ...berkas('lib', /^use[A-Z]\w*\.ts$/)];
-const r = spawnSync(process.execPath, ['scripts/cek-hook-return.mjs', ...hook], { encoding: 'utf8' });
+const r = spawnSync(process.execPath, ['scripts/refaktor/cek-hook-return.mjs', ...hook], { encoding: 'utf8' });
 cek(`${hook.length} hook diperiksa, semuanya bersih`, r.status === 0, (r.stdout || '') + (r.stderr || ''));
 
 console.log('\n2. Impor dinamis relatif menunjuk berkas yang ada');

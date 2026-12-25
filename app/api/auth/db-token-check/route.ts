@@ -124,7 +124,7 @@ export async function GET(request: NextRequest) {
   if (status === 404) {
     return NextResponse.json({
       siap: false, tahap: 'fungsi', status,
-      pesan: 'Rahasia SUDAH BENAR. Token diterima PostgREST. Yang kurang tinggal fungsi debug_jwt_claims; jalankan bagian 0 dari sql/rls-project-progress.sql.',
+      pesan: 'Rahasia SUDAH BENAR. Token diterima PostgREST. Yang kurang tinggal fungsi debug_jwt_claims; jalankan bagian 0 dari sql/keamanan/rls-project-progress.sql.',
     });
   }
 

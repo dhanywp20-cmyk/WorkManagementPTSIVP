@@ -84,12 +84,12 @@ export function ApproveAssignModal({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <LabelIsian htmlFor="f-rs-setujui-tanggal">Tanggal (opsional ubah)</LabelIsian>
-            <input id="f-rs-setujui-tanggal" type="date" value={approveDate || approveTarget.due_date} onChange={e => setApproveDate(e.target.value)} className={kelasIsian} />
+            <LabelIsian htmlFor="jadwal-setujui-tanggal">Tanggal (opsional ubah)</LabelIsian>
+            <input id="jadwal-setujui-tanggal" type="date" value={approveDate || approveTarget.due_date} onChange={e => setApproveDate(e.target.value)} className={kelasIsian} />
           </div>
           <div>
-            <LabelIsian htmlFor="f-rs-setujui-waktu">Waktu (opsional ubah)</LabelIsian>
-            <input id="f-rs-setujui-waktu" type="time" value={approveTime || approveTarget.due_time} onChange={e => setApproveTime(e.target.value)} className={kelasIsian} />
+            <LabelIsian htmlFor="jadwal-setujui-waktu">Waktu (opsional ubah)</LabelIsian>
+            <input id="jadwal-setujui-waktu" type="time" value={approveTime || approveTarget.due_time} onChange={e => setApproveTime(e.target.value)} className={kelasIsian} />
           </div>
         </div>
 
@@ -102,12 +102,12 @@ export function ApproveAssignModal({
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <LabelIsian htmlFor="f-rs-setujui-mulai">Mulai pengerjaan</LabelIsian>
-                <input id="f-rs-setujui-mulai" type="date" value={approveStart} onChange={e => setApproveStart(e.target.value)} className={kelasIsian} />
+                <LabelIsian htmlFor="jadwal-setujui-mulai">Mulai pengerjaan</LabelIsian>
+                <input id="jadwal-setujui-mulai" type="date" value={approveStart} onChange={e => setApproveStart(e.target.value)} className={kelasIsian} />
               </div>
               <div>
-                <LabelIsian htmlFor="f-rs-setujui-target">Target selesai</LabelIsian>
-                <input id="f-rs-setujui-target" type="date" value={approveTarget2} min={approveStart || undefined} onChange={e => setApproveTarget2(e.target.value)} className={kelasIsian} />
+                <LabelIsian htmlFor="jadwal-setujui-target">Target selesai</LabelIsian>
+                <input id="jadwal-setujui-target" type="date" value={approveTarget2} min={approveStart || undefined} onChange={e => setApproveTarget2(e.target.value)} className={kelasIsian} />
               </div>
             </div>
           </KotakInfo>

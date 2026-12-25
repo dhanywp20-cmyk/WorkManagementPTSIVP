@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const NAMA = ['vvkProjectorModels', 'vvkOptionalLens', 'vvkProjectorTypes'];
 const [sumberArg = 'https://www.vivitekcorp.com/simulator/', versiArg] = process.argv.slice(2);
 const lokal = fs.existsSync(sumberArg) && fs.statSync(sumberArg).isDirectory();
@@ -40,7 +40,7 @@ if (!lokal) {
   fs.writeFileSync(path.join(arsip, 'SUMBER.md'), [
     `# Vivitek Projection Simulator ${versi}`, '',
     `Diambil ${new Date().toISOString().slice(0, 10)} dari ${new URL(app, sumberArg)}: modul data ${NAMA.map(n => `dataSource/${n}.json`).join(', ')} (teks JSON persis dari bundel).`,
-    `Buat ulang katalog tanpa internet: \`node scripts/impor-vivitek-tdc.mjs ${path.relative(akar, arsip).split(path.sep).join('/')}\``, '',
+    `Buat ulang katalog tanpa internet: \`node scripts/impor/impor-vivitek-tdc.mjs ${path.relative(akar, arsip).split(path.sep).join('/')}\``, '',
   ].join('\n'));
 }
 

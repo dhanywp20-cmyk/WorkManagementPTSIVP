@@ -28,9 +28,9 @@ export function OverdueSettingModal({
       <div className="space-y-4">
         <p className={kotakInfo}>Setting ini hanya terlihat oleh admin. Handler mendapat notifikasi merah ketika ticket overdue. Default: overdue setelah 48 jam bila tidak di-set manual.</p>
         <div>
-          <label htmlFor="f-ticketing-overdue-jam" className="block text-xs font-bold text-slate-700 mb-1.5">Overdue setelah berapa jam?</label>
+          <label htmlFor="tiket-overdue-jam" className="block text-xs font-bold text-slate-700 mb-1.5">Overdue setelah berapa jam?</label>
           <div className="flex items-center gap-3">
-            <input id="f-ticketing-overdue-jam" type="number" min="1" value={overdueForm.due_hours} onChange={(e) => setOverdueForm({ due_hours: e.target.value })}
+            <input id="tiket-overdue-jam" type="number" min="1" value={overdueForm.due_hours} onChange={(e) => setOverdueForm({ due_hours: e.target.value })}
               className={`${kelasIsian} text-center font-bold`} />
             <span className="text-slate-600 font-semibold text-sm">jam</span>
           </div>
@@ -76,8 +76,8 @@ export function ReopenPTSModal({
         <PilihPenugasan nilai={reopenAssignee} onUbah={setReopenAssignee} kosong="- Pilih handler -"
           pilihan={teamPTSMembers.map(m => ({ v: m.name, l: m.name }))} />
         <div>
-          <label htmlFor="f-ticketing-reopen-alasan" className="block text-xs font-bold text-slate-700 mb-1.5">Alasan (opsional)</label>
-          <textarea id="f-ticketing-reopen-alasan" value={reopenNotes} onChange={(e) => setReopenNotes(e.target.value)} placeholder="Masalah muncul kembali..." rows={3}
+          <label htmlFor="tiket-reopen-alasan" className="block text-xs font-bold text-slate-700 mb-1.5">Alasan (opsional)</label>
+          <textarea id="tiket-reopen-alasan" value={reopenNotes} onChange={(e) => setReopenNotes(e.target.value)} placeholder="Masalah muncul kembali..." rows={3}
             className={`${kelasIsian} resize-none`} />
         </div>
       </div>
@@ -144,10 +144,10 @@ export function DeleteModal({
           <strong>Tindakan ini tidak dapat dibatalkan.</strong> Ticket beserta seluruh activity log dan overdue setting dihapus permanen.
         </p>
         <div>
-          <label htmlFor="f-ticketing-hapus-konfirmasi" className="block text-xs font-bold text-slate-700 mb-1.5">
+          <label htmlFor="tiket-hapus-konfirmasi" className="block text-xs font-bold text-slate-700 mb-1.5">
             Ketik <span className="font-mono bg-rose-100 text-rose-700 px-1 rounded-sm">HAPUS</span> untuk konfirmasi
           </label>
-          <input id="f-ticketing-hapus-konfirmasi" type="text" value={deleteConfirmText} onChange={(e) => setDeleteConfirmText(e.target.value)}
+          <input id="tiket-hapus-konfirmasi" type="text" value={deleteConfirmText} onChange={(e) => setDeleteConfirmText(e.target.value)}
             placeholder="Ketik HAPUS di sini..." className={kelasIsian} />
         </div>
       </div>

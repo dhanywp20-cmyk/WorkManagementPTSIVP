@@ -8,7 +8,7 @@ export function FormMasuk({ k }: { k: KonteksLogin }) {
     <form className="lm-form" noValidate onSubmit={e => { e.preventDefault(); void handleLogin(); }}>
       <Isian id="masuk-username" label={teks('labelEmailLogin')} ikon="email" type="text" autoComplete="username" autoCapitalize="none"
         placeholder={teks('contohEmailLogin')} nilai={loginForm.username} ubah={v => setLoginForm(f => ({ ...f, username: v }))} />
-      <IsianSandi id="f-dashboard-login-pwd" label={teks('labelSandiLogin')} ikon="sandi" autoComplete="current-password"
+      <IsianSandi id="masuk-password" label={teks('labelSandiLogin')} ikon="sandi" autoComplete="current-password"
         placeholder={teks('contohSandiLogin')} lihat={teks('lihatSandiLogin')} tutup={teks('tutupSandiLogin')}
         nilai={loginForm.password} ubah={v => setLoginForm(f => ({ ...f, password: v }))}
         samping={<button type="button" className="lm-tautan" onClick={bukaLupaSandi}>{teks('lupaSandiLogin')}</button>} />

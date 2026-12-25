@@ -15,7 +15,7 @@ FROM (
     END AS keadaan,
     CASE
       WHEN c.oid IS NULL                THEN 'lewati'
-      WHEN NOT c.relrowsecurity         THEN 'BAHAYA - jalankan sql/lock-credentials-rls.sql'
+      WHEN NOT c.relrowsecurity         THEN 'BAHAYA - jalankan sql/keamanan/lock-credentials-rls.sql'
       WHEN p.jumlah > 0                 THEN 'BAHAYA - masih ada ' || p.jumlah || ' policy anon'
       ELSE                                   'aman'
     END AS catatan
@@ -40,7 +40,7 @@ FROM (
       ELSE                           'aktif'
     END,
     CASE
-      WHEN t.tgname IS NULL     THEN 'BAHAYA - jalankan sql/lock-users-privileged-columns.sql'
+      WHEN t.tgname IS NULL     THEN 'BAHAYA - jalankan sql/keamanan/lock-users-privileged-columns.sql'
       WHEN t.tgenabled = 'D'    THEN 'BAHAYA - trigger ada tapi dimatikan'
       ELSE                           'aman'
     END
