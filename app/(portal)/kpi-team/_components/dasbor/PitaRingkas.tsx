@@ -31,7 +31,10 @@ export function PitaRingkas({ kpi, loading, catatan }: { kpi: KPIData | null; lo
         <PitaItem label="Tiket bulan ini" ikon="🎫" warna="#1d4ed8" angka={loading ? kosong : tIni}
           visual={!loading && <Percik nilai={deret} warna="#1d4ed8" lebar={96} tinggi={40}/>}>
           {!loading && beda !== null && (
-            <span title={`Bulan lalu ${tLalu} tiket`} className={`text-[11px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap ${beda > 0 ? 'bg-rose-50 text-rose-700' : beda < 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+            <span
+              title={`Bulan lalu ${tLalu} tiket`}
+              className={`text-[11px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap ${beda > 0 ? 'bg-rose-50 text-rose-700' : beda < 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}
+            >
               {beda > 0 ? '▲' : beda < 0 ? '▼' : '='} {Math.abs(beda)} vs bulan lalu
             </span>
           )}

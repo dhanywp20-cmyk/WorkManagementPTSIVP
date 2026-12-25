@@ -68,7 +68,11 @@ export function DaftarKanvas({ a }: { a: AlatDesain }) {
                   setSembunyiGolongan(sendiri ? sembunyiGolongan.filter(x => x !== kunci) : [...sembunyiGolongan, kunci]);
                 };
                 return (
-                  <div key={b.id} data-id={b.id} className={`group flex items-center ${aktif ? 'bg-blue-600 text-white font-semibold' : ikut ? 'bg-blue-50 text-blue-800' : redup ? 'text-slate-400 hover:bg-slate-50' : 'text-slate-800 hover:bg-slate-50'}`}>
+                  <div
+                    key={b.id}
+                    data-id={b.id}
+                    className={`group flex items-center ${aktif ? 'bg-blue-600 text-white font-semibold' : ikut ? 'bg-blue-50 text-blue-800' : redup ? 'text-slate-400 hover:bg-slate-50' : 'text-slate-800 hover:bg-slate-50'}`}
+                  >
                     <button type="button" title="Klik dua kali = Atur"
                       onClick={e => pilihBaris(b.id, g, e.shiftKey || e.ctrlKey || e.metaKey)}
                       onDoubleClick={() => { pilihBaris(b.id, g, false); setSisi(null); setPanel(true); }}

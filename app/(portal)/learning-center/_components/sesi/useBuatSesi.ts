@@ -104,7 +104,11 @@ export function useBuatSesi({ setDialog, materials, questions, teamUsers, user, 
     setSaving(false);
     if (error) { setDialog({ type: 'error', message: 'Error: ' + error.message }); return; }
     setShowForm(false);
-    setForm({ session_name: '', material_id: '', batch_filter: '', question_count: 10, timer_minutes: 30, passing_grade: 70, allow_retake: true, acak_soal: false, target_mode: 'all', target_roles: [], target_user_ids: [], target_divisions: [], open_at: '', close_at: '', session_type: 'abcd' });
+    setForm({
+      session_name: '', material_id: '', batch_filter: '', question_count: 10, timer_minutes: 30, passing_grade: 70,
+      allow_retake: true, acak_soal: false, target_mode: 'all', target_roles: [], target_user_ids: [], target_divisions: [],
+      open_at: '', close_at: '', session_type: 'abcd',
+    });
     load();
     setDialog({ type: 'success', message: 'Sesi quiz berhasil dibuat.' });
   };

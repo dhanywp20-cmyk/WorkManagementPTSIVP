@@ -58,7 +58,9 @@ export function RuangKoneksi(p: PropsRuangKoneksi) {
           <Nilai label="Receiving card" nilai={k.sel.length + k.tanpaPort.length} ket={m.multi ? `${m.per.length} screen` : `${t.K} × ${t.B}${t.kosong.size ? ` · ${t.kosong.size} kosong` : ''}`} />
           <Nilai label="Port LAN dipakai" nilai={g.portTerpakai} ket={`perkiraan pixel: ${portIdeal}`} nada={g.portTerpakai > portIdeal ? 'awas' : undefined} />
           <Nilai label="Controller" nilai={g.ppk > 0 ? g.controller + g.controllerCadangan : '-'}
-            ket={g.ppk > 0 ? `${g.ppkPenuh} port/unit${d.namaHw && s.ppk === null ? ` · ${d.namaHw}` : ''}${g.controllerCadangan ? ` · ${g.controllerCadangan} cadangan` : g.cadangan === 'loop' ? ` · ${g.ppk} utama + ${g.ppk} cadangan` : ''}` : 'isi port per controller'} />
+            ket={g.ppk > 0
+              ? `${g.ppkPenuh} port/unit${d.namaHw && s.ppk === null ? ` · ${d.namaHw}` : ''}${g.controllerCadangan ? ` · ${g.controllerCadangan} cadangan` : g.cadangan === 'loop' ? ` · ${g.ppk} utama + ${g.ppk} cadangan` : ''}`
+              : 'isi port per controller'} />
           <Nilai label="Beban rata-rata" nilai={f(rataBeban, 0)} satuan="%" ket={m.multi ? `semua screen` : `resolusi ${t.resX}×${t.resY}`} />
         </div>
         {k.galat && <p className="text-[12.5px] text-rose-800 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">{k.galat}</p>}

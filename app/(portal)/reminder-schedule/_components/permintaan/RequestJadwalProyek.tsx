@@ -106,10 +106,10 @@ export function RequestJadwalProyek({
     )}
     
     <div>
-      <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-1" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+      <label htmlFor="jadwal-nama-project" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
         Nama Project *
       </label>
-      <input id="f-reminder-schedule-components-requestjadwalmodal-1"
+      <input id="jadwal-nama-project"
         value={form.project_name}
         onChange={e => f({ project_name: e.target.value })}
         className={inputCls} style={inputStyle}
@@ -133,10 +133,10 @@ export function RequestJadwalProyek({
     </div>
     
     <div>
-      <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-2" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+      <label htmlFor="jadwal-deskripsi-kebutuhan" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
         Deskripsi Kebutuhan
       </label>
-      <textarea id="f-reminder-schedule-components-requestjadwalmodal-2"
+      <textarea id="jadwal-deskripsi-kebutuhan"
         value={form.description}
         onChange={e => f({ description: e.target.value })}
         rows={2}

@@ -78,10 +78,10 @@ export function ModalHapus({
           </KotakInfo>
         )}
         <div>
-          <label htmlFor="f-reminder-schedule-components-popupringkas-1" className="block text-xs font-bold text-slate-700 mb-1.5">
+          <label htmlFor="jadwal-ketik-hapus-konfirmasi" className="block text-xs font-bold text-slate-700 mb-1.5">
             Ketik <span className="font-mono bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded-sm">HAPUS</span> untuk konfirmasi
           </label>
-          <input id="f-reminder-schedule-components-popupringkas-1" type="text" value={deleteConfirmText} onChange={e => setDeleteConfirmText(e.target.value)}
+          <input id="jadwal-ketik-hapus-konfirmasi" type="text" value={deleteConfirmText} onChange={e => setDeleteConfirmText(e.target.value)}
             placeholder="Ketik HAPUS di sini..." className={kelasIsian} />
         </div>
       </div>

@@ -119,7 +119,10 @@ export function ModalSetujui({ buka, onTutup, judul, keterangan, onSetujui, sibu
   );
 }
 
-export function ModalTolak({ buka, onTutup, judul, keterangan, onTolak, sibuk = false, labelAksi = LABEL.tolak, alasanAwal = '', placeholder = 'Tulis alasan supaya pengaju tahu apa yang perlu diperbaiki', lapisan, alasan: alasanLuar, onAlasan, children }: {
+export function ModalTolak({
+  buka, onTutup, judul, keterangan, onTolak, sibuk = false, labelAksi = LABEL.tolak, alasanAwal = '',
+  placeholder = 'Tulis alasan supaya pengaju tahu apa yang perlu diperbaiki', lapisan, alasan: alasanLuar, onAlasan, children,
+}: {
   buka: boolean; onTutup: () => void; judul: React.ReactNode; keterangan?: React.ReactNode;
   onTolak: (alasan: string) => void; sibuk?: boolean; labelAksi?: string; alasanAwal?: string; placeholder?: string;
   lapisan?: 'dasar' | 'atas' | 'maks';

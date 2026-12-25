@@ -111,15 +111,17 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
         <div className="p-6 space-y-4">
           {error&&<div className="px-4 py-3 rounded-xl text-sm font-semibold text-red-700 bg-red-50 border border-red-200">{error}</div>}
 
-          <div><label htmlFor="f-unit-movement-components-addeditmodal-1" className={lbl}><IkonTeks nama="📅" />Tanggal In/Out</label>
-            <input id="f-unit-movement-components-addeditmodal-1" type="date" className={inp} value={form.tanggal} onChange={e=>set('tanggal',e.target.value)}/></div>
+          <div><label htmlFor="barang-tanggal-in-out" className={lbl}><IkonTeks nama="📅" />Tanggal In/Out</label>
+            <input id="barang-tanggal-in-out" type="date" className={inp} value={form.tanggal} onChange={e=>set('tanggal',e.target.value)}/></div>
 
           <div><label className={lbl}><IkonTeks nama="📦" />Status Barang</label>
             <div className="flex gap-2">
               {(['Masuk','Keluar'] as const).map(s=>(
                 <button key={s} type="button" onClick={()=>set('status_barang',s)}
                   className="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all border-2"
-                  style={form.status_barang===s ? (s==='Masuk'?{background:'#d1fae5',color:'#065f46',borderColor:'#10b981'}:{background:'#fee2e2',color:'#991b1b',borderColor:'#ef4444'}) : {background:'#f8fafc',color:'#64748b',borderColor:'#e2e8f0'}}>
+                  style={form.status_barang===s
+                    ? (s==='Masuk'?{background:'#d1fae5',color:'#065f46',borderColor:'#10b981'}:{background:'#fee2e2',color:'#991b1b',borderColor:'#ef4444'})
+                    : {background:'#f8fafc',color:'#64748b',borderColor:'#e2e8f0'}}>
                   {s==='Masuk'?'📥':'📤'} {s}
                 </button>
               ))}
@@ -130,30 +132,37 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
             <p className="text-[11px] font-bold uppercase tracking-widest text-amber-700">
               {isMasuk?'📥 PTS = Penerima - Pengirim adalah Pihak Luar':'📤 PTS = Pengirim - Penerima adalah Pihak Luar'}
             </p>
-            <div><label htmlFor="f-unit-movement-components-addeditmodal-2" className={lbl}>{isMasuk?'👤 Nama PTS (Penerima)':'👤 Nama PTS (Pengirim)'}</label>
-              <select id="f-unit-movement-components-addeditmodal-2" className={inp+" cursor-pointer"} value={form.nama_pts} onChange={e=>set('nama_pts',e.target.value)}>
+            <div><label htmlFor="barang-nama-pts" className={lbl}>{isMasuk?'👤 Nama PTS (Penerima)':'👤 Nama PTS (Pengirim)'}</label>
+              <select id="barang-nama-pts" className={inp+" cursor-pointer"} value={form.nama_pts} onChange={e=>set('nama_pts',e.target.value)}>
                 <option value="">-- Pilih Anggota PTS --</option>
                 {teamMembers.map(m=><option key={m} value={m}>{m}</option>)}
               </select>
             </div>
-            <div><label htmlFor="f-unit-movement-components-addeditmodal-3" className={lbl}>{isMasuk?'🏢 Pengirim (Pihak Luar)':'🏢 Penerima (Pihak Luar)'}</label>
-              <input id="f-unit-movement-components-addeditmodal-3" type="text" className={inp} placeholder="Nama pihak luar..." value={form.nama_luar} onChange={e=>set('nama_luar',e.target.value)}/></div>
+            <div><label htmlFor="barang-nama-pihak-luar" className={lbl}>{isMasuk?'🏢 Pengirim (Pihak Luar)':'🏢 Penerima (Pihak Luar)'}</label>
+              <input id="barang-nama-pihak-luar" type="text" className={inp} placeholder="Nama pihak luar..." value={form.nama_luar} onChange={e=>set('nama_luar',e.target.value)}/></div>
           </div>
 
-          <div><label htmlFor="f-unit-movement-components-addeditmodal-4" className={lbl}><IkonTeks nama="📋" />Nama Project</label>
-            <input id="f-unit-movement-components-addeditmodal-4" type="text" className={inp} placeholder="Nama project..." value={form.project_name} onChange={e=>set('project_name',e.target.value)}/></div>
+          <div><label htmlFor="barang-nama-project" className={lbl}><IkonTeks nama="📋" />Nama Project</label>
+            <input id="barang-nama-project" type="text" className={inp} placeholder="Nama project..." value={form.project_name} onChange={e=>set('project_name',e.target.value)}/></div>
 
-          <div><label htmlFor="f-unit-movement-components-addeditmodal-5" className={lbl}><IkonTeks nama="🎯" />Event</label>
-            <select id="f-unit-movement-components-addeditmodal-5" className={inp+" cursor-pointer"} value={form.event} onChange={e=>set('event',e.target.value)}>
+          <div><label htmlFor="barang-event" className={lbl}><IkonTeks nama="🎯" />Event</label>
+            <select id="barang-event" className={inp+" cursor-pointer"} value={form.event} onChange={e=>set('event',e.target.value)}>
               {denganNilai(daftarEvent, form.event).map(ev=><option key={ev} value={ev}>{ev}</option>)}
             </select>
           </div>
 
-          <div><label htmlFor="f-unit-movement-components-addeditmodal-6" className={lbl}><IkonTeks nama="📦" />Type Barang</label>
-            <textarea id="f-unit-movement-components-addeditmodal-6" className={inp+" resize-none"} rows={3} placeholder="Nama / tipe barang (satu per baris jika multiple)..." value={form.type_barang} onChange={e=>set('type_barang',e.target.value)}/></div>
+          <div><label htmlFor="barang-type-barang" className={lbl}><IkonTeks nama="📦" />Type Barang</label>
+            <textarea
+              id="barang-type-barang"
+              className={inp+" resize-none"}
+              rows={3}
+              placeholder="Nama / tipe barang (satu per baris jika multiple)..."
+              value={form.type_barang}
+              onChange={e=>set('type_barang',e.target.value)}
+            /></div>
 
-          <div><label htmlFor="f-unit-movement-components-addeditmodal-7" className={lbl}><IkonTeks nama="🔢" />Serial Number</label>
-            <input id="f-unit-movement-components-addeditmodal-7" type="text" className={inp} placeholder="Serial number..." value={form.serial_number} onChange={e=>set('serial_number',e.target.value)}/></div>
+          <div><label htmlFor="barang-serial-number" className={lbl}><IkonTeks nama="🔢" />Serial Number</label>
+            <input id="barang-serial-number" type="text" className={inp} placeholder="Serial number..." value={form.serial_number} onChange={e=>set('serial_number',e.target.value)}/></div>
 
           <div>
             <label className={lbl}><IkonTeks nama="🔍" />Kondisi Barang</label>
@@ -174,8 +183,8 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
 
           {!isMasuk && (
             <div>
-              <label htmlFor="f-unit-movement-components-addeditmodal-8" className={lbl}><IkonTeks nama="📅" />Perkiraan Tanggal Kembali</label>
-              <input id="f-unit-movement-components-addeditmodal-8" type="date" className={inp} value={form.expected_return_date}
+              <label htmlFor="barang-perkiraan-tanggal-kembali" className={lbl}><IkonTeks nama="📅" />Perkiraan Tanggal Kembali</label>
+              <input id="barang-perkiraan-tanggal-kembali" type="date" className={inp} value={form.expected_return_date}
                 onChange={e=>set('expected_return_date',e.target.value)}
                 min={form.tanggal}/>
               {adalahPinjaman(form.event) && !form.expected_return_date ? (
@@ -190,8 +199,8 @@ export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClo
             </div>
           )}
 
-          <div><label htmlFor="f-unit-movement-components-addeditmodal-9" className={lbl}><IkonTeks nama="📝" />Catatan</label>
-            <textarea id="f-unit-movement-components-addeditmodal-9" className={inp+" resize-none"} rows={3} placeholder="Keterangan tambahan..." value={form.catatan} onChange={e=>set('catatan',e.target.value)}/></div>
+          <div><label htmlFor="barang-catatan" className={lbl}><IkonTeks nama="📝" />Catatan</label>
+            <textarea id="barang-catatan" className={inp+" resize-none"} rows={3} placeholder="Keterangan tambahan..." value={form.catatan} onChange={e=>set('catatan',e.target.value)}/></div>
 
           <MultiFileField label="Upload Foto Surat Jalan" icon="📄" files={suratFiles}
             onAdd={f=>setSuratFiles(p=>[...p,...f])} onRemove={i=>setSuratFiles(p=>p.filter((_,idx)=>idx!==i))}/>

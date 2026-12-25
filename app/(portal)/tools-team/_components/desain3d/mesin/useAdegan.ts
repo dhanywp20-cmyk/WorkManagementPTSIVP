@@ -18,7 +18,12 @@ import { pasMatahari } from './cahaya/matahari';
 import { bukaanPlafon, faktorCahayaRuang } from '../inti';
 
 export function useAdegan(K: KeadaanDesain) {
-  const { sinarNyata, sembunyiTeks, jarakDinding, teksSinar, setUkuranCahaya, sembunyiGolongan, snap, titikUkur, setRuang, gambarTekstur, versiTekstur, pilihLain, analisis, bayangan, benda, detailBlending, gambarLayar, gridSinar, garisUkur, jangkau, kabel, kerucut, kotakRuang, labelProduk, mesin, modeGizmo, modelImpor, pilih, plafonDi, ruang, setInfoBlending, siap, sinar, sudutNyaman, tampilBlending, tampilKabel, tampilShare, tampilan, teksturBayang, ukur, versiGambar } = K;
+  const {
+    sinarNyata, sembunyiTeks, jarakDinding, teksSinar, setUkuranCahaya, sembunyiGolongan, snap, titikUkur, setRuang,
+    gambarTekstur, versiTekstur, pilihLain, analisis, bayangan, benda, detailBlending, gambarLayar, gridSinar, garisUkur, jangkau,
+    kabel, kerucut, kotakRuang, labelProduk, mesin, modeGizmo, modelImpor, pilih, plafonDi, ruang, setInfoBlending, siap, sinar,
+    sudutNyaman, tampilBlending, tampilKabel, tampilShare, tampilan, teksturBayang, ukur, versiGambar,
+  } = K;
   const { cahaya, luxManual } = ruang;
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;
@@ -119,7 +124,12 @@ export function useAdegan(K: KeadaanDesain) {
 
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;
-    const gambar = () => gambarAlatBantu(m, { analisis, benda: sembunyiGolongan.length ? benda.filter(b => tampilDi(b, sembunyiGolongan)) : benda, garisUkur, jangkau, kabel, kerucut, kotakRuang, labelProduk, plafonDi, ruang, sinar, sudutNyaman, tampilKabel, tampilShare, ukur, tampilBlending, detailBlending, gridSinar, teksSinar: teksSinar && !sembunyiTeks, setInfoBlending, setUkuranCahaya, tampilan, sinarNyata, gambarLayar });
+    const gambar = () => gambarAlatBantu(m, {
+      analisis, benda: sembunyiGolongan.length ? benda.filter(b => tampilDi(b, sembunyiGolongan)) : benda, garisUkur, jangkau,
+      kabel, kerucut, kotakRuang, labelProduk, plafonDi, ruang, sinar, sudutNyaman, tampilKabel, tampilShare, ukur,
+      tampilBlending, detailBlending, gridSinar, teksSinar: teksSinar && !sembunyiTeks, setInfoBlending, setUkuranCahaya,
+      tampilan, sinarNyata, gambarLayar,
+    });
     m.kasarPaksa = true;
     try { gambar(); } finally { m.kasarPaksa = false; }
     const rinci = setTimeout(gambar, 300);
@@ -128,7 +138,11 @@ export function useAdegan(K: KeadaanDesain) {
     gz.addEventListener('dragging-changed', lepas);
     return () => { clearTimeout(rinci); gz.removeEventListener('dragging-changed', lepas); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [analisis, ukur, garisUkur, labelProduk, kerucut, sinar, siap, kotakRuang, benda, ruang, sudutNyaman, jangkau, tampilKabel, tampilShare, kabel, tampilBlending, detailBlending, gridSinar, teksSinar, sembunyiTeks, sembunyiGolongan, tampilan, sinarNyata, versiGambar]);
+  }, [
+    analisis, ukur, garisUkur, labelProduk, kerucut, sinar, siap, kotakRuang, benda, ruang, sudutNyaman, jangkau, tampilKabel,
+    tampilShare, kabel, tampilBlending, detailBlending, gridSinar, teksSinar, sembunyiTeks, sembunyiGolongan, tampilan,
+    sinarNyata, versiGambar,
+  ]);
   useEffect(() => {
     const m = mesin.current; if (!m || !siap) return;
     gambarBayangan(m, { bayangan, benda, kotakRuang, ruang, teksturBayang });

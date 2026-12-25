@@ -9,13 +9,37 @@ export interface ModalAlihkanSesiProps {
   cariAnggotaUlang: string;
   cariDivisiUlang: string;
   handleReassign: () => Promise<void>;
-  reassignForm: { session_name: string; timer_minutes: number; passing_grade: number; allow_retake: boolean; acak_soal: boolean; target_mode: "all" | "role" | "user" | "division"; target_roles: string[]; target_user_ids: string[]; target_divisions: string[]; open_at: string; close_at: string; };
+  reassignForm: {
+    session_name: string;
+    timer_minutes: number;
+    passing_grade: number;
+    allow_retake: boolean;
+    acak_soal: boolean;
+    target_mode: "all" | "role" | "user" | "division";
+    target_roles: string[];
+    target_user_ids: string[];
+    target_divisions: string[];
+    open_at: string;
+    close_at: string;
+  };
   reassignSource: QuizSession | null;
   reassigning: boolean;
   roleLabel: Record<string, string>;
   setCariAnggotaUlang: Dispatch<SetStateAction<string>>;
   setCariDivisiUlang: Dispatch<SetStateAction<string>>;
-  setReassignForm: Dispatch<SetStateAction<{ session_name: string; timer_minutes: number; passing_grade: number; allow_retake: boolean; acak_soal: boolean; target_mode: "all" | "role" | "user" | "division"; target_roles: string[]; target_user_ids: string[]; target_divisions: string[]; open_at: string; close_at: string; }>>;
+  setReassignForm: Dispatch<SetStateAction<{
+    session_name: string;
+    timer_minutes: number;
+    passing_grade: number;
+    allow_retake: boolean;
+    acak_soal: boolean;
+    target_mode: "all" | "role" | "user" | "division";
+    target_roles: string[];
+    target_user_ids: string[];
+    target_divisions: string[];
+    open_at: string;
+    close_at: string;
+  }>>;
   setShowReassign: Dispatch<SetStateAction<boolean>>;
   showReassign: boolean;
   teamUsers: User[];
@@ -23,7 +47,10 @@ export interface ModalAlihkanSesiProps {
   uniqueRoles: string[];
 }
 
-export function ModalAlihkanSesi({ cariAnggotaUlang, cariDivisiUlang, handleReassign, reassignForm, reassignSource, reassigning, roleLabel, setCariAnggotaUlang, setCariDivisiUlang, setReassignForm, setShowReassign, showReassign, teamUsers, uniqueDivisions, uniqueRoles }: ModalAlihkanSesiProps) {
+export function ModalAlihkanSesi({
+  cariAnggotaUlang, cariDivisiUlang, handleReassign, reassignForm, reassignSource, reassigning, roleLabel, setCariAnggotaUlang,
+  setCariDivisiUlang, setReassignForm, setShowReassign, showReassign, teamUsers, uniqueDivisions, uniqueRoles,
+}: ModalAlihkanSesiProps) {
   return (
     <>
       {showReassign && reassignSource && (
@@ -44,8 +71,8 @@ export function ModalAlihkanSesi({ cariAnggotaUlang, cariDivisiUlang, handleReas
 
             <div className="pt-4 space-y-4">
               <div>
-                <label htmlFor="f-learning-center-components-sessionspage-9" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Nama Sesi *</label>
-                <input id="f-learning-center-components-sessionspage-9" value={reassignForm.session_name}
+                <label htmlFor="belajar-modal-alihkan-sesi-nama-sesi" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Nama Sesi *</label>
+                <input id="belajar-modal-alihkan-sesi-nama-sesi" value={reassignForm.session_name}
                   onChange={e => setReassignForm(p => ({ ...p, session_name: e.target.value }))}
                   className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
                   placeholder="Nama sesi untuk target baru..." />
@@ -53,14 +80,14 @@ export function ModalAlihkanSesi({ cariAnggotaUlang, cariDivisiUlang, handleReas
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label htmlFor="f-learning-center-components-sessionspage-10" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Timer (mnt)</label>
-                  <input id="f-learning-center-components-sessionspage-10" type="number" min={0} value={reassignForm.timer_minutes}
+                  <label htmlFor="belajar-timer-mnt" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Timer (mnt)</label>
+                  <input id="belajar-timer-mnt" type="number" min={0} value={reassignForm.timer_minutes}
                     onChange={e => setReassignForm(p => ({ ...p, timer_minutes: +e.target.value }))}
                     className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-hidden focus:border-emerald-400" />
                 </div>
                 <div>
-                  <label htmlFor="f-learning-center-components-sessionspage-11" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Passing (%)</label>
-                  <input id="f-learning-center-components-sessionspage-11" type="number" min={0} max={100} value={reassignForm.passing_grade}
+                  <label htmlFor="belajar-passing" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Passing (%)</label>
+                  <input id="belajar-passing" type="number" min={0} max={100} value={reassignForm.passing_grade}
                     onChange={e => setReassignForm(p => ({ ...p, passing_grade: +e.target.value }))}
                     className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-hidden focus:border-emerald-400" />
                 </div>
@@ -82,14 +109,14 @@ export function ModalAlihkanSesi({ cariAnggotaUlang, cariDivisiUlang, handleReas
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="f-learning-center-components-sessionspage-12" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5"><IkonTeks nama="⏰" />Waktu Dibuka</label>
-                  <input id="f-learning-center-components-sessionspage-12" type="datetime-local" value={reassignForm.open_at}
+                  <label htmlFor="belajar-modal-alihkan-sesi-waktu-dibuka" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5"><IkonTeks nama="⏰" />Waktu Dibuka</label>
+                  <input id="belajar-modal-alihkan-sesi-waktu-dibuka" type="datetime-local" value={reassignForm.open_at}
                     onChange={e => setReassignForm(p => ({ ...p, open_at: e.target.value }))}
                     className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-hidden focus:border-emerald-400" />
                 </div>
                 <div>
-                  <label htmlFor="f-learning-center-components-sessionspage-13" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5"><IkonTeks nama="🔒" />Waktu Ditutup</label>
-                  <input id="f-learning-center-components-sessionspage-13" type="datetime-local" value={reassignForm.close_at}
+                  <label htmlFor="belajar-modal-alihkan-sesi-waktu-ditutup" className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5"><IkonTeks nama="🔒" />Waktu Ditutup</label>
+                  <input id="belajar-modal-alihkan-sesi-waktu-ditutup" type="datetime-local" value={reassignForm.close_at}
                     onChange={e => setReassignForm(p => ({ ...p, close_at: e.target.value }))}
                     className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-hidden focus:border-emerald-400" />
                 </div>
@@ -106,7 +133,9 @@ export function ModalAlihkanSesi({ cariAnggotaUlang, cariDivisiUlang, handleReas
                   ] as const).map(opt => (
                     <button key={opt.mode} type="button"
                       onClick={() => setReassignForm(p => ({ ...p, target_mode: opt.mode, target_roles: [], target_user_ids: [], target_divisions: [] }))}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${reassignForm.target_mode === opt.mode ? opt.active + ' shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'}`}>
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${reassignForm.target_mode === opt.mode
+                        ? opt.active + ' shadow-sm'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'}`}>
                       <Ikon nama={opt.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {opt.label}
                     </button>
                   ))}

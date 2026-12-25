@@ -36,7 +36,8 @@ export function htmlSeksiDesain3D(tautan: TautanDesain3D[], namaRuang: (idx: num
   if (!tautan.length) return '';
   const kartu = tautan.map(t => {
     const s = t.snapshot, rs = s?.ringkasan;
-    const perangkat = (rs?.perangkat ?? []).map(p => `<tr><td style="padding:3px 8px;color:#64748b">${esc(p.kategori)}</td><td style="padding:3px 8px">${esc(p.nama)}</td><td style="padding:3px 8px;text-align:right;font-weight:700">${p.jumlah}</td></tr>`).join('');
+    const perangkat = (rs?.perangkat ?? []).map(p => `<tr><td style="padding:3px 8px;color:#64748b">${esc(p.kategori)}</td><td style="padding:3px 8px">${esc(p.nama)}</td><td style="padding:3px 8px;text-align:right;font-weight:700">${p.jumlah}</td></tr>`)
+      .join('');
     const baru = t.sumber && !t.sumber.diarsipkan_at && t.sumber.versi > t.versi
       ? `<div style="margin-top:4px;font-size:10px;color:#b45309">Versi terbaru di AV Solution Tools: v${t.sumber.versi} (dokumen ini memakai v${t.versi}).</div>` : '';
     return `<div style="padding:10px 14px;border-bottom:1px solid #e2e8f0;page-break-inside:avoid">

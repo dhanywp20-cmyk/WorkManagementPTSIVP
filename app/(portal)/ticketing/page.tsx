@@ -77,7 +77,15 @@ function TicketingSystemInner() {
         <LapisanMemuatTicket showLoadingPopup={showLoadingPopup} loadingMessage={loadingMessage} uploading={uploading} />
 
         <KepalaTicketing
-          canApproveAssign={canApproveAssign} canCreateTicket={canCreateTicket} canManageTickets={canManageTickets} currentUser={currentUser} currentUserTeamType={currentUserTeamType} fetchProjectReminders={fetchProjectReminders} notifications={notifications} pendingApprovalTickets={pendingApprovalTickets} pendingServicesApprovalTickets={pendingServicesApprovalTickets} setApprovalAssignees={setApprovalAssignees} setNewTicket={setNewTicket} setShowAccountSettings={setShowAccountSettings} setShowApprovalModal={setShowApprovalModal} setShowNewTicket={setShowNewTicket} setShowNotifications={setShowNotifications} setShowReminderSchedule={setShowReminderSchedule} setShowServicesApprovalModal={setShowServicesApprovalModal} showNewTicket={showNewTicket} showNotifications={showNotifications}
+          canApproveAssign={canApproveAssign} canCreateTicket={canCreateTicket} canManageTickets={canManageTickets}
+          currentUser={currentUser} currentUserTeamType={currentUserTeamType} fetchProjectReminders={fetchProjectReminders}
+          notifications={notifications} pendingApprovalTickets={pendingApprovalTickets}
+          pendingServicesApprovalTickets={pendingServicesApprovalTickets} setApprovalAssignees={setApprovalAssignees}
+          setNewTicket={setNewTicket} setShowAccountSettings={setShowAccountSettings}
+          setShowApprovalModal={setShowApprovalModal} setShowNewTicket={setShowNewTicket}
+          setShowNotifications={setShowNotifications} setShowReminderSchedule={setShowReminderSchedule}
+          setShowServicesApprovalModal={setShowServicesApprovalModal} showNewTicket={showNewTicket}
+          showNotifications={showNotifications}
         />
 
         <KonteksTicket.Provider value={konteksTicket}>
@@ -97,12 +105,15 @@ function TicketingSystemInner() {
         />
 
         <PopupDaftarNotifikasi
-          currentUserTeamType={currentUserTeamType} isTicketOverdue={isTicketOverdue} notifications={notifications} setSelectedTicket={setSelectedTicket} setShowNotifications={setShowNotifications} setShowTicketDetailPopup={setShowTicketDetailPopup} showNotifications={showNotifications}
+          currentUserTeamType={currentUserTeamType} isTicketOverdue={isTicketOverdue} notifications={notifications}
+          setSelectedTicket={setSelectedTicket} setShowNotifications={setShowNotifications}
+          setShowTicketDetailPopup={setShowTicketDetailPopup} showNotifications={showNotifications}
         />
 
         {showTicketDetailPopup && selectedTicket && (
           <TicketDetailPopup
-            selectedTicket={selectedTicket} currentUser={currentUser} currentUserTeamType={currentUserTeamType} canManageTickets={canManageTickets} users={users}
+            selectedTicket={selectedTicket} currentUser={currentUser} currentUserTeamType={currentUserTeamType}
+            canManageTickets={canManageTickets} users={users}
             showUpdateForm={showUpdateForm} setShowUpdateForm={setShowUpdateForm} onClose={() => { setShowTicketDetailPopup(false); setSelectedTicket(null); }}
             bukaAdminEdit={bukaAdminEdit} getDeadline={getDeadline} getWarrantyInfo={getWarrantyInfo} bolehUpdateTicket={bolehUpdateTicket}
             setSupAssignTicket={setSupAssignTicket} setSupAssignTo={setSupAssignTo} setReopenTargetTicket={setReopenTargetTicket}

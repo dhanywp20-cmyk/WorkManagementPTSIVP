@@ -3,7 +3,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { Question, SearchInput } from '../shared';
-import { DIFF_BG, DIFF_BORDER, DIFF_TEXT } from './QuestionsPage';
+import { DIFF_BG, DIFF_BORDER, DIFF_TEXT } from './tampilan-soal';
 
 export interface HeaderBankSoalProps {
   easyCount: number;

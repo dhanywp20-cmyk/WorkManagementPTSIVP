@@ -164,7 +164,14 @@ export function useMuatKPI({ currentUser, scope, scopeReady, setKpi, setLoading 
         label: new Date(`${tglDekat}T00:00:00`).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'}),
         total: jadwalTgl.length,
         selesai: jadwalTgl.filter((r) =>r.status==='done').length,
-        daftar: jadwalTgl.slice(0,6).map((r) =>({ id:r.id as string, proyek:(r.project_name as string)||'—', kategori:(r.category as string)||'—', pic:(r.assign_name as string)||'Belum di-assign', jam:String(r.due_time??'').slice(0,5), selesai:r.status==='done' })),
+        daftar: jadwalTgl.slice(0,6).map((r) =>({
+          id:r.id as string,
+          proyek:(r.project_name as string)||'—',
+          kategori:(r.category as string)||'—',
+          pic:(r.assign_name as string)||'Belum di-assign',
+          jam:String(r.due_time??'').slice(0,5),
+          selesai:r.status==='done',
+        })),
       };
       const bebanHari = Array.from({length:5},(_,i)=>{
         const d = new Date(); d.setDate(d.getDate()+i+1);
@@ -173,7 +180,13 @@ export function useMuatKPI({ currentUser, scope, scopeReady, setKpi, setLoading 
       });
       const tiketTua = tickets.filter((t) =>!['Solved','Cancelled'].includes(t.status)&&t.created_at)
         .sort((a, b) =>String(a.created_at).localeCompare(String(b.created_at))).slice(0,4)
-        .map((t) =>({ id:t.id as string, proyek:(t.project_name as string)||'—', handler:(t.assign_name as string)||'Belum di-assign', status:t.status as string, hari:Math.max(0,Math.floor((Date.now()-new Date(t.created_at).getTime())/86400000)) }));
+        .map((t) =>({
+          id:t.id as string,
+          proyek:(t.project_name as string)||'—',
+          handler:(t.assign_name as string)||'Belum di-assign',
+          status:t.status as string,
+          hari:Math.max(0,Math.floor((Date.now()-new Date(t.created_at).getTime())/86400000)),
+        }));
 
       setKpi({
         jadwalDekat,

@@ -282,7 +282,20 @@ export function aturLampuProyektor(m: Mesin, daftar: MasukanLampu[], kasar = fal
   const pakaiBayang = new Set(urutBayang);
   m.tanpaBayangan = new Set(daftar.filter((x, i) => !pakaiBayang.has(i) && !x.mati).map(x => x.p.id));
   const resolusiBayang = Math.min(m.renderer.capabilities.maxTextureSize, denganBayangan <= 2 ? 2048 : 1024);
-  const ukur: { light: T.SpotLight; cd: number; A: number; lux: number; luxGambar: number; silau: number; halo: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>; atas: T.Vector3; pusat: T.Vector3 | null; arah: T.Vector3; lebar: number; tinggi: number }[] = [];
+  const ukur: {
+    light: T.SpotLight;
+    cd: number;
+    A: number;
+    lux: number;
+    luxGambar: number;
+    silau: number;
+    halo: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>;
+    atas: T.Vector3;
+    pusat: T.Vector3 | null;
+    arah: T.Vector3;
+    lebar: number;
+    tinggi: number;
+  }[] = [];
 
   daftar.forEach((x, i) => {
     const { p, L } = x;
@@ -293,7 +306,11 @@ export function aturLampuProyektor(m: Mesin, daftar: MasukanLampu[], kasar = fal
       const light = new THREE.SpotLight(0xffffff, 1, 0, 0.5, 0, 2);
       const halo = haloBaru(THREE);
       light.map = tex; scene.add(light, light.target, halo);
-      lampu = { light, kanvas, tex, dasar: document.createElement('canvas'), kanvasMask: document.createElement('canvas'), kanvasHalang: document.createElement('canvas'), kunciIsi: '', kunciBlend: '', kunciMask: '', lebarMask: 0, kunciHalang: '', lebarHalang: 0, halo };
+      lampu = {
+        light, kanvas, tex, dasar: document.createElement('canvas'), kanvasMask: document.createElement('canvas'),
+        kanvasHalang: document.createElement('canvas'), kunciIsi: '', kunciBlend: '', kunciMask: '', lebarMask: 0,
+        kunciHalang: '', lebarHalang: 0, halo,
+      };
       peta!.set(p.id, lampu);
     }
     const { light } = lampu;

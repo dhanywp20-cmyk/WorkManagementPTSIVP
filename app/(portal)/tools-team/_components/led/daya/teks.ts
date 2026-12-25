@@ -20,7 +20,9 @@ export function seksiCetakDaya(d: DataDaya, s: PengaturanDaya): Seksi[] {
   const h = susunDaya(d, s);
   return [
     { judul: 'Power connection (urutan kabel power per sirkuit)', jenis: 'html',
-      html: `<div class="diagram">${svgDaya(d, h, s.arah)}<p style="margin:6px 0 0;font-size:11px;color:#475569">${esc(teksCara(s))} · C = sirkuit, huruf = fase</p>${h.galat ? `<p style="margin:4px 0 0;font-size:11px;color:#b91c1c">${esc(h.galat)}</p>` : ''}</div>` },
+      html: `<div class="diagram">${svgDaya(d, h, s.arah)}<p style="margin:6px 0 0;font-size:11px;color:#475569">${esc(teksCara(s))} · C = sirkuit, huruf = fase</p>${h.galat
+        ? `<p style="margin:4px 0 0;font-size:11px;color:#b91c1c">${esc(h.galat)}</p>`
+        : ''}</div>` },
     { judul: 'Beban per fase & MCB utama', jenis: 'tabel', kepala: ['Fase', 'Sirkuit', 'Daya maks', 'Arus', 'MCB utama'], rataKanan: [1, 2, 3, 4],
       isi: h.perFase.map(p => [p.fase, String(p.sirkuit), `${f(p.watt / 1000)} kW`, `${f(p.arus, 1)} A`, `${p.mcb} A`]) },
     { judul: 'Pembagian sirkuit', jenis: 'tabel', kepala: ['Sirkuit', 'Fase', d.satuan === 'modul' ? 'Modul' : 'Cabinet', 'Daya maks', 'Arus', 'Masuk di'], rataKanan: [2, 3, 4],

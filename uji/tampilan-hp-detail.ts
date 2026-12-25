@@ -5,7 +5,7 @@ function cek(nama: string, syarat: boolean) {
   if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama}`); }
 }
 const D = 'app/(portal)/reminder-schedule/_components/';
-const popup = readFileSync(D + 'detail/ReminderDetailPopup.tsx', 'utf8') + readFileSync(D + 'daftar/RiwayatJadwal.tsx', 'utf8');
+const popup = ['detail/KepalaDetailJadwal', 'detail/InfoJadwal', 'daftar/RiwayatJadwal'].map(n => readFileSync(`${D}${n}.tsx`, 'utf8')).join('\n');
 const mode = readFileSync(D + 'detail/ModePenyelesaianPanel.tsx', 'utf8');
 const state = readFileSync(D + 'hooks/useStateApproval.ts', 'utf8');
 const alur = readFileSync('components/ui/FlowSteps.tsx', 'utf8');

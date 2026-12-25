@@ -41,14 +41,24 @@ export function TabIVPInline({ activeTab, filteredIvpByUser, handleAddIvp, handl
             </div>
             <div className="grid grid-cols-1 formulir:grid-cols-3 gap-3">
               <div>
-                <label htmlFor="f-dashboard-components-modal-user-5" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Divisi Sales</label>
-                <select id="f-dashboard-components-modal-user-5" value={ivpDiv} onChange={e => setIvpDiv(e.target.value)} className="w-full border border-violet-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-violet-200 bg-white">
+                <label htmlFor="dasbor-divisi-sales" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Divisi Sales</label>
+                <select
+                  id="dasbor-divisi-sales"
+                  value={ivpDiv}
+                  onChange={e => setIvpDiv(e.target.value)}
+                  className="w-full border border-violet-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-violet-200 bg-white"
+                >
                   <option value="">-- Pilih Divisi --</option>{nonIvpDivisions.map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
               </div>
               <div>
-                <label htmlFor="f-dashboard-components-modal-user-6" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Sales Account (IVP / MVI)</label>
-                <select id="f-dashboard-components-modal-user-6" value={ivpUserId} onChange={e => setIvpUserId(e.target.value)} className="w-full border border-violet-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-violet-200 bg-white">
+                <label htmlFor="dasbor-sales-account-ivp-mvi" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Sales Account (IVP / MVI)</label>
+                <select
+                  id="dasbor-sales-account-ivp-mvi"
+                  value={ivpUserId}
+                  onChange={e => setIvpUserId(e.target.value)}
+                  className="w-full border border-violet-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-violet-200 bg-white"
+                >
                   <option value="">-- Pilih Account --</option>
                   {ivpUsers.length > 0 && (
                     <optgroup label="── IVP ──">
@@ -88,9 +98,13 @@ export function TabIVPInline({ activeTab, filteredIvpByUser, handleAddIvp, handl
                   {maps.map(m => (
                     <div key={m.id} className="flex items-center gap-1 bg-violet-50 border border-violet-200 rounded-lg px-2 py-0.5 group">
                       <span className="text-[11px] font-semibold text-violet-800">{m.sales_division}</span>
-                      <span className="text-[10px] font-bold px-1 rounded-sm" style={(m.brand_type ?? '') === 'IVP' ? { background: '#dbeafe', color: '#1e40af' } : { background: '#fef3c7', color: '#92400e' }}>{(m.brand_type ?? 'MVI') === 'IVP' ? 'IVP' : 'MVI'}</span>
+                      <span className="text-[10px] font-bold px-1 rounded-sm" style={(m.brand_type ?? '') === 'IVP' ? { background: '#dbeafe', color: '#1e40af' } : { background: '#fef3c7', color: '#92400e' }}>
+                        {(m.brand_type ?? 'MVI') === 'IVP' ? 'IVP' : 'MVI'}
+                      </span>
                       <button onClick={() => handleDeleteIvp(m.id)} className="text-violet-300 hover:text-red-500 transition-colors ml-0.5" title={`Hapus ${m.sales_division}`}>
-                        <svg aria-hidden="true" focusable="false" className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                        <svg aria-hidden="true" focusable="false" className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
                       </button>
                     </div>
                   ))}

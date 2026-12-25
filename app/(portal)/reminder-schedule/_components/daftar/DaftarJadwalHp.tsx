@@ -72,7 +72,9 @@ export function DaftarJadwalHp({
             badges={<>
               {statusEntries.length === 1
                 ? <StatusBadge status={group[0].status} />
-                : <div className="flex flex-wrap justify-end gap-0.5">{statusEntries.map(([s, n]) => <span key={s} className="flex items-center gap-0.5"><StatusBadge status={s as any} /><span className="text-[10px] text-gray-500">{n}×</span></span>)}</div>}
+                : <div className="flex flex-wrap justify-end gap-0.5">
+                  {statusEntries.map(([s, n]) => <span key={s} className="flex items-center gap-0.5"><StatusBadge status={s as any} /><span className="text-[10px] text-gray-500">{n}×</span></span>)}
+                </div>}
               {r.incentive_excluded === true && (
                 <MobileCardBadge className="bg-amber-50 text-amber-700 border border-amber-200"
                   title="Sengaja dikeluarkan dari perhitungan Incentive PTS. Jadwalnya tetap tercatat.">
@@ -106,7 +108,9 @@ export function DaftarJadwalHp({
                   <ApproveIconBtn onClick={() => setInternalApproveTarget(r)} title="Setujui & Teruskan ke Admin" pulse />
                   <button aria-label="Tolak" onClick={() => handleInternalReject(r)} title="Tolak"
                     className="w-8 h-8 shrink-0 bg-red-50 hover:bg-red-500 text-red-500 hover:text-white border border-red-200 rounded-lg flex items-center justify-center transition-all">
-                    <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                    <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                   </button>
                 </>
               )}
@@ -119,7 +123,9 @@ export function DaftarJadwalHp({
                   }} title="Setujui & Tugaskan" pulse />
                   <button aria-label="Tolak" onClick={() => handleAdminReject(r)} title="Tolak"
                     className="w-8 h-8 shrink-0 bg-red-50 hover:bg-red-500 text-red-500 hover:text-white border border-red-200 rounded-lg flex items-center justify-center transition-all">
-                    <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                    <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                   </button>
                 </>
               )}

@@ -56,7 +56,9 @@ export function FormRuanganUtama({
             {['Signage','Immersive','Meeting Room','Mapping','Command Center','Hybrid Classroom'].map(opt => {
               const active = form.kebutuhan[0] === opt;
               return <button aria-pressed={active} key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, kebutuhan: active ? [] : [opt] }))}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active
+                  ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md'
+                  : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300 hover:bg-teal-50/50'}`}>
                 <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${active ? 'border-teal-500' : 'border-gray-400'}`}>{active && <div className="w-2 h-2 rounded-full bg-teal-500" />}</div>
                 {opt}
               </button>;
@@ -76,8 +78,11 @@ export function FormRuanganUtama({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 pt-2 border-t border-gray-100">
           <div>
-            <label htmlFor="f-form-require-project-components-modals-19" className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1.5"><IkonTeks nama="🖥" />Brand Display <span className="text-gray-500 font-normal">(opsional)</span></label>
-            <select id="f-form-require-project-components-modals-19" value={form.brand_display||''} onChange={e => {
+            <label
+              htmlFor="request-form-ruangan-utama-brand-display"
+              className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1.5"
+            ><IkonTeks nama="🖥" />Brand Display <span className="text-gray-500 font-normal">(opsional)</span></label>
+            <select id="request-form-ruangan-utama-brand-display" value={form.brand_display||''} onChange={e => {
               const brand = e.target.value;
               const pic = brandPicMappings.find(m => m.brand_type==='display' && m.brand_name===brand);
               setForm(prev => ({...prev, brand_display:brand, brand_display_pic_id:pic?.pic_user_id||'', brand_display_pic_name:pic?.pic_user_name||''}));
@@ -85,12 +90,16 @@ export function FormRuanganUtama({
               <option value="">Pilih Brand Display</option>
               {denganNilai(merekDisplay, form.brand_display).map(b => <option key={b} value={b}>{b}</option>)}
             </select>
-            {form.brand_display && form.brand_display_pic_name && <p className="mt-1 text-[11px] text-amber-700 font-semibold bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1"><IkonTeks nama="👤" />PIC: {form.brand_display_pic_name}</p>}
+            {form.brand_display && form.brand_display_pic_name
+              && <p className="mt-1 text-[11px] text-amber-700 font-semibold bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1"><IkonTeks nama="👤" />PIC: {form.brand_display_pic_name}</p>}
             {form.brand_display && !form.brand_display_pic_name && <p className="mt-1 text-[11px] text-gray-500 italic">PIC belum di-set admin</p>}
           </div>
         <div>
-          <label htmlFor="f-form-require-project-components-modals-20" className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1.5"><IkonTeks nama="🖥" />Brand Display 2 <span className="text-gray-500 normal-case font-normal">(opsional)</span></label>
-          <select id="f-form-require-project-components-modals-20" value={form.brand_display_2||''} onChange={e => {
+          <label
+            htmlFor="request-form-ruangan-utama-brand-display-2"
+            className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1.5"
+          ><IkonTeks nama="🖥" />Brand Display 2 <span className="text-gray-500 normal-case font-normal">(opsional)</span></label>
+          <select id="request-form-ruangan-utama-brand-display-2" value={form.brand_display_2||''} onChange={e => {
             const brand = e.target.value;
             const pic = brandPicMappings.find(m => m.brand_type==='display' && m.brand_name===brand);
             setForm(prev => ({...prev, brand_display_2:brand, brand_display_2_pic_id:pic?.pic_user_id||'', brand_display_2_pic_name:pic?.pic_user_name||''}));
@@ -98,12 +107,16 @@ export function FormRuanganUtama({
             <option value="">Pilih Brand Display 2</option>
             {denganNilai(merekDisplay, form.brand_display_2).map(b => <option key={b} value={b}>{b}</option>)}
           </select>
-          {form.brand_display_2 && form.brand_display_2_pic_name && <p className="mt-1 text-[11px] text-amber-700 font-semibold bg-amber-50 border border-amber-200 rounded-sm px-2 py-1"><IkonTeks nama="👤" />PIC: {form.brand_display_2_pic_name}</p>}
+          {form.brand_display_2 && form.brand_display_2_pic_name
+            && <p className="mt-1 text-[11px] text-amber-700 font-semibold bg-amber-50 border border-amber-200 rounded-sm px-2 py-1"><IkonTeks nama="👤" />PIC: {form.brand_display_2_pic_name}</p>}
           {form.brand_display_2 && !form.brand_display_2_pic_name && <p className="mt-1 text-[11px] text-gray-500 italic">PIC belum di-mapping</p>}
         </div>
           <div>
-            <label htmlFor="f-form-require-project-components-modals-21" className="block text-[11px] font-bold text-violet-600 uppercase tracking-widest mb-1.5"><IkonTeks nama="🔌" />Brand Middleware <span className="text-gray-500 font-normal">(opsional)</span></label>
-            <select id="f-form-require-project-components-modals-21" value={form.brand_middleware||''} onChange={e => {
+            <label
+              htmlFor="request-form-ruangan-utama-brand-middleware"
+              className="block text-[11px] font-bold text-violet-600 uppercase tracking-widest mb-1.5"
+            ><IkonTeks nama="🔌" />Brand Middleware <span className="text-gray-500 font-normal">(opsional)</span></label>
+            <select id="request-form-ruangan-utama-brand-middleware" value={form.brand_middleware||''} onChange={e => {
               const brand = e.target.value;
               const pic = brandPicMappings.find(m => m.brand_type==='middleware' && m.brand_name===brand);
               setForm(prev => ({...prev, brand_middleware:brand, brand_middleware_pic_id:pic?.pic_user_id||'', brand_middleware_pic_name:pic?.pic_user_name||''}));
@@ -111,7 +124,8 @@ export function FormRuanganUtama({
               <option value="">Pilih Brand Middleware</option>
               {denganNilai(merekMiddleware, form.brand_middleware).map(b => <option key={b} value={b}>{b}</option>)}
             </select>
-            {form.brand_middleware && form.brand_middleware_pic_name && <p className="mt-1 text-[11px] text-violet-700 font-semibold bg-violet-50 border border-violet-200 rounded-lg px-2.5 py-1"><IkonTeks nama="👤" />PIC: {form.brand_middleware_pic_name}</p>}
+            {form.brand_middleware && form.brand_middleware_pic_name
+              && <p className="mt-1 text-[11px] text-violet-700 font-semibold bg-violet-50 border border-violet-200 rounded-lg px-2.5 py-1"><IkonTeks nama="👤" />PIC: {form.brand_middleware_pic_name}</p>}
             {form.brand_middleware && !form.brand_middleware_pic_name && <p className="mt-1 text-[11px] text-gray-500 italic">PIC belum di-set admin</p>}
           </div>
         </div>
@@ -124,7 +138,9 @@ export function FormRuanganUtama({
                 {['Single Zone','Multi Zone','Full Screen','Custom Layout'].map(opt => {
                   const active = form.layout_signage[0] === opt;
                   return <button aria-pressed={active} key={opt} type="button" onClick={() => setForm(prev => ({ ...prev, layout_signage: active ? [] : [opt] }))}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md' : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300'}`}>
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-sm font-medium transition-all ${active
+                      ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-md'
+                      : 'border-gray-300 bg-white text-gray-600 hover:border-teal-300'}`}>
                     <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${active ? 'border-teal-500' : 'border-gray-400'}`}>{active && <div className="w-2 h-2 rounded-full bg-teal-500" />}</div>
                     {opt}
                   </button>;
@@ -144,16 +160,16 @@ export function FormRuanganUtama({
           <div className="flex gap-3 mb-3">
             {form.source.includes('Laptop') && (
               <div className="flex-1 min-w-0">
-                <label htmlFor="f-form-require-project-components-modals-24" className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1">Qty Laptop</label>
-                <input id="f-form-require-project-components-modals-24" type="number" min="1" value={form.source_laptop_qty || ''} placeholder="1"
+                <label htmlFor="request-form-ruangan-utama-qty-laptop" className="block text-[11px] font-bold text-amber-700 uppercase tracking-widest mb-1">Qty Laptop</label>
+                <input id="request-form-ruangan-utama-qty-laptop" type="number" min="1" value={form.source_laptop_qty || ''} placeholder="1"
                   onChange={e => setForm(prev => ({ ...prev, source_laptop_qty: e.target.value }))}
                   className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm bg-amber-50 outline-hidden focus:border-amber-400" />
               </div>
             )}
             {form.source.includes('PC / Mini PC') && (
               <div className="flex-1 min-w-0">
-                <label htmlFor="f-form-require-project-components-modals-25" className="block text-[11px] font-bold text-blue-600 uppercase tracking-widest mb-1">Qty PC</label>
-                <input id="f-form-require-project-components-modals-25" type="number" min="1" value={form.source_pc_qty || ''} placeholder="1"
+                <label htmlFor="request-form-ruangan-utama-qty-pc" className="block text-[11px] font-bold text-blue-600 uppercase tracking-widest mb-1">Qty PC</label>
+                <input id="request-form-ruangan-utama-qty-pc" type="number" min="1" value={form.source_pc_qty || ''} placeholder="1"
                   onChange={e => setForm(prev => ({ ...prev, source_pc_qty: e.target.value }))}
                   className="w-full border border-blue-200 rounded-lg px-3 py-2 text-sm bg-blue-50 outline-hidden focus:border-blue-400" />
               </div>
@@ -211,11 +227,21 @@ export function FormRuanganUtama({
         {!PERAN_INTERNAL.includes((currentUser?.role || '').toLowerCase().trim()) && (
           <div className="pt-2 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="f-form-require-project-components-modals-33" className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-2"><IkonTeks nama="📸" />Foto Survey Ruangan Ini</label>
-              <input id="f-form-require-project-components-modals-33" ref={surveyPhotoRef} type="file" accept="image/*" multiple className="hidden"
-                onChange={e => { const files = Array.from(e.target.files||[]); if(!files.length) return; const c=[...surveyPhotos,...files].slice(0,10); setSurveyPhotos(c); setSurveyPhotosPreviews(c.map(f=>URL.createObjectURL(f))); e.target.value=''; }} />
+              <label htmlFor="request-foto-survey-ruangan-ini" className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-2"><IkonTeks nama="📸" />Foto Survey Ruangan Ini</label>
+              <input id="request-foto-survey-ruangan-ini" ref={surveyPhotoRef} type="file" accept="image/*" multiple className="hidden"
+                onChange={e => {
+                  const files = Array.from(e.target.files||[]);
+                  if(!files.length) return;
+                  const c=[...surveyPhotos,...files].slice(0,10);
+                  setSurveyPhotos(c);
+                  setSurveyPhotosPreviews(c.map(f=>URL.createObjectURL(f)));
+                  e.target.value='';
+                }} />
               {surveyPhotosPreviews.length === 0 ? (
-                <label onClick={() => surveyPhotoRef.current?.click()} className="w-full border-2 border-dashed border-gray-300 rounded-xl py-4 flex flex-col items-center justify-center text-gray-500 hover:border-teal-400 hover:text-teal-500 transition-all cursor-pointer">
+                <label
+                  onClick={() => surveyPhotoRef.current?.click()}
+                  className="w-full border-2 border-dashed border-gray-300 rounded-xl py-4 flex flex-col items-center justify-center text-gray-500 hover:border-teal-400 hover:text-teal-500 transition-all cursor-pointer"
+                >
                   <span className="text-2xl mb-1"><Ikon nama="📷" ukuran="1em" className="inline-block align-[-0.12em]" /></span><span className="text-xs font-medium">Klik upload foto</span><span className="text-[11px] opacity-70">Max 10 foto</span>
                 </label>
               ) : (
@@ -224,18 +250,29 @@ export function FormRuanganUtama({
                     {surveyPhotosPreviews.map((src,i) => (
                       <div key={i} className="relative group rounded-lg overflow-hidden aspect-square border border-gray-200">
                         <img src={src} alt="" className="w-full h-full object-cover"/>
-                        <button aria-label="Tutup" type="button" onClick={() => { const n=surveyPhotos.filter((_,j)=>j!==i); setSurveyPhotos(n); setSurveyPhotosPreviews(n.map(f=>URL.createObjectURL(f))); }} className="absolute top-0.5 right-0.5 bg-red-500 text-white w-4 h-4 rounded-full text-[11px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
+                        <button
+                          aria-label="Tutup"
+                          type="button"
+                          onClick={() => { const n=surveyPhotos.filter((_,j)=>j!==i); setSurveyPhotos(n); setSurveyPhotosPreviews(n.map(f=>URL.createObjectURL(f))); }}
+                          className="absolute top-0.5 right-0.5 bg-red-500 text-white w-4 h-4 rounded-full text-[11px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        >✕</button>
                       </div>
                     ))}
-                    {surveyPhotos.length < 10 && <button type="button" onClick={() => surveyPhotoRef.current?.click()} className="aspect-square border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-500 hover:border-teal-400 cursor-pointer"><span className="text-xl">+</span></button>}
+                    {surveyPhotos.length < 10 && <button
+                      type="button"
+                      onClick={() => surveyPhotoRef.current?.click()}
+                      className="aspect-square border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-500 hover:border-teal-400 cursor-pointer"
+                    >
+                      <span className="text-xl">+</span>
+                    </button>}
                   </div>
                   <p className="text-[11px] text-gray-500">{surveyPhotos.length}/10 foto</p>
                 </div>
               )}
             </div>
             <div>
-              <label htmlFor="f-form-require-project-components-modals-34" className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-2"><IkonTeks nama="📊" />BOQ Excel Ruangan Ini</label>
-              <input id="f-form-require-project-components-modals-34" ref={boqRoom1Ref} type="file" accept=".xlsx,.xls,.csv" className="hidden"
+              <label htmlFor="request-form-ruangan-utama-boq-excel-ruangan-ini" className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-2"><IkonTeks nama="📊" />BOQ Excel Ruangan Ini</label>
+              <input id="request-form-ruangan-utama-boq-excel-ruangan-ini" ref={boqRoom1Ref} type="file" accept=".xlsx,.xls,.csv" className="hidden"
                 onChange={e => { const f=e.target.files?.[0]; if(f) setBoqFormFile(f); e.target.value=''; }} />
               {!boqFormFile ? (
                 <button type="button" onClick={() => boqRoom1Ref.current?.click()}

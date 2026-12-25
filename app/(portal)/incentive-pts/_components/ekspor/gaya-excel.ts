@@ -102,3 +102,14 @@ export function selGabung(
   c.alignment = { vertical: 'middle', horizontal: gaya?.rata ?? 'left', wrapText: true };
   return c;
 }
+
+export function getColLetter(colNum: number): string {
+  let letter = '';
+  let n = colNum;
+  while (n > 0) {
+    const mod = (n - 1) % 26;
+    letter = String.fromCharCode(65 + mod) + letter;
+    n = Math.floor((n - mod) / 26);
+  }
+  return letter;
+}

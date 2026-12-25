@@ -56,7 +56,12 @@ export function KalkulatorLayar() {
           ? [['Jarak penonton terjauh', `${f(jarak)} m`], ['Jenis tampilan', JENIS.find(j => j.v === jenis)!.l], ['Rasio', rasioK]]
           : [['Diagonal layar', `${diag}"`], ['Rasio', rasioK]],
         mode === 'dariJarak'
-          ? [['Tinggi gambar minimum', `${f(dariJarak.tinggiM)} m`, true], ['Lebar gambar', `${f(dariJarak.lebarM)} m`], ['Diagonal minimum', `${f(dariJarak.diagonalInci, 0)}"`], ['Saran TV/display', tvCocok ? `${tvCocok}"` : '> 110" (LED / proyektor)', true]]
+          ? [
+            ['Tinggi gambar minimum', `${f(dariJarak.tinggiM)} m`, true],
+            ['Lebar gambar', `${f(dariJarak.lebarM)} m`],
+            ['Diagonal minimum', `${f(dariJarak.diagonalInci, 0)}"`],
+            ['Saran TV/display', tvCocok ? `${tvCocok}"` : '> 110" (LED / proyektor)', true],
+          ]
           : [['Lebar × tinggi', `${f(ukuran.lebarM)} × ${f(ukuran.tinggiM)} m`, true], ...(Object.keys(FAKTOR_PANDANG) as JenisPandang[]).map(j => [`Jarak maks · ${j}`, `${f(jarakMaksDariLayar(ukuran.tinggiM, j), 1)} m`] as Baris)],
         'Aturan 4-6-8 (praktik AVIXA): penonton terjauh maksimal 8× tinggi gambar untuk tontonan umum, 6× analitis, 4× detail.', seksiGambar('Tampak samping · zona pandang 4H / 6H / 8H', 'pandang')), 'Ukuran Layar')} />}>
         {mode === 'dariJarak' ? (

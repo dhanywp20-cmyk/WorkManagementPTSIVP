@@ -23,7 +23,10 @@ export interface LangkahCariProyekProps {
   sorotPilihan: (r: ReminderRef) => void;
 }
 
-export function LangkahCariProyek({ galatCari, handleQueryChange, konfirmasiPilihan, onClose, pencarianDibatasi, praPilih, reminderQuery, reminderResults, reminderSearching, setLangkah, setPraPilih, setReminderQuery, setReminderResults, sorotPilihan }: LangkahCariProyekProps) {
+export function LangkahCariProyek({
+  galatCari, handleQueryChange, konfirmasiPilihan, onClose, pencarianDibatasi, praPilih, reminderQuery, reminderResults,
+  reminderSearching, setLangkah, setPraPilih, setReminderQuery, setReminderResults, sorotPilihan,
+}: LangkahCariProyekProps) {
   return (
     <Modal buka onTutup={onClose} judul="Cari Project yang Sudah Ada" keterangan="Hanya jadwal Konfigurasi, Konfigurasi & Training, atau Training - ticket tertaut ke Incentive PTS."
       footer={<>

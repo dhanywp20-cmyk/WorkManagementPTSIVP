@@ -49,7 +49,9 @@ export function KalkulatorKamera() {
             {isi.lebarPerlu > 0 && <Nilai label="Lebar masuk mulai" nilai={f(h.jarakMinPas, 2)} satuan="m" ket={h.muat ? 'masuk di jarak ini' : 'belum masuk - mundurkan / lensa lebih lebar'} nada={h.muat ? 'baik' : 'buruk'} />}
           </div>
           <table className="mt-3 w-full text-[12.5px] tabular-nums">
-            <thead className="text-slate-600"><tr><th className="py-1 text-left">DORI</th><th className="py-1 text-right">px/m</th><th className="py-1 text-right">Wide maks</th>{t && <th className="py-1 text-right">Tele maks</th>}</tr></thead>
+            <thead className="text-slate-600">
+              <tr><th className="py-1 text-left">DORI</th><th className="py-1 text-right">px/m</th><th className="py-1 text-right">Wide maks</th>{t && <th className="py-1 text-right">Tele maks</th>}</tr>
+            </thead>
             <tbody>{DORI.map((d, i) => (
               <tr key={d.k} className={`border-t border-slate-100 ${w.level?.k === d.k ? 'bg-blue-50 font-semibold text-blue-900' : ''}`} title={d.ket}>
                 <td className="py-1">{d.l}</td><td className="py-1 text-right">{f(d.ppm, 1)}</td><td className="py-1 text-right">{m(w.jarakMaks[i])}</td>{t && <td className="py-1 text-right">{m(t.jarakMaks[i])}</td>}

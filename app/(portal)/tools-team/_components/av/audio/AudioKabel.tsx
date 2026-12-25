@@ -26,7 +26,12 @@ export function AudioKabel() {
   ].join('\n');
   const lembar = () => lembarAV('Audio · Impedansi & Kabel Speaker',
     [['Speaker', `${jumlah} × ${ohm} Ω`], ['Susunan', `${susunan}${susunan === 'seri-paralel' ? ` (${perCabang} per cabang)` : ''}`], ['Impedansi min amplifier', `${minAmp} Ω`], ['Kabel', `${f(panjang, 0)} m · ${luas} mm²`]],
-    [['Impedansi beban', `${f(z, 2)} Ω`, true], ['Status amplifier', z >= minAmp ? 'Aman' : 'Terlalu rendah'], ['Rugi kabel', `${f(k.rugiDb, 2)} dB (${f(k.hilangPersen, 1)}%)`, true], ['Kabel saran (≤0,5 dB)', saran ? `≥ ${saran} mm²` : 'perpendek / bagi kanal']],
+    [
+      ['Impedansi beban', `${f(z, 2)} Ω`, true],
+      ['Status amplifier', z >= minAmp ? 'Aman' : 'Terlalu rendah'],
+      ['Rugi kabel', `${f(k.rugiDb, 2)} dB (${f(k.hilangPersen, 1)}%)`, true],
+      ['Kabel saran (≤0,5 dB)', saran ? `≥ ${saran} mm²` : 'perpendek / bagi kanal'],
+    ],
     CATATAN,
     [{ judul: 'Rugi per ukuran kabel', jenis: 'tabel', kepala: ['Penampang', 'R kabel', 'Rugi', 'Daya hilang'], rataKanan: [1, 2, 3],
       isi: UKURAN_KABEL_MM2.map(a => { const r = rugiKabel(panjang, a, z); return [`${a} mm²`, `${f(r.rKabelOhm, 2)} Ω`, `${f(r.rugiDb, 2)} dB`, `${f(r.hilangPersen, 1)}%`]; }) }]);

@@ -176,7 +176,14 @@ export function IsiDetailTicket({
       {selectedTicket.photo_url && (
         <div className="px-4 py-3 border-b border-gray-100">
           <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5"><IkonTeks nama="📸" />Foto Awal</p>
-          <img src={selectedTicket.photo_url} alt="foto" loading="lazy" decoding="async" className="w-full max-h-36 object-cover rounded-xl border cursor-pointer hover:opacity-90" onClick={() => window.open(selectedTicket.photo_url!, "_blank")} />
+          <img
+            src={selectedTicket.photo_url}
+            alt="foto"
+            loading="lazy"
+            decoding="async"
+            className="w-full max-h-36 object-cover rounded-xl border cursor-pointer hover:opacity-90"
+            onClick={() => window.open(selectedTicket.photo_url!, "_blank")}
+          />
         </div>
       )}
     
@@ -198,7 +205,11 @@ export function IsiDetailTicket({
                 </div>
                 <BlokPenanganan action={log.action_taken} notes={log.notes} />
                 {log.photo_url && <img src={log.photo_url} alt="log" loading="lazy" decoding="async" className="mt-1.5 max-h-24 rounded-lg border cursor-pointer" onClick={() => window.open(log.photo_url!, "_blank")} />}
-                {log.file_url && <a href={log.file_url} download className="inline-block mt-1 text-[11px] font-bold text-blue-600 hover:underline"><Ikon nama="📄" ukuran="1em" className="inline-block align-[-0.12em]" /> {log.file_name || "Download"}</a>}
+                {log.file_url && <a
+                  href={log.file_url}
+                  download
+                  className="inline-block mt-1 text-[11px] font-bold text-blue-600 hover:underline"
+                ><Ikon nama="📄" ukuran="1em" className="inline-block align-[-0.12em]" /> {log.file_name || "Download"}</a>}
               </div>
             ))
             : <p className="text-xs text-gray-500 text-center py-3">Belum ada aktivitas</p>

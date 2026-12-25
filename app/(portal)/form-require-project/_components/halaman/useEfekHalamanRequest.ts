@@ -55,7 +55,7 @@ export function useEfekHalamanRequest({
         })
       .subscribe();
     return () => { supabase.removeChannel(channel); };
-  }, [selectedRequest]);
+  }, [selectedRequest, setUnreadMsgMap]);
 
   useEffect(() => {
     if (!isPTS) return;
@@ -108,6 +108,6 @@ export function useEfekHalamanRequest({
     };
   }, [selectedRequest?.id, fetchAttachments]);
 
-  useEffect(() => { messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
+  useEffect(() => { messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, messagesEndRef]);
   return { showTicketPopup, setShowTicketPopup };
 }

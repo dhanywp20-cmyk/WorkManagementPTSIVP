@@ -51,7 +51,15 @@ export function useTinjauInternal({
     setInternalApproveTarget(null);
     if (!allApproved) {
       notify('success', 'Approve Anda tersimpan. Menunggu approve Sales Internal brand satunya (Kedua Brand).');
-      logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'approve', module: 'reminder', target_id: r.id, target_name: r.project_name, notes: 'Internal review approved (menunggu reviewer kedua)' }).catch(() => {});
+      logAudit({
+        user_id: currentUser?.id ?? '',
+        user_name: currentUser?.full_name ?? '',
+        action: 'approve',
+        module: 'reminder',
+        target_id: r.id,
+        target_name: r.project_name,
+        notes: 'Internal review approved (menunggu reviewer kedua)',
+      }).catch(() => {});
       fetchRemindersQuiet();
       setSaving(false);
       return;

@@ -78,12 +78,27 @@ export function MenuTransformasi({ a }: { a: AlatDesain }) {
     )}
     <JudulMenu><FlipHorizontal2 size={12} /> Cermin (simetri)</JudulMenu>
     <div className="grid grid-cols-2 gap-0.5 rounded-lg bg-slate-100 p-0.5 mx-2.5 mb-1.5">
-      <button type="button" className={`${tombolKecil} inline-flex items-center justify-center gap-1 normal-case`} onClick={() => balik('x')} title="Cerminkan terhadap garis tengah kiri-kanan ruang"><FlipHorizontal2 size={13} /> Kiri ↔ Kanan</button>
-      <button type="button" className={`${tombolKecil} inline-flex items-center justify-center gap-1 normal-case`} onClick={() => balik('z')} title="Cerminkan terhadap garis tengah depan-belakang ruang"><FlipVertical2 size={13} /> Depan ↔ Belakang</button>
+      <button
+        type="button"
+        className={`${tombolKecil} inline-flex items-center justify-center gap-1 normal-case`}
+        onClick={() => balik('x')}
+        title="Cerminkan terhadap garis tengah kiri-kanan ruang"
+      ><FlipHorizontal2 size={13} /> Kiri ↔ Kanan</button>
+      <button
+        type="button"
+        className={`${tombolKecil} inline-flex items-center justify-center gap-1 normal-case`}
+        onClick={() => balik('z')}
+        title="Cerminkan terhadap garis tengah depan-belakang ruang"
+      ><FlipVertical2 size={13} /> Depan ↔ Belakang</button>
     </div>
     <div className="mx-2.5 mb-1.5 space-y-1.5 rounded-lg bg-slate-50 p-2">
       <Sakelar label="Pindahkan (bukan salin)" nilai={pindah} onUbah={setPindah} judul="Mati = membuat salinan, asli tetap. Hidup = benda asli dipindah." />
-      {adaProyektor && <Sakelar label={pindah ? 'Layar tujuan ikut dipindah' : 'Ikut salin layar tujuan'} nilai={ikutLayar} onUbah={setIkutLayar} judul="Layar yang disinari proyektor ikut disalin agar pasangan proyektor-layar langsung jadi" />}
+      {adaProyektor && <Sakelar
+        label={pindah ? 'Layar tujuan ikut dipindah' : 'Ikut salin layar tujuan'}
+        nilai={ikutLayar}
+        onUbah={setIkutLayar}
+        judul="Layar yang disinari proyektor ikut disalin agar pasangan proyektor-layar langsung jadi"
+      />}
     </div>
     {!pilihLain.length || pilihLain.length === 1 ? (<>
       <JudulMenu><RotateCw size={12} /> Larik melingkar</JudulMenu>

@@ -22,7 +22,10 @@ export interface PanelChatDetailProps {
   uploadingFile: boolean;
 }
 
-export function PanelChatDetail({ chatFileRef, chatRoomFilter, currentUser, detailMobileTab, handleFileUpload, handleSendMessage, isPTS, messages, messagesEndRef, msgText, selectedRequest, sendingMsg, setChatRoomFilter, setMsgText, uploadingFile }: PanelChatDetailProps) {
+export function PanelChatDetail({
+  chatFileRef, chatRoomFilter, currentUser, detailMobileTab, handleFileUpload, handleSendMessage, isPTS, messages, messagesEndRef,
+  msgText, selectedRequest, sendingMsg, setChatRoomFilter, setMsgText, uploadingFile,
+}: PanelChatDetailProps) {
   return (
     <>
       <div className={`${detailMobileTab === 'chat' ? 'flex flex-col' : 'hidden'} sm:flex sm:flex-col flex-[1.5] overflow-hidden bg-white/95 min-w-0`}>
@@ -114,12 +117,21 @@ export function PanelChatDetail({ chatFileRef, chatRoomFilter, currentUser, deta
         <div className="shrink-0 p-4 border-t border-gray-100 bg-gray-50">
           {chatRoomFilter !== 'all' && selectedRequest.status !== 'rejected' && selectedRequest.status !== 'pending' && (
             <div className="mb-2 px-2.5 py-1.5 bg-teal-50 border border-teal-200 rounded-lg text-[11px] text-teal-700 font-semibold flex items-center gap-1.5">
-              <svg aria-hidden="true" focusable="false" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <svg aria-hidden="true" focusable="false" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                />
+              </svg>
               Mengirim ke: <strong>{chatRoomFilter}</strong>
             </div>
           )}
           {selectedRequest.status === 'rejected' ? (
-            <div className="text-center text-xs font-bold text-red-500 bg-red-50 border border-red-200 rounded-xl py-3">Request ditolak. Chat tidak tersedia.{!isPTS && <span className="block mt-1 font-normal text-red-600">Klik &quot;Submit Ulang Request&quot; di atas untuk mengajukan ulang.</span>}</div>
+            <div className="text-center text-xs font-bold text-red-500 bg-red-50 border border-red-200 rounded-xl py-3">Request ditolak. Chat tidak tersedia.{!isPTS && <span className="block mt-1 font-normal text-red-600">
+              Klik &quot;Submit Ulang Request&quot; di atas untuk mengajukan ulang.
+            </span>}</div>
           ) : selectedRequest.status === 'pending' ? (
             <div className="text-center text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl py-3"><IkonTeks nama="🔒" />Chat tersedia setelah di-approve.</div>
           ) : (
@@ -130,14 +142,22 @@ export function PanelChatDetail({ chatFileRef, chatRoomFilter, currentUser, deta
                   placeholder="Ketik pesan... (Enter kirim)" rows={1}
                   className="flex-1 bg-transparent text-sm text-gray-800 outline-hidden resize-none max-h-24 placeholder-gray-400" />
                 <button onClick={() => chatFileRef.current?.click()} className="text-gray-500 hover:text-teal-600 transition-colors shrink-0">
-                  {uploadingFile ? <div className="w-4 h-4 border-2 border-gray-300 border-t-teal-500 rounded-full animate-spin" /> : <svg aria-hidden="true" focusable="false" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" /></svg>}
+                  {uploadingFile
+                    ? <div className="w-4 h-4 border-2 border-gray-300 border-t-teal-500 rounded-full animate-spin" />
+                    : <svg aria-hidden="true" focusable="false" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                    </svg>}
                 </button>
                 <input ref={chatFileRef} type="file" className="hidden" accept="image/*,.pdf,.doc,.docx"
                   onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f); e.target.value = ''; }} />
               </div>
               <button onClick={handleSendMessage} disabled={sendingMsg || !msgText.trim()}
                 className="bg-linear-to-r from-teal-600 to-teal-800 text-white px-4 py-2 rounded-xl font-bold transition-all disabled:opacity-50 shadow-md shrink-0">
-                {sendingMsg ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <svg aria-hidden="true" focusable="false" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>}
+                {sendingMsg
+                  ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  : <svg aria-hidden="true" focusable="false" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>}
               </button>
             </div>
           )}

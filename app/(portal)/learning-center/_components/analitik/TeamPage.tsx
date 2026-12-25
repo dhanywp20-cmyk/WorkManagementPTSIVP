@@ -94,7 +94,8 @@ export function TeamPage() {
                     </td>
                     <td className="px-5 py-3.5 text-center font-bold text-slate-700">
                       {ua.length}
-                      {pendingCount > 0 && <span className="ml-1.5 text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-full"><Ikon nama="⏳" ukuran="1em" className="inline-block align-[-0.12em]" /> {pendingCount}</span>}
+                      {pendingCount > 0
+                        && <span className="ml-1.5 text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-full"><Ikon nama="⏳" ukuran="1em" className="inline-block align-[-0.12em]" /> {pendingCount}</span>}
                     </td>
                     <td className="px-5 py-3.5 text-center">
                       {avg !== null ? <span className={`font-bold ${avg >= 70 ? 'text-emerald-700' : 'text-rose-600'}`}>{avg.toFixed(1)}</span> : <span className="text-slate-400">—</span>}

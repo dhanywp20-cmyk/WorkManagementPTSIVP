@@ -65,7 +65,9 @@ export function ModePenyelesaianPanel({
           <div className="grid grid-cols-2 gap-3">
             {(['onsite', 'remote'] as const).map(m => (
               <button key={m} onClick={() => setModePenyelesaian(m)}
-                className={`py-4 rounded-xl border-2 font-bold text-sm transition-all flex flex-col items-center gap-2 ${modePenyelesaian === m ? (m === 'onsite' ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-blue-500 bg-blue-50 text-blue-700') : 'border-gray-200 bg-gray-50 text-gray-500 hover:border-gray-300'}`}>
+                className={`py-4 rounded-xl border-2 font-bold text-sm transition-all flex flex-col items-center gap-2 ${modePenyelesaian === m
+                  ? (m === 'onsite' ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-blue-500 bg-blue-50 text-blue-700')
+                  : 'border-gray-200 bg-gray-50 text-gray-500 hover:border-gray-300'}`}>
                 <span className="text-2xl">{m === 'onsite' ? '🏠' : '📡'}</span>
                 {m === 'onsite' ? 'ONSITE' : 'REMOTE'}
                 <span className="text-[11px] font-normal opacity-70">{m === 'onsite' ? 'Tim hadir langsung' : 'Tim dari jarak jauh'}</span>
@@ -75,8 +77,8 @@ export function ModePenyelesaianPanel({
         </div>
 
         <div>
-          <label htmlFor="f-reminder-schedule-components-modepenyelesaianpanel-1" className="block text-xs font-bold text-gray-600 mb-2"><IkonTeks nama="📅" />Tanggal BAST <span className="text-red-500">*</span></label>
-          <input id="f-reminder-schedule-components-modepenyelesaianpanel-1" type="date" value={bastDate} onChange={e => setBastDate(e.target.value)}
+          <label htmlFor="jadwal-tanggal-bast" className="block text-xs font-bold text-gray-600 mb-2"><IkonTeks nama="📅" />Tanggal BAST <span className="text-red-500">*</span></label>
+          <input id="jadwal-tanggal-bast" type="date" value={bastDate} onChange={e => setBastDate(e.target.value)}
             className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-hidden focus:ring-2 focus:ring-emerald-400 bg-white" />
           {bastDate && (
             <p className="text-[11px] text-gray-500 mt-1">Tranche T1 bayar {new Date(bastDate).getFullYear()+1} · T2 bayar {new Date(bastDate).getFullYear()+2} · T3 bayar {new Date(bastDate).getFullYear()+3}</p>
@@ -155,8 +157,8 @@ export function ModePenyelesaianPanel({
               />
             </div>
             <div>
-              <label htmlFor="f-reminder-schedule-components-modepenyelesaianpanel-2" className="block text-xs font-semibold text-gray-600 mb-1">Daerah / Kota <span className="text-red-500">*</span></label>
-              <input id="f-reminder-schedule-components-modepenyelesaianpanel-2" value={installerDaerah} onChange={e => setInstallerDaerah(e.target.value)}
+              <label htmlFor="jadwal-daerah-kota" className="block text-xs font-semibold text-gray-600 mb-1">Daerah / Kota <span className="text-red-500">*</span></label>
+              <input id="jadwal-daerah-kota" value={installerDaerah} onChange={e => setInstallerDaerah(e.target.value)}
                 placeholder="Contoh: Surabaya, Bandung, Medan..."
                 className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-400" />
             </div>

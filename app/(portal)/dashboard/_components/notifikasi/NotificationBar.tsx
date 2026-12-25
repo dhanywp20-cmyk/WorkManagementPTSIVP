@@ -96,7 +96,10 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
   const batasiLingkup = isAdmin && lingkupKu.length < namaKelompokPTS().length;
   const kunciLingkup = lingkupKu.join('|');
 
-  const { fetchAll } = useMuatNotifikasi({ batasiLingkup, bolehJadwal, bolehRequire, bolehReview, bolehTiket, currentUser, isAdmin, kunciLingkup, lingkupKu, roleLC, setPersonalNotifs, setPutaranMuat, setReminderNotifs, setRequireNotifs, setReviewNotifs, setTicketNotifs, teamType });
+  const { fetchAll } = useMuatNotifikasi({
+    batasiLingkup, bolehJadwal, bolehRequire, bolehReview, bolehTiket, currentUser, isAdmin, kunciLingkup, lingkupKu, roleLC,
+    setPersonalNotifs, setPutaranMuat, setReminderNotifs, setRequireNotifs, setReviewNotifs, setTicketNotifs, teamType,
+  });
 
   useEffect(() => {
     let pollInterval: ReturnType<typeof setInterval> | null = null;
@@ -129,7 +132,12 @@ export function NotificationBar({ currentUser: userProp, onNavigate }: Notificat
     const ch2 = supabase.channel('dash-notif-requires-v2').on('postgres_changes', { event: '*', schema: 'public', table: 'project_requests' }, () => { setTimeout(fetchAllJikaTerlihat, 400); }).subscribe();
     const ch3 = supabase.channel('dash-notif-reminders-v2').on('postgres_changes', { event: '*', schema: 'public', table: 'reminders' }, () => { setTimeout(fetchAllJikaTerlihat, 400); }).subscribe();
     const ch4 = supabase.channel('dash-notif-reviews-v2').on('postgres_changes', { event: '*', schema: 'public', table: 'form_reviews' }, () => { setTimeout(fetchAllJikaTerlihat, 400); }).subscribe();
-    const ch5 = supabase.channel(`dash-notif-personal-${currentUser.id}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${currentUser.id}` }, () => { setTimeout(fetchAllJikaTerlihat, 400); }).subscribe();
+    const ch5 = supabase.channel(`dash-notif-personal-${currentUser.id}`).on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'notifications',
+      filter: `user_id=eq.${currentUser.id}`,
+    }, () => { setTimeout(fetchAllJikaTerlihat, 400); }).subscribe();
     return () => { supabase.removeChannel(ch1); supabase.removeChannel(ch2); supabase.removeChannel(ch3); supabase.removeChannel(ch4); supabase.removeChannel(ch5); };
   }, [fetchAll]);
 

@@ -50,6 +50,8 @@ export function formAktivitasAwal() {
   };
 }
 
+export type IsianAktivitas = ReturnType<typeof formAktivitasAwal>;
+
 export function formPenggunaAwal() {
   return {
     username: "",

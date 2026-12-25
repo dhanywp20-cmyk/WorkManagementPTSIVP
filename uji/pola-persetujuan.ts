@@ -28,7 +28,7 @@ const MEMAKAI: Record<string, RegExp> = {
   'reminder-schedule/_components/modal/ApproveAssignModals.tsx': /PilihPenugasan/,
   'reminder-schedule/_components/modal/RejectReasonModal.tsx': /ModalTolak/,
   'reminder-schedule/_components/modal/PopupRingkas.tsx': /ModalSetujui/,
-  'reminder-schedule/_components/detail/ReminderDetailPopup.tsx': /TombolSetujui/,
+  'reminder-schedule/_components/detail/AksiDetailJadwal.tsx': /TombolSetujui/,
   'form-require-project/_components/modal/AssignPTSModal.tsx': /PilihPenugasan/,
   'form-require-project/_components/modal/ModalApproveInternal.tsx': /ModalSetujui/,
   'form-require-project/_components/halaman/ModalTolakRequest.tsx': /ModalTolak/,

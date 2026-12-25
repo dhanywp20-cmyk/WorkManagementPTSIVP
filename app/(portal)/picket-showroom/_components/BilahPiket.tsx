@@ -13,8 +13,15 @@ export function NavigasiMinggu({ wLabel, wLabel2, isCurrWeek, setWeekStart }: {
 }) {
   return (
     <div className="flex items-center gap-1">
-      <button onClick={()=>setWeekStart(d=>addDays(d,-28))} className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50">‹‹</button>
-      <button aria-label="Sebelumnya" onClick={()=>setWeekStart(d=>addDays(d,-14))} className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-base text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50">‹</button>
+      <button
+        onClick={()=>setWeekStart(d=>addDays(d,-28))}
+        className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50"
+      >‹‹</button>
+      <button
+        aria-label="Sebelumnya"
+        onClick={()=>setWeekStart(d=>addDays(d,-14))}
+        className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-base text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50"
+      >‹</button>
       <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg" style={{background:'rgba(220,38,38,0.07)',border:'1px solid rgba(220,38,38,0.2)'}}>
         <div className="flex flex-col">
           <span className="text-[11px] font-bold text-red-700 leading-tight">{wLabel}</span>
@@ -22,8 +29,15 @@ export function NavigasiMinggu({ wLabel, wLabel2, isCurrWeek, setWeekStart }: {
         </div>
         {!isCurrWeek&&<button onClick={()=>setWeekStart(getMonday(new Date()))} className="text-[10px] font-bold px-2 py-1 rounded-lg text-white shrink-0" style={{background:'#dc2626'}}>Ini</button>}
       </div>
-      <button aria-label="Berikutnya" onClick={()=>setWeekStart(d=>addDays(d,14))} className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-base text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50">›</button>
-      <button onClick={()=>setWeekStart(d=>addDays(d,28))} className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50">››</button>
+      <button
+        aria-label="Berikutnya"
+        onClick={()=>setWeekStart(d=>addDays(d,14))}
+        className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-base text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50"
+      >›</button>
+      <button
+        onClick={()=>setWeekStart(d=>addDays(d,28))}
+        className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50"
+      >››</button>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase, User, Material, buildFolderTree, DialogState } from '../shared';
 import { logAudit } from '@/lib/audit/catat';
-import { getFolderColor } from './MateriPage';
+import { getFolderColor } from '../warna-folder';
 
 export interface MateriPageKonteks {
   isAdmin: boolean;

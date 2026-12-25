@@ -35,7 +35,11 @@ export interface IsiTechNoteProps {
   year: number;
 }
 
-export function IsiTechNote({ canManage, currentUser, fetchError, fetchNotes, filterStatus, filtered, folders, loading, openDetail, pendingCount, search, selectedFolder, setFilterStatus, setSearch, setSelectedFolder, setShowFolderDrawer, setShowFolderModal, setTab, showFolderDrawer, tab, technotes, year }: IsiTechNoteProps) {
+export function IsiTechNote({
+  canManage, currentUser, fetchError, fetchNotes, filterStatus, filtered, folders, loading, openDetail, pendingCount, search,
+  selectedFolder, setFilterStatus, setSearch, setSelectedFolder, setShowFolderDrawer, setShowFolderModal, setTab,
+  showFolderDrawer, tab, technotes, year,
+}: IsiTechNoteProps) {
   return (
     <>
       <div className="flex flex-1 overflow-hidden">
@@ -84,7 +88,11 @@ export function IsiTechNote({ canManage, currentUser, fetchError, fetchNotes, fi
                   <option value="revision">Perlu Revisi</option>
                   <option value="rejected">Ditolak</option>
                 </select>
-                <TombolEkspor label={false} jumlah={filtered.length} data={() => dataEksporTechNote(filtered, folders, year, [['Cari', search], ['Status', filterStatus === 'all' ? '' : filterStatus], ['Folder', folders.find(f => f.id === selectedFolder)?.name ?? '']])} />
+                <TombolEkspor
+                  label={false}
+                  jumlah={filtered.length}
+                  data={() => dataEksporTechNote(filtered, folders, year, [['Cari', search], ['Status', filterStatus === 'all' ? '' : filterStatus], ['Folder', folders.find(f => f.id === selectedFolder)?.name ?? '']])}
+                />
               </div>
             </div>
 

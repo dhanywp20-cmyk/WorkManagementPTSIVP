@@ -1,95 +1,27 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Loader2, Lock, Pause, Trophy, Users, X } from 'lucide-react';
+import { Loader2, Lock, Pause, Users } from 'lucide-react';
 import type { Pilihan } from '@/lib/kuis/kelas-eksternal';
 import {
-  BilahSoal, BilahWaktu, HIJAU, HitungMundur, LatarKuis, LogoEvent, MERAH, PILIHAN_KUIS, Podium,
-  WARNA_PILIHAN, formatPoin, ukuranTeks, useDetak, useJamServer,
+  BilahSoal, HIJAU, HitungMundur, LatarKuis, LogoEvent, MERAH, formatPoin
 } from '@/components/kuis-live/Tema';
-import { panggilKelas, simpanTokenPeserta, type InfoLive } from './api';
-import { ISIAN_KOSONG, IsianTambahan, isianLengkap, type NilaiIsian } from './IsianPeserta';
+import { type InfoLive } from './api';
+import { IsianTambahan, isianLengkap } from './IsianPeserta';
 import { GambarSoal } from '@/components/fitur/GambarSoal';
 import { PutaranMemuat } from '@/components/ui/LoadingScreen';
-
-type JawabanLokal = { sesi: number; indeks: number; mulai: number | null; pilihan: Pilihan; galat?: string };
+import { TahapJawab } from './kuis/TahapJawab';
+import { TahapTunggu } from './kuis/TahapTunggu';
+import { TahapHasil } from './kuis/TahapHasil';
+import { TahapPapan } from './kuis/TahapPapan';
+import { TahapPodium } from './kuis/TahapPodium';
+import { useKuisLive } from './kuis/useKuisLive';
 
 export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
-  const [info, setInfo] = useState(awal);
-  const [nama, setNama] = useState('');
-  const [isian, setIsian] = useState<NilaiIsian>(ISIAN_KOSONG);
-  const [sibuk, setSibuk] = useState(false);
-  const [pesan, setPesan] = useState('');
-  const [lokal, setLokal] = useState<JawabanLokal | null>(null);
-  const { catat, sekarang } = useJamServer();
-  const sedangMuat = useRef(false);
-  const muatLagi = useRef(false);
 
-  const segarkan = useCallback(async () => {
-    if (sedangMuat.current) { muatLagi.current = true; return; }
-    sedangMuat.current = true;
-    try {
-      do {
-        muatLagi.current = false;
-        const t0 = Date.now();
-        const r = await panggilKelas<InfoLive>(token);
-        if (r.ok && r.data.live) { catat(r.data.live.sekarang, t0, Date.now()); setInfo(r.data); }
-      } while (muatLagi.current);
-    } finally { sedangMuat.current = false; }
-  }, [token, catat]);
-
-  useEffect(() => { void segarkan(); }, [segarkan]);
-
-  const live = info.live;
-  useEffect(() => {
-    const jeda = live.tahap === 'selesai' ? 15_000 : live.tahap === 'lobi' ? 3_000 : 5_000;
-    const t = window.setInterval(() => { if (document.visibilityState === 'visible') void segarkan(); }, jeda);
-    const kembali = () => { if (document.visibilityState === 'visible') void segarkan(); };
-    document.addEventListener('visibilitychange', kembali);
-    return () => { window.clearInterval(t); document.removeEventListener('visibilitychange', kembali); };
-  }, [live.tahap, segarkan]);
-
-  useEffect(() => {
-    if (!live.akhirMs || live.tahap === 'siap') return;
-    const tunggu = live.akhirMs + 200 + Math.random() * 600 - sekarang();
-    const t = window.setTimeout(() => void segarkan(), Math.max(0, tunggu));
-    return () => window.clearTimeout(t);
-  }, [live.tahap, live.akhirMs, live.indeks, segarkan, sekarang]);
-
-  useDetak(live.tahap === 'siap' || live.tahap === 'soal', 200);
-
-  const kini = live.jedaMs ?? sekarang();
-  const dijeda = !!live.jedaMs;
-  const tahap = live.tahap === 'siap' && live.mulaiMs && kini >= live.mulaiMs ? 'soal' : live.tahap;
-  const waktuHabis = tahap === 'soal' && !!live.tutupMs && kini >= live.tutupMs;
-  const lokalIni = lokal && lokal.sesi === live.sesi && lokal.indeks === live.indeks && lokal.mulai === live.mulaiMs ? lokal : null;
-  const pilihanku: Pilihan | null = live.jawabanSaya?.pilihan ?? (lokalIni && !lokalIni.galat ? lokalIni.pilihan : null);
-  const tema = info.kelas.tema;
-
-  const jawab = async (p: Pilihan) => {
-    if (pilihanku || lokalIni || waktuHabis || dijeda) return;
-    const k: JawabanLokal = { sesi: live.sesi, indeks: live.indeks, mulai: live.mulaiMs, pilihan: p };
-    setLokal(k); setPesan('');
-    try { navigator.vibrate?.(30); } catch {  }
-    for (let coba = 0; coba < 3; coba++) {
-      const r = await panggilKelas<{ pilihan: Pilihan }>(token, { aksi: 'jawab', indeks: k.indeks, pilihan: p });
-      if (r.ok) { setLokal({ ...k, pilihan: r.data.pilihan }); return; }
-      if (r.status === 401) { setLokal(null); void segarkan(); return; }
-      if (r.status >= 400 && r.status < 500) { setLokal({ ...k, galat: r.data.error || 'Jawaban tidak terkirim.' }); return; }
-      await new Promise(res => setTimeout(res, 500));
-    }
-    setLokal(null);
-    setPesan('Koneksi terputus - tekan jawaban Anda lagi.');
-  };
-
-  const masuk = async () => {
-    setSibuk(true); setPesan('');
-    const r = await panggilKelas<{ token: string; nama: string }>(token, { aksi: 'daftar', nama, ...isian });
-    if (!r.ok) { setSibuk(false); setPesan(r.data.error || 'Gagal masuk.'); return; }
-    simpanTokenPeserta(token, r.data.token);
-    await segarkan();
-    setSibuk(false);
-  };
+  const {
+    info, nama, setNama, isian, setIsian, sibuk, pesan, live, kini, dijeda, tahap, waktuHabis, lokalIni, pilihanku,
+    tema, jawab, masuk,
+  } = useKuisLive({ awal, token });
 
   if (!info.peserta) {
     const buka = info.status === 'buka';
@@ -181,100 +113,23 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
           )}
 
           {tahap === 'soal' && !pilihanku && !lokalIni && !waktuHabis && live.soal && (
-            <div className="flex-1 flex flex-col gap-3">
-              <BilahWaktu sisaMs={(live.tutupMs ?? 0) - kini} durasiMs={live.detik * 1000} />
-              <p className="rounded-2xl bg-white text-slate-900 px-4 py-3.5 text-center text-[17px] sm:text-[20px] font-extrabold leading-snug shadow-lg">{live.soal.teks}</p>
-              <GambarSoal url={live.soal.gambar} tinggi="max-h-40 sm:max-h-56" />
-              <div className="flex-1 grid grid-cols-2 gap-2.5 sm:gap-3 auto-rows-fr min-h-[48vh]">
-                {PILIHAN_KUIS.map(p => (
-                  <button key={p} type="button" onClick={() => void jawab(p)} aria-label={`Pilihan ${p}: ${live.soal!.pilihan[p]}`} disabled={dijeda}
-                    className="rounded-2xl p-3 flex items-center justify-center text-center shadow-[0_6px_0_rgba(0,0,0,.25)] active:translate-y-1 active:shadow-[0_2px_0_rgba(0,0,0,.25)] transition-transform disabled:opacity-45 disabled:active:translate-y-0"
-                    style={{ backgroundColor: WARNA_PILIHAN[p] }}>
-                    <span className="font-extrabold leading-snug line-clamp-5 wrap-break-word"
-                      style={{ fontSize: ukuranTeks(live.soal!.pilihan[p], [[25, 20], [60, 17], [9999, 15]]) }}>{live.soal!.pilihan[p]}</span>
-                  </button>
-                ))}
-              </div>
-              {pesan && <p className="rounded-xl bg-black/35 px-3 py-2 text-center text-[13px] font-bold">{pesan}</p>}
-            </div>
+            <TahapJawab live={live} soal={live.soal} kini={kini} jawab={jawab} dijeda={dijeda} pesan={pesan} />
           )}
 
           {tahap === 'soal' && (pilihanku || lokalIni || waktuHabis) && (
-            <div className="m-auto text-center space-y-5 max-w-sm">
-              {pilihanku ? (
-                <>
-                  <div className="mx-auto max-w-xs rounded-2xl px-5 py-5 shadow-xl" style={{ backgroundColor: WARNA_PILIHAN[pilihanku] }}>
-                    <p className="text-[18px] font-extrabold leading-snug wrap-break-word">{live.soal?.pilihan[pilihanku]}</p>
-                  </div>
-                  <p className="text-[26px] font-black drop-shadow-sm">Jawaban terkirim!</p>
-                  <p className="text-[14px] font-bold text-white/85">Menunggu hasil jawaban peserta lain.</p>
-                </>
-              ) : (
-                <>
-                  <p className="text-[28px] font-black drop-shadow-sm">{lokalIni?.galat ?? 'Waktu habis!'}</p>
-                  <p className="text-[14px] font-bold text-white/85">Menunggu hasil…</p>
-                </>
-              )}
-              <Loader2 size={30} className="mx-auto animate-spin text-white/80" />
-            </div>
+            <TahapTunggu pilihanku={pilihanku} live={live} lokalIni={lokalIni} />
           )}
 
           {tahap === 'hasil' && (
-            <div className="m-auto text-center space-y-4 max-w-sm w-full">
-              <div className="mx-auto w-24 h-24 rounded-full bg-white/20 border-4 border-white flex items-center justify-center">
-                {benar ? <Check size={56} strokeWidth={3.5} /> : <X size={56} strokeWidth={3.5} />}
-              </div>
-              <p className="text-[34px] font-black drop-shadow-sm">{benar ? 'Benar!' : live.jawabanSaya ? 'Salah' : 'Waktu habis'}</p>
-              {benar
-                ? <p className="inline-block rounded-xl bg-black/30 px-5 py-2 text-[24px] font-black tabular-nums">+{formatPoin(live.jawabanSaya && 'poin' in live.jawabanSaya ? live.jawabanSaya.poin : 0)}</p>
-                : kunci && live.soal && (
-                  <div className="rounded-2xl bg-black/25 p-3 space-y-2">
-                    <p className="text-[12px] font-black uppercase tracking-wider text-white/80">Jawaban benar</p>
-                    <div className="rounded-xl px-4 py-3 text-center" style={{ backgroundColor: WARNA_PILIHAN[kunci] }}>
-                      <span className="text-[16px] font-extrabold leading-snug wrap-break-word">{live.soal.pilihan[kunci]}</span>
-                    </div>
-                  </div>
-                )}
-              {posisi && <KeteranganPosisi posisi={posisi} />}
-            </div>
+            <TahapHasil benar={benar} live={live} kunci={kunci} posisi={posisi} />
           )}
 
           {tahap === 'papan' && (
-            <div className="m-auto w-full max-w-md space-y-4">
-              <p className="text-center text-[26px] font-black drop-shadow-sm">Papan Skor</p>
-              <ol className="space-y-2">
-                {(live.papan ?? []).map((b, i) => (
-                  <li key={i} className="flex items-center gap-3 rounded-xl bg-white text-slate-900 px-3 py-2.5 shadow-md">
-                    <span className="w-7 text-center text-[16px] font-black tabular-nums">{b.peringkat}</span>
-                    <span className="flex-1 min-w-0 truncate text-[15px] font-extrabold">{b.nama}</span>
-                    <span className="text-[15px] font-black tabular-nums">{formatPoin(b.poin)}</span>
-                  </li>
-                ))}
-              </ol>
-              {posisi && <KeteranganPosisi posisi={posisi} />}
-            </div>
+            <TahapPapan live={live} posisi={posisi} />
           )}
 
           {tahap === 'selesai' && (
-            <div className="m-auto w-full max-w-md space-y-6 text-center">
-              {posisi && posisi.peringkat <= 3 && posisi.poin > 0 ? (
-                <div className="space-y-1">
-                  <Trophy size={48} className="mx-auto text-[#ffd34d] drop-shadow-sm" />
-                  <p className="text-[30px] font-black drop-shadow-sm">Juara {posisi.peringkat}!</p>
-                </div>
-              ) : (
-                <p className="text-[26px] font-black drop-shadow-sm">Kuis selesai!</p>
-              )}
-              {(live.papan ?? []).length > 0 && <Podium juara={(live.papan ?? []).slice(0, 3)} />}
-              {posisi && (
-                <div className="rounded-2xl bg-white text-slate-900 p-4 shadow-xl">
-                  <p className="text-[13px] font-bold text-slate-500">Peringkat Anda</p>
-                  <p className="text-[34px] font-black tabular-nums leading-tight">{posisi.peringkat}<span className="text-[16px] text-slate-500"> dari {posisi.jumlah}</span></p>
-                  <p className="text-[14px] font-bold text-slate-600 tabular-nums">{formatPoin(posisi.poin)} poin · {posisi.benar} dari {live.total} benar</p>
-                </div>
-              )}
-              <p className="text-[12.5px] font-bold text-white/80">Terima kasih atas partisipasinya.</p>
-            </div>
+            <TahapPodium posisi={posisi} live={live} />
           )}
         </main>
 
@@ -284,18 +139,5 @@ export function KuisLive({ token, awal }: { token: string; awal: InfoLive }) {
         </footer>
       </div>
     </LatarKuis>
-  );
-}
-
-function KeteranganPosisi({ posisi }: { posisi: { peringkat: number; jumlah: number; poin: number; atas: { nama: string; selisih: number } | null } }) {
-  return (
-    <div className="inline-block rounded-2xl bg-black/30 px-4 py-2.5">
-      <p className="text-[16px] font-black">Peringkat {posisi.peringkat} dari {posisi.jumlah}</p>
-      <p className="text-[13px] font-bold text-white/85">
-        {posisi.atas
-          ? <>{formatPoin(posisi.atas.selisih)} poin di belakang <span className="font-black text-white">{posisi.atas.nama}</span></>
-          : posisi.poin > 0 ? 'Anda di peringkat pertama' : 'Skor diperbarui di soal berikutnya'}
-      </p>
-    </div>
   );
 }

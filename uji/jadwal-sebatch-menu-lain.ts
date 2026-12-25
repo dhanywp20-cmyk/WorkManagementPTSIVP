@@ -32,7 +32,7 @@ cek(/hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/_kerangka/useJumlah
 cek(/satuPerJadwal\(\(remRes\.data/.test(baca('app/(portal)/dashboard/_components/widgets/SalesAnalyticsWidget.tsx')), 'widget Sales Analytics per jadwal');
 const an = baca('app/analytics-dashboard/_components/useAnalyticsPlatform.ts');
 cek(/pendingReminders = jadwalUnik\.filter/.test(an) && /due_date === today\)/.test(an), 'Analytics Dashboard: pending per jadwal, jadwal hari ini tetap per hari');
-const dg = baca('app/api/cron/digest/route.ts');
+const dg = ['tenggat', 'tiket', 'insight-mingguan'].map(n => baca(`app/api/cron/digest/_briefing/${n}.ts`)).join('\n');
 cek(/for \(const r of satuPerJadwal\(daftar\)\)/.test(dg) && /satuPerJadwal\(\(rTahap/.test(dg) && /satuPerJadwal\(\(rLewat/.test(dg), 'digest: daftar per orang, eskalasi tahap & insight mingguan per jadwal');
 const ana = baca('lib/integrasi/analisa.ts');
 cek(/masihBerjalan/.test(ana) && /satuPerJadwal\(cek\('jadwal periode'/.test(ana), 'analisa: jadwal yang masih berjalan tidak dihitung terlambat');

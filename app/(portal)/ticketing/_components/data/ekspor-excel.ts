@@ -19,7 +19,12 @@ export function eksporExcel({ filteredTickets, currentUserTeamType, stats, isTic
     const isServicesExport = currentUserTeamType === "Team Services";
     const border = { top: { style: "thin", color: { rgb: "D1D5DB" } }, bottom: { style: "thin", color: { rgb: "D1D5DB" } }, left: { style: "thin", color: { rgb: "D1D5DB" } }, right: { style: "thin", color: { rgb: "D1D5DB" } } };
     const boldBorder = { top: { style: "thin", color: { rgb: "000000" } }, bottom: { style: "thin", color: { rgb: "000000" } }, left: { style: "thin", color: { rgb: "000000" } }, right: { style: "thin", color: { rgb: "000000" } } };
-    const hdrStyle = { font: { name: "Arial", bold: true, sz: 11, color: { rgb: "FFFFFF" } }, fill: { fgColor: { rgb: "1E3A5F" }, patternType: "solid" }, alignment: { horizontal: "center", vertical: "center", wrapText: true }, border: boldBorder };
+    const hdrStyle = {
+      font: { name: "Arial", bold: true, sz: 11, color: { rgb: "FFFFFF" } },
+      fill: { fgColor: { rgb: "1E3A5F" }, patternType: "solid" },
+      alignment: { horizontal: "center", vertical: "center", wrapText: true },
+      border: boldBorder,
+    };
     const secHdrStyle = { font: { name: "Arial", bold: true, sz: 10, color: { rgb: "FFFFFF" } }, fill: { fgColor: { rgb: "2563EB" }, patternType: "solid" }, alignment: { horizontal: "center", vertical: "center" }, border: boldBorder };
     const cellStyle = { font: { name: "Arial", sz: 10 }, alignment: { vertical: "center", wrapText: true }, border };
     const altStyle = { ...cellStyle, fill: { fgColor: { rgb: "EFF6FF" }, patternType: "solid" } };
@@ -87,9 +92,17 @@ export function eksporExcel({ filteredTickets, currentUserTeamType, stats, isTic
       XLSX.utils.book_append_sheet(wb, ws, "📊 Dashboard");
     }
     {
-      const headers = ["No.", "Project Name", "Alamat", "Nama & Telepon Customer", "Sales", "Issue / Masalah", "Deskripsi", "SN Unit", "Product", "Handler (Assigned To)", "Status PTS", "Status Services", "Current Team", "Tgl Ticket", "Dibuat Oleh", "Dibuat Pada", "Jumlah Activity Log"];
+      const headers = [
+        "No.", "Project Name", "Alamat", "Nama & Telepon Customer", "Sales", "Issue / Masalah", "Deskripsi", "SN Unit", "Product",
+        "Handler (Assigned To)", "Status PTS", "Status Services", "Current Team", "Tgl Ticket", "Dibuat Oleh", "Dibuat Pada",
+        "Jumlah Activity Log",
+      ];
       const COLS = headers.length;
-      const data: Sel[][] = [[c(isServicesExport ? "📋 DATA TICKET - TEAM SERVICES" : "📋 DATA SEMUA TICKET", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)], row(COLS), headers.map((h) => c(h, hdrStyle))];
+      const data: Sel[][] = [
+        [c(isServicesExport ? "📋 DATA TICKET - TEAM SERVICES" : "📋 DATA SEMUA TICKET", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)],
+        row(COLS),
+        headers.map((h) => c(h, hdrStyle)),
+      ];
       exportTickets.forEach((t: Ticket, idx: number) => {
         const rs = idx % 2 === 0 ? cellStyle : altStyle;
         const overdue = isTicketOverdue(t);
@@ -106,14 +119,21 @@ export function eksporExcel({ filteredTickets, currentUserTeamType, stats, isTic
       });
       const ws = XLSX.utils.aoa_to_sheet(data);
       ws["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: COLS - 1 } }];
-      ws["!cols"] = [{ wch: 5 }, { wch: 28 }, { wch: 30 }, { wch: 28 }, { wch: 22 }, { wch: 28 }, { wch: 38 }, { wch: 18 }, { wch: 22 }, { wch: 22 }, { wch: 20 }, { wch: 20 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 22 }, { wch: 10 }];
+      ws["!cols"] = [
+        { wch: 5 }, { wch: 28 }, { wch: 30 }, { wch: 28 }, { wch: 22 }, { wch: 28 }, { wch: 38 }, { wch: 18 }, { wch: 22 },
+        { wch: 22 }, { wch: 20 }, { wch: 20 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 22 }, { wch: 10 },
+      ];
       ws["!rows"] = [{ hpt: 28 }, { hpt: 6 }, { hpt: 32 }];
       XLSX.utils.book_append_sheet(wb, ws, "📋 Semua Ticket");
     }
     {
       const headers = ["No.", "Project Name", "Issue", "Status Ticket", "Handler", "Team", "Action Taken", "Notes", "Status Baru", "Ke Services?", "File Lampiran", "Waktu Activity"];
       const COLS = headers.length;
-      const data: Sel[][] = [[c(isServicesExport ? "📝 ACTIVITY LOG - TEAM SERVICES" : "📝 DETAIL ACTIVITY LOG", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)], row(COLS), headers.map((h) => c(h, hdrStyle))];
+      const data: Sel[][] = [
+        [c(isServicesExport ? "📝 ACTIVITY LOG - TEAM SERVICES" : "📝 DETAIL ACTIVITY LOG", { ...titleStyle, font: { name: "Arial", bold: true, sz: 14, color: { rgb: "1E3A5F" } } }), ...row(COLS - 1)],
+        row(COLS),
+        headers.map((h) => c(h, hdrStyle)),
+      ];
       let rowIdx = 0;
       exportTickets.forEach((ticket: Ticket) => {
         if (!ticket.activity_logs || ticket.activity_logs.length === 0) {

@@ -96,7 +96,10 @@ export function AksiTerpilih({ a }: { a: AlatDesain }) {
       <Menu label="Susun: ratakan, sebar, larik, salin ke dinding lain, cermin, larik melingkar, tempel ke dinding, salin ke ruang lain" ikon={LayoutGrid} lebar="w-80" onBuka={v => { if (!v) setLarikBuka(false); }}>
         {banyak ? (<>
           <JudulMenu>Ratakan & sebar · {ids.length} benda</JudulMenu>
-          {([['Kiri-kanan', 'x', [AlignStartVertical, AlignCenterVertical, AlignEndVertical], StretchHorizontal], ['Depan-belakang', 'z', [AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal], StretchVertical]] as const).map(([l, s, ik, Sebar]) => (
+          {([
+            ['Kiri-kanan', 'x', [AlignStartVertical, AlignCenterVertical, AlignEndVertical], StretchHorizontal],
+            ['Depan-belakang', 'z', [AlignStartHorizontal, AlignCenterHorizontal, AlignEndHorizontal], StretchVertical],
+          ] as const).map(([l, s, ik, Sebar]) => (
             <div key={s} className="flex items-center gap-0.5 px-2.5 pb-1">
               <span className="flex-1 text-[12.5px] text-slate-600">{l}</span>
               {(['awal', 'tengah', 'akhir'] as const).map((c, i) => {

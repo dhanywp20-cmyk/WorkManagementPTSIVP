@@ -55,7 +55,9 @@ export function isiPanggung(p: Panggung, o: OpsiGambar, id: string, diagonal: st
     defs,
     `<rect x="${n(d.x)}" y="${n(d.y)}" width="${n(d.w)}" height="${n(d.h)}" fill="url(#${id}-dinding)"/>`,
     `<g stroke="#94a3b8" stroke-width="1.5">${garis(X(-1.5), lantai, d.x + d.w + 20, lantai)}</g>`,
-    o.penggaris ? `<g stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3 3">${garis(u.x, u.y, u.x, p.garisAtas - 8)}${garis(u.x + u.w, u.y, u.x + u.w, p.garisAtas - 8)}${garis(u.x + u.w, u.y, xTinggi + 8, u.y)}${garis(u.x + u.w, u.y + u.h, xTinggi + 8, u.y + u.h)}</g>` : '',
+    o.penggaris
+      ? `<g stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3 3">${garis(u.x, u.y, u.x, p.garisAtas - 8)}${garis(u.x + u.w, u.y, u.x + u.w, p.garisAtas - 8)}${garis(u.x + u.w, u.y, xTinggi + 8, u.y)}${garis(u.x + u.w, u.y + u.h, xTinggi + 8, u.y + u.h)}</g>`
+      : '',
     ...kotak.map(k => isiLayar(k, id, o.konten)),
     multi ? kotak.map(k => `<text x="${n(k.x + 4)}" y="${n(k.y - 6 * t)}" font-size="${n(11 * t)}" font-weight="700" fill="#1e3a8a" font-family="${HURUF}">${esc(k.nama)}</text>`).join('') : '',
   ];

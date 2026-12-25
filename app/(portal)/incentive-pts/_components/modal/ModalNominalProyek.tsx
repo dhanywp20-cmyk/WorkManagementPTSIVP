@@ -23,7 +23,13 @@ export function ModalNominalProyek({ handleSaveNominal, nominalBast, nominalProj
     <>
       {nominalProject && (
       <ModalPortal>
-        <div role="dialog" aria-modal="true" style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }} className="fixed inset-0 flex items-center justify-center z-1100 p-4" onClick={e => { if (e.target === e.currentTarget) setNominalProject(null); }}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }}
+          className="fixed inset-0 flex items-center justify-center z-1100 p-4"
+          onClick={e => { if (e.target === e.currentTarget) setNominalProject(null); }}
+        >
           <div className="bg-white rounded-kartu shadow-modal w-full max-w-md overflow-hidden">
             <div className="px-5 py-4 bg-white border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-800"><IkonTeks nama="💰" />Input Nominal Incentive</h3>

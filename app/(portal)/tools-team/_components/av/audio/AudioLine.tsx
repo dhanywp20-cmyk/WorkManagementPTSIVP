@@ -34,7 +34,12 @@ export function AudioLine() {
     `Kabel ${f(panjang, 0)} m ${luas} mm²: rugi ${f(kabel.rugiDb, 2)} dB (${f(kabel.hilangPersen, 1)}%)${saran ? `, saran ≥ ${saran} mm²` : ''}`,
   ].join('\n');
   const lembar = () => lembarAV(`Audio · Line ${v} V`,
-    [['Tegangan line', `${v} V`], ['Jumlah speaker', String(h.jumlahSpeaker)], ['Kabel', `${f(panjang, 0)} m · ${luas} mm²`], ['Amplifier terpasang', amp > 0 ? `${f(amp, 0)} W${namaAmp ? ` · ${namaAmp}` : ''}` : 'belum ditentukan (pakai saran)']],
+    [
+      ['Tegangan line', `${v} V`],
+      ['Jumlah speaker', String(h.jumlahSpeaker)],
+      ['Kabel', `${f(panjang, 0)} m · ${luas} mm²`],
+      ['Amplifier terpasang', amp > 0 ? `${f(amp, 0)} W${namaAmp ? ` · ${namaAmp}` : ''}` : 'belum ditentukan (pakai saran)'],
+    ],
     [['Total tap', `${f(h.totalW, 0)} W`], ['Amplifier minimum (+25%)', `${f(h.butuhW, 0)} W`], ['Amplifier saran', h.ampW ? `${h.ampW} W` : '> 2000 W (bagi zona)', true], ['Beban amplifier', ampPakai ? `${f(beban.persen, 0)}% · ${ketBeban}` : '-', true],
       ['Impedansi line', `${f(h.bebanOhm, 1)} Ω`], ['Rugi kabel', `${f(kabel.rugiDb, 2)} dB (${f(kabel.hilangPersen, 1)}%)`, true], ['Kabel saran (≤1 dB)', saran ? `≥ ${saran} mm²` : 'bagi zona / naikkan tegangan']],
     CATATAN,

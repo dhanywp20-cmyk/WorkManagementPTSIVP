@@ -35,13 +35,21 @@ export function KartuAnalisis({ a }: { a: AlatDesain }) {
                     ket={a.cukup ? 'ukuran layar cukup' : `kurang ${f((a.tinggiPerlu - a.gambar.h) * 100, 0)} cm`} nada={a.cukup ? 'baik' : 'buruk'} />
                   <Nilai label="Sudut pandang maks" nilai={f(a.sudutMaks, 0)} satuan="°" ket={a.sudutMaks > sudutNyaman ? 'ada kursi terlalu menyamping' : `nyaman (≤${sudutNyaman}°)`} nada={a.sudutMaks > sudutNyaman ? 'awas' : 'baik'} />
                   {a.d.jenis === 'led' && a.d.pitch
-                    ? <Nilai label="Penonton terdekat" nilai={f(a.terdekat, 1)} satuan="m" ket={a.terdekat < a.d.pitch ? `di bawah jarak min P${a.d.pitch} (${a.d.pitch} m)` : 'aman untuk pitch ini'} nada={a.terdekat < a.d.pitch ? 'buruk' : 'baik'} />
+                    ? <Nilai
+                      label="Penonton terdekat"
+                      nilai={f(a.terdekat, 1)}
+                      satuan="m"
+                      ket={a.terdekat < a.d.pitch ? `di bawah jarak min P${a.d.pitch} (${a.d.pitch} m)` : 'aman untuk pitch ini'}
+                      nada={a.terdekat < a.d.pitch ? 'buruk' : 'baik'}
+                    />
                     : <Nilai label="Penonton terdekat" nilai={f(a.terdekat, 1)} satuan="m" />}
                 </div>
               )}
             </div>
           ))}
-        <Catatan>Posisi penonton diambil dari kursi (atau sekeliling meja bila belum ada kursi) di ruang yang sama dengan display. Aturan 4-6-8: jarak terjauh maksimal 4/6/8× tinggi gambar untuk konten detail/analitis/umum - atau faktor custom sesuai standar proyek.</Catatan>
+        <Catatan>
+          Posisi penonton diambil dari kursi (atau sekeliling meja bila belum ada kursi) di ruang yang sama dengan display. Aturan 4-6-8: jarak terjauh maksimal 4/6/8× tinggi gambar untuk konten detail/analitis/umum - atau faktor custom sesuai standar proyek.
+        </Catatan>
       </Kartu>
     </>
   );

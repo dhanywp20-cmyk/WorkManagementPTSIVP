@@ -8,10 +8,12 @@ import type { HasilPaginasi } from '@/components/ui/Paginasi';
 import type { TeamUser } from '@/lib/jadwal/tampilan';
 import type { CSSProperties } from 'react';
 import { ViewIconBtn, RescheduleIconBtn, ApproveIconBtn, DeleteIconBtn, ActionGroup, Paginasi } from '@/components';
-import { StatusBadge } from './Badges';
 import { REVIEW_TRIGGER_CATEGORIES, INCENTIVE_TRIGGER_CATEGORIES, CATEGORY_CONFIG, formatDatetime, isDueToday, layakIncentive, diluarIncentive } from '../shared';
 import { saudaraBatch, menungguSupervisor } from './olah-data';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { SelPetugas } from './SelPetugas';
+import { SelStatusJadwal } from './SelStatusJadwal';
+import { SelTanggalJadwal } from './SelTanggalJadwal';
 
 export interface TabelJadwalProps {
   selectMode: boolean;
@@ -173,83 +175,9 @@ export function TabelJadwal({
                   <div className="text-xs font-semibold text-gray-700 leading-tight truncate">{r.sales_name || '—'}</div>
                   {r.sales_division && <div className="text-[11px] text-purple-600 font-semibold truncate mt-0.5">{r.sales_division}</div>}
                 </td>
-                <td className="px-3 py-3 border-r border-gray-200 align-middle overflow-hidden">
-                  <div className="flex flex-nowrap gap-0.5">
-                    {uniqueAssignNames.slice(0, 3).map(name => (
-                      <div key={name} title={name}
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-white shrink-0"
-                        style={{ background: 'linear-gradient(135deg,#7c3aed,#6d28d9)' }}>
-                        {name?.charAt(0)?.toUpperCase() || '?'}
-                      </div>
-                    ))}
-                    {uniqueAssignNames.length > 3 && (
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold bg-gray-100 text-gray-600 shrink-0">+{uniqueAssignNames.length - 3}</div>
-                    )}
-                  </div>
-                  {uniqueAssignNames.length === 1
-                    ? <span className="text-[11px] font-bold text-gray-800 block mt-0.5 truncate">{uniqueAssignNames[0]}</span>
-                    : <span className="text-[10px] text-gray-500 mt-0.5 block">{uniqueAssignNames.length} orang</span>
-                  }
-                </td>
-                <td className="px-3 py-3 border-r border-gray-200 align-middle">
-                  {(() => {
-                    const counts: Record<string,number> = {};
-                    for (const gr of group) counts[gr.status] = (counts[gr.status]||0)+1;
-                    const entries = Object.entries(counts);
-                    if (entries.length === 1) {
-                      return <>
-                        <StatusBadge status={group[0].status} />
-                        {group[0].wa_sent_h1 && <p className="text-[10px] font-bold text-green-700 mt-0.5"><IkonTeks nama="✅" />WA H-1</p>}
-                      </>;
-                    }
-                    return (
-                      <div className="space-y-0.5">
-                        {entries.map(([s,n]) => (
-                          <div key={s} className="flex items-center gap-1">
-                            <StatusBadge status={s as any} />
-                            <span className="text-[10px] text-gray-500 font-bold">{n}×</span>
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  })()}
-                  {!group[0].assigned_to && group[0].notes?.includes('[REQUEST SALES]') && (
-                    group[0].routing_status === 'internal_review'
-                      ? <span className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 text-[10px] font-bold text-white" style={{ background: '#f59e0b' }} title="Menunggu review Sales Internal sebelum Admin bisa proses">
-                          <IkonTeks nama="🔍" />Review: {guestUsers.find(g => g.id === group[0].internal_sales_id)?.full_name ?? '—'}
-                        </span>
-                      : <span className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 text-[10px] font-bold text-white" style={{ background: '#2563eb' }}
-                          title={group[0].created_by ? `Diinput oleh: ${group[0].created_by}${group[0].sales_name ? ` - atas nama Sales: ${group[0].sales_name}` : ''}` : undefined}>
-                          <IkonTeks nama="📩" />Req. Sales
-                        </span>
-                  )}
-                </td>
-                <td className="px-2 py-1 border-r border-gray-200 align-middle">
-                  {uniqueDates.length > 1 ? (
-                    <div className="inline-flex flex-col items-center px-2 py-1 rounded-lg text-center" title={uniqueDates.map(fmtShort).join(', ')}
-                      style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' }}>
-                      <span className="text-sm font-black leading-none" style={{ color: '#4f46e5' }}><Ikon nama="🗓" ukuran="1em" className="inline-block align-[-0.12em]" /> {uniqueDates.length}h</span>
-                      <span className="text-[10px] font-bold uppercase leading-tight" style={{ color: '#6366f1' }}>
-                        {fmtShort(uniqueDates[0])}–{fmtShort(uniqueDates[uniqueDates.length - 1])}
-                      </span>
-                      {r.due_time && <span className="text-[10px] text-gray-500 leading-tight">{r.due_time}</span>}
-                    </div>
-                  ) : (
-                    <div className="inline-flex flex-col items-center px-2 py-1 rounded-lg text-center"
-                      style={{
-                        background: today ? 'rgba(220,38,38,0.12)' : 'rgba(99,102,241,0.08)',
-                        border: today ? '1px solid rgba(220,38,38,0.35)' : '1px solid rgba(99,102,241,0.2)',
-                      }}>
-                      <span className="text-base font-black leading-none" style={{ color: today ? '#dc2626' : '#4f46e5' }}>
-                        {new Date(r.due_date + 'T00:00:00').getDate()}
-                      </span>
-                      <span className="text-[10px] font-bold uppercase leading-tight" style={{ color: today ? '#dc2626' : '#6366f1' }}>
-                        {new Date(r.due_date + 'T00:00:00').toLocaleDateString('id-ID', { month: 'short', year: '2-digit' })}
-                      </span>
-                      {r.due_time && <span className="text-[10px] text-gray-500 leading-tight">{r.due_time}</span>}
-                    </div>
-                  )}
-                </td>
+                <SelPetugas uniqueAssignNames={uniqueAssignNames} />
+                <SelStatusJadwal group={group} guestUsers={guestUsers} />
+                <SelTanggalJadwal uniqueDates={uniqueDates} fmtShort={fmtShort} r={r} today={today} />
                 <td className="px-1 py-1 align-middle text-center" onClick={e => e.stopPropagation()}>
                   <ActionGroup>
                     <ViewIconBtn onClick={() => setDetailReminder(group[0])} title="Detail" />
@@ -261,7 +189,9 @@ export function TabelJadwal({
                         <ApproveIconBtn onClick={() => setInternalApproveTarget(group[0])} title="Setujui & Teruskan ke Admin" pulse />
                         <button aria-label="Tolak" onClick={() => handleInternalReject(group[0])} title="Tolak"
                           className="w-8 h-8 shrink-0 bg-red-50 hover:bg-red-500 text-red-500 hover:text-white border border-red-200 rounded-lg flex items-center justify-center transition-all">
-                          <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                          <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                          </svg>
                         </button>
                       </>
                     )}
@@ -276,7 +206,9 @@ export function TabelJadwal({
                         }} title="Setujui & Tugaskan" pulse />
                         <button aria-label="Tolak" onClick={() => handleAdminReject(group[0])} title="Tolak"
                           className="w-8 h-8 shrink-0 bg-red-50 hover:bg-red-500 text-red-500 hover:text-white border border-red-200 rounded-lg flex items-center justify-center transition-all">
-                          <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                          <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                          </svg>
                         </button>
                       </>
                     )}

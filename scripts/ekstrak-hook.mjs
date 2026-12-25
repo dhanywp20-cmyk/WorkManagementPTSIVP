@@ -138,7 +138,6 @@ export function ${nama}(k: ${namaTipe}) {
   : `export function ${nama}() {`;
 const out = `'use client';
 
-/** ${nama} - dipecah dari ${path.relative(akar, absBerkas).split(path.sep).join('/')} (scripts/ekstrak-hook.mjs). Keadaan tetap milik komponen; hook dipanggil di posisi yang sama. */
 ${barisImpor.join('\n')}
 
 ${kepalaFungsi}

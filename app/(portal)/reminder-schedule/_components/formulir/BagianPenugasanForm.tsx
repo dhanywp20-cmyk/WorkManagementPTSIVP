@@ -72,7 +72,9 @@ export function BagianPenugasanForm({
                 onClick={() => { setGuestDropdownOpen(o => !o); if (!guestDropdownOpen) setGuestSearch(''); }}
               >
                 {formData.sales_name
-                  ? <span className="font-semibold text-slate-800">{formData.sales_name} <span className={`font-normal ${isTrigger ? 'text-violet-500' : 'text-slate-500'}`}>{formData.sales_division ? `· ${formData.sales_division}` : ''}</span></span>
+                  ? <span className="font-semibold text-slate-800">{formData.sales_name} <span className={`font-normal ${isTrigger ? 'text-violet-500' : 'text-slate-500'}`}>
+                    {formData.sales_division ? `· ${formData.sales_division}` : ''}
+                  </span></span>
                   : <span className="text-slate-500">-- Pilih Sales --</span>
                 }
                 <svg aria-hidden="true" focusable="false" className={`w-4 h-4 shrink-0 transition-transform ${guestDropdownOpen ? 'rotate-180' : ''} ${isTrigger ? 'text-violet-400' : 'text-slate-500'}`}

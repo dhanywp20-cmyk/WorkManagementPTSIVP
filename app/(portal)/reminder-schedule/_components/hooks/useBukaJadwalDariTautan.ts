@@ -51,7 +51,7 @@ export function useBukaJadwalDariTautan({
       sudahBukaDariNotif.current = true;
       setDetailReminder(target);
     }
-  }, [searchParams, reminders]);
+  }, [searchParams, reminders, setDetailReminder]);
 
   return { setJumlahReviewSiap, pendingReviewCount, setPendingReviewCount };
 }

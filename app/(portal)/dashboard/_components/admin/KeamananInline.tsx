@@ -59,7 +59,13 @@ export function KeamananInline() {
         <>
           <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">2FA</span>
           <button disabled={sibuk} title="Hapus 2FA akun ini (HP hilang)"
-            onClick={() => setKonfirmasi({ message: `Reset 2FA ${a.full_name}?`, description: 'Authenticator lama tidak berlaku; akun ini mendaftar ulang 2FA saat login berikutnya.', danger: true, confirmLabel: 'Reset 2FA', onConfirm: () => { void kirim({ aksi: 'reset', user_id: a.id }, `2FA ${a.full_name} direset.`); } })}
+            onClick={() => setKonfirmasi({
+              message: `Reset 2FA ${a.full_name}?`,
+              description: 'Authenticator lama tidak berlaku; akun ini mendaftar ulang 2FA saat login berikutnya.',
+              danger: true,
+              confirmLabel: 'Reset 2FA',
+              onConfirm: () => { void kirim({ aksi: 'reset', user_id: a.id }, `2FA ${a.full_name} direset.`); },
+            })}
             className="text-[11px] font-bold text-red-600 hover:underline disabled:opacity-40">Reset</button>
         </>
       ) : (

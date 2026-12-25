@@ -29,14 +29,14 @@ export function KolomInfoProyekBaru({ currentUser, dueDateForm, form, isInternal
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="md:col-span-2">
-            <label htmlFor="f-form-require-project-components-modals-16" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Nama Project *</label>
-            <input id="f-form-require-project-components-modals-16" value={form.project_name} onChange={e => setForm(prev => ({ ...prev, project_name: e.target.value }))}
+            <label htmlFor="request-kolom-info-proyek-baru-nama-project" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Nama Project *</label>
+            <input id="request-kolom-info-proyek-baru-nama-project" value={form.project_name} onChange={e => setForm(prev => ({ ...prev, project_name: e.target.value }))}
               placeholder="Contoh: Meeting Room Lantai 5 - PT ABC"
               className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 transition-all text-sm font-medium bg-white outline-hidden" />
           </div>
           <div className="md:col-span-2">
-            <label htmlFor="f-form-require-project-components-modals-17" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Lokasi Project *</label>
-            <textarea id="f-form-require-project-components-modals-17" value={form.project_location} onChange={e => setForm(prev => ({ ...prev, project_location: e.target.value }))}
+            <label htmlFor="request-kolom-info-proyek-baru-lokasi-project" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Lokasi Project *</label>
+            <textarea id="request-kolom-info-proyek-baru-lokasi-project" value={form.project_location} onChange={e => setForm(prev => ({ ...prev, project_location: e.target.value }))}
               placeholder="Contoh: Gedung Wisma 46 Lt.12, Jl. MH Thamrin No.1, Jakarta Pusat"
               rows={3} className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 transition-all text-sm font-medium bg-white outline-hidden resize-none" />
           </div>
@@ -88,8 +88,8 @@ export function KolomInfoProyekBaru({ currentUser, dueDateForm, form, isInternal
             </div>
           )}
           <div>
-            <label htmlFor="f-form-require-project-components-modals-18" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Target Selesai *</label>
-            <input id="f-form-require-project-components-modals-18" type="date" value={dueDateForm} onChange={e => setDueDateForm(e.target.value)} required aria-label="Target selesai"
+            <label htmlFor="request-kolom-info-proyek-baru-target-selesai" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Target Selesai *</label>
+            <input id="request-kolom-info-proyek-baru-target-selesai" type="date" value={dueDateForm} onChange={e => setDueDateForm(e.target.value)} required aria-label="Target selesai"
               className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 transition-all text-sm font-medium bg-white outline-hidden" />
           </div>
 

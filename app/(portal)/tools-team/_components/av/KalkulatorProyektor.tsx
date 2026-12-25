@@ -150,7 +150,9 @@ export function KalkulatorProyektor() {
       ['Lumen perlu', takTercapai ? 'tidak tercapai (melebihi kontras asli)' : `±${f(perlu, 0)} lm`], ['Lumen spesifikasi', takTercapai ? '—' : `±${f(spek, 0)} lm`, true]],
     CATATAN, seksiGambar('Tampak samping · jarak lempar & tinggi lensa', 'lempar'));
   const adaPustaka = usePustaka('proyektor').entri.length > 0;
-  const teksModel = model ? `${model.nama}${model.lumen ? ` · ${f(model.lumen, 0)} lm` : ''}${resolusiModel ? ` · ${resolusiModel}` : ''}${panasonic ? ` · Panasonic TDC ${panasonic.versi}` : ''}${lain ? ` · ${SUMBER_LAIN[lain.k.merek].singkat} ${lain.k.versi}` : ''}` : '';
+  const teksModel = model
+    ? `${model.nama}${model.lumen ? ` · ${f(model.lumen, 0)} lm` : ''}${resolusiModel ? ` · ${resolusiModel}` : ''}${panasonic ? ` · Panasonic TDC ${panasonic.versi}` : ''}${lain ? ` · ${SUMBER_LAIN[lain.k.merek].singkat} ${lain.k.versi}` : ''}`
+    : '';
   return (
     <div className="space-y-4">
       <Kartu judul="Proyektor & lensa">
@@ -172,7 +174,15 @@ export function KalkulatorProyektor() {
             <Angka label="Throw ratio min" nilai={throwMin} step={0.01} onUbah={v => { if (v > 0) { setThrowMin(r6(v)); setPanasonic(null); } }} />
             <Angka label="Throw ratio maks" nilai={throwMax} step={0.01} onUbah={v => { if (v > 0) { setThrowMax(r6(v)); setPanasonic(null); } }} />
             <Angka label="Koreksi b wide" nilai={koreksi} min={-BATAS_B} step={0.001} onUbah={v => { if (v >= -BATAS_B && v <= BATAS_B) { setKoreksi(r6(v)); setPanasonic(null); } }} satuan="m" bantuan="L = TR terlebar × lebar − b" />
-            <Angka label="Koreksi b tele" nilai={koreksiTele ?? koreksi} min={-BATAS_B} step={0.001} onUbah={v => { if (v >= -BATAS_B && v <= BATAS_B) { setKoreksiTele(r6(v)); setPanasonic(null); } }} satuan="m" bantuan="L = TR terpanjang × lebar − b (kalkulator Panasonic menyimpan b wide & tele terpisah)" />
+            <Angka
+              label="Koreksi b tele"
+              nilai={koreksiTele ?? koreksi}
+              min={-BATAS_B}
+              step={0.001}
+              onUbah={v => { if (v >= -BATAS_B && v <= BATAS_B) { setKoreksiTele(r6(v)); setPanasonic(null); } }}
+              satuan="m"
+              bantuan="L = TR terpanjang × lebar − b (kalkulator Panasonic menyimpan b wide & tele terpisah)"
+            />
             {offsetTetap === null ? (
               <>
                 <Angka label="Lens shift atas" nilai={shiftAtas} onUbah={v => v >= 0 && setShiftAtas(v)} satuan="%" />
@@ -199,7 +209,9 @@ export function KalkulatorProyektor() {
           {!koreksi && !koreksiTele && (
             <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-800">
               Koreksi b lensa belum diisi, jarak lempar masih estimasi.{' '}
-              <Catatan>Jarak dihitung L = TR × lebar dan bisa selisih beberapa cm hingga puluhan cm dari kalkulator pabrikan. Pilih model, isi b dari rumus lensa di datasheet, atau hitung dari dua hasil kalkulator pabrikan di bawah.</Catatan>
+              <Catatan>
+                Jarak dihitung L = TR × lebar dan bisa selisih beberapa cm hingga puluhan cm dari kalkulator pabrikan. Pilih model, isi b dari rumus lensa di datasheet, atau hitung dari dua hasil kalkulator pabrikan di bawah.
+              </Catatan>
             </p>
           )}
           <RumusLensaPabrikan onPakai={pakaiRumus} />
@@ -227,7 +239,13 @@ export function KalkulatorProyektor() {
         <Kartu judul="Hasil satu proyektor" aksi={<TombolSalin teks={ringkas} {...aksiLembar(lembar, 'Proyektor')} />}>
           <div className="kisi-nilai">
             <Nilai label="Gambar 1 proyektor" nilai={`${fTetap(lebar)} × ${fTetap(tinggi)}`} satuan="m" ket={`${fTetap(diag, 2)} inci · ${f(luas)} m²`} />
-            <Nilai label="Jarak lempar" nilai={`${fTetap(lempar.dekatM)}-${fTetap(lempar.jauhM)}`} satuan="m" nada={koreksi || koreksiTele ? undefined : 'awas'} ket={koreksi || koreksiTele ? 'ujung lensa ke layar' : 'tanpa koreksi b lensa'} />
+            <Nilai
+              label="Jarak lempar"
+              nilai={`${fTetap(lempar.dekatM)}-${fTetap(lempar.jauhM)}`}
+              satuan="m"
+              nada={koreksi || koreksiTele ? undefined : 'awas'}
+              ket={koreksi || koreksiTele ? 'ujung lensa ke layar' : 'tanpa koreksi b lensa'}
+            />
             <Nilai label="Tinggi pusat lensa" nilai={offsetTetap !== null ? f(lensa.terendahM) : `${f(lensa.terendahM)}-${f(lensa.tertinggiM)}`} satuan="m"
               ket={`${teksPasang} · ${offsetTetap !== null ? 'tetap (tanpa lens shift)' : 'tanpa keystone'}`} />
             {geserH > 0 && (

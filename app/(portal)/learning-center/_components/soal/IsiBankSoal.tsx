@@ -6,7 +6,7 @@ import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { supabase } from '../shared';
 import { GrupBatchSoal } from './GrupBatchSoal';
 import { UnggahGambarSoal } from './UnggahGambarSoal';
-import { FOLDER_COLORS } from './QuestionsPage';
+import { FOLDER_COLORS } from '../warna-folder';
 import { useKonteksBankSoal } from './KonteksBankSoal';
 
 export function IsiBankSoal() {
@@ -34,7 +34,9 @@ export function IsiBankSoal() {
         )}
 
         <GridSubfolderSoal
-          currentFolderNode={currentFolderNode} load={load} questions={questions} selectedSubFolder={selectedSubFolder} setDialog={setDialog} setRenameFolder={setRenameFolder} setSelectedSubFolder={setSelectedSubFolder} subFolders={subFolders}
+          currentFolderNode={currentFolderNode} load={load} questions={questions} selectedSubFolder={selectedSubFolder}
+          setDialog={setDialog} setRenameFolder={setRenameFolder} setSelectedSubFolder={setSelectedSubFolder}
+          subFolders={subFolders}
         />
 
         {viewMaterials.length > 0 && (
@@ -76,19 +78,23 @@ export function IsiBankSoal() {
                 <UnggahGambarSoal url={editQ.gambar_url} ubah={u => setEditQ(p => p && ({ ...p, gambar_url: u || null }))} />
                 {editQ.question_type === 'essay' ? (
                   <div>
-                    <label htmlFor="f-learning-center-components-questionspage-12" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+                    <label htmlFor="belajar-kunci-referensi-jawaban" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
                       Kunci / Referensi Jawaban <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case">Optional</span>
                     </label>
-                    <textarea id="f-learning-center-components-questionspage-12" value={editQ.model_answer ?? ''} onChange={e => setEditQ(p => p && ({ ...p, model_answer: e.target.value }))}
+                    <textarea id="belajar-kunci-referensi-jawaban" value={editQ.model_answer ?? ''} onChange={e => setEditQ(p => p && ({ ...p, model_answer: e.target.value }))}
                       rows={3} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-blue-400 resize-none" placeholder="Contoh jawaban ideal..." />
                   </div>
                 ) : (['a','b','c','d'] as const).map(opt => (
                   <div key={opt} className="flex items-center gap-2">
-                    <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${editQ.correct_answer === opt.toUpperCase() ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-600'}`}>{opt.toUpperCase()}</span>
+                    <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${editQ.correct_answer === opt.toUpperCase() ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                      {opt.toUpperCase()}
+                    </span>
                     <input aria-label={`Pilihan jawaban ${opt.toUpperCase()}`} value={(editQ)[`option_${opt}`]} onChange={e => setEditQ(p => p && ({ ...p, [`option_${opt}`]: e.target.value }))}
                       className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-hidden focus:border-blue-400" />
                     <button onClick={() => setEditQ(p => p && ({ ...p, correct_answer: opt.toUpperCase() as any }))}
-                      className={`text-xs px-2 py-1 rounded-lg font-semibold transition-all ${editQ.correct_answer === opt.toUpperCase() ? 'bg-green-100 text-green-700 border border-green-300' : 'bg-slate-100 text-slate-500 hover:bg-green-50'}`}>
+                      className={`text-xs px-2 py-1 rounded-lg font-semibold transition-all ${editQ.correct_answer === opt.toUpperCase()
+                        ? 'bg-green-100 text-green-700 border border-green-300'
+                        : 'bg-slate-100 text-slate-500 hover:bg-green-50'}`}>
                       Benar
                     </button>
                   </div>
@@ -177,7 +183,11 @@ export function IsiBankSoal() {
                   </div>
 
                   <GrupBatchSoal
-                    batchKeys={batchKeys} buangDraf={buangDraf} bukaTambahDiGrup={bukaTambahDiGrup} expandedBatches={expandedBatches} geserSoal={geserSoal} handleDelete={handleDelete} handleDeleteBatch={handleDeleteBatch} kolomUrutanAda={kolomUrutanAda} mat={mat} matColor={matColor} menyimpanUrutan={menyimpanUrutan} qs={qs} setEditQ={setEditQ} setExpandedBatches={setExpandedBatches} simpanUrutan={simpanUrutan} susunanTampil={susunanTampil} urutanDraf={urutanDraf}
+                    batchKeys={batchKeys} buangDraf={buangDraf} bukaTambahDiGrup={bukaTambahDiGrup}
+                    expandedBatches={expandedBatches} geserSoal={geserSoal} handleDelete={handleDelete}
+                    handleDeleteBatch={handleDeleteBatch} kolomUrutanAda={kolomUrutanAda} mat={mat} matColor={matColor}
+                    menyimpanUrutan={menyimpanUrutan} qs={qs} setEditQ={setEditQ} setExpandedBatches={setExpandedBatches}
+                    simpanUrutan={simpanUrutan} susunanTampil={susunanTampil} urutanDraf={urutanDraf}
                   />
                 </div>
               );

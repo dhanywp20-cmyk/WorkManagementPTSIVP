@@ -33,7 +33,11 @@ export function SeksiKatalogTim({ a, tim, cari, konfirmasi }: { a: KeadaanSLD; t
       </div>
       {tim.status === 'muat' && <p className="text-[11.5px] text-slate-500">Memuat katalog tim…</p>}
       {tim.status === 'galat' && (
-        <p className="text-[11.5px] text-rose-700">Katalog tim belum bisa dimuat. <button type="button" onClick={() => void tim.muat()} className="underline font-bold inline-flex items-center gap-1"><RefreshCw size={11} /> Coba lagi</button></p>
+        <p className="text-[11.5px] text-rose-700">Katalog tim belum bisa dimuat. <button
+          type="button"
+          onClick={() => void tim.muat()}
+          className="underline font-bold inline-flex items-center gap-1"
+        ><RefreshCw size={11} /> Coba lagi</button></p>
       )}
       {tim.status === 'siap' && !tim.daftar.length && (
         <p className="text-[11.5px] text-slate-500">Belum ada. Object yang belum ada di katalog bisa ditambah di sini sekali, lalu muncul sama di semua akun tim.</p>

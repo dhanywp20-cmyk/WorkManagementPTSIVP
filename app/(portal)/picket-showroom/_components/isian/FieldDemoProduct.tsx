@@ -48,7 +48,9 @@ export function FieldDemoProduct({ entry, upd, idx, daftarDivisi, daftarKebutuha
                 style={chk?{borderColor:dc.accent,background:`${dc.accent}12`,color:dc.accent}:{borderColor:'rgba(0,0,0,0.1)',background:'rgba(255,255,255,0.5)',color:'#64748b'}}>
                 <div className="w-3.5 h-3.5 rounded-sm border-2 flex items-center justify-center shrink-0"
                   style={chk?{borderColor:dc.accent,background:dc.accent}:{borderColor:'#d1d5db',background:'white'}}>
-                  {chk&&<svg aria-hidden="true" focusable="false" className="w-2 h-2 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>}
+                  {chk&&<svg aria-hidden="true" focusable="false" className="w-2 h-2 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/>
+                  </svg>}
                 </div>
                 <span className="text-xs font-semibold leading-tight">{k}</span>
               </button>
@@ -57,7 +59,10 @@ export function FieldDemoProduct({ entry, upd, idx, daftarDivisi, daftarKebutuha
         </div>
         {entry.kebutuhan.length>0&&(
           <div className="mt-2 p-2.5 rounded-xl flex flex-wrap gap-1.5" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.08)'}}>
-            {entry.kebutuhan.map(k=><span key={k} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style={{background:dc.grad}}>{k}<button aria-label="Tutup" onClick={()=>toggleK(idx,k)} className="ml-0.5 opacity-80">✕</button></span>)}
+            {entry.kebutuhan.map(k=><span key={k} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style={{background:dc.grad}}>
+              {k}
+              <button aria-label="Tutup" onClick={()=>toggleK(idx,k)} className="ml-0.5 opacity-80">✕</button>
+            </span>)}
           </div>
         )}
       </div>

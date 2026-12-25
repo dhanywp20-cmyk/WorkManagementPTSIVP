@@ -55,7 +55,11 @@ export function AudioAkustik() {
     [['Ukuran ruang', `${p} × ${l} × ${t} m (${f(volume, 0)} m³)`], ['Lantai / plafon / dinding', `${namaMat(lantai)} / ${namaMat(plafon)} / ${namaMat(dinding)}`], ['Jumlah orang', String(orang)], ['Jenis ruang', tg.l],
       ['Sistem suara', `${labelQ} · ${nSpk} speaker · pendengar terjauh ${f(jarak, 1)} m`], ['Level ucapan / bising latar', `${f(level, 0)} / ${f(bising, 0)} dB(A)`]],
     [['Serapan total', `${f(h.serapanM2, 1)} m² Sabin`], ['RT60', `${f(h.rt60, 2)} s`, true], ['Target', `${tg.min} – ${tg.maks} s`], ['Status', status, true], ['Panel akustik tambahan', panelM2 > 0 ? `±${f(panelM2, 1)} m²` : '-'],
-      ['STI (perkiraan)', `${fTetap(sti.sti, 2)} · ${nSti.l} · kelas IEC ${kelasSTI(sti.sti)} (target ≥ ${fTetap(targetSti, 2)})`, true], ['Jarak kritis', `${f(sti.dcM, 1)} m · D/R ${f(sti.drDb, 1)} dB`], ...(saranSti ? [['Saran', saranSti] as [string, string]] : [])],
+      [
+        'STI (perkiraan)',
+        `${fTetap(sti.sti, 2)} · ${nSti.l} · kelas IEC ${kelasSTI(sti.sti)} (target ≥ ${fTetap(targetSti, 2)})`,
+        true,
+      ], ['Jarak kritis', `${f(sti.dcM, 1)} m · D/R ${f(sti.drDb, 1)} dB`], ...(saranSti ? [['Saran', saranSti] as [string, string]] : [])],
     CATATAN,
     [{ judul: 'Permukaan', jenis: 'tabel', kepala: ['Permukaan', 'Material', 'Luas', 'Serapan'], rataKanan: [2, 3],
       isi: [['Lantai', namaMat(lantai), `${f(luasLantai, 1)} m²`, `${f(luasLantai * koef(lantai), 2)}`], ['Plafon', namaMat(plafon), `${f(luasLantai, 1)} m²`, `${f(luasLantai * koef(plafon), 2)}`],

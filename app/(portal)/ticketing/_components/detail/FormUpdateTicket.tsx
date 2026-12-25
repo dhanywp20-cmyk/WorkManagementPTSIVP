@@ -39,7 +39,9 @@ export function FormUpdateTicket({
     kasus: selectedTicket.issue_case, lokasi: selectedTicket.project_name, catatanSaja,
   };
   return (
-    <>{showUpdateForm && bolehUpdateTicket(selectedTicket) && selectedTicket.status !== "Waiting Approval" && (currentUserTeamType === "Team Services" ? selectedTicket.services_status !== "Solved" && selectedTicket.services_status !== "Waiting Approval" : selectedTicket.status !== "Solved") && (
+    <>{showUpdateForm && bolehUpdateTicket(selectedTicket) && selectedTicket.status !== "Waiting Approval" && (currentUserTeamType === "Team Services"
+      ? selectedTicket.services_status !== "Solved" && selectedTicket.services_status !== "Waiting Approval"
+      : selectedTicket.status !== "Solved") && (
       <div className="bg-white rounded-kartu shadow-modal overflow-hidden shrink-0 w-full md:w-[380px] lg:w-[480px]"
         style={{ maxHeight: "94vh" }}>
         <div className="px-4 py-3 border-b border-slate-100">
@@ -61,7 +63,11 @@ export function FormUpdateTicket({
                 <p className="text-slate-500 text-[11px]">Handler: {newActivity.handler_name}</p>
               )}
             </div>
-            <button aria-label="Tutup panel update" onClick={() => setShowUpdateForm(false)} className="hidden md:flex w-8 h-8 rounded-kecil items-center justify-center text-slate-500 hover:text-rose-600 bg-black/5 font-bold text-xs">✕</button>
+            <button
+              aria-label="Tutup panel update"
+              onClick={() => setShowUpdateForm(false)}
+              className="hidden md:flex w-8 h-8 rounded-kecil items-center justify-center text-slate-500 hover:text-rose-600 bg-black/5 font-bold text-xs"
+            >✕</button>
             <button aria-label="Tutup" onClick={() => { onClose(); setShowUpdateForm(false); }}
               className="md:hidden shrink-0 self-start w-8 h-8 rounded-kecil bg-black/5 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
           </div>
@@ -69,8 +75,8 @@ export function FormUpdateTicket({
     
         <div className="overflow-y-auto p-3 space-y-3" style={{ maxHeight: 'calc(94vh - 70px)' }}>
           <div>
-            <label htmlFor="f-ticketing-components-ticketdetailpopup-1" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500"><IkonTeks nama="🔢" />SN Unit</label>
-            <input id="f-ticketing-components-ticketdetailpopup-1" type="text" value={newActivity.sn_unit} onChange={e => setNewActivity({ ...newActivity, sn_unit: e.target.value })}
+            <label htmlFor="tiket-sn-unit" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500"><IkonTeks nama="🔢" />SN Unit</label>
+            <input id="tiket-sn-unit" type="text" value={newActivity.sn_unit} onChange={e => setNewActivity({ ...newActivity, sn_unit: e.target.value })}
               placeholder="Update SN Unit..." className="w-full rounded-lg px-3 py-2 text-xs outline-hidden focus:ring-2 focus:ring-red-500/40"
               style={{ background: "rgba(255,255,255,0.95)", border: "1px solid rgba(0,0,0,0.12)" }} />
           </div>
@@ -81,7 +87,9 @@ export function FormUpdateTicket({
               <div className="flex flex-col gap-1.5">
                 {(["Pending","Warranty","Out Of Warranty","Waiting PO from Sales","Submit RMA","Waiting sparepart","Process Repair","Solved"] as const).map(s => (
                   <button key={s} onClick={() => setNewActivity({ ...newActivity, new_status: s, action_taken: "", notes: "" })}
-                    className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg border-2 font-semibold text-xs transition-all text-left ${newActivity.new_status === s ? "bg-purple-600 text-white border-purple-600 shadow-md" : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"}`}>
+                    className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg border-2 font-semibold text-xs transition-all text-left ${newActivity.new_status === s
+                      ? "bg-purple-600 text-white border-purple-600 shadow-md"
+                      : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"}`}>
                     <span className="flex-1">{s}</span>
                     {newActivity.new_status === s && 
                       <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -135,17 +143,19 @@ export function FormUpdateTicket({
           {newActivity.new_status !== "" && (catatanSaja || !["Call","Onsite","Warranty","Out Of Warranty","Waiting PO from Sales","Submit RMA","Waiting sparepart"].includes(newActivity.new_status)) && (
             <>
               <div>
-                <label htmlFor="f-ticketing-components-ticketdetailpopup-2" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500"><IkonTeks nama="🔧" />Action Taken</label>
-                <IsianPanjang id="f-ticketing-components-ticketdetailpopup-2" value={newActivity.action_taken} onChange={v => setNewActivity({ ...newActivity, action_taken: v })}
+                <label htmlFor="tiket-action-taken" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500"><IkonTeks nama="🔧" />Action Taken</label>
+                <IsianPanjang id="tiket-action-taken" value={newActivity.action_taken} onChange={v => setNewActivity({ ...newActivity, action_taken: v })}
                   placeholder={"Langkah yang dilakukan, satu per baris\nmis. Cek kabel HDMI, restart sistem display"} baris={3}
                   template={catatanSaja ? undefined : templateAction(konteks)} className={KELAS_ISIAN} style={GAYA_ISIAN} />
               </div>
               <div>
-                <label htmlFor="f-ticketing-components-ticketdetailpopup-3" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500">
+                <label htmlFor="tiket-notes" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500">
                   <IkonTeks nama="📝" />Notes {notesWajib ? "*" : <span className="text-gray-500 normal-case">(opsional)</span>}
                 </label>
-                <IsianPanjang id="f-ticketing-components-ticketdetailpopup-3" value={newActivity.notes} onChange={v => setNewActivity({ ...newActivity, notes: v })}
-                  placeholder={newActivity.new_status === "Pending Action" ? "Kendala apa? (mis. menunggu konfirmasi user, akses lokasi belum tersedia)" : catatanSaja ? "Perkembangan terbaru..." : "Kondisi awal, tindakan, hasil, dan rekomendasi..."} baris={5}
+                <IsianPanjang id="tiket-notes" value={newActivity.notes} onChange={v => setNewActivity({ ...newActivity, notes: v })}
+                  placeholder={newActivity.new_status === "Pending Action"
+                    ? "Kendala apa? (mis. menunggu konfirmasi user, akses lokasi belum tersedia)"
+                    : catatanSaja ? "Perkembangan terbaru..." : "Kondisi awal, tindakan, hasil, dan rekomendasi..."} baris={5}
                   template={templateNotes(konteks)} className={KELAS_ISIAN} style={GAYA_ISIAN} />
               </div>
               {newActivity.new_status === "Pending Action" && (
@@ -181,8 +191,8 @@ export function FormUpdateTicket({
           )}
     
           <div>
-            <label htmlFor="f-ticketing-components-ticketdetailpopup-4" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500"><IkonTeks nama="📷" />Foto Bukti</label>
-            <input id="f-ticketing-components-ticketdetailpopup-4" type="file" accept="image/jpeg,image/jpg,image/png"
+            <label htmlFor="tiket-foto-bukti" className="block text-[10px] font-bold mb-1 tracking-widest uppercase text-gray-500"><IkonTeks nama="📷" />Foto Bukti</label>
+            <input id="tiket-foto-bukti" type="file" accept="image/jpeg,image/jpg,image/png"
               onChange={async e => { const photo = await salinBerkas(e.target.files?.[0]); setNewActivity(a => ({ ...a, photo })); }}
               className="w-full border rounded-lg px-2.5 py-1.5 text-xs bg-white file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-red-50 file:text-red-700"
               style={{ borderColor: "rgba(0,0,0,0.12)" }} />

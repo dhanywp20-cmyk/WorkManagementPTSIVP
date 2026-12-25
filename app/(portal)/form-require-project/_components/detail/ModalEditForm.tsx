@@ -12,7 +12,42 @@ import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 export interface ModalEditFormProps {
   editCur: EditRoomFields;
   editDueDate: string;
-  editFormData: { project_name: string; room_name: string; project_location: string; sales_name: string; sales_division: string; sales_user_id: string | null; kebutuhan: string[]; kebutuhan_other: string; solution_product: string[]; solution_other: string; layout_signage: string[]; jaringan_cms: string[]; jumlah_input: string; jumlah_output: string; source: string[]; source_other: string; camera_conference: string; camera_jumlah: string; camera_tracking: string[]; audio_system: string; audio_mixer: string; audio_detail: string[]; wallplate_input: string; wallplate_jumlah: string; tabletop_input: string; tabletop_jumlah: string; wireless_presentation: string; wireless_mode: string[]; wireless_dongle: string; controller_automation: string; controller_type: string[]; ukuran_ruangan: string; suggest_tampilan: string; keterangan_lain: string; };
+  editFormData: {
+    project_name: string;
+    room_name: string;
+    project_location: string;
+    sales_name: string;
+    sales_division: string;
+    sales_user_id: string | null;
+    kebutuhan: string[];
+    kebutuhan_other: string;
+    solution_product: string[];
+    solution_other: string;
+    layout_signage: string[];
+    jaringan_cms: string[];
+    jumlah_input: string;
+    jumlah_output: string;
+    source: string[];
+    source_other: string;
+    camera_conference: string;
+    camera_jumlah: string;
+    camera_tracking: string[];
+    audio_system: string;
+    audio_mixer: string;
+    audio_detail: string[];
+    wallplate_input: string;
+    wallplate_jumlah: string;
+    tabletop_input: string;
+    tabletop_jumlah: string;
+    wireless_presentation: string;
+    wireless_mode: string[];
+    wireless_dongle: string;
+    controller_automation: string;
+    controller_type: string[];
+    ukuran_ruangan: string;
+    suggest_tampilan: string;
+    keterangan_lain: string;
+  };
   editFormModal: boolean;
   editNewRoomIds: string[];
   editRoomAktifBaru: boolean;
@@ -26,12 +61,51 @@ export interface ModalEditFormProps {
   salesGuestUsers: { id: string; full_name: string; username: string; sales_division?: string; is_internal_sales?: boolean; }[];
   selectedRequest: ProjectRequest | null;
   setEditDueDate: Dispatch<SetStateAction<string>>;
-  setEditFormData: Dispatch<SetStateAction<{ project_name: string; room_name: string; project_location: string; sales_name: string; sales_division: string; sales_user_id: string | null; kebutuhan: string[]; kebutuhan_other: string; solution_product: string[]; solution_other: string; layout_signage: string[]; jaringan_cms: string[]; jumlah_input: string; jumlah_output: string; source: string[]; source_other: string; camera_conference: string; camera_jumlah: string; camera_tracking: string[]; audio_system: string; audio_mixer: string; audio_detail: string[]; wallplate_input: string; wallplate_jumlah: string; tabletop_input: string; tabletop_jumlah: string; wireless_presentation: string; wireless_mode: string[]; wireless_dongle: string; controller_automation: string; controller_type: string[]; ukuran_ruangan: string; suggest_tampilan: string; keterangan_lain: string; }>>;
+  setEditFormData: Dispatch<SetStateAction<{
+    project_name: string;
+    room_name: string;
+    project_location: string;
+    sales_name: string;
+    sales_division: string;
+    sales_user_id: string | null;
+    kebutuhan: string[];
+    kebutuhan_other: string;
+    solution_product: string[];
+    solution_other: string;
+    layout_signage: string[];
+    jaringan_cms: string[];
+    jumlah_input: string;
+    jumlah_output: string;
+    source: string[];
+    source_other: string;
+    camera_conference: string;
+    camera_jumlah: string;
+    camera_tracking: string[];
+    audio_system: string;
+    audio_mixer: string;
+    audio_detail: string[];
+    wallplate_input: string;
+    wallplate_jumlah: string;
+    tabletop_input: string;
+    tabletop_jumlah: string;
+    wireless_presentation: string;
+    wireless_mode: string[];
+    wireless_dongle: string;
+    controller_automation: string;
+    controller_type: string[];
+    ukuran_ruangan: string;
+    suggest_tampilan: string;
+    keterangan_lain: string;
+  }>>;
   setEditFormModal: Dispatch<SetStateAction<boolean>>;
   setEditRoomIdx: Dispatch<SetStateAction<number>>;
 }
 
-export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModal, editNewRoomIds, editRoomAktifBaru, editRoomIdx, editRooms, editUpd, handleEditAddRoom, handleEditFormSubmit, handleEditRemoveNewRoom, isPTS, salesGuestUsers, selectedRequest, setEditDueDate, setEditFormData, setEditFormModal, setEditRoomIdx }: ModalEditFormProps) {
+export function ModalEditForm({
+  editCur, editDueDate, editFormData, editFormModal, editNewRoomIds, editRoomAktifBaru, editRoomIdx, editRooms, editUpd,
+  handleEditAddRoom, handleEditFormSubmit, handleEditRemoveNewRoom, isPTS, salesGuestUsers, selectedRequest, setEditDueDate,
+  setEditFormData, setEditFormModal, setEditRoomIdx,
+}: ModalEditFormProps) {
   return (
     <>
       {editFormModal && selectedRequest && (
@@ -48,13 +122,13 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                 </h3>
                 <div className="grid grid-cols-1 gap-3">
                   <div>
-                    <label htmlFor="f-form-require-project-page-3" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Nama Project *</label>
-                    <input id="f-form-require-project-page-3" value={editFormData.project_name} onChange={e => setEditFormData(p => ({ ...p, project_name: e.target.value }))}
+                    <label htmlFor="request-nama-project" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Nama Project *</label>
+                    <input id="request-nama-project" value={editFormData.project_name} onChange={e => setEditFormData(p => ({ ...p, project_name: e.target.value }))}
                       placeholder="Nama project..." className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 focus:ring-2 focus:ring-amber-100 outline-hidden bg-white" />
                   </div>
                   <div>
-                    <label htmlFor="f-form-require-project-page-4" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Lokasi Project</label>
-                    <textarea id="f-form-require-project-page-4" value={editFormData.project_location} onChange={e => setEditFormData(p => ({ ...p, project_location: e.target.value }))}
+                    <label htmlFor="request-lokasi-project" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Lokasi Project</label>
+                    <textarea id="request-lokasi-project" value={editFormData.project_location} onChange={e => setEditFormData(p => ({ ...p, project_location: e.target.value }))}
                       placeholder="Contoh: Gedung Wisma 46 Lt.12, Jl. MH Thamrin No.1, Jakarta Pusat" rows={4}
                       className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-hidden bg-white resize-none" />
                   </div>
@@ -78,8 +152,8 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                   Target Selesai
                 </h3>
                 <div>
-                  <label htmlFor="f-form-require-project-page-5" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Target Selesai</label>
-                  <input id="f-form-require-project-page-5" type="date" value={editDueDate} onChange={e => setEditDueDate(e.target.value)}
+                  <label htmlFor="request-target-selesai" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Target Selesai</label>
+                  <input id="request-target-selesai" type="date" value={editDueDate} onChange={e => setEditDueDate(e.target.value)}
                     min={tanggalLokal()}
                     className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 focus:border-amber-400 transition-all text-sm bg-white outline-hidden cursor-pointer"
                     style={{ color: editDueDate ? '#374151' : '#9ca3af' }} />
@@ -120,7 +194,9 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                   {editRoomAktifBaru && (
                     <button aria-label="Hapus ruangan baru" title="Hapus ruangan baru ini" type="button" onClick={handleEditRemoveNewRoom}
                       className="shrink-0 p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 transition-all">
-                      <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>
+                      <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
+                      </svg>
                     </button>
                   )}
                 </div>
@@ -131,8 +207,8 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                   <span className="w-8 h-8 shrink-0 bg-amber-500 text-white rounded-lg flex items-center justify-center text-xs shadow-sm">🛋️</span>
                   Ruangan {editRoomIdx + 1}
                 </h3>
-                <label htmlFor="f-form-require-project-page-6" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Nama Ruangan</label>
-                <input id="f-form-require-project-page-6" value={editCur.room_name} onChange={e => editUpd({ room_name: e.target.value })}
+                <label htmlFor="request-nama-ruangan" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Nama Ruangan</label>
+                <input id="request-nama-ruangan" value={editCur.room_name} onChange={e => editUpd({ room_name: e.target.value })}
                   placeholder="Nama ruangan / area" className="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-amber-400 outline-hidden bg-white" />
                 {editRoomAktifBaru && selectedRequest.status !== 'pending' && (
                   <p className="text-xs text-amber-700 font-semibold mt-2">Ruangan baru ini akan berstatus Pending dan perlu di-approve admin.</p>
@@ -147,15 +223,15 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                 <CheckGroup label="Kebutuhan" options={['Signage', 'Immersive', 'Meeting Room', 'Mapping', 'Command Center', 'Hybrid Classroom']}
                   value={editCur.kebutuhan} onChange={v => editUpd({ kebutuhan: v })} />
                 <div className="mb-4">
-                  <label htmlFor="f-form-require-project-page-7" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Other Kebutuhan</label>
-                  <input id="f-form-require-project-page-7" value={editCur.kebutuhan_other} onChange={e => editUpd({ kebutuhan_other: e.target.value })}
+                  <label htmlFor="request-other-kebutuhan" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Other Kebutuhan</label>
+                  <input id="request-other-kebutuhan" value={editCur.kebutuhan_other} onChange={e => editUpd({ kebutuhan_other: e.target.value })}
                     placeholder="Tuliskan jika ada..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                 </div>
                 <CheckGroup label="Solution Product" options={['Videowall', 'Signage Display', 'Videotron', 'Projector', 'Kiosk', 'IFP']}
                   value={editCur.solution_product} onChange={v => editUpd({ solution_product: v })} />
                 <div>
-                  <label htmlFor="f-form-require-project-page-8" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Other Solution</label>
-                  <input id="f-form-require-project-page-8" value={editCur.solution_other} onChange={e => editUpd({ solution_other: e.target.value })}
+                  <label htmlFor="request-other-solution" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Other Solution</label>
+                  <input id="request-other-solution" value={editCur.solution_other} onChange={e => editUpd({ solution_other: e.target.value })}
                     placeholder="Tuliskan jika ada..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                 </div>
               </div>
@@ -172,13 +248,13 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                   value={editCur.jaringan_cms} onChange={v => editUpd({ jaringan_cms: v })} />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                   <div>
-                    <label htmlFor="f-form-require-project-page-9" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Input</label>
-                    <input id="f-form-require-project-page-9" value={editCur.jumlah_input} onChange={e => editUpd({ jumlah_input: e.target.value })}
+                    <label htmlFor="request-jumlah-input" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Input</label>
+                    <input id="request-jumlah-input" value={editCur.jumlah_input} onChange={e => editUpd({ jumlah_input: e.target.value })}
                       placeholder="e.g. 4 input" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                   </div>
                   <div>
-                    <label htmlFor="f-form-require-project-page-10" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Output</label>
-                    <input id="f-form-require-project-page-10" value={editCur.jumlah_output} onChange={e => editUpd({ jumlah_output: e.target.value })}
+                    <label htmlFor="request-jumlah-output" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Output</label>
+                    <input id="request-jumlah-output" value={editCur.jumlah_output} onChange={e => editUpd({ jumlah_output: e.target.value })}
                       placeholder="e.g. 2 output" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                   </div>
                 </div>
@@ -193,8 +269,8 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                 <CheckGroup label="Source" options={['PC / Mini PC', 'Laptop', 'URL Dashboard', 'NVR CCTV', 'Media Player', 'IPTV', 'Set Top Box']}
                   value={editCur.source} onChange={v => editUpd({ source: v })} />
                 <div className="mb-4">
-                  <label htmlFor="f-form-require-project-page-11" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Other Source</label>
-                  <input id="f-form-require-project-page-11" value={editCur.source_other} onChange={e => editUpd({ source_other: e.target.value })}
+                  <label htmlFor="request-other-source" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Other Source</label>
+                  <input id="request-other-source" value={editCur.source_other} onChange={e => editUpd({ source_other: e.target.value })}
                     placeholder="Tuliskan jika ada..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                 </div>
 
@@ -203,8 +279,8 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                 {editCur.camera_conference === 'Yes' && (
                   <div className="ml-4 mb-4 space-y-3 border-l-2 border-amber-200 pl-4">
                     <div>
-                      <label htmlFor="f-form-require-project-page-12" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Camera</label>
-                      <input id="f-form-require-project-page-12" value={editCur.camera_jumlah} onChange={e => editUpd({ camera_jumlah: e.target.value })}
+                      <label htmlFor="request-jumlah-camera" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Camera</label>
+                      <input id="request-jumlah-camera" value={editCur.camera_jumlah} onChange={e => editUpd({ camera_jumlah: e.target.value })}
                         placeholder="e.g. 2 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                     </div>
                     <CheckGroup label="Camera Tracking" options={['Auto Tracking', 'Manual PTZ', 'Fixed']}
@@ -217,8 +293,8 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                 {editCur.audio_system === 'Yes' && (
                   <div className="ml-4 mb-4 space-y-3 border-l-2 border-amber-200 pl-4">
                     <div>
-                      <label htmlFor="f-form-require-project-page-13" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Mixer / DSP</label>
-                      <input id="f-form-require-project-page-13" value={editCur.audio_mixer} onChange={e => editUpd({ audio_mixer: e.target.value })}
+                      <label htmlFor="request-mixer-dsp" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Mixer / DSP</label>
+                      <input id="request-mixer-dsp" value={editCur.audio_mixer} onChange={e => editUpd({ audio_mixer: e.target.value })}
                         placeholder="e.g. Yamaha QL1, QSC, etc." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                     </div>
                     <CheckGroup label="Audio Detail" options={['Speaker Ceiling', 'Speaker Line Array', 'Subwoofer', 'Microphone', 'Amplifier']}
@@ -230,8 +306,8 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                   onChange={v => editUpd({ wallplate_input: v })} />
                 {editCur.wallplate_input === 'Yes' && (
                   <div className="ml-4 mb-4 border-l-2 border-amber-200 pl-4">
-                    <label htmlFor="f-form-require-project-page-14" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Wallplate</label>
-                    <input id="f-form-require-project-page-14" value={editCur.wallplate_jumlah} onChange={e => editUpd({ wallplate_jumlah: e.target.value })}
+                    <label htmlFor="request-jumlah-wallplate" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Wallplate</label>
+                    <input id="request-jumlah-wallplate" value={editCur.wallplate_jumlah} onChange={e => editUpd({ wallplate_jumlah: e.target.value })}
                       placeholder="e.g. 3 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                   </div>
                 )}
@@ -240,8 +316,8 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                   onChange={v => editUpd({ tabletop_input: v })} />
                 {editCur.tabletop_input === 'Yes' && (
                   <div className="ml-4 mb-4 border-l-2 border-amber-200 pl-4">
-                    <label htmlFor="f-form-require-project-page-15" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Tabletop</label>
-                    <input id="f-form-require-project-page-15" value={editCur.tabletop_jumlah} onChange={e => editUpd({ tabletop_jumlah: e.target.value })}
+                    <label htmlFor="request-jumlah-tabletop" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Tabletop</label>
+                    <input id="request-jumlah-tabletop" value={editCur.tabletop_jumlah} onChange={e => editUpd({ tabletop_jumlah: e.target.value })}
                       placeholder="e.g. 2 unit" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                   </div>
                 )}
@@ -274,18 +350,18 @@ export function ModalEditForm({ editCur, editDueDate, editFormData, editFormModa
                 </h3>
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor="f-form-require-project-page-16" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Ukuran Ruangan (P × L × T)</label>
-                    <input id="f-form-require-project-page-16" value={editCur.ukuran_ruangan} onChange={e => editUpd({ ukuran_ruangan: e.target.value })}
+                    <label htmlFor="request-ukuran-ruangan-p-l" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Ukuran Ruangan (P × L × T)</label>
+                    <input id="request-ukuran-ruangan-p-l" value={editCur.ukuran_ruangan} onChange={e => editUpd({ ukuran_ruangan: e.target.value })}
                       placeholder="e.g. 8m × 6m × 3m" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                   </div>
                   <div>
-                    <label htmlFor="f-form-require-project-page-17" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Suggest Tampilan (W × H)</label>
-                    <input id="f-form-require-project-page-17" value={editCur.suggest_tampilan} onChange={e => editUpd({ suggest_tampilan: e.target.value })}
+                    <label htmlFor="request-suggest-tampilan-w-h" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Suggest Tampilan (W × H)</label>
+                    <input id="request-suggest-tampilan-w-h" value={editCur.suggest_tampilan} onChange={e => editUpd({ suggest_tampilan: e.target.value })}
                       placeholder="e.g. 1920 × 1080 px atau 4K" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden bg-white" />
                   </div>
                   <div>
-                    <label htmlFor="f-form-require-project-page-18" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Keterangan Lain</label>
-                    <textarea id="f-form-require-project-page-18" value={editCur.keterangan_lain} onChange={e => editUpd({ keterangan_lain: e.target.value })}
+                    <label htmlFor="request-keterangan-lain" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Keterangan Lain</label>
+                    <textarea id="request-keterangan-lain" value={editCur.keterangan_lain} onChange={e => editUpd({ keterangan_lain: e.target.value })}
                       rows={3} placeholder="Tuliskan informasi tambahan..." className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:border-amber-400 outline-hidden resize-none bg-white" />
                   </div>
                 </div>

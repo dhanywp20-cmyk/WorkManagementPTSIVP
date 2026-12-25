@@ -111,7 +111,8 @@ export function RequestJadwalModal({
           <div className="p-4 grid grid-cols-1 satulayar:grid-cols-3 gap-4 satulayar:h-full satulayar:overflow-hidden">
 
           <RequestJadwalProyek
-            salesName={salesName} salesDivision={salesDivision} isInternalSales={isInternalSales} form={form} externalSalesUsers={externalSalesUsers} f={f}
+            salesName={salesName} salesDivision={salesDivision} isInternalSales={isInternalSales} form={form}
+            externalSalesUsers={externalSalesUsers} f={f}
             setFormErr={setFormErr} initial={initial}
           />
 
@@ -120,10 +121,10 @@ export function RequestJadwalModal({
           <div className="space-y-3 satulayar:overflow-y-auto satulayar:pr-2 satulayar:min-h-0">
           <div className="grid grid-cols-1 gap-4">
             <div>
-              <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-7" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+              <label htmlFor="jadwal-nama-pic-project" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
                 Nama PIC Project
               </label>
-              <input id="f-reminder-schedule-components-requestjadwalmodal-7"
+              <input id="jadwal-nama-pic-project"
                 value={form.pic_name}
                 onChange={e => f({ pic_name: e.target.value })}
                 className={inputCls} style={inputStyle}
@@ -147,10 +148,10 @@ export function RequestJadwalModal({
           </div>
 
           <div>
-            <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-8" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+            <label htmlFor="jadwal-catatan-tambahan" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
               Catatan Tambahan
             </label>
-            <textarea id="f-reminder-schedule-components-requestjadwalmodal-8"
+            <textarea id="jadwal-catatan-tambahan"
               value={form.notes}
               onChange={e => f({ notes: e.target.value })}
               rows={2}

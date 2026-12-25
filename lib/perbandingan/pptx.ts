@@ -96,7 +96,10 @@ function slideSpek(dek: Dek, k: KartuBanding) {
     potongBaris(tinggi, BAWAH - ATAS_TABEL - hKepala).forEach((idx, hal) => {
       const s = dek.addSlide({ masterName: MASTER });
       s.addText(String(bi + 1), { shape: 'roundRect', rectRadius: 0.06, x: ML, y: 0.45, w: 0.4, h: 0.4, fill: { color: W.lencana }, fontFace: HURUF, fontSize: 13, bold: true, color: W.putih, align: 'center', valign: 'middle', margin: 0 });
-      s.addText(`${bg.judul}${hal ? (k.bahasa === 'id' ? ' (lanjutan)' : ' (continued)') : ''}`, { x: ML + 0.55, y: 0.42, w: CW - 0.55, h: 0.46, fontFace: HURUF, fontSize: 20, bold: true, color: W.judul, valign: 'middle', margin: 0, fit: 'shrink' });
+      s.addText(`${bg.judul}${hal ? (k.bahasa === 'id' ? ' (lanjutan)' : ' (continued)') : ''}`, {
+        x: ML + 0.55, y: 0.42, w: CW - 0.55, h: 0.46, fontFace: HURUF, fontSize: 20, bold: true, color: W.judul, valign: 'middle',
+        margin: 0, fit: 'shrink',
+      });
       const isi: PptxGenJS.TableRow[] = idx.map((i, urut) => {
         const r = bg.baris[i], genap = urut % 2 === 1, latar = genap ? W.zebra : W.putih;
         return [

@@ -30,7 +30,7 @@ export function useApproveTicket({
   const approveTicket = async (ticketArg?: Ticket | null, assigneeArg?: string) => {
     const tk = ticketArg ?? approvalTicket;
     const asg = assigneeArg ?? approvalAssignee;
-    if (!tk || !asg) { notify("error", "Please select a Team PTS IVP member to assign."); return; }
+    if (!tk || !asg) { notify("error", "Pilih anggota Team PTS IVP yang akan ditugaskan."); return; }
     try {
       setApprovingId(tk.id);
       setUploading(true);
@@ -50,7 +50,15 @@ export function useApproveTicket({
           const { data: supUser } = supMember?.username
             ? await supabase.from("users").select("id, phone_number, full_name").eq("username", supMember.username).maybeSingle()
             : { data: null };
-          if (supUser?.id) createNotification({ user_id: supUser.id, type: 'ticket', title: '🎯 Ticket perlu Anda assign', body: `${tk.project_name} - ${tk.issue_case}`, action_url: '/ticketing', ref_id: tk.id, created_by: currentUser?.full_name || '' }).catch(() => {});
+          if (supUser?.id) createNotification({
+            user_id: supUser.id,
+            type: 'ticket',
+            title: '🎯 Ticket perlu Anda assign',
+            body: `${tk.project_name} - ${tk.issue_case}`,
+            action_url: '/ticketing',
+            ref_id: tk.id,
+            created_by: currentUser?.full_name || '',
+          }).catch(() => {});
           if (supUser?.phone_number) {
             const waMsg = [
               "🎯 *Ticket Perlu Di-assign ke Tim*",
@@ -80,7 +88,15 @@ export function useApproveTicket({
       if (tk.created_by) {
         const creatorUser = users.find((u) => u.username === tk.created_by);
         if (creatorUser && creatorUser.role === "guest" && creatorUser.id) {
-          void createNotification({ user_id: creatorUser.id, type: 'ticket', title: `🎫 Ticket disetujui`, body: `${tk.project_name} - ditugaskan ke ${asg}`, action_url: '/ticketing', ref_id: tk.id, created_by: currentUser?.full_name || '' });
+          void createNotification({
+            user_id: creatorUser.id,
+            type: 'ticket',
+            title: `🎫 Ticket disetujui`,
+            body: `${tk.project_name} - ditugaskan ke ${asg}`,
+            action_url: '/ticketing',
+            ref_id: tk.id,
+            created_by: currentUser?.full_name || '',
+          });
         }
       }
       try {

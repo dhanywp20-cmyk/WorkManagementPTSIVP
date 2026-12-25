@@ -29,7 +29,9 @@ export function EditorKabelBaru({ a }: { a: KeadaanSLD }) {
       <div className="flex flex-wrap gap-1.5">
         {PRESET_KABEL.map(p => (
           <button key={p.k} type="button" onClick={() => { a.ubahKabel(c.id, isiPreset(p)); a.setPresetTerakhir(p.k); }}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors duration-150 ${aktif === p.k ? 'border-blue-500 bg-blue-50 text-blue-800' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors duration-150 ${aktif === p.k
+              ? 'border-blue-500 bg-blue-50 text-blue-800'
+              : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
             <span className="h-[3px] w-4 rounded-full" style={{ background: GAYA_KABEL[p.jenis].warna }} />{p.l}
           </button>
         ))}

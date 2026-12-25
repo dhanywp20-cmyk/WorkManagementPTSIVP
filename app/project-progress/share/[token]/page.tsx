@@ -121,7 +121,11 @@ export default function ProyekSharePage() {
               const j = keadaanJadwal(d.target_date, s.total > 0 && s.selesai === s.total);
               const dipilih = buka === d.id;
               return (
-                <section key={d.id} className="rounded-xl overflow-hidden transition-shadow hover:shadow-md" style={{ background: NETRAL.permukaan, border: `1px solid ${dipilih ? TEMA.warna : s.kendala ? TEMA.kendalaGaris : NETRAL.garis}` }}>
+                <section
+                  key={d.id}
+                  className="rounded-xl overflow-hidden transition-shadow hover:shadow-md"
+                  style={{ background: NETRAL.permukaan, border: `1px solid ${dipilih ? TEMA.warna : s.kendala ? TEMA.kendalaGaris : NETRAL.garis}` }}
+                >
                   <button type="button" onClick={() => setBuka(d.id)} aria-haspopup="dialog"
                     className="w-full text-left px-4 py-3 space-y-2">
                     <div className="flex items-center gap-2">

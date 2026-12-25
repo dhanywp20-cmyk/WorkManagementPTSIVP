@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase/klien';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
-import type { User, Tab, Stats, AuditRow, TicketRow, ReminderRow, ProjectRow } from './AnalyticsPlatform';
+import type { User, Tab, Stats, AuditRow, TicketRow, ReminderRow, ProjectRow } from './tipe';
 import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
@@ -185,7 +185,15 @@ export function useAnalyticsPlatform({ injectedUser, controlledTab, onTabChange,
 
   const fmtD  = (d: string) => { if (!d) return '—'; try { return new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); } catch { return d; } };
   const fmtDT = (d: string) => { if (!d) return '—'; try { return new Date(d).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); } catch { return d; } };
-  const rel   = (d: string) => { if (!d) return ''; const m=Math.floor((Date.now()-new Date(d).getTime())/60000); if(m<1)return 'Baru'; if(m<60)return `${m}m`; const h=Math.floor(m/60); if(h<24)return `${h}j`; return `${Math.floor(h/24)}h`; };
+  const rel   = (d: string) => {
+    if (!d) return '';
+    const m=Math.floor((Date.now()-new Date(d).getTime())/60000);
+    if(m<1)return 'Baru';
+    if(m<60)return `${m}m`;
+    const h=Math.floor(m/60);
+    if(h<24)return `${h}j`;
+    return `${Math.floor(h/24)}h`;
+  };
   const greeting = () => { const h = new Date().getHours(); return h<11?'Selamat Pagi':h<15?'Selamat Siang':h<18?'Selamat Sore':'Selamat Malam'; };
 
   const totalAlerts = (stats?.ticketOverdue ?? 0) + (stats?.reminderPending ?? 0) + (stats?.userPending ?? 0);

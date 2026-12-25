@@ -105,15 +105,25 @@ export function SessionsPage({ user, onViewResults }: { user: User; onViewResult
       </div>
       <div className="p-4 sm:p-8 space-y-6">
         <FormSesi
-          cariAnggota={cariAnggota} cariDivisi={cariDivisi} form={form} handleCreate={handleCreate} materials={materials} questions={questions} roleLabel={roleLabel} saving={saving} setCariAnggota={setCariAnggota} setCariDivisi={setCariDivisi} setForm={setForm} setShowForm={setShowForm} showForm={showForm} teamUsers={teamUsers} toggleTargetDivision={toggleTargetDivision} toggleTargetRole={toggleTargetRole} toggleTargetUser={toggleTargetUser} uniqueDivisions={uniqueDivisions} uniqueRoles={uniqueRoles}
+          cariAnggota={cariAnggota} cariDivisi={cariDivisi} form={form} handleCreate={handleCreate} materials={materials}
+          questions={questions} roleLabel={roleLabel} saving={saving} setCariAnggota={setCariAnggota}
+          setCariDivisi={setCariDivisi} setForm={setForm} setShowForm={setShowForm} showForm={showForm} teamUsers={teamUsers}
+          toggleTargetDivision={toggleTargetDivision} toggleTargetRole={toggleTargetRole} toggleTargetUser={toggleTargetUser}
+          uniqueDivisions={uniqueDivisions} uniqueRoles={uniqueRoles}
         />
 
         <DaftarSesi
-          filtered={filtered} fmtDT={fmtDT} getSessionStatus={getSessionStatus} handleDelete={handleDelete} handleResend={handleResend} onViewResults={onViewResults} openReassign={openReassign} progresSesi={progresSesi} search={search} showForm={showForm} teamUsers={teamUsers} toggleActive={toggleActive}
+          filtered={filtered} fmtDT={fmtDT} getSessionStatus={getSessionStatus} handleDelete={handleDelete}
+          handleResend={handleResend} onViewResults={onViewResults} openReassign={openReassign} progresSesi={progresSesi}
+          search={search} showForm={showForm} teamUsers={teamUsers} toggleActive={toggleActive}
         />
       </div>
       <ModalAlihkanSesi
-        cariAnggotaUlang={cariAnggotaUlang} cariDivisiUlang={cariDivisiUlang} handleReassign={handleReassign} reassignForm={reassignForm} reassignSource={reassignSource} reassigning={reassigning} roleLabel={roleLabel} setCariAnggotaUlang={setCariAnggotaUlang} setCariDivisiUlang={setCariDivisiUlang} setReassignForm={setReassignForm} setShowReassign={setShowReassign} showReassign={showReassign} teamUsers={teamUsers} uniqueDivisions={uniqueDivisions} uniqueRoles={uniqueRoles}
+        cariAnggotaUlang={cariAnggotaUlang} cariDivisiUlang={cariDivisiUlang} handleReassign={handleReassign}
+        reassignForm={reassignForm} reassignSource={reassignSource} reassigning={reassigning} roleLabel={roleLabel}
+        setCariAnggotaUlang={setCariAnggotaUlang} setCariDivisiUlang={setCariDivisiUlang} setReassignForm={setReassignForm}
+        setShowReassign={setShowReassign} showReassign={showReassign} teamUsers={teamUsers} uniqueDivisions={uniqueDivisions}
+        uniqueRoles={uniqueRoles}
       />
 
       {dialog && <AppDialog dialog={dialog} onClose={() => setDialog(null)} />}

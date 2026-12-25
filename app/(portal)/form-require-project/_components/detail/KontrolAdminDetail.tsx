@@ -32,7 +32,9 @@ export function KontrolAdminDetail({ detailDueStatus, detailRoomIdx, detailRoomS
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1.5">Target Selesai</label>
               {detailDueStatus && (
-                <div className={`mb-2 px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${detailDueStatus.type === 'overdue' ? 'bg-red-100 text-red-600' : detailDueStatus.type === 'urgent' ? 'bg-amber-100 text-amber-700' : 'bg-teal-100 text-teal-700'}`}>
+                <div className={`mb-2 px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${detailDueStatus.type === 'overdue'
+                  ? 'bg-red-100 text-red-600'
+                  : detailDueStatus.type === 'urgent' ? 'bg-amber-100 text-amber-700' : 'bg-teal-100 text-teal-700'}`}>
                   <Ikon nama="🎯" ukuran="1em" className="inline-block align-[-0.12em]" /> {detailDueStatus.label}
                 </div>
               )}

@@ -86,8 +86,8 @@ export function SeksiWhatsApp({ hapusRahasia, koneksi, p, pesanKanal, rahasia, s
             <p className="text-[11.5px] text-slate-500 mt-0.5 mb-3 leading-relaxed">
               Kirim satu pesan nyata untuk memastikan gateway benar-benar jalan.
             </p>
-            <label htmlFor="f-dashboard-components-modal-integrasi-1" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nomor tujuan</label>
-            <input id="f-dashboard-components-modal-integrasi-1" value={waTujuan} onChange={e => setWaTujuan(e.target.value)} placeholder="contoh: 6281234567890"
+            <label htmlFor="dasbor-nomor-tujuan" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nomor tujuan</label>
+            <input id="dasbor-nomor-tujuan" value={waTujuan} onChange={e => setWaTujuan(e.target.value)} placeholder="contoh: 6281234567890"
               className="w-full text-xs px-2.5 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:border-green-400" />
             <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
               Kode negara tanpa <span className="font-mono">+</span>. Awalan <span className="font-mono">08…</span> ditulis <span className="font-mono">628…</span>

@@ -77,9 +77,24 @@ export function useAlurPersetujuan({
 }: AlurPersetujuanKonteks) {
   const { handleRequestJadwal } = useRequestJadwal({ currentUser, fetchRemindersQuiet, guestUsers, notify, proyekLamaTerpilih, resolveGrupInsentif, setCurrentUser, setProyekLamaTerpilih, setShowRequestModal });
 
-  const { handleInternalApprove, handleInternalReject, handleInternalRejectConfirm, handleAdminReject, handleAdminRejectConfirm } = useTinjauInternal({ adminRejectReason, adminRejectTarget, currentUser, fetchRemindersQuiet, internalRejectReason, internalRejectTarget, notify, setAdminRejectReason, setAdminRejectSaving, setAdminRejectTarget, setInternalApproveSaving, setInternalApproveTarget, setInternalRejectReason, setInternalRejectSaving, setInternalRejectTarget, setSaving });
+  const {
+    handleInternalApprove,
+    handleInternalReject,
+    handleInternalRejectConfirm,
+    handleAdminReject,
+    handleAdminRejectConfirm,
+  } = useTinjauInternal({
+    adminRejectReason, adminRejectTarget, currentUser, fetchRemindersQuiet, internalRejectReason, internalRejectTarget, notify,
+    setAdminRejectReason, setAdminRejectSaving, setAdminRejectTarget, setInternalApproveSaving, setInternalApproveTarget,
+    setInternalRejectReason, setInternalRejectSaving, setInternalRejectTarget, setSaving,
+  });
 
-  const { handleApproveRoute, handleApproveAssign } = usePersetujuanAdmin({ approveAssignTo, approveBatchSiblings, approveDate, approveStart, approveSupervisors, approveTarget, approveTarget2, approveTime, currentUser, fetchRemindersQuiet, notify, setApproveAssignTo, setApproveBatchSiblings, setApproveDate, setApproveRouteSaving, setApproveSaving, setApproveSupervisors, setApproveTarget, setApproveTime, setDetailReminder, syncNewRemindersToProgress, teamUsers });
+  const { handleApproveRoute, handleApproveAssign } = usePersetujuanAdmin({
+    approveAssignTo, approveBatchSiblings, approveDate, approveStart, approveSupervisors, approveTarget, approveTarget2,
+    approveTime, currentUser, fetchRemindersQuiet, notify, setApproveAssignTo, setApproveBatchSiblings, setApproveDate,
+    setApproveRouteSaving, setApproveSaving, setApproveSupervisors, setApproveTarget, setApproveTime, setDetailReminder,
+    syncNewRemindersToProgress, teamUsers,
+  });
 
   const openSupervisorAssign = (r: Reminder, group: Reminder[]) => {
     setSupervisorAssignTarget(r);
@@ -155,5 +170,8 @@ export function useAlurPersetujuan({
     } catch { }
     setSupervisorAssignSaving(false);
   };
-  return { handleRequestJadwal, handleInternalApprove, handleInternalReject, handleInternalRejectConfirm, handleAdminReject, handleAdminRejectConfirm, handleApproveRoute, handleApproveAssign, openSupervisorAssign, handleSupervisorAssignConfirm };
+  return {
+    handleRequestJadwal, handleInternalApprove, handleInternalReject, handleInternalRejectConfirm, handleAdminReject,
+    handleAdminRejectConfirm, handleApproveRoute, handleApproveAssign, openSupervisorAssign, handleSupervisorAssignConfirm,
+  };
 }

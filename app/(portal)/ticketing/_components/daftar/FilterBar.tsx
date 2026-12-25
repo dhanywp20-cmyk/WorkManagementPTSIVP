@@ -32,7 +32,9 @@ export function FilterBar() {
         <div className="flex items-center gap-2 mt-2 sm:mt-0">
           {canManageTickets && (
             <button onClick={() => { setSelectMode(m => !m); setSelectedIds(new Set()); }}
-              className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold border transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-400 ${selectMode ? 'bg-rose-50 border-rose-300 text-rose-700 hover:bg-rose-100' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+              className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold border transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-400 ${selectMode
+                ? 'bg-rose-50 border-rose-300 text-rose-700 hover:bg-rose-100'
+                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
               <Ico name={selectMode ? "close" : "check"} className="w-3.5 h-3.5" />
               {selectMode ? 'Batal' : 'Select'}
             </button>
@@ -170,25 +172,53 @@ export function FilterBar() {
         <div className="px-3 py-1.5 sm:px-6 sm:py-2.5 border-b border-gray-100 flex flex-wrap gap-1.5 sm:gap-2 items-center" style={{ background: "rgba(255,255,255,0.97)" }}>
           <span className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Filter Aktif:</span>
           {filterStatus !== "All" && (
-            <button onClick={() => setFilterStatus("All")} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: "#d97706" }}>Status: {teksPilihan(filterStatus, "All")} ✕</button>
+            <button
+              onClick={() => setFilterStatus("All")}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+              style={{ background: "#d97706" }}
+            >Status: {teksPilihan(filterStatus, "All")} ✕</button>
           )}
           {handlerFilter && (
-            <button onClick={() => setHandlerFilter(null)} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: "#7c3aed" }}>Handler: {teksPilihan(handlerFilter, '')} ✕</button>
+            <button
+              onClick={() => setHandlerFilter(null)}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+              style={{ background: "#7c3aed" }}
+            >Handler: {teksPilihan(handlerFilter, '')} ✕</button>
           )}
           {salesDivisionFilter && (
-            <button onClick={() => setSalesDivisionFilter(null)} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: "#ec4899" }}>Division: {teksPilihan(salesDivisionFilter, '')} ✕</button>
+            <button
+              onClick={() => setSalesDivisionFilter(null)}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+              style={{ background: "#ec4899" }}
+            >Division: {teksPilihan(salesDivisionFilter, '')} ✕</button>
           )}
           {productFilter && (
-            <button onClick={() => { setProductFilter(null); setSearchProduct(""); }} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: "#6366f1" }}><Ikon nama="📦" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(productFilter, '')} ✕</button>
+            <button
+              onClick={() => { setProductFilter(null); setSearchProduct(""); }}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+              style={{ background: "#6366f1" }}
+            ><Ikon nama="📦" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(productFilter, '')} ✕</button>
           )}
           {searchProject && (
-            <button onClick={() => setSearchProject("")} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: "#475569" }}><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchProject} ✕</button>
+            <button
+              onClick={() => setSearchProject("")}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+              style={{ background: "#475569" }}
+            ><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchProject} ✕</button>
           )}
           {searchSalesName && (
-            <button onClick={() => setSearchSalesName("")} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: "#475569" }}><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchSalesName} ✕</button>
+            <button
+              onClick={() => setSearchSalesName("")}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+              style={{ background: "#475569" }}
+            ><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchSalesName} ✕</button>
           )}
           <button onClick={() => { setFilterStatus("All"); setHandlerFilter(null); setSalesDivisionFilter(null); setProductFilter(null); setSearchProduct(""); setSearchProject(""); setSearchSalesName(""); }}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{ background: "rgba(220,38,38,0.12)", color: "#dc2626", border: "1px solid rgba(220,38,38,0.25)" }}><IkonTeks nama="🗑" />Reset Semua</button>
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{
+              background: "rgba(220,38,38,0.12)",
+              color: "#dc2626",
+              border: "1px solid rgba(220,38,38,0.25)",
+            }}><IkonTeks nama="🗑" />Reset Semua</button>
         </div>
       )}
     </>

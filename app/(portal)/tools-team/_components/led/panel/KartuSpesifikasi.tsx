@@ -8,7 +8,13 @@ import { TombolRef } from './Komponen';
 import type { AlatLED } from './alat';
 
 export function KartuSpesifikasi({ a, polos }: { a: AlatLED; polos?: boolean }) {
-  const { barisIn, beratUnit, beratUnitEf, bit, brandAda, brandAktif, bulat, cabH, cabKey, cabW, dayaUnit, dayaUnitEf, faktorDaya, faktorRata, kolomIn, lingkungan, mode, modul, modulBrand, namaUnit, opsiBulat, pilihBrand, pilihCab, pilihModul, pitch, px, pxIn, refLED, refresh, resetUnit, satuan, screen, setBarisIn, setBeratUnit, setBit, setBukaRef, setBulat, setCabH, setCabW, setDayaUnit, setFaktorDaya, setFaktorRata, setKolomIn, setLingkungan, setMode, setPitch, setPxIn, setRefresh, setSatuan, setScreen, setTargetH, setTargetW, setTegangan, targetH, targetW, tegangan, u, multi } = a.K;
+  const {
+    barisIn, beratUnit, beratUnitEf, bit, brandAda, brandAktif, bulat, cabH, cabKey, cabW, dayaUnit, dayaUnitEf, faktorDaya,
+    faktorRata, kolomIn, lingkungan, mode, modul, modulBrand, namaUnit, opsiBulat, pilihBrand, pilihCab, pilihModul, pitch, px,
+    pxIn, refLED, refresh, resetUnit, satuan, screen, setBarisIn, setBeratUnit, setBit, setBukaRef, setBulat, setCabH, setCabW,
+    setDayaUnit, setFaktorDaya, setFaktorRata, setKolomIn, setLingkungan, setMode, setPitch, setPxIn, setRefresh, setSatuan,
+    setScreen, setTargetH, setTargetW, setTegangan, targetH, targetW, tegangan, u, multi,
+  } = a.K;
 
   const [pilih, setPilih] = useState(0);
   const aktif = Math.min(pilih, a.K.layarLain.length);

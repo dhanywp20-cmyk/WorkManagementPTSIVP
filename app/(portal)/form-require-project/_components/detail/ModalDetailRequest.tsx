@@ -190,7 +190,11 @@ export function ModalDetailRequest() {
                       if (!filtered.length) return <span className="text-sm text-gray-500 italic">—</span>;
                       return <div className="flex flex-wrap gap-1.5 sm:gap-2">{filtered.map(item => (
                         <span key={item} className="flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border-2 border-teal-500 bg-teal-50 text-teal-700 text-xs sm:text-sm font-medium">
-                          <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm border-2 border-teal-500 bg-teal-500 flex items-center justify-center shrink-0"><svg aria-hidden="true" focusable="false" className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg></div>
+                          <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm border-2 border-teal-500 bg-teal-500 flex items-center justify-center shrink-0">
+                            <svg aria-hidden="true" focusable="false" className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/>
+                            </svg>
+                          </div>
                           {item}
                         </span>
                       ))}</div>;
@@ -198,13 +202,28 @@ export function ModalDetailRequest() {
                     const YNDisplay = ({ value, label }: { value: string; label: string }) => (
                       <div>
                         <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1 sm:mb-2">{label}</label>
-                        <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-1 sm:mb-2">{['Yes','No'].map(opt => (<span key={opt} className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border-2 text-xs sm:text-sm font-medium ${value === opt ? 'border-teal-500 bg-teal-50 text-teal-700' : 'border-gray-300 bg-white text-gray-500'}`}><div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${value === opt ? 'border-teal-500' : 'border-gray-400'}`}>{value === opt && <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-teal-500" />}</div>{opt}</span>))}</div>
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-1 sm:mb-2">
+                          {['Yes','No'].map(opt => (
+                            <span
+                              key={opt}
+                              className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border-2 text-xs sm:text-sm font-medium ${value === opt
+                                ? 'border-teal-500 bg-teal-50 text-teal-700'
+                                : 'border-gray-300 bg-white text-gray-500'}`}
+                            >
+                              <div className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${value === opt ? 'border-teal-500' : 'border-gray-400'}`}>
+                                {value === opt && <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-teal-500" />}
+                              </div>
+                              {opt}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     );
 
                     return (<>
                   <KartuInfoDetail
-                    detailDueStatus={detailDueStatus} detailRoomAssignName={detailRoomAssignName} detailSc={detailSc} dr={dr} formatDueDate={formatDueDate} getCCLabel={getCCLabel} selectedRequest={selectedRequest}
+                    detailDueStatus={detailDueStatus} detailRoomAssignName={detailRoomAssignName} detailSc={detailSc} dr={dr}
+                    formatDueDate={formatDueDate} getCCLabel={getCCLabel} selectedRequest={selectedRequest}
                   />
 
                   <KartuKategoriDetail
@@ -228,11 +247,15 @@ export function ModalDetailRequest() {
                   <PanelLampiranDetail selectedRequest={selectedRequest} />
 
                   <KontrolAdminDetail
-                    detailDueStatus={detailDueStatus} detailRoomIdx={detailRoomIdx} detailRoomStatus={detailRoomStatus} fetchRequests={fetchRequests} formatDueDate={formatDueDate} isPTS={isPTS} isTeamPTS={isTeamPTS} notify={notify} selectedRequest={selectedRequest} setAssignModal={setAssignModal} setSelectedRequest={setSelectedRequest}
+                    detailDueStatus={detailDueStatus} detailRoomIdx={detailRoomIdx} detailRoomStatus={detailRoomStatus}
+                    fetchRequests={fetchRequests} formatDueDate={formatDueDate} isPTS={isPTS} isTeamPTS={isTeamPTS}
+                    notify={notify} selectedRequest={selectedRequest} setAssignModal={setAssignModal}
+                    setSelectedRequest={setSelectedRequest}
                   />
 
                   <AlurDetail
-                    detailRoomAssignName={detailRoomAssignName} detailRoomStatus={detailRoomStatus} getCCLabel={getCCLabel} selectedRequest={selectedRequest}
+                    detailRoomAssignName={detailRoomAssignName} detailRoomStatus={detailRoomStatus} getCCLabel={getCCLabel}
+                    selectedRequest={selectedRequest}
                   />
 
                   <RiwayatDetail
@@ -242,7 +265,11 @@ export function ModalDetailRequest() {
               </div>
 
               <PanelChatDetail
-                chatFileRef={chatFileRef} chatRoomFilter={chatRoomFilter} currentUser={currentUser} detailMobileTab={detailMobileTab} handleFileUpload={handleFileUpload} handleSendMessage={handleSendMessage} isPTS={isPTS} messages={messages} messagesEndRef={messagesEndRef} msgText={msgText} selectedRequest={selectedRequest} sendingMsg={sendingMsg} setChatRoomFilter={setChatRoomFilter} setMsgText={setMsgText} uploadingFile={uploadingFile}
+                chatFileRef={chatFileRef} chatRoomFilter={chatRoomFilter} currentUser={currentUser}
+                detailMobileTab={detailMobileTab} handleFileUpload={handleFileUpload} handleSendMessage={handleSendMessage}
+                isPTS={isPTS} messages={messages} messagesEndRef={messagesEndRef} msgText={msgText}
+                selectedRequest={selectedRequest} sendingMsg={sendingMsg} setChatRoomFilter={setChatRoomFilter}
+                setMsgText={setMsgText} uploadingFile={uploadingFile}
               />
             </div>
           </div>

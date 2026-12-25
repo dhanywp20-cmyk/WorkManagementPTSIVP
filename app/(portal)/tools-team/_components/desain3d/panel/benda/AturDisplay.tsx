@@ -1,6 +1,9 @@
 'use client';
 import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/Ui';
-import { BISA_PASANG, CELAH_PASANG, gantiRasioLayar, IFP_DIAG, panelUntukLayar, LABEL_PASANG, LAYAR_DIAG, type ModelVW, PANEL_VW_AWAL, type PanelVW, type Pasang, pasangDari, RASIO_LAYAR, type RasioLayar, spekVideowall, TV_DIAG, VIDEOWALL } from '../../inti';
+import {
+  BISA_PASANG, CELAH_PASANG, gantiRasioLayar, IFP_DIAG, panelUntukLayar, LABEL_PASANG, LAYAR_DIAG, type ModelVW, PANEL_VW_AWAL,
+  type PanelVW, type Pasang, pasangDari, RASIO_LAYAR, type RasioLayar, spekVideowall, TV_DIAG, VIDEOWALL,
+} from '../../inti';
 import type { KonteksAtur } from './konteks';
 import { AturLED } from './AturLED';
 
@@ -68,7 +71,9 @@ export function AturDisplay({ c }: { c: KonteksAtur }) {
             setUkuran({ rasio: g.rasio, diag: g.diag });
           }} opsi={RASIO_LAYAR.map(r => ({ v: r, l: r }))} />
           <p className="text-[12px] text-slate-600">Area gambar {f(b.w)} × {f(b.h)} m.</p>
-          <Catatan>Ganti rasio mengikuti kalkulator pabrikan (Panasonic / Epson / Vivitek): rasio lebih lebar (16:10 → 16:9 → 21:9) = lebar tetap, tinggi berubah; rasio lebih sempit dari panel proyektor yang mengarah ke layar ini (mis. 4:3 di panel 16:10) = tinggi tetap, lebar berubah.</Catatan>
+          <Catatan>
+            Ganti rasio mengikuti kalkulator pabrikan (Panasonic / Epson / Vivitek): rasio lebih lebar (16:10 → 16:9 → 21:9) = lebar tetap, tinggi berubah; rasio lebih sempit dari panel proyektor yang mengarah ke layar ini (mis. 4:3 di panel 16:10) = tinggi tetap, lebar berubah.
+          </Catatan>
         </>
       )}
       {b.jenis === 'ifp' && (
@@ -99,7 +104,10 @@ export function AturDisplay({ c }: { c: KonteksAtur }) {
           <div>
             <Segmen label="Pemasangan" nilai={lama} onUbah={ganti}
               opsi={[{ v: 'dinding', l: 'Pop-up' }, { v: 'hollow', l: 'Hollow' }, { v: 'standfloor', l: 'Standfloor' }]} />
-            <Catatan>{LABEL_PASANG[lama]}{lama === 'hollow' ? ' - rangka besi 40×40, tiang tiap ±0,6 m, plat siku ke dinding.' : lama === 'standfloor' ? ' - tiang & roda, bisa dipindah.' : ' - bracket gunting, display bisa ditarik keluar untuk servis.'}</Catatan>
+            <Catatan>
+              {LABEL_PASANG[lama]}
+              {lama === 'hollow' ? ' - rangka besi 40×40, tiang tiap ±0,6 m, plat siku ke dinding.' : lama === 'standfloor' ? ' - tiang & roda, bisa dipindah.' : ' - bracket gunting, display bisa ditarik keluar untuk servis.'}
+            </Catatan>
           </div>
         );
       })()}

@@ -145,8 +145,22 @@ export function RingkasanLaporan({ r, lokasi, status, onStatus, kota, onKota, ca
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
         {([
         { label: 'Total isu', value: r.total, sub: `${r.baru7} baru dalam 7 hari`, accent: '#475569', onClick: () => onStatus('semua') },
-        { label: 'Belum solved', value: r.terbuka, sub: `Open ${p.open} · Progress ${p.progress} · Pending ${p.pending}`, accent: STATUS_ISU.open.warna, active: status === 'aktif', onClick: () => onStatus(status === 'aktif' ? 'semua' : 'aktif') },
-        { label: 'Tingkat penyelesaian', value: `${r.persenSolved}%`, sub: `${p.solved} dari ${r.total} isu solved`, accent: STATUS_ISU.solved.warna, active: status === 'solved', onClick: () => onStatus(status === 'solved' ? 'semua' : 'solved') },
+        {
+          label: 'Belum solved',
+          value: r.terbuka,
+          sub: `Open ${p.open} · Progress ${p.progress} · Pending ${p.pending}`,
+          accent: STATUS_ISU.open.warna,
+          active: status === 'aktif',
+          onClick: () => onStatus(status === 'aktif' ? 'semua' : 'aktif'),
+        },
+        {
+          label: 'Tingkat penyelesaian',
+          value: `${r.persenSolved}%`,
+          sub: `${p.solved} dari ${r.total} isu solved`,
+          accent: STATUS_ISU.solved.warna,
+          active: status === 'solved',
+          onClick: () => onStatus(status === 'solved' ? 'semua' : 'solved'),
+        },
         { label: 'Rata-rata penyelesaian', value: r.rataSelesai === null ? '–' : `${r.rataSelesai} hari`, sub: 'dari laporan sampai solved', accent: '#2563eb' },
         { label: 'Lokasi terdampak', value: r.lokasiTerdampak, sub: r.terbuka ? `isu terlama terbuka ${r.terlamaTerbuka} hari` : 'tidak ada isu terbuka', accent: '#b45309' },
         ] as StatCardItem[]).map((it, n) => (

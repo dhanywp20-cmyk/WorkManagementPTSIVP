@@ -54,7 +54,10 @@ export function FormLaporan() {
               <div className="px-4 py-3 rounded-xl flex items-center gap-3" style={{ background: 'rgba(14,165,233,0.06)', border: '1px solid rgba(14,165,233,0.18)' }}>
                 {formLoading
                   ? <><div className="w-4 h-4 border-2 border-sky-300 border-t-sky-600 rounded-full animate-spin shrink-0" /><span className="text-xs text-sky-700 font-semibold">Memuat aktivitas otomatis...</span></>
-                  : <><span className="text-base"><Ikon nama="🔔" ukuran="1em" className="inline-block align-[-0.12em]" /></span><span className="text-xs text-sky-700 font-semibold">{formReminders.length} reminder &amp; {formTickets.length} ticket ter-insert otomatis dari platform</span><span className="ml-auto text-[11px] font-bold px-2 py-1 rounded-full" style={{ background: 'rgba(14,165,233,0.12)', color: '#0ea5e9' }}>Auto-insert</span></>
+                  : <><span className="text-base"><Ikon nama="🔔" ukuran="1em" className="inline-block align-[-0.12em]" /></span><span className="text-xs text-sky-700 font-semibold">{formReminders.length} reminder &amp; {formTickets.length} ticket ter-insert otomatis dari platform</span><span
+                    className="ml-auto text-[11px] font-bold px-2 py-1 rounded-full"
+                    style={{ background: 'rgba(14,165,233,0.12)', color: '#0ea5e9' }}
+                  >Auto-insert</span></>
                 }
               </div>
             )}
@@ -73,14 +76,21 @@ export function FormLaporan() {
                     <div><label className="block text-xs font-bold mb-1.5 text-slate-500 uppercase tracking-wider">Kategori</label><CatPicker value={m.category} onChange={v => updM(m._key, { category: v })} /></div>
                     <div className="grid grid-cols-2 gap-3">
                       <FormField label="Nama Project *"><input value={m.project_name} onChange={e => updM(m._key, { project_name: e.target.value })} className={inpCls} style={inp} placeholder="Project / kegiatan" /></FormField>
-                      <FormField label="Lokasi"><div className="relative"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm"><Ikon nama="📍" ukuran="1em" className="inline-block align-[-0.12em]" /></span><input value={m.address} onChange={e => updM(m._key, { address: e.target.value })} className={`${inpCls} pl-9`} style={inp} placeholder="Alamat / Online" /></div></FormField>
+                      <FormField label="Lokasi">
+                        <div className="relative">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm"><Ikon nama="📍" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
+                          <input value={m.address} onChange={e => updM(m._key, { address: e.target.value })} className={`${inpCls} pl-9`} style={inp} placeholder="Alamat / Online" />
+                        </div>
+                      </FormField>
                     </div>
                     <FormField label="Sales"><SalesDrop value={m.sales_name} division={m.sales_division} guests={guestUsers} onChange={(n, d) => updM(m._key, { sales_name: n, sales_division: d })} /></FormField>
                     <div className="grid grid-cols-2 gap-3">
                       <FormField label="PIC"><input value={m.pic_name} onChange={e => updM(m._key, { pic_name: e.target.value })} className={inpCls} style={inp} placeholder="Nama PIC" /></FormField>
                       <FormField label="No. PIC"><input type="tel" value={m.pic_phone} onChange={e => updM(m._key, { pic_phone: e.target.value })} className={inpCls} style={inp} placeholder="08xxx" /></FormField>
                     </div>
-                    <FormField label="Deskripsi"><textarea value={m.description} onChange={e => updM(m._key, { description: e.target.value })} rows={2} className={`${inpCls} resize-none`} style={inp} placeholder="Detail kegiatan..." /></FormField>
+                    <FormField label="Deskripsi">
+                      <textarea value={m.description} onChange={e => updM(m._key, { description: e.target.value })} rows={2} className={`${inpCls} resize-none`} style={inp} placeholder="Detail kegiatan..." />
+                    </FormField>
                   </div>
                 ))}
                 <button onClick={() => setManualActs(p => [...p, emptyManual(currentUser?.username ?? '')])}
@@ -126,7 +136,9 @@ export function FormLaporan() {
                         <FormField label="Lokasi"><input value={e.address} onChange={ev => updT(e._key, { address: ev.target.value })} className={inpCls} style={inp} placeholder="Alamat" /></FormField>
                       </div>
                       <FormField label="Sales"><SalesDrop value={e.sales_name} division={e.sales_division} guests={guestUsers} onChange={(n, d) => updT(e._key, { sales_name: n, sales_division: d })} /></FormField>
-                      <FormField label="Catatan"><textarea value={e.supervisor_notes} onChange={ev => updT(e._key, { supervisor_notes: ev.target.value })} rows={2} className={`${inpCls} resize-none`} style={inp} placeholder="Catatan supervisor..." /></FormField>
+                      <FormField label="Catatan">
+                        <textarea value={e.supervisor_notes} onChange={ev => updT(e._key, { supervisor_notes: ev.target.value })} rows={2} className={`${inpCls} resize-none`} style={inp} placeholder="Catatan supervisor..." />
+                      </FormField>
                     </div>
                   ))}
                 </div>

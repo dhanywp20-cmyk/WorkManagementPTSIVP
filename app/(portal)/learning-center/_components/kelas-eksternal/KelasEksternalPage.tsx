@@ -9,7 +9,8 @@ import { statusKelas, type KelasEksternal, type StatusKelas } from '@/lib/kuis/k
 import { WARNA_BAWAAN, jadwalLive, labelTahap, statusLive, type StatusLive } from '@/lib/kuis/live';
 import { FormKelas } from './FormKelas';
 import { HasilKelas } from './HasilKelas';
-import { LayarHost, masukLayarPenuh } from './LayarHost';
+import { LayarHost } from './LayarHost';
+import { masukLayarPenuh } from './host/layar-penuh';
 import { InlineSpinner } from '@/components/ui/LoadingScreen';
 import { tabTampak } from '@/lib/tampilan/tab-tampak';
 
@@ -238,7 +239,10 @@ function KartuLive({ k, ubah, onHost, onHasil, onUbah, onSalin, onQr, onHapus }:
         <div className="grid grid-cols-3 gap-2 text-center">
           <div className="rounded-lg bg-slate-50 py-2"><p className="text-[17px] font-extrabold tabular-nums text-slate-900">{k.jumlahPeserta}</p><p className="text-[10.5px] font-bold uppercase text-slate-500">Pemain</p></div>
           <div className="rounded-lg bg-slate-50 py-2"><p className="text-[17px] font-extrabold tabular-nums text-slate-900">{k.question_ids.length}</p><p className="text-[10.5px] font-bold uppercase text-slate-500">Soal</p></div>
-          <div className="rounded-lg bg-slate-50 py-2"><p className="text-[17px] font-extrabold tabular-nums text-slate-900">{k.detik_per_soal}<span className="text-[11px]">dtk</span></p><p className="text-[10.5px] font-bold uppercase text-slate-500">Per soal</p></div>
+          <div className="rounded-lg bg-slate-50 py-2">
+            <p className="text-[17px] font-extrabold tabular-nums text-slate-900">{k.detik_per_soal}<span className="text-[11px]">dtk</span></p>
+            <p className="text-[10.5px] font-bold uppercase text-slate-500">Per soal</p>
+          </div>
         </div>
         <div className="flex items-center gap-2 rounded-xl border border-violet-100 bg-violet-50/70 px-3 py-2">
           <span className="flex-1 min-w-0 text-[12.5px] font-semibold text-violet-900 truncate">

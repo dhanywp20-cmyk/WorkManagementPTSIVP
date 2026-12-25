@@ -131,7 +131,6 @@ const indentAsal = teks.slice(teks.lastIndexOf('\n', blok.getStart(sf)) + 1, blo
 const jsx = isiBlok.split('\n').map((l, i) => (i === 0 ? '      ' + l : (l.startsWith(indentAsal) ? '      ' + l.slice(indentAsal.length) : l))).join('\n');
 const out = `'use client';
 
-/** ${nama} - dipecah dari ${path.relative(akar, absBerkas).split(path.sep).join('/')} (scripts/ekstrak-jsx.mjs). Semua keadaan tetap milik induk. */
 ${baris_impor.join('\n')}
 
 export interface ${nama}Props {

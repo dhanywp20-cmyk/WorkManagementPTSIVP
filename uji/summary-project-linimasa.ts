@@ -63,7 +63,7 @@ cek('Semua = 7', saringLinimasa(L, 'semua').length === 7);
 cek('diMasaDepan: hari ini bukan masa depan, null aman', !diMasaDepan('2026-10-31', now) && diMasaDepan('2026-11-01', now) && !diMasaDepan(null, now));
 
 console.log('\n4. Halaman & detail');
-const hal = readFileSync('app/(portal)/summary-project/page.tsx', 'utf8');
+const hal = readFileSync('app/(portal)/summary-project/page.tsx', 'utf8') + readFileSync('app/(portal)/summary-project/_components/useSaringProject.ts', 'utf8');
 const mod = readFileSync('app/(portal)/summary-project/_components/ModalDetailProject.tsx', 'utf8');
 const lib = readFileSync('lib/proyek/ringkasan.ts', 'utf8');
 cek('keadaan izin: menu tidak diberikan -> layar terkunci (aturan sama dengan sidebar)', /function bolehBukaMenu/.test(hal) && /includes\('summary-project'\)/.test(hal) && /hasFullAccess\(u\)/.test(hal) && /!bolehBukaMenu\(currentUser\)/.test(hal));

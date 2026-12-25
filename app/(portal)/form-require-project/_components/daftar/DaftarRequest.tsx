@@ -157,7 +157,9 @@ export function DaftarRequest() {
                       </div>
                     </td>
                     <td className="px-3 py-3 border-r border-gray-200 align-middle max-w-0">
-                      <div className="text-sm text-gray-700 leading-tight truncate" title={Array.isArray(req.solution_product) ? req.solution_product.join(', ') : req.solution_product}>{Array.isArray(req.solution_product) ? req.solution_product.join(', ') : (req.solution_product || <span className="text-gray-400">—</span>)}</div>
+                      <div className="text-sm text-gray-700 leading-tight truncate" title={Array.isArray(req.solution_product) ? req.solution_product.join(', ') : req.solution_product}>
+                        {Array.isArray(req.solution_product) ? req.solution_product.join(', ') : (req.solution_product || <span className="text-gray-400">—</span>)}
+                      </div>
                       {req.room_name && <div className="text-xs text-teal-700 font-medium mt-0.5 truncate">🛋️ {req.room_name}</div>}
                     </td>
                     <td className="px-3 py-3 border-r border-gray-100 align-middle">

@@ -53,7 +53,9 @@ export function DaftarReview() {
                   {r.address && <div className="truncate"><Ikon nama="📍" ukuran="1em" className="inline-block align-[-0.12em]" /> {r.address}</div>}
                   <div className="truncate">{r.reminder_category || '—'} · {r.created_at ? formatDatetime(r.created_at) : '—'}</div>
                 </>}
-                badges={<MobileCardBadge style={hasReview ? { background: '#d1fae5', color: '#065f46', border: '1px solid #10b981' } : { background: '#fef3c7', color: '#92400e', border: '1px solid #f59e0b' }}>{hasReview ? '✅ Terisi' : '⏳ Belum'}</MobileCardBadge>}
+                badges={<MobileCardBadge style={hasReview ? { background: '#d1fae5', color: '#065f46', border: '1px solid #10b981' } : { background: '#fef3c7', color: '#92400e', border: '1px solid #f59e0b' }}>
+                  {hasReview ? '✅ Terisi' : '⏳ Belum'}
+                </MobileCardBadge>}
                 fields={[
                   { label: 'Sales', value: <>{r.sales_name || '—'}{r.sales_division ? <span className="text-purple-600 font-semibold"> · {r.sales_division}</span> : null}</> },
                   { label: 'Handler', value: r.assign_name || '—' },

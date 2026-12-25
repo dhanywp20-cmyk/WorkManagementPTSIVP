@@ -92,7 +92,9 @@ export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: Referens
     <ConfirmDialog state={konfirmasi} onCancel={() => setKonfirmasi(null)} />
     <Modal buka={buka} onTutup={onTutup} ukuran="penuh" ikon={<Ikon nama="⚙" ukuran={18} />}
       judul={<>Referensi brand, modul & hardware {adaDraf && <span className="ml-2 align-middle text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-amber-50 text-amber-800">belum dikirim</span>}</>}
-      keterangan={`Dipakai bersama seluruh tim. ${bolehTambah ? (tim.admin ? 'Anda bisa mengubah semua baris.' : 'Anda bisa menambah baris baru dan mengubah baris yang Anda tambahkan.') : 'Akun ini hanya bisa melihat.'} ${keteranganSumber}`}
+      keterangan={`Dipakai bersama seluruh tim. ${bolehTambah
+        ? (tim.admin ? 'Anda bisa mengubah semua baris.' : 'Anda bisa menambah baris baru dan mengubah baris yang Anda tambahkan.')
+        : 'Akun ini hanya bisa melihat.'} ${keteranganSumber}`}
       footer={
         <div className="flex items-center justify-between gap-2 w-full flex-wrap">
           <div className="flex items-center gap-3 flex-wrap">

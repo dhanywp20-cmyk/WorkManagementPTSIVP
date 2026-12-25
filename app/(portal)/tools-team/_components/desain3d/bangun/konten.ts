@@ -73,7 +73,14 @@ function gambarWidget(g: CanvasRenderingContext2D, x: number, y: number, w: numb
         g.strokeStyle = biru[i]; g.lineWidth = rr * 0.35; g.beginPath(); g.arc(cx, cy, rr * 0.8, a0, a0 + v * Math.PI * 2); g.stroke(); a0 += v * Math.PI * 2;
       });
       g.fillStyle = teks; g.font = `700 ${rr * 0.45}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(20 + Math.floor(r() * 70)), cx, cy); g.textAlign = 'left';
-      for (let i = 0; i < 4; i++) { g.fillStyle = biru[i]; g.fillRect(ix + iw * 0.72, iy + ih * (0.2 + i * 0.18), f * 0.8, f * 0.8); g.fillStyle = teks; g.font = `${f * 0.8}px sans-serif`; g.textBaseline = 'top'; g.fillText(['Aktif', 'Siaga', 'Rawat', 'Mati'][i], ix + iw * 0.72 + f, iy + ih * (0.2 + i * 0.18)); }
+      for (let i = 0; i < 4; i++) {
+        g.fillStyle = biru[i];
+        g.fillRect(ix + iw * 0.72, iy + ih * (0.2 + i * 0.18), f * 0.8, f * 0.8);
+        g.fillStyle = teks;
+        g.font = `${f * 0.8}px sans-serif`;
+        g.textBaseline = 'top';
+        g.fillText(['Aktif', 'Siaga', 'Rawat', 'Mati'][i], ix + iw * 0.72 + f, iy + ih * (0.2 + i * 0.18));
+      }
       break;
     }
     case 1: {
@@ -86,7 +93,15 @@ function gambarWidget(g: CanvasRenderingContext2D, x: number, y: number, w: numb
     }
     case 2: {
       const n = 8;
-      for (let i = 0; i < n; i++) { const v = (1 - i / n) * (0.55 + r() * 0.45); g.fillStyle = gelap ? '#38bdf8' : '#2563eb'; g.fillRect(ix + iw * 0.25, iy + i * (ih / n) + ih / n * 0.2, iw * 0.72 * v, ih / n * 0.6); g.fillStyle = teks; g.font = `${f * 0.7}px sans-serif`; g.textBaseline = 'middle'; g.fillText(`Ruas ${i + 1}`, ix, iy + i * (ih / n) + ih / n * 0.5); }
+      for (let i = 0; i < n; i++) {
+        const v = (1 - i / n) * (0.55 + r() * 0.45);
+        g.fillStyle = gelap ? '#38bdf8' : '#2563eb';
+        g.fillRect(ix + iw * 0.25, iy + i * (ih / n) + ih / n * 0.2, iw * 0.72 * v, ih / n * 0.6);
+        g.fillStyle = teks;
+        g.font = `${f * 0.7}px sans-serif`;
+        g.textBaseline = 'middle';
+        g.fillText(`Ruas ${i + 1}`, ix, iy + i * (ih / n) + ih / n * 0.5);
+      }
       break;
     }
     case 3: {

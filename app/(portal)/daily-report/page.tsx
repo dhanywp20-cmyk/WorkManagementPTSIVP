@@ -118,7 +118,10 @@ export default function DailyReportPage() {
     return () => clearInterval(iv);
   }, []);
 
-  const { loadTeamUsers, loadGuestUsers, loadLiveData, loadReports } = useMuatLaporan({ currentUser, filterDate, filterUser, lihatSemua, setGuestUsers, setLiveLoading, setLiveReminders, setLiveTickets, setReports, setTeamUsers, teamUsers });
+  const { loadTeamUsers, loadGuestUsers, loadLiveData, loadReports } = useMuatLaporan({
+    currentUser, filterDate, filterUser, lihatSemua, setGuestUsers, setLiveLoading, setLiveReminders, setLiveTickets, setReports,
+    setTeamUsers, teamUsers,
+  });
 
   useEffect(() => {
     if (!currentUser) return;
@@ -127,11 +130,18 @@ export default function DailyReportPage() {
     loadReports();
   }, [currentUser, lihatSemua, teamUsers, filterDate, filterUser]);
 
-  const { filteredRows, dataEkspor, hal, stats, belumLaporHariIni, catPieData, handlerPieData, divisionPieData, productPieData } = useDataLaporan({ filterCategory, filterDate, filterDivision, filterHandler, filterProduct, filterSource, filterStatus, filterUser, lihatSemua, liveReminders, liveTickets, reports, searchProject, teamUsers });
+  const {
+    filteredRows, dataEkspor, hal, stats, belumLaporHariIni, catPieData, handlerPieData, divisionPieData, productPieData,
+  } = useDataLaporan({ filterCategory, filterDate, filterDivision, filterHandler, filterProduct, filterSource, filterStatus, filterUser, lihatSemua, liveReminders, liveTickets, reports, searchProject, teamUsers });
 
   const { bacaDraf, hapusDraf, pulihkanDraf } = useDrafLaporan({ currentUser, editingId, formDate, formOpen, formUserId, manualActs, notify, reminderNotes, saving, setManualActs, setReminderNotes });
 
-  const { openNewForm, openEditForm, handleSave, updM, updT } = useFormLaporan({ bacaDraf, currentUser, editingId, formDate, formOpen, formReminders, formTickets, formUserId, hapusDraf, isAdmin, loadLiveData, loadReports, manualActs, notify, pulihkanDraf, reminderNotes, setEditingId, setFormDate, setFormLoading, setFormOpen, setFormReminders, setFormTickets, setFormUserId, setManualActs, setReminderNotes, setSaving, setTeamEntries, teamEntries, teamUsers });
+  const { openNewForm, openEditForm, handleSave, updM, updT } = useFormLaporan({
+    bacaDraf, currentUser, editingId, formDate, formOpen, formReminders, formTickets, formUserId, hapusDraf, isAdmin,
+    loadLiveData, loadReports, manualActs, notify, pulihkanDraf, reminderNotes, setEditingId, setFormDate, setFormLoading,
+    setFormOpen, setFormReminders, setFormTickets, setFormUserId, setManualActs, setReminderNotes, setSaving, setTeamEntries,
+    teamEntries, teamUsers,
+  });
 
   if (!appReady) return <LoadingScreen message="Memuat Daily Report…" />;
 
@@ -179,7 +189,8 @@ export default function DailyReportPage() {
     return (
     <ModalPortal>
       <DetailLaporan
-        badge={badge} c={c} linkedReport={linkedReport} openEditForm={openEditForm} openNewForm={openNewForm} pimpinan={pimpinan} reports={reports} row={row} setModalRow={setModalRow}
+        badge={badge} c={c} linkedReport={linkedReport} openEditForm={openEditForm} openNewForm={openNewForm}
+        pimpinan={pimpinan} reports={reports} row={row} setModalRow={setModalRow}
       />
     </ModalPortal>
     );

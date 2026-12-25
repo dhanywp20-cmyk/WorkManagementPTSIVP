@@ -159,7 +159,9 @@ export function ReportPage({ initialSessionId, onSessionConsumed }: {
                     return (
                     <tr key={a.id} className="stagger-item hover:bg-slate-50 transition-colors">
                       <td className="px-5 py-3.5 text-center">
-                        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black mx-auto ${pr === 1 ? 'bg-amber-400 text-white' : pr === 2 ? 'bg-slate-400 text-white' : pr === 3 ? 'bg-orange-400 text-white' : 'text-slate-500'}`}>
+                        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black mx-auto ${pr === 1
+                          ? 'bg-amber-400 text-white'
+                          : pr === 2 ? 'bg-slate-400 text-white' : pr === 3 ? 'bg-orange-400 text-white' : 'text-slate-500'}`}>
                           {pr <= 3 ? ['🥇','🥈','🥉'][pr - 1] : pr}
                         </span>
                       </td>

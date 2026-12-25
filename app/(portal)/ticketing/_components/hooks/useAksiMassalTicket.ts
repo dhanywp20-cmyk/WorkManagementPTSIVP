@@ -14,7 +14,16 @@ export interface AksiMassalTicketKonteks {
   muatLogPenuh: (idTiket: string[]) => Promise<Record<string, ActivityLog[]>>;
   notify: (type: "success" | "error", msg: string) => void;
   setTickets: Dispatch<SetStateAction<Ticket[]>>;
-  stats: { total: number; pending: number; processing: number; solved: number; overdue: number; solvedOverdue: number; statusData: { name: string; value: number; color: string; }[]; handlerData: { name: string; tickets: number; team: string; }[]; };
+  stats: {
+    total: number;
+    pending: number;
+    processing: number;
+    solved: number;
+    overdue: number;
+    solvedOverdue: number;
+    statusData: { name: string; value: number; color: string; }[];
+    handlerData: { name: string; tickets: number; team: string; }[];
+  };
   tickets: Ticket[];
 }
 

@@ -22,7 +22,10 @@ export interface FilterRequestProps {
   setSearchSales: Dispatch<SetStateAction<string>>;
 }
 
-export function FilterRequest({ availableYears, filterHandler, filterMonth, filterStatus, filterYear, ptsMembersList, searchQuery, searchSales, setFilterHandler, setFilterMonth, setFilterStatus, setFilterYear, setSearchQuery, setSearchSales }: FilterRequestProps) {
+export function FilterRequest({
+  availableYears, filterHandler, filterMonth, filterStatus, filterYear, ptsMembersList, searchQuery, searchSales,
+  setFilterHandler, setFilterMonth, setFilterStatus, setFilterYear, setSearchQuery, setSearchSales,
+}: FilterRequestProps) {
   return (
     <>
       <div className="px-3 py-2 sm:px-6 sm:py-3 border-b border-gray-100" style={{ background: 'rgba(255,255,255,0.97)' }}>

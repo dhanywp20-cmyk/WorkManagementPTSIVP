@@ -68,7 +68,10 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
     if (!u?.jabatan) return null;
     const cfg = JABATAN_CONFIG[u.jabatan as JabatanType];
     if (!cfg) return null;
-    return <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-sm border" style={{ background: cfg.bg, color: cfg.color, borderColor: cfg.border }}><Ikon nama={cfg.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {u.jabatan}</span>;
+    return <span
+      className="text-[10px] font-bold px-1.5 py-0.5 rounded-sm border"
+      style={{ background: cfg.bg, color: cfg.color, borderColor: cfg.border }}
+    ><Ikon nama={cfg.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {u.jabatan}</span>;
   };
 
   const atasanByDiv: Record<string, typeof divSupMaps> = {};
@@ -92,7 +95,12 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center">
               <svg aria-hidden="true" focusable="false" className="w-5 h-5 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                />
               </svg>
             </div>
             <div>
@@ -106,7 +114,9 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
         </div>
 
         {notification && (
-          <div className={`mx-5 mt-3 px-4 py-3 rounded-lg text-sm font-semibold flex items-center gap-2 shrink-0 ${notification.type === 'success' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : notification.type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}`}>
+          <div className={`mx-5 mt-3 px-4 py-3 rounded-lg text-sm font-semibold flex items-center gap-2 shrink-0 ${notification.type === 'success'
+            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : notification.type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}`}>
             {notification.type === 'success' ? '✅' : notification.type === 'error' ? '❌' : 'ℹ️'} {notification.msg}
           </div>
         )}
@@ -129,11 +139,18 @@ export function UserManagementModal({ onClose }: UserManagementModalProps) {
         <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
 
           <TabAtasan
-            ATASAN_JABATAN={ATASAN_JABATAN} activeTab={activeTab} allUsers={allUsers} atasanByDiv={atasanByDiv} atasanDiv={atasanDiv} atasanSupId={atasanSupId} getUserById={getUserById} handleAddAtasan={handleAddAtasan} handleDeleteAtasan={handleDeleteAtasan} jabatanBadge={jabatanBadge} loadingData={loadingData} nonIvpDivisions={nonIvpDivisions} saving={saving} setAtasanDiv={setAtasanDiv} setAtasanSupId={setAtasanSupId} supervisorCandidates={supervisorCandidates}
+            ATASAN_JABATAN={ATASAN_JABATAN} activeTab={activeTab} allUsers={allUsers} atasanByDiv={atasanByDiv}
+            atasanDiv={atasanDiv} atasanSupId={atasanSupId} getUserById={getUserById} handleAddAtasan={handleAddAtasan}
+            handleDeleteAtasan={handleDeleteAtasan} jabatanBadge={jabatanBadge} loadingData={loadingData}
+            nonIvpDivisions={nonIvpDivisions} saving={saving} setAtasanDiv={setAtasanDiv} setAtasanSupId={setAtasanSupId}
+            supervisorCandidates={supervisorCandidates}
           />
 
           <TabIVP
-            activeTab={activeTab} getUserById={getUserById} handleAddIvp={handleAddIvp} handleDeleteIvp={handleDeleteIvp} ivpBrand={ivpBrand} ivpByDiv={ivpByDiv} ivpDiv={ivpDiv} ivpUserId={ivpUserId} ivpUsers={ivpUsers} loadingData={loadingData} nonIvpDivisions={nonIvpDivisions} saving={saving} setIvpBrand={setIvpBrand} setIvpDiv={setIvpDiv} setIvpUserId={setIvpUserId}
+            activeTab={activeTab} getUserById={getUserById} handleAddIvp={handleAddIvp} handleDeleteIvp={handleDeleteIvp}
+            ivpBrand={ivpBrand} ivpByDiv={ivpByDiv} ivpDiv={ivpDiv} ivpUserId={ivpUserId} ivpUsers={ivpUsers}
+            loadingData={loadingData} nonIvpDivisions={nonIvpDivisions} saving={saving} setIvpBrand={setIvpBrand}
+            setIvpDiv={setIvpDiv} setIvpUserId={setIvpUserId}
           />
 
           {activeTab === 'user_cc' && (

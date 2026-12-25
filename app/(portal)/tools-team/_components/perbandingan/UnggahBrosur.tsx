@@ -44,7 +44,9 @@ export function UnggahBrosur({ daftar, unggulan, tambah, ubah, hapus, pilihUnggu
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12px] font-bold border ${unggulan === b.id ? 'bg-rose-600 border-rose-600 text-white' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
             <Star size={13} /> Unggulan
           </button>
-          <button type="button" onClick={() => hapus(b.id)} disabled={kunci} aria-label={`Hapus ${b.file.name}`} className="w-8 h-8 grid place-items-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={15} /></button>
+          <button type="button" onClick={() => hapus(b.id)} disabled={kunci} aria-label={`Hapus ${b.file.name}`} className="w-8 h-8 grid place-items-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700">
+            <Trash2 size={15} />
+          </button>
         </div>
       ))}
     </div>

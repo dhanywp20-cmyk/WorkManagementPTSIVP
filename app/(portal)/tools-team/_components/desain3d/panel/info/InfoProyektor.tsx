@@ -1,5 +1,10 @@
 'use client';
-import { catatanSebaran, sebaranGambar, sisiTembak, teksSebaran, type Kotak, BATAS_LUBER, luberLayar, masukkanKeLayar, teksLuber, type Benda, cakupanProyektor, gainLayarDari, hasilPanasonic, jarakUntukLebar, lebarAsliUntuk, keteranganPanel, koreksiJarakDari, permukaanBenda, kotakGrid, labelKotakGrid, PILIHAN_KOLOM_GRID, warnaSah, warnaSinarProyektor, kontrasProyektor, layarTerdekat, lumenDari, luxRuangDari, proyektorKeLayar, ruangDari, sinarProyektor, TARGET_KONTRAS, tiltDari, tiltKeLayar, zoomLensa } from '../../inti';
+import {
+  catatanSebaran, sebaranGambar, sisiTembak, teksSebaran, type Kotak, BATAS_LUBER, luberLayar, masukkanKeLayar, teksLuber,
+  type Benda, cakupanProyektor, gainLayarDari, hasilPanasonic, jarakUntukLebar, lebarAsliUntuk, keteranganPanel, koreksiJarakDari,
+  permukaanBenda, kotakGrid, labelKotakGrid, PILIHAN_KOLOM_GRID, warnaSah, warnaSinarProyektor, kontrasProyektor, layarTerdekat,
+  lumenDari, luxRuangDari, proyektorKeLayar, ruangDari, sinarProyektor, TARGET_KONTRAS, tiltDari, tiltKeLayar, zoomLensa,
+} from '../../inti';
 import { f, fTetap, Catatan } from '../../../bersama/Ui';
 import type { KeadaanDesain } from '../../useKeadaanDesain';
 import { SusunBlending } from '../SusunBlending';
@@ -166,7 +171,9 @@ export function InfoProyektor({ p, K }: { p: Benda; K: KeadaanDesain }) {
         <p className="text-[11.5px] text-slate-600 leading-relaxed">
           {kp.cahaya.dariLampu
             ? <>Dari {kp.cahaya.jumlahLampu} lampu (dimmer semua {dimSekarang}%): langsung {f(kp.cahaya.langsung, 0)} + pantulan ruangan {f(kp.cahaya.pantul, 0)} lux{kp.cahaya.siang > 0.5 ? <> + cahaya siang jendela {f(kp.cahaya.siang, 0)} lux</> : null}{pantulLayar}. Gambar {f(kp.luas, 1)} m² dari {lumenDari(p).toLocaleString('id-ID')} lm.</>
-            : <>Belum ada lampu di desain: memakai {typeof ruang.luxManual === 'number' ? 'lux terukur' : <>perkiraan cahaya ruangan &quot;{ruang.cahaya ?? 'terang'}&quot;</>} ±{luxRuangDari(ruang)} lux{kp.cahaya.siang > 0.5 ? <> + cahaya siang jendela {f(kp.cahaya.siang, 0)} lux</> : null}{pantulLayar}. Tambah lampu (Tambah → Interior &amp; pencahayaan) untuk hitungan nyata.</>}
+            : <>Belum ada lampu di desain: memakai {typeof ruang.luxManual === 'number'
+              ? 'lux terukur'
+              : <>perkiraan cahaya ruangan &quot;{ruang.cahaya ?? 'terang'}&quot;</>} ±{luxRuangDari(ruang)} lux{kp.cahaya.siang > 0.5 ? <> + cahaya siang jendela {f(kp.cahaya.siang, 0)} lux</> : null}{pantulLayar}. Tambah lampu (Tambah → Interior &amp; pencahayaan) untuk hitungan nyata.</>}
         </p>
         {sl.tingkat !== 'nyaman' && (
           <p className={`text-[11.5px] font-semibold leading-relaxed ${warnaSilau}`}>

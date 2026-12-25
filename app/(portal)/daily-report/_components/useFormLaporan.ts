@@ -133,7 +133,14 @@ export function useFormLaporan({
     }
     if (!result.ok) { notify('error', 'Gagal menyimpan: ' + result.error); setSaving(false); return; }
     hapusDraf();
-    void logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: editingId ? 'update' : 'create', module: 'daily-report', target_id: editingId ?? formDate, target_name: `Report ${targetUser?.full_name} - ${formDate}` });
+    void logAudit({
+      user_id: currentUser?.id ?? '',
+      user_name: currentUser?.full_name ?? '',
+      action: editingId ? 'update' : 'create',
+      module: 'daily-report',
+      target_id: editingId ?? formDate,
+      target_name: `Report ${targetUser?.full_name} - ${formDate}`,
+    });
     notify('success', editingId ? 'Report diperbarui.' : 'Report berhasil disimpan.');
     setSaving(false); setFormOpen(false); setEditingId(null);
     loadReports(); loadLiveData();

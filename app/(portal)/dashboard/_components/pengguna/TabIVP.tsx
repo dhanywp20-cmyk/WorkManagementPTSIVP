@@ -50,8 +50,8 @@ export function TabIVP({ activeTab, getUserById, handleAddIvp, handleDeleteIvp, 
             </div>
             <div className="grid grid-cols-1 formulir:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="f-dashboard-components-modal-user-2" className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Sales Division (External)</label>
-                <select id="f-dashboard-components-modal-user-2" value={ivpDiv} onChange={e => setIvpDiv(e.target.value)}
+                <label htmlFor="dasbor-sales-division-external" className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Sales Division (External)</label>
+                <select id="dasbor-sales-division-external" value={ivpDiv} onChange={e => setIvpDiv(e.target.value)}
                   className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-hidden focus:border-violet-400 focus:ring-2 focus:ring-violet-100 bg-white">
                   <option value="">Pilih Divisi</option>
                   {nonIvpDivisions.map(d => <option key={d} value={d}>{d}</option>)}
@@ -99,7 +99,12 @@ export function TabIVP({ activeTab, getUserById, handleAddIvp, handleDeleteIvp, 
                             <div className="w-8 h-8 rounded-lg bg-violet-100 border border-violet-200 flex items-center justify-center text-lg shrink-0">{(m.brand_type ?? '') === 'IVP' ? '🌐' : '🏠'}</div>
                             <div className="flex-1 min-w-0">
                               <p className="font-bold text-sm text-violet-800 flex items-center gap-1.5">{ivp?.full_name ?? m.ivp_id}
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full border" style={(m.brand_type ?? '') === 'IVP' ? { background: '#dbeafe', color: '#1e40af', borderColor: '#93c5fd' } : { background: '#fef3c7', color: '#92400e', borderColor: '#fcd34d' }}>{(m.brand_type ?? 'MVI') === 'IVP' ? 'IVP · Global' : 'MVI · House'}</span>
+                                <span
+                                  className="text-[10px] font-bold px-1.5 py-0.5 rounded-full border"
+                                  style={(m.brand_type ?? '') === 'IVP' ? { background: '#dbeafe', color: '#1e40af', borderColor: '#93c5fd' } : { background: '#fef3c7', color: '#92400e', borderColor: '#fcd34d' }}
+                                >
+                                  {(m.brand_type ?? 'MVI') === 'IVP' ? 'IVP · Global' : 'MVI · House'}
+                                </span>
                               </p>
                               <div className="flex items-center gap-2 mt-0.5">
                                 <p className="text-[11px] text-slate-500"><Username value={ivp?.username} /></p>
@@ -110,7 +115,9 @@ export function TabIVP({ activeTab, getUserById, handleAddIvp, handleDeleteIvp, 
                             </div>
                             <button aria-label="Tutup" onClick={() => handleDeleteIvp(m.id)}
                               className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 transition-all shrink-0">
-                              <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                              <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                              </svg>
                             </button>
                           </div>
                         );

@@ -36,7 +36,14 @@ export function usePersetujuanAkun({ setSaving, notify, fetchUsers, setConfirmSt
     notify('success', `Akun ${approvingUser.full_name} berhasil disetujui.`);
     const admin = getSession<User>();
     logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'approve', module: 'user', target_id: approvingUser.id, target_name: approvingUser.full_name, new_value: role }).catch(() => {});
-    void createNotification({ user_id: approvingUser.id, type: 'user', title: '✅ Akun Anda telah disetujui', body: `Selamat. Akun ${approvingUser.full_name} sudah aktif. Silakan login.`, action_url: '/dashboard', created_by: admin?.full_name ?? '' });
+    void createNotification({
+      user_id: approvingUser.id,
+      type: 'user',
+      title: '✅ Akun Anda telah disetujui',
+      body: `Selamat. Akun ${approvingUser.full_name} sudah aktif. Silakan login.`,
+      action_url: '/dashboard',
+      created_by: admin?.full_name ?? '',
+    });
     setApprovingUser(null); setApproveMenus(DEFAULT_MENU_KEYS); fetchUsers();
   };
 

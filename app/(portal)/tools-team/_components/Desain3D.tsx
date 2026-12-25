@@ -45,7 +45,12 @@ export default function Desain3D() {
   const simpan = useSimpanDesain(K);
   const template = useTemplateKategori(K, aksi, simpan);
   const objekSaya = useObjekSaya(K);
-  const { layarPenuh, pilihLain, asideRef, batas, benda, desainAktif, duaRuang, galat, gambarLayar, gantiBenda, gantiIsi, hanyaLihat, impor, inputGambar, inputLaptop, konfirmasi, kotakRuang, legendaKabel, lihatVersi, modal, objekGambar, panel, pesan, plafonDi, produkTim, ruang, setGantiIsi, setKonfirmasi, setModal, setObjekGambar, setPanel, setRuang, setSisi, siap, sisi, terpilih, wadahRef } = K;
+  const {
+    layarPenuh, pilihLain, asideRef, batas, benda, desainAktif, duaRuang, galat, gambarLayar, gantiBenda, gantiIsi, hanyaLihat,
+    impor, inputGambar, inputLaptop, konfirmasi, kotakRuang, legendaKabel, lihatVersi, modal, objekGambar, panel, pesan, plafonDi,
+    produkTim, ruang, setGantiIsi, setKonfirmasi, setModal, setObjekGambar, setPanel, setRuang, setSisi, siap, sisi, terpilih,
+    wadahRef,
+  } = K;
   const { hapusRuangTerakhir, pasangSambungan, salinIsiRuang, tambahBukaan, tambahRuang, ubahBukaan, ubahSambungan, ubahUkuran, unggahGambar } = aksi;
   const { simpanProduk } = produk;
   const { bukaDariLaptop, bukaTim } = simpan;
@@ -77,7 +82,9 @@ export default function Desain3D() {
             </div>
           )}
           {pesan && (
-            <div role="status" className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-14 z-20 max-w-[calc(100%-32px)] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[12px] font-semibold shadow-lg text-center">{pesan}</div>
+            <div role="status" className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-14 z-20 max-w-[calc(100%-32px)] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[12px] font-semibold shadow-lg text-center">
+              {pesan}
+            </div>
           )}
           <NavKamera a={a} />
           {K.mode2D && <Tampak2D a={a} />}
@@ -100,7 +107,8 @@ export default function Desain3D() {
                   <PanelTambah a={a} />
                   {sisi === 'ruang' && (
                     <PanelRuang ruang={ruang} setRuang={setRuang} ubahUkuran={ubahUkuran} benda={benda} kotakRuang={kotakRuang} tambahBukaan={tambahBukaan} ubahBukaan={ubahBukaan} tambahRuang={tambahRuang}
-                      hapusRuangTerakhir={hapusRuangTerakhir} ubahSambungan={ubahSambungan} pasangSambungan={pasangSambungan} gantiIsi={gantiIsi} setGantiIsi={setGantiIsi} salinIsiRuang={salinIsiRuang}
+                      hapusRuangTerakhir={hapusRuangTerakhir} ubahSambungan={ubahSambungan} pasangSambungan={pasangSambungan}
+                      gantiIsi={gantiIsi} setGantiIsi={setGantiIsi} salinIsiRuang={salinIsiRuang}
                       duaRuang={duaRuang} peta={K} lihatPlafon={() => kamera.lihatPlafon()} />
                   )}
                   <PanelKategori a={a} />

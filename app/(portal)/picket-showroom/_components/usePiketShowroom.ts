@@ -1,19 +1,19 @@
 'use client';
 
-import { denganNilai, useDaftarPilihan, produkSpesifik } from '@/lib/pengaturan/daftar-pilihan';
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useDaftarPilihan } from '@/lib/pengaturan/daftar-pilihan';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase/klien';
 import { getSession } from '@/lib/auth/sesi';
 import { logAudit } from '@/lib/audit/catat';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
-import { hitungLingkupProject, filterLingkup } from '@/lib/proyek/lingkup';
-import { bisaLihatSemuaTamu, bisaIsiKegiatan } from '@/lib/piket/akses';
-import { PiketRow, KegiatanEntry, UserRow, DayOfWeek, DAYS_OF_WEEK, KEGIATAN_COLORS, PIE_COLORS, getMonday, addDays, toKey, getDayDate, getRollingNameForDate, tulisPicPiket } from './shared';
-import { namaKelompokPTS } from '@/lib/kelompok/inti';
+import { bisaIsiKegiatan } from '@/lib/piket/akses';
+import { PiketRow, UserRow, DAYS_OF_WEEK, getMonday, addDays, toKey, getDayDate, getRollingNameForDate, tulisPicPiket } from './shared';
 import { type ConfirmState, type Notif } from '@/components';
 import { exportToExcel } from './ekspor-excel';
-import { pesanGalat } from '@/lib/galat/pesan';
+import { useDataPiket } from './hooks/useDataPiket';
+import { useSaringPiket } from './hooks/useSaringPiket';
+import { useStatistikPiket } from './hooks/useStatistikPiket';
 
 export function usePiketShowroom() {
   const daftarKegiatan = useDaftarPilihan('piket-kegiatan');
@@ -21,29 +21,10 @@ export function usePiketShowroom() {
   const searchParams = useSearchParams();
   const [currentUser,setCurrentUser]=useState<any>(null);
   const [weekStart,setWeekStart]=useState<Date>(()=>getMonday(new Date()));
-  const [rows,setRows]=useState<PiketRow[]>([]);
-  const [allRows,setAllRows]=useState<PiketRow[]>([]);
-  const [kegiatanList,setKegiatanList]=useState<KegiatanEntry[]>([]);
-  const [ptUsers,setPtUsers]=useState<UserRow[]>([]);
-  const [loading,setLoading]=useState(true);
-  const [fetchError,setFetchError]=useState<string|null>(null);
-  const [holidays,setHolidays]=useState<string[]>([]);
   const [showSchedule,setShowSchedule]=useState(false);
   const [showCalendar,setShowCalendar]=useState(false);
   const [fillDetail,setFillDetail]=useState<PiketRow|null>(null);
   const [viewDetail,setViewDetail]=useState<PiketRow|null>(null);
-  const [search,setSearch]=useState('');
-  const [filterDay,setFilterDay]=useState<DayOfWeek|''>('');
-
-  useEffect(() => {
-    const q = searchParams.get('q');
-    if (q) setSearch(q);
-  }, [searchParams]);
-  const [filterTamu,setFilterTamu]=useState(false);
-  const [filterKebutuhan,setFilterKebutuhan]=useState<string[]>([]);
-  const [filterInstansi,setFilterInstansi]=useState<string[]>([]);
-  const [filterDivision,setFilterDivision]=useState<string[]>([]);
-  const [filterKegiatan,setFilterKegiatan]=useState<string[]>([]);
   const [summaryYear,setSummaryYear]=useState<number>(new Date().getFullYear());
   const [summaryMonth,setSummaryMonth]=useState<number|null>(null);
   const [confirmState,setConfirmState]=useState<ConfirmState|null>(null);
@@ -66,78 +47,7 @@ export function usePiketShowroom() {
   const isAdmin=hasFullAccess(currentUser);
   const bolehIsi=bisaIsiKegiatan(currentUser);
 
-  const penggunaRef=useRef<any>(null);
-  penggunaRef.current=currentUser;
-  const kunciPengguna=profilSiap?JSON.stringify([currentUser?.id,currentUser?.username,currentUser?.role,currentUser?.access_level,currentUser?.team_type,currentUser?.piket_akses,currentUser?.sales_division,currentUser?.is_internal_sales]):'';
-  const mingguRef=useRef(weekStart);
-  mingguRef.current=weekStart;
-
-  const muatMinggu=useCallback(async()=>{
-    const ws=mingguRef.current;
-    const r=await supabase.from('piket_schedules').select('*').in('week_start',[toKey(ws),toKey(addDays(ws,7))]).order('day_date');
-    if(r.error) throw r.error;
-    if(toKey(mingguRef.current)===toKey(ws)) setRows((r.data||[]) as PiketRow[]);
-  },[]);
-
-  const muatRiwayat=useCallback(async()=>{
-    const[aRes,hRes]=await Promise.all([
-      supabase.from('piket_schedules').select('id,day_date,week_start,day_of_week,pic,pic_ivp_name,pic_ump_name,pic_mvi_name,pic_ivp_id,pic_ump_id,pic_mvi_id'),
-      supabase.from('picket_holidays').select('date'),
-    ]);
-    if(aRes.error) throw aRes.error;
-    setAllRows((aRes.data||[]) as PiketRow[]);
-    if(hRes.data) setHolidays(hRes.data.map((h)=>h.date));
-  },[]);
-
-  const muatTamu=useCallback(async()=>{
-    const u=penggunaRef.current;
-    let kgQ = supabase.from('piket_tamu_detail').select('*').order('created_at');
-    if (!bisaLihatSemuaTamu(u)) {
-      const lingkup = await hitungLingkupProject(u as never);
-      const batas = filterLingkup(lingkup, 'nama_sales', 'sales_division', { sertakanTanpaPemilik: true });
-      if (batas) kgQ = kgQ.or(batas);
-    }
-    const[kgRes,plRes]=await Promise.all([kgQ, supabase.from('piket_produk_lain').select('kegiatan_id,nama,watt')]);
-    if(kgRes.error) throw kgRes.error;
-    const plByKg:Record<string,{nama:string;watt:number}[]>={};
-    (plRes.data||[]).forEach((pl)=>{if(!pl.kegiatan_id)return;(plByKg[pl.kegiatan_id]=plByKg[pl.kegiatan_id]||[]).push({nama:pl.nama||'',watt:pl.watt||0});});
-    setKegiatanList((kgRes.data as KegiatanEntry[]).map(k=>({...k,produk_lain:plByKg[k.id||'']||[]})));
-  },[]);
-
-  const muatPengguna=useCallback(async()=>{
-    const uRes=await supabase.from('users').select('id,full_name,username,team_type,role').in('team_type',namaKelompokPTS()).order('full_name');
-    if(uRes.error) throw uRes.error;
-    setPtUsers((uRes.data||[]).filter((u)=>u.role!=='admin'&&u.role!=='superadmin') as UserRow[]);
-  },[]);
-
-  const jalankan=useCallback(async(tugas:(()=>Promise<void>)[],tampilMemuat:boolean)=>{
-    if(tampilMemuat) setLoading(true);
-    setFetchError(null);
-    try { await Promise.all(tugas.map(t=>t())); }
-    catch (err) { setFetchError(pesanGalat(err) ?? 'Gagal memuat data'); }
-    if(tampilMemuat) setLoading(false);
-  },[]);
-
-  const fetchData=useCallback(()=>jalankan([muatMinggu,muatRiwayat,muatTamu,muatPengguna],false),[jalankan,muatMinggu,muatRiwayat,muatTamu,muatPengguna]);
-
-  const sudahMuatRef=useRef('');
-  useEffect(()=>{
-    if(!kunciPengguna) return;
-    if(sudahMuatRef.current===kunciPengguna){ void jalankan([muatMinggu],false); return; }
-    sudahMuatRef.current=kunciPengguna;
-    void jalankan([muatMinggu,muatRiwayat,muatTamu,muatPengguna],true);
-  },[kunciPengguna,weekStart,jalankan,muatMinggu,muatRiwayat,muatTamu,muatPengguna]);
-
-  useEffect(()=>{
-    if(!kunciPengguna) return;
-    const tunda:Record<string,ReturnType<typeof setTimeout>|undefined>={};
-    const nanti=(k:string,tugas:(()=>Promise<void>)[])=>{ clearTimeout(tunda[k]); tunda[k]=setTimeout(()=>{ void jalankan(tugas,false); },600); };
-    const ch=supabase.channel('piket-rt')
-      .on('postgres_changes',{event:'*',schema:'public',table:'piket_schedules'},()=>nanti('jadwal',[muatMinggu,muatRiwayat]))
-      .on('postgres_changes',{event:'*',schema:'public',table:'piket_tamu_detail'},()=>nanti('tamu',[muatTamu]))
-      .subscribe();
-    return()=>{ Object.values(tunda).forEach(t=>clearTimeout(t)); supabase.removeChannel(ch); };
-  },[kunciPengguna,jalankan,muatMinggu,muatRiwayat,muatTamu]);
+  const { rows, allRows, kegiatanList, ptUsers, loading, fetchError, setFetchError, holidays, setHolidays, fetchData } = useDataPiket({ currentUser, profilSiap, weekStart });
 
   const currMondayKey=toKey(getMonday(new Date()));
   const isCurrWeek=wk===currMondayKey||toKey(addDays(weekStart,7))===currMondayKey;
@@ -201,7 +111,14 @@ export function usePiketShowroom() {
       onConfirm: async () => {
         const { data, error } = await supabase.from('piket_tamu_detail').delete().eq('piket_id',row.id).select('id');
         if (error || !data || data.length === 0) beritahu('error','Gagal menghapus kegiatan. Coba lagi.');
-        else void logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? currentUser?.username ?? '', action: 'delete', module: 'picket-showroom', target_id: row.id, notes: `Hapus kegiatan ${row.day_of_week} ${row.day_date}` });
+        else void logAudit({
+          user_id: currentUser?.id ?? '',
+          user_name: currentUser?.full_name ?? currentUser?.username ?? '',
+          action: 'delete',
+          module: 'picket-showroom',
+          target_id: row.id,
+          notes: `Hapus kegiatan ${row.day_of_week} ${row.day_date}`,
+        });
         fetchData();
       },
     });
@@ -226,71 +143,12 @@ export function usePiketShowroom() {
     return `${h}:${m}`;
   };
 
-  const cascadedRows = useMemo(() => {
-    if (holidays.length === 0) return effectiveRows;
-    const holidaySet = new Set(holidays);
-    const savedSorted = [...effectiveRows]
-      .filter(r => !r.id.startsWith('virtual-'))
-      .sort((a, b) => a.day_date.localeCompare(b.day_date));
-    if (savedSorted.length === 0) return effectiveRows;
-    const picPool = savedSorted.map(r => ({
-      pic_ivp_id: r.pic_ivp_id, pic_ivp_name: r.pic_ivp_name,
-      pic_ump_id: r.pic_ump_id, pic_ump_name: r.pic_ump_name,
-      pic_mvi_id: r.pic_mvi_id, pic_mvi_name: r.pic_mvi_name,
-    }));
-    let poolIdx = 0;
-    const remapped = new Map(savedSorted.map(row => {
-      if (holidaySet.has(row.day_date)) {
-        return [row.id, { ...row, pic_ivp_id: null, pic_ivp_name: null, pic_ump_id: null, pic_ump_name: null, pic_mvi_id: null, pic_mvi_name: null }];
-      }
-      const pic = picPool[Math.min(poolIdx++, picPool.length - 1)];
-      return [row.id, { ...row, ...pic }];
-    }));
-    return effectiveRows.map(r => remapped.get(r.id) ?? r);
-  }, [effectiveRows, holidays]);
-
-  const displayRows = cascadedRows.filter(row=>{
-    const d=new Date(row.day_date+'T00:00:00');
-    if(d.getDay()===0||d.getDay()===6)return false;
-    if(filterDay&&row.day_of_week!==filterDay)return false;
-    const rowKg=kegiatanList.filter(k=>k.piket_id===row.id);
-    if(filterTamu&&!rowKg.some(k=>k.tamu_instansi))return false;
-    if(filterKebutuhan.length&&!rowKg.some(k=>k.kebutuhan?.some(x=>filterKebutuhan.includes(x))))return false;
-    if(filterInstansi.length&&!rowKg.some(k=>filterInstansi.includes(k.tamu_instansi??'')))return false;
-    if(filterDivision.length&&!rowKg.some(k=>filterDivision.includes(k.sales_division??'')))return false;
-    if(filterKegiatan.length&&!rowKg.some(k=>filterKegiatan.includes(k.jenis_kegiatan??'')))return false;
-    if(search){
-      const q=search.toLowerCase();
-      const mp=!!(row.pic_ivp_name?.toLowerCase().includes(q)||row.pic_ump_name?.toLowerCase().includes(q)||row.pic_mvi_name?.toLowerCase().includes(q)||row.day_of_week.toLowerCase().includes(q));
-      const mk=rowKg.some(k=>k.tamu_instansi?.toLowerCase().includes(q)||k.nama_sales?.toLowerCase().includes(q)||k.kebutuhan?.some(x=>x.toLowerCase().includes(q))||k.keterangan?.toLowerCase().includes(q)||k.jenis_kegiatan?.toLowerCase().includes(q));
-      return mp||mk;
-    }
-    return true;
-  });
-
-  const piketDateMapPie:Record<string,string>={};
-  allRows.forEach(r=>{piketDateMapPie[r.id]=r.day_date;});
-  const filteredKgPie=kegiatanList.filter(k=>{
-    const d=piketDateMapPie[k.piket_id];
-    if(!d)return false;
-    if(d.slice(0,4)!==String(summaryYear))return false;
-    if(summaryMonth!==null&&parseInt(d.slice(5,7),10)!==summaryMonth)return false;
-    return true;
-  });
-  const kPieAll=Object.entries(filteredKgPie.reduce((acc,k)=>{(k.kebutuhan||[]).forEach(x=>{acc[x]=(acc[x]||0)+1;});return acc;},{}as Record<string,number>)).sort(([,a],[,b])=>b-a).map(([label,value],i)=>({label,value,color:PIE_COLORS[i%PIE_COLORS.length]}));
-  const divPieAll=Object.entries(filteredKgPie.reduce((acc,k)=>{if(k.sales_division)acc[k.sales_division]=(acc[k.sales_division]||0)+1;return acc;},{}as Record<string,number>)).sort(([,a],[,b])=>b-a).map(([label,value],i)=>({label,value,color:PIE_COLORS[i%PIE_COLORS.length]}));
-  const kgTypePie=denganNilai(daftarKegiatan, filteredKgPie.map(k=>k.jenis_kegiatan)).map((j,i)=>({label:j,value:filteredKgPie.filter(k=>k.jenis_kegiatan===j).length,color:KEGIATAN_COLORS[j]||PIE_COLORS[i%PIE_COLORS.length]})).filter(d=>d.value>0);
-  const instansiPie=Object.entries(filteredKgPie.filter(k=>k.tamu_instansi).reduce((acc,k)=>{const key=k.tamu_instansi!;acc[key]=(acc[key]||0)+1;return acc;},{}as Record<string,number>)).sort(([,a],[,b])=>b-a).map(([label,value],i)=>({label,value,color:PIE_COLORS[i%PIE_COLORS.length]}));
-  const PRODUK_SPESIFIK=produkSpesifik(daftarProduk);
-  const produkPie=Object.entries(filteredKgPie.reduce((acc,k)=>{
-    const produk=k.produk||[];
-    if(produk.includes('All Product')){
-      PRODUK_SPESIFIK.forEach(p=>{acc[p]=(acc[p]||0)+1;});
-    } else {
-      produk.forEach(p=>{acc[p]=(acc[p]||0)+1;});
-    }
-    return acc;
-  },{}as Record<string,number>)).sort(([,a],[,b])=>b-a).map(([label,value],i)=>({label,value,color:PIE_COLORS[i%PIE_COLORS.length]}));
+  const {
+    search, setSearch, filterDay, setFilterDay, filterTamu, setFilterTamu, filterKebutuhan, setFilterKebutuhan,
+    filterInstansi, setFilterInstansi, filterDivision, setFilterDivision, filterKegiatan, setFilterKegiatan,
+    displayRows,
+  } = useSaringPiket({ searchParams, holidays, effectiveRows, kegiatanList });
+  const { kPieAll, divPieAll, kgTypePie, instansiPie, produkPie } = useStatistikPiket({ allRows, kegiatanList, summaryYear, summaryMonth, daftarKegiatan, daftarProduk });
 
   const MONTH_NAMES=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   const exportMonth=()=>{

@@ -75,7 +75,15 @@ export function usePersetujuanAdmin({
 
     const teamLabel = Array.from(new Set(approveSupervisors.map(s => s.team_type))).join(' & ');
     notify('success', `Request diarahkan ke ${teamLabel} (Supervisor: ${approveSupervisors.map(s => s.full_name).join(', ')}).`);
-    logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'approve', module: 'reminder', target_id: approveTarget.id, target_name: approveTarget.project_name, notes: `Routed to supervisor: ${approveSupervisors.map(s => s.full_name).join(', ')}` }).catch(() => {});
+    logAudit({
+      user_id: currentUser?.id ?? '',
+      user_name: currentUser?.full_name ?? '',
+      action: 'approve',
+      module: 'reminder',
+      target_id: approveTarget.id,
+      target_name: approveTarget.project_name,
+      notes: `Routed to supervisor: ${approveSupervisors.map(s => s.full_name).join(', ')}`,
+    }).catch(() => {});
 
     const supMsg =
       `🎯 *REQUEST PERLU DI-ASSIGN - ${teamLabel}*\n\n` +

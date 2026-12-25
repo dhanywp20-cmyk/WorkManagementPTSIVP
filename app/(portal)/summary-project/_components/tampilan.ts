@@ -1,5 +1,9 @@
+import type { CSSProperties } from 'react';
 import type { RingkasanProject } from '@/lib/proyek/ringkasan';
 import { WARNA, warnaUntukStatus } from '@/lib/tampilan/token';
+
+export const THEME = { color: '#6366f1', colorLight: '#4f46e5' };
+export const fontMono: CSSProperties = { fontFamily: "'JetBrains Mono', ui-monospace, monospace" };
 
 export type AktivitasTipe = 'schedule' | 'ticket' | 'design' | 'review';
 

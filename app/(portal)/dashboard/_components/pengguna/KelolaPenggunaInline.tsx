@@ -1,9 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { KUNCI_PENGATURAN } from '@/lib/pengaturan/kunci';
-import { supabase } from '@/lib/supabase/klien';
-import { adminUpdateUser } from '@/lib/pengguna/kelola-akun';
+import { useState } from 'react';
 import { User, JabatanType, JABATAN_CONFIG } from '../shared';
 import { GRUP_INTERNAL } from '@/lib/pengguna/atasan';
 import { useAtasanPerUser } from './useAtasanPerUser';
@@ -11,7 +8,7 @@ import { useDivisiSales } from '@/lib/merek/inti';
 import { DivisiSalesInline } from '../admin/DivisiSalesInline';
 import { LingkupManagerInline } from '../admin/LingkupManagerInline';
 import { ConfirmDialog, type ConfirmState } from '@/components';
-import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { TabProdukInline } from './TabProdukInline';
 import { TabIVPInline } from './TabIVPInline';
 import { TabAtasanInline } from './TabAtasanInline';
@@ -19,61 +16,25 @@ import { TabStrukturOrganisasi } from './TabStrukturOrganisasi';
 import { TabUserCC } from './TabUserCC';
 import { PilihModeAtasan } from './PilihModeAtasan';
 import { InlineSpinner } from '@/components/ui/LoadingScreen';
+import { BilahTabPengguna } from './BilahTabPengguna';
+import { useDataPengguna } from './useDataPengguna';
+import { usePemetaanDivisi } from './usePemetaanDivisi';
+import { useSetelanProduk } from './useSetelanProduk';
+import { useStrukturOrganisasi } from './useStrukturOrganisasi';
 
 export function UserManagementInline() {
-  const [allUsers, setAllUsers] = useState<User[]>([]);
-  const [divSupMaps, setDivSupMaps] = useState<{ id: string; sales_division: string; supervisor_id: string }[]>([]);
-  const [divIvpMaps, setDivIvpMaps] = useState<{ id: string; sales_division: string; ivp_id: string; brand_type?: string | null }[]>([]);
-  const [userSupMaps, setUserSupMaps] = useState<{ id: string; user_id: string; supervisor_id: string }[]>([]);
-  const [prodTeamMaps, setProdTeamMaps] = useState<{ id: string; product_type: string; team_types: string[] }[]>([]);
-  const [prodType, setProdType] = useState('');
-  const [prodTeamTypes, setProdTeamTypes] = useState<string[]>([]);
-  const [managerUserId, setManagerUserId] = useState('');
-  const [savingMgr, setSavingMgr] = useState(false);
-  const [internalSearch, setInternalSearch] = useState('');
-  const [savingInternal, setSavingInternal] = useState<string | null>(null);
-  const [loadingData, setLoadingData] = useState(true);
   const [saving, setSaving] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
   const [notification, setNotification] = useState<{ type: 'success' | 'error' | 'info'; msg: string } | null>(null);
   const [activeTab, setActiveTab] = useState<'org' | 'atasan' | 'ivp' | 'product' | 'user_cc' | 'divisi' | 'lingkup'>('org');
-  const [orgFilter, setOrgFilter] = useState<'all' | 'Sales' | 'Marketing' | 'PTS'>('all');
-  const [orgSelectedId, setOrgSelectedId] = useState('');
-  const [orgSearch, setOrgSearch] = useState('');
-  const [atasanDiv, setAtasanDiv] = useState('');
-  const [atasanSupId, setAtasanSupId] = useState('');
-  const [ivpDiv, setIvpDiv] = useState('');
-  const [ivpUserId, setIvpUserId] = useState('');
-  const [ivpBrand, setIvpBrand] = useState<'MVI' | 'IVP'>('MVI');
   const [searchQuery, setSearchQuery] = useState('');
 
   const notify = (type: 'success' | 'error' | 'info', msg: string) => { setNotification({ type, msg }); setTimeout(() => setNotification(null), 3500); };
-  useEffect(() => { fetchAll(); }, []);
 
-  const fetchAll = async () => {
-    setLoadingData(true);
-    const [usersRes, divSupRes, divIvpRes, userSupRes, atasanRes, prodRes, mgrRes, internalRes] = await Promise.all([
-      supabase.from('users').select('id, username, full_name, role, team_type, sales_division, phone_number, jabatan').order('full_name'),
-      supabase.from('division_supervisor_mappings').select('id,sales_division,supervisor_id').order('sales_division'),
-      supabase.from('division_ivp_mappings').select('id,sales_division,ivp_id,brand_type').order('sales_division'),
-      supabase.from('user_supervisor_mappings').select('id,user_id,supervisor_id'),
-      supabase.from('users').select('id, atasan_id'),
-      supabase.from('product_team_map').select('id,product_type,team_types').order('product_type'),
-      supabase.from('app_settings').select('value').eq('key', KUNCI_PENGATURAN.MANAGER).maybeSingle(),
-      supabase.from('users').select('id, is_internal_sales'),
-    ]);
-    if (usersRes.data) {
-      const atasanMap = new Map<string, string | null>((atasanRes.data ?? []).map((r: { id: string; atasan_id: string | null }) => [r.id, r.atasan_id]));
-      const internalMap = new Map<string, boolean>((internalRes.data ?? []).map((r: { id: string; is_internal_sales: boolean | null }) => [r.id, !!r.is_internal_sales]));
-      setAllUsers(usersRes.data.map((u: User) => ({ ...u, atasan_id: atasanMap.get(u.id) ?? null, is_internal_sales: internalMap.get(u.id) ?? false })));
-    }
-    if (divSupRes.data) setDivSupMaps(divSupRes.data);
-    if (divIvpRes.data) setDivIvpMaps(divIvpRes.data);
-    if (userSupRes.data) setUserSupMaps(userSupRes.data);
-    if (prodRes.data) setProdTeamMaps(prodRes.data as { id: string; product_type: string; team_types: string[] }[]);
-    if (mgrRes.data?.value) setManagerUserId(String(mgrRes.data.value).replace(/^"|"$/g, ''));
-    setLoadingData(false);
-  };
+  const {
+    allUsers, setAllUsers, divSupMaps, divIvpMaps, userSupMaps, prodTeamMaps, managerUserId, setManagerUserId,
+    loadingData, fetchAll,
+  } = useDataPengguna();
 
   const getUserById = (id: string) => allUsers.find(u => u.id === id);
   const ATASAN_JABATAN: JabatanType[] = ['Supervisor', 'Manager', 'Deputy General Manager', 'General Manager', 'Direktur'];
@@ -83,153 +44,29 @@ export function UserManagementInline() {
   const nonIvpDivisions = useDivisiSales().filter(d => d !== 'IVP' && d !== 'MVI');
   const perUser = useAtasanPerUser({ allUsers, divSupMaps, userSupMaps, notify, fetchAll });
 
-  const handleAddAtasan = async () => {
-    if (!atasanDiv || !atasanSupId) { notify('error', 'Pilih divisi dan atasan.'); return; }
-    const existing = divSupMaps.find(m => m.sales_division === atasanDiv && m.supervisor_id === atasanSupId);
-    if (existing) { notify('info', 'Mapping ini sudah ada.'); return; }
-    setSaving(true);
-    const { error } = await supabase.from('division_supervisor_mappings').insert([{ sales_division: atasanDiv, supervisor_id: atasanSupId }]);
-    if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', 'Mapping atasan ditambahkan.'); setAtasanDiv(''); setAtasanSupId(''); await fetchAll(); }
-    setSaving(false);
-  };
-
-  const handleDeleteAtasan = (id: string) => {
-    setConfirmState({ message: 'Hapus mapping atasan ini?', danger: true, confirmLabel: 'Hapus', onConfirm: async () => {
-      const { data, error } = await supabase.from('division_supervisor_mappings').delete().eq('id', id).select('id');
-      if (error || !data || data.length === 0) { notify('error', 'Gagal menghapus mapping.'); return; }
-      notify('success', 'Dihapus.'); await fetchAll();
-    }});
-  };
-
-  const handleAddIvp = async () => {
-    if (!ivpDiv || !ivpUserId) { notify('error', 'Pilih divisi dan IVP & MVI Account.'); return; }
-    const dupBrand = divIvpMaps.find(m => m.sales_division === ivpDiv && (m.brand_type ?? 'MVI') === ivpBrand);
-    if (dupBrand) { notify('info', `Divisi ${ivpDiv} sudah punya Sales Internal untuk brand ${ivpBrand}. Hapus terlebih dahulu bila mau ganti.`); return; }
-    setSaving(true);
-    const { error } = await supabase.from('division_ivp_mappings').insert([{ sales_division: ivpDiv, ivp_id: ivpUserId, brand_type: ivpBrand }]);
-    if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', `Mapping ${ivpBrand} ditambahkan.`); setIvpDiv(''); setIvpUserId(''); await fetchAll(); }
-    setSaving(false);
-  };
-
-  const handleDeleteIvp = (id: string) => {
-    setConfirmState({ message: 'Hapus mapping IVP ini?', danger: true, confirmLabel: 'Hapus', onConfirm: async () => {
-      const { data, error } = await supabase.from('division_ivp_mappings').delete().eq('id', id).select('id');
-      if (error || !data || data.length === 0) { notify('error', 'Gagal menghapus mapping.'); return; }
-      notify('success', 'Dihapus.'); await fetchAll();
-    }});
-  };
+  const {
+    atasanDiv, setAtasanDiv, atasanSupId, setAtasanSupId, ivpDiv, setIvpDiv, ivpUserId, setIvpUserId, ivpBrand,
+    setIvpBrand, handleAddAtasan, handleDeleteAtasan, handleAddIvp, handleDeleteIvp,
+  } = usePemetaanDivisi({ notify, divSupMaps, setSaving, fetchAll, setConfirmState, divIvpMaps });
 
   const jabatanBadge = (u: User | undefined) => {
     if (!u?.jabatan) return null;
     const cfg = JABATAN_CONFIG[u.jabatan as JabatanType];
     if (!cfg) return null;
-    return <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-sm border" style={{ background: cfg.bg, color: cfg.color, borderColor: cfg.border }}><Ikon nama={cfg.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {u.jabatan}</span>;
+    return <span
+      className="text-[10px] font-bold px-1.5 py-0.5 rounded-sm border"
+      style={{ background: cfg.bg, color: cfg.color, borderColor: cfg.border }}
+    ><Ikon nama={cfg.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {u.jabatan}</span>;
   };
-
-  const orgGroupOf = (u: User | undefined): 'Sales' | 'Marketing' | 'PTS' | 'Lainnya' => {
-    if (!u) return 'Lainnya';
-    const tt = (u.team_type || '').toLowerCase();
-    if (tt.startsWith('team pts')) return 'PTS';
-    if (tt === 'marketing') return 'Marketing';
-    if ((u.role || '').toLowerCase() === 'guest' || u.sales_division) return 'Sales';
-    if (['team', 'admin', 'superadmin'].includes((u.role || '').toLowerCase())) return 'PTS';
-    return 'Lainnya';
-  };
-  const ORG_GROUP_STYLE: Record<string, { bg: string; color: string }> = {
-    Sales:     { bg: '#E6F1FB', color: '#0C447C' },
-    Marketing: { bg: '#FBEAF0', color: '#72243E' },
-    PTS:       { bg: '#E1F5EE', color: '#085041' },
-    Lainnya:   { bg: '#F1EFE8', color: '#444441' },
-  };
-  const toggleProdTeamType = (tt: string) => {
-    setProdTeamTypes(prev => prev.includes(tt) ? prev.filter(x => x !== tt) : [...prev, tt]);
-  };
-  const handleAddProdSup = async () => {
-    if (!prodType || prodTeamTypes.length === 0) { notify('error', 'Pilih tipe produk & minimal 1 tim.'); return; }
-    setSaving(true);
-    const { error } = await supabase.from('product_team_map').upsert({ product_type: prodType, team_types: prodTeamTypes }, { onConflict: 'product_type' });
-    if (error) notify('error', 'Gagal: ' + error.message);
-    else { notify('success', 'Routing tipe produk disimpan.'); setProdType(''); setProdTeamTypes([]); await fetchAll(); }
-    setSaving(false);
-  };
-  const handleDeleteProdSup = (id: string) => {
-    setConfirmState({ message: 'Hapus routing tipe produk ini?', danger: true, confirmLabel: 'Hapus', onConfirm: async () => {
-      const { data, error } = await supabase.from('product_team_map').delete().eq('id', id).select('id');
-      if (error || !data || data.length === 0) { notify('error', 'Gagal menghapus routing.'); return; }
-      notify('success', 'Dihapus.'); await fetchAll();
-    }});
-  };
-  const handleSaveManager = async () => {
-    if (!managerUserId) { notify('error', 'Pilih akun Manager.'); return; }
-    setSavingMgr(true);
-    const { error } = await supabase.from('app_settings').upsert({ key: KUNCI_PENGATURAN.MANAGER, value: managerUserId }, { onConflict: 'key' });
-    if (error) notify('error', 'Gagal: ' + error.message);
-    else notify('success', 'Akun Manager disimpan.');
-    setSavingMgr(false);
-  };
-  const getSupervisorsForTeam = (teamType: string): string =>
-    allUsers.filter(u => u.team_type === teamType && u.jabatan === 'Supervisor').map(u => u.full_name).join(', ') || '— (belum ada Supervisor di tim ini)';
-  const handleToggleInternalSales = async (userId: string, current: boolean) => {
-    setSavingInternal(userId);
-    const { error } = await adminUpdateUser(userId, { is_internal_sales: !current });
-    if (error) notify('error', 'Gagal: ' + error.message);
-    else { setAllUsers(prev => prev.map(u => u.id === userId ? { ...u, is_internal_sales: !current } : u)); notify('success', !current ? 'Ditandai Internal.' : 'Ditandai External.'); }
-    setSavingInternal(null);
-  };
-
-  const orgWouldCycle = (userId: string, newAtasanId: string): boolean => {
-    let cur: string | null | undefined = newAtasanId;
-    let guard = 0;
-    while (cur && guard < 60) {
-      if (cur === userId) return true;
-      cur = allUsers.find(u => u.id === cur)?.atasan_id;
-      guard++;
-    }
-    return false;
-  };
-  const handleSetAtasan = async (userId: string, atasanId: string) => {
-    if (atasanId && atasanId === userId) { notify('error', 'Tidak bisa menjadi atasan diri sendiri.'); return; }
-    if (atasanId && orgWouldCycle(userId, atasanId)) { notify('error', 'Ditolak. Pilihan ini membuat lingkaran hierarki.'); return; }
-    setSaving(true);
-    const { error } = await supabase.from('users').update({ atasan_id: atasanId || null }).eq('id', userId);
-    if (!error && getUserById(userId)?.role?.toLowerCase() === 'guest') {
-      const { error: galatPeta } = await supabase.from('user_supervisor_mappings').delete().eq('user_id', userId).select('id');
-      const { error: galatTambah } = atasanId && !galatPeta ? await supabase.from('user_supervisor_mappings').insert({ user_id: userId, supervisor_id: atasanId }) : { error: galatPeta };
-      if (galatTambah) notify('error', 'Struktur tersimpan, tapi mapping atasan per user gagal: ' + galatTambah.message);
-    }
-    if (error) notify('error', 'Gagal: ' + error.message + ' (pastikan migration atasan_id sudah dijalankan)');
-    else { notify('success', 'Atasan diperbarui.'); await fetchAll(); }
-    setSaving(false);
-  };
-  const orgChildren: Record<string, User[]> = {};
-  const orgUserIds = new Set(allUsers.map(u => u.id));
-  allUsers.forEach(u => {
-    const pid = u.atasan_id && orgUserIds.has(u.atasan_id) ? u.atasan_id : '__root__';
-    (orgChildren[pid] ||= []).push(u);
-  });
-  const orgTierOf = (u: User) => JABATAN_CONFIG[u.jabatan as JabatanType]?.tier ?? 0;
-  Object.values(orgChildren).forEach(list => list.sort((a, b) => orgTierOf(b) - orgTierOf(a) || a.full_name.localeCompare(b.full_name, 'id')));
-  const orgAncestorsOf = (u: User): Set<string> => {
-    const out = new Set<string>();
-    let cur = u.atasan_id; let g = 0;
-    while (cur && g < 60) { out.add(cur); cur = allUsers.find(x => x.id === cur)?.atasan_id; g++; }
-    return out;
-  };
-  let orgVisible: Set<string> | null = null;
-  if (orgFilter !== 'all' || orgSearch.trim()) {
-    orgVisible = new Set<string>();
-    const q = orgSearch.trim().toLowerCase();
-    allUsers.forEach(u => {
-      const matchGroup = orgFilter === 'all' || orgGroupOf(u) === orgFilter;
-      const matchSearch = !q || u.full_name.toLowerCase().includes(q) || (u.username || '').toLowerCase().includes(q);
-      if (matchGroup && matchSearch) {
-        orgVisible!.add(u.id);
-        orgAncestorsOf(u).forEach(id => orgVisible!.add(id));
-      }
-    });
-  }
+  const {
+    prodType, setProdType, prodTeamTypes, savingMgr, internalSearch, setInternalSearch, savingInternal,
+    toggleProdTeamType, handleAddProdSup, handleDeleteProdSup, handleSaveManager, getSupervisorsForTeam,
+    handleToggleInternalSales,
+  } = useSetelanProduk({ notify, setSaving, fetchAll, setConfirmState, managerUserId, allUsers, setAllUsers });
+  const {
+    orgFilter, setOrgFilter, orgSelectedId, setOrgSelectedId, orgSearch, setOrgSearch, orgGroupOf, ORG_GROUP_STYLE,
+    handleSetAtasan, orgTierOf, orgChildren, orgVisible,
+  } = useStrukturOrganisasi({ allUsers, notify, setSaving, getUserById, fetchAll });
 
   const atasanByDiv: Record<string, typeof divSupMaps> = Object.fromEntries(GRUP_INTERNAL.filter(g => g !== 'PTS').map(g => [g, []]));
   divSupMaps.forEach(m => { if (!atasanByDiv[m.sales_division]) atasanByDiv[m.sales_division] = []; atasanByDiv[m.sales_division].push(m); });
@@ -263,26 +100,9 @@ export function UserManagementInline() {
 
       <div className="flex-1 min-h-0 p-4">
         <div className="h-full flex flex-col bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div className="flex border-b border-slate-100 px-5 pt-3 gap-1 shrink-0 flex-wrap bg-slate-50/60">
-        <button onClick={() => setActiveTab('org')} className={`px-4 py-2 text-xs font-bold border-b-2 transition-all ${activeTab === 'org' ? 'border-emerald-500 text-emerald-700' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
-          <IkonTeks nama="🏛" />Struktur Organisasi
-        </button>
-        <button onClick={() => setActiveTab('atasan')} className={`px-4 py-2 text-xs font-bold border-b-2 transition-all ${activeTab === 'atasan' || activeTab === 'user_cc' ? 'border-amber-500 text-amber-700' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
-          👨‍💼 Atasan & CC
-        </button>
-        <button onClick={() => setActiveTab('ivp')} className={`px-4 py-2 text-xs font-bold border-b-2 transition-all ${activeTab === 'ivp' ? 'border-violet-500 text-violet-700' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
-          <IkonTeks nama="🔗" />IVP & MVI Account ({Object.keys(ivpByUser).length} orang)
-        </button>
-        <button onClick={() => setActiveTab('product')} className={`px-4 py-2 text-xs font-bold border-b-2 transition-all ${activeTab === 'product' ? 'border-rose-500 text-rose-700' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
-          <IkonTeks nama="🎯" />Routing Tipe ({prodTeamMaps.length})
-        </button>
-        <button onClick={() => setActiveTab('divisi')} className={`px-4 py-2 text-xs font-bold border-b-2 transition-all ${activeTab === 'divisi' ? 'border-teal-500 text-teal-700' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
-          <IkonTeks nama="🏷" />Divisi Sales
-        </button>
-        <button onClick={() => setActiveTab('lingkup')} className={`px-4 py-2 text-xs font-bold border-b-2 transition-all ${activeTab === 'lingkup' ? 'border-teal-500 text-teal-700' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
-          <IkonTeks nama="🧭" />Lingkup Manager
-        </button>
-      </div>
+      <BilahTabPengguna
+        setActiveTab={setActiveTab} activeTab={activeTab} ivpByUser={ivpByUser} prodTeamMaps={prodTeamMaps}
+      />
 
       <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
         {loadingData ? (
@@ -290,8 +110,10 @@ export function UserManagementInline() {
         ) : (
           <>
             <TabStrukturOrganisasi
-              ORG_GROUP_STYLE={ORG_GROUP_STYLE} activeTab={activeTab} allUsers={allUsers} handleSetAtasan={handleSetAtasan} jabatanBadge={jabatanBadge}
-              orgChildren={orgChildren} orgFilter={orgFilter} orgGroupOf={orgGroupOf} orgSearch={orgSearch} orgSelectedId={orgSelectedId} orgTierOf={orgTierOf}
+              ORG_GROUP_STYLE={ORG_GROUP_STYLE} activeTab={activeTab} allUsers={allUsers} handleSetAtasan={handleSetAtasan}
+              jabatanBadge={jabatanBadge}
+              orgChildren={orgChildren} orgFilter={orgFilter} orgGroupOf={orgGroupOf} orgSearch={orgSearch}
+              orgSelectedId={orgSelectedId} orgTierOf={orgTierOf}
               orgVisible={orgVisible} saving={saving} setOrgFilter={setOrgFilter} setOrgSearch={setOrgSearch} setOrgSelectedId={setOrgSelectedId}
             />
 
@@ -310,7 +132,8 @@ export function UserManagementInline() {
             )}
 
             <TabAtasanInline
-              INTERNAL_GROUPS={GRUP_INTERNAL} activeTab={activeTab} atasanDiv={atasanDiv} atasanSupId={atasanSupId} filteredAtasanByDiv={filteredAtasanByDiv}
+              INTERNAL_GROUPS={GRUP_INTERNAL} activeTab={activeTab} atasanDiv={atasanDiv} atasanSupId={atasanSupId}
+              filteredAtasanByDiv={filteredAtasanByDiv}
               getUserById={getUserById} handleAddAtasan={handleAddAtasan} handleDeleteAtasan={handleDeleteAtasan} jabatanBadge={jabatanBadge}
               nonIvpDivisions={nonIvpDivisions} saving={saving} setAtasanDiv={setAtasanDiv} setAtasanSupId={setAtasanSupId}
               supervisorCandidates={supervisorCandidates} allUsers={allUsers} atasanPerUserUntuk={perUser.atasanPerUserUntuk}
@@ -318,7 +141,8 @@ export function UserManagementInline() {
             />
 
             <TabIVPInline
-              activeTab={activeTab} filteredIvpByUser={filteredIvpByUser} handleAddIvp={handleAddIvp} handleDeleteIvp={handleDeleteIvp} ivpBrand={ivpBrand}
+              activeTab={activeTab} filteredIvpByUser={filteredIvpByUser} handleAddIvp={handleAddIvp}
+              handleDeleteIvp={handleDeleteIvp} ivpBrand={ivpBrand}
               ivpDiv={ivpDiv} ivpUserId={ivpUserId} ivpUsers={ivpUsers} mviUsers={mviUsers} nonIvpDivisions={nonIvpDivisions} saving={saving}
               setIvpBrand={setIvpBrand} setIvpDiv={setIvpDiv} setIvpUserId={setIvpUserId}
             />
@@ -326,8 +150,10 @@ export function UserManagementInline() {
             <TabProdukInline
               activeTab={activeTab} allUsers={allUsers} getSupervisorsForTeam={getSupervisorsForTeam} handleAddProdSup={handleAddProdSup}
               handleDeleteProdSup={handleDeleteProdSup} handleSaveManager={handleSaveManager} handleToggleInternalSales={handleToggleInternalSales}
-              internalSearch={internalSearch} managerUserId={managerUserId} prodTeamMaps={prodTeamMaps} prodTeamTypes={prodTeamTypes} prodType={prodType}
-              saving={saving} savingInternal={savingInternal} savingMgr={savingMgr} setInternalSearch={setInternalSearch} setManagerUserId={setManagerUserId}
+              internalSearch={internalSearch} managerUserId={managerUserId} prodTeamMaps={prodTeamMaps}
+              prodTeamTypes={prodTeamTypes} prodType={prodType}
+              saving={saving} savingInternal={savingInternal} savingMgr={savingMgr} setInternalSearch={setInternalSearch}
+              setManagerUserId={setManagerUserId}
               setProdType={setProdType} toggleProdTeamType={toggleProdTeamType}
             />
 

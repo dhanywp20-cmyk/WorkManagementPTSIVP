@@ -93,7 +93,15 @@ export function useIsiReview({ notify, currentUser, fetchReviewsQuiet, setDetail
 
       await kirimPemberitahuanReview({ editingReview, currentUser });
     } catch {  }
-    void logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.username ?? '', action: 'update', module: 'form-review', target_id: editingReview.id, target_name: editingReview.project_name, notes: `Grade ${editingReview.review_category}` });
+    void logAudit({
+      user_id: currentUser?.id ?? '',
+      user_name: currentUser?.username ?? '',
+      action: 'update',
+      module: 'form-review',
+      target_id: editingReview.id,
+      target_name: editingReview.project_name,
+      notes: `Grade ${editingReview.review_category}`,
+    });
     setShowFormModal(false);
     setEditingReview(null);
     setReviewFormData(emptyReviewForm);

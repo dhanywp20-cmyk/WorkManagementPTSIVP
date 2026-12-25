@@ -324,7 +324,11 @@ export function TechNotePageInner() {
     }
   }, [searchParams, technotes]);
 
-  const { openDetail, saveFolder, bukaEditNote, hapusNote, submitTechNote, submitApproval } = useAksiTechNote({ approvalForm, approveModal, beritahu, canManage, currentUser, editingNote, fetchFolders, fetchNotes, folderForm, setApprovalForm, setApproveModal, setConfirmState, setDetailHistory, setDetailNote, setEditingNote, setFolderForm, setSaving, setShowFolderModal, setShowUploadModal, setUploadForm, uploadForm, uploadSnapshotRef });
+  const { openDetail, saveFolder, bukaEditNote, hapusNote, submitTechNote, submitApproval } = useAksiTechNote({
+    approvalForm, approveModal, beritahu, canManage, currentUser, editingNote, fetchFolders, fetchNotes, folderForm,
+    setApprovalForm, setApproveModal, setConfirmState, setDetailHistory, setDetailNote, setEditingNote, setFolderForm, setSaving,
+    setShowFolderModal, setShowUploadModal, setUploadForm, uploadForm, uploadSnapshotRef,
+  });
 
   const pendingCount = technotes.filter(t=>t.status==='pending').length;
   const filtered = technotes.filter(t => {
@@ -355,26 +359,36 @@ export function TechNotePageInner() {
       </PageHeader>
 
       <IsiTechNote
-        canManage={canManage} currentUser={currentUser} fetchError={fetchError} fetchNotes={fetchNotes} filterStatus={filterStatus} filtered={filtered} folders={folders} loading={loading} openDetail={openDetail} pendingCount={pendingCount} search={search} selectedFolder={selectedFolder} setFilterStatus={setFilterStatus} setSearch={setSearch} setSelectedFolder={setSelectedFolder} setShowFolderDrawer={setShowFolderDrawer} setShowFolderModal={setShowFolderModal} setTab={setTab} showFolderDrawer={showFolderDrawer} tab={tab} technotes={technotes} year={year}
+        canManage={canManage} currentUser={currentUser} fetchError={fetchError} fetchNotes={fetchNotes}
+        filterStatus={filterStatus} filtered={filtered} folders={folders} loading={loading} openDetail={openDetail}
+        pendingCount={pendingCount} search={search} selectedFolder={selectedFolder} setFilterStatus={setFilterStatus}
+        setSearch={setSearch} setSelectedFolder={setSelectedFolder} setShowFolderDrawer={setShowFolderDrawer}
+        setShowFolderModal={setShowFolderModal} setTab={setTab} showFolderDrawer={showFolderDrawer} tab={tab}
+        technotes={technotes} year={year}
       />
 
       <ModalBuatFolder
-        folderForm={folderForm} folders={folders} saveFolder={saveFolder} saving={saving} setFolderForm={setFolderForm} setShowFolderModal={setShowFolderModal} showFolderModal={showFolderModal}
+        folderForm={folderForm} folders={folders} saveFolder={saveFolder} saving={saving} setFolderForm={setFolderForm}
+        setShowFolderModal={setShowFolderModal} showFolderModal={showFolderModal}
       />
 
       <ConfirmDialog state={confirmState} onCancel={()=>setConfirmState(null)} />
       <Toast notif={toast} />
 
       <ModalUnggahNote
-        canManage={canManage} closeUploadModal={closeUploadModal} editingNote={editingNote} folders={folders} saving={saving} setUploadForm={setUploadForm} showUploadModal={showUploadModal} submitTechNote={submitTechNote} uploadForm={uploadForm}
+        canManage={canManage} closeUploadModal={closeUploadModal} editingNote={editingNote} folders={folders} saving={saving}
+        setUploadForm={setUploadForm} showUploadModal={showUploadModal} submitTechNote={submitTechNote} uploadForm={uploadForm}
       />
 
       <ModalDetailNote
-        bolehEditNote={bolehEditNote} bukaEditNote={bukaEditNote} canManage={canManage} detailHistory={detailHistory} detailNote={detailNote} hapusNote={hapusNote} setApprovalForm={setApprovalForm} setApproveModal={setApproveModal} setDetailNote={setDetailNote}
+        bolehEditNote={bolehEditNote} bukaEditNote={bukaEditNote} canManage={canManage} detailHistory={detailHistory}
+        detailNote={detailNote} hapusNote={hapusNote} setApprovalForm={setApprovalForm} setApproveModal={setApproveModal}
+        setDetailNote={setDetailNote}
       />
 
       <ModalApprovalNote
-        approvalForm={approvalForm} approveModal={approveModal} saving={saving} setApprovalForm={setApprovalForm} setApproveModal={setApproveModal} submitApproval={submitApproval}
+        approvalForm={approvalForm} approveModal={approveModal} saving={saving} setApprovalForm={setApprovalForm}
+        setApproveModal={setApproveModal} submitApproval={submitApproval}
       />
     </div>
   );

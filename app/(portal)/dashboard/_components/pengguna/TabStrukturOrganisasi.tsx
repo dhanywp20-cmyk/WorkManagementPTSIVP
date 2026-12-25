@@ -24,7 +24,10 @@ export interface TabStrukturOrganisasiProps {
   setOrgSelectedId: React.Dispatch<React.SetStateAction<string>>;
 }
 
-export function TabStrukturOrganisasi({ ORG_GROUP_STYLE, activeTab, allUsers, handleSetAtasan, jabatanBadge, orgChildren, orgFilter, orgGroupOf, orgSearch, orgSelectedId, orgTierOf, orgVisible, saving, setOrgFilter, setOrgSearch, setOrgSelectedId }: TabStrukturOrganisasiProps) {
+export function TabStrukturOrganisasi({
+  ORG_GROUP_STYLE, activeTab, allUsers, handleSetAtasan, jabatanBadge, orgChildren, orgFilter, orgGroupOf, orgSearch,
+  orgSelectedId, orgTierOf, orgVisible, saving, setOrgFilter, setOrgSearch, setOrgSelectedId,
+}: TabStrukturOrganisasiProps) {
   return (
     <>
       {activeTab === 'org' && (() => {

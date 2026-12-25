@@ -20,7 +20,10 @@ export function PanelKategori({ a }: { a: AlatDesain }) {
         <Ikon nama="🔒" ukuran={13} /> Terkunci
       </p>
       {statusSimpan && (
-        <p role="status" className={`mb-2 rounded-lg px-3 py-2 text-[12px] font-semibold ${statusSimpan.nada === 'galat' ? 'bg-rose-50 text-rose-700' : statusSimpan.nada === 'ok' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-50 text-slate-600'}`}>
+        <p
+          role="status"
+          className={`mb-2 rounded-lg px-3 py-2 text-[12px] font-semibold ${statusSimpan.nada === 'galat' ? 'bg-rose-50 text-rose-700' : statusSimpan.nada === 'ok' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-50 text-slate-600'}`}
+        >
           {statusSimpan.teks}
         </p>
       )}

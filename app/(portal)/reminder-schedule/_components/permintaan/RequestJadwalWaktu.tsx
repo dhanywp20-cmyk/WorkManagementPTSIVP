@@ -91,10 +91,10 @@ export function RequestJadwalWaktu({
     
     <div className="grid grid-cols-1 gap-4">
       <div>
-        <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-3" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+        <label htmlFor="jadwal-tanggal-usulan" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
           Tanggal Usulan *
         </label>
-        <input id="f-reminder-schedule-components-requestjadwalmodal-3"
+        <input id="jadwal-tanggal-usulan"
           type="date"
           value={form.due_date}
           onChange={e => f({ due_date: e.target.value })}
@@ -102,10 +102,10 @@ export function RequestJadwalWaktu({
         />
       </div>
       <div>
-        <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-4" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+        <label htmlFor="jadwal-waktu-usulan" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
           Waktu Usulan
         </label>
-        <input id="f-reminder-schedule-components-requestjadwalmodal-4"
+        <input id="jadwal-waktu-usulan"
           type="time"
           value={form.due_time}
           onChange={e => f({ due_time: e.target.value })}
@@ -126,18 +126,18 @@ export function RequestJadwalWaktu({
         </p>
         <div className="grid grid-cols-1 gap-4">
           <div>
-            <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-5" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+            <label htmlFor="jadwal-mulai-pengerjaan" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
               Mulai Pengerjaan
             </label>
-            <input id="f-reminder-schedule-components-requestjadwalmodal-5" type="date" value={form.progress_start_date}
+            <input id="jadwal-mulai-pengerjaan" type="date" value={form.progress_start_date}
               onChange={e => f({ progress_start_date: e.target.value })}
               className={inputCls} style={inputStyle} />
           </div>
           <div>
-            <label htmlFor="f-reminder-schedule-components-requestjadwalmodal-6" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
+            <label htmlFor="jadwal-target-selesai" className="block text-[11px] font-bold mb-1 tracking-widest uppercase" style={{ color: '#64748b' }}>
               Target Selesai
             </label>
-            <input id="f-reminder-schedule-components-requestjadwalmodal-6" type="date" value={form.progress_target_date}
+            <input id="jadwal-target-selesai" type="date" value={form.progress_target_date}
               min={form.progress_start_date || undefined}
               onChange={e => f({ progress_target_date: e.target.value })}
               className={inputCls} style={inputStyle} />

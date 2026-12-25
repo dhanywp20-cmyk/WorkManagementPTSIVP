@@ -2,7 +2,7 @@
 
 import type { Dispatch, SetStateAction } from 'react';
 import { supabase, Question, FolderNode, DialogState } from '../shared';
-import { getFolderColor } from './QuestionsPage';
+import { getFolderColor } from '../warna-folder';
 
 export interface GridSubfolderSoalProps {
   currentFolderNode: FolderNode | null;

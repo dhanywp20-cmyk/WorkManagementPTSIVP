@@ -63,7 +63,11 @@ function QuizPlayer({ session, user, attempt, onDone, onRetake }: {
                       if (isUserChoice && !isCorrectOpt) cls = 'bg-rose-50 border-rose-400 text-rose-800 font-bold';
                       return (
                         <div key={opt} className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs ${cls}`}>
-                          <span className={`w-5 h-5 rounded-sm flex items-center justify-center text-[11px] font-black shrink-0 ${isCorrectOpt ? 'bg-emerald-500 text-white' : isUserChoice ? 'bg-rose-500 text-white' : 'bg-slate-200 text-slate-600'}`}>{opt}</span>
+                          <span className={`w-5 h-5 rounded-sm flex items-center justify-center text-[11px] font-black shrink-0 ${isCorrectOpt
+                            ? 'bg-emerald-500 text-white'
+                            : isUserChoice ? 'bg-rose-500 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                            {opt}
+                          </span>
                           <span className="flex-1">{optVal}</span>
                           {isCorrectOpt && <span className="text-emerald-700">✓</span>}
                           {isUserChoice && !isCorrectOpt && <span className="text-rose-600">←</span>}
@@ -190,13 +194,17 @@ function QuizPlayer({ session, user, attempt, onDone, onRetake }: {
       <div className="flex-1 flex flex-col overflow-hidden">
 
         <BilahAtasKuis
-          KELILING={KELILING} KET_WAKTU={KET_WAKTU} WARNA_WAKTU={WARNA_WAKTU} answered={answered} fmtTimer={fmtTimer} handleSubmit={handleSubmit} isUrgent={isUrgent} porsiWaktu={porsiWaktu} questions={questions} session={session} setKonfirmasiKeluar={setKonfirmasiKeluar} timeLeft={timeLeft} tingkatWaktu={tingkatWaktu}
+          KELILING={KELILING} KET_WAKTU={KET_WAKTU} WARNA_WAKTU={WARNA_WAKTU} answered={answered} fmtTimer={fmtTimer}
+          handleSubmit={handleSubmit} isUrgent={isUrgent} porsiWaktu={porsiWaktu} questions={questions} session={session}
+          setKonfirmasiKeluar={setKonfirmasiKeluar} timeLeft={timeLeft} tingkatWaktu={tingkatWaktu}
         />
 
         {relSoal()}
 
         <IsiSoalKuis
-          answers={answers} current={current} gambarJawaban={gambarJawaban} handleAnswer={handleAnswer} handleUploadGambar={handleUploadGambar} isEssay={isEssay} q={q} questions={questions} savedAnswers={savedAnswers} setAnswers={setAnswers} setCurrent={setCurrent} unggah={unggah}
+          answers={answers} current={current} gambarJawaban={gambarJawaban} handleAnswer={handleAnswer}
+          handleUploadGambar={handleUploadGambar} isEssay={isEssay} q={q} questions={questions} savedAnswers={savedAnswers}
+          setAnswers={setAnswers} setCurrent={setCurrent} unggah={unggah}
         />
 
         <BilahNavigasiSoal
@@ -329,7 +337,8 @@ export function MyQuizPage({ user }: { user: User }) {
         <SearchInput value={search} onChange={setSearch} placeholder="Cari quiz..." />
       </div>
       <DaftarSesiKuis
-        activeAttempts={activeAttempts} filteredSessions={filteredSessions} handleStart={handleStart} pendingReviewIds={pendingReviewIds} search={search} submittedSessionIds={submittedSessionIds}
+        activeAttempts={activeAttempts} filteredSessions={filteredSessions} handleStart={handleStart}
+        pendingReviewIds={pendingReviewIds} search={search} submittedSessionIds={submittedSessionIds}
       />
       {dialog && <AppDialog dialog={dialog} onClose={() => setDialog(null)} />}
     </div>

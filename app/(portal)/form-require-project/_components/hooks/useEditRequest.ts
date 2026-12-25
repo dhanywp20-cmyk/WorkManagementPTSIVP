@@ -262,7 +262,13 @@ export function useEditRequest({
     setDetailRoomIdx(editRoomIdx);
     await supabase.from('project_messages').insert([
       { request_id: selectedRequest.id, sender_id: currentUser.id, sender_name: currentUser.full_name, sender_role: currentUser.role ?? '', message: `✏️ Kebutuhan project diperbarui oleh ${currentUser.full_name}.` },
-      ...namaRuanganBaru.map(nama => ({ request_id: selectedRequest.id, sender_id: currentUser.id, sender_name: currentUser.full_name, sender_role: currentUser.role ?? '', message: `[${nama}] ➕ Ruangan ditambahkan oleh ${currentUser.full_name}.` })),
+      ...namaRuanganBaru.map(nama => ({
+        request_id: selectedRequest.id,
+        sender_id: currentUser.id,
+        sender_name: currentUser.full_name,
+        sender_role: currentUser.role ?? '',
+        message: `[${nama}] ➕ Ruangan ditambahkan oleh ${currentUser.full_name}.`,
+      })),
     ]);
     fetchMessages(selectedRequest.id);
   };

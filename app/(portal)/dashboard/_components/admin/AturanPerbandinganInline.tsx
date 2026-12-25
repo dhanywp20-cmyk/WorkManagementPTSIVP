@@ -13,7 +13,12 @@ function Centang({ daftar, pilihan, label, ubah, kunci = [] }: { daftar: string[
       {daftar.map(v => {
         const on = pilihan.includes(v) || kunci.includes(v);
         return (
-          <label key={v} className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[12.5px] font-semibold ${on ? 'bg-blue-50 border-blue-300 text-blue-800' : 'bg-white border-slate-200 text-slate-600'} ${kunci.includes(v) ? 'opacity-70' : 'cursor-pointer'}`}>
+          <label
+            key={v}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[12.5px] font-semibold ${on
+              ? 'bg-blue-50 border-blue-300 text-blue-800'
+              : 'bg-white border-slate-200 text-slate-600'} ${kunci.includes(v) ? 'opacity-70' : 'cursor-pointer'}`}
+          >
             <input type="checkbox" className="w-3.5 h-3.5" checked={on} disabled={kunci.includes(v)} onChange={e => ubah(e.target.checked ? [...pilihan, v] : pilihan.filter(x => x !== v))} />
             {label(v)}
           </label>
@@ -82,7 +87,9 @@ export function AturanPerbandinganInline() {
         <label className="text-[12.5px] font-semibold text-slate-700">Maks menunggu / orang
           <input type="number" min={1} max={100} value={a.maksMenunggu} onChange={e => set({ maksMenunggu: Number(e.target.value) })} className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 text-base sm:text-sm" /></label>
       </div>
-      <p className="text-[12px] text-slate-500 max-w-md">Pengajuan yang menunggu & yang sudah disetujui disimpan permanen di database. Hanya yang ditolak dihapus otomatis setelah jumlah hari di atas (dihitung dari tanggal ditolak). Verifikator bisa menghapus manual dari daftar Verifikasi.</p>
+      <p className="text-[12px] text-slate-500 max-w-md">
+        Pengajuan yang menunggu & yang sudah disetujui disimpan permanen di database. Hanya yang ditolak dihapus otomatis setelah jumlah hari di atas (dihitung dari tanggal ditolak). Verifikator bisa menghapus manual dari daftar Verifikasi.
+      </p>
       <div className="flex items-center gap-3">
         <button type="button" onClick={() => void simpan()} disabled={sibuk} className="px-4 py-2 rounded-xl text-[13px] font-bold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60">{sibuk ? 'Menyimpan…' : 'Simpan'}</button>
         <button type="button" onClick={() => setA(ATURAN_BAWAAN)} className="px-3 py-2 rounded-xl text-[13px] font-bold text-slate-600 hover:bg-slate-100">Bawaan</button>

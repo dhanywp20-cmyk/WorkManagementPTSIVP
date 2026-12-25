@@ -10,11 +10,18 @@ import type * as T from 'three';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import type { Mesin } from './tipe';
 
-export type KeadaanAlatBantu = Pick<KeadaanDesain, 'analisis' | 'benda' | 'garisUkur' | 'jangkau' | 'kabel' | 'kerucut' | 'kotakRuang' | 'labelProduk' | 'plafonDi' | 'ruang' | 'sinar' | 'sudutNyaman' | 'tampilKabel' | 'tampilShare' | 'ukur' | 'tampilBlending' | 'detailBlending' | 'gridSinar' | 'teksSinar' | 'setInfoBlending' | 'setUkuranCahaya' | 'tampilan' | 'sinarNyata' | 'gambarLayar'>;
+export type KeadaanAlatBantu = Pick<KeadaanDesain, 
+  | 'analisis' | 'benda' | 'garisUkur' | 'jangkau' | 'kabel' | 'kerucut' | 'kotakRuang' | 'labelProduk' | 'plafonDi' | 'ruang'
+  | 'sinar' | 'sudutNyaman' | 'tampilKabel' | 'tampilShare' | 'ukur' | 'tampilBlending' | 'detailBlending' | 'gridSinar'
+  | 'teksSinar' | 'setInfoBlending' | 'setUkuranCahaya' | 'tampilan' | 'sinarNyata' | 'gambarLayar'>;
 
 export function gambarAlatBantu(m: Mesin, k: KeadaanAlatBantu) {
   const { THREE, grupBantu, CSS2DObject } = m;
-  const { analisis, benda, garisUkur, jangkau, kabel, kerucut, kotakRuang, labelProduk, plafonDi, ruang, sinar, sudutNyaman, tampilKabel, tampilShare, ukur, tampilBlending, detailBlending, gridSinar, teksSinar, setInfoBlending, setUkuranCahaya, tampilan, sinarNyata, gambarLayar } = k;
+  const {
+    analisis, benda, garisUkur, jangkau, kabel, kerucut, kotakRuang, labelProduk, plafonDi, ruang, sinar, sudutNyaman,
+    tampilKabel, tampilShare, ukur, tampilBlending, detailBlending, gridSinar, teksSinar, setInfoBlending, setUkuranCahaya,
+    tampilan, sinarNyata, gambarLayar,
+  } = k;
   grupBantu.traverse(o => {
     const el = (o as { element?: HTMLElement }).element; if (el) el.remove();
     const mesh = o as T.Mesh; mesh.geometry?.dispose();

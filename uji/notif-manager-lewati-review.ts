@@ -19,7 +19,7 @@ const notif = baca('lib/notifikasi/dalam-aplikasi.ts');
 cek('createNotificationForAdmins memakai penerimaAdmin()', /createNotificationForAdmins[\s\S]*?await penerimaAdmin\(\)/.test(notif));
 
 console.log('\n2. Admin / Full Access melewati review Sales Internal');
-for (const f of ['daftar/ReminderListBody', 'detail/ReminderDetailPopup']) {
+for (const f of ['daftar/ReminderListBody', 'detail/AksiDetailJadwal']) {
   const s = baca(`app/(portal)/reminder-schedule/_components/${f}.tsx`)
     + (f === 'daftar/ReminderListBody' ? baca('app/(portal)/reminder-schedule/_components/daftar/TabelJadwal.tsx') + baca('app/(portal)/reminder-schedule/_components/daftar/DaftarJadwalHp.tsx') : '');
   cek(`${f}: bolehLewatiReview = admin || Full Access`, /const bolehLewatiReview = isAdmin \|\| hasFullAccess\(currentUser as never\);/.test(s));

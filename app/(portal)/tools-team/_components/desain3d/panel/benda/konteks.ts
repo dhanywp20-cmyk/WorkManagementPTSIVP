@@ -43,7 +43,10 @@ export function useKonteksAtur(p: PropsPanelBenda) {
   const bawaan = ukuranBawaan();
   const bedaBawaan = !!bawaan && (mm(bawaan.w) !== mm(b.w) || mm(bawaan.h) !== mm(b.h) || mm(bawaan.d) !== mm(b.d));
   const UKURAN_DARI_PILIHAN = ['videowall', 'layar', 'ifp', 'tv', 'rak', 'tribun', 'bidang'];
-  return { onLihatPlafon, b, plafon, batas, onUbah, onGambar, onTutup, ekstra, onSimpanProduk, onSimpanObjek, adaFoto, onGambarObjek, semua, ruang, formProduk, setFormProduk, set, setUkuran, label, kosong, mm, bundar, bawaan, bedaBawaan, UKURAN_DARI_PILIHAN };
+  return {
+    onLihatPlafon, b, plafon, batas, onUbah, onGambar, onTutup, ekstra, onSimpanProduk, onSimpanObjek, adaFoto, onGambarObjek,
+    semua, ruang, formProduk, setFormProduk, set, setUkuran, label, kosong, mm, bundar, bawaan, bedaBawaan, UKURAN_DARI_PILIHAN,
+  };
 }
 
 export type KonteksAtur = ReturnType<typeof useKonteksAtur>;

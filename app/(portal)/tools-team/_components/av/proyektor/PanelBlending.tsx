@@ -228,7 +228,13 @@ export function PanelBlending({ lebarSatuAwal, lensa, resolusiModel }: {
             <div className="mt-2 max-h-72 overflow-auto">
               <table className="w-full text-[12.5px] tabular-nums">
                 <thead className="text-slate-600 text-left sticky top-0 bg-slate-50">
-                  <tr><th className="py-1.5 pr-3 font-semibold">Proyektor</th><th className="py-1.5 pr-3 font-semibold">Posisi</th><th className="py-1.5 pr-3 font-semibold text-right">X</th><th className="py-1.5 pr-3 font-semibold text-right">Y</th><th className="py-1.5 font-semibold text-right">Area</th></tr>
+                  <tr>
+                    <th className="py-1.5 pr-3 font-semibold">Proyektor</th>
+                    <th className="py-1.5 pr-3 font-semibold">Posisi</th>
+                    <th className="py-1.5 pr-3 font-semibold text-right">X</th>
+                    <th className="py-1.5 pr-3 font-semibold text-right">Y</th>
+                    <th className="py-1.5 font-semibold text-right">Area</th>
+                  </tr>
                 </thead>
                 <tbody>
                   {b.peta.map(p => (

@@ -8,14 +8,14 @@ test('/api/health hidup', async ({ request }) => {
 test('/ dialihkan ke layar masuk', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/dashboard/);
-  await expect(page.locator('#f-dashboard-page-1')).toBeVisible();
+  await expect(page.locator('#masuk-username')).toBeVisible();
   await expect(page.locator('#f-dashboard-login-pwd')).toBeVisible();
 });
 
 test('halaman terlindung tanpa login -> layar masuk', async ({ page }) => {
   await page.goto('/ticketing');
   await expect(page).toHaveURL(/\/dashboard/);
-  await expect(page.locator('#f-dashboard-page-1')).toBeVisible();
+  await expect(page.locator('#masuk-username')).toBeVisible();
 });
 
 test('route admin menolak tanpa sesi', async ({ request }) => {
@@ -29,6 +29,6 @@ test('layar masuk tanpa galat skrip', async ({ page }) => {
   const galat: string[] = [];
   page.on('pageerror', e => galat.push(e.message));
   await page.goto('/dashboard');
-  await expect(page.locator('#f-dashboard-page-1')).toBeVisible();
+  await expect(page.locator('#masuk-username')).toBeVisible();
   expect(galat).toEqual([]);
 });

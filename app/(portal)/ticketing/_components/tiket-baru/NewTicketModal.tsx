@@ -167,7 +167,11 @@ export function NewTicketModal({ onClose, form, setForm, uploading, currentUser,
   if (langkah === 'cari') return (
     <>
       <LangkahCariProyek
-        galatCari={galatCari} handleQueryChange={handleQueryChange} konfirmasiPilihan={konfirmasiPilihan} onClose={onClose} pencarianDibatasi={pencarianDibatasi} praPilih={praPilih} reminderQuery={reminderQuery} reminderResults={reminderResults} reminderSearching={reminderSearching} setLangkah={setLangkah} setPraPilih={setPraPilih} setReminderQuery={setReminderQuery} setReminderResults={setReminderResults} sorotPilihan={sorotPilihan}
+        galatCari={galatCari} handleQueryChange={handleQueryChange} konfirmasiPilihan={konfirmasiPilihan} onClose={onClose}
+        pencarianDibatasi={pencarianDibatasi} praPilih={praPilih} reminderQuery={reminderQuery}
+        reminderResults={reminderResults} reminderSearching={reminderSearching} setLangkah={setLangkah}
+        setPraPilih={setPraPilih} setReminderQuery={setReminderQuery} setReminderResults={setReminderResults}
+        sorotPilihan={sorotPilihan}
       />
     </>
   );
@@ -186,7 +190,11 @@ export function NewTicketModal({ onClose, form, setForm, uploading, currentUser,
           <div className="grid grid-cols-1 satulayar:grid-cols-3 gap-5">
 
           <KolomInfoTiket
-            form={form} galatCari={galatCari} handleQueryChange={handleQueryChange} isExternalGuest={isExternalGuest} pencarianDibatasi={pencarianDibatasi} projectType={projectType} reminderQuery={reminderQuery} reminderResults={reminderResults} reminderSearching={reminderSearching} selectReminder={selectReminder} selectedReminder={selectedReminder} set={set} setSelectedReminder={setSelectedReminder} switchProjectType={switchProjectType}
+            form={form} galatCari={galatCari} handleQueryChange={handleQueryChange} isExternalGuest={isExternalGuest}
+            pencarianDibatasi={pencarianDibatasi} projectType={projectType} reminderQuery={reminderQuery}
+            reminderResults={reminderResults} reminderSearching={reminderSearching} selectReminder={selectReminder}
+            selectedReminder={selectedReminder} set={set} setSelectedReminder={setSelectedReminder}
+            switchProjectType={switchProjectType}
           />
 
           <KolomBarangKeluhan
@@ -194,7 +202,9 @@ export function NewTicketModal({ onClose, form, setForm, uploading, currentUser,
           />
 
           <KolomPenugasanTiket
-            canAssignDirect={canAssignDirect} currentUser={currentUser} externalSalesUsers={externalSalesUsers} form={form} isInternalSalesGuest={isInternalSalesGuest} set={set} supervisorMembers={supervisorMembers} teamPTSMembers={teamPTSMembers} users={users}
+            canAssignDirect={canAssignDirect} currentUser={currentUser} externalSalesUsers={externalSalesUsers} form={form}
+            isInternalSalesGuest={isInternalSalesGuest} set={set} supervisorMembers={supervisorMembers}
+            teamPTSMembers={teamPTSMembers} users={users}
           />
           </div>
   </Modal>

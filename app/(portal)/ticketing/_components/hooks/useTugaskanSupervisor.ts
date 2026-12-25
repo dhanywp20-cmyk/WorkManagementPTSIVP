@@ -56,7 +56,15 @@ export function useTugaskanSupervisor({ currentUser, fetchData, notify, teamMemb
           }
         } catch { }
       }
-      logAudit({ user_id: currentUser?.id ?? '', user_name: currentUser?.full_name ?? '', action: 'assign', module: 'ticket', target_id: supAssignTicket.id, target_name: supAssignTicket.project_name, new_value: assigneeName }).catch(() => {});
+      logAudit({
+        user_id: currentUser?.id ?? '',
+        user_name: currentUser?.full_name ?? '',
+        action: 'assign',
+        module: 'ticket',
+        target_id: supAssignTicket.id,
+        target_name: supAssignTicket.project_name,
+        new_value: assigneeName,
+      }).catch(() => {});
       setSupAssignTicket(null); setSupAssignTo("");
       await fetchData();
       notify("success", isSelf ? "Anda jadi handler ticket ini." : `Ticket di-assign ke ${assigneeName}`);

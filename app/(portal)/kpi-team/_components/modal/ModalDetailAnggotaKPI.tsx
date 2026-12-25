@@ -53,10 +53,46 @@ export function ModalDetailAnggotaKPI({ kpiMembers, kpiSettings, kpiYear, select
               <div className="p-4 space-y-3">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
-                    { label: 'Ticketing',      raw: Math.round(tickScore * 100), pct: Math.round(tickScore * _s.ticketOverdueWeight * 100), w: Math.round(_s.ticketOverdueWeight * 100), color: '#ef4444', icon: '🎫', bg: '#fef2f2', border: '#ef444440' },
-                    { label: 'BAST & Demo',    raw: Math.round(bastScore * 100),  pct: Math.round(bastScore * _s.bastWeight * 100),          w: Math.round(_s.bastWeight * 100),          color: '#f59e0b', icon: '⭐', bg: '#fffbeb', border: '#f59e0b40' },
-                    { label: 'Learning Center',raw: Math.round(lcScore * 100),    pct: Math.round(lcScore * _s.lcWeight * 100),              w: Math.round(_s.lcWeight * 100),            color: '#6366f1', icon: '🎓', bg: '#f5f3ff', border: '#6366f140' },
-                    { label: 'R&D Tech Note',  raw: Math.round(rndScore * 100),   pct: Math.round(rndScore * _s.rndWeight * 100),            w: Math.round(_s.rndWeight * 100),           color: '#ec4899', icon: '📝', bg: '#fdf4ff', border: '#ec489940' },
+                    {
+                      label: 'Ticketing',
+                      raw: Math.round(tickScore * 100),
+                      pct: Math.round(tickScore * _s.ticketOverdueWeight * 100),
+                      w: Math.round(_s.ticketOverdueWeight * 100),
+                      color: '#ef4444',
+                      icon: '🎫',
+                      bg: '#fef2f2',
+                      border: '#ef444440',
+                    },
+                    {
+                      label: 'BAST & Demo',
+                      raw: Math.round(bastScore * 100),
+                      pct: Math.round(bastScore * _s.bastWeight * 100),
+                      w: Math.round(_s.bastWeight * 100),
+                      color: '#f59e0b',
+                      icon: '⭐',
+                      bg: '#fffbeb',
+                      border: '#f59e0b40',
+                    },
+                    {
+                      label: 'Learning Center',
+                      raw: Math.round(lcScore * 100),
+                      pct: Math.round(lcScore * _s.lcWeight * 100),
+                      w: Math.round(_s.lcWeight * 100),
+                      color: '#6366f1',
+                      icon: '🎓',
+                      bg: '#f5f3ff',
+                      border: '#6366f140',
+                    },
+                    {
+                      label: 'R&D Tech Note',
+                      raw: Math.round(rndScore * 100),
+                      pct: Math.round(rndScore * _s.rndWeight * 100),
+                      w: Math.round(_s.rndWeight * 100),
+                      color: '#ec4899',
+                      icon: '📝',
+                      bg: '#fdf4ff',
+                      border: '#ec489940',
+                    },
                   ].map(k => (
                     <div key={k.label} className="rounded-xl border p-2 text-center" style={{ background: k.bg, borderColor: k.border }}>
                       <div className="text-xs mb-0.5"><Ikon nama={k.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /></div>
@@ -107,7 +143,10 @@ export function ModalDetailAnggotaKPI({ kpiMembers, kpiSettings, kpiYear, select
                         {member.ticketsOverdue > 0 && (
                           <div className="flex justify-between"><span>Masih telat / selesai telat</span><b className="text-slate-800">{member.ticketsOverdue - (member.ticketsSolvedLate ?? 0)} / {member.ticketsSolvedLate ?? 0}</b></div>
                         )}
-                        <div className="flex justify-between"><span>Avg Response</span><b className={member.ticketAvgResponseHours > 24 ? 'text-red-600' : 'text-emerald-700'}>{member.ticketAvgResponseHours > 0 ? `${member.ticketAvgResponseHours}j` : '—'}</b></div>
+                        <div className="flex justify-between">
+                          <span>Avg Response</span>
+                          <b className={member.ticketAvgResponseHours > 24 ? 'text-red-600' : 'text-emerald-700'}>{member.ticketAvgResponseHours > 0 ? `${member.ticketAvgResponseHours}j` : '—'}</b>
+                        </div>
                         {member.ticketsOverdue === 0
                           ? <div className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 rounded-lg px-2 py-1">✓ Semua ticket tepat waktu</div>
                           : <div className="text-[11px] text-red-500 font-semibold bg-red-50 rounded-lg px-2 py-1"><Ikon nama="⚠" ukuran="1em" className="inline-block align-[-0.12em]" /> {member.ticketsOverdue} dari {member.ticketsHandled} ticket lewat deadline</div>}
@@ -158,7 +197,9 @@ export function ModalDetailAnggotaKPI({ kpiMembers, kpiSettings, kpiYear, select
                   <div className="mt-2 bg-slate-50 rounded-xl border border-slate-100 p-3 text-[11px] text-slate-600 flex flex-wrap gap-x-5 gap-y-1">
                     <span><IkonTeks nama="📅" />Reminder: <b className="text-slate-800">{member.remindersDone}</b>/{member.remindersAssigned} done</span>
                     <span><IkonTeks nama="🏪" />Piket: <b className="text-slate-800">{member.piketFilled}</b> hari bertugas</span>
-                    <span><IkonTeks nama="⏱" />Avg response: <b className={member.ticketAvgResponseHours > 24 ? 'text-red-600 text-slate-800' : 'text-slate-800'}>{member.ticketAvgResponseHours > 0 ? `${member.ticketAvgResponseHours} jam` : '—'}</b></span>
+                    <span><IkonTeks nama="⏱" />Avg response: <b className={member.ticketAvgResponseHours > 24 ? 'text-red-600 text-slate-800' : 'text-slate-800'}>
+                      {member.ticketAvgResponseHours > 0 ? `${member.ticketAvgResponseHours} jam` : '—'}
+                    </b></span>
                   </div>
                 </div>
 

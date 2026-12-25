@@ -27,7 +27,10 @@ export interface TabAtasanProps {
   supervisorCandidates: User[];
 }
 
-export function TabAtasan({ ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, atasanDiv, atasanSupId, getUserById, handleAddAtasan, handleDeleteAtasan, jabatanBadge, loadingData, nonIvpDivisions, saving, setAtasanDiv, setAtasanSupId, supervisorCandidates }: TabAtasanProps) {
+export function TabAtasan({
+  ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, atasanDiv, atasanSupId, getUserById, handleAddAtasan, handleDeleteAtasan,
+  jabatanBadge, loadingData, nonIvpDivisions, saving, setAtasanDiv, setAtasanSupId, supervisorCandidates,
+}: TabAtasanProps) {
   return (
     <>
       {activeTab === 'atasan' && (
@@ -37,8 +40,8 @@ export function TabAtasan({ ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, at
             <Keterangan className="ml-1">Mapping divisi → atasan. User dengan <strong>divisi yang sama</strong> otomatis ter-CC ke atasan terdaftar. Untuk user beda divisi (misal Handono SGP 1 → Rainata SGP), gunakan tab <strong>CC per User</strong>.</Keterangan>
             <div className="grid grid-cols-1 formulir:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="f-dashboard-components-modal-user-1" className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Sales Division</label>
-                <select id="f-dashboard-components-modal-user-1" value={atasanDiv} onChange={e => setAtasanDiv(e.target.value)}
+                <label htmlFor="dasbor-tab-atasan-sales-division" className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Sales Division</label>
+                <select id="dasbor-tab-atasan-sales-division" value={atasanDiv} onChange={e => setAtasanDiv(e.target.value)}
                   className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-hidden focus:border-amber-400 focus:ring-2 focus:ring-amber-100 bg-white">
                   <option value="">Pilih Divisi</option>
                   {nonIvpDivisions.map(d => <option key={d} value={d}>{d}</option>)}
@@ -172,7 +175,9 @@ export function TabAtasan({ ATASAN_JABATAN, activeTab, allUsers, atasanByDiv, at
                               </div>
                               <button aria-label="Tutup" onClick={() => handleDeleteAtasan(m.id)}
                                 className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 transition-all shrink-0">
-                                <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                                <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
                               </button>
                             </div>
                           );

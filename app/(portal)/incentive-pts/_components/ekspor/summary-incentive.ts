@@ -2,9 +2,14 @@
 import ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
 import { IncentiveProjectRow, OrgUser, ambilSkema, type SkemaInsentif } from '../perhitungan';
-import { siapkanDataSummary, type Peran, type Proyek } from './data-summary';
-import { KOL, KOL_ORANG_AWAL, KOL_REKAP, NAVY_HDR, RUPIAH_FMT, SUB_HDR, TOTAL_FILL, aturLebarKolom, dataFont, fillWarna, hitungBarisTerbungkus, putih, selGabung, sumCell, thinBorder, tulisKepalaPerOrang } from './gaya-excel';
+import { siapkanDataSummary } from './data-summary';
+import {
+  KOL, KOL_ORANG_AWAL, aturLebarKolom, KOL_REKAP,
+} from './gaya-excel';
+import { roleLabel, tulisTabelAnggota } from './tabel-anggota';
 import { tulisTabelPengajuanTahunan } from './tabel-pengajuan-tahunan';
+import { tulisTabelProject } from './tabel-project';
+import { tulisTandaTangan } from './tanda-tangan';
 import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 import { type BrandEkspor, akhiranBrandBerkas, judulBrandEkspor } from './pilihan';
 
@@ -83,256 +88,18 @@ export async function bangunWorkbookSummary(data: DataSummary, sk: SkemaInsentif
   ws.mergeCells(row, KOL.no, row, KOL_TERAKHIR);
   row += 1;
 
-  const kepalaA = row, kepalaB = row + 1;
-  const HDR_DASAR: [number, string][] = [
-    [KOL.no, 'No'], [KOL.project, 'Project'], [KOL.mode, 'Mode'], [KOL.bast, 'BAST'], [KOL.nominal, 'Nominal (Rp)'],
-  ];
-  for (const [kolom, teks] of HDR_DASAR) {
-    const c = ws.getCell(kepalaA, kolom);
-    c.value = teks; c.font = putih(); c.fill = fillWarna(NAVY_HDR);
-    c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
-    c.border = thinBorder();
-    ws.mergeCells(kepalaA, kolom, kepalaB, kolom);
-  }
-  for (const ko of kolOrang) {
-    const c = ws.getCell(kepalaA, ko.posisi);
-    c.value = ko.nama; c.font = putih(); c.fill = fillWarna(NAVY_HDR);
-    c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
-    c.border = thinBorder();
-    ws.mergeCells(kepalaA, ko.posisi, kepalaA, ko.rp);
-    for (const [off, sub] of [[0, 'Posisi'], [1, '%'], [2, 'Rp']] as [number, string][]) {
-      const s = ws.getCell(kepalaB, ko.posisi + off);
-      s.value = sub; s.font = putih(); s.fill = fillWarna(SUB_HDR);
-      s.alignment = { horizontal: 'center', vertical: 'middle' }; s.border = thinBorder();
-    }
-  }
-  const cInst = ws.getCell(kepalaA, kolInst.nama);
-  cInst.value = 'PTS Daerah'; cInst.font = putih(); cInst.fill = fillWarna(NAVY_HDR);
-  cInst.alignment = { horizontal: 'center', vertical: 'middle' }; cInst.border = thinBorder();
-  ws.mergeCells(kepalaA, kolInst.nama, kepalaA, kolInst.rp);
-  for (const [off, sub] of [[0, 'Nama'], [1, 'Lokasi'], [2, '%'], [3, 'Rp']] as [number, string][]) {
-    const s = ws.getCell(kepalaB, kolInst.nama + off);
-    s.value = sub; s.font = putih(); s.fill = fillWarna(SUB_HDR);
-    s.alignment = { horizontal: 'center', vertical: 'middle' }; s.border = thinBorder();
-  }
-  row = kepalaB + 1;
-  const dataAwal = row;
-
-  function perananOrang(pr: Proyek, nama: string): { peran: Peran; label: string }[] {
-    const kelompok: [Peran[], string][] = [
-      [pr.pic, 'PIC'], [pr.support, 'Support'], [pr.supervisor, 'Supervisor'], [pr.manager, 'Manager'],
-    ];
-    const hasil: { peran: Peran; label: string }[] = [];
-    for (const [arr, label] of kelompok) for (const s of arr) if (s.user_name === nama) hasil.push({ peran: s, label });
-    return hasil;
-  }
-
-  function tulisOrang(r: number, kolPosisi: number, hasil: { peran: Peran; label: string }[], baris: number, isEstimate: boolean) {
-    const cPos = ws.getCell(r, kolPosisi);
-    const cPct = ws.getCell(r, kolPosisi + 1);
-    const cRp = ws.getCell(r, kolPosisi + 2);
-    [cPos, cPct, cRp].forEach(c => { c.border = thinBorder(); c.font = dataFont(); });
-    cPct.numFmt = '0.0%'; cPct.alignment = { horizontal: 'center', vertical: 'middle' };
-    cRp.numFmt = RUPIAH_FMT; cRp.alignment = { horizontal: 'right', vertical: 'middle' };
-    cPos.alignment = { vertical: 'middle', wrapText: true };
-
-    if (hasil.length === 0) { cPos.value = '—'; return; }
-    if (hasil.length === 1) {
-      const { peran: o, label } = hasil[0];
-      cPos.value = label;
-      cPct.value = o.percentage / 100;
-      const hurufPct = getColLetter(kolPosisi + 1), hurufPool = getColLetter(KOL.nominal);
-      cRp.value = isEstimate ? null
-        : sumCell(`IF($${hurufPct}${baris}="","",$${hurufPool}${baris}*$${hurufPct}${baris})`, o.amount);
-      if (isEstimate) { cPos.font = { ...dataFont(), italic: true, color: { argb: 'AAAAAA' } }; cPct.value = null; }
-      return;
-    }
-    cPos.value = hasil.map(h => h.label).join('\n');
-    if (!isEstimate) {
-      const total = hasil.reduce((n, h) => n + h.peran.amount, 0);
-      cRp.value = sumCell(hasil.map(h => String(h.peran.amount)).join('+'), total);
-    }
-    if (isEstimate) cPos.font = { ...dataFont(), italic: true, color: { argb: 'AAAAAA' } };
-  }
-
-  const selRpByNama = new Map<string, string[]>();
-
-  daftarProyek.forEach((pr, idx) => {
-    const r = dataAwal + idx;
-    const kandidat: [string, number][] = [
-      [pr.p.project_name, 30],
-      [pr.installer[0]?.user_name ?? '—', 17],
-    ];
-    const barisTerbanyak = Math.max(1, ...kandidat.map(([teks, lebar]) => hitungBarisTerbungkus(teks, lebar)));
-    ws.getRow(r).height = Math.max(22, barisTerbanyak * 14 + 8);
-
-    const cNo = ws.getCell(r, KOL.no); cNo.value = idx + 1; cNo.border = thinBorder();
-    cNo.alignment = { horizontal: 'center', vertical: 'middle' }; cNo.font = dataFont();
-
-    const cProj = ws.getCell(r, KOL.project); cProj.value = pr.p.project_name; cProj.border = thinBorder();
-    cProj.alignment = { vertical: 'middle', wrapText: true }; cProj.font = dataFont();
-
-    const cMode = ws.getCell(r, KOL.mode); cMode.value = pr.mode === 'remote' ? 'Remote' : 'Onsite';
-    cMode.border = thinBorder(); cMode.alignment = { vertical: 'middle' }; cMode.font = dataFont();
-
-    const cBast = ws.getCell(r, KOL.bast);
-    cBast.value = pr.p.bast_date
-      ? new Date(pr.p.bast_date).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
-      : 'belum input';
-    cBast.border = thinBorder(); cBast.alignment = { vertical: 'middle' };
-    cBast.font = pr.p.bast_date ? dataFont() : { ...dataFont(), italic: true, color: { argb: 'AAAAAA' } };
-
-    const cNom = ws.getCell(r, KOL.nominal);
-    cNom.value = pr.hasNominal ? pr.pool : null;
-    cNom.numFmt = RUPIAH_FMT; cNom.border = thinBorder();
-    cNom.alignment = { horizontal: 'right', vertical: 'middle' };
-    cNom.font = pr.hasNominal ? { ...dataFont(), bold: true } : { ...dataFont(), italic: true, color: { argb: 'AAAAAA' } };
-    if (!pr.hasNominal) cNom.value = 'belum input';
-
-    for (const ko of kolOrang) {
-      const hasil = perananOrang(pr, ko.nama);
-      tulisOrang(r, ko.posisi, hasil, r, pr.isEstimate);
-      if (hasil.length > 0) {
-        const arr = selRpByNama.get(ko.nama) ?? [];
-        arr.push(`${getColLetter(ko.rp)}${r}`);
-        selRpByNama.set(ko.nama, arr);
-      }
-    }
-
-    const cIN = ws.getCell(r, kolInst.nama), cIL = ws.getCell(r, kolInst.lokasi);
-    const cIP = ws.getCell(r, kolInst.pct), cIR = ws.getCell(r, kolInst.rp);
-    [cIN, cIL, cIP, cIR].forEach(c => { c.border = thinBorder(); c.font = dataFont(); });
-    cIP.numFmt = '0.0%'; cIP.alignment = { horizontal: 'center', vertical: 'middle' };
-    cIR.numFmt = RUPIAH_FMT; cIR.alignment = { horizontal: 'right', vertical: 'middle' };
-    if (pr.installer.length === 0) { cIN.value = '—'; }
-    else {
-      const o = pr.installer[0];
-      cIN.value = o.user_name; cIL.value = pr.p.installer_daerah || '—';
-      cIP.value = pr.isEstimate ? null : o.percentage / 100;
-      cIR.value = pr.isEstimate ? null : sumCell(
-        `IF($${getColLetter(kolInst.pct)}${r}="","",$${getColLetter(KOL.nominal)}${r}*$${getColLetter(kolInst.pct)}${r})`, o.amount,
-      );
-    }
+  const tabelProject = tulisTabelProject({ ws, row, daftarProyek, kolOrang, kolInst, KOL_TERAKHIR });
+  row = tulisTabelAnggota({
+    ws, row: tabelProject.row, KOL_TERAKHIR, selRpByNama: tabelProject.selRpByNama, orangUrut, namaBelumFinal, urutPeran,
   });
-  const dataAkhir = dataAwal + daftarProyek.length - 1;
-  row = dataAkhir + 1;
 
-  const cLabelTot = ws.getCell(row, KOL.no);
-  cLabelTot.value = 'TOTAL'; cLabelTot.font = { ...dataFont(), bold: true }; cLabelTot.fill = fillWarna(TOTAL_FILL);
-  cLabelTot.border = thinBorder(); cLabelTot.alignment = { vertical: 'middle' };
-  ws.mergeCells(row, KOL.no, row, KOL.bast);
-  for (let c = KOL.no + 1; c <= KOL.bast; c++) { const x = ws.getCell(row, c); x.fill = fillWarna(TOTAL_FILL); x.border = thinBorder(); }
-  const totalNominal = daftarProyek.reduce((n, pr) => n + (pr.hasNominal ? pr.pool : 0), 0);
-  const cTotNom = ws.getCell(row, KOL.nominal);
-  cTotNom.value = sumCell(`SUM(${getColLetter(KOL.nominal)}${dataAwal}:${getColLetter(KOL.nominal)}${dataAkhir})`, totalNominal);
-  cTotNom.numFmt = RUPIAH_FMT; cTotNom.font = { ...dataFont(), bold: true }; cTotNom.fill = fillWarna(TOTAL_FILL);
-  cTotNom.border = thinBorder(); cTotNom.alignment = { horizontal: 'right', vertical: 'middle' };
-  for (let c = KOL_ORANG_AWAL; c <= KOL_TERAKHIR; c++) { const x = ws.getCell(row, c); x.fill = fillWarna(TOTAL_FILL); x.border = thinBorder(); }
-  for (const ko of kolOrang) {
-    const huruf = getColLetter(ko.rp);
-    let totalOrang = 0;
-    for (let rr = dataAwal; rr <= dataAkhir; rr++) {
-      const v = ws.getCell(rr, ko.rp).value;
-      if (v && typeof v === 'object' && 'result' in (v as object)) totalOrang += (v as { result: number }).result;
-      else if (typeof v === 'number') totalOrang += v;
-    }
-    const cRpTot = ws.getCell(row, ko.rp);
-    cRpTot.value = (dataAkhir >= dataAwal) ? sumCell(`SUM(${huruf}${dataAwal}:${huruf}${dataAkhir})`, totalOrang) : 0;
-    cRpTot.numFmt = RUPIAH_FMT; cRpTot.font = { ...dataFont(), bold: true }; cRpTot.fill = fillWarna(TOTAL_FILL);
-    cRpTot.border = thinBorder(); cRpTot.alignment = { horizontal: 'right', vertical: 'middle' };
-  }
-  row += 1;
-
-  const cFoot1 = ws.getCell(row, KOL.no);
-  cFoot1.value = '* Kolom Posisi menunjukkan peran orang itu DI PROYEK BARIS INI (PIC/Support/Supervisor/Manager) - satu orang bisa berperan berbeda '
-    + 'di proyek berbeda. Kolom % dan Rp dihitung otomatis dari Nominal (Rp) × %. Baris TOTAL menjumlah Rp tiap orang ke bawah. Baris "belum input" '
-    + 'berarti nominal proyek belum diisi Admin - persen & rupiahnya tidak dihitung sampai diisi. Installer tercatat di sini tapi TIDAK termasuk '
-    + 'Team PTS dan tidak ikut dijumlah di baris TOTAL - lihat Tabel 2 & 3.';
-  cFoot1.font = { italic: true, size: 8, name: 'Arial', color: { argb: '808080' } };
-  cFoot1.alignment = { wrapText: true, vertical: 'top' };
-  ws.mergeCells(row, KOL.no, row, KOL_TERAKHIR);
-  ws.getRow(row).height = 24;
-  row += 2;
-
-  const cJudul2 = ws.getCell(row, KOL.no);
-  cJudul2.value = '2. Summary Total per Anggota Team PTS (PIC / Support / Supervisor / Manager)';
-  cJudul2.font = { bold: true, size: 12, name: 'Arial' };
-  ws.mergeCells(row, KOL.no, row, KOL_TERAKHIR);
-  row += 1;
-
-  const roleLabel = (r: string) => r === 'pic' ? 'PIC' : r === 'support' ? 'Support' : r === 'supervisor' ? 'Supervisor' : 'Manager';
-  tulisKepalaPerOrang(ws, row, [
-    ['Nama', ...KOL_REKAP.nama], ['Role', ...KOL_REKAP.peran],
-    ['Jumlah Project', ...KOL_REKAP.jumlah], ['Total Nominal (Rp)', ...KOL_REKAP.total],
-  ] as [string, number, number][]);
-  row += 1;
-  const t2Awal = row;
-  orangUrut.forEach(o => {
-    const belumFinal = namaBelumFinal.has(o.nama);
-    const fontNama = belumFinal ? { ...dataFont(), italic: true, color: { argb: '999999' } } : dataFont();
-    selGabung(ws, row, KOL_REKAP.nama, o.nama, { font: fontNama });
-    selGabung(ws, row, KOL_REKAP.peran,
-      [...o.peran].sort((a, b) => (urutPeran[a] ?? 9) - (urutPeran[b] ?? 9)).map(roleLabel).join(', '));
-    selGabung(ws, row, KOL_REKAP.jumlah, o.jumlah, {
-      rata: 'center',
-      font: belumFinal ? { ...dataFont(), color: { argb: '999999' } } : dataFont(),
-    });
-    const selRp = selRpByNama.get(o.nama) ?? [];
-    const nilaiTotal = selRp.length ? sumCell(selRp.join('+'), o.total) : o.total;
-    const cT = selGabung(ws, row, KOL_REKAP.total, nilaiTotal, {
-      rata: 'right',
-      font: belumFinal ? { ...dataFont(), bold: true, color: { argb: '999999' } } : { ...dataFont(), bold: true },
-    });
-    cT.numFmt = RUPIAH_FMT;
-    row += 1;
-  });
-  const t2Akhir = row - 1;
-  if (orangUrut.length === 0) {
-    selGabung(ws, row, [KOL_REKAP.nama[0], KOL_REKAP.total[1]], '(Belum ada project)',
-      { font: { ...dataFont(), italic: true, color: { argb: '999999' } } });
-    row += 1;
-  }
-  selGabung(ws, row, [KOL_REKAP.nama[0], KOL_REKAP.jumlah[1]], 'GRAND TOTAL',
-    { font: { ...dataFont(), bold: true }, isi: TOTAL_FILL, rata: 'right' });
-  const cGT2v = selGabung(ws, row, KOL_REKAP.total,
-    orangUrut.length
-      ? sumCell(`SUM(${getColLetter(KOL_REKAP.total[0])}${t2Awal}:${getColLetter(KOL_REKAP.total[0])}${t2Akhir})`,
-        orangUrut.reduce((n, o) => n + o.total, 0))
-      : 0,
-    { font: { ...dataFont(), bold: true }, isi: TOTAL_FILL, rata: 'right' });
-  cGT2v.numFmt = RUPIAH_FMT;
-  row += 2;
-
-  const hasilTulisTabelPengajuanTahunan = tulisTabelPengajuanTahunan({
+  row = tulisTabelPengajuanTahunan({
     ws, row, KOL_TERAKHIR, KOL_TAHUN_AWAL, tahunUrut, kolTotal3, orangUrut, namaBelumFinal,
     urutPeran, roleLabel, perOrangTahun, installerList, redistribusiList,
-  });
-  row = hasilTulisTabelPengajuanTahunan.row;
-  row += 2;
+  }).row;
+  tulisTandaTangan(ws, row + 2, managerName, KOL_TERAKHIR);
 
-  ws.getCell(row, KOL.no).value = `Jakarta, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-  ws.getCell(row, KOL.no).font = dataFont();
-  row += 2;
-
-  const ttdKolom = [KOL.no, KOL_ORANG_AWAL, Math.max(KOL_ORANG_AWAL + 6, Math.round(KOL_TERAKHIR * 0.7))];
-  const ttdLabel = ['Di buat oleh,', 'Diperiksa Oleh,', 'Menyetujui,'];
-  ttdKolom.forEach((c, i) => { ws.getCell(row, c).value = ttdLabel[i]; ws.getCell(row, c).font = dataFont(); });
-  row += 4;
-  const ttdNama: (string | null)[] = [managerName, null, null];
-  const ttdJabatan = ['Manager PTS IVP', 'Finance', 'Director'];
-  ttdKolom.forEach((c, i) => {
-    if (ttdNama[i]) {
-      ws.getCell(row, c).value = `( ${ttdNama[i]} )`;
-      ws.getCell(row, c).font = { ...dataFont(), bold: true, underline: true };
-    } else {
-      ws.getCell(row, c).value = '(                    )';
-      ws.getCell(row, c).font = dataFont();
-    }
-    ws.getCell(row + 1, c).value = ttdJabatan[i];
-    ws.getCell(row + 1, c).font = { ...dataFont(), italic: true };
-  });
-
-  ws.views = [{ state: 'frozen', ySplit: kepalaB, xSplit: 0 }];
+  ws.views = [{ state: 'frozen', ySplit: tabelProject.barisKepala, xSplit: 0 }];
 
   return wb;
 }
@@ -347,14 +114,4 @@ export async function exportSummaryIncentive(data: DataSummary) {
   saveAs(blob, `Summary_Incentive_PTS_IVP_${labelTahun}${akhiranBrandBerkas(data.brand)}_${tanggalLokal()}.xlsx`);
 }
 
-export function getColLetter(colNum: number): string {
-  let letter = '';
-  let n = colNum;
-  while (n > 0) {
-    const mod = (n - 1) % 26;
-    letter = String.fromCharCode(65 + mod) + letter;
-    n = Math.floor((n - mod) / 26);
-  }
-  return letter;
-}
 export * from './gaya-excel';

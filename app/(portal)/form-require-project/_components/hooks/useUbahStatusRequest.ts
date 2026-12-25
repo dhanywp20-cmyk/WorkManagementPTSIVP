@@ -44,7 +44,13 @@ export function useUbahStatusRequest({ currentUser, fetchMessages, fetchRequests
         ? { ...selectedRequest, status: newStatus as ProjectRequest['status'] }
         : { ...selectedRequest, rooms: updatedRooms });
     }
-    await supabase.from('project_messages').insert([{ request_id: req.id, sender_id: currentUser.id, sender_name: currentUser.full_name, sender_role: currentUser.role ?? '', message: `🔄 Status diupdate menjadi: ${newStatus.replace('_', ' ').toUpperCase()}` }]);
+    await supabase.from('project_messages').insert([{
+      request_id: req.id,
+      sender_id: currentUser.id,
+      sender_name: currentUser.full_name,
+      sender_role: currentUser.role ?? '',
+      message: `🔄 Status diupdate menjadi: ${newStatus.replace('_', ' ').toUpperCase()}`,
+    }]);
     if (selectedRequest?.id === req.id) fetchMessages(req.id);
     try {
       if (req.requester_id) {

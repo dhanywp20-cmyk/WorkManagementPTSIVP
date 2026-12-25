@@ -18,7 +18,12 @@ export const KATEGORI_RUANG: { id: KategoriRuang; judul: string; ket: string; ik
   { id: 'mapping-cembung', judul: 'Mapping - layar cembung', ket: 'Screen melengkung keluar + 2 proyektor blending, media server di rack; bentuk & warna bisa diganti', ikon: '🏛️' },
   { id: 'mapping-objek', judul: 'Mapping - objek upload', ket: 'Alas di tengah + 3 proyektor; impor objek .glb lalu cek sinarnya', ikon: '🧩' },
   { id: 'immersive', judul: 'Immersive room', ket: 'Proyeksi 4 dinding + lantai: 6 × Panasonic PT-MZ882 + ET-ELU20 (4 dinding, 2 lantai blending), rack di ruang teknis (bisa ditambah)', ikon: '🌐' },
-  { id: 'simulator', judul: 'Simulator pesawat 225°', ket: 'Layar bola 225° Ø 4 m × tinggi 3 m (atas tertutup), pusat bola = mata pilot di pesawat 3 m + 4 × PT-MZ882 + ET-ELW22 melayang di bibir layar, simetris & menyilang (tanpa bayangan; warping & mask), media server di rack', ikon: '✈️' },
+  {
+    id: 'simulator',
+    judul: 'Simulator pesawat 225°',
+    ket: 'Layar bola 225° Ø 4 m × tinggi 3 m (atas tertutup), pusat bola = mata pilot di pesawat 3 m + 4 × PT-MZ882 + ET-ELW22 melayang di bibir layar, simetris & menyilang (tanpa bayangan; warping & mask), media server di rack',
+    ikon: '✈️',
+  },
 ];
 
 const ABU_DINDING = '#9ca3af', ABU_LANTAI = '#6b7280';
@@ -100,7 +105,11 @@ function templateDasar(id: KategoriRuang): { nama: string; ruang: Ruang; benda: 
     const tribun = bendaBaru('tribun', k, { baris: 12, kursiBaris: 18, tinggiAnak: 0.3 });
     const podium = { ...bendaBaru('meja', k, { bentukMeja: 'podium' }), x: 11.5, z: 2.6, elev: 0.8, rot: 0 };
     const kam = { ...bendaBaru('kamera', k, { tipeKamera: 'ptz' }), x: 8, z: 19.8, elev: 4.2, rot: 180 };
-    return { nama: 'Auditorium', ruang, benda: [panggung, led, la(1.6, 'Line array kiri'), la(14.4, 'Line array kanan'), { ...tribun, x: 8, z: 20 - tribun.d / 2 - 0.4 }, podium, kam, bendaBaru('rak', k, { rakU: 20, tipeRak: 'tertutup', ...isiRakTemplate('auditorium') })] };
+    return {
+      nama: 'Auditorium',
+      ruang,
+      benda: [panggung, led, la(1.6, 'Line array kiri'), la(14.4, 'Line array kanan'), { ...tribun, x: 8, z: 20 - tribun.d / 2 - 0.4 }, podium, kam, bendaBaru('rak', k, { rakU: 20, tipeRak: 'tertutup', ...isiRakTemplate('auditorium') })],
+    };
   }
   if (id === 'kelas') {
     const ruang: Ruang = { p: 10, l: 8, t: 3.2, lantai: 'keramik', r2: null };

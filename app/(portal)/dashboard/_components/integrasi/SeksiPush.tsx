@@ -55,7 +55,13 @@ export function SeksiPush({ aktifkanPushServer, hapusRahasia, pushInfo, pushMemu
                     <p className="text-[11.5px] text-slate-500 leading-relaxed">
                       <b>{pushInfo.jumlahPerangkat}</b> perangkat terdaftar saat ini.
                     </p>
-                    <button type="button" onClick={() => setConfirmState({ message: 'Buat ulang kunci push?', description: 'SEMUA perangkat yang sudah terdaftar akan terputus dan harus mendaftar ulang.', danger: true, confirmLabel: 'Ya, buat ulang', onConfirm: () => aktifkanPushServer(true) })}
+                    <button type="button" onClick={() => setConfirmState({
+                      message: 'Buat ulang kunci push?',
+                      description: 'SEMUA perangkat yang sudah terdaftar akan terputus dan harus mendaftar ulang.',
+                      danger: true,
+                      confirmLabel: 'Ya, buat ulang',
+                      onConfirm: () => aktifkanPushServer(true),
+                    })}
                       disabled={pushMemuat}
                       className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 disabled:opacity-50">
                       {pushMemuat ? 'Memproses…' : '🔁 Generate Ulang Kunci'}

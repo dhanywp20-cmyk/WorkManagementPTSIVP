@@ -42,7 +42,11 @@ export function KartuKegiatan({
           <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black text-white" style={{background:dc.grad}}>{idx+1}</div>
           <span className="text-xs font-bold" style={{color:dc.accent}}>Kegiatan {idx+1}</span>
         </div>
-        {entries.length>1&&<button onClick={()=>{setDirty(true);setEntries(p=>p.filter((_,i)=>i!==idx));}} className="text-xs font-bold px-2 py-1 rounded-lg text-red-600 hover:bg-red-50" style={{border:'1px solid rgba(220,38,38,0.3)'}}><IkonTeks nama="🗑" />Hapus</button>}
+        {entries.length>1&&<button
+          onClick={()=>{setDirty(true);setEntries(p=>p.filter((_,i)=>i!==idx));}}
+          className="text-xs font-bold px-2 py-1 rounded-lg text-red-600 hover:bg-red-50"
+          style={{border:'1px solid rgba(220,38,38,0.3)'}}
+        ><IkonTeks nama="🗑" />Hapus</button>}
       </div>
       <div className="p-4 space-y-4">
         <div>
@@ -75,7 +79,9 @@ export function KartuKegiatan({
                   style={chk?{borderColor:dc.accent,background:`${dc.accent}12`,color:dc.accent}:{borderColor:'rgba(0,0,0,0.1)',background:'rgba(255,255,255,0.5)',color:'#64748b'}}>
                   <div className="w-3.5 h-3.5 rounded-sm border-2 flex items-center justify-center shrink-0"
                     style={chk?{borderColor:dc.accent,background:dc.accent}:{borderColor:'#d1d5db',background:'white'}}>
-                    {chk&&<svg aria-hidden="true" focusable="false" className="w-2 h-2 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>}
+                    {chk&&<svg aria-hidden="true" focusable="false" className="w-2 h-2 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/>
+                    </svg>}
                   </div>
                   <span className="text-xs font-semibold leading-tight">{p}</span>
                 </button>
@@ -84,7 +90,10 @@ export function KartuKegiatan({
           </div>
           {entry.produk.length>0&&(
             <div className="mt-2 p-2.5 rounded-xl flex flex-wrap gap-1.5" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.08)'}}>
-              {entry.produk.map(p=><span key={p} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style={{background:dc.grad}}>{p}<button aria-label="Tutup" onClick={()=>toggleP(idx,p)} className="ml-0.5 opacity-80">✕</button></span>)}
+              {entry.produk.map(p=><span key={p} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style={{background:dc.grad}}>
+                {p}
+                <button aria-label="Tutup" onClick={()=>toggleP(idx,p)} className="ml-0.5 opacity-80">✕</button>
+              </span>)}
             </div>
           )}
         </div>
@@ -103,7 +112,13 @@ export function KartuKegiatan({
                     className="w-full rounded-xl pl-3 pr-8 py-2 text-sm outline-hidden" style={{background:'rgba(255,255,255,0.95)',border:'1px solid rgba(0,0,0,0.12)'}}/>
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-500">W</span>
                 </div>
-                <button aria-label="Tutup" type="button" onClick={()=>rmProdukLain(idx,j)} className="w-8 h-8 rounded-lg text-red-500 hover:bg-red-50 flex items-center justify-center shrink-0" style={{border:'1px solid rgba(220,38,38,0.25)'}}>✕</button>
+                <button
+                  aria-label="Tutup"
+                  type="button"
+                  onClick={()=>rmProdukLain(idx,j)}
+                  className="w-8 h-8 rounded-lg text-red-500 hover:bg-red-50 flex items-center justify-center shrink-0"
+                  style={{border:'1px solid rgba(220,38,38,0.25)'}}
+                >✕</button>
               </div>
             ))}
           </div>

@@ -2,7 +2,7 @@
 
 import type { Dispatch, SetStateAction } from 'react';
 import { type ModelAI } from './PenilaiAI';
-import { type SisiBanding } from './QuestionsPage';
+import { type SisiBanding } from './tampilan-soal';
 
 export interface PilihModelGenProps {
   daftarModelGen: ModelAI[];

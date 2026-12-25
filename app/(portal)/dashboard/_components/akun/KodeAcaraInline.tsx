@@ -1,148 +1,18 @@
 'use client';
 
-import { appBaseUrl } from '@/lib/sistem/app-url';
-import { useState, useEffect, useCallback } from 'react';
-import QRCode from 'qrcode';
-import { supabase } from '@/lib/supabase/klien';
-import { getSession } from '@/lib/auth/sesi';
-import { logAudit } from '@/lib/audit/catat';
-import { ConfirmDialog, type ConfirmState } from '@/components';
-import type { User } from '../shared';
-import { IkonTeks } from '@/components/ui/Ikon';
+import { ConfirmDialog } from '@/components';
 import { DaftarAkunEvent } from './DaftarAkunEvent';
 import { InlineSpinner } from '@/components/ui/LoadingScreen';
-
-export interface AkunEvent {
-  id: string;
-  full_name: string | null;
-  username: string | null;
-  sales_division: string | null;
-  team_type: string | null;
-  jabatan: string | null;
-  created_at: string | null;
-}
-
-interface Pengaturan {
-  aktif: boolean;
-  kode: string;
-  berlakuSampai: string | null;
-  dariEnv?: boolean;
-  jumlahAkunEvent?: number;
-  daftarAkun?: AkunEvent[];
-}
-
-export const tglSingkat = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
-
-function keInputLokal(iso: string | null): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
-}
-
-function acakKode(): string {
-  const huruf = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  let hasil = '';
-  const acak = new Uint32Array(10);
-  crypto.getRandomValues(acak);
-  for (let i = 0; i < 10; i++) hasil += huruf[acak[i] % huruf.length];
-  return hasil;
-}
+import { KartuTautanDaftar } from './KartuTautanDaftar';
+import { IsianKodeAcara } from './IsianKodeAcara';
+import { useKodeAcara } from './useKodeAcara';
 
 export function KodeAcaraInline() {
-  const [form, setForm] = useState<Pengaturan | null>(null);
-  const [awal, setAwal] = useState<Pengaturan | null>(null);
-  const [muat, setMuat] = useState(true);
-  const [simpan, setSimpan] = useState(false);
-  const [pesan, setPesan] = useState<{ tipe: 'ok' | 'galat'; teks: string } | null>(null);
-  const [lihatKode, setLihatKode] = useState(false);
-  const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
-  const [menghapus, setMenghapus] = useState<string | null>(null);
-  const [asalUrl, setAsalUrl] = useState('');
-  const [gambarQr, setGambarQr] = useState<string | null>(null);
-  const [disalin, setDisalin] = useState(false);
-  useEffect(() => { setAsalUrl(appBaseUrl()); }, []);
 
-  const ambil = useCallback(async () => {
-    setMuat(true);
-    try {
-      const res = await fetch('/api/admin/kode-acara', { credentials: 'include' });
-      const isi = await res.json();
-      if (!res.ok) { setPesan({ tipe: 'galat', teks: isi.error ?? 'Gagal memuat pengaturan.' }); return; }
-      setForm(isi); setAwal(isi);
-    } catch {
-      setPesan({ tipe: 'galat', teks: 'Gagal menghubungi server.' });
-    } finally { setMuat(false); }
-  }, []);
-  useEffect(() => { ambil(); }, [ambil]);
-
-  const berubah = form && awal && (
-    form.aktif !== awal.aktif || form.kode !== awal.kode || form.berlakuSampai !== awal.berlakuSampai
-  );
-
-  const linkDaftar = asalUrl && awal?.kode?.trim()
-    ? `${asalUrl}/dashboard?kode=${encodeURIComponent(awal.kode.trim())}`
-    : '';
-
-  useEffect(() => {
-    if (!linkDaftar) { setGambarQr(null); return; }
-    let batal = false;
-    QRCode.toDataURL(linkDaftar, { width: 240, margin: 1, color: { dark: '#312E81', light: '#FFFFFF' } })
-      .then(url => { if (!batal) setGambarQr(url); })
-      .catch(() => { if (!batal) setGambarQr(null); });
-    return () => { batal = true; };
-  }, [linkDaftar]);
-
-  const salinLink = async () => {
-    try {
-      await navigator.clipboard.writeText(linkDaftar);
-      setDisalin(true);
-      window.setTimeout(() => setDisalin(false), 2000);
-    } catch {
-      setPesan({ tipe: 'galat', teks: 'Gagal menyalin link. Salin manual dari kotak di atas.' });
-    }
-  };
-
-  const kirim = async () => {
-    if (!form) return;
-    setSimpan(true); setPesan(null);
-    try {
-      const res = await fetch('/api/admin/kode-acara', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ aktif: form.aktif, kode: form.kode.trim(), berlakuSampai: form.berlakuSampai }),
-      });
-      const isi = await res.json();
-      if (!res.ok) { setPesan({ tipe: 'galat', teks: isi.error ?? 'Gagal menyimpan.' }); return; }
-      const baru = { ...form, kode: form.kode.trim(), dariEnv: false };
-      setForm(baru); setAwal(baru);
-      setPesan({ tipe: 'ok', teks: 'Tersimpan. Berlaku seketika. Tidak perlu deploy ulang.' });
-    } catch {
-      setPesan({ tipe: 'galat', teks: 'Gagal menghubungi server.' });
-    } finally { setSimpan(false); }
-  };
-
-  const handleDeleteAkun = (id: string, nama: string) => {
-    setConfirmState({
-      message: `Hapus akun "${nama || 'ini'}"?`,
-      description: 'Akun ini terdaftar lewat kode acara. Tindakan ini tidak bisa dibatalkan.',
-      danger: true,
-      confirmLabel: 'Hapus',
-      onConfirm: async () => {
-        setMenghapus(id);
-        const { error } = await supabase.from('users').delete().eq('id', id).eq('daftar_via_event', true);
-        setMenghapus(null);
-        if (error) { setPesan({ tipe: 'galat', teks: `Gagal menghapus akun: ${error.message}` }); return; }
-        setPesan({ tipe: 'ok', teks: `Akun "${nama || ''}" dihapus.` });
-        const admin = getSession<User>();
-        void logAudit({ user_id: admin?.id ?? '', user_name: admin?.full_name ?? '', action: 'delete', module: 'user', target_id: id });
-        void ambil();
-      },
-    });
-  };
+  const {
+    form, setForm, awal, muat, simpan, pesan, lihatKode, setLihatKode, confirmState, setConfirmState, menghapus,
+    gambarQr, disalin, ambil, berubah, linkDaftar, salinLink, kirim, handleDeleteAkun,
+  } = useKodeAcara();
 
   if (muat) return <InlineSpinner label="Memuat pengaturan…" className="py-10" />;
   if (!form) {
@@ -209,114 +79,12 @@ export function KodeAcaraInline() {
             </span>
           </label>
 
-          <div>
-            <label htmlFor="kode-acara-nilai" className="block text-xs font-bold mb-1.5 text-slate-600 tracking-widest uppercase">
-              Kode Acara
-            </label>
-            <div className="flex flex-col formulir:flex-row gap-2">
-              <input
-                id="kode-acara-nilai"
-                type={lihatKode ? 'text' : 'password'}
-                value={form.kode}
-                onChange={e => setForm({ ...form, kode: e.target.value })}
-                placeholder="mis. IVPEXPO2026"
-                autoComplete="off"
-                className="flex-1 border border-slate-200 rounded-xl px-4 py-3 text-sm font-mono tracking-wider outline-hidden focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
-              />
-              <div className="flex gap-2">
-                <button type="button" onClick={() => setLihatKode(v => !v)}
-                  className="px-3 py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap">
-                  {lihatKode ? '🙈 Sembunyikan' : '👁 Lihat'}
-                </button>
-                <button type="button" onClick={() => { setForm({ ...form, kode: acakKode() }); setLihatKode(true); }}
-                  className="px-3 py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap">
-                  <IkonTeks nama="🎲" />Acak
-                </button>
-              </div>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
-              Minimal 6 karakter. Tombol Acak menghindari 0/O dan 1/I/L. Pasangan yang paling sering tertukar saat kode
-              dibacakan lalu diketik ulang di ponsel.
-            </p>
-          </div>
+          <IsianKodeAcara lihatKode={lihatKode} form={form} setForm={setForm} setLihatKode={setLihatKode} />
 
-          <div>
-            <label htmlFor="kode-acara-sampai" className="block text-xs font-bold mb-1.5 text-slate-600 tracking-widest uppercase">
-              Berlaku Sampai <span className="text-slate-500 normal-case tracking-normal font-medium">(opsional)</span>
-            </label>
-            <div className="flex flex-col formulir:flex-row gap-2">
-              <input
-                id="kode-acara-sampai"
-                type="datetime-local"
-                value={keInputLokal(form.berlakuSampai)}
-                onChange={e => setForm({
-                  ...form,
-                  berlakuSampai: e.target.value ? new Date(e.target.value).toISOString() : null,
-                })}
-                className="flex-1 border border-slate-200 rounded-xl px-4 py-3 text-sm outline-hidden focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
-              />
-              {form.berlakuSampai && (
-                <button type="button" onClick={() => setForm({ ...form, berlakuSampai: null })}
-                  className="px-3 py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap">
-                  ✕ Kosongkan
-                </button>
-              )}
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
-              Lewat waktu ini kode ditolak walau saklarnya masih menyala. Kosong = berlaku sampai Anda mematikannya
-              sendiri. Isi waktu ini agar kode tidak tetap aktif setelah acara selesai.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <label className="block text-xs font-bold mb-1.5 text-slate-600 tracking-widest uppercase">
-              Link &amp; QR Code Pendaftaran
-            </label>
-            {!awal?.kode?.trim() ? (
-              <p className="text-sm text-slate-500">Isi dan simpan Kode Acara terlebih dahulu untuk membuat link pendaftarannya.</p>
-            ) : (
-              <div className="flex flex-col sm:flex-row items-start gap-4">
-                {gambarQr ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={gambarQr} alt="QR Code pendaftaran" width={128} height={128}
-                    className="w-32 h-32 rounded-lg border border-slate-200 shrink-0" />
-                ) : (
-                  <div className="w-32 h-32 rounded-lg border border-slate-200 flex items-center justify-center text-[11px] text-slate-500 shrink-0">
-                    Membuat QR…
-                  </div>
-                )}
-                <div className="flex-1 min-w-0 w-full space-y-2">
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Cetak atau tampilkan QR ini di acara. Yang memindai dibawa ke halaman Masuk - cocok untuk
-                    peserta yang sudah pernah daftar. Yang belum punya akun tinggal klik Daftar sendiri, Kode
-                    Acara sudah terisi otomatis di situ.
-                  </p>
-                  <div className="flex flex-col formulir:flex-row gap-2">
-                    <input readOnly value={linkDaftar} onFocus={e => e.target.select()}
-                      aria-label="Link pendaftaran"
-                      className="flex-1 min-w-0 border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono text-slate-600 bg-slate-50" />
-                    <div className="flex gap-2">
-                      <button type="button" onClick={salinLink}
-                        className="px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap">
-                        {disalin ? '✓ Disalin' : '📋 Salin'}
-                      </button>
-                      {gambarQr && (
-                        <a href={gambarQr} download={`qr-daftar-${awal.kode.trim()}.png`}
-                          className="px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all whitespace-nowrap">
-                          <IkonTeks nama="⬇" />Unduh QR
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  {berubah && (
-                    <p className="text-[11px] text-amber-700 font-semibold">
-                      Link/QR ini memakai kode yang sudah TERSIMPAN, bukan perubahan di atas yang belum disimpan.
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
+          <KartuTautanDaftar
+            awal={awal} gambarQr={gambarQr} linkDaftar={linkDaftar} salinLink={salinLink} disalin={disalin}
+            berubah={berubah}
+          />
 
           <div className="flex flex-col formulir:flex-row gap-2 formulir:items-center">
             <button

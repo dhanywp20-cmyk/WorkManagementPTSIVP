@@ -35,17 +35,27 @@ export function useAuditKPI({ scope, scopeReady, setAudit, setAuditLoading }: Au
       const [ticketsRes, actLogsRes, remindersRes, usersRes, movRes] = await Promise.all([
         ticketQ, actQ, reminderQ,
         scope.kind==='admin' ? supabase.from('users').select('id,full_name,role,created_at').order('created_at',{ascending:false}).limit(20) : Promise.resolve({data:[]}),
-        (scope.kind==='admin'||scope.kind==='pts_sup') ? supabase.from('movement_logs').select('id,nama_pts,event,status_barang,project_name,created_at,created_by').order('created_at',{ascending:false}).limit(20) : Promise.resolve({data:[]}),
+        (scope.kind==='admin'||scope.kind==='pts_sup')
+          ? supabase.from('movement_logs').select('id,nama_pts,event,status_barang,project_name,created_at,created_by').order('created_at',{ascending:false}).limit(20)
+          : Promise.resolve({data:[]}),
       ]);
 
       const entries: AuditEntry[] = [];
 
       (ticketsRes.data??[]).forEach((t) =>{
-        entries.push({ id:`ticket-${t.id}`,module:'Ticketing',icon:'🎫', actor:t.created_by??'Unknown', action:'Ticket dibuat', target:t.project_name??'-', detail:`Status: ${t.status}${t.assign_name?` · Handler: ${t.assign_name}`:''}`, ts:t.created_at ?? '', severity:t.status==='Waiting Approval'?'warn':'info' });
+        entries.push({
+          id:`ticket-${t.id}`, module:'Ticketing', icon:'🎫', actor:t.created_by??'Unknown', action:'Ticket dibuat',
+          target:t.project_name??'-', detail:`Status: ${t.status}${t.assign_name?` · Handler: ${t.assign_name}`:''}`,
+          ts:t.created_at ?? '', severity:t.status==='Waiting Approval'?'warn':'info',
+        });
       });
       (actLogsRes.data??[]).forEach((a) =>{
         const isCrit=['Solved','Overdue'].includes(a.new_status ?? ''), isWarn=['Waiting Approval','Warranty','Out Of Warranty'].includes(a.new_status ?? '');
-        entries.push({ id:`act-${a.id}`,module:'Ticketing',icon:isCrit?'✅':'🔄', actor:a.handler_name??'System', action:`Status → ${a.new_status}`, target:a.action_taken??'', detail:a.notes??'', ts:a.created_at ?? '', severity:isCrit?'critical':isWarn?'warn':'info' });
+        entries.push({
+          id:`act-${a.id}`, module:'Ticketing', icon:isCrit?'✅':'🔄', actor:a.handler_name??'System',
+          action:`Status → ${a.new_status}`, target:a.action_taken??'', detail:a.notes??'', ts:a.created_at ?? '',
+          severity:isCrit?'critical':isWarn?'warn':'info',
+        });
       });
       (remindersRes.data??[]).forEach((r) =>{
         const isUpdated = r.updated_at && r.updated_at !== r.created_at;
@@ -59,7 +69,11 @@ export function useAuditKPI({ scope, scopeReady, setAudit, setAuditLoading }: Au
         entries.push({ id:`usr-${u.id}`,module:'User',icon:'👤', actor:'Admin', action:'User ditambahkan', target:u.full_name, detail:`Role: ${u.role}`, ts:u.created_at ?? '', severity:'info' });
       });
       (movRes.data??[]).forEach((m) =>{
-        entries.push({ id:`mov-${m.id}`,module:'Unit Movement',icon:'🚚', actor:m.created_by??m.nama_pts??'Unknown', action:`Unit ${m.status_barang}`, target:m.project_name??m.event??'-', detail:m.event??'', ts:m.created_at ?? '', severity:'info' });
+        entries.push({
+          id:`mov-${m.id}`, module:'Unit Movement', icon:'🚚', actor:m.created_by??m.nama_pts??'Unknown',
+          action:`Unit ${m.status_barang}`, target:m.project_name??m.event??'-', detail:m.event??'', ts:m.created_at ?? '',
+          severity:'info',
+        });
       });
 
       entries.sort((a,b)=>new Date(b.ts).getTime()-new Date(a.ts).getTime());

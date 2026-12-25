@@ -1,16 +1,32 @@
 #!/usr/bin/env node
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 
-export const BATAS = { baris: 400, karakter: 300, props: 25 };
+export const BATAS = { baris: 400, karakter: 300, props: 25, fungsi: 300 };
 
 export function daftarBerkas() {
   return execSync('git ls-files --cached --others --exclude-standard -- app lib components', { encoding: 'utf8' })
     .split('\n').filter(f => /\.(ts|tsx)$/.test(f) && !f.endsWith('.d.ts') && existsSync(f));
 }
 
-export function ukurIsi(isi) {
+const uraikan = (isi, nama) =>
+  ts.createSourceFile(nama, isi, ts.ScriptTarget.Latest, true, nama.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+
+export function fungsiTerpanjang(isi, nama = 'x.tsx') {
+  const sf = uraikan(isi, nama);
+  const barisKe = (pos) => sf.getLineAndCharacterOfPosition(pos).line;
+  let terpanjang = 0;
+  const kunjungi = (n) => {
+    if (ts.isFunctionLike(n) && n.body) terpanjang = Math.max(terpanjang, barisKe(n.end) - barisKe(n.getStart(sf)) + 1);
+    ts.forEachChild(n, kunjungi);
+  };
+  kunjungi(sf);
+  return terpanjang;
+}
+
+export function ukurIsi(isi, nama) {
   const baris = isi.split('\n');
   let barisPanjang = 0, propsMaks = 0;
   for (const b of baris) {
@@ -19,14 +35,13 @@ export function ukurIsi(isi) {
     if (props > propsMaks) propsMaks = props;
   }
   const n = baris.length - (baris[baris.length - 1] === '' ? 1 : 0);
-  return { baris: n, barisPanjang, propsMaks };
+  return { baris: n, barisPanjang, propsMaks, fungsiMaks: n > BATAS.fungsi ? fungsiTerpanjang(isi, nama) : 0 };
 }
 
 const DIREKTIF = /^(\/\/\s*(eslint-|@ts-|prettier-ignore)|\/\*\s*(eslint-|eslint |global |webpack|[@#]__PURE__)|\/\/\/\s*<reference)/;
 
 export function komentarPenjelasan(isi, nama = 'x.tsx') {
-  const jenis = nama.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-  const sf = ts.createSourceFile(nama, isi, ts.ScriptTarget.Latest, true, jenis);
+  const sf = uraikan(isi, nama);
   const temuan = new Map();
   const ambil = (r) => { for (const k of r ?? []) { const t = isi.slice(k.pos, k.end); if (!DIREKTIF.test(t)) temuan.set(k.pos, t); } };
   const kunjungi = (n) => {
@@ -42,21 +57,21 @@ export function komentarPenjelasan(isi, nama = 'x.tsx') {
 
 export function ukurSemua() {
   const hasil = {};
-  for (const f of daftarBerkas()) hasil[f] = ukurIsi(readFileSync(f, 'utf8'));
+  for (const f of daftarBerkas()) hasil[f] = ukurIsi(readFileSync(f, 'utf8'), f);
   return hasil;
 }
 
 export function pelanggar(hasil) {
   const keluar = {};
   for (const [f, u] of Object.entries(hasil)) {
-    if (u.baris > BATAS.baris || u.barisPanjang > 0 || u.propsMaks >= BATAS.props) keluar[f] = u;
+    if (u.baris > BATAS.baris || u.barisPanjang > 0 || u.propsMaks >= BATAS.props || u.fungsiMaks > BATAS.fungsi) keluar[f] = u;
   }
   return keluar;
 }
 
 const JALUR_BASELINE = 'uji/data/struktur-baseline.json';
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const semua = ukurSemua();
   const p = pelanggar(semua);
   if (process.argv.includes('--baseline')) {
@@ -75,5 +90,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     tampil('Baris per berkas:', 'baris');
     tampil(`Baris > ${BATAS.karakter} karakter:`, 'barisPanjang');
     tampil('Props terbanyak di satu baris:', 'propsMaks');
+    tampil(`Fungsi > ${BATAS.fungsi} baris:`, 'fungsiMaks');
   }
 }

@@ -40,18 +40,18 @@ export function RescheduleModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <LabelIsian htmlFor="f-reminder-schedule-components-reschedulemodal-1" wajib>Tanggal baru</LabelIsian>
-              <input id="f-reminder-schedule-components-reschedulemodal-1" type="date" value={newDate} onChange={e => setNewDate(e.target.value)} className={kelasIsian} />
+              <LabelIsian htmlFor="jadwal-tanggal-baru" wajib>Tanggal baru</LabelIsian>
+              <input id="jadwal-tanggal-baru" type="date" value={newDate} onChange={e => setNewDate(e.target.value)} className={kelasIsian} />
             </div>
             <div>
-              <LabelIsian htmlFor="f-reminder-schedule-components-reschedulemodal-2">Waktu baru</LabelIsian>
-              <input id="f-reminder-schedule-components-reschedulemodal-2" type="time" value={newTime} onChange={e => setNewTime(e.target.value)} className={kelasIsian} />
+              <LabelIsian htmlFor="jadwal-waktu-baru">Waktu baru</LabelIsian>
+              <input id="jadwal-waktu-baru" type="time" value={newTime} onChange={e => setNewTime(e.target.value)} className={kelasIsian} />
             </div>
           </div>
 
           <div>
-            <LabelIsian htmlFor="f-reminder-schedule-components-reschedulemodal-3">Alasan re-schedule</LabelIsian>
-            <textarea id="f-reminder-schedule-components-reschedulemodal-3" value={reason} onChange={e => setReason(e.target.value)} rows={3}
+            <LabelIsian htmlFor="jadwal-alasan-re-schedule">Alasan re-schedule</LabelIsian>
+            <textarea id="jadwal-alasan-re-schedule" value={reason} onChange={e => setReason(e.target.value)} rows={3}
               className={`${kelasIsian} resize-none`}
               placeholder="Contoh: Permintaan klien untuk mengundur jadwal..." />
           </div>

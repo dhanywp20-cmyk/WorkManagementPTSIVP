@@ -96,33 +96,45 @@ function FormRequireProject({ currentUser }: { currentUser: User }) {
       </KonteksFormBaru.Provider>
 
       <BlokAssignPTS
-        assignModal={assignModal} currentUser={currentUser} fetchMessages={fetchMessages} fetchRequests={fetchRequests} notify={notify} selectedRequest={selectedRequest} setAssignModal={setAssignModal} setSelectedRequest={setSelectedRequest}
+        assignModal={assignModal} currentUser={currentUser} fetchMessages={fetchMessages} fetchRequests={fetchRequests}
+        notify={notify} selectedRequest={selectedRequest} setAssignModal={setAssignModal}
+        setSelectedRequest={setSelectedRequest}
       />
 
       <HeaderFormRequire
-        bellDropdownOpen={bellDropdownOpen} handleOpenDetail={handleOpenDetail} pimpinan={pimpinan} requests={requests} setBellDropdownOpen={setBellDropdownOpen} setShowNewFormModal={setShowNewFormModal}
+        bellDropdownOpen={bellDropdownOpen} handleOpenDetail={handleOpenDetail} pimpinan={pimpinan} requests={requests}
+        setBellDropdownOpen={setBellDropdownOpen} setShowNewFormModal={setShowNewFormModal}
       />
 
       <KontenHalamanRequest />
 
       <ModalHapusMassal
-        bulkConfirm={bulkConfirm} notify={notify} selectedIds={selectedIds} setBulkConfirm={setBulkConfirm} setBulkDeleting={setBulkDeleting} setRequests={setRequests} setSelectMode={setSelectMode} setSelectedIds={setSelectedIds}
+        bulkConfirm={bulkConfirm} notify={notify} selectedIds={selectedIds} setBulkConfirm={setBulkConfirm}
+        setBulkDeleting={setBulkDeleting} setRequests={setRequests} setSelectMode={setSelectMode}
+        setSelectedIds={setSelectedIds}
       />
 
       <ModalApproveInternal
-        formatDate={formatDate} handleInternalApproveProject={handleInternalApproveProject} internalApproveSaving={internalApproveSaving} internalApproveTarget={internalApproveTarget} setInternalApproveTarget={setInternalApproveTarget}
+        formatDate={formatDate} handleInternalApproveProject={handleInternalApproveProject}
+        internalApproveSaving={internalApproveSaving} internalApproveTarget={internalApproveTarget}
+        setInternalApproveTarget={setInternalApproveTarget}
       />
 
       <ModalTolakRequest
-        handleRejectConfirm={handleRejectConfirm} rejectModal={rejectModal} rejectNote={rejectNote} rejectSaving={rejectSaving} setRejectModal={setRejectModal} setRejectNote={setRejectNote}
+        handleRejectConfirm={handleRejectConfirm} rejectModal={rejectModal} rejectNote={rejectNote} rejectSaving={rejectSaving}
+        setRejectModal={setRejectModal} setRejectNote={setRejectNote}
       />
 
       <ModalUpdateStatus
-        bisaKelolaRequest={bisaKelolaRequest} canSetInProgress={canSetInProgress} currentUser={currentUser} handleStatusUpdate={handleStatusUpdate} isTeamPTS={isTeamPTS} selectedNewStatus={selectedNewStatus} setSelectedNewStatus={setSelectedNewStatus} setStatusUpdateModal={setStatusUpdateModal} statusUpdateModal={statusUpdateModal}
+        bisaKelolaRequest={bisaKelolaRequest} canSetInProgress={canSetInProgress} currentUser={currentUser}
+        handleStatusUpdate={handleStatusUpdate} isTeamPTS={isTeamPTS} selectedNewStatus={selectedNewStatus}
+        setSelectedNewStatus={setSelectedNewStatus} setStatusUpdateModal={setStatusUpdateModal}
+        statusUpdateModal={statusUpdateModal}
       />
 
       <ModalHapusRequest
-        deleteConfirmText={deleteConfirmText} deleteModal={deleteModal} deleting={deleting} handleDeleteConfirm={handleDeleteConfirm} setDeleteConfirmText={setDeleteConfirmText} setDeleteModal={setDeleteModal}
+        deleteConfirmText={deleteConfirmText} deleteModal={deleteModal} deleting={deleting}
+        handleDeleteConfirm={handleDeleteConfirm} setDeleteConfirmText={setDeleteConfirmText} setDeleteModal={setDeleteModal}
       />
 
       <style>{`
@@ -138,17 +150,25 @@ function FormRequireProject({ currentUser }: { currentUser: User }) {
       `}</style>
 
       <PopupTicketAktif
-        formatDueDate={formatDueDate} handleOpenDetail={handleOpenDetail} requests={requests} setShowTicketPopup={setShowTicketPopup} showTicketPopup={showTicketPopup}
+        formatDueDate={formatDueDate} handleOpenDetail={handleOpenDetail} requests={requests}
+        setShowTicketPopup={setShowTicketPopup} showTicketPopup={showTicketPopup}
       />
 
       <ModalDetailRequest />
 
       <ModalReroute
-        isAdmin={isAdmin} isSuperAdmin={isSuperAdmin} rerouteSaving={rerouteSaving} rerouteTarget={rerouteTarget} rerouteTo={rerouteTo} rosterPTS={rosterPTS} setRerouteTarget={setRerouteTarget} setRerouteTo={setRerouteTo} simpanReroute={simpanReroute}
+        isAdmin={isAdmin} isSuperAdmin={isSuperAdmin} rerouteSaving={rerouteSaving} rerouteTarget={rerouteTarget}
+        rerouteTo={rerouteTo} rosterPTS={rosterPTS} setRerouteTarget={setRerouteTarget} setRerouteTo={setRerouteTo}
+        simpanReroute={simpanReroute}
       />
 
       <ModalEditForm
-        editCur={editCur} editDueDate={editDueDate} editFormData={editFormData} editFormModal={editFormModal} editNewRoomIds={editNewRoomIds} editRoomAktifBaru={editRoomAktifBaru} editRoomIdx={editRoomIdx} editRooms={editRooms} editUpd={editUpd} handleEditAddRoom={handleEditAddRoom} handleEditFormSubmit={handleEditFormSubmit} handleEditRemoveNewRoom={handleEditRemoveNewRoom} isPTS={isPTS} salesGuestUsers={salesGuestUsers} selectedRequest={selectedRequest} setEditDueDate={setEditDueDate} setEditFormData={setEditFormData} setEditFormModal={setEditFormModal} setEditRoomIdx={setEditRoomIdx}
+        editCur={editCur} editDueDate={editDueDate} editFormData={editFormData} editFormModal={editFormModal}
+        editNewRoomIds={editNewRoomIds} editRoomAktifBaru={editRoomAktifBaru} editRoomIdx={editRoomIdx} editRooms={editRooms}
+        editUpd={editUpd} handleEditAddRoom={handleEditAddRoom} handleEditFormSubmit={handleEditFormSubmit}
+        handleEditRemoveNewRoom={handleEditRemoveNewRoom} isPTS={isPTS} salesGuestUsers={salesGuestUsers}
+        selectedRequest={selectedRequest} setEditDueDate={setEditDueDate} setEditFormData={setEditFormData}
+        setEditFormModal={setEditFormModal} setEditRoomIdx={setEditRoomIdx}
       />
     </div>
     </KonteksRequest.Provider>

@@ -2,8 +2,7 @@
 
 import type { BarisInstaller, BarisRedistribusi } from './data-summary';
 import ExcelJS from 'exceljs';
-import { INSTALLER_FILL, KOL, KOL_REKAP, NAVY_HDR, RUPIAH_FMT, SUB_HDR, TOTAL_FILL, dataFont, fillWarna, perbesarKolom, putih, selGabung, sumCell, thinBorder } from './gaya-excel';
-import { getColLetter } from './summary-incentive';
+import { INSTALLER_FILL, KOL, KOL_REKAP, NAVY_HDR, RUPIAH_FMT, SUB_HDR, TOTAL_FILL, dataFont, fillWarna, perbesarKolom, putih, selGabung, sumCell, thinBorder, getColLetter } from './gaya-excel';
 const REDISTRIBUSI_FILL = 'FCE7F3';
 
 export interface KonteksTulisTabelPengajuanTahunan {

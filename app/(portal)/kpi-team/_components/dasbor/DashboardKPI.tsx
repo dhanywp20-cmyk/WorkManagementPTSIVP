@@ -144,10 +144,14 @@ export default function DashboardKPI({ currentUser: userProp, renderIsi }: Dashb
     <div className="w-full">
         {renderIsi
           ? renderIsi({ kpi, loading, scope })
-          : <IsiDashboardKPI auditFilter={auditFilter} auditLoading={auditLoading} auditSearch={auditSearch} filteredAudit={filteredAudit} kpi={kpi} loading={loading} scope={scope} setAuditFilter={setAuditFilter} setAuditSearch={setAuditSearch} tab={tab} />}
+          : <IsiDashboardKPI
+            auditFilter={auditFilter} auditLoading={auditLoading} auditSearch={auditSearch} filteredAudit={filteredAudit}
+            kpi={kpi} loading={loading} scope={scope} setAuditFilter={setAuditFilter} setAuditSearch={setAuditSearch} tab={tab}
+          />}
 
       <ModalPengaturanDasborKPI
-        kpiSettings={kpiSettings} saveKpiSettings={saveKpiSettings} setKpiSettings={setKpiSettings} setShowSettings={setShowSettings} showSettings={showSettings}
+        kpiSettings={kpiSettings} saveKpiSettings={saveKpiSettings} setKpiSettings={setKpiSettings}
+        setShowSettings={setShowSettings} showSettings={showSettings}
       />
     </div>
   );

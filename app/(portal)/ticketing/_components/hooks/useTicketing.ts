@@ -2,20 +2,17 @@
 
 import { useState, useEffect, useRef } from "react";
 import { BARIS_PER_HALAMAN } from '@/components';
-import { useSearchParams } from "next/navigation";
-import { supabase } from "@/lib/supabase/klien";
 import { isPimpinan } from "@/lib/pengguna/pimpinan";
 import { clearSession, getSession } from "@/lib/auth/sesi";
 import { hasFullAccess } from "@/lib/pengguna/wewenang";
 import {
-  User, TeamMember, Ticket, OverdueSetting, getDeadline as getDeadlineShared, isTicketOverdue as isTicketOverdueShared,
+  User, Ticket, OverdueSetting, getDeadline as getDeadlineShared, isTicketOverdue as isTicketOverdueShared,
   getOverdueSetting as getOverdueSettingShared, getWarrantyInfo as getWarrantyInfoShared,
-  bolehUpdateTicket as bolehUpdateTicketShared, JEDA_DATA_PENDUKUNG_MS, rentangTiket
+  bolehUpdateTicket as bolehUpdateTicketShared, TAHUN_TERBARU,
 } from '../shared';
 import { getJakartaDateString } from '../tiket-baru/form-awal-tiket';
 import { usePengaturanOverdue } from './usePengaturanOverdue';
 import { tiketNotifikasiSaya, useTiketMenunggu } from '../data/tiket-saya';
-import { ambilTiketTertentu, ambilTiketUntuk } from '../data/data-ticket';
 import { type ConfirmState } from "@/components";
 import { useApproveTicket } from './useApproveTicket';
 import { useTugaskanSupervisor } from './useTugaskanSupervisor';
@@ -27,15 +24,15 @@ import { useBuatTicket } from './useBuatTicket';
 import { useAkunTicketing } from './useAkunTicketing';
 import { useHapusTicket } from './useHapusTicket';
 import { useTolakBukaUlang } from './useTolakBukaUlang';
+import { useDataTicket } from './useDataTicket';
+import { useTautanTicket } from './useTautanTicket';
 import { useDaftarTicket } from './useDaftarTicket';
 import { useAksiMassalTicket } from './useAksiMassalTicket';
 import { useBukaTicket } from './useBukaTicket';
 import { useEfekLiveTicketing } from './useEfekLiveTicketing';
 import { useLogPenuhTerpilih } from './useLogPenuhTerpilih';
-import { pesanGalat } from '@/lib/galat/pesan';
 
 export function useTicketing() {
-  const searchParams = useSearchParams();
   const ticketListRef = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
   const notify = (type: 'success' | 'error', msg: string) => { setToast({ type, msg }); setTimeout(() => setToast(null), 4000); };
@@ -43,10 +40,12 @@ export function useTicketing() {
   const [loginTime, setLoginTime] = useState<number | null>(null);
   const isManagerPTS = hasFullAccess(currentUser);
 
-  const [tickets, setTickets] = useState<Ticket[]>([]);
-  const ticketsRef = useRef(tickets); ticketsRef.current = tickets;
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
-  const [users, setUsers] = useState<User[]>([]);
+  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
+  const filterYearRef = useRef(TAHUN_TERBARU);
+  const {
+    tickets, setTickets, ticketsRef, teamMembers, users, loading, ticketsLoading, fetchError, setFetchError,
+    projectReminders, fetchProjectReminders, fetchData,
+  } = useDataTicket({ currentUser, filterYearRef, selectedTicket, setSelectedTicket });
   const [overdueSettings, setOverdueSettings] = useState<OverdueSetting[]>([]);
   const [showOverdueSetting, setShowOverdueSetting] = useState(false);
   const [showReopenModal, setShowReopenModal] = useState(false);
@@ -62,51 +61,18 @@ export function useTicketing() {
   const [approvalTicket, setApprovalTicket] = useState<Ticket | null>(null);
   const [approvalAssignee, setApprovalAssignee] = useState("");
   const [approvalAssignees, setApprovalAssignees] = useState<Record<string, string>>({});
-  const [projectReminders, setProjectReminders] = useState<Record<string, { due_date: string; assign_name: string; assigned_to: string; category: string; warranty_years?: number | null }[]>>({});
   const [showAccountSettings, setShowAccountSettings] = useState(false);
-  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
   const selectedIdRef = useRef<string | null>(null); selectedIdRef.current = selectedTicket?.id ?? null;
   const [showTicketDetailPopup, setShowTicketDetailPopup] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [ticketsLoading, setTicketsLoading] = useState(true);
-  const [fetchError, setFetchError] = useState<string|null>(null);
   const [uploading, setUploading] = useState(false);
   const [showLoadingPopup, setShowLoadingPopup] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState("");
   const [selectedHandlerTeam, setSelectedHandlerTeam] = useState<"PTS" | "Services">("PTS");
 
-  useEffect(() => {
-    const q = searchParams.get('q');
-    if (q) setSearchProject(q);
-  }, [searchParams]);
-
-  useEffect(() => {
-    if (searchParams.get('buat') === '1') setShowNewTicket(true);
-  }, [searchParams]);
-
-  const sudahBukaDariNotif = useRef(false);
-  useEffect(() => {
-    if (sudahBukaDariNotif.current || ticketsLoading || !currentUser) return;
-    const openId = searchParams.get('open');
-    if (!openId) return;
-    sudahBukaDariNotif.current = true;
-    const buka = (t: Ticket) => { setSelectedTicket(t); setShowTicketDetailPopup(true); };
-    const target = tickets.find(t => t.id === openId);
-    if (target) { buka(target); return; }
-    const pesanTidakAda = 'Ticket tidak ditemukan atau di luar akses Anda.';
-    if (!/^[0-9a-f-]{36}$/i.test(openId) || (currentUser.role === 'guest' && !isPimpinan(currentUser))) {
-      notify('error', pesanTidakAda);
-      return;
-    }
-    ambilTiketTertentu(currentUser, [openId])
-      .then(([t]) => (t ? buka(t) : notify('error', pesanTidakAda)))
-      .catch(() => notify('error', 'Gagal membuka ticket. Coba lagi.'));
-  }, [searchParams, tickets, ticketsLoading, currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState<Ticket[]>([]);
   const [showNotificationPopup, setShowNotificationPopup] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
-  const [, ] = useState({ guestUsername: "", projectName: "" });
   const ITEMS_PER_PAGE: typeof BARIS_PER_HALAMAN = BARIS_PER_HALAMAN;
 
   const checkSessionTimeout = () => {
@@ -126,72 +92,11 @@ export function useTicketing() {
 
   const getNotifications = () => tiketNotifikasiSaya(currentUser, teamMembers, tickets, isTicketOverdue);
 
-  const pendukungDimuat = useRef(0);
-  const fetchData = async (userOverride?: User | null, silent = false) => {
-    try {
-      if (!silent) setTicketsLoading(true);
-      const rentang = rentangTiket(filterYearRef.current);
-      const perluPendukung = !silent || Date.now() - pendukungDimuat.current > JEDA_DATA_PENDUKUNG_MS;
-      const activeUser = userOverride !== undefined ? userOverride : currentUser;
-      const tiketDimuat = ambilTiketUntuk(activeUser, rentang);
-      tiketDimuat.catch(() => {  });
-      const [membersData, usersData] = perluPendukung ? await Promise.all([
-        supabase.from("users").select("id, username, full_name, role, team_type, phone_number, sales_division, allowed_menus, jabatan, bisa_ditugaskan").in("role", ["team", "team_pts"]).order("full_name"),
-        supabase.from("users").select("id, username, full_name, role, team_type, phone_number, sales_division, allowed_menus, jabatan, is_internal_sales"),
-      ]) : [{ data: null }, { data: null }];
-      let anggotaTim: TeamMember[] | null = null;
-      if (membersData.data) {
-        anggotaTim = (membersData.data as any[]).map((u: any) => ({
-          id: u.id,
-          name: u.full_name,
-          username: u.username,
-          photo_url: "",
-          role: u.role,
-          team_type: u.team_type || "Team PTS IVP",
-          phone_number: u.phone_number,
-          jabatan: u.jabatan,
-          bisa_ditugaskan: u.bisa_ditugaskan,
-        }));
-      }
-      const { tickets: daftarTiket, periksaPilihan } = await tiketDimuat;
-      setTickets(daftarTiket);
-      if (periksaPilihan && selectedTicket && !daftarTiket.find((t: Ticket) => t.id === selectedTicket.id)) setSelectedTicket(null);
-      if (anggotaTim) setTeamMembers(anggotaTim);
-      if (usersData.data) setUsers(usersData.data);
-      if (!silent) { setLoading(false); setTicketsLoading(false); }
-      else { setLoading(false); }
-      if (perluPendukung) {
-        if (membersData.data && usersData.data) pendukungDimuat.current = Date.now();
-        fetchProjectReminders();
-      }
-    } catch (err) {
-      setLoading(false);
-      if (!silent) { setTicketsLoading(false); setFetchError(pesanGalat(err) ?? 'Gagal memuat data. Coba refresh halaman.'); }
-    }
-  };
-
   const { createTicket, showNewTicket, setShowNewTicket, newTicket, setNewTicket } = useBuatTicket({
     currentUser, fetchData, getJakartaDateString, isManagerPTS, notify, setLoadingMessage, setShowLoadingPopup,
     setUploading, teamMembers, users,
   });
 
-  const fetchProjectReminders = async (_ticketList?: Ticket[]) => {
-    try {
-      const { data } = await supabase
-        .from("reminders")
-        .select("project_name, due_date, assign_name, assigned_to, category, warranty_years")
-        .in("category", ["Konfigurasi", "Konfigurasi & Training"])
-        .eq("status", "done");
-      if (!data) return;
-      const map: Record<string, { due_date: string; assign_name: string; assigned_to: string; category: string; warranty_years?: number | null }[]> = {};
-      data.forEach((r: any) => {
-        const key = (r.project_name || "").trim().toLowerCase();
-        if (!map[key]) map[key] = [];
-        map[key].push({ due_date: r.due_date, assign_name: r.assign_name || "-", assigned_to: r.assigned_to || "-", category: r.category, warranty_years: r.warranty_years ?? null });
-      });
-      setProjectReminders(map);
-    } catch { }
-  };
 
   const getWarrantyInfo = (projectName: string) => getWarrantyInfoShared(projectName, projectReminders);
 
@@ -232,7 +137,10 @@ export function useTicketing() {
     adminRerouteTo, setAdminRerouteTo, adminEditSaving,
   } = useEditAdminTicket({ currentUser, fetchData, notify, teamMembers });
 
-  const { deleteTicket } = useHapusTicket({ currentUser, deleteTargetTicket, fetchData, fetchOverdueSettings, getOverdueSetting, notify, setDeleteConfirmText, setDeleteTargetTicket, setLoadingMessage, setShowDeleteModal, setShowLoadingPopup, setUploading });
+  const { deleteTicket } = useHapusTicket({
+    currentUser, deleteTargetTicket, fetchData, fetchOverdueSettings, getOverdueSetting, notify, setDeleteConfirmText,
+    setDeleteTargetTicket, setLoadingMessage, setShowDeleteModal, setShowLoadingPopup, setUploading,
+  });
 
   const { kabarkanTicketSelesai, tutupJadwalTicket } = useSelesaiTicket({ currentUser, notify });
 
@@ -274,6 +182,10 @@ export function useTicketing() {
     tickets,
   });
 
+  useTautanTicket({
+    currentUser, notify, setSearchProject, setSelectedTicket, setShowNewTicket, setShowTicketDetailPopup, tickets, ticketsLoading,
+  });
+
   useEffect(() => {
     const user = getSession();
     if (!user) {
@@ -313,7 +225,6 @@ export function useTicketing() {
     if (currentUser) fetchOverdueSettings();
   }, [currentUser]);
 
-  const filterYearRef = useRef(filterYear);
   useEffect(() => { filterYearRef.current = filterYear; }, [filterYear]);
 
   useEffect(() => { if (currentUser) fetchData(); }, [currentUser]);
@@ -331,7 +242,12 @@ export function useTicketing() {
   const canApproveAssign = canAccessAccountSettings || isManagerPTS;
   const canManageTickets = canApproveAssign;
 
-  const { approveServicesTicket, rejectServicesTicket, showServicesApprovalModal, setShowServicesApprovalModal } = useServicesTicket({ currentUser, fetchData, notify, setConfirmState, setLoadingMessage, setShowLoadingPopup, setUploading, users });
+  const {
+    approveServicesTicket,
+    rejectServicesTicket,
+    showServicesApprovalModal,
+    setShowServicesApprovalModal,
+  } = useServicesTicket({ currentUser, fetchData, notify, setConfirmState, setLoadingMessage, setShowLoadingPopup, setUploading, users });
   return {
     loading, currentUser, currentUserTeamType, teamMembers, users, bolehUpdateTicket, canApproveAssign, canManageTickets,
     fetchData, fetchError, filteredTickets, getOverdueSetting, getWarrantyInfo, isTicketOverdue, paginatedTickets, setFetchError,

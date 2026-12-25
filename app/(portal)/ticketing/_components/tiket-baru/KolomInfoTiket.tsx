@@ -24,7 +24,10 @@ export interface KolomInfoTiketProps {
   modeEdit?: boolean;
 }
 
-export function KolomInfoTiket({ form, galatCari, handleQueryChange, isExternalGuest, pencarianDibatasi, projectType, reminderQuery, reminderResults, reminderSearching, selectReminder, selectedReminder, set, setSelectedReminder, switchProjectType, modeEdit = false }: KolomInfoTiketProps) {
+export function KolomInfoTiket({
+  form, galatCari, handleQueryChange, isExternalGuest, pencarianDibatasi, projectType, reminderQuery, reminderResults,
+  reminderSearching, selectReminder, selectedReminder, set, setSelectedReminder, switchProjectType, modeEdit = false,
+}: KolomInfoTiketProps) {
   return (
     <>
       <div className={`satulayar:pr-2 satulayar:min-h-0 ${modeEdit ? "flex flex-col gap-4" : "space-y-4"}`}>

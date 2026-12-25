@@ -29,7 +29,12 @@ export function HeaderFormRequire({ bellDropdownOpen, handleOpenDetail, pimpinan
                 className="relative flex items-center justify-center w-9 h-9 rounded-xl transition-all hover:bg-violet-50"
                 style={{ border: '1.5px solid rgba(124,58,237,0.35)', background: 'rgba(124,58,237,0.07)' }}>
                 <svg aria-hidden="true" focusable="false" className="w-5 h-5 text-violet-500 animate-[wiggle_1.5s_ease-in-out_infinite]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                  />
                 </svg>
                 <span className="absolute -top-1 -right-1 bg-violet-500 text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">
                   {activeTickets.length}

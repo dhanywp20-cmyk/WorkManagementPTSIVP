@@ -27,7 +27,10 @@ export interface BagianPenilaianKPIProps {
   setSelectedKPIMember: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
-export function BagianPenilaianKPI({ calcKPI, currentUser, fetchKPIMembers, filterTeam, kpiFiltered, kpiLoading, kpiPeriodLabel, kpiPeriodLen, kpiScoreColor, kpiScoreLabel, kpiSettings, kpiStartMonth, kpiYear, setKpiPeriodLen, setKpiStartMonth, setKpiYear, setSelectedKPIMember }: BagianPenilaianKPIProps) {
+export function BagianPenilaianKPI({
+  calcKPI, currentUser, fetchKPIMembers, filterTeam, kpiFiltered, kpiLoading, kpiPeriodLabel, kpiPeriodLen, kpiScoreColor,
+  kpiScoreLabel, kpiSettings, kpiStartMonth, kpiYear, setKpiPeriodLen, setKpiStartMonth, setKpiYear, setSelectedKPIMember,
+}: BagianPenilaianKPIProps) {
   return (
     <>
       <div className="rounded-2xl overflow-hidden" style={{ background: 'rgba(255,255,255,0.92)', boxShadow: '0 4px 24px rgba(0,0,0,0.10)', border: '1px solid rgba(255,255,255,0.7)' }}>
@@ -63,7 +66,9 @@ export function BagianPenilaianKPI({ calcKPI, currentUser, fetchKPIMembers, filt
             </select>
             <button onClick={() => fetchKPIMembers()}
               className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 bg-white border border-slate-200 transition-all">
-              <svg aria-hidden="true" focusable="false" className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <svg aria-hidden="true" focusable="false" className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
               Refresh
             </button>
             <span className="text-[10px] font-semibold px-2 py-1 rounded-lg text-slate-500" style={{ background: '#f8fafc', border: '1px solid #e2e8f0' }}>

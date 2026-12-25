@@ -77,11 +77,20 @@ export function FilterBar({
           )}
           <button onClick={fetchReminders} disabled={listLoading}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all hover:bg-gray-100 border border-gray-200 text-gray-600 disabled:opacity-60 bg-white">
-            <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
             Refresh
           </button>
           <TombolEkspor jumlah={filteredReminders.length} excel={handleExportExcel} data={() => dataEksporJadwal(filteredReminders,
-            [['Project', searchProject], ['Sales', searchSales], ['Product', searchProduct], ['Handler', searchTeamHandler], ['Status', filterStatus === 'all' ? '' : teksPilihan(filterStatus, 'all')], ['Kategori', filterCategory === 'all' ? '' : filterCategory]])} />
+            [
+              ['Project', searchProject],
+              ['Sales', searchSales],
+              ['Product', searchProduct],
+              ['Handler', searchTeamHandler],
+              ['Status', filterStatus === 'all' ? '' : teksPilihan(filterStatus, 'all')],
+              ['Kategori', filterCategory === 'all' ? '' : filterCategory],
+            ])} />
         </div>
       </div>
 
@@ -168,18 +177,48 @@ export function FilterBar({
           <span className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Filter Aktif:</span>
           {filterCategory !== 'all' && <button onClick={() => setFilterCategory('all')}
             className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#7c3aed' }}><Ikon nama="🏷" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(filterCategory)} ✕</button>}
-          {filterStatus !== 'all' && <button onClick={() => setFilterStatus('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#d97706' }}>Status: {STATUS_CONFIG[filterStatus as Status]?.label} ✕</button>}
-          {searchSales && <button onClick={() => setSearchSales('')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#475569' }}><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchSales} ✕</button>}
+          {filterStatus !== 'all' && <button
+            onClick={() => setFilterStatus('all')}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+            style={{ background: '#d97706' }}
+          >Status: {STATUS_CONFIG[filterStatus as Status]?.label} ✕</button>}
+          {searchSales && <button
+            onClick={() => setSearchSales('')}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+            style={{ background: '#475569' }}
+          ><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchSales} ✕</button>}
           {searchDivisionSales && <button onClick={() => setSearchDivisionSales('')}
             className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#ec4899' }}>Division: {teksPilihan(searchDivisionSales, '')} ✕</button>}
           {searchTeamHandler && <button onClick={() => setSearchTeamHandler('')}
             className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#7c3aed' }}><Ikon nama="👷" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(searchTeamHandler, '')} ✕</button>}
-          {searchProject && <button onClick={() => setSearchProject('')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#475569' }}><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchProject} ✕</button>}
+          {searchProject && <button
+            onClick={() => setSearchProject('')}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+            style={{ background: '#475569' }}
+          ><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchProject} ✕</button>}
           {productFilter && <button onClick={() => { setProductFilter(null); setSearchProduct(''); }}
             className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#6366f1' }}><Ikon nama="📦" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(productFilter, '')} ✕</button>}
-          {selectedCalDay && <button onClick={() => setSelectedCalDay(null)} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#0891b2' }}><Ikon nama="📅" ukuran="1em" className="inline-block align-[-0.12em]" /> {formatDate(selectedCalDay)} ✕</button>}
-          <button onClick={() => { setFilterCategory('all'); setFilterStatus('all'); setSearchSales(''); setSearchDivisionSales(''); setSearchTeamHandler(''); setSearchProject(''); setSelectedCalDay(null); setProductFilter(null); setSearchProduct(''); }}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{ background: 'rgba(220,38,38,0.12)', color: '#dc2626', border: '1px solid rgba(220,38,38,0.25)' }}><IkonTeks nama="🗑" />Reset Semua</button>
+          {selectedCalDay && <button
+            onClick={() => setSelectedCalDay(null)}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+            style={{ background: '#0891b2' }}
+          ><Ikon nama="📅" ukuran="1em" className="inline-block align-[-0.12em]" /> {formatDate(selectedCalDay)} ✕</button>}
+          <button onClick={() => {
+            setFilterCategory('all');
+            setFilterStatus('all');
+            setSearchSales('');
+            setSearchDivisionSales('');
+            setSearchTeamHandler('');
+            setSearchProject('');
+            setSelectedCalDay(null);
+            setProductFilter(null);
+            setSearchProduct('');
+          }}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{
+              background: 'rgba(220,38,38,0.12)',
+              color: '#dc2626',
+              border: '1px solid rgba(220,38,38,0.25)',
+            }}><IkonTeks nama="🗑" />Reset Semua</button>
         </div>
       )}
     </>

@@ -192,7 +192,9 @@ export function svgKoneksi(d: DataKoneksi, t: Susunan, o: OpsiSvgKoneksi = {}): 
   if (o.judul) atas.push(`<text x="${ox}" y="20" font-size="13" font-weight="700" fill="#0f172a" font-family="Segoe UI,Arial">${esc(o.judul)}</text>`);
   out.push(`<g pointer-events="none">${atas.join('')}</g>`);
   const lebar = n(Math.max(W + ox + Math.max(52, tagKanan + 12), det ? ox + det.w : 0)), tinggi = n(H + oy + 66 + (det ? det.h + 14 : 0));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lebar}" height="${tinggi}" viewBox="0 0 ${lebar} ${tinggi}" style="${o.interaktif ? 'display:block;touch-action:none' : 'max-width:100%;height:auto;touch-action:auto'}">${out.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lebar}" height="${tinggi}" viewBox="0 0 ${lebar} ${tinggi}" style="${o.interaktif
+    ? 'display:block;touch-action:none'
+    : 'max-width:100%;height:auto;touch-action:auto'}">${out.join('')}</svg>`;
 }
 
 const ukurSvg = (x: string, a: 'width' | 'height') => Number(new RegExp(`\\s${a}="([\\d.]+)"`).exec(x)?.[1] ?? 0);
@@ -218,5 +220,7 @@ export function svgKoneksiMulti(m: SusunanMulti, o: { interaktif?: boolean; akti
       ? `<rect x="${g.x + 2}" y="2" width="${g.w - 4}" height="${tinggi - 4}" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" pointer-events="none"/>` : '';
     return sorot + g.svg.replace(/ style="[^"]*"/, '').replace('<svg ', `<svg x="${g.x}" y="0" `);
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lebar}" height="${Math.round(tinggi)}" viewBox="0 0 ${lebar} ${Math.round(tinggi)}" style="${o.interaktif ? 'display:block;touch-action:none' : 'max-width:100%;height:auto;touch-action:auto'}">${isi}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lebar}" height="${Math.round(tinggi)}" viewBox="0 0 ${lebar} ${Math.round(tinggi)}" style="${o.interaktif
+    ? 'display:block;touch-action:none'
+    : 'max-width:100%;height:auto;touch-action:auto'}">${isi}</svg>`;
 }

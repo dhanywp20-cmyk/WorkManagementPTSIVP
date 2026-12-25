@@ -38,10 +38,10 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
                 <PilihModel nilai={ai.model} warna="sky" onGanti={m => setAi(x => ({ ...x, model: m }))} />
               </div>
               <div>
-                <label htmlFor="f-dashboard-components-modal-integrasi-3" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <label htmlFor="dasbor-arahan-topik" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
                   Arahan topik <span className="normal-case tracking-normal font-normal text-slate-400">(opsional)</span>
                 </label>
-                <textarea id="f-dashboard-components-modal-integrasi-3" value={ai.arahan} rows={3} onChange={e => setAi(x => ({ ...x, arahan: e.target.value }))}
+                <textarea id="dasbor-arahan-topik" value={ai.arahan} rows={3} onChange={e => setAi(x => ({ ...x, arahan: e.target.value }))}
                   placeholder={'Contoh:\nUtamakan topik konfigurasi videowall dan troubleshooting sinyal HDMI/HDBaseT.\nHindari pertanyaan tentang sejarah merek atau harga.'}
                   className="w-full text-xs px-2.5 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:border-sky-400 leading-relaxed" />
                 <p className="text-[11px] text-slate-500 mt-1">
@@ -49,10 +49,10 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
                 </p>
               </div>
               <div>
-                <label htmlFor="f-dashboard-components-modal-integrasi-4" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <label htmlFor="dasbor-variasi-soal" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
                   Variasi soal <span className="normal-case tracking-normal font-normal text-slate-500">({ai.suhu.toFixed(1)})</span>
                 </label>
-                <input id="f-dashboard-components-modal-integrasi-4" type="range" min={0} max={2} step={0.1} value={ai.suhu} aria-label="Variasi soal"
+                <input id="dasbor-variasi-soal" type="range" min={0} max={2} step={0.1} value={ai.suhu} aria-label="Variasi soal"
                   onChange={e => setAi(x => ({ ...x, suhu: Number(e.target.value) }))} className="w-full accent-sky-500" />
                 <div className="flex justify-between text-[10px] text-slate-500">
                   <span>0 - taat pada materi</span><span>2 - banyak variasi</span>
@@ -98,18 +98,18 @@ export function SeksiAI({ ai, hapusRahasia, penilai, rahasia, seksi, setAi, setP
                   onGanti={m => setPenilai(x => ({ ...x, model: m }))} />
               </div>
               <div>
-                <label htmlFor="f-dashboard-components-modal-integrasi-5" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <label htmlFor="dasbor-arahan-penilaian" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
                   Arahan penilaian <span className="normal-case tracking-normal font-normal text-slate-400">(opsional)</span>
                 </label>
-                <textarea id="f-dashboard-components-modal-integrasi-5" value={penilai.arahan} rows={3} onChange={e => setPenilai(x => ({ ...x, arahan: e.target.value }))}
+                <textarea id="dasbor-arahan-penilaian" value={penilai.arahan} rows={3} onChange={e => setPenilai(x => ({ ...x, arahan: e.target.value }))}
                   placeholder={'Contoh:\nHargai jawaban yang benar secara konsep walau istilahnya tidak baku.\nJangan mengurangi nilai karena ejaan.'}
                   className="w-full text-xs px-2.5 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:border-violet-400 leading-relaxed" />
               </div>
               <div>
-                <label htmlFor="f-dashboard-components-modal-integrasi-6" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <label htmlFor="dasbor-ketaatan-pada-kunci" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
                   Ketaatan pada kunci <span className="normal-case tracking-normal font-normal text-slate-500">({penilai.suhu.toFixed(1)})</span>
                 </label>
-                <input id="f-dashboard-components-modal-integrasi-6" type="range" min={0} max={2} step={0.1} value={penilai.suhu}
+                <input id="dasbor-ketaatan-pada-kunci" type="range" min={0} max={2} step={0.1} value={penilai.suhu}
                   aria-label="Ketaatan penilaian pada kunci referensi"
                   onChange={e => setPenilai(x => ({ ...x, suhu: Number(e.target.value) }))} className="w-full accent-violet-500" />
                 <div className="flex justify-between text-[10px] text-slate-500">

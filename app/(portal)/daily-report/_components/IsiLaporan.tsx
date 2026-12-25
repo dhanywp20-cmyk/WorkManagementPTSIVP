@@ -29,7 +29,10 @@ export function IsiLaporan() {
         ]} />
 
         {belumLaporHariIni.length > 0 && (
-          <div className="rounded-2xl px-5 py-3.5 flex items-center gap-3 flex-wrap" style={{ background: 'rgba(255,255,255,0.94)', border: '1px solid rgba(220,38,38,0.25)', backdropFilter: 'blur(10px)', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+          <div
+            className="rounded-2xl px-5 py-3.5 flex items-center gap-3 flex-wrap"
+            style={{ background: 'rgba(255,255,255,0.94)', border: '1px solid rgba(220,38,38,0.25)', backdropFilter: 'blur(10px)', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}
+          >
             <span className="text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5" style={{ color: '#b91c1c' }}>
               🔴 Belum Lapor Hari Ini ({belumLaporHariIni.length})
             </span>
@@ -100,7 +103,9 @@ export function IsiLaporan() {
             <button onClick={() => { loadLiveData(); loadReports(); }} disabled={liveLoading}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all hover:bg-slate-100 disabled:opacity-50"
               style={{ background: 'rgba(0,0,0,0.04)', border: '1.5px solid rgba(0,0,0,0.09)', color: '#475569' }}>
-              <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${liveLoading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+              <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${liveLoading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
               Refresh
             </button>
             </div>

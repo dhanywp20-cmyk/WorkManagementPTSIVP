@@ -92,7 +92,7 @@ export function useSesiJadwal({
   useEffect(() => {
     supabase.from('app_settings').select('value').eq('key', KUNCI_PENGATURAN.MANAGER).maybeSingle()
       .then((res: { data: { value: unknown } | null }) => { const v = res.data?.value; if (v) setManagerUserId(String(v).replace(/^"|"$/g, '')); });
-  }, []);
+  }, [setManagerUserId]);
 
   useEffect(() => {
     if (!currentUser?.id) return;
@@ -101,5 +101,5 @@ export function useSesiJadwal({
         setMyJabatan(res.data?.jabatan ?? '');
         setMyIsInternalSales(!!res.data?.is_internal_sales);
       });
-  }, [currentUser?.id]);
+  }, [currentUser?.id, setMyIsInternalSales, setMyJabatan]);
 }

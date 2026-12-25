@@ -49,7 +49,9 @@ export function BarisPiket({
               <span className="text-[10px] font-bold" style={{color:dc.accent}}>{new Date(row.day_date+'T00:00:00').toLocaleDateString('id-ID',{month:'short',year:'2-digit'})}</span>
               <span className="text-xs font-bold mt-0.5" style={{color:dc.accent}}>{row.day_of_week}</span>
               {todayRow&&<span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md text-white mt-0.5 w-fit" style={{background:dc.accent,boxShadow:`0 2px 6px ${dc.accent}50`}}><IkonTeks nama="📍" />HARI INI</span>}
-              {countdownBadge&&<span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md mt-0.5 w-fit" style={{background:`${countdownBadge.color}15`,color:countdownBadge.color,border:`1px solid ${countdownBadge.color}40`}}>{countdownBadge.label}</span>}
+              {countdownBadge&&<span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md mt-0.5 w-fit" style={{background:`${countdownBadge.color}15`,color:countdownBadge.color,border:`1px solid ${countdownBadge.color}40`}}>
+                {countdownBadge.label}
+              </span>}
               {isHoliday&&<span className="text-[11px] font-black px-2 py-0.5 rounded-full text-white mt-0.5 w-fit" style={{background:'#dc2626',letterSpacing:'0.03em'}}><IkonTeks nama="🎌" />LIBUR</span>}
             </div>
           </td>
@@ -148,7 +150,10 @@ export function BarisPiket({
               .sort((a, b) =>new Date(b.updated_at||b.created_at||0).getTime()-new Date(a.updated_at||a.created_at||0).getTime())[0] as KegiatanEntry|undefined;
             return lastEdited
               ?<div className="flex flex-col gap-0.5">
-                <div className="flex items-center gap-1"><span className="text-[10px]"><Ikon nama="✏" ukuran="1em" className="inline-block align-[-0.12em]" /></span><span className="text-[11px] font-semibold text-slate-600 leading-tight">{lastEdited.edited_by_name}</span></div>
+                <div className="flex items-center gap-1">
+                  <span className="text-[10px]"><Ikon nama="✏" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
+                  <span className="text-[11px] font-semibold text-slate-600 leading-tight">{lastEdited.edited_by_name}</span>
+                </div>
                 {lastEdited.updated_at&&<span className="text-[10px] text-slate-500 leading-tight">{new Date(lastEdited.updated_at).toLocaleDateString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>}
               </div>
               :<span className="text-gray-400 text-xs">—</span>;

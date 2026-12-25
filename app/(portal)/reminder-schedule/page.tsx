@@ -236,7 +236,9 @@ function ReminderSchedulePageInner() {
         {detailReminder && <ReminderDetailPopup detailReminder={detailReminder} />}
 
         <KepalaJadwal
-          canAddReminder={canAddReminder} isGuest={isGuest} mulaiBuatReminder={mulaiBuatReminder} mulaiRequestJadwal={mulaiRequestJadwal} myActiveReminders={myActiveReminders} pendingReviewCount={pendingReviewCount} setShowBellPopup={setShowBellPopup} view={view}
+          canAddReminder={canAddReminder} isGuest={isGuest} mulaiBuatReminder={mulaiBuatReminder}
+          mulaiRequestJadwal={mulaiRequestJadwal} myActiveReminders={myActiveReminders} pendingReviewCount={pendingReviewCount}
+          setShowBellPopup={setShowBellPopup} view={view}
         />
 
         <IsiJadwal />

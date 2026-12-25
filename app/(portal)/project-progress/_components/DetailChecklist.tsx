@@ -86,7 +86,8 @@ export function DetailChecklist({ id, onKembali, beritahu, onBerubah, calonAnggo
     <div className="space-y-4">
       <KepalaDetailChecklist
         kembali={kembali} proyek={proyek} daftar={daftar} warnaJadwal={warnaJadwal} jadwal={jadwal} hak={hak}
-        setShareBuka={setShareBuka} setImporBuka={setImporBuka} ekspor={ekspor} setSalinBuka={setSalinBuka} setFormInfo={setFormInfo} hapusChecklist={hapusChecklist}
+        setShareBuka={setShareBuka} setImporBuka={setImporBuka} ekspor={ekspor} setSalinBuka={setSalinBuka}
+        setFormInfo={setFormInfo} hapusChecklist={hapusChecklist}
         stat={stat} detail={detail} setFormAnggota={setFormAnggota}
       />
 
@@ -98,7 +99,8 @@ export function DetailChecklist({ id, onKembali, beritahu, onBerubah, calonAnggo
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] items-start">
         <RingkasanDetailChecklist
-          detail={detail} stat={stat} hanyaKendala={hanyaKendala} setHanyaKendala={setHanyaKendala} sembunyikan={sembunyikan} setSembunyikan={setSembunyikan}
+          detail={detail} stat={stat} hanyaKendala={hanyaKendala} setHanyaKendala={setHanyaKendala} sembunyikan={sembunyikan}
+          setSembunyikan={setSembunyikan}
           hak={hak} setImporBuka={setImporBuka} itemTampil={itemTampil} peta={peta} sedangId={sedangId} aksi={aksi}
           setFormBagian={setFormBagian} setFormItem={setFormItem}
         />

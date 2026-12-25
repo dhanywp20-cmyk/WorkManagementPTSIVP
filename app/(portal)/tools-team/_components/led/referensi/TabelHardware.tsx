@@ -15,7 +15,9 @@ function TombolPanel({ h, mati, onKlik }: { h: Hardware; mati: boolean; onKlik: 
   if (mati) return <span className="whitespace-nowrap text-[11.5px] text-slate-600">{h.panel ? 'Buatan tim' : resmi ? 'Resmi' : 'Belum ada'}</span>;
   return (
     <button type="button" onClick={onKlik} title={beda ? `Gambar berisi ${lan} port LAN, kolom Port LAN ${h.port}. Samakan supaya gambarnya dipakai.` : `Susun colokan panel belakang ${h.nama}`}
-      className={`whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-[12px] font-bold ${beda ? 'border-amber-300 bg-amber-50 text-amber-900' : h.panel ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-white text-blue-700 hover:bg-blue-50'}`}>
+      className={`whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-[12px] font-bold ${beda
+        ? 'border-amber-300 bg-amber-50 text-amber-900'
+        : h.panel ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-white text-blue-700 hover:bg-blue-50'}`}>
       {beda ? `Gambar ${lan} LAN, beda` : h.panel || resmi ? 'Ubah gambar' : 'Buat gambar'}
     </button>
   );

@@ -61,7 +61,9 @@ export function HistoryPage({ user }: { user: User }) {
           {filtered.map(a => (
             <div key={a.id} className="stagger-item rounded-2xl border border-slate-200 shadow-xs p-5 flex items-center gap-5"
               style={{ background: '#ffffff' }}>
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-black text-white shrink-0 ${a.grading_status === 'pending_review' ? 'bg-linear-to-br from-amber-400 to-amber-600' : a.passed ? 'bg-linear-to-br from-emerald-400 to-emerald-600' : 'bg-linear-to-br from-rose-400 to-rose-600'}`}>
+              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-black text-white shrink-0 ${a.grading_status === 'pending_review'
+                ? 'bg-linear-to-br from-amber-400 to-amber-600'
+                : a.passed ? 'bg-linear-to-br from-emerald-400 to-emerald-600' : 'bg-linear-to-br from-rose-400 to-rose-600'}`}>
                 {a.grading_status === 'pending_review' ? '⏳' : (a.score?.toFixed(0) ?? '—')}
               </div>
               <div className="flex-1 min-w-0">

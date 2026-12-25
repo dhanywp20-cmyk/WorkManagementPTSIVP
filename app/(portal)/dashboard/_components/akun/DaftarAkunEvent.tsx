@@ -1,8 +1,8 @@
 'use client';
 
 import { Ikon } from '@/components/ui/Ikon';
-import { tglSingkat } from './KodeAcaraInline';
-import type { AkunEvent } from './KodeAcaraInline';
+import { tglSingkat } from './kode-acara';
+import type { AkunEvent } from './kode-acara';
 
 export interface DaftarAkunEventProps {
   daftar: AkunEvent[];

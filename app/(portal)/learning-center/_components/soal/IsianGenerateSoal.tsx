@@ -23,31 +23,34 @@ export interface IsianGenerateSoalProps {
   viewMaterials: Material[];
 }
 
-export function IsianGenerateSoal({ batchName, genCount, genDiff, genExtraPrompt, materials, pdfFile, pdfRef, selectedMat, setBatchName, setDialog, setGenCount, setGenDiff, setGenExtraPrompt, setPdfFile, setSelectedMat, viewMaterials }: IsianGenerateSoalProps) {
+export function IsianGenerateSoal({
+  batchName, genCount, genDiff, genExtraPrompt, materials, pdfFile, pdfRef, selectedMat, setBatchName, setDialog, setGenCount,
+  setGenDiff, setGenExtraPrompt, setPdfFile, setSelectedMat, viewMaterials,
+}: IsianGenerateSoalProps) {
   return (
     <>
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="col-span-2">
-          <label htmlFor="f-learning-center-components-questionspage-1" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+          <label htmlFor="buat-soal-nama-grup-batch" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
             Nama Grup / Batch
             <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">Optional</span>
           </label>
-          <input id="f-learning-center-components-questionspage-1" value={batchName} onChange={e => setBatchName(e.target.value)}
+          <input id="buat-soal-nama-grup-batch" value={batchName} onChange={e => setBatchName(e.target.value)}
             className="w-full border border-violet-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-violet-400 bg-white"
             placeholder="contoh: Instalasi Dasar, Troubleshooting Level 1, Quiz Minggu ke-3..." />
         </div>
         <div className="col-span-2">
-          <label htmlFor="f-learning-center-components-questionspage-2" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+          <label htmlFor="belajar-topik-khusus" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
             Topik Khusus
             <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">Optional</span>
           </label>
-          <textarea id="f-learning-center-components-questionspage-2" value={genExtraPrompt} onChange={e => setGenExtraPrompt(e.target.value)} rows={2}
+          <textarea id="belajar-topik-khusus" value={genExtraPrompt} onChange={e => setGenExtraPrompt(e.target.value)} rows={2}
             className="w-full border border-violet-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-violet-400 bg-white resize-none"
             placeholder="contoh: Fokus pada cara pemasangan LED indoor P2.5, atau khusus troubleshooting sinyal HDMI..." />
         </div>
         <div>
-          <label htmlFor="f-learning-center-components-questionspage-3" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Materi *</label>
-          <select id="f-learning-center-components-questionspage-3" value={selectedMat} onChange={e => setSelectedMat(e.target.value)}
+          <label htmlFor="buat-soal-materi" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Materi *</label>
+          <select id="buat-soal-materi" value={selectedMat} onChange={e => setSelectedMat(e.target.value)}
             className="w-full border border-violet-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-violet-400 bg-white">
             <option value="">-- Pilih Materi --</option>
             {(viewMaterials.length > 0 ? viewMaterials : materials).map(m =>
@@ -56,13 +59,13 @@ export function IsianGenerateSoal({ batchName, genCount, genDiff, genExtraPrompt
           </select>
         </div>
         <div>
-          <label htmlFor="f-learning-center-components-questionspage-4" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Jumlah Soal</label>
-          <input id="f-learning-center-components-questionspage-4" type="number" min={1} max={50} value={genCount} onChange={e => setGenCount(+e.target.value)}
+          <label htmlFor="buat-soal-jumlah-soal" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Jumlah Soal</label>
+          <input id="buat-soal-jumlah-soal" type="number" min={1} max={50} value={genCount} onChange={e => setGenCount(+e.target.value)}
             className="w-full border border-violet-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-violet-400 bg-white" />
         </div>
         <div>
-          <label htmlFor="f-learning-center-components-questionspage-5" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Tingkat Kesulitan</label>
-          <select id="f-learning-center-components-questionspage-5" value={genDiff} onChange={e => setGenDiff(e.target.value as any)}
+          <label htmlFor="buat-soal-tingkat-kesulitan" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Tingkat Kesulitan</label>
+          <select id="buat-soal-tingkat-kesulitan" value={genDiff} onChange={e => setGenDiff(e.target.value as any)}
             className="w-full border border-violet-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-violet-400 bg-white">
             <option value="mixed">Mixed (Campuran)</option>
             <option value="easy">Easy - Mudah</option>
@@ -71,10 +74,10 @@ export function IsianGenerateSoal({ batchName, genCount, genDiff, genExtraPrompt
           </select>
         </div>
         <div>
-          <label htmlFor="f-learning-center-components-questionspage-6" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+          <label htmlFor="belajar-upload-pdf-sementara-tidak" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
             Upload PDF <span className="text-[11px] font-normal text-violet-500 normal-case tracking-normal">(sementara, tidak disimpan)</span>
           </label>
-          <input id="f-learning-center-components-questionspage-6" ref={pdfRef} type="file" accept=".pdf" onChange={e => {
+          <input id="belajar-upload-pdf-sementara-tidak" ref={pdfRef} type="file" accept=".pdf" onChange={e => {
             const f = e.target.files?.[0] ?? null;
             if (f && f.size > MAX_PDF_BYTES) {
               setDialog({

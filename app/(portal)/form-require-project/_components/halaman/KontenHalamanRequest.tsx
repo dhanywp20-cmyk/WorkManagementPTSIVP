@@ -43,7 +43,10 @@ export function KontenHalamanRequest() {
           {isPTS ? (
             <>
               <MiniPieChart data={statusPieData} title="Status Distribution" icon="🥧"
-                activeFilter={(() => { const rev: Record<string,string> = { pending:'Pending', approved:'Approved', in_progress:'In Progress', completed:'Completed', rejected:'Rejected' }; return uraiPilihan(filterStatus).map(v => rev[v] ?? v); })()}
+                activeFilter={(() => {
+                  const rev: Record<string,string> = { pending:'Pending', approved:'Approved', in_progress:'In Progress', completed:'Completed', rejected:'Rejected' };
+                  return uraiPilihan(filterStatus).map(v => rev[v] ?? v);
+                })()}
                 onSliceClick={label => {
                   const map: Record<string, string> = { Pending: 'pending', Approved: 'approved', 'In Progress': 'in_progress', Completed: 'completed', Rejected: 'rejected' };
                   setFilterStatus(prev => tukarPilihanTeks(prev, map[label] || label));
@@ -87,20 +90,27 @@ export function KontenHalamanRequest() {
                 ['Status', filterStatus], ['Handler', filterHandler], ['Tahun', filterYear], ['Bulan', filterMonth]])} />
               {bisaKelolaRequest && (
                 <button onClick={() => { setSelectMode(m => !m); setSelectedIds(new Set()); }}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${selectMode ? 'bg-red-50 border-red-300 text-red-600' : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${selectMode
+                    ? 'bg-red-50 border-red-300 text-red-600'
+                    : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
                   {selectMode ? '✕ Batal' : '☑ Select'}
                 </button>
               )}
               <button onClick={fetchRequests} disabled={loading}
                 className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all hover:bg-gray-100 border border-gray-200 text-gray-600 disabled:opacity-60" style={{ background: 'white' }}>
-                <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
                 Refresh
               </button>
             </div>
           </div>
 
           <FilterRequest
-            availableYears={availableYears} filterHandler={filterHandler} filterMonth={filterMonth} filterStatus={filterStatus} filterYear={filterYear} ptsMembersList={ptsMembersList} searchQuery={searchQuery} searchSales={searchSales} setFilterHandler={setFilterHandler} setFilterMonth={setFilterMonth} setFilterStatus={setFilterStatus} setFilterYear={setFilterYear} setSearchQuery={setSearchQuery} setSearchSales={setSearchSales}
+            availableYears={availableYears} filterHandler={filterHandler} filterMonth={filterMonth} filterStatus={filterStatus}
+            filterYear={filterYear} ptsMembersList={ptsMembersList} searchQuery={searchQuery} searchSales={searchSales}
+            setFilterHandler={setFilterHandler} setFilterMonth={setFilterMonth} setFilterStatus={setFilterStatus}
+            setFilterYear={setFilterYear} setSearchQuery={setSearchQuery} setSearchSales={setSearchSales}
           />
 
           {selectMode && bisaKelolaRequest && selectedIds.size > 0 && (
@@ -120,35 +130,71 @@ export function KontenHalamanRequest() {
             <div className="px-3 py-1.5 sm:px-6 sm:py-2.5 border-b border-gray-100 flex flex-wrap gap-1.5 sm:gap-2 items-center" style={{ background: 'rgba(255,255,255,0.97)' }}>
               <span className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Filter Aktif:</span>
               {filterStatus !== 'all' && (
-                <button onClick={() => setFilterStatus('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#d97706' }}>Status: {teksPilihan(filterStatus)} ✕</button>
+                <button
+                  onClick={() => setFilterStatus('all')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#d97706' }}
+                >Status: {teksPilihan(filterStatus)} ✕</button>
               )}
               {filterYear !== 'all' && (
-                <button onClick={() => setFilterYear('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#0891b2' }}>Year: {filterYear} ✕</button>
+                <button
+                  onClick={() => setFilterYear('all')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#0891b2' }}
+                >Year: {filterYear} ✕</button>
               )}
               {filterMonth !== 'all' && (
-                <button onClick={() => setFilterMonth('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#0e7490' }}>Bulan: {filterMonth} ✕</button>
+                <button
+                  onClick={() => setFilterMonth('all')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#0e7490' }}
+                >Bulan: {filterMonth} ✕</button>
               )}
               {filterHandler !== 'all' && (
-                <button onClick={() => setFilterHandler('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#7c3aed' }}>Handler: {teksPilihan(filterHandler)} ✕</button>
+                <button
+                  onClick={() => setFilterHandler('all')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#7c3aed' }}
+                >Handler: {teksPilihan(filterHandler)} ✕</button>
               )}
               {filterDivision !== 'all' && (
-                <button onClick={() => setFilterDivision('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#ec4899' }}>Division: {teksPilihan(filterDivision)} ✕</button>
+                <button
+                  onClick={() => setFilterDivision('all')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#ec4899' }}
+                >Division: {teksPilihan(filterDivision)} ✕</button>
               )}
               {filterKebutuhan !== 'all' && (
-                <button onClick={() => setFilterKebutuhan('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#0d9488' }}>Kebutuhan: {teksPilihan(filterKebutuhan)} ✕</button>
+                <button
+                  onClick={() => setFilterKebutuhan('all')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#0d9488' }}
+                >Kebutuhan: {teksPilihan(filterKebutuhan)} ✕</button>
               )}
               {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#475569' }}>Search: {searchQuery} ✕</button>
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#475569' }}
+                >Search: {searchQuery} ✕</button>
               )}
               {searchSales && (
-                <button onClick={() => setSearchSales('')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#475569' }}>Sales: {searchSales} ✕</button>
+                <button
+                  onClick={() => setSearchSales('')}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                  style={{ background: '#475569' }}
+                >Sales: {searchSales} ✕</button>
               )}
               <button onClick={() => { 
                 setFilterStatus('all'); setFilterYear('all'); setFilterMonth('all'); 
                 setFilterHandler('all'); setFilterDivision('all'); setFilterKebutuhan('all'); setSearchQuery(''); setSearchSales('');
                 try { ['frp_filterStatus','frp_filterYear','frp_filterMonth','frp_filterHandler','frp_filterDivision','frp_filterKebutuhan','frp_searchQuery','frp_searchSales'].forEach(k => sessionStorage.removeItem(k)); } catch {}
               }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{ background: 'rgba(220,38,38,0.12)', color: '#dc2626', border: '1px solid rgba(220,38,38,0.25)' }}><IkonTeks nama="🗑" />Reset Semua</button>
+                className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{
+                  background: 'rgba(220,38,38,0.12)',
+                  color: '#dc2626',
+                  border: '1px solid rgba(220,38,38,0.25)',
+                }}><IkonTeks nama="🗑" />Reset Semua</button>
             </div>
           )}
           {tampilan === 'papan' ? <PapanRequest /> : <DaftarRequest />}

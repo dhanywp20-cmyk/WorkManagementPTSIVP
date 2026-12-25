@@ -37,7 +37,9 @@ export function OverdueSettingModal({
           <div className="flex gap-2 mt-2">
             {[24, 48, 72, 96].map((h) => (
               <button key={h} type="button" onClick={() => setOverdueForm({ due_hours: String(h) })}
-                className={`flex-1 py-1 rounded-kontrol text-xs font-bold border transition-all ${overdueForm.due_hours === String(h) ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>
+                className={`flex-1 py-1 rounded-kontrol text-xs font-bold border transition-all ${overdueForm.due_hours === String(h)
+                  ? 'bg-slate-800 text-white border-slate-800'
+                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>
                 {h}j{h === 48 ? ' (default)' : ''}
               </button>
             ))}

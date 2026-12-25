@@ -91,7 +91,15 @@ export function useAksiPersetujuan({
     if (error) { notify('error', 'Gagal approve: ' + error.message); return; }
     if (!allApproved) {
       notify('success', 'Approve Anda tersimpan. Menunggu approve Sales Internal brand satunya (Kedua Brand).');
-      logAudit({ user_id: currentUser.id, user_name: currentUser.full_name, action: 'approve', module: 'project', target_id: req.id, target_name: req.project_name, notes: 'Internal review approved (menunggu reviewer kedua)' }).catch(() => {});
+      logAudit({
+        user_id: currentUser.id,
+        user_name: currentUser.full_name,
+        action: 'approve',
+        module: 'project',
+        target_id: req.id,
+        target_name: req.project_name,
+        notes: 'Internal review approved (menunggu reviewer kedua)',
+      }).catch(() => {});
       fetchRequests();
       if (selectedRequest?.id === req.id) setSelectedRequest({ ...req, ...(patch as Partial<ProjectRequest>) });
       return;
@@ -107,7 +115,17 @@ export function useAksiPersetujuan({
         `Request dari *${req.sales_name}* untuk *${req.project_name}* sudah di-review oleh *${currentUser.full_name}* - silakan diproses/di-assign.\n` +
         `🔗 ${appLink()}`;
       await Promise.allSettled((admins ?? []).filter((a) => a.phone_number).map((a) => sendWANotif({ type: 'reminder_wa', target: a.phone_number, message: msg, event: 'project.approval_needed' })));
-      (admins ?? []).forEach((a) => { if (a.id) void createNotification({ user_id: a.id, type: 'project', title: '✅ Request lolos review Sales Internal', body: `${req.sales_name} - ${req.project_name}`, action_url: '/form-require-project', ref_id: req.id, created_by: currentUser.full_name }); });
+      (admins ?? []).forEach((a) => {
+        if (a.id) void createNotification({
+          user_id: a.id,
+          type: 'project',
+          title: '✅ Request lolos review Sales Internal',
+          body: `${req.sales_name} - ${req.project_name}`,
+          action_url: '/form-require-project',
+          ref_id: req.id,
+          created_by: currentUser.full_name,
+        });
+      });
     } catch { }
   };
 
@@ -117,7 +135,13 @@ export function useAksiPersetujuan({
     const { error } = await supabase.from('project_requests').update({ status: 'pending', rejection_reason: null }).eq('id', req.id);
     if (error) { notify('error', 'Gagal re-submit: ' + error.message); return; }
     notify('success', 'Request berhasil di-submit ulang.');
-    await supabase.from('project_messages').insert([{ request_id: req.id, sender_id: currentUser.id, sender_name: currentUser.full_name, sender_role: currentUser.role ?? '', message: `🔄 Request di-submit ulang oleh ${currentUser.full_name}.` }]);
+    await supabase.from('project_messages').insert([{
+      request_id: req.id,
+      sender_id: currentUser.id,
+      sender_name: currentUser.full_name,
+      sender_role: currentUser.role ?? '',
+      message: `🔄 Request di-submit ulang oleh ${currentUser.full_name}.`,
+    }]);
     fetchRequests();
     if (selectedRequest?.id === req.id) fetchMessages(req.id);
     logAudit({ user_id: currentUser.id, user_name: currentUser.full_name, action: 'resubmit', module: 'project', target_id: req.id, target_name: req.project_name }).catch(() => {});

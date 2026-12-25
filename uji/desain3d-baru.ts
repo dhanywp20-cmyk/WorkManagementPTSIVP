@@ -21,7 +21,7 @@ cek('dasar diset supaya desain baru tidak dianggap berubah', /setDasar\(ambilKun
 cek('riwayat undo dimulai ulang dengan nilai yang sama', /riwayat\.mulaiBaru\(\{ ruang: r, benda: kosong \}\)/.test(fn));
 cek('lepas dari desain server (Simpan membuat berkas baru)', /setDesainAktif\(null\)/.test(fn) && /setAsal\(\{ jenis: 'baru' \}\)/.test(fn));
 cek('parameter ?desain= dibuang dari URL', /searchParams\.delete\('desain'\)/.test(fn) && /history\.replaceState/.test(fn));
-cek('desainBaru diekspor dari useAksiDesain', /return \{ desainBaru,/.test(aksi));
+cek('desainBaru diekspor dari useAksiDesain', /return \{\s*desainBaru,/.test(aksi));
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);

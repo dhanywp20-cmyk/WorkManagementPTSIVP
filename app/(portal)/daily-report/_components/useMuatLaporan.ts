@@ -59,7 +59,7 @@ export function useMuatLaporan({
       setLiveTickets(tick);
     } catch { }
     setLiveLoading(false);
-  }, [currentUser, lihatSemua, teamUsers, filterDate, filterUser]);
+  }, [currentUser, setLiveLoading, lihatSemua, teamUsers, filterDate, filterUser, setLiveReminders, setLiveTickets]);
 
   const loadReports = useCallback(async () => {
     if (!currentUser) return;
@@ -67,6 +67,6 @@ export function useMuatLaporan({
       const data = await fetchReports({ date: filterDate || undefined, userId: filterUser || undefined, isAdmin: lihatSemua, currentUserId: currentUser.id });
       setReports(data);
     } catch { }
-  }, [currentUser, filterDate, filterUser, lihatSemua]);
+  }, [currentUser, filterDate, filterUser, lihatSemua, setReports]);
   return { loadTeamUsers, loadGuestUsers, loadLiveData, loadReports };
 }

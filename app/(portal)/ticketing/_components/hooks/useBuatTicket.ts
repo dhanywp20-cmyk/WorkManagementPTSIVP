@@ -37,20 +37,20 @@ export function useBuatTicket({
   const [newTicket, setNewTicket] = useState<NewTicketForm>(formTiketAwal());
 
   const createTicket = async () => {
-    if (!newTicket.project_name || !newTicket.issue_case) { notify("error", "Project name and Issue case must be filled."); return; }
+    if (!newTicket.project_name || !newTicket.issue_case) { notify("error", "Nama project dan issue wajib diisi."); return; }
     const isElevated = currentUser?.role === "admin" || currentUser?.role === "superadmin" || isManagerPTS;
     if (isElevated && !newTicket.assign_name) { notify("error", "Tentukan penanganan: pilih Team PTS, Supervisor, atau kerjakan sendiri."); return; }
     try {
       setUploading(true);
       setShowLoadingPopup(true);
-      setLoadingMessage("Saving new ticket...");
+      setLoadingMessage("Menyimpan ticket baru...");
       let photoUrl = "", photoName = "";
       if (newTicket.photo) {
         const ALLOWED_IMG = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
         const MAX_IMG_MB = 5;
         if (!ALLOWED_IMG.includes(newTicket.photo.type)) { notify("error", "Foto hanya boleh format JPG, PNG, atau WebP."); setUploading(false); setShowLoadingPopup(false); return; }
         if (newTicket.photo.size > MAX_IMG_MB * 1024 * 1024) { notify("error", `Ukuran foto maksimal ${MAX_IMG_MB}MB.`); setUploading(false); setShowLoadingPopup(false); return; }
-        setLoadingMessage("Uploading photo...");
+        setLoadingMessage("Mengunggah foto...");
         try {
           const compressed = await compressImage(newTicket.photo);
           const ext = compressed.name.split('.').pop()?.toLowerCase() ?? 'jpg';
@@ -60,9 +60,9 @@ export function useBuatTicket({
           const { data } = supabase.storage.from("ticket-photos").getPublicUrl(`photos/${fileName}`);
           photoUrl = data.publicUrl;
           photoName = newTicket.photo.name;
-        } catch (uploadErr) { throw new Error(`Failed to upload photo: ${pesanGalat(uploadErr)}`); }
+        } catch (uploadErr) { throw new Error(`Gagal mengunggah foto: ${pesanGalat(uploadErr)}`); }
       }
-      setLoadingMessage("Saving new ticket...");
+      setLoadingMessage("Menyimpan ticket baru...");
       const rawAssign = isElevated ? (newTicket.assign_name || "") : "";
       const isRoute = rawAssign.startsWith("SUP::");
       const routeSup = isRoute ? rawAssign.split("::") : null;
@@ -163,7 +163,17 @@ export function useBuatTicket({
               )
             );
             if (insertedTicket?.id) {
-              approvers.forEach(a => { if (a.id) void createNotification({ user_id: a.id, type: 'ticket', title: '🔔 Ticket baru menunggu approval', body: `${newTicket.project_name} - ${newTicket.issue_case}`, action_url: '/ticketing', ref_id: insertedTicket.id, created_by: currentUser?.full_name || '' }); });
+              approvers.forEach(a => {
+                if (a.id) void createNotification({
+                  user_id: a.id,
+                  type: 'ticket',
+                  title: '🔔 Ticket baru menunggu approval',
+                  body: `${newTicket.project_name} - ${newTicket.issue_case}`,
+                  action_url: '/ticketing',
+                  ref_id: insertedTicket.id,
+                  created_by: currentUser?.full_name || '',
+                });
+              });
             }
           }
         } catch { }
@@ -196,9 +206,25 @@ export function useBuatTicket({
           const { data: supUser } = supMember?.username
             ? await supabase.from("users").select("id, phone_number, full_name").eq("username", supMember.username).maybeSingle()
             : { data: null };
-          if (supUser?.id) void createNotification({ user_id: supUser.id, type: 'ticket', title: '🎯 Ticket perlu Anda assign', body: `${newTicket.project_name} - ${newTicket.issue_case}`, action_url: '/ticketing', ref_id: insertedTicket.id, created_by: currentUser?.full_name || '' });
+          if (supUser?.id) void createNotification({
+            user_id: supUser.id,
+            type: 'ticket',
+            title: '🎯 Ticket perlu Anda assign',
+            body: `${newTicket.project_name} - ${newTicket.issue_case}`,
+            action_url: '/ticketing',
+            ref_id: insertedTicket.id,
+            created_by: currentUser?.full_name || '',
+          });
           if (supUser?.phone_number) {
-            const waMsg = ["🎯 *Ticket Perlu Di-assign ke Tim*", "━━━━━━━━━━━━━━━━━━", `Halo *${supUser.full_name || supName}*, ${currentUser?.full_name} meneruskan ticket. Silakan assign ke anggota tim / kerjakan sendiri:`, `📌 *Project :* ${newTicket.project_name}`, `⚠️ *Issue   :* ${newTicket.issue_case}`, "━━━━━━━━━━━━━━━━━━", `🔗 ${appLink()}`].join("\n");
+            const waMsg = [
+              "🎯 *Ticket Perlu Di-assign ke Tim*",
+              "━━━━━━━━━━━━━━━━━━",
+              `Halo *${supUser.full_name || supName}*, ${currentUser?.full_name} meneruskan ticket. Silakan assign ke anggota tim / kerjakan sendiri:`,
+              `📌 *Project :* ${newTicket.project_name}`,
+              `⚠️ *Issue   :* ${newTicket.issue_case}`,
+              "━━━━━━━━━━━━━━━━━━",
+              `🔗 ${appLink()}`,
+            ].join("\n");
             await sendWANotif({ type: "reminder_wa", event: "ticket.routed_supervisor", target: supUser.phone_number, message: waMsg });
           }
         } catch { }

@@ -18,7 +18,7 @@ const sumber: Record<string, string> = {
   'lib/checklist/inti.ts (link tim isi checklist)': 'lib/checklist/inti.ts',
   'ModalShare (link lihat saja)': 'app/(portal)/project-progress/_components/ModalShare.tsx',
   'ics-jadwal (.ics jadwal)': 'app/(portal)/reminder-schedule/_components/data/ics-jadwal.ts',
-  'modal-kode-acara (link daftar)': 'app/(portal)/dashboard/_components/akun/KodeAcaraInline.tsx',
+  'modal-kode-acara (link daftar)': 'app/(portal)/dashboard/_components/akun/useKodeAcara.ts',
 };
 for (const [nama, f] of Object.entries(sumber)) {
   const t = readFileSync(f, 'utf8');

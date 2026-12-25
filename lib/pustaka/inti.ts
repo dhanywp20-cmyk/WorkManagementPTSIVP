@@ -47,7 +47,13 @@ export const JENIS_PUSTAKA: JenisPustaka[] = [
     { k: 'sumber', l: 'Sumber cahaya', tipe: 'pilih', opsi: [{ v: 'laser', l: 'Laser' }, { v: 'lampu', l: 'Lampu' }, { v: 'led', l: 'LED' }] },
     { k: 'watt', l: 'Daya', tipe: 'angka', satuan: 'W', min: 0, maks: 10000 }, ...BADAN_FISIK, CATATAN] },
   { v: 'speaker', l: 'Speaker', ikon: '🔊', kelompok: 'produk', ket: 'Dipakai Kalkulator AV › Audio (sensitivitas, sudut, tap line).', bidang: [
-    MEREK, { k: 'tipe', l: 'Tipe', tipe: 'pilih', kolom: true, opsi: [{ v: 'plafon', l: 'Plafon' }, { v: 'dinding', l: 'Dinding / box' }, { v: 'kolom', l: 'Kolom' }, { v: 'line-array', l: 'Line array' }, { v: 'subwoofer', l: 'Subwoofer' }] },
+    MEREK, {
+      k: 'tipe',
+      l: 'Tipe',
+      tipe: 'pilih',
+      kolom: true,
+      opsi: [{ v: 'plafon', l: 'Plafon' }, { v: 'dinding', l: 'Dinding / box' }, { v: 'kolom', l: 'Kolom' }, { v: 'line-array', l: 'Line array' }, { v: 'subwoofer', l: 'Subwoofer' }],
+    },
     { k: 'sensitivitas', l: 'Sensitivitas (1 W/1 m)', tipe: 'angka', satuan: 'dB', min: 70, maks: 120, wajib: true, kolom: true },
     { k: 'sudut', l: 'Sudut sebaran', tipe: 'angka', satuan: '°', min: 10, maks: 180, kolom: true },
     { k: 'ohm', l: 'Impedansi', tipe: 'angka', satuan: 'Ω', min: 1, maks: 64 },

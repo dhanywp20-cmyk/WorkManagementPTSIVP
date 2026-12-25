@@ -79,11 +79,15 @@ export const BarisBarang = memo(function BarisBarang({ it, no, ubah, foto = TANP
       <span className="hidden sm:block text-[13px] tabular-nums text-slate-700 wrap-break-word">{jumlah}</span>
       <div className="flex gap-1.5 justify-end sm:justify-center" role="group" aria-label={`Hasil cek ${it.nama}`}>
         <button type="button" onClick={() => atur('ok')} aria-pressed={it.status === 'ok'} title="Sesuai / ada"
-          className={`w-10 h-10 sm:w-9 sm:h-9 grid place-items-center rounded-lg border transition-colors ${it.status === 'ok' ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-200 text-slate-400 hover:text-emerald-700 hover:border-emerald-300'}`}>
+          className={`w-10 h-10 sm:w-9 sm:h-9 grid place-items-center rounded-lg border transition-colors ${it.status === 'ok'
+            ? 'bg-emerald-600 border-emerald-600 text-white'
+            : 'bg-white border-slate-200 text-slate-400 hover:text-emerald-700 hover:border-emerald-300'}`}>
           <Check size={18} strokeWidth={2.75} />
         </button>
         <button type="button" onClick={() => atur('tidak')} aria-pressed={it.status === 'tidak'} title="Tidak sesuai / tidak ada"
-          className={`w-10 h-10 sm:w-9 sm:h-9 grid place-items-center rounded-lg border transition-colors ${it.status === 'tidak' ? 'bg-rose-600 border-rose-600 text-white' : 'bg-white border-slate-200 text-slate-400 hover:text-rose-700 hover:border-rose-300'}`}>
+          className={`w-10 h-10 sm:w-9 sm:h-9 grid place-items-center rounded-lg border transition-colors ${it.status === 'tidak'
+            ? 'bg-rose-600 border-rose-600 text-white'
+            : 'bg-white border-slate-200 text-slate-400 hover:text-rose-700 hover:border-rose-300'}`}>
           <X size={18} strokeWidth={2.75} />
         </button>
       </div>

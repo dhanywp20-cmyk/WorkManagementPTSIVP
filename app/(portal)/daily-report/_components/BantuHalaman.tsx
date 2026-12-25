@@ -100,7 +100,9 @@ export function SalesDrop({ value, division, guests, onChange }: { value: string
         style={{ ...inp, borderColor: open ? 'rgba(220,38,38,0.5)' : 'rgba(0,0,0,0.12)' }}
         onClick={() => { setOpen(o => !o); if (!open) setQ(''); }}>
         {value ? <span className="font-semibold text-slate-800">{value}{division && <span className="font-normal text-red-600"> · {division}</span>}</span> : <span className="text-slate-500">-- Pilih Sales --</span>}
-        <svg aria-hidden="true" focusable="false" className={`w-4 h-4 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+        <svg aria-hidden="true" focusable="false" className={`w-4 h-4 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
       </div>
       {open && (
         <>

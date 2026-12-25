@@ -28,18 +28,29 @@ export interface TabProdukInlineProps {
   toggleProdTeamType: (tt: string) => void;
 }
 
-export function TabProdukInline({ activeTab, allUsers, getSupervisorsForTeam, handleAddProdSup, handleDeleteProdSup, handleSaveManager, handleToggleInternalSales, internalSearch, managerUserId, prodTeamMaps, prodTeamTypes, prodType, saving, savingInternal, savingMgr, setInternalSearch, setManagerUserId, setProdType, toggleProdTeamType }: TabProdukInlineProps) {
+export function TabProdukInline({
+  activeTab, allUsers, getSupervisorsForTeam, handleAddProdSup, handleDeleteProdSup, handleSaveManager, handleToggleInternalSales,
+  internalSearch, managerUserId, prodTeamMaps, prodTeamTypes, prodType, saving, savingInternal, savingMgr, setInternalSearch,
+  setManagerUserId, setProdType, toggleProdTeamType,
+}: TabProdukInlineProps) {
   return (
     <>
       {activeTab === 'product' && (
         <div className="p-5 space-y-5">
           <div className="p-4 rounded-xl border border-rose-200 bg-rose-50">
             <p className="text-xs font-bold text-rose-700 mb-1"><IkonTeks nama="🎯" />Routing Tipe Produk → Tim</p>
-            <Keterangan className="ml-1">Request diarahkan otomatis ke Supervisor tim sesuai tipe produk (Supervisor dicari live dari Struktur Organisasi, bukan hardcode nama). "LED &amp; LCD" boleh diarahkan ke 2 tim sekaligus (keduanya di-notify, 1 tim yang eksekusi).</Keterangan>
+            <Keterangan className="ml-1">
+              Request diarahkan otomatis ke Supervisor tim sesuai tipe produk (Supervisor dicari live dari Struktur Organisasi, bukan hardcode nama). "LED &amp; LCD" boleh diarahkan ke 2 tim sekaligus (keduanya di-notify, 1 tim yang eksekusi).
+            </Keterangan>
             <div className="grid grid-cols-1 formulir:grid-cols-3 gap-3">
               <div>
-                <label htmlFor="f-dashboard-components-modal-user-7" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Tipe Produk</label>
-                <select id="f-dashboard-components-modal-user-7" value={prodType} onChange={e => setProdType(e.target.value)} className="w-full border border-rose-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-rose-200 bg-white">
+                <label htmlFor="dasbor-tipe-produk" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Tipe Produk</label>
+                <select
+                  id="dasbor-tipe-produk"
+                  value={prodType}
+                  onChange={e => setProdType(e.target.value)}
+                  className="w-full border border-rose-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-rose-200 bg-white"
+                >
                   <option value="">-- Pilih Tipe --</option>
                   {PRODUCT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
@@ -59,7 +70,9 @@ export function TabProdukInline({ activeTab, allUsers, getSupervisorsForTeam, ha
                 </div>
               </div>
             </div>
-            <button onClick={handleAddProdSup} disabled={saving} className="mt-3 px-5 py-2 bg-rose-600 text-white rounded-lg text-sm font-bold hover:bg-rose-700 disabled:opacity-50 transition-all">{saving ? '...' : '💾 Simpan Routing'}</button>
+            <button onClick={handleAddProdSup} disabled={saving} className="mt-3 px-5 py-2 bg-rose-600 text-white rounded-lg text-sm font-bold hover:bg-rose-700 disabled:opacity-50 transition-all">
+              {saving ? '...' : '💾 Simpan Routing'}
+            </button>
             <div className="mt-4 space-y-2">
               {prodTeamMaps.length === 0 ? <p className="text-[11px] text-slate-500">Belum ada routing tipe produk.</p> : prodTeamMaps.map(m => (
                 <div key={m.id} className="bg-white border border-rose-200 rounded-lg px-3 py-2">
@@ -70,7 +83,9 @@ export function TabProdukInline({ activeTab, allUsers, getSupervisorsForTeam, ha
                       {m.team_types.map(tt => <span key={tt} className="font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-sm">{tt.replace('Team PTS ', '')}</span>)}
                     </div>
                     <button aria-label="Hapus" onClick={() => handleDeleteProdSup(m.id)} className="text-rose-300 hover:text-red-500 transition-colors" title="Hapus">
-                      <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                      <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
                     </button>
                   </div>
                   <div className="mt-1 text-[11px] text-slate-500">
@@ -85,11 +100,18 @@ export function TabProdukInline({ activeTab, allUsers, getSupervisorsForTeam, ha
             <p className="text-xs font-bold text-amber-700 mb-1"><IkonTeks nama="👑" />Akun Manager (gerbang approval)</p>
             <Keterangan className="ml-1">Manager yang wajib approve sebelum request turun ke supervisor. Untuk sekarang boleh sama dengan Admin (Dhany); bisa dialihkan ke akun lain kapan saja.</Keterangan>
             <div className="flex gap-3">
-              <select aria-label="-- Pilih Akun Manager --" value={managerUserId} onChange={e => setManagerUserId(e.target.value)} className="flex-1 min-w-0 border border-amber-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-amber-200 bg-white">
+              <select
+                aria-label="-- Pilih Akun Manager --"
+                value={managerUserId}
+                onChange={e => setManagerUserId(e.target.value)}
+                className="flex-1 min-w-0 border border-amber-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-amber-200 bg-white"
+              >
                 <option value="">-- Pilih Akun Manager --</option>
                 {allUsers.filter(u => u.jabatan === 'Manager' || ['admin', 'superadmin'].includes((u.role || '').toLowerCase())).map(u => <option key={u.id} value={u.id}>{u.full_name}{u.jabatan ? ` (${u.jabatan})` : ''}</option>)}
               </select>
-              <button onClick={handleSaveManager} disabled={savingMgr} className="px-5 py-2 bg-amber-600 text-white rounded-lg text-sm font-bold hover:bg-amber-700 disabled:opacity-50 transition-all">{savingMgr ? '...' : '💾 Simpan'}</button>
+              <button onClick={handleSaveManager} disabled={savingMgr} className="px-5 py-2 bg-amber-600 text-white rounded-lg text-sm font-bold hover:bg-amber-700 disabled:opacity-50 transition-all">
+                {savingMgr ? '...' : '💾 Simpan'}
+              </button>
             </div>
           </div>
 

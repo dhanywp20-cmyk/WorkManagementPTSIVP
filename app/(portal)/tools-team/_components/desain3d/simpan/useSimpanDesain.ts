@@ -11,7 +11,12 @@ import type { KeadaanDesain } from '../useKeadaanDesain';
 import { ambilKunci, type DesainTim, KUNCI_SIMPAN, RUANG_AWAL } from '../useKeadaanDesain';
 
 export function useSimpanDesain(K: KeadaanDesain) {
-  const { asideRef, benda, bendaRef, desainAktif, gambarLayar, impor, legendaKabel, mesin, modal, modelImpor, namaDesain, panel, pilih, riwayat, ruang, ruangRef, setAsal, setBenda, setDaftarTim, setDasar, setDesainAktif, setGalat, setKonfirmasi, setLihatVersi, setModal, setNamaDesain, setPesan, setPilih, setRuang, setSibukSimpan, setStatusSimpan, setTersimpan, setVersiGambar, sisi, tersimpan } = K;
+  const {
+    asideRef, benda, bendaRef, desainAktif, gambarLayar, impor, legendaKabel, mesin, modal, modelImpor, namaDesain, panel, pilih,
+    riwayat, ruang, ruangRef, setAsal, setBenda, setDaftarTim, setDasar, setDesainAktif, setGalat, setKonfirmasi, setLihatVersi,
+    setModal, setNamaDesain, setPesan, setPilih, setRuang, setSibukSimpan, setStatusSimpan, setTersimpan, setVersiGambar, sisi,
+    tersimpan,
+  } = K;
   const gambarKeDataUrl = (t: T.Texture): string | null => {
     try {
       const img = t.image as { width: number; height: number } & CanvasImageSource;

@@ -6,7 +6,43 @@ import { Ikon } from '@/components/ui/Ikon';
 export interface KartuPeripheralDetailProps {
   ChipDisplay: ({ items }: { items: (string | undefined)[]; }) => JSX.Element;
   YNDisplay: ({ value, label }: { value: string; label: string; }) => JSX.Element;
-  dr: { room_name: string; kebutuhan: string[]; kebutuhan_other: string; solution_product: string[]; solution_other: string; layout_signage: string[]; jaringan_cms: string[]; jumlah_input: string; jumlah_output: string; source: string[]; source_other: string; camera_conference: string; camera_jumlah: string; camera_tracking: string[]; audio_system: string; audio_mixer: string; audio_detail: string[]; wallplate_input: string; wallplate_jumlah: string; tabletop_input: string; tabletop_jumlah: string; wireless_presentation: string; wireless_mode: string[]; wireless_dongle: string; controller_automation: string; controller_type: string[]; ukuran_ruangan: string; suggest_tampilan: string; keterangan_lain: string; brand_display: string | undefined; brand_display_pic_name: string | undefined; brand_display_2: string | undefined; brand_display_2_pic_name: string | undefined; brand_middleware: string | undefined; brand_middleware_pic_name: string | undefined; };
+  dr: {
+    room_name: string;
+    kebutuhan: string[];
+    kebutuhan_other: string;
+    solution_product: string[];
+    solution_other: string;
+    layout_signage: string[];
+    jaringan_cms: string[];
+    jumlah_input: string;
+    jumlah_output: string;
+    source: string[];
+    source_other: string;
+    camera_conference: string;
+    camera_jumlah: string;
+    camera_tracking: string[];
+    audio_system: string;
+    audio_mixer: string;
+    audio_detail: string[];
+    wallplate_input: string;
+    wallplate_jumlah: string;
+    tabletop_input: string;
+    tabletop_jumlah: string;
+    wireless_presentation: string;
+    wireless_mode: string[];
+    wireless_dongle: string;
+    controller_automation: string;
+    controller_type: string[];
+    ukuran_ruangan: string;
+    suggest_tampilan: string;
+    keterangan_lain: string;
+    brand_display: string | undefined;
+    brand_display_pic_name: string | undefined;
+    brand_display_2: string | undefined;
+    brand_display_2_pic_name: string | undefined;
+    brand_middleware: string | undefined;
+    brand_middleware_pic_name: string | undefined;
+  };
 }
 
 export function KartuPeripheralDetail({ ChipDisplay, YNDisplay, dr }: KartuPeripheralDetailProps) {
@@ -25,7 +61,10 @@ export function KartuPeripheralDetail({ ChipDisplay, YNDisplay, dr }: KartuPerip
             <YNDisplay value={dr.camera_conference||'No'} label="Camera Conference" />
             {dr.camera_conference === 'Yes' && (
               <div className="ml-4 pl-4 border-l-2 border-teal-200 space-y-2 mt-2">
-                <div><label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Camera</label><p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.camera_jumlah||'—'}</p></div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Jumlah Camera</label>
+                  <p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.camera_jumlah||'—'}</p>
+                </div>
                 <div><label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Camera Tracking</label><ChipDisplay items={dr.camera_tracking||[]} /></div>
               </div>
             )}
@@ -35,7 +74,10 @@ export function KartuPeripheralDetail({ ChipDisplay, YNDisplay, dr }: KartuPerip
             <YNDisplay value={dr.audio_system||'No'} label="Audio System" />
             {dr.audio_system === 'Yes' && (
               <div className="ml-4 pl-4 border-l-2 border-teal-200 space-y-2 mt-2">
-                <div><label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Mixer / DSP</label><p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.audio_mixer||'—'}</p></div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Mixer / DSP</label>
+                  <p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.audio_mixer||'—'}</p>
+                </div>
                 <div><label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Audio Detail</label><ChipDisplay items={dr.audio_detail||[]} /></div>
               </div>
             )}
@@ -43,12 +85,16 @@ export function KartuPeripheralDetail({ ChipDisplay, YNDisplay, dr }: KartuPerip
 
           <div>
             <YNDisplay value={dr.wallplate_input||'No'} label="Wallplate Input" />
-            {dr.wallplate_input === 'Yes' && <div className="ml-4 pl-4 border-l-2 border-teal-200 mt-1"><p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.wallplate_jumlah||'—'}</p></div>}
+            {dr.wallplate_input === 'Yes' && <div className="ml-4 pl-4 border-l-2 border-teal-200 mt-1">
+              <p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.wallplate_jumlah||'—'}</p>
+            </div>}
           </div>
 
           <div>
             <YNDisplay value={dr.tabletop_input||'No'} label="Tabletop Input" />
-            {dr.tabletop_input === 'Yes' && <div className="ml-4 pl-4 border-l-2 border-teal-200 mt-1"><p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.tabletop_jumlah||'—'}</p></div>}
+            {dr.tabletop_input === 'Yes' && <div className="ml-4 pl-4 border-l-2 border-teal-200 mt-1">
+              <p className="text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">{dr.tabletop_jumlah||'—'}</p>
+            </div>}
           </div>
 
           <div>

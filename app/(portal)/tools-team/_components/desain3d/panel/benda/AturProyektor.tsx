@@ -199,7 +199,9 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
                   {pesanShift?.id === b.id && pesanShift.teks && <p className="text-[12px] font-semibold text-amber-800">{pesanShift.teks}</p>}
                   {(bs.lewatV || bs.lewatH) && (
                     <p className="text-[12px] font-semibold text-rose-700">
-                      Lens shift melebihi kemampuan lensa ({bs.lewatV ? `vertikal ${Math.round(offsetLensaDari(b) * 100)}% di luar +${persen(bs.atas) ?? '∞'}/−${persen(bs.bawah) ?? '∞'}%` : ''}{bs.lewatV && bs.lewatH ? '; ' : ''}{bs.lewatH ? `horizontal ${Math.round(geserLensaDari(b) * 100)}% di luar ±${persen(bs.h)}%` : ''}) - geser proyektor atau pakai tilt.
+                      Lens shift melebihi kemampuan lensa ({bs.lewatV
+                        ? `vertikal ${Math.round(offsetLensaDari(b) * 100)}% di luar +${persen(bs.atas) ?? '∞'}/−${persen(bs.bawah) ?? '∞'}%`
+                        : ''}{bs.lewatV && bs.lewatH ? '; ' : ''}{bs.lewatH ? `horizontal ${Math.round(geserLensaDari(b) * 100)}% di luar ±${persen(bs.h)}%` : ''}) - geser proyektor atau pakai tilt.
                     </p>
                   )}
                   {bs.lewatGabungan && (
@@ -212,7 +214,10 @@ export function AturProyektor({ c }: { c: KonteksAtur }) {
             })()}
             <Pilih label="Resolusi panel (native)" nilai={b.resolusiProyektor ?? ''}
               onUbah={(v: string) => set({ resolusiProyektor: RESOLUSI_PROYEKTOR[v as ResolusiProyektor] ? v as ResolusiProyektor : undefined })}
-              opsi={[{ v: '', l: 'Belum diisi (panel = rasio sinyal, acuan 1920 px)' }, ...(Object.keys(RESOLUSI_PROYEKTOR) as ResolusiProyektor[]).map(k => ({ v: k, l: `${RESOLUSI_PROYEKTOR[k].label} (${RESOLUSI_PROYEKTOR[k].rasio})` }))]} />
+              opsi={[
+                { v: '', l: 'Belum diisi (panel = rasio sinyal, acuan 1920 px)' },
+                ...(Object.keys(RESOLUSI_PROYEKTOR) as ResolusiProyektor[]).map(k => ({ v: k, l: `${RESOLUSI_PROYEKTOR[k].label} (${RESOLUSI_PROYEKTOR[k].rasio})` })),
+              ]} />
             <Segmen label="Rasio sinyal (aspect ratio)" nilai={b.rasioProyektor ?? '16:9'}
               onUbah={(v: RasioProyektor) => set(gantiRasioProyektor(b, v))}
               opsi={(Object.keys(RASIO_PROYEKTOR) as RasioProyektor[]).map(k => ({ v: k, l: k }))} />

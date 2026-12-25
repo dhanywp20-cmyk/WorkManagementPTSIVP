@@ -3,9 +3,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
-import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, deteksiKandidatGabung, type KandidatGabung, insertSplits, validateSplitTotal, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek, type SkemaInsentif, formatRupiah } from './_components/perhitungan';
+import {
+  IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, deteksiKandidatGabung, type KandidatGabung, insertSplits,
+  validateSplitTotal, type SkemaInsentif, formatRupiah
+} from './_components/perhitungan';
 import { fetchLateTickets } from './_components/perhitungan';
-import { PageHeader, ConfirmDialog, type ConfirmState, usePaginasi } from '@/components';
+import { PageHeader, ConfirmDialog, type ConfirmState } from '@/components';
 import { Toast } from '@/components/dialog/Toast';
 import { ModalKonfirmHapus } from './_components/modal/ModalKonfirmHapus';
 import { ModalKonfirmGabung } from './_components/modal/ModalKonfirmGabung';
@@ -18,7 +21,7 @@ import { ModalGenerateTranche } from './_components/modal/ModalGenerateTranche';
 
 void insertSplits; void validateSplitTotal;
 
-import { bolehLihatBrand, bisaKonfig, bisaInput, type CurrentUser, type TabKey } from './_components/aturan-halaman';
+import { bisaKonfig, bisaInput, type CurrentUser, type TabKey } from './_components/aturan-halaman';
 import { ModalDetailProyekInsentif } from './_components/modal/ModalDetailProyekInsentif';
 import { ModalNominalProyek } from './_components/modal/ModalNominalProyek';
 import { usePengaturanInsentif } from './_components/hooks/usePengaturanInsentif';
@@ -30,7 +33,8 @@ import { useTahapanInsentif } from './_components/hooks/useTahapanInsentif';
 import { IsiInsentif } from './_components/IsiInsentif';
 import { KonteksInsentif, type NilaiKonteksInsentif } from './_components/KonteksInsentif';
 import { LoadingScreen } from '@/components/ui/LoadingScreen';
-import { FILTER_KOSONG, labelTahunFilter, lolosFilter, ringkasanPie, statusInsentif, tahunProyek, type FilterProyek, type StatusInsentif } from './_components/proyek/filter-proyek';
+import { FILTER_KOSONG, type FilterProyek } from './_components/proyek/filter-proyek';
+import { useRingkasanInsentif } from './_components/hooks/useRingkasanInsentif';
 
 export default function IncentivePTSPage() {
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
@@ -106,7 +110,10 @@ export default function IncentivePTSPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const { loadAll, openProjectDetail } = useMuatInsentif({ allUsers, setAllSplits, setAllUsers, setDetailProject, setDetailSplits, setDetailSupports, setDetailTranches, setLateTickets, setLoading, setProjects, setPtsTeamMappings, setSkema, setSupportMap, setTranches, skema });
+  const { loadAll, openProjectDetail } = useMuatInsentif({
+    allUsers, setAllSplits, setAllUsers, setDetailProject, setDetailSplits, setDetailSupports, setDetailTranches, setLateTickets,
+    setLoading, setProjects, setPtsTeamMappings, setSkema, setSupportMap, setTranches, skema,
+  });
 
   const bolehHapus = bisaKonfig(currentUser);
 
@@ -114,78 +121,45 @@ export default function IncentivePTSPage() {
   const [konfirmGabung, setKonfirmGabung] = useState<KandidatGabung | null>(null);
   const [menggabung, setMenggabung] = useState(false);
 
-  const { jalankanGabung, pilihHapus, setPilihHapus, konfirmHapus, setKonfirmHapus, menghapus, togglePilih, mintaKonfirmasiHapus, jalankanHapus } = useGabungHapusProyek({ currentUser, konfirmGabung, loadAll, notify, setKonfirmGabung, setMenggabung });
+  const {
+    jalankanGabung, pilihHapus, setPilihHapus, konfirmHapus, setKonfirmHapus, menghapus, togglePilih, mintaKonfirmasiHapus,
+    jalankanHapus,
+  } = useGabungHapusProyek({ currentUser, konfirmGabung, loadAll, notify, setKonfirmGabung, setMenggabung });
+  const {
+    filteredProjects, pieProyek, labelTahun, bastYearsProjects, trancheById, mySplitsInYear, myTotalInsentif,
+    myPaidInsentif, myPendingInsentif, myProjectCount, hal, uniqueYears, tahunAktif, filteredTranches, totalPool,
+    pendingNominal, pendingTranche,
+  } = useRingkasanInsentif({ currentUser, allUsers, allSplits, supportMap, tranches, projects, searchProject, filterProyek, filterYear });
 
-  const canSeeAll = bisaInput(currentUser);
-  const orgListAll = allUsers as unknown as OrgUser[];
-  const mySplitProjectIds = new Set(allSplits.map(s => s.project_id));
-  const userInProject = (p: IncentiveProjectRow): boolean => {
-    if (!currentUser) return false;
-    if (mySplitProjectIds.has(p.id)) return true;
-    const uid = currentUser.id;
-    const uname = (currentUser.username || '').toLowerCase();
-    const ufull = (currentUser.full_name || '').toLowerCase();
-    if (uid && p.pic_id && p.pic_id === uid) return true;
-    if (uname && (p.assigned_to || '').toLowerCase() === uname) return true;
-    if (ufull && (p.assign_name || '').toLowerCase() === ufull) return true;
-    const sup = supportMap.get(p.project_name);
-    if (sup && ((uname && sup.has(uname)) || (ufull && sup.has(ufull)))) return true;
-    const picId = resolveUserId((p.pic_id || p.assigned_to) as string, p.assign_name, orgListAll);
-    const tglAcuan = tanggalAcuanProyek(p);
-    if (uid && findUpline(picId, 'Supervisor', orgListAll, tglAcuan)?.id === uid) return true;
-    if (uid && findUpline(picId, 'Manager', orgListAll, tglAcuan)?.id === uid) return true;
-    return false;
-  };
-  const tahapanPerProyek = new Map<string, { status: string }[]>();
-  for (const t of tranches) tahapanPerProyek.set(t.project_id, [...(tahapanPerProyek.get(t.project_id) ?? []), t]);
-  const statusCache = new Map<string, StatusInsentif>();
-  const statusDari = (p: IncentiveProjectRow): StatusInsentif => {
-    let s = statusCache.get(p.id);
-    if (!s) { s = statusInsentif(p, tahapanPerProyek.get(p.id) ?? []); statusCache.set(p.id, s); }
-    return s;
-  };
-  const proyekDasar = projects.filter(p =>
-    (!searchProject || p.project_name.toLowerCase().includes(searchProject.toLowerCase()) || (p.assign_name || '').toLowerCase().includes(searchProject.toLowerCase()))
-  ).filter(p => canSeeAll || userInProject(p))
-    .filter(p => bolehLihatBrand(currentUser?.incentive_brand_scope, p.brand));
-  const filteredProjects = proyekDasar.filter(p => lolosFilter(p, filterProyek, statusDari(p)));
-  const pieProyek = ringkasanPie(proyekDasar, filterProyek, statusDari);
-  const labelTahun = labelTahunFilter(filterProyek.tahun);
-  const tahunProyekById = new Map(projects.map(p => [p.id, tahunProyek(p)]));
-  const bastYearsProjects = [...new Set(
-    projects.filter(p => p.bast_date).map(p => new Date(p.bast_date as string).getFullYear()),
-  )].sort((a, b) => b - a);
+  const {
+    handleSaveNominal,
+    handleGenerateTranches,
+    kandidatBulkGenerate,
+    jalankanBulkGenerate,
+    handleBatchProcess,
+    jalankanBatalBatch,
+    jalankanHapusTahapan,
+  } = useTahapanInsentif({
+    batalBatch, batchYear, bulkGenerateConfirm, currentUser, filteredProjects, generateProject, labelTahun, hapusTahapan, loadAll,
+    nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm,
+    setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch,
+    setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal,
+    setShowGenerateModal, skema, tranches,
+  });
 
-  const trancheById = new Map(tranches.map(t => [t.id, t]));
-  const mySplitsInYear = currentUser
-    ? allSplits.filter(s => {
-        if (s.user_id !== currentUser.id) return false;
-        if (!filterProyek.tahun.length) return true;
-        return filterProyek.tahun.includes(tahunProyekById.get(s.project_id) ?? -1);
-      })
-    : [];
-  const myTotalInsentif = mySplitsInYear.reduce((sum, s) => sum + (s.amount || 0), 0);
-  const myPaidInsentif = mySplitsInYear
-    .filter(s => trancheById.get(s.tranche_id || '')?.status === 'paid')
-    .reduce((sum, s) => sum + (s.amount || 0), 0);
-  const myPendingInsentif = myTotalInsentif - myPaidInsentif;
-  const myProjectCount = new Set(mySplitsInYear.map(s => s.project_id)).size;
-  const hal = usePaginasi(filteredProjects);
+  const { handleExportSummary, handleExportInsentifSaya, handleExportBatch, calonEkspor } = useEksporInsentif({
+    allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, pilihanEkspor,
+    tahunAktif, trancheById, tranches,
+  });
 
-  const uniqueYears = [...new Set(tranches.map(t => t.payment_year))].sort();
-  const tahunAktif = uniqueYears.includes(filterYear)
-    ? filterYear
-    : (uniqueYears[0] ?? filterYear);
-  const filteredTranches = tranches.filter(t => t.payment_year === tahunAktif);
-  const totalPool = projects.filter(p => (p.incentive_value || 0) > 0).reduce((s, p) => s + (p.incentive_value || 0), 0);
-  const pendingNominal = projects.filter(p => !(p.incentive_value || 0)).length;
-  const pendingTranche = tranches.filter(t => t.status === 'pending').length;
-
-  const { handleSaveNominal, handleGenerateTranches, kandidatBulkGenerate, jalankanBulkGenerate, handleBatchProcess, jalankanBatalBatch, jalankanHapusTahapan } = useTahapanInsentif({ batalBatch, batchYear, bulkGenerateConfirm, currentUser, filteredProjects, generateProject, labelTahun, hapusTahapan, loadAll, nominalBast, nominalProject, nominalValue, notify, setBatalBatch, setBatchConfirm, setBatchProcessing, setBulkGenerateConfirm, setBulkGenerateResult, setBulkGenerating, setGenerateProject, setGenerating, setHapusTahapan, setKetikBatalBatch, setKetikHapusTahapan, setMembatalkan, setNominalBast, setNominalProject, setNominalValue, setSavingNominal, setShowGenerateModal, skema, tranches });
-
-  const { handleExportSummary, handleExportInsentifSaya, handleExportBatch, calonEkspor } = useEksporInsentif({ allUsers, currentUser, labelTahun, mySplitsInYear, notify, projects, setExporting, setExportingSaya, pilihanEkspor, tahunAktif, trancheById, tranches });
-
-  const { konfirmasiMarkPaid, cariUser, setCariUser, handleSetBrandScope, handleSetAkses, handleSetProjectBrand } = usePengaturanInsentif({ currentUser, detailProject, loadAll, notify, openProjectDetail, setAllUsers, setConfirmState, setMarkingPaid, setProjects });
+  const {
+    konfirmasiMarkPaid,
+    cariUser,
+    setCariUser,
+    handleSetBrandScope,
+    handleSetAkses,
+    handleSetProjectBrand,
+  } = usePengaturanInsentif({ currentUser, detailProject, loadAll, notify, openProjectDetail, setAllUsers, setConfirmState, setMarkingPaid, setProjects });
 
   if (!appReady) return <LoadingScreen message="Memuat Incentive PTS…" />;
 
@@ -250,19 +224,26 @@ export default function IncentivePTSPage() {
       </KonteksInsentif.Provider>
 
       <ModalNominalProyek
-        handleSaveNominal={handleSaveNominal} nominalBast={nominalBast} nominalProject={nominalProject} nominalValue={nominalValue} savingNominal={savingNominal} setNominalBast={setNominalBast} setNominalProject={setNominalProject} setNominalValue={setNominalValue} skema={skema}
+        handleSaveNominal={handleSaveNominal} nominalBast={nominalBast} nominalProject={nominalProject}
+        nominalValue={nominalValue} savingNominal={savingNominal} setNominalBast={setNominalBast}
+        setNominalProject={setNominalProject} setNominalValue={setNominalValue} skema={skema}
       />
 
       <ModalDetailProyekInsentif
-        allUsers={allUsers} currentUser={currentUser} detailProject={detailProject} detailSplits={detailSplits} detailSupports={detailSupports} detailTranches={detailTranches} konfirmasiMarkPaid={konfirmasiMarkPaid} markingPaid={markingPaid} ptsTeamMappings={ptsTeamMappings} setDetailProject={setDetailProject} skema={skema}
+        allUsers={allUsers} currentUser={currentUser} detailProject={detailProject} detailSplits={detailSplits}
+        detailSupports={detailSupports} detailTranches={detailTranches} konfirmasiMarkPaid={konfirmasiMarkPaid}
+        markingPaid={markingPaid} ptsTeamMappings={ptsTeamMappings} setDetailProject={setDetailProject} skema={skema}
       />
 
       <ModalGenerateTranche
-        generateProject={generateProject} generating={generating} handleGenerateTranches={handleGenerateTranches} setGenerateProject={setGenerateProject} setShowGenerateModal={setShowGenerateModal} showGenerateModal={showGenerateModal} skema={skema}
+        generateProject={generateProject} generating={generating} handleGenerateTranches={handleGenerateTranches}
+        setGenerateProject={setGenerateProject} setShowGenerateModal={setShowGenerateModal}
+        showGenerateModal={showGenerateModal} skema={skema}
       />
 
       <ModalKonfirmGenerateMassal
-        bulkGenerateConfirm={bulkGenerateConfirm} bulkGenerating={bulkGenerating} labelTahun={labelTahun} jalankanBulkGenerate={jalankanBulkGenerate} setBulkGenerateConfirm={setBulkGenerateConfirm}
+        bulkGenerateConfirm={bulkGenerateConfirm} bulkGenerating={bulkGenerating} labelTahun={labelTahun}
+        jalankanBulkGenerate={jalankanBulkGenerate} setBulkGenerateConfirm={setBulkGenerateConfirm}
       />
 
       <ModalHasilGenerateMassal
@@ -270,15 +251,19 @@ export default function IncentivePTSPage() {
       />
 
       <ModalKonfirmBatch
-        batchConfirm={batchConfirm} batchProcessing={batchProcessing} batchYear={batchYear} handleBatchProcess={handleBatchProcess} setBatchConfirm={setBatchConfirm} tranches={tranches}
+        batchConfirm={batchConfirm} batchProcessing={batchProcessing} batchYear={batchYear}
+        handleBatchProcess={handleBatchProcess} setBatchConfirm={setBatchConfirm} tranches={tranches}
       />
 
       <ModalBatalBatch
-        batalBatch={batalBatch} jalankanBatalBatch={jalankanBatalBatch} ketikBatalBatch={ketikBatalBatch} membatalkan={membatalkan} setBatalBatch={setBatalBatch} setKetikBatalBatch={setKetikBatalBatch} tranches={tranches}
+        batalBatch={batalBatch} jalankanBatalBatch={jalankanBatalBatch} ketikBatalBatch={ketikBatalBatch}
+        membatalkan={membatalkan} setBatalBatch={setBatalBatch} setKetikBatalBatch={setKetikBatalBatch} tranches={tranches}
       />
 
       <ModalHapusTahapan
-        hapusTahapan={hapusTahapan} jalankanHapusTahapan={jalankanHapusTahapan} ketikHapusTahapan={ketikHapusTahapan} membatalkan={membatalkan} setHapusTahapan={setHapusTahapan} setKetikHapusTahapan={setKetikHapusTahapan} tranches={tranches}
+        hapusTahapan={hapusTahapan} jalankanHapusTahapan={jalankanHapusTahapan} ketikHapusTahapan={ketikHapusTahapan}
+        membatalkan={membatalkan} setHapusTahapan={setHapusTahapan} setKetikHapusTahapan={setKetikHapusTahapan}
+        tranches={tranches}
       />
 
       <ModalKonfirmGabung

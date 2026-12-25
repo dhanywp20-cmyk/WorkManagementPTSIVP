@@ -86,8 +86,7 @@ const imporDari = (peta) => [...peta].map(([a, s]) => `import { ${[...s].sort().
 const berkasBaru = [];
 for (const [m, daftar] of isi) {
   if (daftar.length === 0) continue;
-  const kepala = `/** ${dasar}-${m}${ext} - dipecah dari ${dasar}${ext} (scripts/pecah-modul.mjs); ${dasar}${ext} tetap mengekspor ulang semuanya. */`;
-  const isiBerkas = [prolog, kepala, blokImpor, imporDari(imporSaudara.get(m))].filter(Boolean).join(nl) + nl + nl + daftar.map(teksPernyataan).join(nl + nl) + nl;
+  const isiBerkas = [prolog, blokImpor, imporDari(imporSaudara.get(m))].filter(Boolean).join(nl) + nl + nl + daftar.map(teksPernyataan).join(nl + nl) + nl;
   const tujuan = path.join(dir, `${dasar}-${m}${ext}`);
   fs.writeFileSync(tujuan, isiBerkas);
   berkasBaru.push(tujuan);

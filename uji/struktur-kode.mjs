@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { BATAS, ukurSemua, ukurIsi, komentarPenjelasan, daftarBerkas } from '../scripts/ukur-struktur.mjs';
+import { BATAS, ukurSemua, ukurIsi, fungsiTerpanjang, komentarPenjelasan, daftarBerkas } from '../scripts/ukur-struktur.mjs';
 
 let lulus = 0, gagal = 0;
 const cek = (nama, syarat) => {
@@ -12,6 +12,7 @@ console.log('\n1. Pengukur');
   cek('menghitung baris tanpa newline akhir', u.baris === 3);
   cek('menghitung God line', u.barisPanjang === 1);
   cek('menghitung props di satu baris', u.propsMaks === 3);
+  cek('mengukur fungsi terpanjang', fungsiTerpanjang('const a = () => 1;\nfunction b() {\n  return 1;\n}\n') === 3);
   console.log(`  ok   ${lulus} cek pengukur`);
 }
 
@@ -26,10 +27,12 @@ for (const [f, u] of Object.entries(sekarang)) {
   const batasBaris = b ? Math.max(b.baris, BATAS.baris) : BATAS.baris;
   const batasPanjang = b ? b.barisPanjang : 0;
   const batasProps = b ? Math.max(b.propsMaks, BATAS.props - 1) : BATAS.props - 1;
+  const batasFungsi = Math.max(b?.fungsiMaks ?? 0, BATAS.fungsi);
   const label = b ? 'tercatat' : 'baru';
   cek(`${f} (${label}): ${u.baris} baris > batas ${batasBaris} - pecah per tanggung jawab`, u.baris <= batasBaris);
   cek(`${f} (${label}): ${u.barisPanjang} baris > ${BATAS.karakter} karakter > batas ${batasPanjang} - pecah barisnya`, u.barisPanjang <= batasPanjang);
   cek(`${f} (${label}): ${u.propsMaks} props di satu baris > batas ${batasProps} - kelompokkan / pakai konteks modul`, u.propsMaks <= batasProps);
+  cek(`${f} (${label}): fungsi ${u.fungsiMaks} baris > batas ${batasFungsi} - pecah per tanggung jawab`, u.fungsiMaks <= batasFungsi);
   if (b && (u.baris < b.baris || u.barisPanjang < b.barisPanjang || u.propsMaks < b.propsMaks)) membaik.push(f);
 }
 console.log(`  ${dicek} berkas diperiksa, ${Object.keys(baseline).length} pelanggar lama tercatat`);

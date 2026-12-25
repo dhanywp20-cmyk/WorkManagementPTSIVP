@@ -73,7 +73,9 @@ export function PilihStatusPTS({ sekarang, dipilih, onPilih, jadwalOnsite }: {
 
       {bolehCatatanSaja(sekarang) && (
         <button type="button" role="radio" aria-checked={catatanSaja} onClick={() => onPilih(sekarang)}
-          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg border-2 border-dashed text-left transition-all ${catatanSaja ? 'border-slate-700 bg-slate-800 text-white' : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'}`}>
+          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg border-2 border-dashed text-left transition-all ${catatanSaja
+            ? 'border-slate-700 bg-slate-800 text-white'
+            : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'}`}>
           <Ikon nama="📝" ukuran="1.15em" className="inline-block shrink-0" />
           <span className="flex-1 min-w-0">
             <span className="block text-xs font-bold">Tambah catatan saja</span>

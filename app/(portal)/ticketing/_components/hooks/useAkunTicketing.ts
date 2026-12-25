@@ -18,7 +18,7 @@ export function useAkunTicketing({ fetchData, notify, users }: AkunTicketingKont
   const [changePassword, setChangePassword] = useState(formSandiAwal());
 
   const createUser = async () => {
-    if (!newUser.username || !newUser.password || !newUser.full_name) { notify("error", "All fields must be filled."); return; }
+    if (!newUser.username || !newUser.password || !newUser.full_name) { notify("error", "Semua isian wajib diisi."); return; }
     const lowerUsername = newUser.username.toLowerCase();
     let finalTeamType = newUser.team_type;
     if (newUser.role === "guest") finalTeamType = "Guest";
@@ -35,17 +35,17 @@ export function useAkunTicketing({ fetchData, notify, users }: AkunTicketingKont
       }
       setNewUser({ username: "", password: "", full_name: "", team_member: "", role: "team", team_type: "Team PTS IVP" });
       await fetchData();
-      notify("success", "User created successfully.");
+      notify("success", "Akun berhasil dibuat.");
     } catch (err) { notify("error", "Error: " + pesanGalat(err)); }
   };
 
   const updatePassword = async () => {
     if (!selectedUserForPassword) { notify("error", "Select user first."); return; }
-    if (!changePassword.current || !changePassword.new || !changePassword.confirm) { notify("error", "All fields must be filled."); return; }
+    if (!changePassword.current || !changePassword.new || !changePassword.confirm) { notify("error", "Semua isian wajib diisi."); return; }
     if (changePassword.new !== changePassword.confirm) { notify("error", "New password does not match."); return; }
     try {
       const selectedUser = users.find((u) => u.id === selectedUserForPassword);
-      if (!selectedUser) { notify("error", "User not found."); return; }
+      if (!selectedUser) { notify("error", "Akun tidak ditemukan."); return; }
       const res = await fetch('/api/auth/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -53,7 +53,7 @@ export function useAkunTicketing({ fetchData, notify, users }: AkunTicketingKont
       });
       const result = await res.json();
       if (!res.ok) { notify("error", result.error || "Gagal mengubah password."); return; }
-      notify("success", "Password changed successfully.");
+      notify("success", "Kata sandi berhasil diubah.");
       setChangePassword({ current: "", new: "", confirm: "" });
       setSelectedUserForPassword("");
     } catch (err) { notify("error", "Error: " + pesanGalat(err)); }

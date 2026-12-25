@@ -36,16 +36,26 @@ export function TabAtasanInline(props: TabAtasanInlineProps) {
             <p className="text-xs font-bold text-amber-700 mb-3"><IkonTeks nama="➕" />Tambah Mapping Atasan</p>
             <div className="grid grid-cols-1 formulir:grid-cols-3 gap-3">
               <div>
-                <label htmlFor="f-dashboard-components-modal-user-3" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Divisi / Grup</label>
-                <select id="f-dashboard-components-modal-user-3" value={atasanDiv} onChange={e => setAtasanDiv(e.target.value)} className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-amber-200 bg-white">
+                <label htmlFor="dasbor-divisi-grup" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Divisi / Grup</label>
+                <select
+                  id="dasbor-divisi-grup"
+                  value={atasanDiv}
+                  onChange={e => setAtasanDiv(e.target.value)}
+                  className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-amber-200 bg-white"
+                >
                   <option value="">-- Pilih Divisi / Grup --</option>
                   <optgroup label="Divisi Sales">{nonIvpDivisions.filter(d => !INTERNAL_GROUPS.includes(d)).map(d => <option key={d} value={d}>{d}</option>)}</optgroup>
                   <optgroup label="Tim Internal / IVP">{INTERNAL_GROUPS.map(d => <option key={d} value={d}>{d === 'PTS' ? '🔧' : '🔗'} {d}</option>)}</optgroup>
                 </select>
               </div>
               <div>
-                <label htmlFor="f-dashboard-components-modal-user-4" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Atasan</label>
-                <select id="f-dashboard-components-modal-user-4" value={atasanSupId} onChange={e => setAtasanSupId(e.target.value)} className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-amber-200 bg-white">
+                <label htmlFor="dasbor-atasan" className="block text-[11px] font-bold mb-1 text-slate-500 uppercase tracking-widest">Atasan</label>
+                <select
+                  id="dasbor-atasan"
+                  value={atasanSupId}
+                  onChange={e => setAtasanSupId(e.target.value)}
+                  className="w-full border border-amber-200 rounded-lg px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-amber-200 bg-white"
+                >
                   <option value="">-- Pilih Atasan --</option>{supervisorCandidates.map(u => <option key={u.id} value={u.id}>{u.full_name} ({u.jabatan}{u.team_type ? ` · ${u.team_type}` : ''})</option>)}
                 </select>
               </div>
@@ -75,7 +85,9 @@ export function TabAtasanInline(props: TabAtasanInlineProps) {
                           <div className="mt-0.5">{jabatanBadge(u as User)}</div>
                         </div>
                         <button aria-label="Hapus" onClick={() => handleDeleteAtasan(m.id)} className="text-red-600 hover:text-red-700 shrink-0 p-1 rounded-sm hover:bg-red-50 transition-all" title="Hapus">
-                          <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                          <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
                         </button>
                       </div>
                     );

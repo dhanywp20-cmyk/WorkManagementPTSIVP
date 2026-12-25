@@ -107,19 +107,25 @@ export function TicketDetailPopup({
             </KepalaDetailTicket>
 
             <IsiDetailTicket
-              selectedTicket={selectedTicket} currentUser={currentUser} setSupAssignTicket={setSupAssignTicket} setSupAssignTo={setSupAssignTo} canManageTickets={canManageTickets} bukaAdminEdit={bukaAdminEdit}
+              selectedTicket={selectedTicket} currentUser={currentUser} setSupAssignTicket={setSupAssignTicket}
+              setSupAssignTo={setSupAssignTo} canManageTickets={canManageTickets} bukaAdminEdit={bukaAdminEdit}
               getDeadline={getDeadline} users={users} getWarrantyInfo={getWarrantyInfo}
             />
             <div className="px-4 py-3 border-t border-gray-100 flex flex-wrap gap-2 bg-gray-50/50 shrink-0">
                 <button onClick={() => cetakTicket(selectedTicket)} className="tombol-kedua flex items-center gap-1.5 px-3 py-2 rounded-kontrol text-xs font-bold"><IkonTeks nama="📄" />PDF</button>
                 {selectedTicket.status === "Solved" && bolehUpdateTicket(selectedTicket) && currentUserTeamType !== "Team Services" && (
-                  <button onClick={() => { setReopenTargetTicket(selectedTicket); setReopenAssignee(selectedTicket.assign_name || ""); setReopenNotes(""); setShowReopenModal(true); }} className="tombol-kedua flex items-center gap-1.5 px-3 py-2 rounded-kontrol text-xs font-bold"><IkonTeks nama="🔓" />Re-open</button>
+                  <button
+                    onClick={() => { setReopenTargetTicket(selectedTicket); setReopenAssignee(selectedTicket.assign_name || ""); setReopenNotes(""); setShowReopenModal(true); }}
+                    className="tombol-kedua flex items-center gap-1.5 px-3 py-2 rounded-kontrol text-xs font-bold"
+                  ><IkonTeks nama="🔓" />Re-open</button>
                 )}
                 {selectedTicket.services_status === "Solved" && bolehUpdateTicket(selectedTicket) &&
                   (currentUserTeamType === "Team Services" || currentUser?.role === "admin" || currentUser?.role === "superadmin") && (
                   <button onClick={() => setReopenServicesTarget(selectedTicket)} className="tombol-kedua flex items-center gap-1.5 px-3 py-2 rounded-kontrol text-xs font-bold"><IkonTeks nama="🔓" />Re-open Services</button>
                 )}
-                {bolehBantu(selectedTicket) && selectedTicket.status !== "Waiting Approval" && (currentUserTeamType === "Team Services" ? selectedTicket.services_status !== "Solved" && selectedTicket.services_status !== "Waiting Approval" : selectedTicket.status !== "Solved") && (
+                {bolehBantu(selectedTicket) && selectedTicket.status !== "Waiting Approval" && (currentUserTeamType === "Team Services"
+                  ? selectedTicket.services_status !== "Solved" && selectedTicket.services_status !== "Waiting Approval"
+                  : selectedTicket.status !== "Solved") && (
                   <button onClick={bukaTutupUpdate}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-kontrol text-xs font-bold transition-all ${showUpdateForm ? 'tombol-kedua' : 'tombol-utama'}`}>
                     {showUpdateForm ? '✕ Tutup' : membantu ? '🤝 Bantu Update' : '➕ Update Status'}
@@ -133,8 +139,10 @@ export function TicketDetailPopup({
           </div>
 
           <FormUpdateTicket
-            showUpdateForm={showUpdateForm} bolehUpdateTicket={bolehBantu} membantu={membantu} selectedTicket={selectedTicket} currentUserTeamType={currentUserTeamType} setShowUpdateForm={setShowUpdateForm} newActivity={newActivity}
-            onClose={onClose} setNewActivity={setNewActivity} router={router} catatanSaja={catatanSaja} notesWajib={notesWajib} addActivity={addActivity}
+            showUpdateForm={showUpdateForm} bolehUpdateTicket={bolehBantu} membantu={membantu} selectedTicket={selectedTicket}
+            currentUserTeamType={currentUserTeamType} setShowUpdateForm={setShowUpdateForm} newActivity={newActivity}
+            onClose={onClose} setNewActivity={setNewActivity} router={router} catatanSaja={catatanSaja} notesWajib={notesWajib}
+            addActivity={addActivity}
             uploading={uploading}
           />
         </div>

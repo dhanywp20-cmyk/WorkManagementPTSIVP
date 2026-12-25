@@ -71,12 +71,27 @@ export function usePesanLampiran({
     const { error: storageError } = await supabase.storage.from('project-files').upload(filePath, toUpload, { cacheControl: '31536000', upsert: false });
     if (storageError) { notify('error', 'Upload gagal: ' + storageError.message); setUploadingFile(false); return; }
     const { data: urlData } = supabase.storage.from('project-files').getPublicUrl(filePath);
-    await supabase.from('project_attachments').insert([{ request_id: selectedRequest.id, message_id: null, file_name: taggedName, file_url: urlData.publicUrl, file_type: toUpload.type, file_size: toUpload.size, uploaded_by: currentUser.full_name, attachment_category: 'general' }]);
+    await supabase.from('project_attachments').insert([{
+      request_id: selectedRequest.id,
+      message_id: null,
+      file_name: taggedName,
+      file_url: urlData.publicUrl,
+      file_type: toUpload.type,
+      file_size: toUpload.size,
+      uploaded_by: currentUser.full_name,
+      attachment_category: 'general',
+    }]);
     setUploadingFile(false);
     notify('success', `File "${file.name}" berhasil diupload.`);
     fetchAttachments(selectedRequest.id);
     const roomLabelChat = detailRoomIdx > 0 ? (selectedRequest.rooms?.[detailRoomIdx - 1]?.room_name?.trim() || `Ruangan ${detailRoomIdx + 1}`) : null;
-    await supabase.from('project_messages').insert([{ request_id: selectedRequest.id, sender_id: currentUser.id, sender_name: currentUser.full_name, sender_role: currentUser.role ?? '', message: `${roomLabelChat ? `[${roomLabelChat}] ` : ''}📎 Melampirkan file: ${file.name}` }]);
+    await supabase.from('project_messages').insert([{
+      request_id: selectedRequest.id,
+      sender_id: currentUser.id,
+      sender_name: currentUser.full_name,
+      sender_role: currentUser.role ?? '',
+      message: `${roomLabelChat ? `[${roomLabelChat}] ` : ''}📎 Melampirkan file: ${file.name}`,
+    }]);
   };
 
   const handleCategoryUpload = async (file: File, category: KategoriLampiran) => {
@@ -95,7 +110,11 @@ export function usePesanLampiran({
     const { error: storageError } = await supabase.storage.from('project-files').upload(filePath, toUpload, { cacheControl: '31536000', upsert: false });
     if (storageError) { notify('error', `Upload ${label} gagal: ` + storageError.message); setUploadingCategory(null); return; }
     const { data: urlData } = supabase.storage.from('project-files').getPublicUrl(filePath);
-    await supabase.from('project_attachments').insert([{ request_id: selectedRequest.id, message_id: null, file_name: taggedName, file_url: urlData.publicUrl, file_type: toUpload.type, file_size: toUpload.size, uploaded_by: currentUser.full_name, attachment_category: category, revision_version: revisionNum }]);
+    await supabase.from('project_attachments').insert([{
+      request_id: selectedRequest.id, message_id: null, file_name: taggedName, file_url: urlData.publicUrl,
+      file_type: toUpload.type, file_size: toUpload.size, uploaded_by: currentUser.full_name, attachment_category: category,
+      revision_version: revisionNum,
+    }]);
     setUploadingCategory(null);
     notify('success', `${label} Rev-${revisionNum} berhasil diupload.`);
     fetchAttachments(selectedRequest.id);

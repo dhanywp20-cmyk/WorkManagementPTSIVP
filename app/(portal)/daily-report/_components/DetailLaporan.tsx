@@ -109,7 +109,10 @@ export function DetailLaporan({ badge, c, linkedReport, openEditForm, openNewFor
             {row.raw?.pic_name && (
               <div className="flex items-center gap-3 px-4 py-3 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
                 <span className="text-base"><Ikon nama="🙋" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
-                <div><p className="text-xs font-bold text-slate-800">{row.raw.pic_name}</p>{row.raw.pic_phone && <p className="text-[11px] text-slate-500"><Ikon nama="📱" ukuran="1em" className="inline-block align-[-0.12em]" /> {row.raw.pic_phone}</p>}</div>
+                <div>
+                  <p className="text-xs font-bold text-slate-800">{row.raw.pic_name}</p>
+                  {row.raw.pic_phone && <p className="text-[11px] text-slate-500"><Ikon nama="📱" ukuran="1em" className="inline-block align-[-0.12em]" /> {row.raw.pic_phone}</p>}
+                </div>
               </div>
             )}
             {linkedReport && (
@@ -121,7 +124,9 @@ export function DetailLaporan({ badge, c, linkedReport, openEditForm, openNewFor
             )}
             <div className="flex items-center justify-between pt-1">
               <span className="text-[11px] font-bold px-2.5 py-1.5 rounded-full"
-                style={row.source === 'reminder' ? { background: 'rgba(16,185,129,0.1)', color: '#047857' } : row.source === 'ticket' ? { background: 'rgba(251,113,133,0.1)', color: '#be185d' } : { background: 'rgba(245,158,11,0.1)', color: '#b45309' }}>
+                style={row.source === 'reminder'
+                  ? { background: 'rgba(16,185,129,0.1)', color: '#047857' }
+                  : row.source === 'ticket' ? { background: 'rgba(251,113,133,0.1)', color: '#be185d' } : { background: 'rgba(245,158,11,0.1)', color: '#b45309' }}>
                 {row.source === 'reminder' ? '🔔 Reminder Schedule' : row.source === 'ticket' ? '🎫 Ticket Troubleshooting' : '✍️ Aktivitas Manual'}
               </span>
               {!linkedReport && row.source !== 'manual' && (

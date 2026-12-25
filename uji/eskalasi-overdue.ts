@@ -1,5 +1,7 @@
 import { readFileSync } from 'fs';
 import { perluDieskalasi, type Ticket, type OverdueSetting } from '@/app/(portal)/ticketing/_components/shared';
+import { galatIsian } from '../app/(portal)/ticketing/_components/aktivitas/periksa-aktivitas';
+import { formAktivitasAwal } from '../app/(portal)/ticketing/_components/tiket-baru/form-awal-tiket';
 
 let gagal = 0;
 const cek = (s: boolean, l: string) => { console.log(`${s ? 'OK  ' : 'GAGAL'}  ${l}`); if (!s) gagal++; };
@@ -22,8 +24,8 @@ for (const s of ['Solved', 'Overdue', 'Waiting Approval', 'Rejected', 'Cancelled
 const efek = readFileSync('app/(portal)/ticketing/_components/hooks/useEfekLiveTicketing.ts', 'utf8');
 cek(/tickets\.filter\(t => perluDieskalasi\(t, overdueSettings\)\)/.test(efek), 'eskalasi otomatis memakai perluDieskalasi');
 
-const aktivitas = readFileSync('app/(portal)/ticketing/_components/hooks/useTambahAktivitas.ts', 'utf8');
-cek(/if \(!catatanSaja && !validStatusesPTS\.includes/.test(aktivitas), '"Tambah catatan saja" pada ticket Overdue tidak ditolak "Invalid status!"');
+const isian = (status: string) => ({ ...formAktivitasAwal(), new_status: status, notes: 'Menunggu suku cadang' });
+cek(galatIsian({ status: 'Overdue' } as Ticket, isian('Overdue'), false) === null && galatIsian({ status: 'Pending' } as Ticket, isian('Ngawur'), false) !== null, '"Tambah catatan saja" pada ticket Overdue tidak ditolak "Invalid status!"');
 
 console.log(gagal ? `\nGAGAL: ${gagal}` : '\nLULUS');
 if (gagal) process.exit(1);

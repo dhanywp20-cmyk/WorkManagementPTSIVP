@@ -134,7 +134,14 @@ export function buatPenembak(THREE: typeof T, akar: T.Object3D[], dekat = 0.03, 
     const mesh = x as T.Mesh;
     if (!mesh.isMesh || !mesh.geometry || tembus(mesh)) return;
     const analitik = (mesh.userData.analitik as PermukaanAnalitik | undefined) ?? null;
-    calon.push({ mesh, kotak: new THREE.Box3().setFromObject(mesh), analitik, balik: analitik ? mesh.matrixWorld.clone().invert() : null, nm: new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld), segitiga: analitik ? null : segitigaDunia(THREE, mesh) });
+    calon.push({
+      mesh,
+      kotak: new THREE.Box3().setFromObject(mesh),
+      analitik,
+      balik: analitik ? mesh.matrixWorld.clone().invert() : null,
+      nm: new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld),
+      segitiga: analitik ? null : segitigaDunia(THREE, mesh),
+    });
   });
   const ray = new THREE.Raycaster(); ray.near = dekat; ray.far = jauh;
   const sinar = new THREE.Ray(), o = new THREE.Vector3(), dl = new THREE.Vector3(), masuk = new THREE.Vector3();

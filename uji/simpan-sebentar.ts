@@ -66,9 +66,9 @@ async function main() {
     cek('POST (daftar, jawab) tetap membaca peserta langsung', /const peserta = await muatPeserta\(db, kelas\.id, req\)/.test(rute));
     const server = readFileSync('lib/kuis/live-server.ts', 'utf8');
     cek('jawaban saya: kunci memuat waktu mulai soal (ulang soal tidak membaca jawaban lama)', /`jwb:\$\{pesertaId\}:\$\{k\.live_sesi\}:\$\{indeks\}:\$\{k\.live_soal_mulai\}`/.test(server) && /if \(!j\) hapusSimpanan\(kunci\)/.test(server));
-    const hp = readFileSync('app/kelas/[token]/_bagian/KuisLive.tsx', 'utf8');
+    const hp = readFileSync('app/kelas/[token]/_bagian/kuis/useKuisLive.ts', 'utf8');
     cek('HP peserta: berkala lobi 3 dtk, berjalan 5 dtk, selesai 15 dtk', /live\.tahap === 'selesai' \? 15_000 : live\.tahap === 'lobi' \? 3_000 : 5_000/.test(hp));
-    const host = readFileSync('app/(portal)/learning-center/_components/kelas-eksternal/LayarHost.tsx', 'utf8');
+    const host = readFileSync('app/(portal)/learning-center/_components/kelas-eksternal/host/useLayarHost.ts', 'utf8');
     cek('layar host: berkala 3 dtk (bukan 1,5)', /tahapServer === 'selesai' \? 10_000 : 3000/.test(host));
     const admin = readFileSync('app/api/admin/kelas-eksternal/route.ts', 'utf8');
     cek('hak admin disimpan 30 dtk per hash token sesi (tidak tertukar antar akun)', /`hak-kelas:\$\{crypto\.createHash\('sha256'\)\.update\(token\)/.test(admin) && /30_000, ambil/.test(admin));

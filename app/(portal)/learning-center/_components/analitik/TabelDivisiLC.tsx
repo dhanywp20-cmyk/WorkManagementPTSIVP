@@ -77,7 +77,9 @@ export function TabelDivisiLC({
                       <span className="text-xs text-slate-500"> / {d.total}</span>
                     </td>
                     <td className="px-5 py-3.5 text-center">
-                      <span className={`text-xs font-black px-2.5 py-1 rounded-full border ${passRate >= 80 ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : passRate >= 60 ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-rose-100 text-rose-700 border-rose-200'}`}>
+                      <span className={`text-xs font-black px-2.5 py-1 rounded-full border ${passRate >= 80
+                        ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
+                        : passRate >= 60 ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-rose-100 text-rose-700 border-rose-200'}`}>
                         {passRate}%
                       </span>
                     </td>

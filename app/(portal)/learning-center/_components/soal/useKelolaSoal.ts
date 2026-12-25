@@ -98,7 +98,10 @@ export function useKelolaSoal({ KOSONG_SOAL, kolomUrutanAda, load, materials, qu
       setNewQ(p => ({ ...p, ...KOSONG_SOAL }));
     } else {
       setShowAddManual(false);
-      setNewQ({ question: '', option_a: '', option_b: '', option_c: '', option_d: '', correct_answer: 'A', difficulty: 'medium', material_id: '', batch_name: '', question_type: 'abcd', model_answer: '', answer_format: 'text', gambar_url: '' });
+      setNewQ({
+        question: '', option_a: '', option_b: '', option_c: '', option_d: '', correct_answer: 'A', difficulty: 'medium',
+        material_id: '', batch_name: '', question_type: 'abcd', model_answer: '', answer_format: 'text', gambar_url: '',
+      });
     }
     load();
     setDialog({ type: 'success', message: 'Soal berhasil ditambahkan.' });

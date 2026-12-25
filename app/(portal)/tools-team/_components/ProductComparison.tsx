@@ -152,23 +152,50 @@ export function ProductComparison() {
                     className={`${tombol} border border-slate-200 text-slate-700 hover:bg-slate-50`}><Eraser size={15} /> Rapikan {sama} baris sama</button>
                 )}
                 {mode.jenis === 'baru' && <button type="button" onClick={() => berkas.baru?.()} className={`${tombol} text-slate-600 hover:bg-slate-100`}>Ulangi</button>}
-                {mode.jenis !== 'baru' && <button type="button" onClick={() => { setKartu(null); keTab(mode.jenis === 'lihat' ? mode.asal : 'pengajuan'); setMode({ jenis: 'baru' }); }} className={`${tombol} text-slate-600 hover:bg-slate-100`}>Kembali</button>}
+                {mode.jenis !== 'baru' && <button
+                  type="button"
+                  onClick={() => { setKartu(null); keTab(mode.jenis === 'lihat' ? mode.asal : 'pengajuan'); setMode({ jenis: 'baru' }); }}
+                  className={`${tombol} text-slate-600 hover:bg-slate-100`}
+                >Kembali</button>}
                 <div className="ml-auto flex flex-wrap items-center gap-2">
                   {mode.jenis === 'baru' && p.peran?.langsung && (
                     <TombolUnduh disabled={cek > 0 || (!!kerja && kerja !== 'unduh')} sibuk={kerja === 'unduh'} judul={cek > 0 ? 'Putuskan terlebih dahulu semua nilai bertanda cek' : undefined}
                       pilih={f => void jalankan('unduh', () => unduhBanding(kartu, f))} />
                   )}
                   {mode.jenis === 'baru' && p.peran && !p.peran.langsung && (
-                    <button type="button" disabled={!!kerja} onClick={() => void jalankan('aju', async () => { await p.ajukan(kartu); setKartu(null); setTab('pengajuan'); return 'Diajukan - Team PTS mendapat notifikasi untuk memverifikasi.'; })}
+                    <button type="button" disabled={!!kerja} onClick={() => void jalankan('aju', async () => {
+                      await p.ajukan(kartu);
+                      setKartu(null);
+                      setTab('pengajuan');
+                      return 'Diajukan - Team PTS mendapat notifikasi untuk memverifikasi.';
+                    })}
                       className={`${tombol} text-white bg-blue-700 hover:bg-blue-800`}><Send size={15} /> Ajukan verifikasi</button>
                   )}
                   {mode.jenis === 'periksa' && (
                     <>
-                      <input value={catatan} onChange={e => setCatatan(e.target.value)} placeholder="Catatan (opsional)" aria-label="Catatan persetujuan" className="w-56 rounded-lg border border-slate-200 px-2.5 py-2 text-base sm:text-[13px]" />
+                      <input
+                        value={catatan}
+                        onChange={e => setCatatan(e.target.value)}
+                        placeholder="Catatan (opsional)"
+                        aria-label="Catatan persetujuan"
+                        className="w-56 rounded-lg border border-slate-200 px-2.5 py-2 text-base sm:text-[13px]"
+                      />
                       <TombolTolak disabled={!!kerja} onClick={() => setTolakBuka(true)} />
-                      <TombolSetujui disabled={cek > 0 || !!kerja} onClick={() => void jalankan('setuju', async () => { await p.putuskan(mode.r.id, 'setujui', catatan, kartu); setKartu(null); setMode({ jenis: 'baru' }); setTab('pengajuan'); return 'Disetujui - pengaju bisa mengunduh PDF.'; })} />
+                      <TombolSetujui
+                        disabled={cek > 0 || !!kerja}
+                        onClick={() => void jalankan('setuju', async () => {
+                          await p.putuskan(mode.r.id, 'setujui', catatan, kartu);
+                          setKartu(null);
+                          setMode({ jenis: 'baru' });
+                          setTab('pengajuan');
+                          return 'Disetujui - pengaju bisa mengunduh PDF.';
+                        })}
+                      />
                       <ModalTolak buka={tolakBuka} onTutup={() => setTolakBuka(false)} judul="Tolak Pengajuan Comparison" sibuk={kerja === 'tolak'}
-                        onTolak={alasan => { setTolakBuka(false); void jalankan('tolak', async () => { await p.putuskan(mode.r.id, 'tolak', alasan); setKartu(null); setMode({ jenis: 'baru' }); setTab('pengajuan'); return 'Ditolak - pengaju mendapat notifikasi.'; }); }} />
+                        onTolak={alasan => {
+                          setTolakBuka(false);
+                          void jalankan('tolak', async () => { await p.putuskan(mode.r.id, 'tolak', alasan); setKartu(null); setMode({ jenis: 'baru' }); setTab('pengajuan'); return 'Ditolak - pengaju mendapat notifikasi.'; });
+                        }} />
                     </>
                   )}
                   {mode.jenis === 'lihat' && mode.r.status === 'disetujui' && (

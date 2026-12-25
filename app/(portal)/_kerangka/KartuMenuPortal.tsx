@@ -42,7 +42,9 @@ export function KartuMenuPortal({ menu, index, onMenuClick }: {
                 </svg>
               )}
               <span className="flex-1 text-sm tracking-wide text-right">{item.name}</span>
-              <div className="w-10 h-10 bg-white rounded-md shadow-xs flex items-center justify-center text-xl border border-slate-200 text-slate-600 group-hover/item:scale-110 transition-transform shrink-0"><Ikon nama={item.icon} ukuran={20} /></div>
+              <div className="w-10 h-10 bg-white rounded-md shadow-xs flex items-center justify-center text-xl border border-slate-200 text-slate-600 group-hover/item:scale-110 transition-transform shrink-0">
+                <Ikon nama={item.icon} ukuran={20} />
+              </div>
             </button>
           ))}
         </div>

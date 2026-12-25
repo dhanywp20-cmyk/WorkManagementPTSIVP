@@ -48,7 +48,7 @@ for (const d of impor) {
   imporTujuan.push(`import ${kl.isTypeOnly ? 'type ' : ''}${bagian.join(', ')} from '${spes}';`);
 }
 const pakaiJsx = /<[A-Za-z]/.test(potong);
-const isi = `${pakaiJsx ? "'use client';\n\n" : ''}/** Deklarasi tingkat modul ${path.basename(path.dirname(berkas))}/page.tsx (scripts/pindah-tingkat-modul.mjs). */\n${imporTujuan.join('\n')}\n${potong.replace(/^\s*\n/, '\n')}\n`;
+const isi = `${pakaiJsx ? "'use client';\n\n" : ''}${imporTujuan.join('\n')}\n${potong.replace(/^\s*\n/, '\n')}\n`;
 fs.writeFileSync(tujuan, isi.replace(/\r?\n/g, nl));
 
 let hasil = teks;

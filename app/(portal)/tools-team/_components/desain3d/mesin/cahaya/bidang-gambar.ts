@@ -49,7 +49,16 @@ function gambarCahayaBidang({ m, k: { gridSinar }, menyeret }: KonteksSinar, bg:
   if (!bg.isi) {
     const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(bg.pos, 3)).setAttribute('uv', new THREE.Float32BufferAttribute(bg.uv, 2));
     geo.setAttribute('color', new THREE.Float32BufferAttribute(bg.warnaTitik, 3));
-    const gambar = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ ...BAHAN_CAHAYA, vertexColors: true, opacity: bg.opasitas * (grid ? 0.45 : 1), side: THREE.FrontSide, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+    const gambar = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+      ...BAHAN_CAHAYA,
+      vertexColors: true,
+      opacity: bg.opasitas * (grid ? 0.45 : 1),
+      side: THREE.FrontSide,
+      blending: THREE.AdditiveBlending,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    }));
     gambar.renderOrder = 2; grupBantu.add(gambar);
   }
   if (grid) {

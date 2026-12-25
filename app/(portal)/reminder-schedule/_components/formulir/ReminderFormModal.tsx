@@ -34,7 +34,10 @@ interface Props {
   jumlahJadwalLama?: number;
 }
 
-export function ReminderFormModal({ editingReminder, formData, setFormData, saving, teamUsers, guestUsers, bulkTarget, onBulkTargetChange, extraDates, onExtraDatesChange, onClose, onSubmit, canAssignSelf, selfUser, supervisorUsers = [], jumlahJadwalLama = 0 }: Props) {
+export function ReminderFormModal({
+  editingReminder, formData, setFormData, saving, teamUsers, guestUsers, bulkTarget, onBulkTargetChange, extraDates,
+  onExtraDatesChange, onClose, onSubmit, canAssignSelf, selfUser, supervisorUsers = [], jumlahJadwalLama = 0,
+}: Props) {
   const kelompokDitugaskan = useKelompokPTSDitugaskan();
   const [guestSearch, setGuestSearch] = useState('');
   const [guestDropdownOpen, setGuestDropdownOpen] = useState(false);
@@ -64,7 +67,8 @@ export function ReminderFormModal({ editingReminder, formData, setFormData, savi
 
           <BagianJadwalForm
             jumlahJadwalLama={jumlahJadwalLama} formData={formData} fd={fd} inputCls={inputCls} inputStyle={inputStyle} setErr={setErr}
-            editingReminder={editingReminder} onBulkTargetChange={onBulkTargetChange} bulkTarget={bulkTarget} canAssignSelf={canAssignSelf} selfUser={selfUser} supervisorUsers={supervisorUsers}
+            editingReminder={editingReminder} onBulkTargetChange={onBulkTargetChange} bulkTarget={bulkTarget}
+            canAssignSelf={canAssignSelf} selfUser={selfUser} supervisorUsers={supervisorUsers}
             kelompokDitugaskan={kelompokDitugaskan} teamUsers={teamUsers}
           />
 
@@ -74,8 +78,10 @@ export function ReminderFormModal({ editingReminder, formData, setFormData, savi
           />
 
           <BagianPenugasanForm
-            formData={formData} fd={fd} inputCls={inputCls} inputStyle={inputStyle} guestDropdownRef={guestDropdownRef} guestDropdownOpen={guestDropdownOpen}
-            setGuestDropdownOpen={setGuestDropdownOpen} setGuestSearch={setGuestSearch} guestSearch={guestSearch} guestUsers={guestUsers} bulkTarget={bulkTarget}
+            formData={formData} fd={fd} inputCls={inputCls} inputStyle={inputStyle} guestDropdownRef={guestDropdownRef}
+            guestDropdownOpen={guestDropdownOpen}
+            setGuestDropdownOpen={setGuestDropdownOpen} setGuestSearch={setGuestSearch} guestSearch={guestSearch}
+            guestUsers={guestUsers} bulkTarget={bulkTarget}
           />
           </div>
         </div>

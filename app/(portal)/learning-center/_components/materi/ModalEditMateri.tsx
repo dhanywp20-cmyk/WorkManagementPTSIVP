@@ -23,8 +23,8 @@ export function ModalEditMateri({ editMaterial, setEditMaterial, existingPaths, 
           </div>
           <div className="p-6 space-y-4">
             <div>
-              <label htmlFor="f-learning-center-components-materipage-6" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Nama Materi *</label>
-              <input id="f-learning-center-components-materipage-6"
+              <label htmlFor="belajar-modal-edit-materi-nama-materi" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Nama Materi *</label>
+              <input id="belajar-modal-edit-materi-nama-materi"
                 value={editMaterial.materi_name}
                 onChange={e => setEditMaterial(p => p && ({ ...p, materi_name: e.target.value }))}
                 className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
@@ -32,10 +32,10 @@ export function ModalEditMateri({ editMaterial, setEditMaterial, existingPaths, 
                 placeholder="Nama materi..." />
             </div>
             <div>
-              <label htmlFor="f-learning-center-components-materipage-7" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+              <label htmlFor="belajar-modal-edit-materi-folder-path" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
                 Folder Path <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">(opsional)</span>
               </label>
-              <input id="f-learning-center-components-materipage-7"
+              <input id="belajar-modal-edit-materi-folder-path"
                 value={editMaterial.folder_path ?? ''}
                 onChange={e => setEditMaterial(p => p && ({ ...p, folder_path: e.target.value }))}
                 list="edit-folder-path-suggestions"
@@ -46,10 +46,10 @@ export function ModalEditMateri({ editMaterial, setEditMaterial, existingPaths, 
               </datalist>
             </div>
             <div>
-              <label htmlFor="f-learning-center-components-materipage-8" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+              <label htmlFor="belajar-modal-edit-materi-link-onedrive" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
                 Link OneDrive <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">(opsional)</span>
               </label>
-              <input id="f-learning-center-components-materipage-8"
+              <input id="belajar-modal-edit-materi-link-onedrive"
                 value={editMaterial.file_url ?? ''}
                 onChange={e => setEditMaterial(p => p && ({ ...p, file_url: e.target.value }))}
                 className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-blue-400 focus:ring-2 focus:ring-blue-100"

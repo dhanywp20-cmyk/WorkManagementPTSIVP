@@ -58,6 +58,8 @@ export function svgElevasiRak(b: Pick<Benda, 'rakU' | 'isiRak' | 'nama'>, judul 
     out.push(`<text x="${ox + lebar - 8}" y="${y + h / 2 + tU * 0.2}" font-size="${Math.min(11, tU * 0.55)}" text-anchor="end" fill="${kosong ? '#64748b' : '#e2e8f0'}" ${huruf}>${p.u}U</text>`);
     if (!muat) out.push(`<rect x="${ox + 1}" y="${y + 1}" width="${lebar - 2}" height="${h - 2}" fill="none" stroke="#dc2626" stroke-width="2"/>`);
   }
-  out.push(`<text x="${ox}" y="${oy + H + 20}" font-size="11" fill="${s.lewat ? '#b91c1c' : '#475569'}" ${huruf}>${s.lewat ? `Melebihi kapasitas ${s.lewat}U - kurangi perangkat atau pilih rack lebih tinggi` : `Sisa ${s.sisa}U kosong`}</text>`);
+  out.push(`<text x="${ox}" y="${oy + H + 20}" font-size="11" fill="${s.lewat ? '#b91c1c' : '#475569'}" ${huruf}>${s.lewat
+    ? `Melebihi kapasitas ${s.lewat}U - kurangi perangkat atau pilih rack lebih tinggi`
+    : `Sisa ${s.sisa}U kosong`}</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${oy + H + 30}" viewBox="0 0 ${W} ${oy + H + 30}" style="max-width:100%;height:auto">${out.join('')}</svg>`;
 }

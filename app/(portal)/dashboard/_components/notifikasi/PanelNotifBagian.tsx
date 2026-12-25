@@ -60,7 +60,9 @@ export function PanelNotifBagian({ bagian, onTutup, onItemClick }: {
                   {b.items.length > 0
                     ? <span className="notif-hitung notif-hitung-ada" style={{ '--warna': b.color } as React.CSSProperties}>{b.items.length > 99 ? '99+' : b.items.length}</span>
                     : <span className="notif-hitung">0</span>}
-                  <svg aria-hidden="true" className={`w-4 h-4 text-slate-500 transition-transform ${terbuka ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  <svg aria-hidden="true" className={`w-4 h-4 text-slate-500 transition-transform ${terbuka ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
                 </button>
                 {terbuka && (
                   <div className="pb-2">

@@ -20,53 +20,18 @@ import { KonteksBankSoal } from './KonteksBankSoal';
 import { useDataSoal } from './useDataSoal';
 import { useFolderSoal } from './useFolderSoal';
 
-export const FOLDER_COLORS = [
-  { gradient: 'linear-gradient(135deg,#3b82f6,#4f46e5)', light: '#dbeafe', icon: '#3b82f6' },
-  { gradient: 'linear-gradient(135deg,#10b981,#0d9488)', light: '#d1fae5', icon: '#10b981' },
-  { gradient: 'linear-gradient(135deg,#8b5cf6,#9333ea)', light: '#ede9fe', icon: '#8b5cf6' },
-  { gradient: 'linear-gradient(135deg,#f59e0b,#f97316)', light: '#fef3c7', icon: '#f59e0b' },
-  { gradient: 'linear-gradient(135deg,#f43f5e,#db2777)', light: '#ffe4e6', icon: '#f43f5e' },
-  { gradient: 'linear-gradient(135deg,#06b6d4,#0284c7)', light: '#cffafe', icon: '#06b6d4' },
-];
-export const getFolderColor = (name: string) => FOLDER_COLORS[name.charCodeAt(0) % FOLDER_COLORS.length];
-
-export const DIFF_BG: Record<string, string> = { easy: '#ecfdf5', medium: '#fffbeb', hard: '#fff1f2' };
-export const DIFF_BORDER: Record<string, string> = { easy: '#d1fae5', medium: '#fef3c7', hard: '#ffe4e6' };
-export const DIFF_TEXT: Record<string, string> = { easy: '#065f46', medium: '#92400e', hard: '#be123c' };
-export const DIFF_NUM_BG: Record<string, string> = {
-  easy: 'linear-gradient(135deg,#10b981,#059669)',
-  medium: 'linear-gradient(135deg,#f59e0b,#d97706)',
-  hard: 'linear-gradient(135deg,#f43f5e,#e11d48)',
-};
-export const DIFF_LABEL: Record<string, string> = { easy: 'Mudah', medium: 'Sedang', hard: 'Sulit' };
-
-export interface SisiBanding { model: string; rows: Record<string, unknown>[]; galat: string }
-
 export function QuestionsPage({ user }: { user: User }) {
   const [selectedMat, setSelectedMat] = useState<string>('');
 
   const [modeBanding, setModeBanding] = useState(false);
   const [daftarModelGen, setDaftarModelGen] = useState<ModelAI[]>([]);
 
-  useEffect(() => {
-    ambilDaftarModel()
-      .then(m => {
-        setDaftarModelGen(m);
-        if (m.length > 0) { setModelBandingA(p => p || m[0].id); }
-        if (m.length > 1) { setModelBandingB(p => p || m[1].id); }
-      })
-      .catch(() => {  });
-  }, []);
   const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
   const [selectedSubFolder, setSelectedSubFolder] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [dialog, setDialog] = useState<DialogState>(null);
   const [expandedBatches, setExpandedBatches] = useState<Set<string>>(new Set());
 
-  useEffect(() => {
-    setSelectedMat('');
-    setShowGenerate(false);
-  }, [selectedFolder, selectedSubFolder]);
   const { questions, materials, load, folderTree, rootFolders, rootMaterials } = useDataSoal({ selectedMat });
   const { renameFolder, setRenameFolder, renameSaving, handleDeleteFolder, handleRenameFolder } = useFolderSoal({
     folderTree, questions, setDialog, load, materials, selectedFolder, setSelectedFolder, selectedSubFolder,
@@ -116,6 +81,21 @@ export function QuestionsPage({ user }: { user: User }) {
     setModelBandingB, hasilBanding, setHasilBanding, genExtraPrompt, setGenExtraPrompt, generating, genStatus,
     setGenStatus, pdfFile, setPdfFile, pdfRef,
   } = useBuatSoal({ kolomUrutanAda, load, materials, questions, selectedMat, setDialog, user });
+
+  useEffect(() => {
+    ambilDaftarModel()
+      .then(m => {
+        setDaftarModelGen(m);
+        if (m.length > 0) { setModelBandingA(p => p || m[0].id); }
+        if (m.length > 1) { setModelBandingB(p => p || m[1].id); }
+      })
+      .catch(() => {  });
+  }, [setModelBandingA, setModelBandingB]);
+
+  useEffect(() => {
+    setSelectedMat('');
+    setShowGenerate(false);
+  }, [selectedFolder, selectedSubFolder, setSelectedMat, setShowGenerate]);
 
   const {
     handleDelete, handleDeleteMatGroup, handleSaveEdit, handleAddManual, showAddManual, setShowAddManual, modeGrup,
@@ -197,7 +177,9 @@ export function QuestionsPage({ user }: { user: User }) {
       <div className="flex items-start justify-between mb-3">
         <h3 className="font-bold text-violet-800 flex items-center gap-2"><IkonTeks nama="✨" />Generate Soal dengan Gemini AI</h3>
         <div className="flex items-center gap-2 text-[11px] font-semibold shrink-0">
-          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border ${geminiRemaining <= 5 ? 'bg-rose-50 border-rose-200 text-rose-700' : geminiRemaining <= 15 ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`}>
+          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border ${geminiRemaining <= 5
+            ? 'bg-rose-50 border-rose-200 text-rose-700'
+            : geminiRemaining <= 15 ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`}>
             <span>{geminiRemaining <= 5 ? '⚠️' : geminiRemaining <= 15 ? '🟡' : '🟢'}</span>
             <span>Hari ini: <strong>{geminiUsage.count}</strong> kali</span>
             <span className="text-slate-400">|</span>
@@ -222,10 +204,15 @@ export function QuestionsPage({ user }: { user: User }) {
         ))}
       </div>
       <IsianGenerateSoal
-        batchName={batchName} genCount={genCount} genDiff={genDiff} genExtraPrompt={genExtraPrompt} materials={materials} pdfFile={pdfFile} pdfRef={pdfRef} selectedMat={selectedMat} setBatchName={setBatchName} setDialog={setDialog} setGenCount={setGenCount} setGenDiff={setGenDiff} setGenExtraPrompt={setGenExtraPrompt} setPdfFile={setPdfFile} setSelectedMat={setSelectedMat} viewMaterials={viewMaterials}
+        batchName={batchName} genCount={genCount} genDiff={genDiff} genExtraPrompt={genExtraPrompt} materials={materials}
+        pdfFile={pdfFile} pdfRef={pdfRef} selectedMat={selectedMat} setBatchName={setBatchName} setDialog={setDialog}
+        setGenCount={setGenCount} setGenDiff={setGenDiff} setGenExtraPrompt={setGenExtraPrompt} setPdfFile={setPdfFile}
+        setSelectedMat={setSelectedMat} viewMaterials={viewMaterials}
       />
       <PilihModelGen
-        daftarModelGen={daftarModelGen} modeBanding={modeBanding} modelBandingA={modelBandingA} modelBandingB={modelBandingB} setHasilBanding={setHasilBanding} setModeBanding={setModeBanding} setModelBandingA={setModelBandingA} setModelBandingB={setModelBandingB}
+        daftarModelGen={daftarModelGen} modeBanding={modeBanding} modelBandingA={modelBandingA} modelBandingB={modelBandingB}
+        setHasilBanding={setHasilBanding} setModeBanding={setModeBanding} setModelBandingA={setModelBandingA}
+        setModelBandingB={setModelBandingB}
       />
 
       {genStatus && (
@@ -255,7 +242,8 @@ export function QuestionsPage({ user }: { user: User }) {
   const addManualModalJSX = showAddManual ? (
   <ModalPortal>
     <DialogFormSoal
-      handleAddManual={handleAddManual} materials={materials} modeGrup={modeGrup} newQ={newQ} setNewQ={setNewQ} tutupTambahManual={tutupTambahManual} viewMaterials={viewMaterials}
+      handleAddManual={handleAddManual} materials={materials} modeGrup={modeGrup} newQ={newQ} setNewQ={setNewQ}
+      tutupTambahManual={tutupTambahManual} viewMaterials={viewMaterials}
     />
   </ModalPortal>
   ) : null;
@@ -268,7 +256,9 @@ export function QuestionsPage({ user }: { user: User }) {
         />
 
         <IsiFolderSoal
-          folderTree={folderTree} generatePanelJSX={generatePanelJSX} handleDeleteFolder={handleDeleteFolder} questions={questions} rootFolders={rootFolders} rootMaterials={rootMaterials} setRenameFolder={setRenameFolder} setSelectedFolder={setSelectedFolder} setSelectedSubFolder={setSelectedSubFolder} showGenerate={showGenerate}
+          folderTree={folderTree} generatePanelJSX={generatePanelJSX} handleDeleteFolder={handleDeleteFolder}
+          questions={questions} rootFolders={rootFolders} rootMaterials={rootMaterials} setRenameFolder={setRenameFolder}
+          setSelectedFolder={setSelectedFolder} setSelectedSubFolder={setSelectedSubFolder} showGenerate={showGenerate}
         />
 
         {addManualModalJSX}
@@ -288,7 +278,9 @@ export function QuestionsPage({ user }: { user: User }) {
   return (
     <div className="flex flex-col h-full">
       <HeaderBankSoal
-        easyCount={easyCount} filteredQuestions={filteredQuestions} goBack={goBack} hardCount={hardCount} mediumCount={mediumCount} search={search} selectedFolder={selectedFolder} selectedSubFolder={selectedSubFolder} setSearch={setSearch} setShowAddManual={setShowAddManual} setShowGenerate={setShowGenerate}
+        easyCount={easyCount} filteredQuestions={filteredQuestions} goBack={goBack} hardCount={hardCount}
+        mediumCount={mediumCount} search={search} selectedFolder={selectedFolder} selectedSubFolder={selectedSubFolder}
+        setSearch={setSearch} setShowAddManual={setShowAddManual} setShowGenerate={setShowGenerate}
       />
 
       <KonteksBankSoal.Provider value={{

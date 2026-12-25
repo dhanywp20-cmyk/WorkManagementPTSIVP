@@ -2,7 +2,14 @@
 import { useState } from 'react';
 import { esc, siapkanCetak, type Lembar, namaBerkas, unduhKanvasPNG, unduhLembarPNG, unduhUrl } from '../../bersama/cetak';
 import { instalasiDari, LABEL_INSTALASI } from '../inti';
-import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, daftarPandang2D, gambar2D, tampilDi, formatPanjang, penggarisSah, rincianGaris, type Benda, kelompokGambar, type KelompokGambar, sebaranGambar, sisiTembak, teksSebaran, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
+import {
+  jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, daftarPandang2D, gambar2D, tampilDi, formatPanjang,
+  penggarisSah, rincianGaris, type Benda, kelompokGambar, type KelompokGambar, sebaranGambar, sisiTembak, teksSebaran, bomDesain,
+  cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek,
+  potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari,
+  rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak,
+  telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang,
+} from '../inti';
 import { denganLegendaSamping, gambarLegendaBaris, htmlLegendaKabel } from '../panel/info/LegendaKabel';
 import { f } from '../../bersama/Ui';
 import { getSession } from '@/lib/auth/sesi';
@@ -92,7 +99,11 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
     g.fillStyle = '#ffffff'; g.textBaseline = 'middle';
     g.font = `800 ${Math.round(26 * k)}px Segoe UI, Arial, sans-serif`; g.fillText(namaDesain || 'Desain AV', jarak, kepala * 0.38);
     g.font = `${Math.round(15 * k)}px Segoe UI, Arial, sans-serif`;
-    g.fillText(`Desain 3D Ruang AV · ${kotakRuang.map(r => `${f(r.p)} × ${f(r.l)} × ${f(r.t)} m`).join(' + ')} · ${benda.length} item · ${new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}`, jarak, kepala * 0.74);
+    g.fillText(
+      `Desain 3D Ruang AV · ${kotakRuang.map(r => `${f(r.p)} × ${f(r.l)} × ${f(r.t)} m`).join(' + ')} · ${benda.length} item · ${new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}`,
+      jarak,
+      kepala * 0.74,
+    );
     foto.forEach((x, i) => {
       const px = jarak + (i % 2) * (w + jarak), py = kepala + jarak + Math.floor(i / 2) * (h + keterangan + jarak);
       g.drawImage(x.c!, px, py);
@@ -117,7 +128,9 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
     const baris = daftarBenda(benda);
     const kabel = B.kabel ? kabelLengkap() : [];
     const label = jenisPandang === 'custom' ? `Custom (${faktorCustom}×)` : { detail: 'Detail (4×)', analitis: 'Analitis (6×)', umum: 'Umum (8×)' }[jenisPandang];
-    const gambar = (src: string, ket: string) => (src ? `<div class="gambar"><figure style="break-inside:avoid;page-break-inside:avoid"><img src="${src}" alt="${esc(ket)}" style="max-height:125mm;object-fit:contain"/>${ket ? `<figcaption>${esc(ket)}</figcaption>` : ''}</figure></div>` : '');
+    const gambar = (src: string, ket: string) => (src
+      ? `<div class="gambar"><figure style="break-inside:avoid;page-break-inside:avoid"><img src="${src}" alt="${esc(ket)}" style="max-height:125mm;object-fit:contain"/>${ket ? `<figcaption>${esc(ket)}</figcaption>` : ''}</figure></div>`
+      : '');
     const kotakDari = (p: Benda) => { const i = ruangDari(ruang, p.x); return { k: kotakRuang[i] ?? kotakRuang[0], i }; };
     const closeup = B.closeup && proyektor.length ? kelompokGambar(proyektor.map(x => x.p), kotakDari, p => proyektor.find(x => x.p.id === p.id)?.sn.layar ?? null) : [];
     const unik = (x: string[]) => [...new Set(x.filter(Boolean))];
@@ -145,7 +158,9 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
         ...(B.ruang ? [{ judul: 'Ruangan', jenis: 'tabel' as const, kepala: ['Ruang', 'Panjang', 'Lebar', 'Plafon', 'Luas', ...(duaRuang ? ['Sekat dengan ruang sebelumnya'] : [])], rataKanan: [1, 2, 3, 4],
           isi: kotakRuang.map((k, i) => {
             const s0 = sambunganKe(ruang, i);
-            const sekat = !s0 ? '—' : `${({ tembok: 'tembok', jendela: 'tembok + jendela kaca', kaca: 'kaca penuh', terbuka: 'terbuka (menyatu)' } as const)[s0.sekat ?? 'tembok']}${s0.pintu && s0.sekat !== 'terbuka' ? ', pintu penghubung' : ''}`;
+            const sekat = !s0
+              ? '—'
+              : `${({ tembok: 'tembok', jendela: 'tembok + jendela kaca', kaca: 'kaca penuh', terbuka: 'terbuka (menyatu)' } as const)[s0.sekat ?? 'tembok']}${s0.pintu && s0.sekat !== 'terbuka' ? ', pintu penghubung' : ''}`;
             return [`Ruang ${i + 1}`, `${fm(k.p)} m`, `${fm(k.l)} m`, `${fm(k.t)} m`, `${fm(k.p * k.l)} m²`, ...(duaRuang ? [sekat] : [])];
           }) }] : []),
         ...(B.ruang && penggarisSah(ruang.penggaris).length ? [{ judul: 'Garis ukur', jenis: 'tabel' as const, kepala: ['Garis', 'Panjang', 'Jarak datar', 'Beda tinggi'], rataKanan: [1, 2, 3],
@@ -164,7 +179,9 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
           isi: gabungBaris(proyektor.map(({ p, sn }) => {
             const g = gambarDiSasaran(p, benda, ruang), u = ukuranTampak(p, g.lebar, g.tinggi), roll = rollDari(p);
             return [p.modelProduk ? `${p.nama} (${p.modelProduk})` : p.nama,
-              `${p.pasangProyektor === 'meja' ? 'Portabel di meja' : `${p.tanpaTiang ? 'Melayang / rangka' : 'Plafon'} (${fm(p.elev)} m dari lantai)`} · ${LABEL_INSTALASI[instalasiDari(p)].menu}${roll ? ` · putar ${fm(roll, 0)}°${potretDari(p) ? ' (potret)' : ''}` : ''}`,
+              `${p.pasangProyektor === 'meja'
+                ? 'Portabel di meja'
+                : `${p.tanpaTiang ? 'Melayang / rangka' : 'Plafon'} (${fm(p.elev)} m dari lantai)`} · ${LABEL_INSTALASI[instalasiDari(p)].menu}${roll ? ` · putar ${fm(roll, 0)}°${potretDari(p) ? ' (potret)' : ''}` : ''}`,
               g.sasaran?.nama ?? 'Dinding / permukaan', `${fm(g.jarak)} m`, `${fm(u.lebar)} × ${fm(u.tinggi)} m`, `${fm(throwRatioDari(p))} : 1`, sn.trPas ? `${fm(sn.trPas)} : 1` : '—'];
           })).map(({ r, n }) => [r[0], `${n} unit`, ...r.slice(1)]),
         }] : []),
@@ -175,7 +192,9 @@ export function useEkspor(K: KeadaanDesain, dep: Pick<ReturnType<typeof useKamer
           isi: gabungBaris(proyektor.map(({ p }) => {
             const kp = kontrasProyektor(p, benda, ruang, targetKontras);
             const silau = { nyaman: 'nyaman', terang: 'terang', silau: 'SILAU' }[kp.silau.tingkat];
-            const perlu = Number.isFinite(kp.lumenPerlu) ? `perlu ±${kp.lumenPerlu.toLocaleString('id-ID')} lm` : kp.batasPantul <= targetKontras ? `pantulan ruang membatasi ±${fm(kp.batasPantul, 0)} : 1` : 'melebihi kontras asli proyektor';
+            const perlu = Number.isFinite(kp.lumenPerlu)
+              ? `perlu ±${kp.lumenPerlu.toLocaleString('id-ID')} lm`
+              : kp.batasPantul <= targetKontras ? `pantulan ruang membatasi ±${fm(kp.batasPantul, 0)} : 1` : 'melebihi kontras asli proyektor';
             return [p.nama, lumenDari(p).toLocaleString('id-ID'), `${fm(kp.luxGambar, 0)} lux`, `${fm(kp.luminance, 0)} cd/m² (gain ${fm(kp.gain, 2)}) · ${silau}`,
               `${fm(kp.cahaya.total, 0)} lux${kp.cahaya.dariLampu ? '' : ' (perkiraan)'}${kp.cahaya.layar > 0.5 ? `, ${fm(kp.cahaya.layar, 0)} dari pantulan gambar` : ''}`,
               `${fm(kp.kontras, 1)} : 1 ${kp.cukup ? '✓' : `✗ (${perlu})`}`];

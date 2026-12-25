@@ -33,7 +33,16 @@ export interface NilaiKonteksTicket {
   ringkasan: {
     productStats: { data: { name: string; value: number; color: string; }[]; total: number; };
     salesDivisionStats: { data: { name: string; value: number; color: string; }[]; total: number; };
-    stats: { total: number; pending: number; processing: number; solved: number; overdue: number; solvedOverdue: number; statusData: { name: string; value: number; color: string; }[]; handlerData: { name: string; tickets: number; team: string; }[]; };
+    stats: {
+      total: number;
+      pending: number;
+      processing: number;
+      solved: number;
+      overdue: number;
+      solvedOverdue: number;
+      statusData: { name: string; value: number; color: string; }[];
+      handlerData: { name: string; tickets: number; team: string; }[];
+    };
   };
   filter: {
     availableYears: string[];

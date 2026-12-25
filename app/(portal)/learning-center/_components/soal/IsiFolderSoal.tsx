@@ -3,7 +3,7 @@
 import type { JSX, Dispatch, SetStateAction } from 'react';
 import { Material, Question, FolderNode } from '../shared';
 import { Ikon } from '@/components/ui/Ikon';
-import { getFolderColor } from './QuestionsPage';
+import { getFolderColor } from '../warna-folder';
 
 export interface IsiFolderSoalProps {
   folderTree: FolderNode;

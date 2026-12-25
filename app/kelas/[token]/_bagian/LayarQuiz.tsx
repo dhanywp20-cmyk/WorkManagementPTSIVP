@@ -95,7 +95,9 @@ export function LayarQuiz({ kelas, judul, data, modeAdmin, onKirim }: {
           <div className="max-w-3xl mx-auto px-4 py-3 grid grid-cols-8 sm:grid-cols-12 gap-1.5 border-t border-slate-100">
             {data.soal.map((s, n) => (
               <button key={s.id} type="button" onClick={() => { setI(n); setLihatDaftar(false); }} aria-label={`Soal ${n + 1}`}
-                className={`h-9 rounded-md text-[12.5px] font-bold tabular-nums border ${n === i ? 'ring-2 ring-indigo-500' : ''} ${jawaban[s.id] ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-600'}`}>
+                className={`h-9 rounded-md text-[12.5px] font-bold tabular-nums border ${n === i ? 'ring-2 ring-indigo-500' : ''} ${jawaban[s.id]
+                  ? 'bg-indigo-600 border-indigo-600 text-white'
+                  : 'bg-white border-slate-200 text-slate-600'}`}>
                 {n + 1}
               </button>
             ))}

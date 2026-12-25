@@ -60,18 +60,31 @@ export function ReminderListBody() {
       ) : (
         <>
         <DaftarJadwalHp
-          hal={hal} setDetailReminder={setDetailReminder} bolehEditReminder={bolehEditReminder} setRescheduleTarget={setRescheduleTarget} canInternalApprove={canInternalApprove} setInternalApproveTarget={setInternalApproveTarget}
-          handleInternalReject={handleInternalReject} canApproveAssign={canApproveAssign} bolehLewatiReview={bolehLewatiReview} setApproveTarget={setApproveTarget} setApproveBatchSiblings={setApproveBatchSiblings} setApproveAssignTo={setApproveAssignTo}
-          setApproveDate={setApproveDate} setApproveTime={setApproveTime} handleAdminReject={handleAdminReject} currentUser={currentUser} openSupervisorAssign={openSupervisorAssign} isAdmin={isAdmin}
-          isManager={isManager} syncKeIncentive={syncKeIncentive} syncing={syncing} openDeleteModal={openDeleteModal} groupedReminders={groupedReminders} filteredReminders={filteredReminders}
+          hal={hal} setDetailReminder={setDetailReminder} bolehEditReminder={bolehEditReminder}
+          setRescheduleTarget={setRescheduleTarget} canInternalApprove={canInternalApprove}
+          setInternalApproveTarget={setInternalApproveTarget}
+          handleInternalReject={handleInternalReject} canApproveAssign={canApproveAssign} bolehLewatiReview={bolehLewatiReview}
+          setApproveTarget={setApproveTarget} setApproveBatchSiblings={setApproveBatchSiblings}
+          setApproveAssignTo={setApproveAssignTo}
+          setApproveDate={setApproveDate} setApproveTime={setApproveTime} handleAdminReject={handleAdminReject}
+          currentUser={currentUser} openSupervisorAssign={openSupervisorAssign} isAdmin={isAdmin}
+          isManager={isManager} syncKeIncentive={syncKeIncentive} syncing={syncing} openDeleteModal={openDeleteModal}
+          groupedReminders={groupedReminders} filteredReminders={filteredReminders}
         />
 
         <TabelJadwal
-          selectMode={selectMode} isAdmin={isAdmin} isManager={isManager} selectedIds={selectedIds} filteredReminders={filteredReminders} toggleSelectAll={toggleSelectAll}
-          hal={hal} setSelectedIds={setSelectedIds} setProductFilter={setProductFilter} productFilter={productFilter} router={router} guestUsers={guestUsers}
-          setDetailReminder={setDetailReminder} bolehEditReminder={bolehEditReminder} setRescheduleTarget={setRescheduleTarget} canInternalApprove={canInternalApprove} setInternalApproveTarget={setInternalApproveTarget} handleInternalReject={handleInternalReject}
-          canApproveAssign={canApproveAssign} bolehLewatiReview={bolehLewatiReview} setApproveTarget={setApproveTarget} setApproveBatchSiblings={setApproveBatchSiblings} setApproveAssignTo={setApproveAssignTo} setApproveDate={setApproveDate}
-          setApproveTime={setApproveTime} handleAdminReject={handleAdminReject} currentUser={currentUser} openSupervisorAssign={openSupervisorAssign} syncKeIncentive={syncKeIncentive} syncing={syncing}
+          selectMode={selectMode} isAdmin={isAdmin} isManager={isManager} selectedIds={selectedIds}
+          filteredReminders={filteredReminders} toggleSelectAll={toggleSelectAll}
+          hal={hal} setSelectedIds={setSelectedIds} setProductFilter={setProductFilter} productFilter={productFilter}
+          router={router} guestUsers={guestUsers}
+          setDetailReminder={setDetailReminder} bolehEditReminder={bolehEditReminder} setRescheduleTarget={setRescheduleTarget}
+          canInternalApprove={canInternalApprove} setInternalApproveTarget={setInternalApproveTarget}
+          handleInternalReject={handleInternalReject}
+          canApproveAssign={canApproveAssign} bolehLewatiReview={bolehLewatiReview} setApproveTarget={setApproveTarget}
+          setApproveBatchSiblings={setApproveBatchSiblings} setApproveAssignTo={setApproveAssignTo}
+          setApproveDate={setApproveDate}
+          setApproveTime={setApproveTime} handleAdminReject={handleAdminReject} currentUser={currentUser}
+          openSupervisorAssign={openSupervisorAssign} syncKeIncentive={syncKeIncentive} syncing={syncing}
           openDeleteModal={openDeleteModal} groupedReminders={groupedReminders} reminders={reminders}
         />
         </>

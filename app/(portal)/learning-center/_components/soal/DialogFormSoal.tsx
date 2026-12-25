@@ -9,8 +9,36 @@ export interface DialogFormSoalProps {
   handleAddManual: () => Promise<void>;
   materials: Material[];
   modeGrup: boolean;
-  newQ: { question: string; option_a: string; option_b: string; option_c: string; option_d: string; correct_answer: string; difficulty: "easy" | "medium" | "hard"; material_id: string; batch_name: string; question_type: "abcd" | "essay"; model_answer: string; answer_format: "text" | "image"; gambar_url: string; };
-  setNewQ: Dispatch<SetStateAction<{ question: string; option_a: string; option_b: string; option_c: string; option_d: string; correct_answer: string; difficulty: "easy" | "medium" | "hard"; material_id: string; batch_name: string; question_type: "abcd" | "essay"; model_answer: string; answer_format: "text" | "image"; gambar_url: string; }>>;
+  newQ: {
+    question: string;
+    option_a: string;
+    option_b: string;
+    option_c: string;
+    option_d: string;
+    correct_answer: string;
+    difficulty: "easy" | "medium" | "hard";
+    material_id: string;
+    batch_name: string;
+    question_type: "abcd" | "essay";
+    model_answer: string;
+    answer_format: "text" | "image";
+    gambar_url: string;
+  };
+  setNewQ: Dispatch<SetStateAction<{
+    question: string;
+    option_a: string;
+    option_b: string;
+    option_c: string;
+    option_d: string;
+    correct_answer: string;
+    difficulty: "easy" | "medium" | "hard";
+    material_id: string;
+    batch_name: string;
+    question_type: "abcd" | "essay";
+    model_answer: string;
+    answer_format: "text" | "image";
+    gambar_url: string;
+  }>>;
   tutupTambahManual: () => void;
   viewMaterials: Material[];
 }
@@ -54,8 +82,8 @@ export function DialogFormSoal({ handleAddManual, materials, modeGrup, newQ, set
           </div>
           <div className="space-y-3">
             <div>
-              <label htmlFor="f-learning-center-components-questionspage-7" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Materi *</label>
-              <select id="f-learning-center-components-questionspage-7" value={newQ.material_id} onChange={e => setNewQ(p => ({ ...p, material_id: e.target.value }))}
+              <label htmlFor="form-soal-materi" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Materi *</label>
+              <select id="form-soal-materi" value={newQ.material_id} onChange={e => setNewQ(p => ({ ...p, material_id: e.target.value }))}
                 className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400 bg-white">
                 <option value="">-- Pilih Materi --</option>
                 {(viewMaterials.length > 0 ? viewMaterials : materials).map(m =>
@@ -64,8 +92,8 @@ export function DialogFormSoal({ handleAddManual, materials, modeGrup, newQ, set
               </select>
             </div>
             <div>
-              <label htmlFor="f-learning-center-components-questionspage-8" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Pertanyaan *</label>
-              <textarea id="f-learning-center-components-questionspage-8" value={newQ.question} onChange={e => setNewQ(p => ({ ...p, question: e.target.value }))}
+              <label htmlFor="belajar-pertanyaan" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Pertanyaan *</label>
+              <textarea id="belajar-pertanyaan" value={newQ.question} onChange={e => setNewQ(p => ({ ...p, question: e.target.value }))}
                 rows={3} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400 resize-none"
                 placeholder="Tulis pertanyaan di sini..." />
             </div>
@@ -103,39 +131,43 @@ export function DialogFormSoal({ handleAddManual, materials, modeGrup, newQ, set
                 )}
               </div>
               <div>
-                <label htmlFor="f-learning-center-components-questionspage-9" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+                <label htmlFor="belajar-kunci-referensi-jawaban-hanya" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
                   Kunci / Referensi Jawaban
                   <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">Optional, hanya untuk bantu admin menilai, tidak dilihat peserta</span>
                 </label>
-                <textarea id="f-learning-center-components-questionspage-9" value={newQ.model_answer} onChange={e => setNewQ(p => ({ ...p, model_answer: e.target.value }))}
+                <textarea id="belajar-kunci-referensi-jawaban-hanya" value={newQ.model_answer} onChange={e => setNewQ(p => ({ ...p, model_answer: e.target.value }))}
                   rows={3} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400 resize-none"
                   placeholder="Contoh jawaban ideal / poin-poin kunci penilaian..." />
               </div>
               </>
             ) : (['a', 'b', 'c', 'd'] as const).map(opt => (
               <div key={opt} className="flex items-center gap-2">
-                <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${newQ.correct_answer === opt.toUpperCase() ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-600'}`}>{opt.toUpperCase()}</span>
+                <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${newQ.correct_answer === opt.toUpperCase() ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                  {opt.toUpperCase()}
+                </span>
                 <input value={(newQ)[`option_${opt}`]} onChange={e => setNewQ(p => ({ ...p, [`option_${opt}`]: e.target.value }))}
                   className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-hidden focus:border-emerald-400"
                   placeholder={`Pilihan ${opt.toUpperCase()}`} />
                 <button onClick={() => setNewQ(p => ({ ...p, correct_answer: opt.toUpperCase() }))}
-                  className={`text-xs px-2.5 py-1.5 rounded-lg font-semibold transition-all shrink-0 ${newQ.correct_answer === opt.toUpperCase() ? 'bg-green-100 text-green-700 border border-green-300' : 'bg-slate-100 text-slate-500 hover:bg-green-50 border border-transparent'}`}>
+                  className={`text-xs px-2.5 py-1.5 rounded-lg font-semibold transition-all shrink-0 ${newQ.correct_answer === opt.toUpperCase()
+                    ? 'bg-green-100 text-green-700 border border-green-300'
+                    : 'bg-slate-100 text-slate-500 hover:bg-green-50 border border-transparent'}`}>
                   ✓ Benar
                 </button>
               </div>
             ))}
             <div>
-              <label htmlFor="f-learning-center-components-questionspage-10" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
+              <label htmlFor="belajar-nama-grup-batch" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">
                 Nama Grup / Batch
                 <span className="ml-1 text-[11px] font-normal text-slate-500 normal-case tracking-normal">Optional</span>
               </label>
-              <input id="f-learning-center-components-questionspage-10" value={newQ.batch_name} onChange={e => setNewQ(p => ({ ...p, batch_name: e.target.value }))}
+              <input id="belajar-nama-grup-batch" value={newQ.batch_name} onChange={e => setNewQ(p => ({ ...p, batch_name: e.target.value }))}
                 className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400"
                 placeholder="contoh: Instalasi Dasar, Quiz Minggu 1, Troubleshooting..." />
             </div>
             <div>
-              <label htmlFor="f-learning-center-components-questionspage-11" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Tingkat Kesulitan</label>
-              <select id="f-learning-center-components-questionspage-11" value={newQ.difficulty} onChange={e => setNewQ(p => ({ ...p, difficulty: e.target.value as any }))}
+              <label htmlFor="belajar-tingkat-kesulitan" className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1.5">Tingkat Kesulitan</label>
+              <select id="belajar-tingkat-kesulitan" value={newQ.difficulty} onChange={e => setNewQ(p => ({ ...p, difficulty: e.target.value as any }))}
                 className="border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-hidden focus:border-emerald-400 bg-white">
                 <option value="easy">Easy</option>
                 <option value="medium">Medium</option>

@@ -57,7 +57,9 @@ export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tam
             <Angka label="Lux terukur di lokasi" nilai={ruang.luxManual ?? NaN} satuan="lux" step={1} placeholder={`±${luxRuangDari(ruang)} (perkiraan)`}
               onUbah={v => v >= 0 && v <= 5000 && setRuang(r => ({ ...r, luxManual: Math.round(v) }))} onKosong={() => setRuang(r => ({ ...r, luxManual: undefined }))} />
           </div>
-          <Catatan>Perkiraan: gelap ±5 lux (mapping, immersive), redup ±80, koridor berlampu ±150, terang ±300 (meeting room). Isi lux terukur bila sudah diukur di lokasi. Bila ada lampu di desain, kontras dihitung dari lampu tersebut.</Catatan>
+          <Catatan>
+            Perkiraan: gelap ±5 lux (mapping, immersive), redup ±80, koridor berlampu ±150, terang ±300 (meeting room). Isi lux terukur bila sudah diukur di lokasi. Bila ada lampu di desain, kontras dihitung dari lampu tersebut.
+          </Catatan>
         </div>
         {(ruang.bukaan ?? []).some(b => b.jenis === 'jendela') && (
           <div className="rounded-xl border border-sky-200 bg-sky-50/50 p-3 space-y-2">

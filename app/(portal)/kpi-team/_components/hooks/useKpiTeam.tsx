@@ -4,12 +4,12 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
-import { logAudit } from '@/lib/audit/catat';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
-import { lingkupSaya, muatKelompok, namaKelompokPTS } from '@/lib/kelompok/inti';
-import { hitungSkorKPI, KPIUser, KPIMember, KPISettings, DEFAULT_KPI_SETTINGS, KPIPeriodSnapshot, SortKey, SortDir, MN, getPeriodRange } from '../shared';
-import { pesanGagalKpi, useSumberKpi } from './useSumberKpi';
-import { pesanGalat } from '@/lib/galat/pesan';
+import { muatKelompok, namaKelompokPTS } from '@/lib/kelompok/inti';
+import { hitungSkorKPI, KPIUser, KPIMember, KPISettings, DEFAULT_KPI_SETTINGS, SortKey, SortDir, MN, getPeriodRange } from '../shared';
+import { useSumberKpi } from './useSumberKpi';
+import { useSnapshotKpi } from './useSnapshotKpi';
+import { useAnggotaKpi } from './useAnggotaKpi';
 
 export function useKpiTeam() {
   const [currentUser, setCurrentUser] = useState<KPIUser | null>(null);
@@ -25,19 +25,10 @@ export function useKpiTeam() {
   const [kpiSettings, setKpiSettings] = useState<KPISettings>(DEFAULT_KPI_SETTINGS);
   const [showSettings, setShowSettings] = useState(false);
   const [selectedKPIMember, setSelectedKPIMember] = useState<string | null>(null);
-  const [kpiMembers, setKpiMembers] = useState<KPIMember[]>([]);
-  const [kpiLoading, setKpiLoading] = useState(false);
   const [kpiYear, setKpiYear] = useState(new Date().getFullYear());
   const [kpiPeriodLen, setKpiPeriodLen] = useState<'6m' | '1y'>('1y');
   const [kpiStartMonth, setKpiStartMonth] = useState(1);
-
-  const [kpiSnapshots, setKpiSnapshots] = useState<KPIPeriodSnapshot[]>([]);
-  const [showStartKPI, aturShowStartKPI] = useState(false);
-  const [savingSnapshot, setSavingSnapshot] = useState(false);
-  const [galatSnapshot, setGalatSnapshot] = useState('');
   const setShowStartKPI = useCallback((v: boolean) => { setGalatSnapshot(''); aturShowStartKPI(v); }, []);
-  const [expandedSnapshot, setExpandedSnapshot] = useState<string | null>(null);
-  const [selectedSnapMember, setSelectedSnapMember] = useState<string | null>(null);
 
   useEffect(() => {
     const u = getSession<KPIUser>();
@@ -93,102 +84,12 @@ export function useKpiTeam() {
     members, prevMembers, loading,
   } = useSumberKpi({ currentUser });
 
-  const fetchKPIMembers = useCallback(async () => {
-    if (!scopeReady || scope.kind === 'none') return;
-    setKpiLoading(true);
-    try {
-      const pad = (n: number) => String(n).padStart(2, '0');
-      const monthCount = kpiPeriodLen === '6m' ? 6 : 12;
-      const endMonth   = Math.min(kpiStartMonth + monthCount - 1, 12);
-      const endDay     = new Date(kpiYear, endMonth, 0).getDate();
-      const kpiStart   = `${kpiYear}-${pad(kpiStartMonth)}-01`;
-      const kpiEnd     = `${kpiYear}-${pad(endMonth)}-${endDay}`;
+  const { kpiMembers, kpiLoading, fetchKPIMembers } = useAnggotaKpi({ scopeReady, scope, kpiPeriodLen, kpiStartMonth, kpiYear, currentUser, buildMembers });
 
-      let mQ = supabase.from('users').select('id,full_name,jabatan,team_type,role,kpi_enabled');
-      if (scope.kind === 'team') {
-        mQ = mQ.eq('id', currentUser!.id);
-      } else {
-        mQ = mQ.eq('kpi_enabled', true);
-        if (scope.kind === 'pts_sup') {
-          mQ = mQ.eq('role', 'team').eq('team_type', scope.ptsTeamType ?? '');
-        } else {
-          mQ = mQ.in('team_type', lingkupSaya(currentUser?.id)).eq('role', 'team');
-        }
-      }
-      const { data: mData } = await mQ;
-      if (!mData?.length) { setKpiMembers([]); setKpiLoading(false); return; }
-
-      const built = await buildMembers(mData, kpiStart, kpiEnd);
-      setKpiMembers(built);
-    } catch {  }
-    finally { setKpiLoading(false); }
-  }, [scopeReady, scope, kpiYear, kpiPeriodLen, kpiStartMonth, buildMembers, currentUser]);
-
-  useEffect(() => { fetchKPIMembers(); }, [fetchKPIMembers]);
-
-  const fetchKPISnapshots = useCallback(async () => {
-    try {
-      let q = supabase.from('kpi_period_snapshots').select('*').order('created_at', { ascending: false });
-      if (scope.kind === 'pts_sup') q = q.eq('team_type', scope.ptsTeamType ?? '');
-      const { data } = await q;
-      setKpiSnapshots((data ?? []) as KPIPeriodSnapshot[]);
-    } catch {  }
-  }, [scope]);
-
-  useEffect(() => {
-    if (scopeReady && scope.kind !== 'none') fetchKPISnapshots();
-  }, [fetchKPISnapshots, scopeReady, scope]);
-
-  const saveKPISnapshot = useCallback(async () => {
-    if (!currentUser) return;
-    setSavingSnapshot(true);
-    setGalatSnapshot('');
-    try {
-      const _s = kpiSettings;
-      const membersJson = kpiMembers.map(m => {
-        const { tickScore, bastScore, lcScore, rndScore, finalKPI, kpiDasar, faktorLC } = hitungSkorKPI(m, _s);
-        return {
-          id: m.id, name: m.name, jabatan: m.jabatan, team_type: m.team_type,
-          ticketsHandled: m.ticketsHandled, ticketsSolved: m.ticketsSolved, ticketsOverdue: m.ticketsOverdue,
-          lcAttempts: m.lcAttempts, lcAvgScore: m.lcAvgScore, lcPassed: m.lcPassed,
-          formReviewTotal: m.formReviewTotal, formReviewLowRating: m.formReviewLowRating, techNotesApproved: m.techNotesApproved,
-          tickScore: Math.round(tickScore * 100), bastScore: Math.round(bastScore * 100),
-          lcScore: Math.round(lcScore * 100), rndScore: Math.round(rndScore * 100), finalKPI,
-          kpiDasar, faktorLC: Math.round(faktorLC * 1000) / 1000,
-          lcSesiWajib: m.lcTahunan?.wajib ?? 0, lcSesiLulus: m.lcTahunan?.lulus ?? 0,
-        };
-      });
-      const endMonth = Math.min(kpiStartMonth + (kpiPeriodLen === '6m' ? 5 : 11), 12);
-      const snapshotLabel = `${MN[kpiStartMonth - 1]}–${MN[endMonth - 1]} ${kpiYear}`;
-      const { data: snapInserted, error: galatSimpan } = await supabase.from('kpi_period_snapshots').insert({
-        period_label: snapshotLabel,
-        year: kpiYear, period: kpiPeriodLen, start_month: kpiStartMonth, end_month: endMonth,
-        team_type: scope.kind === 'pts_sup' ? scope.ptsTeamType ?? 'all' : 'all',
-        created_by: currentUser.full_name, members_json: membersJson, settings_json: _s,
-      }).select('id').single();
-      if (galatSimpan || !snapInserted?.id) {
-        setGalatSnapshot('Snapshot KPI gagal disimpan: ' + (galatSimpan ? pesanGagalKpi(galatSimpan) : 'tidak ada data yang tersimpan.'));
-        return;
-      }
-      const memberRows = membersJson.map(m => ({
-        snapshot_id: snapInserted.id,
-        member_id: m.id, name: m.name, jabatan: m.jabatan, team_type: m.team_type,
-        tickets_handled: m.ticketsHandled, tickets_solved: m.ticketsSolved, tickets_overdue: m.ticketsOverdue,
-        lc_attempts: m.lcAttempts, lc_avg_score: m.lcAvgScore, lc_passed: m.lcPassed,
-        form_review_total: m.formReviewTotal, form_review_low: m.formReviewLowRating,
-        tech_notes_approved: m.techNotesApproved,
-        tick_score: m.tickScore, bast_score: m.bastScore,
-        lc_score: m.lcScore, rnd_score: m.rndScore, final_kpi: m.finalKPI,
-      }));
-      void supabase.from('kpi_snapshot_members').insert(memberRows);
-      void logAudit({ user_id: currentUser.id, user_name: currentUser.full_name ?? '', action: 'create', module: 'kpi-team', notes: `Snapshot KPI ${snapshotLabel}` });
-      await fetchKPISnapshots();
-      aturShowStartKPI(false);
-    } catch (e) {
-      setGalatSnapshot('Snapshot KPI gagal disimpan: ' + pesanGalat(e));
-    }
-    finally { setSavingSnapshot(false); }
-  }, [currentUser, kpiSettings, kpiMembers, kpiStartMonth, kpiPeriodLen, kpiYear, scope, fetchKPISnapshots]);
+  const {
+    kpiSnapshots, showStartKPI, aturShowStartKPI, savingSnapshot, galatSnapshot, setGalatSnapshot, expandedSnapshot,
+    setExpandedSnapshot, selectedSnapMember, setSelectedSnapMember, saveKPISnapshot,
+  } = useSnapshotKpi({ scope, scopeReady, currentUser, kpiSettings, kpiMembers, kpiStartMonth, kpiPeriodLen, kpiYear });
 
   const allTeamTypes = useMemo(() => Array.from(new Set(members.map(m => m.team_type))).sort(), [members]);
 

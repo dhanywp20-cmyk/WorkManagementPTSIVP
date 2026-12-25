@@ -217,8 +217,10 @@ export function AdminDashboard({ user }: { user: User }) {
           <RingkasanKuis o={overviewStats} />
 
           <PapanPerforma
-            nationalAvg={nationalAvg} activeTeam={activeTeam} performerDivisionFilter={performerDivisionFilter} divisionStats={divisionStats} setActiveTeam={setActiveTeam} setPerformerDivisionFilter={setPerformerDivisionFilter}
-            searchPerformer={searchPerformer} setSearchPerformer={setSearchPerformer} filteredPerformers={filteredPerformers} setSelectedUser={setSelectedUser} loadingAnalytics={loadingAnalytics}
+            nationalAvg={nationalAvg} activeTeam={activeTeam} performerDivisionFilter={performerDivisionFilter}
+            divisionStats={divisionStats} setActiveTeam={setActiveTeam} setPerformerDivisionFilter={setPerformerDivisionFilter}
+            searchPerformer={searchPerformer} setSearchPerformer={setSearchPerformer} filteredPerformers={filteredPerformers}
+            setSelectedUser={setSelectedUser} loadingAnalytics={loadingAnalytics}
           />
         </div>
 

@@ -47,10 +47,10 @@ export function SeksiTelegram({ belumTG, chatTerdeteksi, deteksiChat, deteksiJal
                     baris termasuk angka sebelum titik dua (klik dua kali di Telegram sering hanya memilih separuhnya).</>} />
 
                 <div>
-                  <label htmlFor="f-dashboard-components-modal-integrasi-2" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  <label htmlFor="dasbor-tujuan-bawaan" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
                     Tujuan bawaan <span className="normal-case tracking-normal font-normal text-slate-400">(opsional)</span>
                   </label>
-                  <input id="f-dashboard-components-modal-integrasi-2" value={p.telegramChatId} placeholder="mis. -1001234567890"
+                  <input id="dasbor-tujuan-bawaan" value={p.telegramChatId} placeholder="mis. -1001234567890"
                     onChange={e => ubah(x => ({ ...x, telegramChatId: e.target.value }))}
                     className="w-full text-xs px-2.5 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:border-sky-400 font-mono" />
                   <div className="flex flex-wrap gap-2 mt-2">

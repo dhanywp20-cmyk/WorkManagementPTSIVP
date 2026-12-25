@@ -100,7 +100,12 @@ export function NamaMenuInline() {
       <div className="sticky bottom-0 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-white/95 backdrop-blur-sm border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
         {jumlahKustom > 0 && (
           <button type="button" disabled={menyimpan}
-            onClick={() => setKonfirmasi({ message: 'Kembalikan semua menu ke nama bawaan?', description: 'Nama & keterangan custom semua menu dihapus untuk semua pengguna.', confirmLabel: 'Kembalikan semua', onConfirm: () => { void simpan({}); } })}
+            onClick={() => setKonfirmasi({
+              message: 'Kembalikan semua menu ke nama bawaan?',
+              description: 'Nama & keterangan custom semua menu dihapus untuk semua pengguna.',
+              confirmLabel: 'Kembalikan semua',
+              onConfirm: () => { void simpan({}); },
+            })}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50">
             Kembalikan semua
           </button>

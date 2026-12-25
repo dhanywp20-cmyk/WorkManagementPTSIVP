@@ -3,7 +3,10 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { ModalPortal } from '@/components';
 import { bisaKonfig, bisaInput, type CurrentUser } from '../aturan-halaman';
-import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek, type SkemaInsentif, formatRupiah, formatPct, ROLE_LABELS, TRANCHE_STATUS } from '../perhitungan';
+import {
+  IncentiveProjectRow, IncentiveTranche, IncentiveSplit, calculateIncentiveSplits, findUpline, resolveUserId, OrgUser,
+  tanggalAcuanProyek, type SkemaInsentif, formatRupiah, formatPct, ROLE_LABELS, TRANCHE_STATUS,
+} from '../perhitungan';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { PemuatTeks } from '@/components/ui/LoadingScreen';
 
@@ -26,7 +29,13 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
     <>
       {detailProject && (
       <ModalPortal>
-        <div role="dialog" aria-modal="true" style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }} className="fixed inset-0 flex items-center justify-center z-1100 p-4 overflow-y-auto" onClick={e => { if (e.target === e.currentTarget) setDetailProject(null); }}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }}
+          className="fixed inset-0 flex items-center justify-center z-1100 p-4 overflow-y-auto"
+          onClick={e => { if (e.target === e.currentTarget) setDetailProject(null); }}
+        >
           <div className="bg-white rounded-kartu shadow-modal w-full max-w-2xl max-h-full flex flex-col overflow-hidden border border-gray-200">
             <div className="px-6 py-5 bg-white border-b border-slate-100">
               <div className="flex items-center justify-between">
@@ -233,7 +242,9 @@ export function ModalDetailProyekInsentif({ allUsers, currentUser, detailProject
                 <div className="space-y-2">
                   {detailSupports.map(th => {
                     const rentang = th.dari
-                      ? `${new Date(th.dari).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })} → ${th.sampai ? new Date(th.sampai).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}`
+                      ? `${new Date(th.dari).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })} → ${th.sampai
+                        ? new Date(th.sampai).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+                        : '—'}`
                       : `s.d. ${th.sampai ? new Date(th.sampai).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'} (termasuk sebelum BAST)`;
                     return (
                       <div key={th.tahunKe} className="rounded-xl border border-gray-100 overflow-hidden">

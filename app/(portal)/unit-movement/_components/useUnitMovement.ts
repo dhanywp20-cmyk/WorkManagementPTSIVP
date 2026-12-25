@@ -161,7 +161,14 @@ kondisi_barang,expected_return_date,return_confirmed,checkout_reference_id';
         ...filteredLogs.map((l, i) => [
           { v: i + 1, t: 'n', s: cell(i + 1).s },
           cell(fmtDate(l.tanggal, true)),
-          { ...cell(l.status_barang), s: { ...cell(l.status_barang).s, font: { name: 'Arial', sz: 10, bold: true, color: { rgb: l.status_barang === 'Masuk' ? '166534' : '991B1B' } }, fill: { fgColor: { rgb: l.status_barang === 'Masuk' ? 'DCFCE7' : 'FEE2E2' }, patternType: 'solid' } } },
+          {
+            ...cell(l.status_barang),
+            s: {
+              ...cell(l.status_barang).s,
+              font: { name: 'Arial', sz: 10, bold: true, color: { rgb: l.status_barang === 'Masuk' ? '166534' : '991B1B' } },
+              fill: { fgColor: { rgb: l.status_barang === 'Masuk' ? 'DCFCE7' : 'FEE2E2' }, patternType: 'solid' },
+            },
+          },
           cell(l.nama_pts), cell(l.nama_luar), cell(l.event),
           cell(l.project_name), cell(l.type_barang?.replace(/\n/g, ', ')), cell(l.serial_number),
         ]),

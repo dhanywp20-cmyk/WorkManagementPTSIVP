@@ -89,7 +89,14 @@ export function MenuTampilan({ a }: { a: AlatDesain }) {
   const kelompok = mode2D ? kelompok2D : kelompok3D;
   const jumlahAktif = kelompok.reduce((n, k) => n + k.isi.filter(c => c.v).length, 0);
   return (
-    <Menu label={mode2D ? 'Tampil di gambar 2D: ukuran, label, sinar, kipas, grid' : 'Tampil di kanvas: ukuran, label, sinar proyektor, kabel, bayangan'} ikon={Layers3} teks="Tampilan" teksKelas="hidden xl:inline" lencana={jumlahAktif} lebar="w-64">
+    <Menu
+      label={mode2D ? 'Tampil di gambar 2D: ukuran, label, sinar, kipas, grid' : 'Tampil di kanvas: ukuran, label, sinar proyektor, kabel, bayangan'}
+      ikon={Layers3}
+      teks="Tampilan"
+      teksKelas="hidden xl:inline"
+      lencana={jumlahAktif}
+      lebar="w-64"
+    >
       {kelompok.map((k, i) => (
         <div key={k.judul}>
           {i > 0 && <GarisMenu />}

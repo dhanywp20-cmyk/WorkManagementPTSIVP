@@ -2,7 +2,7 @@
 
 import type { Dispatch, SetStateAction } from 'react';
 import { IkonTeks } from '@/components/ui/Ikon';
-import type { SisiBanding } from './QuestionsPage';
+import type { SisiBanding } from './tampilan-soal';
 
 export interface HasilBandingSoalProps {
   generating: boolean;

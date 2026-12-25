@@ -23,7 +23,9 @@ export function BannerReferensi({ refLED, onBuka }: { refLED: ReferensiLED; onBu
       </span>
       <span className="flex gap-2">
         <button type="button" onClick={onBuka} className={`${kelasTombol} border border-amber-300 bg-white hover:bg-amber-100`}>{kembar.length ? 'Lihat yang kembar' : 'Lihat'}</button>
-        <button type="button" disabled={sibuk} onClick={() => void kirimKeTim(true)} className={`${kelasTombol} bg-blue-700 text-white hover:bg-blue-800`}>{sibuk ? 'Mengirim...' : kembar.length ? 'Selesaikan & kirim' : 'Kirim ke tim'}</button>
+        <button type="button" disabled={sibuk} onClick={() => void kirimKeTim(true)} className={`${kelasTombol} bg-blue-700 text-white hover:bg-blue-800`}>
+          {sibuk ? 'Mengirim...' : kembar.length ? 'Selesaikan & kirim' : 'Kirim ke tim'}
+        </button>
       </span>
     </div>
   );

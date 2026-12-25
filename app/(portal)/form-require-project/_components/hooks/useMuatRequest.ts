@@ -116,10 +116,13 @@ export function useMuatRequest({
   const fetchMessages = useCallback(async (requestId: string) => {
     const { data, error } = await supabase.from('project_messages').select('id,request_id,sender_id,sender_name,sender_role,message,created_at').eq('request_id', requestId).order('created_at', { ascending: true });
     if (!error && data) setMessages(data as ProjectMessage[]);
-  }, []);
+  }, [setMessages]);
 
   const fetchAttachments = useCallback(async (requestId: string) => {
-    const { data, error } = await supabase.from('project_attachments').select('id,message_id,request_id,file_name,file_url,file_type,file_size,uploaded_by,uploaded_at,attachment_category,revision_version').eq('request_id', requestId).order('uploaded_at', { ascending: false });
+    const { data, error } = await supabase.from('project_attachments').select('id,message_id,request_id,file_name,file_url,file_type,file_size,uploaded_by,uploaded_at,attachment_category,revision_version').eq('request_id', requestId).order(
+      'uploaded_at',
+      { ascending: false },
+    );
     if (!error && data) {
       const normalized = (data as ProjectAttachment[]).map(a => ({
         ...a,
@@ -127,6 +130,6 @@ export function useMuatRequest({
       }));
       setAttachments(normalized);
     }
-  }, []);
+  }, [setAttachments]);
   return { fetchRequests, fetchMessages, fetchAttachments, loading };
 }

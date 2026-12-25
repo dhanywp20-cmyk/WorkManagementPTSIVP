@@ -7,7 +7,10 @@ import { HardDriveDownload } from 'lucide-react';
 import type { AlatDesain } from '../alat/daftar-alat';
 
 export function ModalSimpan({ a }: { a: AlatDesain }) {
-  const { benda, daftarTim, desainAktif, hanyaLihat, modal, namaDesain, riwayat, setAsal, setBenda, setDasar, setDesainAktif, setKonfirmasi, setLihatVersi, setModal, setNamaDesain, setPilih, setRuang, sibukSimpan, statusSimpan, tersimpan } = a.K;
+  const {
+    benda, daftarTim, desainAktif, hanyaLihat, modal, namaDesain, riwayat, setAsal, setBenda, setDasar, setDesainAktif,
+    setKonfirmasi, setLihatVersi, setModal, setNamaDesain, setPilih, setRuang, sibukSimpan, statusSimpan, tersimpan,
+  } = a.K;
   const { bukaTim, hapusTim, simpanKeLaptop, simpanServer, tulisSimpanan, unggahLokal } = a.simpan;
   return (
     <>
@@ -54,7 +57,10 @@ export function ModalSimpan({ a }: { a: AlatDesain }) {
         ) : (
           <ul className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 max-h-[50vh] overflow-y-auto p-0.5">
             {daftarTim.map(d => (
-              <li key={d.id} className={`flex items-start justify-between gap-1 rounded-xl border p-2.5 text-[13px] ${desainAktif?.id === d.id ? 'border-blue-400 bg-blue-50/60' : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50'}`}>
+              <li
+                key={d.id}
+                className={`flex items-start justify-between gap-1 rounded-xl border p-2.5 text-[13px] ${desainAktif?.id === d.id ? 'border-blue-400 bg-blue-50/60' : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50'}`}
+              >
                 <span className="min-w-0">
                   <button type="button" disabled={sibukSimpan} onClick={() => void bukaTim(d.id)}
                     className="block text-blue-700 font-semibold hover:underline line-clamp-2 break-words text-left max-w-full">
@@ -87,7 +93,19 @@ export function ModalSimpan({ a }: { a: AlatDesain }) {
             <ul className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 max-h-[50vh] overflow-y-auto p-0.5">
               {tersimpan.map(t => (
                 <li key={t.nama} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-[13px]">
-                  <button type="button" onClick={() => { const rb = { ...RUANG_AWAL, ...t.ruang }, bs = rapikanMuat(t.benda); setRuang(rb); setBenda(bs); riwayat.mulaiBaru({ ruang: rb, benda: bs }); setNamaDesain(t.nama); setDesainAktif(null); setLihatVersi(null); setAsal({ jenis: 'lokal', nama: t.nama }); setDasar(ambilKunci(rb, bs, t.nama)); setPilih(null); setModal(null); }}
+                  <button type="button" onClick={() => {
+                    const rb = { ...RUANG_AWAL, ...t.ruang }, bs = rapikanMuat(t.benda);
+                    setRuang(rb);
+                    setBenda(bs);
+                    riwayat.mulaiBaru({ ruang: rb, benda: bs });
+                    setNamaDesain(t.nama);
+                    setDesainAktif(null);
+                    setLihatVersi(null);
+                    setAsal({ jenis: 'lokal', nama: t.nama });
+                    setDasar(ambilKunci(rb, bs, t.nama));
+                    setPilih(null);
+                    setModal(null);
+                  }}
                     className="text-blue-700 font-semibold hover:underline truncate text-left">{t.nama}</button>
                   <span className="flex items-center gap-2 shrink-0 text-slate-600">
                     <button type="button" disabled={sibukSimpan} onClick={() => void unggahLokal(t)}

@@ -2,7 +2,7 @@
 
 import { type Dispatch, type SetStateAction, useState, useRef } from 'react';
 import type { TablesInsert } from '@/types/database';
-import type { SisiBanding } from './QuestionsPage';
+import type { SisiBanding } from './tampilan-soal';
 import { supabase, User, Material, Question, DialogState } from '../shared';
 import { generateWithGemini } from './PenilaiAI';
 import { nomorBerikutnya } from '@/lib/kuis/urutan-soal';

@@ -19,8 +19,8 @@ export function TabJadwalTranche() {
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex gap-2 items-center">
-              <label htmlFor="f-incentive-pts-page-1" className="text-xs font-bold text-gray-500">Tahun Bayar:</label>
-              <select id="f-incentive-pts-page-1" value={tahunAktif} onChange={e => setFilterYear(Number(e.target.value))}
+              <label htmlFor="insentif-tahun-bayar" className="text-xs font-bold text-gray-500">Tahun Bayar:</label>
+              <select id="insentif-tahun-bayar" value={tahunAktif} onChange={e => setFilterYear(Number(e.target.value))}
                 className="px-3 py-2 rounded-lg text-sm border border-gray-200 bg-white text-gray-700 focus:outline-hidden focus:ring-2 focus:ring-rose-400">
                 {uniqueYears.map(y => <option key={y} value={y}>{y}</option>)}
                 {uniqueYears.length === 0 && <option value={new Date().getFullYear()}>{new Date().getFullYear()}</option>}
@@ -101,7 +101,9 @@ export function TabJadwalTranche() {
                             );
                           })()}
                         </td>
-                        <td className="px-3 py-2.5 border border-gray-200"><span className="px-2.5 py-1 rounded-full text-[11px] font-bold" style={{ background: st.bg, color: st.color }}><Ikon nama={st.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {st.label}</span></td>
+                        <td className="px-3 py-2.5 border border-gray-200">
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold" style={{ background: st.bg, color: st.color }}><Ikon nama={st.icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /> {st.label}</span>
+                        </td>
                         <td className="px-3 py-2.5 border border-gray-200">
                           {t.status === 'processed' && bisaKonfig(currentUser) && (
                             <button onClick={() => konfirmasiMarkPaid(t.id, t.project?.project_name || '—', t.tranche_number)}

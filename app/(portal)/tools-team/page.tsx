@@ -112,7 +112,9 @@ function ToolsKerjaInner() {
           const on = a.k === aktif;
           return (
             <button key={a.k} type="button" onClick={() => pilih(a.k)} aria-pressed={on} title={a.ket}
-              className={`flex shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[13px] sm:text-sm font-bold transition-all sm:hover:scale-105 ${on ? 'text-white hover:opacity-90' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'}`}
+              className={`flex shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[13px] sm:text-sm font-bold transition-all sm:hover:scale-105 ${on
+                ? 'text-white hover:opacity-90'
+                : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'}`}
               style={on ? { background: 'linear-gradient(135deg, var(--merek-utama), var(--merek-utama-2))', boxShadow: '0 4px 14px var(--merek-utama-tembus)' } : undefined}>
               <Ikon nama={a.ikon} ukuran={15} />{a.judul}
             </button>

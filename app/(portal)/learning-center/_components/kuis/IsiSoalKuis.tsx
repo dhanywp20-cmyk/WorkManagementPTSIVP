@@ -41,7 +41,11 @@ export function IsiSoalKuis({ answers, current, gambarJawaban, handleAnswer, han
               style={{ background: '#EEEEFE', color: '#5B5BF5', letterSpacing: '0.1em' }}>
               Soal {current + 1} / {questions.length}
             </span>
-            <span className={`text-[11px] lg:text-xs font-bold px-2 py-0.5 rounded-full border ${q.difficulty === 'easy' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : q.difficulty === 'medium' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200'}`}>{q.difficulty}</span>
+            <span className={`text-[11px] lg:text-xs font-bold px-2 py-0.5 rounded-full border ${q.difficulty === 'easy'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              : q.difficulty === 'medium' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200'}`}>
+              {q.difficulty}
+            </span>
           </div>
           <p className="text-[17px] sm:text-xl sm:leading-7 lg:text-2xl lg:leading-8 font-semibold leading-snug mb-5 lg:mb-7 wrap-break-word"
             style={{ color: '#141828', letterSpacing: '-0.015em' }}>{q.question}</p>

@@ -86,7 +86,8 @@ export function NewFormModal({
           <div className="p-5 grid grid-cols-1 satulayar:grid-cols-3 gap-4 satulayar:h-full satulayar:overflow-hidden">
 
           <KolomInfoProyekBaru
-            currentUser={currentUser} dueDateForm={dueDateForm} form={form} isInternalSalesGuest={isInternalSalesGuest} salesGuestUsers={salesGuestUsers} setDueDateForm={setDueDateForm} setForm={setForm}
+            currentUser={currentUser} dueDateForm={dueDateForm} form={form} isInternalSalesGuest={isInternalSalesGuest}
+            salesGuestUsers={salesGuestUsers} setDueDateForm={setDueDateForm} setForm={setForm}
           />
 
           <div className="satulayar:col-span-2 space-y-4 satulayar:overflow-y-auto satulayar:pr-1 satulayar:min-h-0">
@@ -126,7 +127,12 @@ export function NewFormModal({
 
             <div className="p-5">
               <FormRuanganUtama
-                activeRoomIdx={activeRoomIdx} boqFormFile={boqFormFile} boqRoom1Ref={boqRoom1Ref} boqRoomMap={boqRoomMap} brandPicMappings={brandPicMappings} currentUser={currentUser} form={form} roomPhotoMap={roomPhotoMap} rooms={rooms} setActiveRoomIdx={setActiveRoomIdx} setBoqFormFile={setBoqFormFile} setBoqRoomMap={setBoqRoomMap} setForm={setForm} setRoomPhotoMap={setRoomPhotoMap} setRooms={setRooms} setSurveyPhotos={setSurveyPhotos} setSurveyPhotosPreviews={setSurveyPhotosPreviews} surveyPhotoRef={surveyPhotoRef} surveyPhotos={surveyPhotos} surveyPhotosPreviews={surveyPhotosPreviews} toggleArr={toggleArr}
+                activeRoomIdx={activeRoomIdx} boqFormFile={boqFormFile} boqRoom1Ref={boqRoom1Ref} boqRoomMap={boqRoomMap}
+                brandPicMappings={brandPicMappings} currentUser={currentUser} form={form} roomPhotoMap={roomPhotoMap}
+                rooms={rooms} setActiveRoomIdx={setActiveRoomIdx} setBoqFormFile={setBoqFormFile} setBoqRoomMap={setBoqRoomMap}
+                setForm={setForm} setRoomPhotoMap={setRoomPhotoMap} setRooms={setRooms} setSurveyPhotos={setSurveyPhotos}
+                setSurveyPhotosPreviews={setSurveyPhotosPreviews} surveyPhotoRef={surveyPhotoRef} surveyPhotos={surveyPhotos}
+                surveyPhotosPreviews={surveyPhotosPreviews} toggleArr={toggleArr}
               />
             </div>
           </div>

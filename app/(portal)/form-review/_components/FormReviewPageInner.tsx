@@ -46,23 +46,32 @@ export function FormReviewPageInner() {
         <Toast notif={toast} />
 
         <ModalHapusReview
-          deleteConfirmText={deleteConfirmText} deleteTarget={deleteTarget} handleDelete={handleDelete} setDeleteConfirmText={setDeleteConfirmText} setDeleteTarget={setDeleteTarget} setShowDeleteModal={setShowDeleteModal} showDeleteModal={showDeleteModal}
+          deleteConfirmText={deleteConfirmText} deleteTarget={deleteTarget} handleDelete={handleDelete}
+          setDeleteConfirmText={setDeleteConfirmText} setDeleteTarget={setDeleteTarget} setShowDeleteModal={setShowDeleteModal}
+          showDeleteModal={showDeleteModal}
         />
 
         <ModalFormReview
-          editingReview={editingReview} emptyReviewForm={emptyReviewForm} fotoPreview={fotoPreview} fotoRef={fotoRef} handleSaveReview={handleSaveReview} inputCls={inputCls} inputStyle={inputStyle} reviewFormData={reviewFormData} rfd={rfd} saving={saving} setEditingReview={setEditingReview} setFotoFile={setFotoFile} setFotoPreview={setFotoPreview} setReviewFormData={setReviewFormData} setShowFormModal={setShowFormModal} showFormModal={showFormModal}
+          editingReview={editingReview} emptyReviewForm={emptyReviewForm} fotoPreview={fotoPreview} fotoRef={fotoRef}
+          handleSaveReview={handleSaveReview} inputCls={inputCls} inputStyle={inputStyle} reviewFormData={reviewFormData}
+          rfd={rfd} saving={saving} setEditingReview={setEditingReview} setFotoFile={setFotoFile}
+          setFotoPreview={setFotoPreview} setReviewFormData={setReviewFormData} setShowFormModal={setShowFormModal}
+          showFormModal={showFormModal}
         />
 
         <ModalDetailReview
-          bolehEditReview={bolehEditReview} detailReview={detailReview} isAdmin={isAdmin} openDeleteModal={openDeleteModal} openEdit={openEdit} setDetailReview={setDetailReview}
+          bolehEditReview={bolehEditReview} detailReview={detailReview} isAdmin={isAdmin} openDeleteModal={openDeleteModal}
+          openEdit={openEdit} setDetailReview={setDetailReview}
         />
 
         <PopupNotifikasiReview
-          isTeam={isTeam} myPendingReviews={myPendingReviews} setDetailReview={setDetailReview} setShowNotificationPopup={setShowNotificationPopup} showNotificationPopup={showNotificationPopup}
+          isTeam={isTeam} myPendingReviews={myPendingReviews} setDetailReview={setDetailReview}
+          setShowNotificationPopup={setShowNotificationPopup} showNotificationPopup={showNotificationPopup}
         />
 
         <PopupLonceng
-          isTeam={isTeam} myActivePendingReviews={myActivePendingReviews} setDetailReview={setDetailReview} setShowBellPopup={setShowBellPopup} showBellPopup={showBellPopup}
+          isTeam={isTeam} myActivePendingReviews={myActivePendingReviews} setDetailReview={setDetailReview}
+          setShowBellPopup={setShowBellPopup} showBellPopup={showBellPopup}
         />
 
         <KepalaReview loadingBar={loadingBar} setShowBellPopup={setShowBellPopup} jumlahAktif={myActivePendingReviews.length} />
@@ -117,13 +126,17 @@ export function FormReviewPageInner() {
                 </div>
                 {isAdmin && (
                   <button onClick={() => { setSelectMode(m => !m); setSelectedIds(new Set()); }}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${selectMode ? 'bg-red-50 border-red-300 text-red-600' : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${selectMode
+                      ? 'bg-red-50 border-red-300 text-red-600'
+                      : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
                     {selectMode ? '✕ Batal' : '☑ Select'}
                   </button>
                 )}
                 <button onClick={fetchReviews} disabled={listLoading}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all hover:bg-gray-100 border border-gray-200 text-gray-600 disabled:opacity-60 bg-white">
-                  <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                  <svg aria-hidden="true" focusable="false" className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
                   Refresh
                 </button>
               </div>
@@ -188,28 +201,60 @@ export function FormReviewPageInner() {
               <div className="px-3 py-1.5 sm:px-5 sm:py-2.5 border-b border-gray-100 flex flex-wrap gap-1.5 sm:gap-2 items-center" style={{ background: 'rgba(255,255,255,0.97)' }}>
                 <span className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Filter Aktif:</span>
                 {filterReviewCat !== 'all' && (
-                  <button onClick={() => setFilterReviewCat('all')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#7c3aed' }}><Ikon nama="📋" ukuran="1em" className="inline-block align-[-0.12em]" /> {filterReviewCat} ✕</button>
+                  <button
+                    onClick={() => setFilterReviewCat('all')}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                    style={{ background: '#7c3aed' }}
+                  ><Ikon nama="📋" ukuran="1em" className="inline-block align-[-0.12em]" /> {filterReviewCat} ✕</button>
                 )}
                 {salesDivisionFilter && (
-                  <button onClick={() => setSalesDivisionFilter(null)} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#ec4899' }}><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(salesDivisionFilter, '')} ✕</button>
+                  <button
+                    onClick={() => setSalesDivisionFilter(null)}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                    style={{ background: '#ec4899' }}
+                  ><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(salesDivisionFilter, '')} ✕</button>
                 )}
                 {handlerFilter && (
-                  <button onClick={() => setHandlerFilter(null)} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#7c3aed' }}><Ikon nama="👷" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(handlerFilter, '')} ✕</button>
+                  <button
+                    onClick={() => setHandlerFilter(null)}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                    style={{ background: '#7c3aed' }}
+                  ><Ikon nama="👷" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(handlerFilter, '')} ✕</button>
                 )}
                 {productFilterChart && (
-                  <button onClick={() => setProductFilterChart(null)} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#6366f1' }}><Ikon nama="📦" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(productFilterChart, '')} ✕</button>
+                  <button
+                    onClick={() => setProductFilterChart(null)}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                    style={{ background: '#6366f1' }}
+                  ><Ikon nama="📦" ukuran="1em" className="inline-block align-[-0.12em]" /> {teksPilihan(productFilterChart, '')} ✕</button>
                 )}
                 {searchProject && (
-                  <button onClick={() => setSearchProject('')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#475569' }}><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchProject} ✕</button>
+                  <button
+                    onClick={() => setSearchProject('')}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                    style={{ background: '#475569' }}
+                  ><Ikon nama="🔍" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchProject} ✕</button>
                 )}
                 {searchSalesName && (
-                  <button onClick={() => setSearchSalesName('')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#475569' }}><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchSalesName} ✕</button>
+                  <button
+                    onClick={() => setSearchSalesName('')}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                    style={{ background: '#475569' }}
+                  ><Ikon nama="👤" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchSalesName} ✕</button>
                 )}
                 {searchHandler && (
-                  <button onClick={() => setSearchHandler('')} className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80" style={{ background: '#475569' }}><Ikon nama="👷" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchHandler} ✕</button>
+                  <button
+                    onClick={() => setSearchHandler('')}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white transition-all hover:opacity-80"
+                    style={{ background: '#475569' }}
+                  ><Ikon nama="👷" ukuran="1em" className="inline-block align-[-0.12em]" /> {searchHandler} ✕</button>
                 )}
                 <button onClick={() => { setFilterReviewCat('all'); setSalesDivisionFilter(null); setHandlerFilter(null); setProductFilterChart(null); setSearchProject(''); setSearchSalesName(''); setSearchHandler(''); }}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{ background: 'rgba(220,38,38,0.12)', color: '#dc2626', border: '1px solid rgba(220,38,38,0.25)' }}><IkonTeks nama="🗑" />Reset Semua</button>
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all hover:opacity-80" style={{
+                    background: 'rgba(220,38,38,0.12)',
+                    color: '#dc2626',
+                    border: '1px solid rgba(220,38,38,0.25)',
+                  }}><IkonTeks nama="🗑" />Reset Semua</button>
               </div>
             )}
 

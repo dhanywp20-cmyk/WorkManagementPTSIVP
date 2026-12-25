@@ -120,7 +120,12 @@ export function useRuangKoneksi(p: PropsRuangKoneksi) {
   const pAktif = k.port.find(x => x.port === off + portAktif);
   const resKalk = { x: d.kolom * d.pxX, y: d.baris * d.pxY };
 
-  return { aktif, alat, alatEf, b, d, g, gantiManual, k, keCustom, keManual, klikSel, m, nPortManual, nUnit, namaFile, off, onPisahKartu, onUbah, pAktif, pilihLayar, pisahKartu, pngStatus, portAktif, rantaiSalin, rataBeban, resKalk, s, sRef, sama, samaH, samaW, selDari, seret, seretKe, setAlat, setPngStatus, setPortAktif, setSamaH, setSamaW, svg, t, terapkan, ubah, ubahJumlah, unduhPNG, unduhSVG, zona };
+  return {
+    aktif, alat, alatEf, b, d, g, gantiManual, k, keCustom, keManual, klikSel, m, nPortManual, nUnit, namaFile, off, onPisahKartu,
+    onUbah, pAktif, pilihLayar, pisahKartu, pngStatus, portAktif, rantaiSalin, rataBeban, resKalk, s, sRef, sama, samaH, samaW,
+    selDari, seret, seretKe, setAlat, setPngStatus, setPortAktif, setSamaH, setSamaW, svg, t, terapkan, ubah, ubahJumlah,
+    unduhPNG, unduhSVG, zona,
+  };
 }
 
 export type AlatRuangKoneksi = ReturnType<typeof useRuangKoneksi>;

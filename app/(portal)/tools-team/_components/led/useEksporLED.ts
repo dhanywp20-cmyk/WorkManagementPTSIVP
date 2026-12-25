@@ -130,7 +130,10 @@ export function useEksporLED(K: KeadaanLED) {
     seksi: [
       { judul: 'Layar', jenis: 'info',
         kiri: multi
-          ? [{ label: 'LED', nilai: `${ledMulti} · ${hTotal.screen} screen · ${hTotal.jumlahCab} ${unitMulti}` }, { label: 'Screen', nilai: daftarLayar.map(x => `${x.nama}${modulCampur ? ` ${x.lbl}` : ''} ${f(x.h.lebarM)} × ${f(x.h.tinggiM)} m`).join(' · '), sorot: true }]
+          ? [
+            { label: 'LED', nilai: `${ledMulti} · ${hTotal.screen} screen · ${hTotal.jumlahCab} ${unitMulti}` },
+            { label: 'Screen', nilai: daftarLayar.map(x => `${x.nama}${modulCampur ? ` ${x.lbl}` : ''} ${f(x.h.lebarM)} × ${f(x.h.tinggiM)} m`).join(' · '), sorot: true },
+          ]
           : [{ label: 'LED', nilai: `${labelLED} · ${kolom} × ${baris} ${namaUnit}${n > 1 ? ` · ${n} screen` : ''}` }, { label: 'Ukuran', nilai: `${f(h.lebarM)} × ${f(h.tinggiM)} m · ${h.resX} × ${h.resY} px`, sorot: true }],
         kanan: [{ label: 'Customer', nilai: customer || '—' }, { label: 'Project', nilai: project || '—' }] },
       { judul: adaHarga ? 'Rincian penawaran' : 'Daftar material', jenis: 'tabel', ...isiLembarBom(barisBom, harga, bom.ppn, nilaiPenawaran) },
@@ -140,7 +143,9 @@ export function useEksporLED(K: KeadaanLED) {
   });
   const teksBom = () => [
     project && `*${project}*${customer ? ` - ${customer}` : ''}`,
-    `*${adaHarga ? 'Penawaran' : 'Daftar material'} LED ${multi ? ledMulti : labelLED}* · ${multi ? daftarLayar.map(x => `${x.nama} ${f(x.h.lebarM)}×${f(x.h.tinggiM)} m`).join(', ') : `${f(h.lebarM)}×${f(h.tinggiM)} m${n > 1 ? ` · ${n} screen` : ''}`}`,
+    `*${adaHarga ? 'Penawaran' : 'Daftar material'} LED ${multi ? ledMulti : labelLED}* · ${multi
+      ? daftarLayar.map(x => `${x.nama} ${f(x.h.lebarM)}×${f(x.h.tinggiM)} m`).join(', ')
+      : `${f(h.lebarM)}×${f(h.tinggiM)} m${n > 1 ? ` · ${n} screen` : ''}`}`,
     ...barisBom.map((b, i) => `${i + 1}. ${b.item}: ${b.qty} ${b.satuan}${harga[b.kunci] ? ` × ${rupiah(harga[b.kunci])} = ${rupiah(harga[b.kunci] * b.qty)}` : ''}${b.ket ? ` (${b.ket})` : ''}`),
     adaHarga && `Subtotal ${rupiah(nilaiPenawaran.subtotal)} · PPN ${bom.ppn}% ${rupiah(nilaiPenawaran.ppn)} · *Total ${rupiah(nilaiPenawaran.total)}*`,
   ].filter(Boolean).join('\n');
@@ -152,7 +157,10 @@ export function useEksporLED(K: KeadaanLED) {
     seksi: [
       { judul: 'Layar & listrik', jenis: 'info',
         kiri: [
-          { label: 'LED', nilai: multi ? `${ledMulti} · ${daftarLayar.map(x => `${x.nama}${modulCampur ? ` ${x.lbl}` : ''} ${x.kolom} × ${x.baris}`).join(' · ')}` : `${labelLED} · ${kolom} × ${baris} ${namaUnit} · ${f(h.lebarM)} × ${f(h.tinggiM)} m` },
+          {
+            label: 'LED',
+            nilai: multi ? `${ledMulti} · ${daftarLayar.map(x => `${x.nama}${modulCampur ? ` ${x.lbl}` : ''} ${x.kolom} × ${x.baris}`).join(' · ')}` : `${labelLED} · ${kolom} × ${baris} ${namaUnit} · ${f(h.lebarM)} × ${f(h.tinggiM)} m`,
+          },
           { label: `Daya maks per ${namaUnit}`, nilai: `${f(dayaUnitEf, 1)} W · total ${f(hTotal.dayaMaksW / 1000)} kW`, sorot: true },
         ],
         kanan: [

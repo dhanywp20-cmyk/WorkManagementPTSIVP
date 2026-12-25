@@ -236,8 +236,22 @@ export function IntegrasiInline() {
                    : koneksi.telegram.keadaan === 'terhubung' ? `@${koneksi.telegram.info}`
                    : koneksi.telegram.keadaan === 'memuat' ? 'Mengecek…' : 'Bot belum siap', jenis: !p.aktif.telegram || koneksi.telegram.keadaan === 'putus' ? 'warn'
                  : koneksi.telegram.keadaan === 'memuat' ? 'diam' : 'ok', ket: !p.aktif.telegram ? 'Saklar kanalnya belum dinyalakan.' : 'Tiap orang menghubungkan akunnya sendiri.' })}
-        {Ubin({ warna: "#e11d48", nama: "Push Notifikasi", nilai: pushInfo === null ? '—' : pushInfo.aktif ? `${pushInfo.jumlahPerangkat} perangkat` : 'Belum aktif', lencana: pushInfo?.aktif ? 'Aktif' : 'Perlu diaktifkan', jenis: pushInfo?.aktif ? 'ok' : 'warn', ket: pushInfo?.aktif ? 'Bunyi + notifikasi sistem walau app HP tertutup.' : 'Aktifkan sekali - berlaku untuk semua orang.' })}
-        {Ubin({ warna: belumTG > 0 ? '#f59e0b' : '#16a34a', nama: "Perlu tindakan", nilai: belumTG > 0 ? `${belumTG} anggota` : 'Tidak ada', lencana: belumTG > 0 ? 'Belum hubungkan Telegram' : 'Semua siap', jenis: belumTG > 0 ? 'warn' : 'ok', ket: belumTG > 0 ? 'Telegram wajib dihubungkan sendiri oleh tiap orang.' : 'Seluruh tim bisa dijangkau.' })}
+        {Ubin({
+          warna: "#e11d48",
+          nama: "Push Notifikasi",
+          nilai: pushInfo === null ? '—' : pushInfo.aktif ? `${pushInfo.jumlahPerangkat} perangkat` : 'Belum aktif',
+          lencana: pushInfo?.aktif ? 'Aktif' : 'Perlu diaktifkan',
+          jenis: pushInfo?.aktif ? 'ok' : 'warn',
+          ket: pushInfo?.aktif ? 'Bunyi + notifikasi sistem walau app HP tertutup.' : 'Aktifkan sekali - berlaku untuk semua orang.',
+        })}
+        {Ubin({
+          warna: belumTG > 0 ? '#f59e0b' : '#16a34a',
+          nama: "Perlu tindakan",
+          nilai: belumTG > 0 ? `${belumTG} anggota` : 'Tidak ada',
+          lencana: belumTG > 0 ? 'Belum hubungkan Telegram' : 'Semua siap',
+          jenis: belumTG > 0 ? 'warn' : 'ok',
+          ket: belumTG > 0 ? 'Telegram wajib dihubungkan sendiri oleh tiap orang.' : 'Seluruh tim bisa dijangkau.',
+        })}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[190px_1fr] gap-3 items-start">
@@ -263,19 +277,26 @@ export function IntegrasiInline() {
         <div className="min-w-0">
 
           <SeksiKanal
-            cariEvent={cariEvent} cocokCari={cocokCari} kategori={kategori} p={p} seksi={seksi} setCariEvent={setCariEvent} spWA={spWA} timTG={timTG} timWA={timWA} toggleEvent={toggleEvent} totalTim={totalTim} ubah={ubah}
+            cariEvent={cariEvent} cocokCari={cocokCari} kategori={kategori} p={p} seksi={seksi} setCariEvent={setCariEvent}
+            spWA={spWA} timTG={timTG} timWA={timWA} toggleEvent={toggleEvent} totalTim={totalTim} ubah={ubah}
           />
 
           <SeksiWhatsApp
-            hapusRahasia={hapusRahasia} koneksi={koneksi} p={p} pesanKanal={pesanKanal} rahasia={rahasia} seksi={seksi} setWaTujuan={setWaTujuan} simpanRahasia={simpanRahasia} spWA={spWA} ubah={ubah} uji={uji} ujiJalan={ujiJalan} waTujuan={waTujuan}
+            hapusRahasia={hapusRahasia} koneksi={koneksi} p={p} pesanKanal={pesanKanal} rahasia={rahasia} seksi={seksi}
+            setWaTujuan={setWaTujuan} simpanRahasia={simpanRahasia} spWA={spWA} ubah={ubah} uji={uji} ujiJalan={ujiJalan}
+            waTujuan={waTujuan}
           />
 
           <SeksiTelegram
-            belumTG={belumTG} chatTerdeteksi={chatTerdeteksi} deteksiChat={deteksiChat} deteksiJalan={deteksiJalan} hapusRahasia={hapusRahasia} koneksi={koneksi} p={p} pesanKanal={pesanKanal} rahasia={rahasia} seksi={seksi} setSeksi={setSeksi} simpanRahasia={simpanRahasia} ubah={ubah} uji={uji} ujiJalan={ujiJalan}
+            belumTG={belumTG} chatTerdeteksi={chatTerdeteksi} deteksiChat={deteksiChat} deteksiJalan={deteksiJalan}
+            hapusRahasia={hapusRahasia} koneksi={koneksi} p={p} pesanKanal={pesanKanal} rahasia={rahasia} seksi={seksi}
+            setSeksi={setSeksi} simpanRahasia={simpanRahasia} ubah={ubah} uji={uji} ujiJalan={ujiJalan}
           />
 
           <SeksiPush
-            aktifkanPushServer={aktifkanPushServer} hapusRahasia={hapusRahasia} pushInfo={pushInfo} pushMemuat={pushMemuat} pushPesan={pushPesan} rahasia={rahasia} seksi={seksi} setConfirmState={setConfirmState} simpanRahasia={simpanRahasia}
+            aktifkanPushServer={aktifkanPushServer} hapusRahasia={hapusRahasia} pushInfo={pushInfo} pushMemuat={pushMemuat}
+            pushPesan={pushPesan} rahasia={rahasia} seksi={seksi} setConfirmState={setConfirmState}
+            simpanRahasia={simpanRahasia}
           />
 
           <SeksiTim
@@ -283,7 +304,8 @@ export function IntegrasiInline() {
           />
 
           <SeksiAI
-            ai={ai} hapusRahasia={hapusRahasia} penilai={penilai} rahasia={rahasia} seksi={seksi} setAi={setAi} setPenilai={setPenilai} simpanRahasia={simpanRahasia}
+            ai={ai} hapusRahasia={hapusRahasia} penilai={penilai} rahasia={rahasia} seksi={seksi} setAi={setAi}
+            setPenilai={setPenilai} simpanRahasia={simpanRahasia}
           />
 
           {seksi !== 'tim' && (
