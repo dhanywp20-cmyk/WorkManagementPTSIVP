@@ -1,13 +1,4 @@
--- 063: pengetatan RLS hasil audit keamanan 5 Nov 2026.
---
--- audit_trail       : staf (admin/team/full access/pimpinan), pemilik entri, atau yang boleh melihat baris induknya
---                     (request, reminder, ticket). Sebelumnya terbaca semua akun login.
--- incentive_tranches: tahapan dari reminder yang boleh dilihat, atau akses insentif penuh.
--- notifications     : action_url hanya tautan internal ("/..." atau "admin:<tab>").
--- activity_logs     : hanya untuk ticket yang terlihat oleh penulisnya.
---
--- Diuji di produksi dalam transaksi yang dibatalkan: Admin & Full Access tidak berubah; Sales 1335 -> 302 entri
--- audit, 21 -> 3 tahapan; akun baru tanpa data 0; notifikasi tautan luar ditolak; log ke ticket tak terlihat ditolak.
+-- Pengetatan RLS notifikasi dan log.
 
 alter policy audit_trail_baca on public.audit_trail using (
   jwt_claim('sub') <> '' and (

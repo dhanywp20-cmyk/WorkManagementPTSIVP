@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { hariDariSenin, hitungKinerja, inisial, labelHari, labelMinggu, type AnggotaRingkas, type DataMinggu } from '../lib/kinerja-tim';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
@@ -81,7 +82,7 @@ cek('hanya anggota dalam daftar', sup.baris.length === 1 && sup.baris[0].id === 
 console.log('\nTerpasang di dashboard');
 const beranda = readFileSync('app/(portal)/dashboard/_components/beranda/IsiBeranda.tsx', 'utf8');
 const kartu = readFileSync('app/(portal)/dashboard/_components/beranda/KartuKinerjaTim.tsx', 'utf8');
-const css = readFileSync('app/globals.css', 'utf8');
+const css = bacaGaya();
 cek('baris baru sebelum Tren tiket & Tiket terlama', beranda.indexOf("kunci: 'kinerja-tim'") > 0 && beranda.indexOf("kunci: 'kinerja-tim'") < beranda.indexOf("kunci: 'tren-tiket'"));
 cek('hanya untuk yang berhak melihat Daily Report tim', /adaKinerja = !!rincianAtas && ada\('kinerja-tim'\)/.test(beranda));
 cek('tombol minggu sebelumnya / berikutnya / kembali ke minggu ini', /Minggu sebelumnya/.test(kartu) && /Minggu berikutnya/.test(kartu) && /Kembali ke minggu ini/.test(kartu));

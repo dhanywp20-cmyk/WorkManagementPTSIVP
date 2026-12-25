@@ -148,7 +148,6 @@ body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #
 table { width: 100%; border-collapse: collapse; }
 th { background: #f8fafc; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; padding: 7px 12px; border-bottom: 1px solid #e2e8f0; }
 td { padding: 7px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
-/* Tabel berkolom banyak: lebih rapat & teks boleh turun baris supaya tidak terpotong di tepi kanan A4. */
 table.rapat th, table.rapat td { padding: 6px 7px; overflow-wrap: break-word; }
 table.rapat td { font-size: 11px; }
 tr:last-child td { border-bottom: none; }

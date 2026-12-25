@@ -116,7 +116,6 @@ const zip = path.join(keluar, `${nama}.zip`);
 fs.rmSync(zip, { force: true });
 const tarWin = 'C:/Windows/System32/tar.exe';
 if (process.platform === 'win32' && fs.existsSync(tarWin)) {
-  // tar.exe menulis pemisah folder "/" sehingga ZIP terbuka benar di Linux & macOS; Compress-Archive bawaan Windows PowerShell memakai "\".
   execFileSync(tarWin, ['-a', '-c', '-f', zip, '-C', tahap, ...fs.readdirSync(tahap)], { stdio: 'inherit' });
 } else if (process.platform === 'win32') {
   execFileSync('powershell', ['-NoProfile', '-Command', `Compress-Archive -Path '${tahap}\\*' -DestinationPath '${zip}' -Force`], { stdio: 'inherit' });

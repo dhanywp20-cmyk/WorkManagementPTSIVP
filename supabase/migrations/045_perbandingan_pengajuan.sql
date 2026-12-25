@@ -1,7 +1,5 @@
--- 045: Product Comparison (Tools Team) - pengajuan verifikasi battle card dari Sales / Marketing.
--- Yang disimpan HANYA data hasil perbandingan (JSON teks + kutipan sumber), bukan berkas brosur / PDF.
--- Dihapus otomatis 30 hari setelah dibuat (API /api/tools-team/perbandingan/pengajuan) - hemat kuota Free.
--- RLS aktif tanpa policy: hanya service role (route API) yang membaca / menulis.
+-- Product Comparison: pengajuan verifikasi.
+
 create table if not exists public.tools_perbandingan (
   id uuid primary key default gen_random_uuid(),
   dibuat_oleh uuid not null references public.users(id) on delete cascade,

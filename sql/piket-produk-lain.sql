@@ -1,16 +1,9 @@
--- ============================================================================
--- PIKET SHOWROOM — tabel piket_produk_lain (barang temporer di luar list + watt)
--- Run this in Supabase SQL Editor
--- ============================================================================
--- Tabel relasional ternormalisasi (bukan JSONB) supaya beban daya unit eksternal
--- bisa di-query / di-aggregate langsung di SQL (mis. SUM(watt) per periode).
--- 1 baris = 1 unit. kegiatan_id → piket_tamu_detail(id) ON DELETE CASCADE.
--- ============================================================================
+-- Piket Showroom: tabel produk di luar daftar beserta dayanya.
 
 CREATE TABLE IF NOT EXISTS piket_produk_lain (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   kegiatan_id UUID REFERENCES piket_tamu_detail(id) ON DELETE CASCADE,
-  piket_id    UUID,                       -- denormalized untuk query cepat per-piket
+  piket_id    UUID,
   nama        TEXT NOT NULL DEFAULT '',
   watt        INTEGER NOT NULL DEFAULT 0,
   created_at  TIMESTAMPTZ DEFAULT now()
@@ -22,7 +15,6 @@ ALTER TABLE piket_produk_lain ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow all for anon" ON piket_produk_lain;
 CREATE POLICY "Allow all for anon" ON piket_produk_lain FOR ALL USING (true) WITH CHECK (true);
 
--- Migrasi data lama dari kolom JSONB produk_lain (bila sempat dibuat), lalu drop kolomnya
 DO $$
 BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.columns

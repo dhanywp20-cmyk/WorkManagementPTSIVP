@@ -1,16 +1,6 @@
+# Backup mingguan basis data dan kode sumber, terenkripsi. Berkas Storage tidak termasuk.
+# Secret: SUPABASE_DB_URL (Session pooler) dan BACKUP_PASSPHRASE. Panduan: docs/BACKUP-DB.md.
 name: Backup basis data mingguan
-
-# Paket Supabase Free tidak menyediakan backup yang bisa di-restore sendiri. Workflow ini
-# membuat dump skema public tiap Senin 02:00 WIB (+ bisa dijalankan manual), MENGENKRIPSINYA
-# (repo ini publik - artifact tanpa enkripsi bisa diunduh orang lain), lalu menyimpannya
-# sebagai artifact GitHub 90 hari, bersama salinan kode sumber pada komit yang sama (juga
-# terenkripsi) - jadi satu artifact = backup platform penuh. File di Storage (foto, PDF) tidak ikut.
-#
-# Perlu 2 secret (Settings -> Secrets and variables -> Actions):
-#   SUPABASE_DB_URL     connection string "Session pooler" (Supabase -> Connect), IPv4
-#   BACKUP_PASSPHRASE   kata sandi enkripsi - simpan juga di tempat aman, tanpa ini backup tak bisa dibuka
-# Tanpa keduanya workflow GAGAL (merah) supaya tidak terlihat seolah backup berhasil.
-# Cara restore: docs/BACKUP-DB.md
 
 on:
   schedule:

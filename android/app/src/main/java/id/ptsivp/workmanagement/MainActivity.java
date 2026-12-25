@@ -42,10 +42,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
-/**
- * Satu layar: WebView yang memuat web produksi. Fitur yang tidak berjalan di
- * WebView biasa dijembatani lewat {@link Jembatan} (lihat res/raw/sisip.js).
- */
 public class MainActivity extends Activity {
     static final String HOST = BuildConfig.APP_HOST;
     static final String BASE = "https://" + HOST;
@@ -79,7 +75,6 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(true);
         s.setDisplayZoomControls(false);
         s.setAllowFileAccess(false);
-        // "(kode)" dibaca web (lib/rilis-android.ts) untuk ajakan update.
         s.setUserAgentString(s.getUserAgentString() + " WorkManagementAndroid/" + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
 
         CookieManager cm = CookieManager.getInstance();
@@ -110,17 +105,8 @@ public class MainActivity extends Activity {
         web.saveState(keluar);
     }
 
-    /** Aplikasi sedang terlihat: notifikasi baru masuk senyap (alarm halaman web yang berbunyi). */
     static volatile boolean terlihat;
 
-    /**
-     * Kapan aplikasi terakhir masuk latar belakang (0 = belum pernah). WebView TIDAK memuat ulang saat aplikasi dibuka
-     * kembali, jadi halaman bisa menjalankan kode web lama berhari-hari - contoh nyata: perbaikan sesi 400 hari tidak
-     * sampai, kode lama di memori masih "Keluar" sendiri sesudah 6 jam. Saat kembali:
-     *   >= 5 menit  -> beri tahu halaman (event wm-kembali): halaman memeriksa versi web & update APK
-     *                  (components/shared/PantauVersiWeb.tsx, PembaruanAndroid.tsx) - satu permintaan, tanpa polling;
-     *   >= 12 jam   -> muat ulang halaman: kode & data pasti basi, formulir yang ditinggal selama itu tidak berlanjut.
-     */
     private long keLatarSejak = 0;
     private static final long JEDA_KABARI_MS = 5 * 60 * 1000L, JEDA_MUAT_ULANG_MS = 12 * 60 * 60 * 1000L;
 
@@ -128,8 +114,6 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         terlihat = true;
-        //  Aplikasi dibuka -> notifikasi di panel (dan titik/angka di ikon aplikasi) dibersihkan;
-        //  isinya tetap ada di lonceng notifikasi di dalam aplikasi.
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null) nm.cancelAll();
         if (keLatarSejak > 0 && web != null) {
@@ -154,7 +138,6 @@ public class MainActivity extends Activity {
         else super.onBackPressed();
     }
 
-    /** URL dari klik notifikasi (relatif atau absolut ke host ini), selain itu dashboard. */
     private String urlDari(Intent intent) {
         String u = intent != null ? intent.getStringExtra("url") : null;
         if (u == null || u.isEmpty()) return BASE + "/dashboard";
@@ -170,7 +153,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Serahkan token FCM ke sisip.js, yang mengaitkannya ke user yang login. */
     private void daftarkanToken() {
         try {
             FirebaseMessaging.getInstance().getToken().addOnSuccessListener(token -> {
@@ -179,7 +161,6 @@ public class MainActivity extends Activity {
                 }
             });
         } catch (Throwable t) {
-            // Firebase belum dikonfigurasi (build tanpa google-services.json).
         }
     }
 
@@ -321,7 +302,6 @@ public class MainActivity extends Activity {
         callbackBerkas = null;
     }
 
-    /** Dipanggil dari sisip.js. Semua metode berjalan di thread latar WebView. */
     private class Jembatan {
         @JavascriptInterface
         public void simpanBerkas(String dataUrl, String nama, String mime) {
@@ -362,7 +342,6 @@ public class MainActivity extends Activity {
                         startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(akhir, tipe)
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK));
                     } catch (ActivityNotFoundException ignored) {
-                        // Tidak ada aplikasi pembuka - berkas tetap tersimpan.
                     }
                 });
             } catch (Exception e) {
@@ -389,14 +368,12 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** Warna bilah status mengikuti tampilan web (Matte navy, Glass merah) - components/shared/Tema.tsx. */
         @JavascriptInterface
         public void warnaBilah(String hex) {
             final int warna;
             try { warna = Color.parseColor(hex); } catch (IllegalArgumentException e) { return; }
             runOnUiThread(() -> {
                 getWindow().setStatusBarColor(warna);
-                // Latar terang -> ikon jam/sinyal gelap; latar gelap -> ikon putih.
                 boolean terang = (0.299 * Color.red(warna) + 0.587 * Color.green(warna) + 0.114 * Color.blue(warna)) > 186;
                 View dekor = getWindow().getDecorView();
                 int f = dekor.getSystemUiVisibility();

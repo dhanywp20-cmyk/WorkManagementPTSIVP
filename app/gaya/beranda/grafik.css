@@ -1,0 +1,60 @@
+.bb-grafik { display: flex; gap: 6px; flex: 1; min-height: 112px; }
+.bb-grafik-sumbu-y { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; width: 22px; flex-shrink: 0; padding-bottom: 20px; margin-top: -6px; font-size: 10.5px; line-height: 12px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+.bb-grafik-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bb-grafik-kanvas { position: relative; flex: 1; min-height: 80px; display: flex; align-items: flex-end; gap: 2px; }
+.bb-grafik-garis { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.bb-grafik-garis i { display: block; height: 1px; background: #eef2f6; }
+.bb-grafik-garis i:last-child { background: #cbd5e1; }
+.bb-kolom { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; cursor: default; border-radius: 3px 3px 0 0; transition: background-color .15s ease; }
+.bb-kolom:hover, .bb-kolom-aktif { background: rgba(29, 78, 216, .06); }
+.bb-batang { display: flex; flex-direction: column; gap: 1px; width: 100%; min-height: 3px; border-radius: 2px 2px 0 0; overflow: hidden; transform-origin: 50% 100%; transition: height .55s var(--bb-halus); animation: bbTumbuhY .65s var(--bb-halus) backwards; animation-delay: calc(var(--i) * 9ms + .15s); }
+.bb-batang i { display: block; flex-basis: 0; min-height: 1px; }
+.bb-batang-sisa { background: #cbd5e1; }
+.bb-tip { position: absolute; top: 2px; z-index: 3; display: grid; gap: 1px; padding: 5px 9px; border-radius: 8px; background: #0f172a; color: #fff; white-space: nowrap; pointer-events: none; }
+.bb-tip b { font-size: 11.5px; font-weight: 700; }
+.bb-tip span { font-size: 10.5px; color: #cbd5e1; }
+.bb-grafik-sumbu-x { display: flex; justify-content: space-between; height: 20px; align-items: flex-end; font-size: 11px; color: #64748b; }
+.bb-grafik-sumbu-x b { font-weight: 700; color: var(--gt-0f172a, #0f172a); }
+
+.bb-piket-baris { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 1; min-height: 28px; padding: 0 10px; border-radius: 10px; background: var(--gb-f1f5f9, #f1f5f9); }
+.bb-piket-baris span { flex-shrink: 0; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #0e7490; }
+.bb-piket-baris b { min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--gt-0f172a, #0f172a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-piket-baris em { font-size: 11.5px; color: #64748b; }
+
+.bb-proyek { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 10px; width: calc(100% + 12px); margin: 0 -6px; padding: 8px 6px; border-radius: 8px; text-align: left; transition: background-color .15s ease; }
+.bb-proyek:hover { background: var(--gb-f1f5f9, #f1f5f9); }
+.bb-proyek-nama { font-size: 13px; font-weight: 600; color: var(--gt-1e293b, #1e293b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-proyek-info { font-size: 11.5px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.bb-proyek-info em { font-style: normal; color: #dc2626; font-weight: 600; }
+.bb-proyek-angka { font-size: 13px; font-weight: 700; color: var(--gt-0f172a, #0f172a); text-align: right; font-variant-numeric: tabular-nums; }
+.bb-proyek-bilah { grid-column: 1 / -1; }
+.bb-proyek-info { grid-column: 1 / -1; }
+.bb-proyek-bilah .bb-bilah { height: 6px; }
+
+.bb-jadwal { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.bb-jadwal time { flex-shrink: 0; font-size: 11.5px; font-weight: 700; color: var(--gt-334155, #334155); font-variant-numeric: tabular-nums; }
+.bb-jadwal b { font-size: 12.5px; font-weight: 600; color: var(--gt-1e293b, #1e293b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-jadwal-selesai b { color: #64748b; text-decoration: line-through; text-decoration-color: #cbd5e1; }
+.bb-beban { display: flex; align-items: flex-end; gap: 3px; flex-shrink: 0; height: 36px; }
+.bb-beban > span { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; width: 11px; height: 100%; }
+.bb-beban i { display: block; width: 100%; border-radius: 2px 2px 0 0; transform-origin: 50% 100%; animation: bbTumbuhY .6s var(--bb-halus) .3s backwards; }
+.bb-beban small { font-size: 9.5px; line-height: 10px; color: #64748b; }
+.bb-proyek-kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px 20px; }
+.bb-orang { width: 22px; height: 22px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; font-size: 9.5px; font-weight: 700; }
+.bb-antre { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: calc(100% + 12px); margin: 0 -6px; padding: 6px; border-radius: 8px; font-size: 12.5px; color: var(--gt-334155, #334155); text-align: left; transition: background-color .15s ease; }
+.bb-antre:not(:disabled):hover { background: var(--gb-f1f5f9, #f1f5f9); }
+.bb-antre b { flex-shrink: 0; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; }
+.bb-antre-ada, .bb-antre-dua b { color: var(--gt-0f172a, #0f172a); }
+.bb-antre-dua b.text-red-600 { color: #dc2626; }
+.bb-antre b.bb-antre-merah { color: #dc2626; }
+.bb-pie-wadah { container-type: inline-size; }
+.bb-pie-kisi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bb-pie-sel { min-width: 0; container-type: inline-size; }
+.bb-pie-sel > div { height: 100%; }
+@container (max-width: 240px) { .bb-pie-sel .sm\:flex-row { flex-direction: column; } .bb-pie-sel .sm\:flex-row > ul { width: 100%; flex: none; } }
+@container (max-width: 400px) { .bb-pie-kisi { grid-template-columns: minmax(0, 1fr); } }
+.bb-unit { padding: 5px 0; border-bottom: 1px solid var(--gg-f1f5f9, #f1f5f9); }
+.bb-unit:last-child { border-bottom: 0; }
+.bb-unit b { display: block; font-size: 12.5px; font-weight: 600; color: var(--gt-1e293b, #1e293b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-unit small { display: block; font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-unit em { font-style: normal; font-weight: 600; color: #dc2626; }

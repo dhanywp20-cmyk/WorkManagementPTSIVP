@@ -1,33 +1,4 @@
--- ============================================================================
---  CEK NAMA TIDAK COCOK - kenapa sebuah akun akan melihat nol baris
--- ============================================================================
---
---  HANYA MEMBACA. Aman dijalankan kapan saja.
---
---  Lanjutan dari sql/rls-lingkup-project.sql bagian 2. Berkas itu menandai
---  akun yang akan melihat nol baris; berkas INI menunjukkan nama aslinya di
---  data, supaya Anda bisa menilai sendiri apakah itu ketidakcocokan sungguhan
---  atau cuma kebetulan kata yang sama.
---
---  Bedanya dengan kolom `nama_mirip` di berkas itu: di sana pencocokannya
---  memakai kata PERTAMA nama, dan itu terbukti terlalu longgar. Nama sependek
---  "Ar" membuat "Rinaldi Ardilas" dan "Arman" ikut terhitung mirip, padahal
---  orang yang sama sekali lain. Di sini yang dicocokkan hanya kata sepanjang
---  minimal empat huruf, dan nama yang tidak punya kata sepanjang itu dijawab
---  terus terang: tidak bisa dinilai.
---
---  Cara baca `catatan`:
---    HANYA BEDA HURUF BESAR-KECIL  Hampir pasti akun ganda untuk orang yang
---                                  sama. Bereskan datanya, jangan policy-nya.
---    ejaan berbeda                 Periksa sendiri - bisa nama yang sama
---                                  ditulis lain, bisa juga orang lain yang
---                                  kebetulan sekata.
---    nama terlalu pendek           Alat ini menyerah; periksa manual.
---
---  Yang didaftar hanya akun non-PTS yang namanya TIDAK PERNAH muncul persis di
---  kolom sales_name. Sebagian mungkin memang belum punya pekerjaan di tabel
---  itu - itu wajar dan bukan masalah.
--- ============================================================================
+-- Pemeriksaan akun yang namanya tidak cocok dengan data. Hanya membaca.
 
 CREATE OR REPLACE FUNCTION nama_tidak_cocok(nama_tabel text)
 RETURNS TABLE (tabel text, akun text, nama_di_data text, jumlah bigint, catatan text)
@@ -63,7 +34,6 @@ BEGIN
 END;
 $fn$;
 
---  Query terakhir, supaya sekali Run langsung keluar hasilnya.
 SELECT * FROM (
   SELECT * FROM nama_tidak_cocok('tickets')
   UNION ALL

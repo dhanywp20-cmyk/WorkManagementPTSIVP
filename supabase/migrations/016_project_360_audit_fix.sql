@@ -1,21 +1,5 @@
--- Project 360: perbaikan hasil audit (2026-09-24).
---
--- 1. RLS baca projects/project_source_links: dulu `using (true)` untuk anon,
---    artinya siapa pun yang memegang anon key publik (ada di bundel peramban)
---    bisa membaca seluruh daftar project + lokasi + nama sales TANPA login.
---    Sekarang mengikuti aturan tabel sumber: boleh_lihat_baris() - login
---    wajib, PTS/admin melihat semua, Sales hanya miliknya/divisinya.
--- 2. EXECUTE dicabut dari fungsi SECURITY DEFINER yang tidak untuk RPC.
--- 3. search_path dipaku di fungsi Fase 1 (advisor function_search_path_mutable).
--- 4. v_project_summary: review_count selalu 0 karena Form Review tidak
---    pernah dipetakan langsung - ia ikut reminder-nya. Kini dihitung lewat
---    reminder yang terpeta (plus yang dipetakan langsung, bila ada).
--- 5. Project otomatis yang kehilangan record terakhirnya (nama record
---    diubah, dipindah, dilepas, digabung) dihapus - tidak menumpuk jadi
---    baris kosong. Project buatan admin TIDAK ikut dihapus.
--- 6. RPC kandidat_duplikat_project() & gabungkan_project() (atomik).
+-- Project 360: perbaikan pemetaan.
 
--- 1 ------------------------------------------------------------------------
 drop policy if exists projects_select on public.projects;
 create policy projects_select on public.projects
   for select to anon, authenticated
@@ -26,17 +10,14 @@ create policy psl_select on public.project_source_links
   for select to anon, authenticated
   using (public.jwt_claim('sub') <> '');
 
--- 2 ------------------------------------------------------------------------
 revoke execute on function public.petakan_semua_otomatis() from public, anon, authenticated;
 revoke execute on function public.trg_petakan_project_otomatis() from public, anon, authenticated;
 
--- 3 ------------------------------------------------------------------------
 alter function public.norm_nama_project(text) set search_path = public, pg_temp;
 alter function public.saran_project(text, int) set search_path = public, pg_temp;
 alter function public.record_belum_terpeta(int) set search_path = public, pg_temp;
 alter function public.ringkasan_mapping() set search_path = public, pg_temp;
 
--- 4 ------------------------------------------------------------------------
 create or replace view public.v_project_summary with (security_invoker = true) as
 select p.id as project_id, p.code, p.name, p.customer, p.location,
        p.sales_name, p.sales_division, p.status, p.created_at,
@@ -71,7 +52,6 @@ left join (select x.project_id, count(distinct x.review_id) n, max(x.tgl) last_a
              where l.source_module='form_reviews' and l.project_id is not null
            ) x group by x.project_id) f on f.project_id = p.id;
 
--- 5 ------------------------------------------------------------------------
 create or replace function public.trg_bersihkan_project_otomatis_kosong()
 returns trigger
 language plpgsql security definer set search_path = public, pg_temp as
@@ -93,9 +73,6 @@ create trigger bersihkan_project_otomatis_kosong
   after delete or update of project_id on public.project_source_links
   for each row execute function public.trg_bersihkan_project_otomatis_kosong();
 
--- 6 ------------------------------------------------------------------------
--- Pasangan project bernama mirip (kemungkinan beda ketik). SECURITY INVOKER:
--- hanya project yang boleh dilihat pemanggil yang ikut dibandingkan.
 create or replace function public.kandidat_duplikat_project(p_ambang real default 0.5, p_limit int default 100)
 returns table (a_id uuid, a_code text, a_name text, a_total bigint,
                b_id uuid, b_code text, b_name text, b_total bigint, skor real)
@@ -114,8 +91,6 @@ $$
   limit greatest(1, least(p_limit, 300));
 $$;
 
--- Gabung atomik: pindah seluruh link lalu hapus project asal, dalam satu
--- transaksi. SECURITY INVOKER - RLS psl_write/projects_write (admin) berlaku.
 create or replace function public.gabungkan_project(p_asal uuid, p_tujuan uuid, p_oleh text default null)
 returns integer
 language plpgsql set search_path = public, pg_temp as

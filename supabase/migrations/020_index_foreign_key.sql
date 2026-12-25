@@ -1,5 +1,5 @@
--- MIGRATION 020: index untuk 25 foreign key yang belum ber-index (advisor
--- Supabase "unindexed_foreign_keys"). Mempercepat join & hapus berantai.
+-- Index untuk foreign key.
+
 create index if not exists idx_fk_division_supervisor_mappings_supervisor_id on public.division_supervisor_mappings (supervisor_id);
 create index if not exists idx_fk_project_messages_request_id on public.project_messages (request_id);
 create index if not exists idx_fk_project_attachments_request_id on public.project_attachments (request_id);

@@ -1,6 +1,4 @@
--- ═══════════════════════════════════════════════════════════════════════════
--- 03. INDEXES (selain yang sudah dibuat otomatis oleh PK/UNIQUE di 02_constraints.sql)
--- ═══════════════════════════════════════════════════════════════════════════
+-- Skema lengkap 03: index.
 
 CREATE INDEX idx_activity_ticket_id ON public.activity_logs USING btree (ticket_id);
 CREATE INDEX idx_audit_trail_action ON public.audit_trail USING btree (action);
@@ -104,8 +102,6 @@ CREATE INDEX idx_users_atasan_id ON public.users USING btree (atasan_id);
 CREATE INDEX idx_users_role ON public.users USING btree (role);
 CREATE INDEX idx_users_username ON public.users USING btree (username);
 
--- Project 360 (lihat supabase/migrations/014_project_360.sql).
--- Butuh extension pg_trgm untuk indeks gin_trgm_ops.
 CREATE UNIQUE INDEX projects_code_key ON public.projects USING btree (code);
 CREATE INDEX projects_norm_name_idx ON public.projects USING btree (public.norm_nama_project(name));
 CREATE INDEX projects_name_trgm_idx ON public.projects USING gin (name gin_trgm_ops);

@@ -1,18 +1,4 @@
--- MIGRATION 071: AV Solution Tools - SLD katalog object buatan tim.
---
--- Object yang belum ada di katalog bawaan (lib/sld/katalog.ts) bisa ditambah tim sekali,
--- lalu muncul sama di semua akun. Foto disimpan KECIL (JPEG maks 400 px, dikompres di
--- browser, dibatasi 160 ribu karakter base64 di sini) dan disajikan lewat route
--- app/api/tools-team/sld/katalog/[id]/[versi] dengan cache browser permanen, jadi tiap
--- browser hanya mengunduh satu kali per versi foto (egress kecil).
---
--- Daftar katalog tidak pernah memuat kolom foto (cukup ada_foto), supaya ringan.
--- Hapus = lunak (dihapus_at), agar SLD lama yang memakai object tersebut tetap bergambar.
---
--- RLS aktif TANPA policy: hanya route server (service role) yang menyentuh tabel ini.
--- Route memeriksa sesi, pemilik / Admin, dan pimpinan (hanya lihat).
---
--- Hanya menambah satu tabel; tidak ada data lama yang diubah.
+-- SLD: katalog objek buatan tim.
 
 create table if not exists public.tools_sld_katalog (
   id uuid primary key default gen_random_uuid(),

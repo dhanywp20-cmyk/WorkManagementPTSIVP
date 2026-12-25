@@ -1,28 +1,5 @@
--- Audit putaran 2 (2026-09-24): KPI x Learning Center + Mapping Center.
---
--- 1. rekap_lc_tahunan(): rekap kelulusan LC setahun dihitung di SERVER.
---    Versi klien (lib/kpi-lc-tahunan.ts) punya dua cacat:
---      a. RLS lca_milik: anggota tim hanya bisa membaca attempt miliknya,
---         jadi apakah sebuah sesi nonaktif "pernah dijalankan" terlihat beda
---         antara anggota dan atasannya - faktor KPI yang sama bisa berbeda.
---      b. max-rows PostgREST (1000) memotong attempt diam-diam, sehingga
---         attempt lulus yang terpotong terbaca "tidak dikerjakan".
---    SECURITY DEFINER dengan penjaga yang meniru scope halaman KPI:
---    admin/Full Access -> siapa pun; Supervisor PTS -> anggota timnya;
---    lainnya -> dirinya sendiri. Yang dikembalikan hanya angka agregat.
---
---    Aturan (keputusan pemilik 2026-09-24): satuan SESI; lulus bila ada
---    attempt passed; sesi bertarget yang selesai tanpa attempt = tidak ikut.
---    Tambahan hasil audit: attempt gagal di sesi yang MASIH BUKA dan boleh
---    retake belum dihitung gagal - kalau tidak, mengerjakan lebih awal justru
---    dihukum lebih dulu daripada menunda. Sesi target "semua" (target NULL)
---    tidak menghukum yang tidak ikut: sesi seperti itu dipakai juga untuk
---    sesi khusus Sales, dan menghukum seluruh PTS karenanya salah sasaran.
--- 2. ringkasan_mapping(): belum_terpeta tidak lagi terpotong di 500.
--- 3. Indeks trigram pada norm_nama_project(name) + kandidat_duplikat_project
---    langsung dari tabel projects (bukan self-join view 4 agregasi).
+-- KPI Team, Learning Center, dan Mapping Center: perbaikan perhitungan.
 
--- 1 ------------------------------------------------------------------------
 create or replace function public.rekap_lc_tahunan(p_user_ids uuid[], p_tahun int)
 returns table (user_id uuid, wajib int, lulus int, gagal int, tidak_ikut int)
 language plpgsql stable security definer set search_path = public, pg_temp as
@@ -30,8 +7,7 @@ $$
 declare
   v_tim text; v_jab text;
 begin
-  -- Penjaga SELALU aktif kecuali superuser (SQL editor/migrasi) - bukan
-  -- bergantung pada nama role PostgREST.
+
   if session_user not in ('postgres', 'supabase_admin') then
     if public.jwt_claim('sub') = '' then raise exception 'Harus login'; end if;
     if not public.admin_atau_full_access() then
@@ -85,7 +61,6 @@ begin
 end;
 $$;
 
--- 2 ------------------------------------------------------------------------
 create or replace function public.ringkasan_mapping()
 returns table (auto_mapped bigint, manual_mapped bigint, diabaikan bigint, belum_terpeta bigint, total_project bigint)
 language sql stable set search_path = public, pg_temp as
@@ -105,7 +80,6 @@ $$
          (select count(*) from public.projects);
 $$;
 
--- 3 ------------------------------------------------------------------------
 create index if not exists projects_norm_name_trgm_idx
   on public.projects using gin (public.norm_nama_project(name) gin_trgm_ops);
 
@@ -134,6 +108,3 @@ $$
   left join public.v_project_summary vb on vb.project_id = t.b_id
   order by t.skor desc, t.a_name;
 $$;
-
--- 4. Penjaga yang sama untuk fungsi admin sebelumnya (dulu: session_user = 'authenticator').
---    Diterapkan lewat migrasi audit_penjaga_superuser.

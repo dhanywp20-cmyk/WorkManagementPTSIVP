@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, syarat: boolean, info = '') => { if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama} ${info}`); } };
@@ -10,7 +11,7 @@ const isi = baca(`${B}IsiBeranda.tsx`);
 const bar = baca(`${B}BarisTindak.tsx`);
 const bento = baca(`${B}RincianBento.tsx`);
 const api = baca('app/api/tools-team/perbandingan/pengajuan/route.ts');
-const css = baca('app/globals.css');
+const css = bacaGaya();
 
 cek('baris status atas memakai BarisTindak (struktur tetap di .bb-baris-judul)', /<div className="bb-baris-judul bb-naik">\s*\{ada\('ringkasan'\) \? <BarisTindak item=\{tindak\}/.test(isi));
 cek('jadwal jatuh tempo 7 hari tetap tampil di baris', /jatuhTempo: kpi\?\.reminders\.dueSoon \?\? 0/.test(isi) && /Jadwal jatuh tempo 7 hari/.test(bar));

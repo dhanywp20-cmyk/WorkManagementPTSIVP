@@ -1,29 +1,8 @@
--- ============================================================================
--- CEK JANGKAUAN ANON KEY - apa saja yang bisa dibaca/ditulis dari browser
--- ============================================================================
---
--- HANYA MEMBACA. Tidak mengubah apa pun, aman dijalankan kapan saja.
---
--- Cara pakai: blok seluruh isi berkas ini, tempel ke Supabase SQL Editor, Run.
---
--- Sengaja disusun sebagai SATU query. Supabase SQL Editor hanya menampilkan
--- hasil query TERAKHIR bila satu berkas berisi beberapa query, jadi laporan
--- yang dipecah-pecah membuat sebagian besarnya jalan tanpa pernah terlihat.
---
--- Kenapa laporan ini perlu: NEXT_PUBLIC_SUPABASE_ANON_KEY ikut ter-bundle di
--- JavaScript yang dikirim ke setiap pengunjung. Siapa pun bisa membacanya dari
--- DevTools lalu memanggil PostgREST langsung, tanpa lewat aplikasi. Yang
--- menahan mereka BUKAN kode di halaman, melainkan RLS di basis data.
---
--- Baris paling atas adalah yang paling perlu diperhatikan.
--- ============================================================================
+-- Pemeriksaan tabel yang dapat dibaca atau ditulis dengan anon key. Hanya membaca.
 
 SELECT z.bagian, z.nama, z.keadaan, z.catatan
 FROM (
 
-  -- ── A. Empat tabel yang paling tidak boleh terbuka ────────────────────────
-  -- Tidak pernah disentuh dari browser; seluruh pemakaiannya lewat route
-  -- server. Jawaban yang benar untuk keempatnya adalah 'TERTUTUP'.
   SELECT
     1 AS urut,
     'A. Kredensial & sesi' AS bagian,
@@ -51,12 +30,6 @@ FROM (
 
   UNION ALL
 
-  -- ── B. Trigger pengunci kolom hak akses di users ──────────────────────────
-  -- Tabel users WAJIB terbaca anon (dipakai hampir seluruh layar), jadi yang
-  -- dijaga bukan tabelnya melainkan kolom yang menentukan hak: role,
-  -- team_type, allowed_menus, allow_incentive_input, access_level. Tanpa
-  -- trigger ini, siapa pun yang punya anon key bisa menaikkan dirinya sendiri
-  -- jadi admin lewat satu permintaan PATCH.
   SELECT
     2,
     'B. Trigger users',
@@ -77,17 +50,6 @@ FROM (
 
   UNION ALL
 
-  -- ── C. Seluruh tabel lain ─────────────────────────────────────────────────
-  --   TERBUKA PENUH  RLS mati. Anon bisa baca & tulis seisi tabel. Ini keadaan
-  --                  bawaan Postgres - tabel baru selalu begini, bukan sesuatu
-  --                  yang perlu dilakukan seseorang.
-  --   TERBUKA POLICY RLS aktif tapi ADA policy USING (true). Cukup satu:
-  --                  policy permissive di-OR-kan, jadi satu policy tanpa
-  --                  syarat membatalkan seluruh policy bersyarat di tabel yang
-  --                  sama. Terlihat aman di daftar policy, padahal tidak
-  --                  menyaring apa pun.
-  --   TERSARING      RLS aktif dengan policy bersyarat. Inilah yang dituju.
-  --   TERTUTUP       RLS aktif tanpa policy. Hanya service_role yang masuk.
   SELECT
     CASE
       WHEN NOT c.relrowsecurity      THEN 3
@@ -120,12 +82,7 @@ FROM (
            string_agg(DISTINCT pp.cmd, ', ' ORDER BY pp.cmd)
              FILTER (WHERE pp.tanpa_syarat) AS perintah
     FROM (
-      -- Sebuah policy dihitung "tanpa syarat" bukan hanya bila bunyinya
-      -- persis true, tapi juga bila di dalamnya ada `OR true` - X OR true
-      -- selalu benar, jadi syarat di sebelah kirinya tidak pernah menentukan
-      -- apa pun. Pola itu nyata: sebuah policy penyaring per-guest di
-      -- form_reviews berakhir dengan `OR true` dan karena itu tidak pernah
-      -- menyaring, padahal sekilas terlihat seperti aturan yang benar.
+
       SELECT cmd,
              (COALESCE(qual, 'true') = 'true'
               OR qual ~* '(^|[^[:alnum:]_])or[[:space:]]+true([^[:alnum:]_]|$)')

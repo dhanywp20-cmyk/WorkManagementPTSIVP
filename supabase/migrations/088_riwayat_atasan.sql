@@ -1,21 +1,4 @@
--- Riwayat atasan per user (2026-12-14).
---
--- Masalah: Incentive PTS mencari Supervisor/Manager sebuah proyek dari
--- users.atasan_id SAAT INI. Staff yang dipindah tim (mis. Deni: Yoga -> Taufik)
--- membuat proyek lamanya ikut tertarik ke atasan baru saat Process Batch.
--- Keputusan pemilik: proyek tetap milik atasan pada saat proyek itu berjalan
--- (tanggal BAST, atau jadwal bila BAST kosong).
---
--- riwayat_atasan menyimpan periode "user X di bawah atasan Y dari .. sampai ..".
--- berlaku_dari NULL = sejak awal; berlaku_sampai NULL = masih berlaku.
--- Trigger di users mencatat setiap perubahan atasan_id otomatis, dari mana pun
--- diubah (Struktur Organisasi, Atasan per User, API admin). Koreksi/isi ulang
--- periode lama dilakukan Admin / Full Access dari Incentive PTS > Pengaturan Akses.
---
--- Aman dijalankan ulang. Batal:
---   drop trigger if exists users_catat_riwayat_atasan on public.users;
---   drop function if exists public.catat_riwayat_atasan();
---   drop table if exists public.riwayat_atasan;
+-- Riwayat atasan per user.
 
 create table if not exists public.riwayat_atasan (
   id uuid primary key default gen_random_uuid(),
@@ -52,8 +35,6 @@ drop policy if exists riwayat_atasan_tulis_hapus on public.riwayat_atasan;
 create policy riwayat_atasan_tulis_hapus on public.riwayat_atasan
   for delete to anon, authenticated using (public.admin_atau_full_access());
 
--- Catat otomatis setiap atasan_id berubah. Perubahan berlaku mulai HARI INI
--- (WIB): periode lama ditutup kemarin, periode baru dibuka hari ini.
 create or replace function public.catat_riwayat_atasan()
 returns trigger
 language plpgsql
@@ -69,7 +50,6 @@ begin
     return new;
   end if;
 
-  -- Diubah lagi di hari yang sama: periode yang baru dibuka hari ini dibuang.
   delete from public.riwayat_atasan
    where user_id = new.id and berlaku_sampai is null and berlaku_dari >= v_hari;
 
@@ -99,7 +79,6 @@ create trigger users_catat_riwayat_atasan
   after update of atasan_id on public.users
   for each row execute function public.catat_riwayat_atasan();
 
--- Titik awal: atasan sekarang berlaku "sejak awal" untuk user yang belum punya riwayat.
 insert into public.riwayat_atasan (user_id, atasan_id, berlaku_dari, berlaku_sampai, catatan, dicatat_oleh)
 select u.id, u.atasan_id, null, null, 'awal: atasan saat riwayat mulai dicatat', 'sistem'
   from public.users u

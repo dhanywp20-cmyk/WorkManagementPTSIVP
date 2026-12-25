@@ -1,20 +1,4 @@
--- Project 360 fase 2b: pemetaan OTOMATIS record -> project.
---
--- Keputusan pemilik platform: petakan semuanya otomatis dulu, admin cukup
--- mengoreksi yang salah di Mapping Center. Jadi:
---   - nama project (setelah norm_nama_project) yang sama persis dengan SATU
---     project yang ada -> dipetakan ke project itu;
---   - belum ada project dengan nama itu -> project baru dibuat;
---   - cocok ke LEBIH DARI SATU project -> dibiarkan di antrean (ambigu,
---     keputusan admin).
--- Semua pemetaan ini bertanda mapping_type = 'auto'. Pemetaan 'manual' dan
--- 'ignored' TIDAK PERNAH disentuh, termasuk saat nama record diubah.
---
--- Berlaku untuk record lama (backfill di akhir berkas) dan record baru
--- (trigger AFTER INSERT/UPDATE OF project_name di reminders, tickets,
--- project_requests). form_reviews tidak dipetakan: ia ikut reminder-nya.
-
--- 1. Pemetaan satu record (inti) ------------------------------------------
+-- Project 360: pemetaan otomatis.
 
 create or replace function public.petakan_record_otomatis(
   p_modul text, p_id uuid, p_nama text,
@@ -33,8 +17,6 @@ begin
     return null;
   end if;
 
-  -- Dua record baru bernama sama yang masuk bersamaan tidak boleh membuat
-  -- dua project kembar.
   perform pg_advisory_xact_lock(hashtext('project360:' || k));
 
   select count(*), (array_agg(id))[1] into n, pid
@@ -50,7 +32,7 @@ begin
             nullif(btrim(coalesce(p_lokasi,'')), ''), 'sistem (otomatis)')
     returning id into pid;
   else
-    -- Lengkapi isian project yang masih kosong dari record ini.
+
     update public.projects set
       sales_name     = coalesce(sales_name, nullif(btrim(coalesce(p_sales,'')), '')),
       sales_division = coalesce(sales_division, nullif(btrim(coalesce(p_divisi,'')), '')),
@@ -69,12 +51,8 @@ begin
 end;
 $$;
 
--- Hanya dipanggil dari trigger & backfill (keduanya berjalan sebagai pemilik).
--- Tanpa ini, siapa pun lewat PostgREST bisa membuat project sembarangan.
 revoke execute on function public.petakan_record_otomatis(text, uuid, text, text, text, text)
   from public, anon, authenticated;
-
--- 2. Trigger record baru / nama diubah ------------------------------------
 
 create or replace function public.trg_petakan_project_otomatis()
 returns trigger
@@ -89,7 +67,7 @@ begin
     if public.norm_nama_project(old.project_name) = public.norm_nama_project(new.project_name) then
       return null;
     end if;
-    -- Nama berubah: hanya pemetaan otomatis yang ikut dihitung ulang.
+
     delete from public.project_source_links
     where source_module = tg_table_name and source_record_id = new.id and mapping_type = 'auto';
   end if;
@@ -99,8 +77,7 @@ begin
     r->>'sales_name', r->>'sales_division', coalesce(r->>'address', r->>'project_location'));
   return null;
 exception when others then
-  -- Pemetaan adalah pelengkap. Kegagalannya TIDAK BOLEH menggagalkan
-  -- pembuatan jadwal/ticket/request - record tetap masuk antrean Mapping Center.
+
   raise warning '[project360] pemetaan otomatis % % gagal: %', tg_table_name, new.id, sqlerrm;
   return null;
 end;
@@ -121,12 +98,6 @@ create trigger petakan_project_otomatis
   after insert or update of project_name on public.project_requests
   for each row execute function public.trg_petakan_project_otomatis();
 
--- 3. Backfill: semua record yang belum terpeta ----------------------------
---
--- Urutan: Request Schedule dulu (paling lengkap isian sales & alamatnya,
--- jadi project yang dibuat mewarisi datanya), lalu Design, lalu Ticket;
--- masing-masing dari yang tertua.
-
 create or replace function public.petakan_semua_otomatis()
 returns integer
 language plpgsql security definer set search_path = public, pg_temp as
@@ -135,7 +106,7 @@ declare
   rec record;
   n int := 0;
 begin
-  -- Lewat PostgREST hanya admin; dari SQL editor/migrasi (bukan authenticator) bebas.
+
   if session_user = 'authenticator' and public.jwt_claim('user_role') not in ('admin','superadmin') then
     raise exception 'Hanya admin yang boleh menjalankan pemetaan otomatis massal';
   end if;

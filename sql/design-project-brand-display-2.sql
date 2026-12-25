@@ -1,20 +1,4 @@
--- ═══════════════════════════════════════════════════════════════════════════
--- Request Design Project — brand display Ruangan 1 (+ display kedua)
---
--- DUA hal sekaligus:
---
--- 1. Kolom brand untuk RUANGAN 1 memang belum pernah ada. Ruangan ke-2 dan
---    seterusnya disimpan di kolom `rooms` (JSONB) sehingga brand-nya ikut
---    tersimpan sendirinya, tapi Ruangan 1 disimpan di kolom tabel — dan
---    kolom brand-nya tidak pernah dibuat. Akibatnya memilih Brand Display di
---    Ruangan 1 tidak berefek apa pun: tidak tersimpan, PIC-nya tidak pernah
---    dikabari, dan tidak muncul di detail.
---
--- 2. Slot display KEDUA: satu ruangan bisa memakai dua produk display dari
---    brand berbeda, dan tiap brand punya PIC-nya sendiri.
---
--- AMAN dijalankan berulang kali.
--- ═══════════════════════════════════════════════════════════════════════════
+-- Request Design Project: brand display ruangan pertama dan display kedua.
 
 ALTER TABLE project_requests
   ADD COLUMN IF NOT EXISTS brand_display              TEXT,

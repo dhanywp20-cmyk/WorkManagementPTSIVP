@@ -1,0 +1,51 @@
+.sidebar-lebar { width: 272px; }
+html:not(.tema-studio) .sidebar-lebar { width: 218px; }
+html:not(.tema-studio) .sidebar-lebar > .overflow-y-auto { padding-inline: 5px; }
+html:not(.tema-studio) .sidebar-lebar .menu-3d { gap: 7px; padding-inline: 6px; }
+html:not(.tema-studio) .sidebar-lebar .menu-3d[aria-current="page"]::before { left: -6px; }
+.sidebar-3d {
+  box-shadow: inset -1px 0 0 var(--gs-ffffff, #fff), 1px 0 0 var(--gs-e2e8f0, #e2e8f0), 3px 0 0 var(--gs-edf0f5, #edf0f5),
+    10px 0 22px -10px rgba(15, 23, 42, .18), 28px 0 44px -30px rgba(15, 23, 42, .3) !important;
+}
+.menu-3d {
+  position: relative;
+  transition: transform .38s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s ease, background-color .2s ease, border-color .2s ease !important;
+}
+.menu-3d > :first-child { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s ease; }
+@media (hover: hover) {
+  .menu-3d:not([aria-current]):hover {
+    transform: translateX(4px) translateY(-1px);
+    background: var(--gb-ffffff, #fff) !important; border-color: var(--gg-e2e8f0, #e2e8f0) !important;
+    box-shadow: inset 0 1px 0 var(--gs-ffffff, #fff), 0 1px 0 var(--gs-e2e8f0, #e2e8f0), 0 3px 0 var(--gs-e8ecf2, #e8ecf2), 0 10px 16px -8px rgba(15, 23, 42, .24);
+  }
+  .menu-3d.h-9:not([aria-current]):hover { transform: translateY(-2px) scale(1.08); }
+  .menu-3d:hover > :first-child { transform: translateY(-2px) rotate(-8deg) scale(1.14); }
+  .menu-3d:not(.h-9):hover > :first-child { box-shadow: 0 5px 9px -3px rgba(15, 23, 42, .28), inset 0 1px 0 rgba(255, 255, 255, .8); }
+}
+.menu-3d:active { transform: translateY(1px) scale(.98) !important; box-shadow: inset 0 2px 4px rgba(15, 23, 42, .12) !important; transition-duration: .08s !important; }
+
+.menu-3d[aria-current="page"] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 1px 0 color-mix(in srgb, currentColor 20%, transparent),
+    0 3px 0 color-mix(in srgb, currentColor 16%, transparent), 0 10px 18px -10px color-mix(in srgb, currentColor 60%, transparent);
+}
+.menu-3d:not(.h-9)[aria-current="page"]::before {
+  content: ''; position: absolute; left: -9px; top: 18%; bottom: 18%; width: 4px; border-radius: 0 4px 4px 0;
+  background: currentColor; transform-origin: 50% 50%; animation: aksenTumbuh .5s cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+.menu-3d[aria-current="page"] > :first-child { animation: ikonPantul .7s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes aksenTumbuh { from { transform: scaleY(0); opacity: 0; } }
+@keyframes ikonPantul {
+  0% { transform: scale(.7) rotate(-14deg); } 45% { transform: scale(1.18) rotate(6deg) translateY(-2px); }
+  70% { transform: scale(.96) rotate(-2deg); } 100% { transform: none; }
+}
+
+.sidebar-3d .space-y-4 > *, .sidebar-3d .space-y-1 > * { animation: menuMasuk .5s cubic-bezier(.22, 1, .36, 1) backwards; }
+.sidebar-3d :is(.space-y-4, .space-y-1) > :nth-child(2) { animation-delay: .06s; }
+.sidebar-3d :is(.space-y-4, .space-y-1) > :nth-child(3) { animation-delay: .12s; }
+.sidebar-3d :is(.space-y-4, .space-y-1) > :nth-child(4) { animation-delay: .18s; }
+.sidebar-3d :is(.space-y-4, .space-y-1) > :nth-child(5) { animation-delay: .24s; }
+.sidebar-3d :is(.space-y-4, .space-y-1) > :nth-child(n+6) { animation-delay: .3s; }
+@keyframes menuMasuk { from { opacity: 0; transform: translateX(-16px); } }
+
+.nav-bawah-3d { box-shadow: none !important; }
+.nav-bawah-3d button[aria-current="page"] > .pil-nav { animation: pilMuncul .22s ease-out; }

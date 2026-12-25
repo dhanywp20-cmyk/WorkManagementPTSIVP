@@ -1,7 +1,4 @@
--- Ticketing Troubleshooting: handler lain (role 'team') boleh MEMBANTU update
--- status ticket yang bukan miliknya. Handler yang di-assign (assign_name)
--- tetap pemilik ticket: informasi di atas & tanda tangan report tidak berubah.
--- Pembantu hanya boleh mengubah kolom status; kolom lain dikunci trigger.
+-- Ticketing: handler lain dapat membantu memperbarui status.
 
 create or replace function public.tim_bantu_ticket()
 returns boolean
@@ -24,9 +21,6 @@ create policy tk_update on public.tickets
          or created_by = jwt_claim('username') or assigned_supervisor_id = jwt_user_id()
          or tim_bantu_ticket());
 
--- Pembantu (bukan admin/full access, bukan handler, pembuat, atau supervisor
--- ticket itu) hanya boleh mengubah status & data unit — tidak bisa memindah
--- handler, mengganti data project, atau menghapus ticket.
 create or replace function public.trg_kunci_kolom_tiket_pembantu()
 returns trigger
 language plpgsql
@@ -55,7 +49,6 @@ create trigger kunci_kolom_tiket_pembantu
   before update on public.tickets
   for each row execute function trg_kunci_kolom_tiket_pembantu();
 
--- Issue tambahan ticket ikut terbuka untuk pembantu.
 create or replace function public.boleh_ubah_ticket(p_ticket uuid)
 returns boolean
 language sql
@@ -77,7 +70,6 @@ as $$
      );
 $$;
 
--- Perpanjangan overdue saat status Pending Action juga boleh oleh pembantu.
 create or replace function public.boleh_atur_overdue_tiket(p_ticket uuid)
 returns boolean
 language sql

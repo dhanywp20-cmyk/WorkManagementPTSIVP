@@ -1,18 +1,4 @@
--- ============================================================================
---  Pemeriksaan ISI policy — lanjutan dari cek-rls.sql
--- ============================================================================
---  "RLS aktif" belum tentu "terlindungi". Pola yang dipakai di repo ini
---  sebagian besar adalah:
---
---      CREATE POLICY "Allow all for anon" ON <tabel>
---        FOR ALL USING (true) WITH CHECK (true);
---
---  Policy semacam itu MENGIZINKAN SEMUANYA. RLS-nya menyala, tapi tidak
---  menyaring apa pun — sama terbukanya dengan tanpa RLS.
---
---  Query ini menampilkan ekspresi setiap policy supaya ketahuan mana yang
---  benar-benar membatasi dan mana yang hanya formalitas.
--- ============================================================================
+-- Pemeriksaan isi policy RLS. Hanya membaca.
 
 SELECT
   tablename                       AS tabel,

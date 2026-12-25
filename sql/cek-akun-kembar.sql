@@ -1,26 +1,4 @@
--- ============================================================================
---  CEK AKUN KEMBAR - dua akun untuk satu orang, yang mana yang dipakai?
--- ============================================================================
---
---  HANYA MEMBACA. Aman dijalankan kapan saja.
---
---  Dipakai saat identitas-uuid-usulan.sql menjawab "ADA BEBERAPA CALON".
---  Sebabnya hampir selalu sama: satu orang punya dua akun, biasanya karena
---  namanya pernah ditulis dengan huruf besar-kecil yang berbeda.
---
---  Berkas ini tidak memutuskan apa pun. Ia menunjukkan JEJAK masing-masing
---  akun - berapa banyak pekerjaan yang sudah menempel padanya - supaya Anda
---  bisa memilih dengan alasan, bukan dengan menebak.
---
---  Cara membaca: pilih akun yang jejaknya paling banyak. Bukan karena akun itu
---  "lebih benar", tapi karena memilih yang lain berarti sisa pekerjaannya
---  harus ikut dipindahkan, dan setiap pemindahan adalah kesempatan baru untuk
---  salah. Kalau kedua akun sama-sama punya jejak, keduanya memang dipakai
---  bergantian - dan itu perlu dibereskan lebih dulu di Struktur Organisasi.
---
---  Akun yang tidak jadi dipakai JANGAN dihapus. Menghapusnya akan memutus
---  baris yang sudah menunjuk ke sana. Nonaktifkan saja.
--- ============================================================================
+-- Pemeriksaan akun ganda milik orang yang sama. Hanya membaca.
 
 SELECT nama_seragam, username, full_name, role,
        tickets_sales + tickets_assign + reminders_sales + reminders_assign

@@ -1,0 +1,44 @@
+[class*="bg-black/"].fixed.inset-0,
+.fixed.inset-0.justify-center {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.fixed.inset-0.pointer-events-none {
+  height: auto;
+  max-height: none;
+}
+
+.lc-dasbor-pudar { animation: lcDasborPudar .9s cubic-bezier(.22, 1, .36, 1) .15s backwards; }
+@keyframes lcDasborPudar { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .lc-dasbor-pudar { animation: none; } }
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.animate-slide-in-right { animation: slide-in-right 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in-right { animation: none; }
+}
+
+[data-hanya-lihat] [data-tulis] { display: none !important; }
+
+.isi-portal .h-screen { height: 100%; }
+.isi-portal .min-h-screen { min-height: 100%; }
+
+.tinggi-materi-lc { height: calc(var(--tinggi-isi, 100vh) - 112px); }
+@media (min-width: 640px) { .tinggi-materi-lc { height: calc(var(--tinggi-isi, 100vh) - 60px); } }
+
+[data-seret] .kontrol-kanvas,
+[data-seret] .kontrol-kanvas * { pointer-events: none !important; }
+
+.lapis-tembus { pointer-events: none; }
+.lapis-tembus > * { pointer-events: auto; }
+
+.bilah-pindah-menu { position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 60; overflow: hidden; pointer-events: none; }
+.bilah-pindah-menu::before { content: ''; position: absolute; top: 0; bottom: 0; width: 35%; background: var(--warna-pindah, #e11d48); border-radius: 2px; animation: bilahPindahMenu 0.9s ease-in-out infinite; }
+@keyframes bilahPindahMenu { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+@media (prefers-reduced-motion: reduce) { .bilah-pindah-menu::before { animation-duration: 2s; } }

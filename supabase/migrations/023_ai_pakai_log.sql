@@ -1,7 +1,5 @@
--- MIGRATION 023: log & batas pemakaian AI per user (Asisten, draf Daily Report).
--- Kuota Gemini gratis terbatas per menit & per hari untuk SATU token bersama;
--- tanpa batas per user, satu orang bisa menghabiskannya untuk seluruh tim.
--- RLS aktif tanpa policy: hanya service role (route server) yang menyentuh.
+-- Catatan dan batas pemakaian AI per user.
+
 create table if not exists public.ai_pakai_log (
   id bigserial primary key,
   user_id uuid not null,

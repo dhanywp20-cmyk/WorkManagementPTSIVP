@@ -10,14 +10,6 @@ import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.net.Uri;
 
-/**
- * Kanal notifikasi berbunyi (notif.wav, sama dengan web) + penampil notifikasi.
- *
- * Bunyi SEKALI per rentetan: notifikasi yang datang berdekatan (mis. beberapa tiket
- * sekaligus, atau antrean yang masuk begitu HP online) cukup satu bunyi - sisanya
- * masuk lewat kanal senyap (tetap tampil di panel & titik di ikon aplikasi). Senyap
- * juga saat aplikasi sedang dibuka: alarm di halaman web sudah berbunyi.
- */
 final class Notifikasi {
     static final String KANAL = "notifikasi";
     static final String KANAL_SENYAP = "notifikasi-senyap";
@@ -49,7 +41,6 @@ final class Notifikasi {
         nm.createNotificationChannel(ch);
     }
 
-    /** Boleh berbunyi bila bunyi terakhir sudah lewat JEDA_BUNYI_MS (dicatat - proses bisa mati di antara pesan). */
     private static synchronized boolean bolehBunyi(Context c) {
         SharedPreferences sp = c.getSharedPreferences("notifikasi", Context.MODE_PRIVATE);
         long kini = System.currentTimeMillis();

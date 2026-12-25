@@ -1,10 +1,3 @@
-/* ── Model Dashboard "Kanvas" (lapisan terakhir, hanya Dashboard mode Matte terang) ─────────────────
-   Susunan & isi kartu TIDAK diubah: berkas ini hanya mengganti warna, latar, garis & bayangan.
-   - Panel abu dingin, kartu putih bersih (tanpa tint gradasi), garis tipis netral.
-   - Tiap kartu punya warna penanda sendiri (data-aksen di IsiBeranda): strip pendek di kiri atas,
-     judul kartu & tombol buka ikut warnanya. Tanpa data-aksen (Jadwal tim) = teal.
-   - Mode gelap & Glass tidak tersentuh. */
-
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor {
   --kv-latar: #f1f4f9;
   --kv-garis: #e3e8f0;
@@ -19,7 +12,6 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor [data-aksen="ungu"] 
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor [data-aksen="kuning"] { --aksen-k: #d97706; }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor [data-aksen="hijau"] { --aksen-k: #059669; }
 
-/* Kartu: putih bersih + strip warna pendek di kiri atas (latar, bukan pseudo-elemen). */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .dasbor-3d :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white, .bg-white .bg-white),
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
   background-color: #fff !important;
@@ -38,7 +30,6 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-a
 }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka:not([data-aksen]) { --aksen-k: #0d9488; }
 
-/* Judul kartu & tombol buka mengikuti warna penanda. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-2xl.bg-white header h3:not(.x) {
   color: color-mix(in srgb, var(--aksen-k) 78%, #0f172a) !important;
 }
@@ -47,12 +38,10 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .dasbor-3d .rounded-
   background: color-mix(in srgb, var(--aksen-k) 9%, #fff);
 }
 
-/* Kartu pertama ("Request Design Project"): angka berwarna aksen, tanpa blok tint. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .text-\[30px\] {
   color: color-mix(in srgb, var(--aksen-k) 85%, #0f172a) !important;
 }
 
-/* Baris ringkasan atas & segmen periode. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-baris-judul {
   background: #fff; border: 1px solid var(--kv-garis); box-shadow: var(--kv-bayang); border-radius: 16px;
 }
@@ -62,13 +51,11 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-segmen button:is
   box-shadow: 0 4px 10px -6px color-mix(in srgb, var(--kc-aksen, #2563eb) 70%, transparent) !important;
 }
 
-/* Baris petugas piket: abu netral dengan garis warna di kiri. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-piket-baris {
   background: #f6f8fb; box-shadow: inset 3px 0 0 color-mix(in srgb, var(--aksen-k) 70%, #fff), inset 0 0 0 1px var(--kv-garis);
 }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-piket-baris span { color: color-mix(in srgb, var(--aksen-k) 80%, #0f172a); }
 
-/* Ringkasan kalimat kartu bawah: pita lembut sewarna penanda. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor .bb-kalimat {
   padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--aksen-k) 7%, #fff);
   border: 1px solid color-mix(in srgb, var(--aksen-k) 16%, #fff);

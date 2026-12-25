@@ -1,13 +1,5 @@
--- MIGRATION 026: ringkasan jumlah item per checklist dihitung di basis data.
---
--- Daftar proyek & detail proyek hanya butuh tiga angka per checklist
--- (total, selesai, kendala). Sebelumnya route server menarik SEMUA baris
--- item lalu menghitungnya sendiri - setiap buka daftar proyek = ribuan baris
--- keluar dari Supabase. Di paket gratis itu memakan kuota egress. View ini
--- mengirim satu baris per checklist.
---
--- security_invoker: view tunduk pada hak pemanggil. Hanya service role
--- (route server) yang membacanya; anon & authenticated tidak diberi akses.
+-- Ringkasan jumlah item per checklist.
+
 create or replace view public.checklist_stat_daftar
 with (security_invoker = true) as
 select daftar_id,

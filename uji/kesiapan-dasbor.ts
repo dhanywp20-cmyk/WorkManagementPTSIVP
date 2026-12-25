@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
@@ -8,7 +9,7 @@ const baca = (p: string) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const gerbang = baca(`${B}beranda/kesiapan.ts`);
 const akar = baca(`${B}widgets/PermissionAwareDashboard.tsx`);
 const isi = baca(`${B}beranda/IsiBeranda.tsx`);
-const css = baca('app/globals.css');
+const css = bacaGaya();
 
 console.log('\nDashboard masuk satu kali, tidak bertahap per sumber data');
 cek('isi disembunyikan sampai gerbang siap', /\.dasbor-3d:not\(\[data-siap="ya"\]\) \.bb-wadah \{ visibility: hidden; \}/.test(css) && akar.includes("data-siap={siap ? 'ya' : pertama ? 'awal' : 'ulang'}"));

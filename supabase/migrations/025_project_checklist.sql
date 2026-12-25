@@ -1,23 +1,5 @@
--- MIGRATION 025: Project Progress berbasis checklist.
---
--- Project Progress lama (progress_projects -> locations -> components) diganti
--- konsep Checklist Tools:
---
---   checklist_proyek   proyek: client, Sales & divisi, jadwal, status
---   checklist_daftar   checklist per lokasi/ruangan di dalam proyek
---   checklist_anggota  akun yang di-assign ke satu checklist (boleh edit)
---   checklist_bagian / checklist_item / checklist_riwayat  (dari migrasi 024)
---
--- Tulis tetap HANYA lewat route server (service role). Yang dibuka di sini
--- adalah BACA untuk integrasi yang memakai token pengguna (antrean kerja
--- Beranda, pencarian global, Asisten): admin/team melihat semua, Sales
--- melihat proyeknya, anggota melihat checklist yang di-assign. Kolom
--- share_token TIDAK ikut dibuka - link share hanya dibuat & dibaca server.
---
--- Tabel progress_* lama TIDAK dihapus: tetap ada sebagai cadangan. Datanya
--- disalin sekali ke tabel baru (bagian bawah berkas, aman dijalankan ulang).
+-- Project Progress berbasis checklist.
 
--- ── 1. Proyek ──────────────────────────────────────────────────────────────
 create table if not exists public.checklist_proyek (
   id uuid primary key default gen_random_uuid(),
   nama text not null check (char_length(nama) between 1 and 200),
@@ -40,7 +22,6 @@ create table if not exists public.checklist_proyek (
 );
 create index if not exists checklist_proyek_sales on public.checklist_proyek (sales_name);
 
--- ── 2. Checklist per lokasi ────────────────────────────────────────────────
 alter table public.checklist_daftar
   add column if not exists proyek_id uuid references public.checklist_proyek(id) on delete cascade,
   add column if not exists start_date date,
@@ -50,7 +31,7 @@ alter table public.checklist_daftar
   add column if not exists source_reminder_id uuid,
   add column if not exists legacy_location_id uuid unique;
 create index if not exists checklist_daftar_proyek on public.checklist_daftar (proyek_id, urutan);
--- Satu reminder = satu checklist: sinkron ganda dari Request Schedule ditolak.
+
 create unique index if not exists checklist_daftar_reminder on public.checklist_daftar (source_reminder_id)
   where source_reminder_id is not null;
 
@@ -58,7 +39,6 @@ alter table public.checklist_daftar drop constraint if exists checklist_daftar_s
 alter table public.checklist_daftar add constraint checklist_daftar_sumber_check
   check (sumber in ('teks', 'excel', 'duplikat', 'kosong', 'reminder', 'migrasi'));
 
--- ── 3. Anggota (yang di-assign) ────────────────────────────────────────────
 create table if not exists public.checklist_anggota (
   daftar_id uuid not null references public.checklist_daftar(id) on delete cascade,
   user_id uuid not null,
@@ -68,7 +48,6 @@ create table if not exists public.checklist_anggota (
 );
 create index if not exists checklist_anggota_user on public.checklist_anggota (user_id);
 
--- ── 4. Item: kendala + foto ────────────────────────────────────────────────
 alter table public.checklist_item
   add column if not exists kendala boolean not null default false,
   add column if not exists kendala_catatan text not null default '',
@@ -82,14 +61,11 @@ alter table public.checklist_riwayat drop constraint if exists checklist_riwayat
 alter table public.checklist_riwayat add constraint checklist_riwayat_aksi_check
   check (aksi in ('centang', 'batal', 'kendala', 'kendala_selesai'));
 
--- ── 5. Akses BACA untuk token pengguna ─────────────────────────────────────
 alter table public.checklist_proyek  enable row level security;
 alter table public.checklist_anggota enable row level security;
 revoke all on public.checklist_proyek  from anon, authenticated;
 revoke all on public.checklist_anggota from anon, authenticated;
 
--- Apakah pengguna (dari klaim JWT) anggota checklist ini. SECURITY DEFINER
--- supaya policy tidak saling memanggil RLS tabel lain secara berulang.
 create or replace function public.checklist_saya_anggota(p_daftar uuid)
 returns boolean language sql stable security definer set search_path = public, pg_temp as $$
   select exists (select 1 from checklist_anggota a where a.daftar_id = p_daftar and a.user_id = jwt_user_id());
@@ -134,7 +110,6 @@ drop policy if exists ci_select on public.checklist_item;
 create policy ci_select on public.checklist_item for select to anon, authenticated
   using (checklist_boleh_lihat_daftar(daftar_id));
 
--- Hak kolom: share_token sengaja tidak termasuk.
 grant select (id, nama, client, deskripsi, sales_name, sales_division, status, start_date, target_date,
               origin, share_aktif, dibuat_oleh_nama, created_at, updated_at)
   on public.checklist_proyek to anon, authenticated;
@@ -147,10 +122,6 @@ grant select (id, daftar_id, bagian_id, kelompok, teks, catatan, urutan, selesai
               selesai_lewat, kendala, kendala_catatan, kendala_oleh, kendala_pada, foto_url, foto_thumb_url)
   on public.checklist_item to anon, authenticated;
 
--- ── 6. Salin data Project Progress lama (sekali; aman dijalankan ulang) ────
-
--- 6a. Proyek. share_token lama ikut, supaya link view-only yang sudah
---     tersebar tetap terbuka di halaman baru.
 insert into public.checklist_proyek (nama, client, deskripsi, sales_name, sales_division, status,
   start_date, target_date, origin, source_reminder_id, share_token, share_aktif, dibuat_oleh_nama,
   legacy_project_id, created_at, updated_at)
@@ -164,7 +135,6 @@ select coalesce(nullif(trim(p.name), ''), 'Proyek tanpa nama'), p.client, coales
 from public.progress_projects p
 where not exists (select 1 from public.checklist_proyek x where x.legacy_project_id = p.id);
 
--- 6b. Lokasi -> checklist.
 insert into public.checklist_daftar (proyek_id, judul, keterangan, sumber, start_date, target_date, urutan,
   origin, source_reminder_id, dibuat_oleh_nama, legacy_location_id, created_at, updated_at)
 select cp.id,
@@ -176,7 +146,6 @@ from public.progress_locations l
 join public.checklist_proyek cp on cp.legacy_project_id = l.project_id
 where not exists (select 1 from public.checklist_daftar x where x.legacy_location_id = l.id);
 
--- 6c. PIC lokasi -> anggota (dicocokkan ke akun lewat nama lengkap).
 insert into public.checklist_anggota (daftar_id, user_id, nama)
 select d.id, u.id, u.full_name
 from public.progress_locations l
@@ -185,7 +154,6 @@ join public.users u on lower(trim(u.full_name)) = lower(trim(l.pic))
 where l.pic is not null
 on conflict do nothing;
 
--- 6d. Satu bagian per kategori komponen ("Komponen" bila kosong).
 insert into public.checklist_bagian (daftar_id, judul, urutan)
 select d.id, k.judul, k.urutan
 from public.checklist_daftar d
@@ -199,8 +167,6 @@ join lateral (
 where d.legacy_location_id is not null
   and not exists (select 1 from public.checklist_bagian b where b.daftar_id = d.id and b.judul = k.judul);
 
--- 6e. Komponen -> item. Siapa & kapan diambil dari audit trail (perubahan
---     status terakhir ke Done / Stuck); bila tidak ada, PIC & waktu dibuat.
 insert into public.checklist_item (daftar_id, bagian_id, teks, catatan, urutan, selesai, selesai_oleh,
   selesai_pada, selesai_lewat, kendala, kendala_catatan, kendala_oleh, kendala_pada, foto_url,
   foto_thumb_url, legacy_component_id)
@@ -232,8 +198,6 @@ left join lateral (
 ) ast on true
 where not exists (select 1 from public.checklist_item x where x.legacy_component_id = c.id);
 
--- 6f. Isu proyek -> bagian "Isu" pada checklist pertama proyeknya, sebagai
---     item ber-kendala (atau selesai bila isunya sudah resolved/closed).
 insert into public.checklist_bagian (daftar_id, judul, urutan)
 select distinct on (cp.id) d.id, 'Isu', 999
 from public.progress_issues i
@@ -264,8 +228,6 @@ where not exists (
   where x.bagian_id = b.id and x.teks = left(coalesce(nullif(trim(i.issue), ''), 'Isu'), 1000)
 );
 
--- 6g. Checklist dari migrasi 024 yang belum punya proyek: tiap satu dibuatkan
---     proyek bernama sama, supaya tidak hilang dari daftar.
 with yatim as (
   select d.id, d.judul, d.dibuat_oleh, d.dibuat_oleh_nama, d.created_at
   from public.checklist_daftar d where d.proyek_id is null
@@ -278,5 +240,4 @@ update public.checklist_daftar d set proyek_id = b.id
 from yatim y join baru b on b.nama = y.judul and b.created_at = y.created_at
 where d.id = y.id;
 
--- Sesudah semua checklist punya proyek, kolomnya wajib.
 alter table public.checklist_daftar alter column proyek_id set not null;

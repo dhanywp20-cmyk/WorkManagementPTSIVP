@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, syarat: boolean, info = '') => { if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama} ${info}`); } };
 
 const w = readFileSync('app/(portal)/dashboard/_components/widgets/SalesAnalyticsWidget.tsx', 'utf8');
-const css = readFileSync('app/globals.css', 'utf8');
+const css = bacaGaya();
 
 cek('kotak Analytics Saya bisa diklik membuka menunya', /<button type="button" onClick=\{onBuka\}/.test(w) && ['reminder-schedule', 'request-design-project', 'form-bast', 'ticket-troubleshooting'].every(m => w.includes(`onBuka={() => openMenu('${m}')}`)));
 cek('label jumlah aktif/pending tampil di pojok kotak', /className="bb-stat-pil" data-nada=\{perhatian\.nada\}/.test(w) && /perlu\(data\.schedule\.active, 'aktif'\)/.test(w));

@@ -139,7 +139,7 @@ seragam (kartu statistik → 4 donat → daftar dengan filter).
 
 ## Jaring pengaman mode gelap (lintas menu)
 
-Selain perbaikan per berkas, `app/tema-gelap.css` diberi pemetaan untuk gaya inline terang yang paling
+Selain perbaikan per berkas, `app/gaya/tema/gelap.css` diberi pemetaan untuk gaya inline terang yang paling
 sering dipakai tapi belum tertangani (`#fafafa`, `rgba(248,250,252,…)`, gradien kartu `#fff → #f8fafc`,
 abu `gray-50/100`, teks `gray-600..900`). Dengan ini komponen lama yang belum dipindah ke token tetap gelap.
 

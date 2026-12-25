@@ -1,7 +1,4 @@
--- ============================================================
--- MIGRATION 003: Rate limiting — login attempts tracking
--- Jalankan di Supabase SQL Editor → Run
--- ============================================================
+-- Pembatasan percobaan login.
 
 CREATE TABLE IF NOT EXISTS login_attempts (
   id           UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -14,7 +11,6 @@ CREATE TABLE IF NOT EXISTS login_attempts (
 CREATE INDEX IF NOT EXISTS idx_login_attempts_username ON login_attempts(username, attempted_at);
 CREATE INDEX IF NOT EXISTS idx_login_attempts_ip       ON login_attempts(ip_address, attempted_at);
 
--- Fungsi: hitung percobaan gagal dalam window waktu tertentu
 CREATE OR REPLACE FUNCTION count_failed_attempts(
   p_username    TEXT,
   p_ip          TEXT,
@@ -31,7 +27,6 @@ BEGIN
 END;
 $$;
 
--- Cleanup login attempts lama (> 24 jam)
 CREATE OR REPLACE FUNCTION cleanup_login_attempts()
 RETURNS INTEGER LANGUAGE plpgsql AS $$
 DECLARE deleted_count INTEGER;

@@ -1,15 +1,7 @@
+# APK Android. Rilis diterbitkan bila versionCode di android/version.properties naik.
+# Panduan: DEPLOYMENT.md.
 name: Android APK
 
-# APK native (WebView + FCM) yang membuka web produksi. Web baru TIDAK butuh
-# APK baru; rilis APK hanya saat android/ berubah (naikkan version.properties).
-#
-# Alur rilis (bisa dijalankan dari sesi cloud yang tidak punya Android SDK):
-#   1. naikkan versionCode & versionName di android/version.properties
-#   2. merge ke main
-#   3. job ini membangun APK rilis bertanda tangan lalu MENERBITKANNYA sendiri
-#      ke Admin Panel -> Aplikasi Android (scripts/terbitkan-apk.mjs); pengguna
-#      aplikasi langsung mendapat ajakan update.
-# Push tanpa kenaikan versionCode tidak menerbitkan apa pun.
 on:
   push:
     branches: [main]
@@ -55,8 +47,6 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: gradle -p android assembleRelease --no-daemon
 
-      # Nama berkas rilis: Work-ManagementPTS-<versi>.apk (bukan app-release.apk) - nama
-      # inilah yang dilihat orang di artefak & saat diunggah ke Admin Panel.
       - name: Beri nama APK rilis
         if: steps.kunci.outputs.ada == '1'
         run: |
@@ -68,9 +58,6 @@ jobs:
         if: steps.kunci.outputs.ada != '1'
         run: gradle -p android assembleDebug --no-daemon
 
-      # Build manual tanpa kunci: salinan APK debug ke TAG apk-uji supaya bisa
-      # diambil lewat git. Tag, bukan branch - Vercel mem-build setiap branch
-      # (gagal & membuang jatah build), tapi tidak mem-build tag.
       - name: Salin APK uji ke tag apk-uji
         if: steps.kunci.outputs.ada != '1' && github.event_name == 'workflow_dispatch'
         run: |
@@ -90,10 +77,6 @@ jobs:
           name: apk
           path: android/app/build/outputs/apk/**/*.apk
 
-      # Terbitkan ke Admin Panel -> Aplikasi Android, hanya dari main dan hanya
-      # APK rilis (bertanda tangan kunci tetap - APK debug ditandatangani kunci
-      # acak per build, jadi tidak bisa dipasang menimpa versi sebelumnya).
-      # Unggah manual lewat Admin Panel tetap bisa dipakai kapan saja.
       - name: Terbitkan ke Admin Panel
         if: steps.kunci.outputs.ada == '1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
@@ -106,7 +89,5 @@ jobs:
             exit 0
           fi
           APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
-          # Commit merge PR berbaris pertama "Merge pull request #N from ..." -
-          # tidak berguna sebagai catatan rilis; judul PR ada di badan commit.
           CATATAN=$(printf '%s\n' "$PESAN" | grep -v '^Merge pull request' | grep -v '^Co-Authored-By\|^Claude-Session' | sed '/^[[:space:]]*$/d' | head -5)
           node scripts/terbitkan-apk.mjs "$APK" "$CATATAN"

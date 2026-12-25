@@ -1,37 +1,4 @@
--- =====================================================================
--- Telegram personal per user: kolom telegram_chat_id
--- =====================================================================
---
--- GEJALA
---
--- "kenapa tidak ada chat di telegram yang bekerja ke nomer telegram Ferdinan?
---  yang sudah di set nomer telepon nya di Supabase users ??"
---
--- Ternyata bukan bug - Telegram memang TIDAK BISA mengirim ke nomor telepon.
--- Beda total dari WhatsApp/Fonnte (yang push ke nomor mana pun), bot
--- Telegram hanya boleh membalas Chat ID yang muncul SETELAH orang itu
--- SENDIRI memulai obrolan dengan bot - proteksi anti-spam bawaan Telegram,
--- berlaku untuk semua bot di dunia, tidak bisa dilewati siapa pun.
---
--- Reminder Schedule pun sebelum ini hanya terhubung ke WhatsApp - integrasi
--- Telegram yang baru dibangun belum dipakai satu titik kirim pun selain
--- notifikasi pendaftaran akun baru.
---
--- PERBAIKAN
---
--- Kolom baru users.telegram_chat_id, diisi HANYA lewat verifikasi nyata
--- (bot benar-benar menerima "/start <id akun>" dari orang itu di Telegram -
--- lihat app/api/notifikasi/telegram/route.ts aksi 'hubungkan'), bukan
--- diketik manual. Diketik manual dan salah ketik berarti notifikasi gagal
--- diam-diam - pola yang berulang kali ditemukan di platform ini.
---
--- Karena itu kolom ini DIBEKUKAN dari tulisan langsung anon/authenticated,
--- sama seperti kolom hak akses lain di guard_users_privileged_columns().
--- Satu-satunya jalan mengisinya adalah lewat route yang memverifikasi lebih
--- dulu ke Telegram.
---
--- Jalankan sekali di SQL Editor Supabase. Aman diulang.
--- =====================================================================
+-- Kolom telegram_chat_id per user.
 
 ALTER TABLE public.users
   ADD COLUMN IF NOT EXISTS telegram_chat_id text;
@@ -74,31 +41,3 @@ BEGIN
 
   RETURN NEW;
 END $function$;
-
--- =====================================================================
--- VERIFIKASI (JWT tersimulasi, begin/rollback - data asli tidak tersentuh)
--- =====================================================================
---
--- Anggota team biasa mencoba UPDATE telegram_chat_id miliknya sendiri
--- langsung (tanpa lewat route verifikasi) -> tetap NULL sesudahnya.
--- Trigger membekukannya persis seperti kolom access_level/incentive_akses.
--- =====================================================================
-
--- =====================================================================
--- CATATAN ARSITEKTUR: BUKAN SUBSTITUSI ROUTER NOTIFIKASI
--- =====================================================================
---
--- lib/notifikasi/router.ts (kirimNotifikasi) mengirim Telegram ke SATU
--- tujuan bersama yang diatur admin di Admin Panel (grup tim / chat admin).
--- lib/telegram-pribadi.ts (kirimTelegramPribadi) BERBEDA: mengirim ke Chat
--- ID PRIBADI seseorang, dan sengaja tidak melewati matriks Event -> Kanal
--- di Admin Panel (yang dirancang untuk satu tujuan bersama, bukan per
--- orang) - hanya menghormati saklar induk "Kanal Telegram" sebagai tombol
--- mati-total, dan diam saja bila orangnya belum menghubungkan akun.
---
--- Baru disambungkan ke SATU titik: assign Reminder Schedule ke anggota tim
--- (app/reminder-schedule/page.tsx, dekat sendFonnteWA assignee). Puluhan
--- titik kirim WhatsApp lain di reminder-schedule/ticketing/form-require-
--- project BELUM ikut disambungkan - menyusul bertahap, mengikuti kehati-
--- hatian yang sama yang sudah didokumentasikan di lib/notifikasi/router.ts.
--- =====================================================================

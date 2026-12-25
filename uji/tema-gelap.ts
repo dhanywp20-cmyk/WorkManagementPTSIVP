@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { KUNCI_GAYA, KUNCI_GAYA_BAWAAN, SKRIP_TEMA_AWAL, WARNA_BILAH } from '../components/shared/Tema';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
 
-const gelap = readFileSync('app/tema-gelap.css', 'utf8');
-const global = readFileSync('app/globals.css', 'utf8');
+const gelap = readFileSync('app/gaya/tema/gelap.css', 'utf8');
+const global = bacaGaya();
 
 console.log('\nMode gelap');
 cek('palet Tailwind dibalik di bawah html.gelap (slate, blue, red, amber, ...)', ['slate', 'gray', 'blue', 'red', 'amber', 'emerald'].every(w => gelap.includes(`--color-${w}-50:`) && gelap.includes(`--color-${w}-900:`)));
@@ -15,7 +16,7 @@ cek('warna terang di globals.css tetap punya nilai asli (mode terang tidak berub
   const h = hex.slice(1).toLowerCase(); const penuh = h.length === 3 ? h.split('').map(c => c + c).join('') : h; return nama.endsWith(penuh);
 }));
 cek('setiap variabel warna punya pengganti gelap', [...new Set(variabel.map(v => v[1]))].every(n => gelap.includes(`--${n}:`)));
-cek('tema dipasang sebelum halaman tergambar (tanpa kedip putih)', SKRIP_TEMA_AWAL.includes(KUNCI_GAYA) && /SKRIP_TEMA_AWAL/.test(readFileSync('app/layout.tsx', 'utf8')) && /tema-gelap\.css/.test(readFileSync('app/layout.tsx', 'utf8')));
+cek('tema dipasang sebelum halaman tergambar (tanpa kedip putih)', SKRIP_TEMA_AWAL.includes(KUNCI_GAYA) && /SKRIP_TEMA_AWAL/.test(readFileSync('app/layout.tsx', 'utf8')) && /gaya\/tema\/gelap\.css/.test(readFileSync('app/layout.tsx', 'utf8')));
 const navHp = readFileSync('app/(portal)/dashboard/_components/NavBawahMobile.tsx', 'utf8'), sidebar = readFileSync('app/(portal)/_kerangka/SidebarPortal.tsx', 'utf8');
 cek('tombol Glass/Matte di nav bawah HP & sidebar desktop; tombol mode gelap sudah tidak ada', /tukarGaya/.test(navHp) && /tukarGaya/.test(sidebar) && !/useTema|tukarTema/.test(navHp + sidebar));
 cek('mode Dark hanya dipasang setelah masuk (ada sesi) & bukan di halaman publik terang', SKRIP_TEMA_AWAL.includes("else if(sessionStorage.getItem('ivp_user')") && SKRIP_TEMA_AWAL.includes('kelas|checklist|project-progress/share') && SKRIP_TEMA_AWAL.includes("d.classList.add('gelap')"));
@@ -25,9 +26,9 @@ cek('bilah status ikut tampilan: meta theme-color & APK (AndroidApp.warnaBilah)'
 cek('gaya bawaan desktop dari Admin Panel ditulis ke kunci yang sama, bawaan Glass',
   readFileSync('lib/merek/inti.ts', 'utf8').includes(`'${KUNCI_GAYA_BAWAAN}'`) && /gayaBawaan: 'glass'/.test(readFileSync('lib/merek/bawaan.ts', 'utf8')));
 cek('Matte memakai latar sendiri, bukan foto latar Glass',
-  /\.kerangka-bingkai:has\(\.sidebar-3d\) \{\s*background: var\(--kc-latar\) !important/.test(readFileSync('app/tema-aksen-biru.css', 'utf8')));
-const biru = readFileSync('app/tema-aksen-biru.css', 'utf8');
-cek('tema aksen biru hanya aktif di html.gaya-matte', /tema-aksen-biru\.css/.test(readFileSync('app/layout.tsx', 'utf8')) && !/html(:not\(\.gelap\)|\.gelap)[ :]/.test(biru) && biru.includes('html.gaya-matte'));
+  /\.kerangka-bingkai:has\(\.sidebar-3d\) \{\s*background: var\(--kc-latar\) !important/.test(readFileSync('app/gaya/tema/aksen-biru.css', 'utf8')));
+const biru = readFileSync('app/gaya/tema/aksen-biru.css', 'utf8');
+cek('tema aksen biru hanya aktif di html.gaya-matte', /gaya\/tema\/aksen-biru\.css/.test(readFileSync('app/layout.tsx', 'utf8')) && !/html(:not\(\.gelap\)|\.gelap)[ :]/.test(biru) && biru.includes('html.gaya-matte'));
 cek('selalu Light Mode: tidak mengikuti mode gelap sistem', !/prefers-color-scheme/.test(gelap + global));
 cek('masuk & keluar akun selalu kembali ke Light Mode', /kembaliTerang\(\)/.test((readFileSync('app/(portal)/_kerangka/LayarMasuk.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useLayarMasuk.ts', 'utf8'))) && /kembaliTerang\(\)/.test((readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8'))));
 cek('baris CSS tidak melebihi 300 karakter', gelap.split('\n').every(b => b.length <= 300));

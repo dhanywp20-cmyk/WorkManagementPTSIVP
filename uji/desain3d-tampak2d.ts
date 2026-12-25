@@ -11,7 +11,6 @@ const kosong = { x0: 0, p: 8, l: 6, t: 3 };
 
 console.log('\n1. Layar proyektor ganti rasio = sama dengan Panasonic TDC (PT-MZ882 WUXGA, 5 m)');
 {
-  // angka dari docs.connect.panasonic.com/projector/calculator/tdc (v2.79), jarak 5 m
   const TDC: Record<string, [number, number]> = { '16:10': [3.084, 1.928], '16:9': [3.084, 1.735], '21:9': [3.084, 1.301], '4:3': [2.570, 1.927] };
   let l = terapkanUkuran({ ...bendaBaru('layar', kosong), rasio: '16:10', diag: 143.19 } as Benda);
   cek('layar awal 16:10 = 3,084 m', dekat(l.w, 3.084), String(l.w));

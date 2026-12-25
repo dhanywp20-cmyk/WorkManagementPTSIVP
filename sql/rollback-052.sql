@@ -1,4 +1,5 @@
--- Rollback 052: buang format Kuis Live Kelas Eksternal (jawaban live ikut terhapus).
+-- Pembatalan migrasi 052: menghapus Kuis Live beserta jawabannya.
+
 DROP FUNCTION IF EXISTS public.lc_eks_live_papan(uuid, integer, integer);
 DROP TABLE IF EXISTS public.lc_eks_live_jawaban;
 ALTER TABLE public.lc_eks_kelas

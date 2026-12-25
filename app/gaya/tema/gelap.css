@@ -313,7 +313,6 @@ html.gelap :is([style*="background: rgba(254, 205, 211"], [style*="background: r
   }
 }
 
-
 html.gelap :is([style^="color: rgb(180, 83, 9)"], [style*="; color: rgb(180, 83, 9)"]) { color: #fcd34d !important; }
 html.gelap :is([style^="color: rgb(146, 64, 14)"], [style*="; color: rgb(146, 64, 14)"]) { color: #fcd34d !important; }
 html.gelap :is([style^="color: rgb(120, 53, 15)"], [style*="; color: rgb(120, 53, 15)"]) { color: #fde68a !important; }
@@ -420,4 +419,3 @@ html.gelap :is(input:not([type="checkbox"], [type="radio"], [type="range"], [typ
 html.gelap select { color-scheme: dark; }
 html.gelap option, html.gelap optgroup { background-color: var(--wm-kartu-2); color: var(--wm-tinta); }
 html.gelap ::selection { background: rgba(139, 92, 246, .35); color: #fff; }
-

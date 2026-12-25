@@ -1,19 +1,5 @@
--- 056 - Token integrasi pribadi (DIWAYPI, asisten desktop milik pemegang akun).
---
--- Satu token = satu akun. DIWAYPI bertindak SEBAGAI pemilik token: setiap aksi berjalan dengan
--- token DB milik orang itu (lib/ai-server.ts klienSebagaiUser), jadi RLS berlaku persis seperti
--- di layarnya sendiri - token tidak memberi hak lebih dari akunnya.
---
--- Yang disimpan hanya hash SHA-256; token penuh ditampilkan SEKALI saat dibuat. Empat huruf
--- terakhir disimpan sebagai penanda supaya pemilik bisa mengenali token mana yang ia cabut.
--- cakupan: 'baca' (selalu) + opsional 'tulis' (catatan/status tiket termasuk Solved, daily report,
--- checklist, buat jadwal, ubah status jadwal). Token dicabut otomatis saat password diganti/di-reset.
---
--- Tanpa kebijakan RLS & tanpa grant: hanya route server (service role) yang membaca/menulis -
--- /api/integrasi/token (kelola token, sesi cookie) dan /api/integrasi/diwaypi (pakai token).
---
--- Darurat (token bocor dan pemiliknya tidak bisa masuk):
---   UPDATE public.token_integrasi SET dicabut = now() WHERE user_id = '<id>';
+-- Token integrasi pribadi.
+-- Cabut: UPDATE public.token_integrasi SET dicabut = now() WHERE user_id = '<id>';
 
 CREATE TABLE IF NOT EXISTS public.token_integrasi (
   id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),

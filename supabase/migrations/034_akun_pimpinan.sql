@@ -1,31 +1,5 @@
--- 034 - Akun Pimpinan (mis. Direktur): MELIHAT SEMUA data, TIDAK BOLEH mengubah apa pun.
---
--- Kebutuhan: atasan tertinggi dibuat sebagai akun Marketing (role 'guest'), tidak
--- di bawah manager mana pun dan tidak ikut KPI, tetapi di setiap menu melihat
--- SELURUH daftar - tanpa filter "milik saya" seperti Sales/Marketing lain - dan
--- hanya baca (tidak bisa menambah, menyunting, atau menghapus).
---
--- Dibuat sebagai PENGATURAN PER AKUN (users.pimpinan), bukan dikodekan ke
--- jabatan/nama: Kelola Akun -> edit akun -> "Pimpinan (lihat semua, hanya baca)".
--- Mengikuti pola piket_akses (031-033): dijaga di basis data, bukan hanya
--- menyembunyikan tombol.
---
--- Tiga bagian:
---   A. Kolom + fungsi pimpinan_lihat_semua() (membaca DB, bukan klaim JWT, jadi
---      perubahan pengaturan langsung berlaku tanpa login ulang).
---   B. BACA: boleh_lihat_baris / boleh_lihat_project (tickets, reminders,
---      projects, project_requests, ...) dan kebijakan baca yang memakai
---      lingkup_semua()/is_progress_admin() (tech_notes, form_reviews,
---      progress_*, checklist_*) ikut meloloskan pimpinan.
---   C. TULIS: kebijakan RESTRICTIVE per tabel bisnis - INSERT/UPDATE/DELETE
---      ditolak untuk pimpinan APA PUN kebijakan permissive-nya (termasuk "baris
---      milik sendiri"). Tabel pribadi (notifications, audit, sesi, kuis belajar)
---      sengaja tidak disentuh.
---
--- Tidak ada data yang diubah. Kembali ke semula: DROP kebijakan pimpinan_*, lalu
--- ALTER TABLE users DROP COLUMN pimpinan (fungsi di bawah bisa dibiarkan).
+-- Akun pimpinan.
 
--- ── A. Kolom + fungsi ─────────────────────────────────────────────────────
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS pimpinan boolean NOT NULL DEFAULT false;
 
 CREATE OR REPLACE FUNCTION public.pimpinan_lihat_semua()
@@ -41,8 +15,6 @@ AS $$
   );
 $$;
 
--- Kolom hak akses: dibekukan untuk anon/authenticated (hanya service-role lewat
--- /api/admin/users yang boleh mengubah), sama seperti piket_ubah.
 CREATE OR REPLACE FUNCTION public.guard_users_privileged_columns()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -102,8 +74,6 @@ BEGIN
   RETURN NEW;
 END $function$;
 
--- ── B. BACA ───────────────────────────────────────────────────────────────
--- Pembantu baca yang dipakai tickets/reminders/projects/project_requests/...
 CREATE OR REPLACE FUNCTION public.boleh_lihat_baris(sales_uuid uuid, nama_sales text, divisi text, dibuat_oleh text)
  RETURNS boolean
  LANGUAGE sql
@@ -135,7 +105,6 @@ AS $function$
   );
 $function$;
 
--- Checklist: pembantu baca (hanya dipakai kebijakan SELECT checklist_*).
 CREATE OR REPLACE FUNCTION public.checklist_boleh_lihat_daftar(p_daftar uuid)
  RETURNS boolean
  LANGUAGE sql
@@ -162,10 +131,6 @@ AS $function$
                  where d.proyek_id = p_proyek and a.user_id = jwt_user_id());
 $function$;
 
--- (SELECT fungsi()) = dihitung sekali per query, bukan per baris.
--- Kebijakan BACA yang memeriksa peran langsung (bukan lewat pembantu di atas):
--- ekspresinya dibaca dari katalog lalu cabang is_progress_admin()/lingkup_semua()
--- diperluas. Dibuat idempotent (dilewati bila sudah memuat pimpinan_lihat_semua).
 DO $$
 DECLARE
   r record;
@@ -197,9 +162,6 @@ BEGIN
   END LOOP;
 END $$;
 
--- Learning Center tampil seperti admin untuk pimpinan (Laporan, Team, Analytics membaca
--- jawaban & percobaan SEMUA peserta). Kebijakan lca_milik/lcj_milik hanya meloloskan pemilik
--- atau admin, jadi pimpinan perlu jalur BACA sendiri (permissive, hanya SELECT).
 DO $$
 DECLARE t text;
 BEGIN
@@ -210,9 +172,6 @@ BEGIN
   END LOOP;
 END $$;
 
--- ── C. TULIS: hanya baca, ditegakkan RESTRICTIVE ──────────────────────────
--- Kebijakan RESTRICTIVE di-AND-kan dengan semua kebijakan permissive, jadi
--- pimpinan tetap ditolak walau barisnya "miliknya" (mis. tiket buatan sendiri).
 DO $$
 DECLARE
   t text;

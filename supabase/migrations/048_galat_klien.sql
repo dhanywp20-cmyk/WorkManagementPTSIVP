@@ -1,12 +1,7 @@
--- 048 - Catatan galat di layar pengguna (Admin Panel -> Kesehatan Sistem).
---
--- Sebelum ini galat di peramban pengguna hanya masuk konsol: tidak ada yang tahu sampai ada yang
--- mengeluh. Satu baris per (pesan, halaman, hari) - kejadian berulang hanya menambah `jumlah`,
--- jadi tabelnya tetap kecil di paket Free. Tanpa kebijakan RLS: hanya server (service role)
--- lewat /api/galat yang menulis, dan /api/admin/kesehatan yang membaca.
+-- Catatan galat di layar pengguna.
 
 CREATE TABLE IF NOT EXISTS public.galat_klien (
-  sidik     text PRIMARY KEY,                       -- sha1(pesan|jalur|hari)
+  sidik     text PRIMARY KEY,
   hari      date NOT NULL DEFAULT ((now() AT TIME ZONE 'Asia/Jakarta')::date),
   pesan     text NOT NULL CHECK (char_length(pesan) <= 300),
   jalur     text CHECK (char_length(jalur) <= 200),
@@ -25,7 +20,6 @@ ALTER TABLE public.galat_klien ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.galat_klien FORCE ROW LEVEL SECURITY;
 REVOKE ALL ON public.galat_klien FROM PUBLIC, anon, authenticated;
 
--- Tambah satu kejadian: baris baru, atau `jumlah`+1 bila galat yang sama sudah tercatat hari ini.
 CREATE OR REPLACE FUNCTION public.catat_galat_klien(
   p_sidik text, p_pesan text, p_jalur text, p_sumber text, p_digest text, p_ua text, p_user uuid
 ) RETURNS void

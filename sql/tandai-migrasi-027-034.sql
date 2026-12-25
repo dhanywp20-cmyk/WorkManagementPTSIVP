@@ -1,20 +1,4 @@
--- ============================================================================
---  TANDAI MIGRASI 027-034 - mencatat migrasi supabase/migrations yang sudah terpasang
--- ============================================================================
---
---  Catatan `sql_diterapkan` berhenti diperbarui sejak 21 Agustus 2026, padahal migrasi
---  027-034 (Tools Team, Request Design 3D, piket, akun pimpinan) sudah berjalan di
---  produksi. Audit 6 Okt 2026: tabel itu hanya memuat berkas folder `sql/`; migrasi
---  bernomor di `supabase/migrations/` tidak pernah dicatat.
---
---  Jalankan SEKALI di SQL Editor produksi. Aman diulang. Hanya menyentuh `sql_diterapkan`.
---
---  DASARNYA bukan tebakan: tiap berkas ditandai HANYA bila objek yang dibuatnya benar-benar
---  ada di basis data ini (tabel / kolom / fungsi / policy). Yang buktinya tidak ada
---  dilewati dan disebut di hasil - catatan yang salah lebih buruk daripada tidak ada catatan.
---
---  Prasyarat: fungsi tandai() dari sql/urutan-penerapan.sql sudah ada (sudah, dipakai sejak Agustus).
---  Setelah menjalankan 035 & 036, tandai keduanya satu per satu: SELECT tandai('035_hapus_wa_trigger_lama.sql');
+-- Mencatat migrasi 027 sampai 034 yang sudah terpasang.
 
 WITH bukti(berkas, ket, lolos) AS (
   VALUES

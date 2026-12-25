@@ -1,11 +1,3 @@
-/* ── Bingkai berbahasa login (lapisan terakhir platform utama, hanya gaya Matte terang di desktop) ──
-   Patokannya app/login.css: latar gradasi + foto gedung + tirai yang sama dan huruf Plus Jakarta Sans. Warna latar
-   dibaca dari --login-* yang ditulis lib/merek/inti.ts, jadi mengganti warna login ikut mengganti bingkai dashboard.
-   Yang diatur di sini HANYA bingkai: latar, header, sidebar, sapaan.
-   ISI (kartu Dashboard & halaman setiap menu) sengaja tidak disentuh: warnanya punya arti (tema-dasbor-kanvas.css).
-   Bentuk tombol menu sidebar juga tetap dari tema-bingkai / tema-aksen-biru; di sini hanya token warnanya.
-   Paket jual (html.tema-studio), mode gelap, dan tampilan HP tidak tersentuh. */
-
 .kepala-profil {
   background: linear-gradient(104deg, var(--login-tirai, #183e8a) 0%, var(--login-latar-1, #21509f) 45%, var(--login-latar-2, #3368c4) 100%);
 }
@@ -28,7 +20,7 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
     --bl-5: var(--login-latar-5, #dbe8fd);
     --bl-tirai: var(--login-tirai, #183e8a);
     --bl-tinta: #17305f;
-    /* Tombol utama & pemuat halaman memakai biru aksen, bukan merah bawaan merek (ditulis inline, jadi perlu !important). */
+
     --merek-utama: var(--kc-aksen, #2563eb) !important;
     --merek-utama-2: color-mix(in srgb, var(--kc-aksen, #2563eb) 84%, #0a1633) !important;
     --merek-utama-tembus: color-mix(in srgb, var(--kc-aksen, #2563eb) 10%, transparent) !important;
@@ -36,8 +28,6 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
 
     & body { font-family: var(--huruf-jakarta), system-ui, sans-serif; }
 
-    /* ── Latar: persis latar login. Tirai dilukis di bawah foto, jadi foto diredupkan lewat topeng;
-       sisi kanannya dipudarkan karena di sana hanya potongan kaki gedung yang tersisa di tepi bawah. ── */
     & .kerangka-bingkai:has(.sidebar-3d) {
       position: relative;
       background-attachment: scroll !important; background-color: var(--bl-1) !important;
@@ -62,7 +52,7 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
     }
     & .kerangka-bingkai:has(.sidebar-3d) :is(.sidebar-3d, .kepala-3d) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     & .kerangka-bingkai .sidebar-3d { margin-left: 8px; --kc-menu: #fff; --kc-ikon: #e4edff; }
-    /* Sidebar ciut: ikon garis polos tanpa bulatan & garis pemisah; menu aktif kotak membulat transparan, avatar putih. */
+
     & .sidebar-3d:not(.sidebar-lebar) {
       & .menu-3d.h-9 { border-radius: 12px !important; }
       & .menu-3d.h-9:not([aria-current]) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
@@ -79,12 +69,10 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
       }
     }
 
-    /* ── Merek di header: seukuran & serapat merek login ── */
     & .kepala-3d .kepala-merek h1 { font-weight: 800; letter-spacing: -.03em; }
     & .kepala-3d .kepala-merek p { font-weight: 500; }
     & .kepala-3d .kepala-merek h1 + span { opacity: .5; }
 
-    /* ── Header kanan, di sisi langit terang: tombol putih seperti isian login; warna ikon & angka milik tiap menu ── */
     & .kepala-3d button.cari-pemicu[aria-label] {
       background: rgba(255, 255, 255, .84) !important; border: 0 !important; border-radius: 12px !important; color: #435680 !important; box-shadow: none !important;
     }
@@ -98,12 +86,10 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
     & .kepala-3d .ikon-kepala:hover:not(:disabled) { background: rgba(255, 255, 255, .7); color: var(--bl-tinta); }
     & .kepala-3d .ikon-kepala[data-mati] { color: color-mix(in srgb, var(--bl-tinta) 55%, transparent); }
 
-    /* ── Panel isi: hanya letak & sudutnya. ── */
     & .kerangka-bingkai:has(.sidebar-3d) :is(.panel-dasbor, .isi-portal:not(.fixed)) {
       inset: 0 10px 10px 8px; border: 0; border-radius: 24px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--bl-tirai) 45%, transparent) !important;
     }
-    /* Sapaan duduk langsung di latar, seperti judul besar halaman login; kartu berada di satu lembar terang.
-       Sapaan tetap di tempat; yang bergulir hanya isinya (.bb-gulir), jadi teks tidak pernah bertumpuk dengan kartu. */
+
     & .kerangka-bingkai:has(.sidebar-3d) .panel-dasbor:has(.dasbor-kepala) { background: transparent !important; box-shadow: none !important; }
     & .dasbor-3d { display: flex; flex-direction: column; overflow: hidden; }
     & .dasbor-3d > .bb-gulir {
@@ -111,7 +97,7 @@ html.gelap .kepala-profil [class*="bg-white/15"] { background: rgba(255, 255, 25
       scrollbar-width: thin; scrollbar-color: #c3d0e6 transparent;
     }
     & .bb-gulir > .bb-wadah { padding: 12px 14px 16px; }
-    /* Baris kedua digeser sedikit supaya tepi kartunya tidak mengintip di dasar panel. */
+
     & .bb-bawah > .bb-baris:nth-child(2) { margin-top: 22px; }
     & .dasbor-kepala { flex: none; z-index: 1 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
     & .dasbor-kepala > div { padding: 6px 4px 12px 8px; }

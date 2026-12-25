@@ -1,5 +1,4 @@
--- Replika skema secukupnya untuk menguji policy. Hanya kolom yang disentuh
--- policy, plus beberapa kolom pendamping supaya query uji masuk akal.
+-- Skema tiruan untuk pengujian policy: hanya kolom yang dipakai policy.
 
 DO $r$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $r$;
 DO $r$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $r$;
@@ -14,9 +13,6 @@ CREATE TABLE users (
   allowed_menus text[], phone_number text, jabatan text
 );
 
---  value JSONB, sama seperti produksi. Sempat text di sini, dan itu
---  menyembunyikan bug nyata: policy yang membandingkannya dengan text
---  lolos di replika tapi ditolak Postgres di produksi.
 CREATE TABLE app_settings (key text PRIMARY KEY, value jsonb);
 
 CREATE TABLE division_ivp_mappings (
@@ -43,7 +39,6 @@ CREATE TABLE reminders (
   assign_user_id uuid, assigned_to text,
   internal_sales_id uuid, internal_sales_id_2 uuid, title text);
 
--- requester_id sengaja TEXT: itu keadaan nyata di produksi (syarat_tipe()).
 CREATE TABLE project_requests (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   sales_user_id uuid, sales_name text, sales_division text,
@@ -147,7 +142,6 @@ CREATE TABLE piket_produk_lain (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   kegiatan_id uuid, piket_id uuid, nama text, watt numeric);
 
--- progress_* dipakai fungsi fondasi
 CREATE TABLE progress_projects   (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), sales_name text);
 CREATE TABLE progress_locations  (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), project_id uuid, sales_name text);
 CREATE TABLE progress_components (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), location_id uuid);

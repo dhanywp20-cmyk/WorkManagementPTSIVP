@@ -1,9 +1,5 @@
--- 044: gambar Desain 3D (tekstur lantai/dinding & gambar konten layar) disimpan SEKALI per isi.
---
--- Dulu tiap versi desain menyalin seluruh gambarnya (riwayat 10 versi = 10 salinan), dan gambar yang sama
--- di desain lain tersalin lagi. Sekarang data desain hanya menyimpan rujukan "ref:<hash>" (sidik SHA-256
--- isi gambar); gambarnya satu baris di sini dan dikirim ke peramban dengan cache permanen
--- (/api/tools-team/aset). Ber-RLS tanpa policy: hanya service role.
+-- Desain 3D: gambar disimpan satu kali per isi.
+
 create table if not exists public.tools_gambar_desain (
   hash text primary key check (hash ~ '^[0-9a-f]{40}$'),
   data text not null,
@@ -16,8 +12,6 @@ alter table public.tools_gambar_desain enable row level security;
 comment on table public.tools_gambar_desain is
   'Gambar Desain 3D (tekstur & konten layar) per isi (SHA-256). Data desain hanya menyimpan ref:<hash>. Hanya service role.';
 
--- Hapus gambar yang tidak lagi dirujuk desain, versi, maupun template default (masa tenggang 1 hari untuk
--- gambar yang baru diunggah tapi desainnya belum selesai disimpan). Mengembalikan jumlah yang dihapus.
 create or replace function public.bersihkan_gambar_desain() returns integer
 language sql security definer set search_path = public as $$
   with dipakai as (

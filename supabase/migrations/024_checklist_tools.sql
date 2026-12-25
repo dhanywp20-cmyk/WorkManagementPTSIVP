@@ -1,12 +1,4 @@
--- MIGRATION 024: Checklist Tools.
---
--- Checklist pekerjaan yang DIIMPOR admin (tempel teks/Markdown atau Excel),
--- lalu dibagikan lewat link ke tim lain untuk dicentang tanpa login.
---
--- RLS aktif tanpa policy: hanya service role (route server di
--- app/api/checklist/) yang menyentuh tabel-tabel ini. Admin lewat sesi yang
--- diperiksa di server, tim lain lewat share_token. Anon key di browser tidak
--- bisa membaca maupun menulis apa pun di sini.
+-- Checklist Tools.
 
 create table if not exists public.checklist_daftar (
   id uuid primary key default gen_random_uuid(),
@@ -46,8 +38,6 @@ create table if not exists public.checklist_item (
 create index if not exists checklist_item_daftar on public.checklist_item (daftar_id, urutan);
 create index if not exists checklist_item_bagian on public.checklist_item (bagian_id, urutan);
 
--- Siapa mencentang / membatalkan apa, kapan. Item yang dihapus admin tetap
--- meninggalkan jejaknya (item_id jadi null, teks_item tetap terbaca).
 create table if not exists public.checklist_riwayat (
   id bigserial primary key,
   daftar_id uuid not null references public.checklist_daftar(id) on delete cascade,

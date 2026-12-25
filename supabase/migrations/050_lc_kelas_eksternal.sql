@@ -1,12 +1,4 @@
--- 050 - Learning Center: Kelas Eksternal (quiz untuk customer, tanpa akun & tanpa login).
---
--- Engine TERPISAH dari Learning Center internal: peserta, percobaan, dan jawaban customer tidak
--- masuk ke lc_quiz_* / users. Soal diambil dari bank soal yang sama (lc_questions, hanya jenis
--- ABCD - dinilai otomatis), tapi kunci jawabannya tidak pernah dikirim ke peramban customer.
---
--- Tanpa kebijakan RLS & tanpa grant: semua baca/tulis lewat route server (service role):
---   publik  : /api/kelas/<token>/...      (token kelas + token peserta)
---   admin   : /api/admin/kelas-eksternal  (admin / Full Access; pimpinan hanya baca)
+-- Learning Center: Kelas Eksternal.
 
 CREATE TABLE IF NOT EXISTS public.lc_eks_kelas (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -33,7 +25,7 @@ CREATE TABLE IF NOT EXISTS public.lc_eks_peserta (
   kelas_id      uuid NOT NULL REFERENCES public.lc_eks_kelas(id) ON DELETE CASCADE,
   nama          text NOT NULL CHECK (char_length(nama) BETWEEN 2 AND 80),
   nama_norm     text NOT NULL,
-  token_hash    text NOT NULL UNIQUE,            -- sha256 token perangkat; token aslinya hanya di perangkat peserta
+  token_hash    text NOT NULL UNIQUE,
   created_at    timestamptz NOT NULL DEFAULT now(),
   UNIQUE (kelas_id, nama_norm)
 );

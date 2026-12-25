@@ -1,27 +1,4 @@
--- HARDENING (WORKMANAGEMENTHARDENINGPHASE) - storage.objects: 4 bucket
--- (ticket-photos, project-files, reminder-photos, movement-files) mengizinkan
--- INSERT/UPDATE/DELETE TANPA syarat login sama sekali - siapa pun yang punya
--- anon API key (ikut di setiap bundle browser) bisa upload/timpa/hapus file
--- di bucket ini walau tidak pernah login sama sekali ke platform.
---
--- Perbaikan MINIMAL: tambah syarat "harus login" (jwt_claim('sub') <> '') ke
--- masing-masing policy tulis, tanpa mengubah bucket mana yang dipakai fitur
--- mana. Semua upload/hapus NYATA di kode selalu terjadi dari user yang sudah
--- login (form-nya ada di balik autentikasi platform), jadi ini tidak
--- mengubah perilaku fitur yang ada - sudah diverifikasi lewat simulasi
--- (INSERT langsung ke storage.objects sbg role anon +/- klaim jwt, dibungkus
--- transaksi ROLLBACK): anonim diblok, user login tetap bisa upload ke
--- keempat bucket.
---
--- READ (SELECT) SENGAJA TIDAK disentuh - bucket-bucket ini bertanda `public`
--- di level bucket (storage.buckets.public = true), yang membuat SETIAP file
--- di dalamnya bisa diunduh oleh siapa saja yang tahu/menebak URL-nya, TANPA
--- peduli RLS storage.objects sama sekali (itu bekerja di jalur API publik
--- Supabase Storage, bukan jalur yang dijaga RLS ini). Menutup itu perlu
--- bucket di-set private + migrasi ke signed URL di setiap tempat yang
--- menampilkan file_url (banyak <img src>/<a href> di seluruh app) - risiko
--- regresi tinggi kalau dikerjakan tergesa, DIDOKUMENTASIKAN TERPISAH sebagai
--- temuan yang butuh persetujuan eksplisit, bukan ditebak/dikerjakan di sini.
+-- Storage: unggah, ubah, dan hapus berkas wajib login.
 
 DROP POLICY IF EXISTS "Authenticated users can upload" ON storage.objects;
 CREATE POLICY "Authenticated users can upload" ON storage.objects

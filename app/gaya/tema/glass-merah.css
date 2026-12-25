@@ -1,8 +1,3 @@
-/* ── Glass mode: aksen merah tipis di setiap kartu ───────────────────────────────────────────────────
-   Glass = tampilan bingkai hangat (tema-bingkai.css), dipakai desktop selama Matte tidak dipilih
-   (<html> tanpa .gaya-matte). Kartu tidak putih polos: tint merah sangat tipis di atas → putih,
-   dan garis tepi merah tipis. Matte (tema-aksen-biru.css) memakai pola yang sama dengan biru. */
-
 html:not(.gaya-matte):not(.gelap):has(.kerangka-bingkai) {
   --kg-merah: var(--merek-kartu-glass, #dc2626);
   --kg-kartu-tint: color-mix(in srgb, var(--kg-merah) 6%, #fff);
@@ -32,14 +27,10 @@ html:not(.gaya-matte):not(.gelap) .kerangka-bingkai :is(.panel-dasbor, .isi-port
   }
 }
 
-/* Baris & blok bantu Dashboard ikut garis merah tipis. */
 html:not(.gaya-matte):not(.gelap) .kerangka-bingkai :is(.bb-baris-judul, .bb-fokus) {
   background: var(--kg-kartu-latar); border: 1px solid var(--kg-kartu-tepi);
 }
 
-/* ══ Kartu sorotan (angka pertama Dashboard, mis. "Request Design Project"): diredam di semua mode ═══════════════
-   Bukan lagi blok aksen padat: tint aksen lembut + garis aksen, teks kembali gelap.
-   --ks-aksen: merah di Glass, Warna Tema (biru) di Matte. */
 html:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--kg-merah, #dc2626); }
 html.gaya-matte .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--kc-aksen); }
 
@@ -57,7 +48,6 @@ html .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-whi
 html .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .text-\[30px\] { color: var(--kc-tinta) !important; }
 html .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) .bb-catatan { color: var(--kc-tinta-2) !important; }
 
-/* Mode gelap (HP): tint aksen di atas permukaan gelap. */
 html.gelap .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka.rounded-2xl.bg-white:first-child:not(.x) {
   background-color: var(--kc-permukaan) !important;
   background-image: linear-gradient(160deg, color-mix(in srgb, var(--ks-aksen) 22%, transparent) 0%, color-mix(in srgb, var(--ks-aksen) 6%, transparent) 70%) !important;

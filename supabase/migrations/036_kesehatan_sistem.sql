@@ -1,14 +1,4 @@
--- 036 - Ringkasan kesehatan sistem untuk Admin Panel -> Sistem -> Kesehatan Sistem.
---
--- Satu fungsi baca-saja yang merangkum hal-hal yang selama ini hanya terlihat lewat
--- SQL Editor: ukuran basis data & storage (dibanding batas paket Free), jadwal pg_cron
--- beserta hasil jalan terakhirnya, trigger yang memanggil HTTP keluar (mis. WA
--- langsung ke Fonnte - lihat 035), dan fungsi yang masih menyimpan rahasia tertulis.
---
--- Hanya service_role (route server /api/admin/kesehatan, setelah pastikanAdmin) yang
--- boleh memanggilnya - anon/authenticated dicabut. Tidak mengubah data apa pun.
---
--- Kembali ke semula: DROP FUNCTION public.kesehatan_sistem();
+-- Ringkasan kesehatan sistem.
 
 CREATE OR REPLACE FUNCTION public.kesehatan_sistem()
 RETURNS jsonb
@@ -21,7 +11,7 @@ DECLARE
   hasil jsonb;
   cron  jsonb := '[]'::jsonb;
 BEGIN
-  --  pg_cron opsional: dibaca dinamis supaya fungsi tetap jalan bila ekstensinya tidak ada.
+
   IF to_regclass('cron.job') IS NOT NULL THEN
     EXECUTE $q$
       SELECT coalesce(jsonb_agg(jsonb_build_object(
@@ -69,7 +59,4 @@ $$;
 REVOKE ALL ON FUNCTION public.kesehatan_sistem() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.kesehatan_sistem() TO service_role;
 
--- Pemeriksaan: harus mengembalikan satu objek JSON.
 SELECT jsonb_pretty(public.kesehatan_sistem());
-
--- SELECT tandai('036_kesehatan_sistem.sql');

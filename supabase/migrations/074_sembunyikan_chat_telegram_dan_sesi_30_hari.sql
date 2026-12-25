@@ -1,7 +1,4 @@
--- ID chat Telegram tiap pengguna sebelumnya bisa dibaca semua akun yang login (dan dipakai
--- klien untuk mengirim pesan bot ke chat siapa pun). Kini hanya server (service role) yang
--- membacanya; klien cukup tahu apakah akun sudah terhubung lewat kolom telegram_terhubung.
--- PENTING: hak SELECT tabel users kini per kolom - kolom baru wajib di-GRANT ke anon, authenticated.
+-- ID chat Telegram tertutup dari klien; sesi berlaku paling lama 30 hari.
 
 alter table public.users
   add column if not exists telegram_terhubung boolean
@@ -19,7 +16,6 @@ begin
   execute format('grant select (%s) on public.users to anon, authenticated', kolom);
 end $$;
 
--- Sesi login kini 30 hari sejak terakhir aktif (diperpanjang otomatis oleh /api/auth/session).
 update public.user_sessions
    set expires_at = now() + interval '30 days'
  where expires_at > now() + interval '30 days';

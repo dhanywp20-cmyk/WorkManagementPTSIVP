@@ -1,7 +1,4 @@
--- ═══════════════════════════════════════════════════════════════════════════
--- 02. CONSTRAINTS (PRIMARY KEY / UNIQUE / FOREIGN KEY / CHECK)
--- ═══════════════════════════════════════════════════════════════════════════
--- Jalankan SESUDAH 01_tables.sql (semua tabel harus sudah ada).
+-- Skema lengkap 02: primary key, unique, foreign key, dan check.
 
 ALTER TABLE public.activity_logs ADD CONSTRAINT activity_logs_pkey PRIMARY KEY (id);
 ALTER TABLE public.activity_logs ADD CONSTRAINT activity_logs_ticket_id_fkey FOREIGN KEY (ticket_id) REFERENCES tickets(id) ON DELETE CASCADE;

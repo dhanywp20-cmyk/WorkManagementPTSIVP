@@ -1,0 +1,198 @@
+@layer base {
+  input:where(:not([type='button'], [type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'])),
+  select,
+  textarea {
+    background-color: Field;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+  input:is([type='date'], [type='datetime-local'], [type='time'], [type='month'], [type='week']) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  @supports (-webkit-touch-callout: none) {
+    input:is([type='date'], [type='datetime-local'], [type='time'], [type='month'], [type='week']) {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input:is([type='date'], [type='datetime-local'], [type='time'], [type='month'], [type='week'])::-webkit-date-and-time-value {
+      min-height: 1.5em;
+      text-align: left;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer utilities {
+  :root {
+    --merek-utama: #e11d48;
+    --merek-utama-2: #be123c;
+    --merek-aksen: #c8861d;
+    --merek-utama-tembus: rgba(225, 29, 72, 0.1);
+
+    --halaman: #f3f5f8;
+
+    --latar-halaman: var(--halaman);
+    --permukaan: #ffffff;
+    --permukaan-redam: #f8fafc;
+    --garis: #e2e8f0;
+    --garis-kuat: #cbd5e1;
+    --tinta: #0f172a;
+    --tinta-2: #475569;
+    --tinta-3: #94a3b8;
+
+    --skala-ruang: 0.8;
+  }
+
+  html,
+  body {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.25);
+    border-radius: 99px;
+    transition: background 0.2s;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.55);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.25) transparent;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .text-\[7px\],
+  .text-\[8px\],
+  .text-\[8\.5px\],
+  .text-\[9px\],
+  .text-\[9\.5px\] {
+    font-size: 10px !important;
+  }
+
+  @media (max-width: 640px) {
+    :root {
+      --skala-ruang: 0.9;
+    }
+    html {
+      font-size: 87.5%;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not(
+        [type='color']
+      ),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+    .text-\[7px\],
+    .text-\[8px\],
+    .text-\[8\.5px\],
+    .text-\[9px\],
+    .text-\[9\.5px\] {
+      font-size: 10.5px !important;
+    }
+    .text-\[10px\] {
+      font-size: 10.5px !important;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .filter-lipat-tutup > *:nth-child(n + 2) {
+      display: none !important;
+    }
+    .filter-lipat-tutup > *:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  @keyframes lcPageIn {
+    from {
+      opacity: 0;
+      transform: translateY(50px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .lc-page-enter {
+    animation: lcPageIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes zoomIn {
+    from {
+      opacity: 0;
+      transform: scale(0.75);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-35px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

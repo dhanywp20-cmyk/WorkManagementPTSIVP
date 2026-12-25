@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ' - ' + ket : ''}`); } };
@@ -17,7 +18,7 @@ const berkas = semua('app/(portal)').filter(f => !ditulis(f, KECUALI)).map(f => 
 console.log('\n1. Kerangka bersama');
 const modal = readFileSync('components/shared/Modal.tsx', 'utf8');
 cek('KepalaModal dipakai Modal sendiri (satu sumber kepala)', /<KepalaModal judul=\{judul\}/.test(modal) && /export function KepalaModal/.test(modal));
-cek('kelas tombol baku ada di globals.css', /\.tombol-utama \{[^}]*--merek-utama/.test(readFileSync('app/globals.css', 'utf8')) && /\.tombol-kedua/.test(readFileSync('app/globals.css', 'utf8')) && /\.tombol-bahaya/.test(readFileSync('app/globals.css', 'utf8')));
+cek('kelas tombol baku ada di globals.css', /\.tombol-utama \{[^}]*--merek-utama/.test(bacaGaya()) && /\.tombol-kedua/.test(bacaGaya()) && /\.tombol-bahaya/.test(bacaGaya()));
 const formActions = readFileSync('components/shared/FormActions.tsx', 'utf8');
 cek('tombol kirim form selalu warna merek', /var\(--merek-utama\), var\(--merek-utama-2\)/.test(formActions) && !/background: gradient/.test(formActions));
 const pakaiGradien = berkas.filter(x => /<SubmitFormButton[\s\S]{0,400}?gradient=/.test(x.s)).map(x => x.f);

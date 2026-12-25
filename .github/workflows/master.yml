@@ -1,11 +1,6 @@
+# Paket instalasi untuk pelanggan, terenkripsi dengan BACKUP_PASSPHRASE.
+# Panduan: docs/MASTER-DAN-LISENSI.md.
 name: Buat file master
-
-# Membuat ZIP file master untuk dijual / dipindahkan ke server baru:
-#   kode tanpa rahasia & tanpa menu Database PTS, skema database lengkap (server kosong),
-#   dan panduan instalasi lokal / Supabase / Vercel serta backup.
-# Repo ini publik, jadi ZIP dienkripsi AES-256 dengan BACKUP_PASSPHRASE sebelum diunggah.
-# Secret yang dipakai sama dengan backup mingguan: SUPABASE_DB_URL dan BACKUP_PASSPHRASE.
-# Panduan pemilik: docs/MASTER-DAN-LISENSI.md
 
 on:
   workflow_dispatch:

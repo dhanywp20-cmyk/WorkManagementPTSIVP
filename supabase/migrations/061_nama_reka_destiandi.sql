@@ -1,9 +1,4 @@
--- 061: "Reka" -> "Reka Destiandi" (orang yang sama, akun Reka_PTSIVP) - permintaan pemilik 30 Okt 2026.
---
--- 4 ticket Januari tercatat assign_name 'Reka' dan assign_user_id kosong: tidak cocok dengan nama akun, jadi
--- RLS tickets (assign_name = nama lengkap / assign_user_id = akun) tidak pernah memperlihatkannya ke Reka sendiri.
--- Ikut dibetulkan: 6 activity log & 1 baris team_members lama. identitas_calon / identitas_sisa TIDAK diubah -
--- itu catatan kerja pemetaan nama -> UUID yang memang mencatat nilai mentah yang ditemukan.
+-- Penyeragaman nama satu akun tim.
 
 with akun as (select id, full_name from public.users where username = 'Reka_PTSIVP'),
 diubah as (

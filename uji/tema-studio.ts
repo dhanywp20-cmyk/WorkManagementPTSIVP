@@ -29,7 +29,7 @@ cek('warna & gaya Studio berbeda dari master', MEREK_STUDIO.warnaTema !== MEREK_
 
 console.log('\nTemplate tersambung');
 const tata = baca('app/layout.tsx');
-cek('layout memuat CSS Studio & menandai <html>', tata.includes("import './login-studio.css';") && tata.includes("import './tema-studio.css';") && /STUDIO \? `tema-studio/.test(tata));
+cek('layout memuat CSS Studio & menandai <html>', tata.includes("import './gaya/login/login-studio.css';") && tata.includes("import './gaya/tema/studio.css';") && /STUDIO \? `tema-studio/.test(tata));
 const kerangka = baca('app/(portal)/_kerangka/KerangkaPortal.tsx');
 cek('kerangka dashboard punya susunan Studio sendiri', /if \(STUDIO\) \{/.test(kerangka) && kerangka.includes('kerangka-studio') && kerangka.includes('<MerekSidebarStudio'));
 cek('layar masuk memilih template Studio', /STUDIO \? <LayarMasukStudio/.test(baca('app/(portal)/_kerangka/LayarMasuk.tsx')));
@@ -49,13 +49,13 @@ const pemilih = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/@(media|container)[^{]*\{/g, '')
   .split('}').map(b => b.split('{')[0].trim()).filter(Boolean)
   .flatMap(pecahKoma);
-const bocorDasbor = pemilih(baca('app/tema-studio.css')).filter(s => !/html\.tema-studio:not\(#studio\)|^\.studio-/.test(s));
+const bocorDasbor = pemilih(baca('app/gaya/tema/studio.css')).filter(s => !/html\.tema-studio:not\(#studio\)|^\.studio-/.test(s));
 cek('setiap aturan tema-studio.css diawali html.tema-studio / .studio-', bocorDasbor.length === 0, bocorDasbor.slice(0, 5).join(' | '));
-const bocorLogin = pemilih(baca('app/login-studio.css')).filter(s => !/\.skala-asli\.(ls|lm-huruf-geist)|html\.tema-studio/.test(s));
+const bocorLogin = pemilih(baca('app/gaya/login/login-studio.css')).filter(s => !/\.skala-asli\.(ls|lm-huruf-geist)|html\.tema-studio/.test(s));
 cek('setiap aturan login-studio.css terbatas pada .ls / tema-studio', bocorLogin.length === 0, bocorLogin.slice(0, 5).join(' | '));
 
 console.log('\nBerkas Studio bersih dari merek pemilik setelah dinetralkan');
-const berkas = ['lib/merek/studio.ts', 'lib/merek/tema-edisi.ts', 'app/tema-studio.css', 'app/login-studio.css',
+const berkas = ['lib/merek/studio.ts', 'lib/merek/tema-edisi.ts', 'app/gaya/tema/studio.css', 'app/gaya/login/login-studio.css',
   'app/(portal)/_kerangka/KerangkaStudio.tsx', 'app/(portal)/_kerangka/login/LayarMasukStudio.tsx', 'components/shared/huruf-studio.ts'];
 const sisa = berkas.flatMap(f => cariMerekPemilik(netralkan(f, baca(f))).map(t => `${f}: ${t}`));
 cek('tidak ada merek pemilik di berkas Studio', sisa.length === 0, sisa.join('\n        '));

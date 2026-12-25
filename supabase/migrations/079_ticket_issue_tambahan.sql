@@ -1,18 +1,4 @@
--- 079 - Ticket Troubleshooting: issue tambahan per ticket, status per section.
---
---  Satu ticket sering ternyata punya lebih dari satu kasus (mis. datang untuk "Display mati",
---  di lokasi ketemu juga "Mic wireless putus"). Issue #1 tetap kolom tickets.issue_case +
---  tickets.status (alur lama tidak berubah). Issue #2 dst. disimpan di sini, masing-masing
---  punya status sendiri (alur PTS: Pending -> Call/Onsite/In Progress -> Pending Action -> Solved).
---
---  ticket_issues      : satu baris = satu issue tambahan.
---  ticket_issue_logs  : riwayat update per issue (siapa, kapan, status, catatan, foto).
---                       Sengaja TERPISAH dari activity_logs supaya hitungan overdue, KPI, insentif,
---                       dan jejak progres ticket utama tidak ikut membaca status issue tambahan.
---
---  Akses mengikuti tickets: baca = yang boleh melihat ticket-nya; tambah/ubah = yang boleh mengubah
---  ticket-nya (Admin/Full Access, handler, pembuat, supervisor yang ditugaskan); pimpinan hanya lihat;
---  hapus = Admin/Full Access. Riwayat tidak bisa diubah/dihapus (sama seperti activity_logs).
+-- Ticket Troubleshooting: issue tambahan dengan status per section.
 
 create table if not exists public.ticket_issues (
   id               uuid primary key default gen_random_uuid(),
@@ -68,7 +54,6 @@ drop trigger if exists trg_ticket_issue_sentuh on public.ticket_issues;
 create trigger trg_ticket_issue_sentuh before insert or update on public.ticket_issues
   for each row execute function public.ticket_issue_sentuh();
 
--- Boleh mengubah ticket induk = boleh menambah/mengubah issue & menulis riwayatnya.
 create or replace function public.boleh_ubah_ticket(p_ticket uuid) returns boolean
 language sql stable set search_path = public, pg_temp as $$
   select jwt_claim('sub') <> ''

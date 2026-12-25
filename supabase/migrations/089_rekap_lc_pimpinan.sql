@@ -1,15 +1,4 @@
--- KPI Team: akun pimpinan membaca faktor kelulusan LC yang sama (2026-12-15).
---
--- Masalah: kpi_lc_periode() (migrasi 084) sudah mengizinkan pimpinan membaca
--- rekap semua anggota, tetapi rekap_lc_tahunan() belum. Untuk akun pimpinan
--- tanpa Full Access fungsi itu hanya mengembalikan dirinya sendiri, sehingga
--- faktor LC anggota dianggap 1 dan potongan KPI tidak terlihat
--- (Ferdinan 64% di akun pimpinan, 43% di akun admin).
---
--- Yang berubah hanya penjaganya; hitungannya tetap. Hasilnya berupa AGREGAT
--- per anggota, akses baris mentah lc_quiz_attempts tidak dibuka.
---
--- Aman dijalankan ulang. Batal: jalankan ulang definisi di migrasi 017.
+-- KPI Team: akun pimpinan membaca faktor kelulusan Learning Center.
 
 create or replace function public.rekap_lc_tahunan(p_user_ids uuid[], p_tahun int)
 returns table (user_id uuid, wajib int, lulus int, gagal int, tidak_ikut int)
@@ -18,8 +7,7 @@ $$
 declare
   v_tim text; v_jab text;
 begin
-  -- Penjaga SELALU aktif kecuali superuser (SQL editor/migrasi) - bukan
-  -- bergantung pada nama role PostgREST.
+
   if session_user not in ('postgres', 'supabase_admin') then
     if public.jwt_claim('sub') = '' then raise exception 'Harus login'; end if;
     if not (public.admin_atau_full_access() or public.pimpinan_lihat_semua()) then

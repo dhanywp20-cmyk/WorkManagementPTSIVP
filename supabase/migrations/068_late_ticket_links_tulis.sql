@@ -1,3 +1,5 @@
+-- Hak tulis late_ticket_links.
+
 create policy ltl_tambah on public.late_ticket_links for insert to anon, authenticated
   with check (akses_insentif_input());
 

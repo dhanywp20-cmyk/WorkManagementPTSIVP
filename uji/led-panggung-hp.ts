@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { susunPanggung, VB_W, VB_W_KOMPAK } from '../app/(portal)/tools-team/_components/led/panggung/geometri';
 import { svgPanggung } from '../app/(portal)/tools-team/_components/led/panggung/svgPanggung';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, syarat: boolean, info = '') => { if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama} ${info}`); } };
@@ -38,7 +39,7 @@ const panggung = readFileSync('app/(portal)/tools-team/_components/led/panggung/
 cek('mode HP aktif saat lebar kartu < 640 px (ResizeObserver)', /LEBAR_KOMPAK = 640/.test(panggung) && /new ResizeObserver/.test(panggung) && /susunPanggung\(layar, ruang, kompak\)/.test(panggung));
 cek('di HP tidak ada min-width 640 / geser samping', /kompak \? 'mt-2' : 'min-w-\[640px\]'/.test(panggung) && /kompak \? '' : 'overflow-x-auto'/.test(panggung));
 cek('di HP tombol ± kolom/baris pindah ke bawah gambar', /\{kompak && kontrol && <div/.test(panggung));
-const css = readFileSync('app/globals.css', 'utf8');
+const css = bacaGaya();
 cek('input tanggal tidak menembus kolom (min-width 0)', /input:is\(\[type='date'\][^{]*\{\s*min-width: 0;\s*max-width: 100%;/.test(css));
 cek('iOS: tampilan bawaan input tanggal dilepas & rata kiri', /@supports \(-webkit-touch-callout: none\)[\s\S]*appearance: none;[\s\S]*::-webkit-date-and-time-value \{\s*min-height: 1\.5em;\s*text-align: left;/.test(css));
 

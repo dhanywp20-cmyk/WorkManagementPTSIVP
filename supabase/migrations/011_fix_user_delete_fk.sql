@@ -1,23 +1,4 @@
--- Admin sudah lama punya tombol "Hapus" untuk akun user (modal-akun.tsx,
--- juga baru saja ditambahkan di panel Kode Acara untuk akun yang mendaftar
--- lewat kode acara). Keduanya gagal untuk akun yang sudah punya AKTIVITAS -
--- pernah mengerjakan quiz, dibuatkan reminder/tiket, jadi PIC, dst - karena
--- 15 foreign key ke users(id) di bawah ini masih ON DELETE NO ACTION: begitu
--- akunnya dihapus, Postgres menolak transaksinya (foreign key violation),
--- dan pesan yang sampai ke admin cuma "Gagal menghapus akun" tanpa penjelasan.
---
--- 13 kolom di antaranya sekadar jejak "siapa yang mengerjakan/disetujui
--- oleh/dinilai oleh" pada baris yang MEMANG harus tetap ada walau orangnya
--- sudah dihapus (quiz, reminder, tiket, project request, incentive split) -
--- diubah ke SET NULL, pola yang sama seperti yang sudah dipakai di kolom
--- sejenis (reminders.installer_user_id, brand_pic_mappings.pic_user_id,
--- users.atasan_id).
---
--- 2 kolom NOT NULL (pts_team_mappings.supervisor_user_id,
--- ticket_support_assignment.user_id) tidak bisa di-NULL-kan - baris tanpa
--- keduanya sudah tidak berarti sama sekali (baris mapping/assignment SEMATA
--- MILIK relasi itu), jadi CASCADE: baris pemetaannya ikut terhapus, bukan
--- baris utama (reminder/tiket/quiz) yang ditinggalinya.
+-- Foreign key yang menghalangi penghapusan akun.
 
 ALTER TABLE incentive_splits
   DROP CONSTRAINT incentive_splits_user_id_fkey,

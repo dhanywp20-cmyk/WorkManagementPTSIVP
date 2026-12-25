@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
 const baca = (p: string) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const tanpaKomentar = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 
-const tema = tanpaKomentar(baca('app/tema-bingkai-login.css'));
-const css = baca('app/globals.css');
+const tema = tanpaKomentar(baca('app/gaya/tema/bingkai-login.css'));
+const css = bacaGaya();
 const notif = baca('app/(portal)/dashboard/_components/modal-notifikasi.tsx');
 
 console.log('\nBingkai biru login: hanya bingkai, isi tetap berwarna');

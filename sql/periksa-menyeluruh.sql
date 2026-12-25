@@ -1,26 +1,7 @@
--- ============================================================================
---  PERIKSA MENYELURUH - satu Run, satu tabel jawaban
--- ============================================================================
---
---  HANYA MEMBACA. Tidak membuat, mengubah, atau menghapus apa pun.
---
---  Menggabungkan empat pemeriksaan yang selama ini terpisah, karena Supabase
---  SQL Editor cuma menampilkan hasil query TERAKHIR - berkas berisi lima
---  SELECT hanya memperlihatkan satu, dan empat sisanya jalan tanpa terlihat.
---
---    A. FONDASI    keenam fungsi yang dipakai policy - ada atau belum
---    B. POLICY     setiap policy di empat tabel tersibuk, DAN apakah aturannya
---                  benar-benar menyaring atau sebenarnya membuka semua
---    C. RLS        tabel mana yang RLS-nya menyala
---    D. PENERAPAN  berapa berkas sql/ sudah ditandai diterapkan
---
---  Kolom `penilaian` adalah yang perlu dibaca. Baris yang perlu ditindak
---  diurutkan paling atas.
--- ============================================================================
+-- Pemeriksaan menyeluruh: fondasi RLS, isi policy, status RLS, dan status penerapan. Hanya membaca.
 
 SELECT bagian, hal, nilai, penilaian FROM (
 
-  -- ─── A. FONDASI ───────────────────────────────────────────────────────────
   SELECT 1 AS urut, 'A. FONDASI' AS bagian, f AS hal,
          CASE WHEN ada THEN 'ada' ELSE 'TIDAK ADA' END AS nilai,
          CASE WHEN ada THEN 'siap'
@@ -34,11 +15,6 @@ SELECT bagian, hal, nilai, penilaian FROM (
 
   UNION ALL
 
-  -- ─── B. POLICY ────────────────────────────────────────────────────────────
-  --  Policy permissive di-OR satu sama lain. Jadi SATU policy yang aturannya
-  --  berbunyi `true` - atau berakhir `OR true` - membatalkan seluruh policy
-  --  penyaring di tabel yang sama. Yang dicari di sini bukan "ada policy atau
-  --  tidak", melainkan "adakah policy yang membuka semuanya".
   SELECT 2, 'B. POLICY', tablename || ' / ' || policyname || ' (' || cmd || ')',
          left(COALESCE(qual::text, '(tanpa USING)'), 90),
          CASE
@@ -55,7 +31,6 @@ SELECT bagian, hal, nilai, penilaian FROM (
 
   UNION ALL
 
-  -- ─── C. RLS ───────────────────────────────────────────────────────────────
   SELECT 3, 'C. RLS', c.relname::text,
          CASE WHEN c.relrowsecurity THEN 'menyala' ELSE 'mati' END,
          CASE WHEN NOT c.relrowsecurity THEN 'RLS mati - anon key menjangkau seluruh isi tabel'
@@ -68,23 +43,6 @@ SELECT bagian, hal, nilai, penilaian FROM (
 
   UNION ALL
 
-  -- ─── D. PENERAPAN ─────────────────────────────────────────────────────────
-  --  Tabel sql_diterapkan belum tentu ada - urutan-penerapan.sql mungkin belum
-  --  pernah dijalankan di basis data ini. Menjaganya dengan to_regclass di
-  --  dalam CASE TIDAK cukup: Postgres mem-parse dan merencanakan seluruh query
-  --  sebelum menjalankannya, jadi menyebut nama tabel yang tidak ada sudah
-  --  gagal di tahap perencanaan - cabang CASE-nya tidak pernah sempat dilewati.
-  --
-  --  query_to_xml menerima query sebagai TEKS, jadi isinya baru disusun saat
-  --  baris itu benar-benar dievaluasi. Itu satu-satunya cara menanyakan tabel
-  --  yang mungkin tidak ada tanpa membuat fungsi bantu - dan berkas ini memang
-  --  tidak boleh membuat apa pun.
-  --
-  --  xpath-nya menunjuk NAMA KOLOM ('//c/text()'), bukan '//text()'. Yang
-  --  kedua ikut menangkap spasi indentasi di dalam XML-nya, dan [1] justru
-  --  memilih spasi itu - hasilnya baris kosong yang terlihat seperti "tidak
-  --  ada data" padahal datanya ada. tableforest=false supaya bungkusnya satu
-  --  <table>, bukan sederet <row> lepas.
   SELECT 4, 'D. PENERAPAN', 'catatan sql_diterapkan',
          CASE WHEN to_regclass('public.sql_diterapkan') IS NULL THEN 'tabelnya belum ada'
               ELSE COALESCE((xpath('//c/text()', query_to_xml(
@@ -101,7 +59,7 @@ SELECT bagian, hal, nilai, penilaian FROM (
 
 ) r
 ORDER BY
-  --  yang perlu ditindak naik ke atas
+
   (penilaian LIKE 'MEMBUKA SEMUA%' OR penilaian LIKE 'BERAKHIR OR TRUE%'
    OR penilaian LIKE 'BELUM ADA%' OR penilaian LIKE 'RLS mati%'
    OR penilaian LIKE 'menyala TANPA policy%') DESC,

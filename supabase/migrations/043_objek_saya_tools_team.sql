@@ -1,8 +1,5 @@
--- 043: "Objek saya" Desain 3D (Tools Team) - perpustakaan objek PRIBADI per akun.
--- Benda yang sudah diatur (ukuran, warna, teks, siluet, model 3D impor) disimpan per akun, dipakai lagi
--- di desain lain, dan bisa diekspor / diimpor antar akun lewat berkas .json (lib/objek-saya.ts).
--- Ber-RLS tanpa policy: hanya service role di /api/tools-team/objek-saya yang menyentuhnya, dan route
--- itu selalu membatasi user_id = akun yang masuk.
+-- Desain 3D: pustaka objek pribadi per akun.
+
 create table if not exists public.tools_objek_saya (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.users(id) on delete cascade,
@@ -10,7 +7,7 @@ create table if not exists public.tools_objek_saya (
   ket text not null default '' check (char_length(ket) <= 120),
   jenis text not null,
   atur jsonb not null default '{}'::jsonb,
-  -- Model 3D (GLB, data URL base64) untuk jenis 'model' - dibaca hanya saat objeknya dipasang.
+
   model text,
   ukuran_model integer not null default 0,
   created_at timestamptz not null default now(),

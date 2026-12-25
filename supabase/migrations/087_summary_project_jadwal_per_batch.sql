@@ -1,11 +1,4 @@
--- Summary Project: jadwal multi-hari dihitung 1, bukan per hari (2026-12-11).
---
--- Request Schedule multi-hari disimpan sebagai beberapa baris reminders dengan
--- batch_id yang sama (1 baris per hari, supaya notifikasi tetap per hari).
--- Menu Schedule menampilkannya sebagai 1 jadwal, tetapi v_project_summary
--- menghitung count(*) per baris: jadwal 8 hari terbaca "8 Schedule".
--- Sekarang dihitung per batch: count(distinct coalesce(batch_id, id)).
--- Kolom lain tidak berubah; total_activity ikut memakai hitungan baru.
+-- Summary Project: jadwal beberapa hari dihitung satu kali.
 
 create or replace view public.v_project_summary
 with (security_invoker = true) as

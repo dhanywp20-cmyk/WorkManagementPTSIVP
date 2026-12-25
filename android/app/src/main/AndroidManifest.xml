@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Aplikasi Android native: WebView memuat web produksi, sedangkan notifikasi
-  (Firebase Cloud Messaging), unduh berkas, cetak, dan kamera ditangani native.
--->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

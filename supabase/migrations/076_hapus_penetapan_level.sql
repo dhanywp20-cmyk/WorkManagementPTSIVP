@@ -1,5 +1,4 @@
--- 076 - Penetapan Level A/B/C/D, Net Profit & tarif dikerjakan internal Sales, tidak di platform.
--- Menghapus tabel dari 075 yang belum pernah terisi (0 baris saat dihapus) dan kunci "tarif" di skema.
+-- Incentive PTS: penetapan level dan tarif dihapus dari platform.
 
 drop table if exists public.incentive_penetapan_log;
 drop table if exists public.incentive_penetapan;

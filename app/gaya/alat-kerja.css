@@ -1,0 +1,8 @@
+.sld-panah-cepat path { opacity: .45; transition: opacity .15s; }
+.sld-panah-cepat:hover path { opacity: 1; }
+
+[data-tanpa-miring] :is(.rounded-2xl.bg-white, [data-kartu3d]), [data-tanpa-miring]:is(.rounded-2xl.bg-white, [data-kartu3d]) { animation: none !important; }
+
+.kisi-nilai { display: flex; flex-wrap: wrap; gap: .625rem; }
+.kisi-nilai > * { flex: 1 1 11rem; min-width: 0; }
+.kisi-nilai-rapat > * { flex-basis: 9.5rem; }

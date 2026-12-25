@@ -1,12 +1,4 @@
--- ============================================================================
---  Pemeriksaan RLS — jalankan di SQL Editor Supabase
--- ============================================================================
---  Repo ini hanya memuat 7 tabel dengan "ENABLE ROW LEVEL SECURITY", sementara
---  aplikasi memakai 51 tabel. Tapi RLS bisa saja dinyalakan lewat dashboard
---  tanpa tercatat di repo — jadi jangan simpulkan dari file SQL saja.
---
---  Query ini menunjukkan keadaan SEBENARNYA di database.
--- ============================================================================
+-- Pemeriksaan status RLS per tabel. Hanya membaca.
 
 SELECT
   c.relname                                   AS tabel,

@@ -1,15 +1,4 @@
--- 046 - Nominal total proyek insentif pindah ke tabel TERKUNCI (fase 1, aditif).
---
--- Sebelumnya nominal ada di kolom reminders.incentive_value. Tabel reminders
--- terbaca semua orang yang boleh melihat jadwalnya (sales, PIC, pembuat,
--- lingkup divisi), jadi nominal bisa dibaca lewat REST walau layar
--- menyembunyikannya. Tabel baru ini tidak punya kebijakan RLS dan hak
--- anon/authenticated dicabut: hanya server (service role) yang bisa
--- membaca/menulis, lewat /api/incentive/nominal.
---
--- Fase 1 ini AMAN dijalankan kapan saja: hanya menambah tabel & menyalin nilai,
--- kode lama tetap membaca reminders.incentive_value seperti biasa.
--- Fase 2 (047) menolkan kolom lama SETELAH kode baru live dan terverifikasi.
+-- Incentive PTS, tahap 1: nominal dipindahkan ke tabel terkunci.
 
 CREATE TABLE IF NOT EXISTS public.incentive_nominal (
   reminder_id uuid PRIMARY KEY REFERENCES public.reminders(id) ON DELETE CASCADE,

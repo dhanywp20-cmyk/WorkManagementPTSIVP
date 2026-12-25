@@ -1,8 +1,4 @@
--- Rilis APK Android yang diunggah admin dari Admin Panel -> Aplikasi Android.
--- Berkas APK disimpan di bucket PRIVAT "aplikasi-android"; unduhan lewat
--- /api/android/unduh (sesi wajib) yang memberi signed URL berumur pendek.
--- Tabel & bucket hanya disentuh service role lewat route server: RLS aktif
--- tanpa policy = tertutup untuk anon/authenticated.
+-- Rilis APK Android.
 
 create table if not exists public.rilis_android (
   id            uuid primary key default gen_random_uuid(),

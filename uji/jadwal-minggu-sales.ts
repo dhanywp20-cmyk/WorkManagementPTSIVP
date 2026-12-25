@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { susunJadwalMinggu, jumlahAcara, lokasiSingkat, type BarisJadwalMinggu } from '../lib/jadwal-minggu-sales';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, syarat: boolean, info = '') => { if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama} ${info}`); } };
@@ -44,7 +45,7 @@ const dasbor = readFileSync('app/(portal)/dashboard/_components/widgets/Permissi
 cek('tidak ada tab Ringkasan (satu menu Beranda)', !/Ringkasan/.test(dasbor));
 
 console.log('\n5. Susunan Beranda rapat');
-const css = readFileSync('app/globals.css', 'utf8');
+const css = bacaGaya();
 cek('Agenda di kanan setinggi kartu utama; Piket/Learning/Quiz lebar penuh di bawah', /<div className="bb-utama bb-atas">[\s\S]*widgetUtama\.map[\s\S]*<aside className="bb-samping bb-naik">\{panel\}<\/aside>\}\s*<\/div>\s*\{widgetKisi\.length > 0/.test(dasbor));
 cek('Agenda setinggi kartu utama (tinggi 0 + min 100%)', /\.bb-utama\.bb-atas > \.bb-samping \{ height: 0; min-height: max\(100%, 210px\); \}/.test(css));
 cek('laptop: kalender minggu, satu kolom per hari selebar sama (Opsi A pilihan pemilik)', /<div className="bb-jm-kalender/.test(isi) && /repeat\(\$\{hari\.length\}, minmax\(0, 1fr\)\)/.test(isi) && /<KalenderMinggu /.test(kartu));

@@ -1,12 +1,4 @@
--- 062: data tim hanya terbaca oleh yang PUNYA menunya (audit keamanan 30 Okt 2026).
---
--- Sebelumnya daily report, nilai KPI, dan catatan barang keluar-masuk terbaca SEMUA akun yang login (cukup
--- jwt sub ada) - termasuk ±106 akun tamu/Sales yang menunya memang tidak diberi (pemilik: "role itu tidak saya
--- allowed menu-nya"). Menu hanya menyembunyikan tombol; lewat REST dengan token sendiri datanya tetap bisa ditarik.
---
--- Sekarang baca = Admin / Team / Full Access / pimpinan seperti biasa, ATAU akun yang allowed_menus-nya memuat menu
--- itu (2 tamu punya daily-report, 4 tamu punya unit-movement - tetap bisa), ATAU baris miliknya sendiri. Tampilan
--- di aplikasi tidak berubah: halaman & widget dashboard yang membaca tabel ini sudah disaring menu yang sama.
+-- Data tim hanya terbaca oleh pemilik menunya.
 
 create or replace function public.boleh_menu(p_menu text)
 returns boolean

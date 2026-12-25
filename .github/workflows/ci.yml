@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # Nilai palsu: build & uji tidak menyentuh jaringan Supabase sungguhan.
       NEXT_PUBLIC_SUPABASE_URL: https://x.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy
       NEXT_PUBLIC_SUPABASE_SERVICES_URL: https://y.supabase.co
@@ -28,7 +27,6 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Uji
-        # Semua uji/*.ts + *.mjs (scripts/uji-semua.mjs) - daftar manual dulu tertinggal tiap ada uji baru.
         run: npm test
       - name: Build
         run: npm run build

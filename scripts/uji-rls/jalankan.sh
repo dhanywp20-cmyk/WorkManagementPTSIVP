@@ -1,29 +1,6 @@
 #!/usr/bin/env bash
-#
-#  Uji policy RLS di replika Postgres LOKAL, sebelum menyentuh produksi.
-#
-#  Dipakai untuk apa: menjawab "apakah policy yang baru saya tulis benar-benar
-#  menyaring seperti yang saya kira" - dengan mencoba SELECT/UPDATE/DELETE
-#  sungguhan sebagai beberapa peran berbeda, bukan dengan membaca ulang
-#  syaratnya dan merasa yakin.
-#
-#  Kenapa perlu: tiga bug pada sql/kunci-tabel-lanjutan{,-2}.sql lolos dari
-#  pembacaan berulang kali dan baru ketahuan di sini - termasuk satu berkas
-#  yang memasang policy DELETE lengkap di tabel yang RLS-nya ternyata belum
-#  menyala, sehingga seluruh penjagaannya diabaikan Postgres tanpa satu pun
-#  peringatan. Daftar policy-nya terlihat benar; perilakunya tidak.
-#
-#  Cara pakai:
-#      bash scripts/uji-rls/jalankan.sh
-#
-#  Syarat: postgresql client + server terpasang lokal (paket postgresql-16
-#  atau sejenis). TIDAK menyentuh basis data produksi sama sekali - seluruh
-#  isinya cluster sementara di /var/tmp yang dibuat dan dibuang sendiri.
-#
-#  Yang perlu diingat: skema di 00-skema.sql adalah TIRUAN - hanya kolom yang
-#  disentuh policy. Ia membuktikan policy-nya berperilaku benar, bukan bahwa
-#  seluruh kolom produksi sudah terwakili. Kalau sebuah policy menyebut kolom
-#  baru, tambahkan kolom itu ke 00-skema.sql lebih dulu.
+# Menguji policy RLS pada PostgreSQL lokal sementara. Basis data produksi tidak disentuh.
+# Syarat: PostgreSQL 16. Pakai: bash scripts/uji-rls/jalankan.sh
 
 set -euo pipefail
 
@@ -37,8 +14,6 @@ echo "▶ menyiapkan cluster sementara di $BASIS"
 if [ -d "$PGDATA" ]; then pg_ctl -D "$PGDATA" stop -s -m immediate 2>/dev/null || true; fi
 rm -rf "$BASIS"; mkdir -p "$BASIS"
 
-#  Postgres menolak berjalan sebagai root; di lingkungan yang memang root
-#  (kontainer CI) dipakai user terpisah.
 JALAN_SEBAGAI=""
 if [ "$(id -u)" = "0" ]; then
   id pgtest >/dev/null 2>&1 || useradd -m pgtest
@@ -47,10 +22,6 @@ fi
 lari() { if [ -n "$JALAN_SEBAGAI" ]; then su "$JALAN_SEBAGAI" -c "PATH=$PATH PGDATA=$PGDATA $1"; else eval "$1"; fi; }
 
 lari "initdb -D $PGDATA -A trust -U postgres" >/dev/null
-#  listen_addresses='' -> hanya socket unix di $BASIS, tidak membuka port TCP
-#  sama sekali. Selain lebih tertutup, ini menghilangkan satu-satunya sebab
-#  kegagalan yang muncul saat berkas ini ditulis: bentrok port dengan
-#  instans Postgres lain yang kebetulan sedang jalan di mesin yang sama.
 lari "pg_ctl -D $PGDATA -l $BASIS/log -o \"-c listen_addresses='' -k $BASIS\" start" >/dev/null
 trap 'lari "pg_ctl -D $PGDATA stop -s -m immediate" >/dev/null 2>&1 || true' EXIT
 
@@ -81,8 +52,6 @@ psql -v ON_ERROR_STOP=1 -q -d uji -f "$REPO/sql/kunci-tabel-lanjutan-3.sql" > /d
 
 echo "▶ mengisi data uji"
 psql -v ON_ERROR_STOP=1 -q -d uji -f "$UJI/02-seed.sql"
-#  Baris bernama kosong / NULL - inilah yang membongkar kebocoran
-#  `'' = jwt_full_name()` pada pengunjung yang belum login.
 psql -q -d uji <<'SQL'
 INSERT INTO piket_tamu_detail (nama_sales, sales_division, tamu_instansi)
   VALUES ('', '', 'Baris nama kosong'), (NULL, NULL, 'Baris nama NULL');

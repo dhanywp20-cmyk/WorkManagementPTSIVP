@@ -1,13 +1,5 @@
--- ============================================================================
--- ROLLBACK / DARURAT — BUKA KEMBALI akses anon ke tabel kredensial & session
--- ============================================================================
--- Jalankan ini bila sql/lock-credentials-rls.sql terlanjur dijalankan SEBELUM
--- SUPABASE_SERVICE_ROLE_KEY di-set → login gagal. SQL ini mengembalikan policy
--- "Allow all for anon" sehingga aplikasi (yang masih pakai anon key) bisa login
--- lagi seperti semula. TIDAK perlu re-deploy.
---
--- Aman dijalankan kapan saja; idempotent.
--- ============================================================================
+-- PEMBATALAN DARURAT untuk lock-credentials-rls.sql.
+-- Membuka kembali akses anon ke tabel kredensial dan sesi. Tidak dijalankan pada pemasangan normal.
 
 DO $$
 DECLARE
@@ -26,7 +18,6 @@ BEGIN
   END LOOP;
 END $$;
 
--- Verifikasi: tiap tabel harus punya 1 policy (jumlah_policy = 1) → anon bisa akses lagi.
 SELECT c.relname AS tabel,
        c.relrowsecurity AS rls_enabled,
        COALESCE((SELECT count(*) FROM pg_policies p

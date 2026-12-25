@@ -1,12 +1,5 @@
--- ═══════════════════════════════════════════════════════════════════════════
--- 04. ROW LEVEL SECURITY (RLS)
--- ═══════════════════════════════════════════════════════════════════════════
--- WAJIB dijalankan SESUDAH 05_functions_triggers.sql - hampir semua policy di
--- sini memanggil fungsi (jwt_claim, lingkup_semua, is_progress_admin, dst)
--- yang didefinisikan di sana. Kalau dijalankan sebelum fungsinya ada,
--- CREATE POLICY akan gagal "function ... does not exist".
+-- Skema lengkap 04: Row Level Security dan policy.
 
--- ── Aktifkan RLS ─────────────────────────────────────────────────────────
 ALTER TABLE public.activity_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.app_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_trail ENABLE ROW LEVEL SECURITY;
@@ -69,11 +62,6 @@ ALTER TABLE public.user_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_supervisor_mappings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 
--- Catatan: incentive_splits TIDAK punya policy SELECT/UPDATE/DELETE eksplisit
--- di bawah (hanya INSERT untuk anon) - ini SENGAJA (lihat sql/lock-incentive-
--- splits-rls.sql), bukan kelalaian.
-
--- ── Policies ─────────────────────────────────────────────────────────────
 CREATE POLICY al_baca ON public.activity_logs AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY al_tambah ON public.activity_logs AS PERMISSIVE FOR INSERT TO anon, authenticated
@@ -367,11 +355,3 @@ CREATE POLICY users_hapus ON public.users AS PERMISSIVE FOR DELETE TO anon, auth
 CREATE POLICY users_ubah ON public.users AS PERMISSIVE FOR UPDATE TO anon, authenticated
   USING ((((id)::text = jwt_claim('sub'::text)) OR lingkup_semua()))
   WITH CHECK ((((id)::text = jwt_claim('sub'::text)) OR lingkup_semua()));
-
--- Tabel TANPA policy eksplisit tapi RLS aktif (di atas): identitas_calon,
--- identitas_sisa, identitas_usulan, incentive_disbursements, incentive_projects
--- (kecuali INSERT), incentive_settings, login_attempts, password_reset_otps,
--- rahasia_integrasi, sql_diterapkan, ticket_support_assignment, user_credentials,
--- user_sessions - defaultnya DENY ALL untuk anon/authenticated; tabel-tabel ini
--- memang hanya diakses lewat service_role (server-side/API route), bukan
--- langsung dari klien. Ini SENGAJA, bukan kelalaian - lihat sql/lock-*.sql.

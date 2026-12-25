@@ -1,20 +1,4 @@
--- MIGRATION 069: AV Solution Tools - Single Line Diagram (SLD) tersimpan di server.
---
--- Pola sama dengan Desain 3D (027/028):
--- 1. tools_sld        dokumen SLD tim (nama, data JSON, versi, pembuat).
--- 2. tools_sld_versi  riwayat tiap simpan (v1, v2, ...). Baris riwayat tidak pernah diubah.
--- 3. request_sld      tautan OPSIONAL satu ruangan Request Design Project ke satu VERSI SLD
---                     (rujukan saja, data tidak disalin). Melepas tautan tidak menghapus SLD.
---
--- Data yang disimpan TIDAK berisi foto unggahan pengguna (dibuang di route server lewat
--- tanpaFoto); hanya teks, posisi, kabel dan jalur foto produk bawaan (/sld/produk/*.jpg).
--- Jadi ukuran per versi kecil (puluhan KB) - hemat penyimpanan & egress.
---
--- RLS aktif TANPA policy: hanya route server (service role) app/api/tools-team/sld dan
--- app/api/form-require-project/[id]/sld yang menyentuh tabel ini. Route memeriksa sesi,
--- pemilik / Admin, dan hak akses request lewat RLS project_requests milik pengguna.
---
--- Hanya menambah tabel & fungsi; tidak ada data lama yang diubah.
+-- AV Solution Tools: Single Line Diagram tersimpan di server.
 
 create table if not exists public.tools_sld (
   id uuid primary key default gen_random_uuid(),
@@ -65,10 +49,6 @@ alter table public.tools_sld enable row level security;
 alter table public.tools_sld_versi enable row level security;
 alter table public.request_sld enable row level security;
 
--- Simpan SLD + baris versinya dalam SATU transaksi dengan pemeriksaan versi
--- (optimistic locking): bila sudah diubah orang lain sejak dibuka, simpanan ditolak.
---   p_id null      -> SLD baru (v1)
---   p_id + p_versi -> perbarui; gagal 'konflik' bila versi saat ini != p_versi
 create or replace function public.tools_simpan_sld(
   p_id uuid, p_versi integer, p_nama text, p_data jsonb, p_jumlah integer, p_user uuid, p_user_nama text
 ) returns table (id uuid, versi integer, updated_at timestamptz)

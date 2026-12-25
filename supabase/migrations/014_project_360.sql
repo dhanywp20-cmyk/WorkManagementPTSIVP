@@ -1,31 +1,10 @@
--- Project 360: master project + peta record lintas modul.
---
--- Melanjutkan 013. Di 013 "project" masih sekadar string nama yang diulang di
--- tiap tabel, dan project_summary_links hanya menimpa nama kanonik per record.
--- Itu tidak cukup: pengecekan nyata di basis data ini menunjukkan dari 221 nama
--- unik, hanya 13/5/1 yang namanya sama persis antar modul, dan hanya 2 dari 92
--- ticket yang menyimpan reminder_id. Pencocokan by nama TIDAK bisa jadi tulang
--- punggung - jadi yang jadi tulang punggung adalah PEMETAAN yang tersimpan,
--- dengan nama hanya sebagai saran.
---
--- Karena itu:
---   1. public.projects  - master project sungguhan (kode PRJ-0001, dst).
---   2. project_summary_links DIGANTI NAMA jadi project_source_links dan
---      menunjuk project_id, bukan string nama.
---
--- Diterapkan ke basis data lewat migrasi Supabase `project_360_master_dan_mapping`
--- dan `project_360_view_dan_rpc` (20260919235915 & 20260920004140). Berkas ini
--- cerminannya untuk pemasangan dari nol.
+-- Project 360: master proyek dan pemetaan data lintas modul.
 
 create extension if not exists pg_trgm;
 
--- Normalisasi nama project: satu-satunya definisi, dipakai view, RPC saran,
--- dan backfill. IMMUTABLE supaya bisa dipakai di indeks.
 create or replace function public.norm_nama_project(t text)
 returns text language sql immutable parallel safe as
 $$ select lower(btrim(regexp_replace(coalesce(t,''), '\s+', ' ', 'g'))) $$;
-
--- 1. Master project
 
 create sequence if not exists public.projects_code_seq;
 
@@ -49,13 +28,10 @@ create index if not exists projects_norm_name_idx on public.projects (public.nor
 create index if not exists projects_name_trgm_idx on public.projects using gin (name gin_trgm_ops);
 create index if not exists projects_sales_division_idx on public.projects (sales_division);
 
--- 2. Peta record -> project
-
 alter table if exists public.project_summary_links rename to project_source_links;
 
 do $$ begin
-  -- Kolom lama dari 013 diganti nama supaya istilahnya konsisten dengan
-  -- "source module" di UI Mapping Center, bukan "table".
+
   if exists (select 1 from information_schema.columns
              where table_schema='public' and table_name='project_source_links' and column_name='source_table') then
     alter table public.project_source_links rename column source_table to source_module;
@@ -77,8 +53,7 @@ create table if not exists public.project_source_links (
 
 alter table public.project_source_links
   add column if not exists project_id uuid references public.projects(id) on delete cascade,
-  -- 'ignored' = sudah diputuskan admin TIDAK punya project (mis. tiket internal).
-  -- Dibedakan dari "belum disentuh" supaya antrean Mapping Center bisa habis.
+
   add column if not exists mapping_type text not null default 'manual' check (mapping_type in ('auto','manual','ignored')),
   add column if not exists confidence numeric,
   add column if not exists match_reason text,
@@ -93,12 +68,6 @@ end $$;
 
 create index if not exists psl_project_id_idx on public.project_source_links (project_id);
 
--- 3. Ringkasan per project (dipakai daftar Summary Project)
---
--- security_invoker WAJIB: tanpa itu view berjalan sebagai pemiliknya dan RLS
--- tabel sumber (reminders/tickets/...) dilewati - view berubah jadi pintu
--- belakang kebocoran data. Dengan security_invoker, Sales tetap hanya
--- menghitung baris yang memang boleh ia lihat.
 create or replace view public.v_project_summary with (security_invoker = true) as
 select p.id as project_id, p.code, p.name, p.customer, p.location,
        p.sales_name, p.sales_division, p.status, p.created_at,
@@ -126,11 +95,6 @@ left join (select l.project_id, count(*) n, max(f2.created_at::date) last_at
            where l.source_module='form_reviews'
            group by l.project_id) f on f.project_id = p.id;
 
--- 4. RPC pendukung Mapping Center
-
--- Saran project untuk satu nama record yang belum terpeta. Ambang 0.28 dipilih
--- supaya "bpkp pusat" tetap menyarankan "bpkp" tanpa menariknya jadi satu -
--- saran, bukan penggabungan otomatis.
 create or replace function public.saran_project(p_nama text, p_limit int default 5)
 returns table (project_id uuid, code text, name text, location text, sales_name text, skor real)
 language sql stable as
@@ -143,9 +107,6 @@ $$
   limit greatest(1, least(p_limit, 20));
 $$;
 
--- Antrean Mapping Center. form_reviews sengaja TIDAK ikut: ia selalu terikat ke
--- satu reminder lewat reminder_id, jadi ia mengikuti pemetaan reminder-nya dan
--- tidak pernah butuh keputusan manual sendiri.
 create or replace function public.record_belum_terpeta(p_limit int default 200)
 returns table (source_module text, source_record_id uuid, project_name text, info text, tanggal date)
 language sql stable as
@@ -184,13 +145,6 @@ $$
          (select count(*) from public.record_belum_terpeta(500)),
          (select count(*) from public.projects);
 $$;
-
--- 5. RLS
---
--- TO anon, authenticated - platform ini memakai skema JWT kustom sendiri
--- (request.jwt.claims lewat GUC, dibaca jwt_claim()); PostgREST tetap
--- menyambung sebagai role `anon`. Policy TO authenticated saja akan memblokir
--- SEMUA lalu lintas aplikasi sungguhan tanpa suara.
 
 alter table public.projects enable row level security;
 alter table public.project_source_links enable row level security;

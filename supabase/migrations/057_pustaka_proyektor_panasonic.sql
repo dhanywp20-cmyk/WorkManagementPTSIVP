@@ -1,14 +1,5 @@
--- 057: model proyektor Panasonic yang dipakai tim (PT-MZ882 + lensa, PT-LMX460, PT-TMZ400) di Pustaka.
---
--- Angka diambil dari koefisien Panasonic Throw Distance Calculator 2.79 (rumus L = A x diagonal - B di ujung
--- wide & tele), bukan brosur: throw ratio brosur PT-MZ882 1,61-2,76 vs rumus kalkulator 1,639-2,788, dan b
--- (5-21 cm untuk lensa-lensa ini) tidak ada di brosur sama sekali. Tanpa keduanya jarak lempar meleset
--- beberapa cm hingga puluhan cm dari simulasi Panasonic. Diuji di uji/proyektor-panasonic-data.ts.
---
--- Lens shift: poligon daerah shift Panasonic (segi delapan - shift vertikal & horizontal penuh tidak bisa
--- bersamaan). PT-LMX460, PT-TMZ400 & ET-ELW21 tanpa lens shift: offset gambar tetap.
---
--- Hanya menambah baris yang belum ada (nama + jenis), jadi aman dijalankan ulang.
+-- Pustaka: proyektor Panasonic.
+
 insert into public.tools_pustaka (jenis, nama, data, diubah_oleh_nama)
 select v.jenis, v.nama, v.data::jsonb, 'Bawaan'
 from (values

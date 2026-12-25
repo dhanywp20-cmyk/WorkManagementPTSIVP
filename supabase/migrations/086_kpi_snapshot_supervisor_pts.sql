@@ -1,8 +1,4 @@
--- KPI Team: Supervisor PTS boleh menyimpan snapshot ("Mulai KPI") untuk timnya
--- sendiri. Keputusan pemilik 2026-11-29 (opsi b). Admin / Full Access tetap boleh
--- semua tim. Snapshot 'all', ubah/hapus snapshot, dan bobot global
--- (kpi_global_settings) tetap hanya Admin / Full Access. Pimpinan tetap baca-saja
--- lewat kebijakan restrictive pimpinan_hanya_lihat_* yang tidak diubah.
+-- KPI Team: Supervisor PTS dapat menyimpan snapshot timnya.
 
 create or replace function public.boleh_snapshot_kpi(p_team_type text)
 returns boolean

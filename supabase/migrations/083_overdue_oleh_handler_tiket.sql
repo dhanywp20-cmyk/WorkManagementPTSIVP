@@ -1,3 +1,5 @@
+-- Status overdue dihitung dari handler ticket.
+
 create or replace function public.boleh_atur_overdue_tiket(p_ticket uuid)
 returns boolean
 language sql

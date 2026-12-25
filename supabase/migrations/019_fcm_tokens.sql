@@ -1,6 +1,5 @@
--- MIGRATION 019: token perangkat aplikasi Android (Firebase Cloud Messaging).
--- Diisi /api/push/fcm saat aplikasi dibuka dalam keadaan login; dibaca
--- lib/fcm-server.ts. RLS aktif tanpa policy: hanya service role.
+-- Token perangkat aplikasi Android.
+
 create table if not exists public.fcm_tokens (
   token text primary key,
   user_id uuid not null,

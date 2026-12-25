@@ -1,12 +1,4 @@
--- 075 - Incentive PTS: Proposal Rev3 (aditif, tidak menghapus data).
--- 1) users.tanggal_nonaktif: tanggal resign/tidak aktif. Hanya admin (service role) yang boleh mengubahnya.
--- 2) incentive_penetapan (+ log): Level A/B/C/D, cakupan kategori, Net Profit, status validasi, kunci.
---    Terkunci seperti incentive_nominal: tanpa kebijakan RLS, hanya service role (/api/incentive/penetapan).
--- 3) incentive_redistribusi: log redistribusi porsi anggota yang resign.
--- 4) incentive_splits.redistribusi_dari: baris "Redistribusi dari [nama]" di rekap.
--- 5) Skema Rev3 sebagai versi baru (versi lama tetap di riwayat).
--- 6) Tahapan yang BELUM diproses ikut skema Rev3; snapshot lama disimpan di scheme_snapshot_pra_rev3.
--- PENTING (sejak 074): kolom baru users wajib di-GRANT SELECT ke anon, authenticated.
+-- Incentive PTS: skema proposal revisi 3.
 
 alter table public.users add column if not exists tanggal_nonaktif date;
 grant select (tanggal_nonaktif) on public.users to anon, authenticated;

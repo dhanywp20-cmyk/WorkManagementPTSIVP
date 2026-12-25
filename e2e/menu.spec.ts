@@ -1,7 +1,3 @@
-/**
- * Masuk dengan akun uji (Viewer), buka setiap menu, pastikan tidak ada layar galat / galat skrip.
- * Hanya membuka halaman - tidak menekan tombol apa pun di dalamnya.
- */
 import { test, expect, type Page } from '@playwright/test';
 
 const USER = process.env.E2E_USERNAME;
@@ -29,7 +25,6 @@ test.describe('menu (perlu akun uji)', () => {
     await page.locator('#f-dashboard-page-1').fill(USER!);
     await page.locator('#f-dashboard-login-pwd').fill(PASS!);
     await page.getByRole('button', { name: /Masuk ke Portal/ }).click();
-    // Akun uji ber-2FA tidak didukung (kode berubah tiap 30 detik).
     await expect(page.getByText('Kode authenticator')).toHaveCount(0, { timeout: 5_000 }).catch(() => {});
     await expect(page.locator('#f-dashboard-page-1')).toHaveCount(0, { timeout: 30_000 });
   });

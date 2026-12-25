@@ -1,17 +1,7 @@
-/* ── Tema Dark — mode gelap sungguhan dengan nuansa navy yang sangat tipis ─────────────────────────────
-   Aktif bila <html> berkelas .gelap tanpa .gaya-matte. Kelas .gelap dipasang components/shared/Tema.tsx hanya
-   saat mode Dark dipilih DAN pengguna sudah masuk (layar masuk, kelas/kuis online & halaman bagikan tetap
-   terang). Matte (tema-aksen-biru.css) tidak berubah.
-   Palet: abu gelap netral bersuhu dingin (bukan biru, bukan hitam pekat) — kanvas #0d1117, permukaan naik
-   bertahap per lapis, garis 1px, teks tiga tingkat. Aksen = Warna Tema dari Admin, dicerahkan untuk latar gelap.
-   Berkas ini hanya mengganti TOKEN warna dari lapisan gelap lama (tema-gelap*, tema-bingkai .gelap); bentuk,
-   tata letak & animasi tetap. Dimuat paling akhir; selektor :not(.gaya-matte):has(...) supaya menang. */
-
 html.gelap:not(.gaya-matte),
 html.gelap:not(.gaya-matte):has(.kerangka-bingkai) {
   color-scheme: dark;
 
-  /* Permukaan (dari dalam ke luar): kanvas → panel → kartu → isian. */
   --wm-hal: #0d1117;
   --wm-kartu: #151b23;
   --wm-kartu-2: #19202a;
@@ -39,7 +29,6 @@ html.gelap:not(.gaya-matte):has(.kerangka-bingkai) {
   --tinta-3: var(--wm-tinta-3);
   --merek-utama-tembus: rgba(102, 145, 241, .12);
 
-  /* Bingkai portal (tema-bingkai.css) */
   --kc-tinta: var(--wm-tinta);
   --kc-tinta-2: var(--wm-tinta-2);
   --kc-tinta-3: var(--wm-tinta-3);
@@ -73,7 +62,6 @@ html.gelap:not(.gaya-matte):has(.kerangka-bingkai) {
   --kc-kaki-bayang: none;
   --aksen-ubin: var(--wm-aksen);
 
-  /* Skala abu Tailwind dibalik untuk latar gelap: netral dingin, kroma sangat rendah (bukan biru). */
   --color-slate-50: oklch(22.5% 0.012 255);
   --color-slate-100: oklch(21% 0.012 255);
   --color-slate-200: oklch(29% 0.013 255);
@@ -98,21 +86,18 @@ html.gelap:not(.gaya-matte):has(.kerangka-bingkai) {
   --color-gray-950: oklch(98% 0.002 255);
 }
 
-/* Latar bingkai: selalu kanvas gelap (foto latar lama tidak dipakai di mode Dark). */
 html.gelap:not(.gaya-matte) .kerangka-bingkai[style*="url("],
 html.gelap:not(.gaya-matte) .kerangka-bingkai:not([style*="url("]) {
   background: var(--kc-latar) !important; background-color: #080b0f !important; background-blend-mode: normal;
 }
-/* Halaman tiap menu melukis latarnya dari --latar-halaman (bisa foto): di Dark, biarkan panel yang tampil. */
+
 html.gelap:not(.gaya-matte) .kerangka-bingkai { --latar-halaman: transparent; }
 html.gelap:not(.gaya-matte) body { background: var(--wm-latar); background-attachment: fixed; }
 
-/* Baris belang tabel (table-zebra, warna biru muda di mode terang): di Dark cukup langkah tone tipis. */
 @layer base {
   html.gelap .table-zebra tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, .025); }
 }
 
-/* Tombol utama: teks putih butuh latar pekat, jadi memakai Warna Tema asli (bukan aksen yang dicerahkan). */
 html.gelap:not(.gaya-matte) .tombol-utama {
   background: linear-gradient(180deg, color-mix(in srgb, var(--merek-tema, #2563eb) 86%, #fff) 0%, var(--merek-tema, #2563eb) 60%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .5);
@@ -120,25 +105,19 @@ html.gelap:not(.gaya-matte) .tombol-utama {
 html.gelap:not(.gaya-matte) .bb-tab-geser { box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
 html.gelap:not(.gaya-matte) ::selection { background: rgba(102, 145, 241, .35); color: #fff; }
 
-/* Kartu sorotan Dashboard ("Request Design Project") & bilah datanya: aksen tema, bukan merah. */
 html.gelap:not(.gaya-matte) .kerangka-bingkai .panel-dasbor .bb-kiri > .bb-sel-angka { --ks-aksen: var(--wm-aksen); }
 
-/* ══ Volume: permukaan bergradasi halus + kilau tepi atas + bayangan berlapis (bukan datar) ══════════
-   Cahaya dianggap datang dari atas: tiap permukaan sedikit lebih terang di atas, garis 1px tembus pandang,
-   dan bayangan lembut di bawah memisahkan lapisan (bingkai → sidebar/panel → kartu). */
 html.gelap:not(.gaya-matte) {
   --dk-tepi: rgba(255, 255, 255, .07);
   --dk-kilau: inset 0 1px 0 rgba(255, 255, 255, .06);
   --dk-angkat: 0 1px 2px rgba(0, 0, 0, .45), 0 18px 40px -22px rgba(0, 0, 0, .85);
 }
 
-/* Header atas: bilah bergradasi dengan garis bawah tipis. */
 html.gelap:not(.gaya-matte) .kerangka-bingkai .kepala-3d {
   background: linear-gradient(180deg, #141a23 0%, #0f141b 100%) !important;
   border-bottom: 1px solid var(--dk-tepi) !important;
 }
 
-/* Sidebar & panel isi: lapisan mengambang. */
 html.gelap:not(.gaya-matte) .kerangka-bingkai .sidebar-3d {
   background: linear-gradient(180deg, #161c25 0%, #10151c 100%) !important;
   border: 1px solid var(--dk-tepi) !important;
@@ -157,7 +136,6 @@ html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.dasbor-kepala, .kepala-modul)
   box-shadow: 0 10px 20px -16px rgba(0, 0, 0, .9) !important;
 }
 
-/* Kartu: sedikit lebih terang di atas, kilau tepi, bayangan bawah. */
 html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.panel-dasbor, .isi-portal) :is(.rounded-2xl.bg-white, .kartu-miring.bg-white, .rounded-xl.bg-white.border):not(.fixed .bg-white, button, input, select, textarea, a, label) {
   background-color: #151b23 !important;
   background-image: linear-gradient(180deg, #1e2631 0%, #161c24 55%, #141a22 100%) !important;
@@ -170,7 +148,6 @@ html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.panel-dasbor, .isi-portal) :i
   }
 }
 
-/* Tab, segmen & baris bantu: cekungan halus (inset) supaya terasa tertanam. */
 html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.bb-tab, .bb-segmen) {
   background: #0d1117; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .04);
 }
@@ -185,7 +162,6 @@ html.gelap:not(.gaya-matte) .kerangka-bingkai :is(.bb-baris-judul, .bb-fokus) {
 }
 html.gelap:not(.gaya-matte) .kerangka-bingkai .bb-piket-baris { background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
 
-/* Kartu profil & menu aktif sidebar ikut berkilau tipis. */
 html.gelap:not(.gaya-matte) .kerangka-bingkai .sidebar-3d .kc-profil {
   background: linear-gradient(180deg, #1b222c 0%, #161c25 100%) !important; box-shadow: var(--dk-kilau);
 }

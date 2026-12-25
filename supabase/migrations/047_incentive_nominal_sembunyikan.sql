@@ -1,11 +1,7 @@
--- 047 - Sembunyikan nominal dari tabel reminders (fase 2, DESTRUKTIF terhadap kolom lama).
---
--- JALANKAN HANYA SETELAH: migrasi 046 sudah diterapkan, kode yang membaca
--- /api/incentive/nominal sudah live di produksi, dan angka insentif
--- terverifikasi benar di layar. Nilainya aman tersalin di incentive_nominal;
--- pengembaliannya ada di sql/rollback-046-047.sql.
+-- Incentive PTS, tahap 2: nominal dihapus dari tabel reminders.
+-- Syarat: migrasi 046 sudah diterapkan dan /api/incentive/nominal sudah berjalan di produksi.
+-- Pembatalan: sql/rollback-046-047.sql.
 
--- 1) Salin yang mungkin berubah sejak 046 (nilai baru menang), lalu nolkan kolom lama.
 INSERT INTO public.incentive_nominal (reminder_id, nominal, diubah_oleh)
 SELECT id, incentive_value, 'migrasi-047'
 FROM public.reminders
@@ -16,9 +12,6 @@ ON CONFLICT (reminder_id) DO UPDATE
 
 UPDATE public.reminders SET incentive_value = 0 WHERE COALESCE(incentive_value, 0) <> 0;
 
--- 2) Penjaga: peramban (anon/authenticated) tidak boleh menulis nominal / dasar HPP
---    ke tabel jadwal lagi. Ditolak dengan pesan yang jelas, bukan dibuang diam-diam,
---    supaya tab lama yang belum dimuat ulang tidak mengira nominalnya tersimpan.
 CREATE OR REPLACE FUNCTION public.kunci_nominal_reminders()
 RETURNS trigger
 LANGUAGE plpgsql

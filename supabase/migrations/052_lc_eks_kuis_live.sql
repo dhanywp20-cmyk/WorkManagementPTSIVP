@@ -1,18 +1,4 @@
--- 052 - Kelas Eksternal: format "Kuis Live" (ala Kahoot) di samping format lama "mandiri".
---
--- Live: admin memandu dari layar host. Peserta masuk dengan nama lalu menunggu di lobi; TIDAK
--- ada yang bisa mulai sebelum admin menekan Mulai. Satu soal untuk semua sekaligus, waktu per
--- soal sama, poin ala Kahoot (benar & cepat = lebih besar, salah = 0), tanpa nilai lulus.
---
--- Status permainan disimpan di lc_eks_kelas:
---   live_tahap      'lobi' | 'soal' | 'papan' | 'selesai'  ('siap' & 'hasil' diturunkan dari waktu)
---   live_indeks     soal ke berapa (0..)          live_urutan  urutan soal sesi ini
---   live_soal_mulai saat pilihan jawaban dibuka   live_soal_tutup batas menjawab
---   live_sesi       naik tiap Mulai (Main lagi = sesi baru, skor lama tetap tersimpan)
--- Tampilan per kuis: tema_warna (#rrggbb, kosong = ungu Kahoot), logo_url & latar_url (gambar di
--- bucket merek-files/kuis-live/, diunggah lewat /api/admin/kelas-eksternal/unggah).
--- Jawaban per soal di lc_eks_live_jawaban: satu jawaban per peserta per soal per sesi, poin
--- dihitung server. Tabel tetap terkunci dari peramban (tanpa kebijakan & tanpa grant, seperti 050).
+-- Kelas Eksternal: format Kuis Live.
 
 ALTER TABLE public.lc_eks_kelas
   ADD COLUMN IF NOT EXISTS jenis text NOT NULL DEFAULT 'mandiri',
@@ -60,9 +46,6 @@ ALTER TABLE public.lc_eks_live_jawaban ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.lc_eks_live_jawaban FORCE ROW LEVEL SECURITY;
 REVOKE ALL ON public.lc_eks_live_jawaban FROM PUBLIC, anon, authenticated;
 
--- Rekap skor per peserta untuk satu sesi, sampai soal ke-p_sampai (inklusif). Peserta yang belum
--- menjawab tetap muncul dengan 0. Agregasi di basis data: jumlah baris jawaban (peserta x soal)
--- bisa melewati batas baris PostgREST, rekapnya tidak.
 CREATE OR REPLACE FUNCTION public.lc_eks_live_papan(p_kelas uuid, p_sesi integer, p_sampai integer)
 RETURNS TABLE (peserta_id uuid, nama text, poin bigint, benar bigint, dijawab bigint, waktu_benar_ms bigint)
 LANGUAGE sql

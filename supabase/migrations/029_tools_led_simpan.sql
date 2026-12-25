@@ -1,15 +1,4 @@
--- MIGRATION 029: Kalkulator LED - hitungan tersimpan di server.
---
--- Sebelumnya isian kalkulator LED hilang saat halaman ditutup; tidak ada
--- daftar hitungan lama yang bisa dibuka lagi. Kini satu baris = satu
--- hitungan (semua isian kalkulator) + ringkasan kecil untuk daftar.
---
--- RLS aktif TANPA policy, sama seperti 027/028: hanya route server
--- app/api/tools-team/led (service role, sesi diperiksa di server) yang
--- menyentuhnya. Semua yang masuk boleh membaca & membuka; mengubah &
--- menghapus hanya pembuat atau Admin/Full Access (yang lain menyimpan salinan).
---
--- Hanya menambah tabel; tidak ada data yang diubah.
+-- Kalkulator LED: hitungan tersimpan di server.
 
 create table if not exists public.tools_led_simpan (
   id uuid primary key default gen_random_uuid(),

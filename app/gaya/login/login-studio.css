@@ -1,10 +1,3 @@
-/* ── Login template Studio (paket jual) ────────────────────────────────────────────────────────────────
-   Hanya berlaku untuk .ls (app/(portal)/_kerangka/login/LayarMasukStudio.tsx), jadi login platform pemilik tidak
-   tersentuh. Susunan: formulir tanpa kartu di kiri (latar terang), panel promosi bergradasi di kanan berisi
-   jendela pratinjau alur kerja & modul. Warna, ukuran & teks tetap dari Pengaturan Merek lewat varLogin().
-   Formulir (.lm-form, .lm-isian, .lm-tombol, ...) memakai komponen yang sama dengan login utama; aturan di sini
-   hanya mengganti bentuknya. Lebar memakai cqw supaya pratinjau di Pengaturan Merek sama persis. */
-
 .skala-asli.lm-huruf-geist { font-family: var(--huruf-geist), var(--huruf-jakarta), system-ui, sans-serif; }
 
 .skala-asli.ls .ls-dasar {
@@ -16,7 +9,6 @@
 .lm-pratinjau .skala-asli.ls .ls-dasar { --vh: var(--vh-pratinjau); }
 .skala-asli.ls .ls-dasar:has(.lm-kartu-daftar) { grid-template-columns: minmax(600px, 1.1fr) minmax(0, .9fr); }
 
-/* ── Kolom formulir ── */
 .skala-asli.ls .ls-kiri {
   position: relative; display: flex; flex-direction: column; min-width: 0; box-sizing: border-box;
   padding: clamp(22px, calc(var(--vh) * 3.4), 34px) clamp(28px, 4cqw, 72px) clamp(18px, calc(var(--vh) * 2.6), 26px);
@@ -38,7 +30,6 @@
 .skala-asli.ls .lm-kartu h2 { font-size: 30px; font-weight: 700; line-height: 1.2; letter-spacing: -.032em; }
 .skala-asli.ls .lm-kartu-sub { margin-top: 6px; font-size: 15px; }
 
-/* Tab Masuk / Daftar: garis bawah, bukan pil */
 .skala-asli.ls .lm-kartu > .lm-tab {
   margin: clamp(18px, calc(var(--vh) * 3), 28px) 0 clamp(16px, calc(var(--vh) * 2.6), 24px); padding: 0; border-radius: 0;
   background: transparent; box-shadow: inset 0 -1px 0 var(--warnaGarisIsianLogin);
@@ -46,7 +37,6 @@
 .skala-asli.ls .lm-kartu > .lm-tab i { inset: auto 50% 0 0; height: 2px; border-radius: 2px; background: var(--warnaTombolLogin); box-shadow: none; }
 .skala-asli.ls .lm-kartu > .lm-tab button { height: 42px; border-radius: 0; font-size: 14.5px; }
 
-/* Kolom isian & tombol: lebih rapat, sudut kecil, garis tipis */
 .skala-asli.ls .lm-form { gap: clamp(12px, calc(var(--vh) * 1.9), 16px); font-size: 14.5px; }
 .skala-asli.ls .lm-kolom { gap: 6px; }
 .skala-asli.ls .lm-kolom :is(label, .lm-label) { font-size: 13.5px; font-weight: 600; }
@@ -73,7 +63,6 @@
   font-size: 12.5px; text-align: left; color: var(--warnaKakiLogin);
 }
 
-/* ── Panel promosi kanan ── */
 .skala-asli.ls .ls-panel {
   position: relative; isolation: isolate; overflow: hidden; min-width: 0; margin: 12px 12px 12px 0; border-radius: 26px;
   color: var(--warnaTeksLogin); background: linear-gradient(158deg, var(--warnaLatar2Login) 0%, var(--warnaLatar1Login) 62%);
@@ -127,7 +116,6 @@
 .skala-asli.ls .ls-kepala p { margin-top: 16px; max-width: 34em; font-size: clamp(15px, 1.1cqw, 17px); line-height: 1.6; color: var(--warnaTeks2Login); text-wrap: pretty; white-space: pre-line; }
 .skala-asli.ls .ls-kepala h1:empty + p { margin-top: 0; }
 
-/* Jendela pratinjau: kaca di atas gradasi, berisi langkah alur & modul */
 .skala-asli.ls .ls-jendela {
   max-width: 640px; border-radius: 18px; overflow: hidden;
   background: linear-gradient(180deg, color-mix(in srgb, var(--warnaTeksLogin) 10%, transparent), color-mix(in srgb, var(--warnaTeksLogin) 4%, transparent));
@@ -180,7 +168,6 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warnaTeksLogin) 16%, transparent);
 }
 
-/* Sapaan sesudah masuk (template Studio): teks di tengah layar, bukan kiri bawah. */
 html.tema-studio .skala-asli .lm-sapa-isi { justify-content: center; align-items: center; text-align: center; gap: 12px; }
 html.tema-studio .skala-asli .lm-sapa-isi b { font-weight: 650; letter-spacing: -.045em; }
 
@@ -203,7 +190,6 @@ html.tema-studio .skala-asli .lm-sapa-isi b { font-weight: 650; letter-spacing: 
   .skala-asli.ls .ls-modul div span { -webkit-line-clamp: 1; }
 }
 
-/* Layar sempit / HP: panel promosi disembunyikan, formulir penuh dengan cahaya aksen tipis di atas. */
 @container login (max-width: 1040px) {
   .skala-asli.ls .ls-dasar, .skala-asli.ls .ls-dasar:has(.lm-kartu-daftar) { grid-template-columns: minmax(0, 1fr); }
   .skala-asli.ls .ls-panel { display: none; }

@@ -1,5 +1,4 @@
--- Uji perilaku policy dengan identitas yang disimulasikan.
--- Meniru cara PostgREST: role anon + klaim di request.jwt.claims.
+-- Uji perilaku policy untuk setiap peran.
 
 CREATE OR REPLACE FUNCTION uji_baca(klaim text, q text)
 RETURNS bigint LANGUAGE plpgsql AS $$
@@ -12,8 +11,6 @@ BEGIN
   RETURN n;
 END $$;
 
--- Mencoba perintah tulis SUNGGUHAN lalu selalu membatalkannya.
--- 'BOLEH' = baris benar-benar terpengaruh; 'ditolak' = 0 baris atau error RLS.
 CREATE OR REPLACE FUNCTION uji_tulis(klaim text, q text)
 RETURNS text LANGUAGE plpgsql AS $$
 DECLARE n int;

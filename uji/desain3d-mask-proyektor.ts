@@ -12,7 +12,6 @@ const ruang: Ruang = { p: 8, l: 8, t: 3.2, lantai: 'kayu', r2: null };
 const k = daftarRuang(ruang)[0];
 const satuan = (a: Titik): Titik => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
 
-/** Mask acuan: per piksel, sinar dari lensa diuji ke permukaanBenda().kena (fungsi yang sama dengan cakupan proyektor). */
 function maskAcuan(L: Lensa, bidang: Benda[], W: number, H: number) {
   const P = bidang.map(b => permukaanBenda(b));
   const hasil = new Uint8Array(W * H);

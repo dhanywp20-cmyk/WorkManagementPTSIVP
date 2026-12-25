@@ -1,2 +1,3 @@
--- Rollback migrasi 045 (Product Comparison - pengajuan verifikasi).
+-- Pembatalan migrasi 045: pengajuan verifikasi Product Comparison.
+
 drop table if exists public.tools_perbandingan;

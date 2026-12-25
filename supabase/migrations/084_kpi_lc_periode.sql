@@ -1,18 +1,4 @@
--- KPI Team: nilai LC per periode dihitung di SERVER (2026-11-24).
---
--- Masalah: kartu "Penilaian KPI" membaca lc_quiz_attempts langsung dari klien.
--- RLS lc_quiz_attempts (pimpinan_baca) hanya membuka baris milik sendiri untuk
--- role team, jadi Supervisor PTS (mis. Yoga) melihat 0 attempt LC untuk
--- anggotanya -> skor LC anggota = 0 dan KPI-nya jauh lebih rendah daripada
--- yang dilihat Manager/admin (Ferdinan 43% vs 30%, Farhan 67% vs 37%,
--- Deni 70% vs 40%). Tabel sumber KPI lain (tickets, reminders, form_reviews,
--- tech_notes, activity_logs) sudah terbaca sama untuk role team.
---
--- kpi_lc_periode() mengembalikan AGREGAT per anggota saja (jumlah attempt,
--- rata-rata, jumlah lulus, daftar nilai tanpa sesi/waktu). Penjaga sama dengan
--- rekap_lc_tahunan(): admin/Full Access/pimpinan -> siapa pun; Supervisor PTS
--- -> anggota timnya; lainnya -> dirinya sendiri. Akses baris mentah
--- lc_quiz_attempts tidak dibuka.
+-- KPI Team: nilai Learning Center per periode dihitung di server.
 
 create or replace function public.kpi_lc_periode(p_user_ids uuid[], p_mulai timestamptz, p_akhir timestamptz)
 returns table (user_id uuid, attempts int, rata_rata int, lulus int, nilai numeric[])

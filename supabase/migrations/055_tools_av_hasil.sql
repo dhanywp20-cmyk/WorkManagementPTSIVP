@@ -1,15 +1,4 @@
--- 055 - Hasil Kalkulator AV yang disimpan ke proyek Project Progress.
---
--- Kalkulator AV (layar, proyektor, sinyal, audio, daya, rak, PoE) sebelumnya hanya bisa disalin /
--- dicetak lalu hilang. Sekarang hasilnya (ringkasan teks + lembar A4) bisa disimpan dan dikaitkan ke
--- satu proyek, lalu tampil di detail proyek untuk dicetak ulang.
---
--- Yang disimpan adalah HASIL (potret), bukan isian kalkulator - dihitung ulang tidak perlu, dan isinya
--- tetap sama walau rumus kalkulator diperbarui kemudian.
--- `lembar` hanya seksi 'info' & 'tabel' (dibersihkan server, lib/av-hasil.ts) - tidak ada HTML mentah.
---
--- RLS tanpa policy & tanpa grant: hanya route server (service role) yang membaca/menulis
--- (/api/tools-team/hasil-av), hak lihat mengikuti hak lihat proyeknya.
+-- Kalkulator AV: hasil tersimpan pada proyek.
 
 CREATE TABLE IF NOT EXISTS public.tools_av_hasil (
   id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),

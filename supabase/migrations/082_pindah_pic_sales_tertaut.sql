@@ -1,11 +1,4 @@
--- Data lama ikut orangnya (lingkup atasan dihitung dari PIC sales). Saat PIC sales jadwal kategori
--- Konfigurasi diganti (mis. dialihkan ke PIC lain di grup lama setelah sales pindah grup), tiket
--- troubleshooting dan request design yang TERTAUT ikut berganti PIC sales:
---   * tiket: tickets.reminder_id = jadwal ini, atau reminders.ticket_id,
---   * tiket & request design yang dipetakan ke project yang sama di Project 360 (project_source_links).
--- Hanya baris yang PIC sales-nya masih PIC lama yang diubah; PIC sales lain di project yang sama tidak disentuh.
--- Aman dijalankan ulang. Batal: drop trigger pindah_pic_sales_tertaut on public.reminders;
---   drop function public.pindah_pic_sales_tertaut();
+-- Data lama mengikuti PIC Sales yang baru.
 
 create or replace function public.pindah_pic_sales_tertaut()
 returns trigger

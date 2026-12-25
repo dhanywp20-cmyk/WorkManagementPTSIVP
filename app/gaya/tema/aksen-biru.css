@@ -1,21 +1,9 @@
-/* ── Tema Aksen Biru (lapisan di atas tema-bingkai.css) ──────────────────────────────────────────────
-   Acuan: dasbor CRM bergaya "kanopi" — bingkai aplikasi gelap bergradasi, sidebar menyatu dengan bingkai,
-   panel isi putih bersudut besar, dan SETIAP kartu bertint gradasi + garis aksen tipis (bukan putih polos).
-   - Aktif hanya bila <html> berkelas .gaya-matte ("Matte mode"): dipilih lewat tombol Glass/Matte (sidebar
-     desktop, nav bawah HP); bawaan HP = Matte, bawaan desktop dari Admin Panel. Lihat components/shared/Tema.tsx.
-   - Mode gelap sudah tidak dipakai; aturan .gelap di bawah hanya sisa yang aman.
-   - Warna aksen tetap dari Warna Tema (--merek-tema, bawaan biru #2563eb).
-   - Bentuk/animasi (.menu-3d, transform) tidak diubah: berkas ini hanya mengganti warna, latar & bayangan.
-*/
-
-/* ── Token mode terang: netral dingin (slate), aksen biru ── */
 html.gaya-matte:has(.kerangka-bingkai) {
-  /* Warna Matte sendiri dari Admin Panel > Dashboard Setting > Tampilan Matte (terpisah dari Glass). */
   --kc-aksen: var(--merek-matte, var(--merek-tema, #2563eb));
 }
 html.gaya-matte:not(.gelap):has(.kerangka-bingkai) {
   --kc-aksen: var(--merek-matte, var(--merek-tema, #2563eb));
-  /* Latar <html> navy: Safari iPhone mewarnai bilah status dari latar halaman (tadinya putih). */
+
   background-color: color-mix(in srgb, var(--kc-aksen) 22%, var(--merek-bingkai-matte, #0b1f4a));
   --kc-tinta: #0f1b33;
   --kc-tinta-2: #51607a;
@@ -40,7 +28,6 @@ html.gaya-matte:not(.gelap):has(.kerangka-bingkai) {
   --kc-arsir-b: #5d6c88;
   --kc-kaki-teks: rgba(255, 255, 255, .62);
 
-  /* Bingkai gelap: Warna Bingkai Matte (bawaan navy) disapu aksen, cahaya lembut di kiri atas. */
   --kb-dasar: var(--merek-bingkai-matte, #0b1f4a);
   --kb-bingkai-1: color-mix(in srgb, var(--kc-aksen) 22%, var(--kb-dasar));
   --kb-bingkai-2: color-mix(in srgb, var(--kb-dasar) 62%, #000);
@@ -50,7 +37,6 @@ html.gaya-matte:not(.gelap):has(.kerangka-bingkai) {
     radial-gradient(700px 480px at 100% 110%, color-mix(in srgb, var(--kc-aksen) 22%, transparent), transparent 60%),
     linear-gradient(165deg, var(--kb-bingkai-1) 0%, var(--kb-bingkai-2) 100%);
 
-  /* Kartu: tint aksen tipis di atas → putih, garis aksen tipis. */
   --kb-kartu-tint: color-mix(in srgb, var(--kc-aksen) 7%, #fff);
   --kb-kartu-tepi: color-mix(in srgb, var(--kc-aksen) 17%, #e4eaf4);
   --kb-kartu-bayang: 0 0 0 1px var(--kb-kartu-tepi), 0 1px 2px rgba(15, 35, 80, .05), 0 12px 28px -20px color-mix(in srgb, var(--kc-aksen) 40%, rgba(15, 35, 80, .35));
@@ -87,9 +73,7 @@ html.gaya-matte:not(.gelap):has(.kerangka-bingkai) {
   --color-gray-950: #020617;
 }
 
-/* ══ Bingkai gelap (hanya tampilan bersidebar, mode terang) ═════════════════════════════════════════ */
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) {
-  /* token khusus elemen di atas bingkai gelap */
   --kb-di-gelap: rgba(255, 255, 255, .92);
   --kb-di-gelap-2: rgba(255, 255, 255, .66);
   --kb-di-gelap-3: rgba(255, 255, 255, .44);
@@ -99,17 +83,13 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) {
   --kb-aksen-terang: color-mix(in srgb, var(--kc-aksen) 45%, #fff);
 }
 
-/* Latar bingkai Matte: SELALU latar Matte sendiri, tidak pernah memakai foto latar Glass
-   (atribut style inline berisi gambar Latar Dashboard Glass ditimpa). */
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) {
   background: var(--kc-latar) !important; background-color: var(--kb-bingkai-2) !important;
 }
-/* Halaman setiap menu (Project Progress, Ticketing, dst.) melukis latarnya dari --latar-halaman, yang di
-   <html> berisi foto Latar Glass. Di Matte, isi panel memakai warna panel Matte, bukan foto Glass. */
+
 html.gaya-matte:not(.gelap) .kerangka-bingkai { --latar-halaman: var(--kc-panel); }
 html.gaya-matte.gelap .kerangka-bingkai { --latar-halaman: var(--kc-latar); }
 
-/* Matte bergambar: foto Matte sendiri di bawah lapisan gelap supaya teks putih tetap terbaca. */
 html.gaya-matte.matte-bergambar:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) {
   background:
     linear-gradient(165deg, color-mix(in srgb, var(--kb-bingkai-1) 84%, transparent) 0%, color-mix(in srgb, var(--kb-bingkai-2) 92%, transparent) 100%),
@@ -117,16 +97,12 @@ html.gaya-matte.matte-bergambar:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) {
   background-color: var(--kb-bingkai-2) !important;
 }
 
-/* Bilah kiri penyambung header-footer (putih) tidak dipakai di bingkai gelap. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) > .flex.flex-1.min-h-0.relative::before { content: none; }
 
-/* ── Header: menyatu dengan bingkai gelap, kontrol kanan berupa pil terang ── */
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d {
   background: transparent !important; border-bottom: 0 !important; box-shadow: none !important;
 }
-/* Teks putih HANYA untuk blok nama platform (.kepala-merek) yang duduk langsung di atas bingkai gelap.
-   Dulu memakai `.kepala-3d p.text-slate-500` / `p[style]`, sehingga teks di dropdown lonceng notifikasi
-   (berlatar putih, juga di dalam header) ikut jadi putih dan tidak terbaca. */
+
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d .kepala-merek h1 { color: #fff !important; }
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d .kepala-merek h1 + span { color: var(--kb-di-gelap-3) !important; }
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d .kepala-merek h1 ~ span[style],
@@ -142,7 +118,6 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d button
 }
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) .kepala-3d button[aria-label^="Pencarian"]:hover { background: #fff !important; }
 
-/* ── Sidebar: tanpa kartu, langsung di atas bingkai gelap. Warna lewat token supaya aturan tema-bingkai ikut. ── */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d {
   margin: 4px 0 12px 12px; background: transparent !important; border: 0 !important; box-shadow: none !important;
   --kc-tinta: #fff;
@@ -183,7 +158,6 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d .menu-3d[aria-current=
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 14px -5px color-mix(in srgb, var(--kc-aksen) 70%, transparent) !important;
 }
 
-/* Tombol bawah (Admin, Sign out, mode gelap) & kartu profil */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d > .shrink-0:last-child button:not(.kc-profil) { color: var(--kb-di-gelap-2) !important; }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d > .shrink-0:last-child button:not(.kc-profil):hover { color: #fff !important; background: var(--kb-kaca) !important; }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d > .shrink-0:last-child button[aria-label="Sign Out"]:hover,
@@ -194,7 +168,6 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d .kc-profil p:first-chi
 html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d .kc-profil p:last-child { color: var(--kb-aksen-terang) !important; }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .sidebar-3d .kc-profil > div:last-child { color: var(--kb-di-gelap-3) !important; }
 
-/* ── Panel isi: putih kebiruan, sudut besar, mengambang di atas bingkai gelap ── */
 html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) :is(.panel-dasbor, .isi-portal:not(.fixed)) {
   inset: 4px 12px 8px 12px; border-radius: 26px; background: var(--kc-panel) !important;
   border: 1px solid rgba(255, 255, 255, .5);
@@ -204,14 +177,12 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) :is(.panel-dasbor
   html.gaya-matte:not(.gelap) .kerangka-bingkai:has(.sidebar-3d) :is(.panel-dasbor, .isi-portal:not(.fixed)) { inset: 0 6px 6px; border-radius: 20px; }
 }
 
-/* Kepala Dashboard & kepala menu di dalam panel: putih dengan tint aksen sangat tipis di bawah. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai :is(.dasbor-kepala, .kepala-modul) {
   background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--kc-aksen) 3%, #fff) 100%) !important;
   border-bottom-color: var(--kb-kartu-tepi) !important;
   box-shadow: 0 8px 18px -16px color-mix(in srgb, var(--kc-aksen) 60%, rgba(15, 35, 80, .5)) !important;
 }
 
-/* ══ Kartu: tint biru tipis + garis aksen tipis di SETIAP kartu (Dashboard & semua menu) ══════════════ */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white),
 html.gaya-matte:not(.gelap) .kerangka-bingkai .isi-portal .rounded-2xl.bg-white:not(.fixed .bg-white, button, input, select, textarea, a, label),
 html.gaya-matte:not(.gelap) .kerangka-bingkai .isi-portal .rounded-xl.bg-white.border:not(.fixed .bg-white, button, input, select, textarea, a, label) {
@@ -221,7 +192,7 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai .isi-portal .rounded-xl.bg-white.b
   box-shadow: var(--kb-kartu-bayang) !important;
 }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white) { border-radius: 20px !important; }
-/* Kartu miring: pertahankan sorotan kursor di atas tint. */
+
 html.gaya-matte:not(.gelap) .kerangka-bingkai :is(.panel-dasbor, .isi-portal) .kartu-miring.bg-white:not(.fixed .bg-white) {
   background-image:
     radial-gradient(420px circle at var(--sorot-x, 50%) var(--sorot-y, 0%), color-mix(in srgb, var(--kc-aksen) 10%, transparent), transparent 62%),
@@ -234,28 +205,21 @@ html.gaya-matte:not(.gelap) .kerangka-bingkai :is(.panel-dasbor, .isi-portal) .k
   }
 }
 
-/* Kartu sorotan (angka pertama Dashboard) diredam di tema-glass-merah.css (berlaku Glass & Matte). */
-
-/* Baris & blok bantu di Dashboard ikut garis aksen tipis. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai :is(.bb-baris-judul, .bb-fokus) {
   background: var(--kb-kartu-latar); border: 1px solid var(--kb-kartu-tepi);
 }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .bb-piket-baris { background: var(--kc-aksen-lembut); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc-aksen) 12%, transparent); }
 
-/* Tombol utama: pil navy-aksen (seperti "New deal" di acuan). */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .bb-tombol-utama {
   background: linear-gradient(180deg, color-mix(in srgb, var(--kc-aksen) 80%, #0a1633), var(--kc-tombol)) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 16px -10px var(--kc-aksen-bayang);
 }
 
-/* Tab pil & segmen: latar kebiruan lembut. */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .bb-tab { background: var(--kc-isi); border-color: var(--kb-kartu-tepi); }
 html.gaya-matte:not(.gelap) .kerangka-bingkai .bb-segmen { background: var(--kc-isi); }
 
-/* ── Nav bawah HP: bilah putih rata dengan garis tipis di atas ── */
 html.gaya-matte:not(.gelap) .kerangka-bingkai .nav-bawah-3d { border-top-color: var(--kb-kartu-tepi) !important; }
 
-/* ══ Mode gelap: garis aksen tipis & tint lembut di kartu ══════════════════════════════════════════ */
 html.gaya-matte.gelap .kerangka-bingkai .panel-dasbor :is(.rounded-2xl.bg-white, .kartu-miring.bg-white):not(.fixed .bg-white),
 html.gaya-matte.gelap .kerangka-bingkai .isi-portal .rounded-2xl.bg-white:not(.fixed .bg-white, button, input, select, textarea, a, label) {
   background-image: linear-gradient(180deg, color-mix(in srgb, var(--kc-aksen) 10%, transparent) 0%, transparent 60%) !important;

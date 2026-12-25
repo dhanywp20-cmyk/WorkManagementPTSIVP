@@ -1,6 +1,3 @@
-// Disisipkan MainActivity ke setiap halaman. Menjembatani fitur web yang
-// tidak berjalan di WebView: unduh blob (Excel/PDF), cetak, jendela baru,
-// dan pendaftaran token notifikasi.
 (function () {
   if (window.__wmAndroid) return;
   window.__wmAndroid = true;
@@ -20,7 +17,6 @@
     simpan(h, a.getAttribute('download'));
     return true;
   }
-  // file-saver memicu klik pada <a> yang tidak ditempel ke dokumen.
   var klikAsli = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () { if (!tangani(this)) klikAsli.call(this); };
   var kirimAsli = EventTarget.prototype.dispatchEvent;
@@ -35,7 +31,6 @@
 
   window.print = function () { AndroidApp.cetak(); };
 
-  // Cetak tiket/request: window.open('') lalu document.write + print().
   window.open = function (url) {
     if (!url || url === 'about:blank') {
       var isi = '';
@@ -54,9 +49,6 @@
     return null;
   };
 
-  // Token FCM dikaitkan ke user yang SEDANG login (sessionStorage ivp_user).
-  // Dicek tiap 15 dtk karena login/ganti akun di dashboard tidak memuat ulang
-  // halaman; dikirim hanya bila pasangan token+user berubah.
   window.__daftarFcm = function (token) {
     window.__fcmToken = token;
     if (window.__fcmJalan) return;

@@ -1,7 +1,5 @@
--- MIGRATION 018: log & batas kirim WA lewat /api/notifikasi/whatsapp/kirim.
--- Tanpa ini, pengguna yang sudah masuk bisa mengirim WA ke nomor mana pun
--- tanpa batas memakai kuota gateway perusahaan.
--- RLS aktif tanpa policy: hanya service role (route server) yang menyentuh.
+-- Catatan dan batas pengiriman WhatsApp.
+
 create table if not exists public.wa_kirim_log (
   id bigserial primary key,
   user_id uuid not null,

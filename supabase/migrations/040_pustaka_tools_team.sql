@@ -1,13 +1,4 @@
--- 040_pustaka_tools_team.sql
---
--- Pustaka Tools Team: katalog produk (proyektor, speaker, amplifier, display/panel videowall,
--- perangkat rak & PoE), data acuan (material akustik, bitrate AV-over-IP) dan artikel panduan yang
--- diisi tim lewat Tools Team > Pustaka - mengurangi angka yang ditulis langsung di kode.
--- Jenis & bidangnya didefinisikan di lib/pustaka.ts (registri); `data` divalidasi server menurut
--- registri itu. RLS menyala tanpa policy: hanya service role di /api/tools-team/pustaka.
---
--- Isi awal = nilai bawaan yang sebelumnya tertulis di kode (kalkulator tetap memakai nilai bawaan
--- bila pustaka kosong), contoh produk generik, dan artikel panduan dasar.
+-- Pustaka Tools Team: katalog produk dan data acuan.
 
 create table if not exists public.tools_pustaka (
   id uuid primary key default gen_random_uuid(),
@@ -25,7 +16,7 @@ comment on table public.tools_pustaka is
   'Pustaka Tools Team (produk, data acuan, artikel). Jenis & bidang: lib/pustaka.ts. Akses lewat /api/tools-team/pustaka.';
 
 insert into public.tools_pustaka (jenis, nama, data, diubah_oleh_nama) values
-  -- Panel videowall (sebelumnya PANEL_VIDEOWALL di kode) & display tunggal umum
+
   ('display', 'Panel videowall 46" bezel 3,5 mm (umum)', '{"diagonal":46,"bezel":3.5,"resolusi":"FHD","nits":500}', 'Bawaan'),
   ('display', 'Panel videowall 49" bezel 3,5 mm (umum)', '{"diagonal":49,"bezel":3.5,"resolusi":"FHD","nits":500}', 'Bawaan'),
   ('display', 'Panel videowall 55" bezel 3,5 mm (umum)', '{"diagonal":55,"bezel":3.5,"resolusi":"FHD","nits":500}', 'Bawaan'),
@@ -34,7 +25,7 @@ insert into public.tools_pustaka (jenis, nama, data, diubah_oleh_nama) values
   ('display', 'Display 75" 4K (umum)', '{"diagonal":75,"bezel":0,"resolusi":"4K","nits":400,"watt":250}', 'Bawaan'),
   ('display', 'Display 86" 4K (umum)', '{"diagonal":86,"bezel":0,"resolusi":"4K","nits":400,"watt":400}', 'Bawaan'),
   ('display', 'Display 98" 4K (umum)', '{"diagonal":98,"bezel":0,"resolusi":"4K","nits":450,"watt":550}', 'Bawaan'),
-  -- Material akustik (koefisien 500 Hz, sebelumnya MATERIAL_AKUSTIK di kode)
+
   ('material-akustik', 'Beton / bata plester', '{"a":0.02}', 'Bawaan'),
   ('material-akustik', 'Keramik / granit', '{"a":0.02}', 'Bawaan'),
   ('material-akustik', 'Kaca', '{"a":0.04}', 'Bawaan'),
@@ -44,7 +35,7 @@ insert into public.tools_pustaka (jenis, nama, data, diubah_oleh_nama) values
   ('material-akustik', 'Gorden tebal', '{"a":0.5}', 'Bawaan'),
   ('material-akustik', 'Plafon akustik (mineral)', '{"a":0.7}', 'Bawaan'),
   ('material-akustik', 'Panel akustik 50 mm', '{"a":0.9}', 'Bawaan'),
-  -- Aliran AV-over-IP (sebelumnya ALIRAN_IP di kode)
+
   ('aliran-ip', 'H.264 1080p (encoder / streaming)', '{"mbps":12}', 'Bawaan'),
   ('aliran-ip', 'H.265 4K', '{"mbps":25}', 'Bawaan'),
   ('aliran-ip', 'NDI|HX 1080p60', '{"mbps":20}', 'Bawaan'),
@@ -52,7 +43,7 @@ insert into public.tools_pustaka (jenis, nama, data, diubah_oleh_nama) values
   ('aliran-ip', 'NDI (full) 4K60', '{"mbps":250}', 'Bawaan'),
   ('aliran-ip', 'JPEG2000 4K60 (AVoIP 1 GbE)', '{"mbps":900}', 'Bawaan'),
   ('aliran-ip', 'SDVoE 4K60 tanpa kompresi (10 GbE)', '{"mbps":9500}', 'Bawaan'),
-  -- Perangkat rak & PoE umum
+
   ('perangkat-rak', 'Switcher / matrix HDMI (umum)', '{"u":1,"kg":4,"watt":60}', 'Bawaan'),
   ('perangkat-rak', 'DSP audio (umum)', '{"u":1,"kg":4,"watt":40}', 'Bawaan'),
   ('perangkat-rak', 'Network switch PoE 24 port (umum)', '{"u":1,"kg":4,"watt":200}', 'Bawaan'),
@@ -63,14 +54,14 @@ insert into public.tools_pustaka (jenis, nama, data, diubah_oleh_nama) values
   ('perangkat-poe', 'Touch panel 10" (umum)', '{"watt":10,"kelas":"af"}', 'Bawaan'),
   ('perangkat-poe', 'Wireless access point (umum)', '{"watt":20,"kelas":"at"}', 'Bawaan'),
   ('perangkat-poe', 'Encoder / decoder AVoIP (umum)', '{"watt":13,"kelas":"af"}', 'Bawaan'),
-  -- Contoh produk generik (ganti / tambah dengan model sebenarnya)
+
   ('proyektor', 'Contoh: laser 6.000 lm WUXGA lensa standar', '{"lumen":6000,"resolusi":"WUXGA","throwMin":1.39,"throwMaks":2.22,"shiftAtas":50,"shiftBawah":0,"sumber":"laser","catatan":"Contoh generik - ganti dengan model & datasheet sebenarnya."}', 'Bawaan'),
   ('proyektor', 'Contoh: laser 10.000 lm WUXGA venue', '{"lumen":10000,"resolusi":"WUXGA","throwMin":1.7,"throwMaks":2.4,"shiftAtas":67,"shiftBawah":67,"sumber":"laser","catatan":"Contoh generik - ganti dengan model & datasheet sebenarnya."}', 'Bawaan'),
   ('proyektor', 'Contoh: ultra short throw 4.000 lm', '{"lumen":4000,"resolusi":"WUXGA","throwMin":0.25,"throwMaks":0.25,"shiftAtas":0,"shiftBawah":0,"sumber":"laser","catatan":"Contoh generik - ganti dengan model & datasheet sebenarnya."}', 'Bawaan'),
   ('speaker', 'Contoh: speaker plafon 6,5" 100 V', '{"tipe":"plafon","sensitivitas":89,"sudut":100,"ohm":8,"tap":"3/6/12","wattMaks":30,"catatan":"Contoh generik - ganti dengan model & datasheet sebenarnya."}', 'Bawaan'),
   ('speaker', 'Contoh: speaker dinding 8" 100 V', '{"tipe":"dinding","sensitivitas":91,"sudut":90,"ohm":8,"tap":"7,5/15/30","wattMaks":60,"catatan":"Contoh generik - ganti dengan model & datasheet sebenarnya."}', 'Bawaan'),
   ('amplifier', 'Contoh: amplifier mixer 240 W 100 V', '{"kanal":1,"wattKanal":240,"beban":"100V","u":2,"kg":9,"watt":400,"catatan":"Contoh generik - ganti dengan model & datasheet sebenarnya."}', 'Bawaan'),
-  -- Artikel panduan dasar
+
   ('artikel', 'Memilih ukuran layar: aturan 4-6-8', '{"kategori":"layar","ringkas":"Tinggi gambar ditentukan oleh penonton TERJAUH, bukan luas ruang.","isi":"1. Ukur jarak penonton terjauh (D).\n2. Tentukan jenis konten: video/presentasi umum H = D/8, dokumen/spreadsheet H = D/6, gambar teknik/angka kecil H = D/4.\n3. Lebar = H x rasio (16:9 -> lebar = 1,78 x H). Diagonal = akar(lebar^2 + H^2).\n4. Cek penonton TERDEKAT: sudut dari mata ke tepi atas gambar sebaiknya <= 30 derajat, dan resolusi cukup tajam bila penonton terdekat >= pitch piksel / tan(1 menit busur) (lihat Kalkulator AV > Ukuran Layar).\n5. Tepi bawah gambar 1,0-1,2 m dari lantai supaya terlihat melewati kepala penonton di depan.\n\nBila diagonal hasil di atas 110 inci, pertimbangkan videowall LCD, LED videotron, atau proyektor.","sumber":"Praktik AVIXA (Display Image Size for 2D Content)"}', 'Bawaan'),
   ('artikel', 'Kecerahan proyektor & kategori kontras', '{"kategori":"proyektor","ringkas":"Lumen dihitung dari cahaya ruang yang JATUH DI LAYAR dan kontras yang dibutuhkan konten.","isi":"Standar ANSI/INFOCOMM 3M-2011 membagi kebutuhan kontras: tontonan pasif 7:1, keputusan dasar (presentasi, rapat) 15:1, keputusan analitis (spreadsheet, CAD) 50:1, video gerak penuh 80:1.\n\nKontras = (cahaya proyektor + cahaya ruang di layar) / cahaya ruang di layar, sehingga lumen = lux di layar x luas layar (m2) x (kontras - 1) / gain layar.\n\nUkur lux dengan lux meter yang ditempel di permukaan layar menghadap ruangan, lampu ruang menyala seperti saat dipakai. Tambahkan cadangan susut cahaya: laser +-20%, lampu +-30-50%.\n\nCara termurah menaikkan kontras: mengurangi cahaya yang jatuh ke layar (zona lampu, tirai), bukan membeli proyektor lebih terang.","sumber":"ANSI/INFOCOMM 3M-2011"}', 'Bawaan'),
   ('artikel', 'Pitch LED, jarak pandang & resolusi konten', '{"kategori":"led","ringkas":"Pitch (mm) kira-kira = jarak pandang minimum (m); nyaman +-3x pitch.","isi":"- Jarak minimum: angka pitch dalam mm ~ jarak dalam meter (P2,5 -> +-2,5 m).\n- Jarak nyaman / piksel tidak terlihat: +-3x pitch (P2,5 -> +-7,5 m).\n- Resolusi konten = resolusi total layar (kolom x piksel per cabinet). Minta tim konten membuat video PERSIS di resolusi itu - bukan 1920x1080 lalu diregangkan.\n- Kecerahan: indoor 600-1.000 nits, semi-outdoor 2.500-4.000, outdoor 5.000+. Terlalu terang di indoor melelahkan mata - turunkan lewat controller.\n- Kapasitas port sending card +-650.000 piksel per port (8-bit 60 Hz); bit lebih tinggi / refresh lebih tinggi mengurangi kapasitas.","sumber":"Praktik industri LED (Novastar, pabrikan modul)"}', 'Bawaan'),

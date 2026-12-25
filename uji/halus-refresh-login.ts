@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'fs';
 import { MEREK_BAWAAN } from '../lib/merek/bawaan';
 import { KOLOM_LOGIN } from '../lib/merek/kolom-login';
 import { animasiMasuk, isiTeks, varLogin } from '../lib/merek/login';
+import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
@@ -10,8 +11,8 @@ const portal = (readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8'
 const sidebar = readFileSync('app/(portal)/_kerangka/SidebarPortal.tsx', 'utf8');
 const berkasMasuk = ['LayarMasuk.tsx', 'SapaanMasuk.tsx', 'useLayarMasuk.ts', 'LangkahDuaFaktor.tsx', ...readdirSync('app/(portal)/_kerangka/login').map(f => `login/${f}`)];
 const masuk = berkasMasuk.map(f => readFileSync(`app/(portal)/_kerangka/${f}`, 'utf8')).join('\n');
-const cssLogin = readFileSync('app/login.css', 'utf8');
-const css = readFileSync('app/globals.css', 'utf8');
+const cssLogin = readFileSync('app/gaya/login/login.css', 'utf8');
+const css = bacaGaya();
 
 console.log('\n1. Menu tanpa penundaan buatan');
 cek('tidak ada state/penanda menuLoading', !/menuLoading/.test(portal) && !/menuLoading/.test(sidebar));

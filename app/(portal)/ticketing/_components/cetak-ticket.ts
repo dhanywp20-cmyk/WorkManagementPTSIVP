@@ -106,9 +106,6 @@ body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #
 .header-left h1 { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
 .header-left p { font-size: 11px; opacity: 0.85; }
 .header-right { text-align: right; font-size: 11px; opacity: 0.85; line-height: 1.8; }
-/* Dulu di sini ada .status-pill: latar rgba(255,255,255,0.92) dengan tulisan
-   putih - praktis putih di atas putih, jadi teksnya tidak pernah terbaca.
-   Latar bulat itu dibuang seluruhnya di laporan ini; statusnya cukup teks. */
 .status-line { font-size: 11px; font-weight: 700; margin-top: 6px; opacity: 1; }
 .section { border: 1.5px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px; overflow: hidden; page-break-inside: avoid; }
 .section-title { background: #f1f5f9; padding: 8px 14px; font-size: 11px; font-weight: 700;

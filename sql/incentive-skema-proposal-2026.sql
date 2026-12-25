@@ -1,44 +1,5 @@
--- ═══════════════════════════════════════════════════════════════════════════
--- Skema Insentif PTS IVP & MVI 2026 — versi FINAL (revisi Direktur).
---
--- Menyisipkan satu versi skema baru. simpanSkema() sekarang MENAMBAH baris,
--- tidak menimpa, jadi INSERT di sini setara dengan menekan Simpan di layar
--- Skema Pembagian - bedanya angkanya tercatat hitam di atas putih dan bisa
--- dicocokkan dengan dokumen proposal tanpa membuka layar.
---
--- Versi LAMA tidak dihapus. Proyek yang tahapan pencairannya sudah dibuat
--- tetap dibayar memakai skema yang dibekukan padanya.
---
--- SYARAT URUTAN:
---   1. sql/incentive-skema-versi.sql     (kolom scheme_snapshot & riwayat)
---   2. sql/incentive-lingkup-brand.sql   (lingkup brand petugas Finance)
---   3. berkas ini
---
--- ── ATURAN "KERUCUT" DARI DIREKTUR ─────────────────────────────────────────
---
--- Ada DUA Supervisor yang memegang proyek sendiri-sendiri, sedangkan Manager
--- kebagian dari KEDUANYA. Supaya penghasilan setahun Manager setara dengan
--- penghasilan setahun SATU Supervisor:
---
---     tiap SPV = (N/2) x SPV%        Manager = N x MGR%
---     setara  ->  N x MGR% = (N/2) x SPV%  ->  MGR% = SPV% / 2
---
--- Karena itu porsi Manager selalu setengah porsi Supervisor - BUKAN sama.
---
--- ── ANGKA YANG DIPAKAI ─────────────────────────────────────────────────────
---
---  ONSITE, ada Support   PIC 60 · Support 17 · SPV 15 · Manager 8      = 100
---  ONSITE, tanpa Support PIC 55 · SPV 30 · Manager 15                  = 100
---  REMOTE, ada Support   PIC 40 · Support 15 · SPV 20 · Mgr 10 · Inst 15 = 100
---  REMOTE, tanpa Support PIC 55 · SPV 20 · Mgr 10 · Inst 15            = 100
---  Manager jadi PIC      ada TS: Mgr 70 · Support 30   |  tanpa TS: Mgr 100
---  Pencairan Tim PTS     50 / 35 / 15 selama 3 tahun
---
--- Porsi REMOTE diatur SENDIRI (porsiRemote.aktif = true), bukan diturunkan
--- dari porsi Onsite dikali sisa pool. Disengaja: beban koordinasi Supervisor
--- & Manager naik pada proyek remote, jadi porsinya sengaja lebih besar
--- daripada hasil penurunan otomatis.
--- ═══════════════════════════════════════════════════════════════════════════
+-- Skema insentif PTS IVP dan MVI 2026.
+-- Syarat: incentive-skema-versi.sql, lalu incentive-lingkup-brand.sql.
 
 INSERT INTO incentive_scheme_settings (scheme, updated_by, updated_at)
 VALUES ('{
@@ -72,7 +33,6 @@ VALUES ('{
   ]
 }'::jsonb, 'Proposal 2026 revisi Direktur (SQL)', NOW());
 
--- ── Periksa: kelima kelompok persen harus 100, dan Manager = SPV/2 ─────────
 WITH terbaru AS (
   SELECT scheme FROM incentive_scheme_settings ORDER BY updated_at DESC LIMIT 1
 )

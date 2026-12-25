@@ -1,7 +1,5 @@
--- Atasan per user (user_supervisor_mappings) kini MENGGANTIKAN atasan grup (division_supervisor_mappings)
--- untuk lingkup bawahan dan CC WA. Cegah baris ganda dan user menjadi atasan dirinya sendiri.
--- Aman dijalankan ulang. Batal: alter table public.user_supervisor_mappings drop constraint user_supervisor_mappings_user_supervisor_unik,
---   drop constraint user_supervisor_mappings_bukan_diri_sendiri;
+-- Satu atasan langsung per user.
+
 delete from public.user_supervisor_mappings a
   using public.user_supervisor_mappings b
   where a.user_id = b.user_id and a.supervisor_id = b.supervisor_id and a.ctid > b.ctid;

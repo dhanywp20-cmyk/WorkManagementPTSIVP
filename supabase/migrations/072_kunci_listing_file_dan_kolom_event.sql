@@ -1,15 +1,4 @@
--- 072: hasil audit keamanan 12 Nov 2026.
---
--- 1) Bucket project-files, ticket-photos, reminder-photos: daftar isi (list) bisa ditarik TANPA login memakai
---    anon key yang tertanam di aplikasi (terverifikasi 450 objek terlihat sebagai anon). Sekarang SELECT pada
---    storage.objects wajib login. Link publik (/object/public/...) tidak lewat RLS, jadi gambar & lampiran yang
---    sudah tampil di aplikasi tetap terbuka seperti biasa. Aplikasi tidak memakai list()/download() bucket ini.
--- 2) users.daftar_via_event & users.pts_daerah belum dikunci trigger: akun event bisa mengubah daftar_via_event
---    miliknya menjadi false dan lepas dari pembatasan baca daftar user. Kedua kolom kini hanya bisa diubah server
---    (service role, lewat /api/admin/users & /api/auth/register).
---
--- Batal: buat ulang policy lama dengan using (bucket_id = '<bucket>') untuk role public, dan hapus dua baris
--- daftar_via_event / pts_daerah dari guard_users_privileged_columns().
+-- Pembatasan daftar berkas Storage dan kolom data event.
 
 drop policy if exists "Allow public select" on storage.objects;
 drop policy if exists "Public Access" on storage.objects;

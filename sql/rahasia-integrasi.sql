@@ -1,39 +1,4 @@
--- ============================================================================
---  TABEL RAHASIA INTEGRASI - token disimpan di basis data, TANPA bisa dibaca
---  dari peramban
--- ============================================================================
---
---  MASALAH YANG DIJAWAB
---
---  Token gateway (Fonnte untuk WhatsApp, bot Telegram) perlu bisa diatur dari
---  Admin Panel supaya tidak ada lagi langkah manual di dashboard Supabase atau
---  Vercel. Tapi ia TIDAK BOLEH tersimpan di app_settings.
---
---  Kenapa tidak boleh, walau Admin Panel hanya tampil untuk admin:
---
---      Menu yang disembunyikan bukan penjagaan. app_settings dibaca lewat
---      PostgREST memakai anon key, dan anon key itu ikut ter-bundle ke setiap
---      peramban yang membuka platform. Siapa pun bisa mengambilnya dari
---      DevTools lalu memanggil PostgREST LANGSUNG - tanpa lewat halaman,
---      tanpa lewat menu, tanpa perlu jadi admin. Persis begitulah token
---      WhatsApp sebelumnya terbaca.
---
---  CARA BERKAS INI MENJAWABNYA
---
---  Tabel di bawah menyalakan RLS TANPA SATU PUN POLICY. Di Postgres itu
---  berarti tertutup rapat: setiap perintah dari role anon maupun
---  authenticated ditolak, karena tidak ada policy yang mengizinkannya.
---  Yang bisa masuk hanya service_role, yang melewati RLS - dan kunci
---  service_role hanya ada di sisi server (SUPABASE_SERVICE_ROLE_KEY), tidak
---  pernah dikirim ke peramban.
---
---  Jadi jalurnya: Admin Panel -> route server (/api/integrasi/rahasia) ->
---  penjaga admin -> service_role -> tabel ini. Peramban tidak pernah
---  menerima nilainya; yang dikirim balik ke layar cuma penyamaran seperti
---  "sudah diisi - berakhiran 4f2a".
---
---  AMAN diulang.
--- ============================================================================
+-- Tabel rahasia integrasi yang tidak dapat dibaca dari browser.
 
 CREATE TABLE IF NOT EXISTS rahasia_integrasi (
   kunci            text PRIMARY KEY,
@@ -47,10 +12,6 @@ COMMENT ON TABLE rahasia_integrasi IS
 
 ALTER TABLE rahasia_integrasi ENABLE ROW LEVEL SECURITY;
 
---  Membuang policy apa pun yang mungkin tertinggal. Satu saja policy
---  permissive di tabel ini membatalkan seluruh maksudnya - dan karena policy
---  permissive di-OR-kan, ia tidak akan terlihat sebagai "penurunan" di
---  daftar policy, hanya sebagai satu baris tambahan yang tampak wajar.
 DO $$
 DECLARE r record;
 BEGIN
@@ -62,16 +23,8 @@ BEGIN
   END LOOP;
 END $$;
 
---  Hak tabel dicabut juga, bukan hanya diserahkan ke RLS. Sabuk dan bretel:
---  kalau suatu hari RLS tidak sengaja dimatikan (ALTER TABLE ... DISABLE),
---  pencabutan GRANT ini masih menahan anon. Tanpa ini, mematikan RLS
---  seketika membuka seluruh isinya.
 REVOKE ALL ON rahasia_integrasi FROM anon, authenticated;
 
-
--- ─── Pemeriksaan ─────────────────────────────────────────────────────────────
---  Yang diharapkan: rls_aktif = true, jumlah_policy = 0.
---  jumlah_policy selain 0 berarti ada yang membuka kembali - periksa.
 SELECT c.relname AS tabel,
        c.relrowsecurity AS rls_aktif,
        (SELECT count(*) FROM pg_policies p

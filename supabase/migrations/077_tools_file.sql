@@ -1,14 +1,4 @@
--- MIGRATION 077: berkas tersimpan AV Solution Tools (Kalkulator AV, Checklist Barang, Product Comparison).
---
--- Sebelumnya isian Kalkulator AV (8 sub), Checklist Barang dan draf Product Comparison hanya
--- ada di browser; tidak bisa disimpan, dibuka ulang, diganti (replace) atau disimpan sebagai
--- salinan oleh tim. Satu baris = satu berkas milik satu alat (kolom "alat").
---
--- RLS aktif TANPA policy (sama seperti 029): hanya route server app/api/tools-team/file
--- (service role, sesi & menu diperiksa di server) yang menyentuhnya. Semua yang punya menu
--- Tools Team boleh membaca & membuka; mengubah & menghapus hanya pembuat atau Admin/Full Access.
---
--- Hanya menambah tabel; tidak ada data yang diubah.
+-- AV Solution Tools: berkas tersimpan.
 
 create table if not exists public.tools_file (
   id uuid primary key default gen_random_uuid(),

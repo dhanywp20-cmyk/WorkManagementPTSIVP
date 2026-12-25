@@ -1,11 +1,4 @@
--- 037_rapikan_kebijakan_ganda.sql
---
--- Advisor performa Supabase "multiple_permissive_policies" (40 temuan): kebijakan *_tulis dibuat
--- FOR ALL, sehingga ikut berlaku untuk SELECT di samping *_baca -> tiap SELECT mengevaluasi dua
--- kebijakan. Hak akses TIDAK diubah:
---   - SELECT  : satu kebijakan = (syarat baca) OR (syarat tulis)  -> persis efek sebelumnya
---   - INSERT / UPDATE / DELETE : kebijakan tulis yang sama, dipecah per aksi.
--- Kebijakan RESTRICTIVE (pimpinan_hanya_lihat_*) tidak disentuh.
+-- Penggabungan policy ganda.
 
 do $$
 declare

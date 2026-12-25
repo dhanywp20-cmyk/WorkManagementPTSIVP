@@ -1,4 +1,3 @@
-/** Halaman & route yang terbuka tanpa login - tanpa akun, tanpa menulis apa pun. */
 import { test, expect } from '@playwright/test';
 
 test('/api/health hidup', async ({ request }) => {

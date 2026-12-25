@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# scripts/pecah.sh - Jalankan scripts/ekstrak-jsx.mjs berkali-kali pada satu berkas.
-#
-#   bash scripts/pecah.sh <berkas.tsx> <folder-tujuan> "pola baris awal|NamaKomponen" ...
-#
-# Pola = teks (persis) yang ada di baris awal blok; dicari ulang sebelum tiap ekstraksi karena tiap
-# ekstraksi menambah satu baris impor & menyusutkan blok. Urutkan argumen DARI BAWAH KE ATAS berkas.
 set -e
 F="$1"; DIR="$2"; shift 2
 mkdir -p "$DIR"

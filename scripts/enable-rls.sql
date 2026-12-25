@@ -1,8 +1,4 @@
--- ============================================================
--- SUPABASE ROW LEVEL SECURITY (RLS) — Work Management PTS
--- Jalankan di: Supabase Dashboard → SQL Editor → New Query
--- Script ini skip tabel yang belum ada secara otomatis (safe to re-run)
--- ============================================================
+-- Mengaktifkan Row Level Security pada tabel platform. Tabel yang belum ada dilewati.
 
 DO $$
 DECLARE
@@ -25,7 +21,7 @@ DECLARE
   policy_exists boolean;
 BEGIN
   FOREACH tbl IN ARRAY tbls LOOP
-    -- cek apakah tabel ada
+
     SELECT EXISTS (
       SELECT 1 FROM information_schema.tables
       WHERE table_schema = 'public' AND table_name = tbl
@@ -36,10 +32,8 @@ BEGIN
       CONTINUE;
     END IF;
 
-    -- aktifkan RLS
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', tbl);
 
-    -- cek apakah policy sudah ada (aman di-rerun)
     SELECT EXISTS (
       SELECT 1 FROM pg_policies
       WHERE schemaname = 'public'

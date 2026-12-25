@@ -1,5 +1,4 @@
--- sql/rollback-037.sql - KEMBALIKAN kebijakan RLS ke keadaan sebelum migrasi 037 (salinan 2026-10-08).
--- Hanya dipakai bila 037 ternyata mengubah hak akses. Jalankan utuh di SQL Editor Supabase.
+-- Pembatalan migrasi 037: policy RLS kembali ke keadaan sebelumnya.
 
 begin;
 drop policy if exists bpm_baca on public.brand_pic_mappings;

@@ -1,7 +1,4 @@
--- 058 - Catatan pemakaian menu (siapa membuka modul apa) untuk tab Pemakaian di Analytics.
--- Ditulis & dibaca HANYA lewat /api/pemakaian (service role). Peramban tidak bisa menyentuhnya.
--- Satu baris = satu kali modul dibuka; peramban melewatkan modul yang sama dalam 10 menit
--- (lib/pemakaian.ts), jadi pindah-pindah menu tidak membanjiri tabel.
+-- Catatan pemakaian menu.
 
 create table if not exists public.pemakaian_menu (
   id bigserial primary key,

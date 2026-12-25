@@ -1,12 +1,4 @@
--- 077 - Issue Log harian lintas proyek (mis. "BPKP 33 Kota" = 3 proyek Project Progress).
---
---  isu_grup    : wadah yang menggabungkan beberapa checklist_proyek; lokasinya = checklist_daftar
---                dari proyek-proyek itu. Punya link share hanya-lihat sendiri (share_token).
---  isu_log     : satu baris = satu isu di satu lokasi, dengan status Open/On Progress/Pending/Solved.
---  isu_riwayat : jejak tiap perubahan (dibuat, ganti status, update action) - siapa & kapan.
---
---  Semua akses lewat route server (service_role). Tabel dikunci dari anon/authenticated,
---  sama seperti tabel checklist_* (025).
+-- Issue Log harian lintas proyek.
 
 create table if not exists public.isu_grup (
   id               uuid primary key default gen_random_uuid(),
@@ -52,7 +44,7 @@ create table if not exists public.isu_log (
 create table if not exists public.isu_riwayat (
   id          uuid primary key default gen_random_uuid(),
   isu_id      uuid not null references public.isu_log(id) on delete cascade,
-  aksi        text not null,          -- dibuat | status | action | ubah
+  aksi        text not null,
   dari        text,
   ke          text,
   keterangan  text not null default '',

@@ -1,10 +1,4 @@
--- 051 - Kelas Eksternal: mode mulai (auto / dimulai admin) + catatan pelanggaran per percobaan.
---
--- mode_mulai 'admin': peserta mendaftar lalu menunggu; admin menekan Mulai -> dimulai_pada terisi
--- dan SEMUA peserta berbatas waktu yang sama (dimulai_pada + timer). Akhiri = tutup_pada sekarang.
--- Pelanggaran (pindah tab, keluar jendela, salin/tempel/klik kanan) dilaporkan peramban peserta,
--- dicatat di lc_eks_hasil: jumlah per jenis + log (maks 100 baris). batas_pelanggaran: bila tercapai
--- jawaban dikirim otomatis; NULL = hanya dicatat. Tabel tetap terkunci dari peramban (migrasi 050).
+-- Kelas Eksternal: mode mulai dan catatan pelanggaran.
 
 ALTER TABLE public.lc_eks_kelas
   ADD COLUMN IF NOT EXISTS mode_mulai text NOT NULL DEFAULT 'auto',
@@ -29,8 +23,6 @@ DO $$ BEGIN
   ALTER TABLE public.lc_eks_hasil ADD CONSTRAINT lc_eks_hasil_dikirim_otomatis_check CHECK (dikirim_otomatis IS NULL OR dikirim_otomatis IN ('waktu', 'pelanggaran', 'diakhiri'));
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
--- Tambah satu pelanggaran secara atomik (dua laporan bersamaan tidak saling menimpa).
--- Mengembalikan total pelanggaran percobaan itu; NULL bila percobaan tidak terbuka.
 CREATE OR REPLACE FUNCTION public.lc_eks_catat_pelanggaran(p_hasil uuid, p_jenis text)
 RETURNS integer
 LANGUAGE sql

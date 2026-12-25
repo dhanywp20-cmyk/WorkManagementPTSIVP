@@ -1,16 +1,4 @@
--- Ruangan 2+ (Command Center, dst) sekarang bisa punya handler sendiri di
--- dalam project_requests.rooms (JSONB), berbeda dari assign_name/assign_user_id
--- level request (lihat app/form-require-project/_components/shared.ts,
--- getRoomStatus/getRoomAssignName). pr_update lama HANYA mengizinkan penulis
--- yang assign_name-nya (kolom request langsung) cocok dengan JWT - PTS yang
--- di-assign ke ruangan lain (bukan ruangan pertama) akan ditolak diam-diam
--- (0 baris, tanpa error) saat mengklik "Mulai In Progress" / update status di
--- ruangannya sendiri. Ditambahkan jalur baru: cocok kalau id/nama JWT ada di
--- salah satu elemen array rooms sebagai assign_user_id/assign_name.
---
--- Sudah diterapkan langsung ke database produksi via Supabase MCP
--- (frxdbqcojaiosjoghdqk) - berkas ini catatan riwayat, sama seperti
--- sql/*.sql lain di direktori ini.
+-- Request Design Project: handler per ruangan berlaku pada RLS.
 
 CREATE OR REPLACE FUNCTION public.pts_ditugaskan_di_rooms(rooms_json jsonb)
 RETURNS boolean

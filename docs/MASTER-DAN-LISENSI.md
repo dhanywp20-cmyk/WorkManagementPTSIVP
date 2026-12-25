@@ -149,7 +149,7 @@ Paket jual tidak memakai tampilan platform pemilik. Saklar `TEMA_EDISI` di `lib/
 | HP: kepala & nav bawah navy dengan aksen emas | HP: bilah atas putih, kepala beranda zamrud, nav bawah putih dengan pil zamrud |
 | Huruf Plus Jakarta Sans | Huruf Geist |
 
-Bawaan warna & teks login Studio ada di `lib/merek/studio.ts`; pembeli tetap bisa mengubah semuanya di Pengaturan Merek (bagian tampilan berganti nama menjadi **Tampilan Terang & Gelap**). Gaya kerangka ada di `app/tema-studio.css` dan `app/login-studio.css`; semua aturannya diawali `html.tema-studio`, jadi tidak pernah berlaku di server pemilik (`uji/tema-studio.ts` memeriksa ini).
+Bawaan warna & teks login Studio ada di `lib/merek/studio.ts`; pembeli tetap bisa mengubah semuanya di Pengaturan Merek (bagian tampilan berganti nama menjadi **Tampilan Terang & Gelap**). Gaya kerangka ada di `app/gaya/tema/studio.css` dan `app/gaya/login/login-studio.css`; semua aturannya diawali `html.tema-studio`, jadi tidak pernah berlaku di server pemilik (`uji/tema-studio.ts` memeriksa ini).
 
 Untuk melihat template Studio di komputer sendiri tanpa membuat ZIP, tambahkan `NEXT_PUBLIC_PRATINJAU_STUDIO=1` ke `.env.local`, lalu jalankan ulang `npm run dev`. Jangan pasang variabel ini di server pemilik.
 

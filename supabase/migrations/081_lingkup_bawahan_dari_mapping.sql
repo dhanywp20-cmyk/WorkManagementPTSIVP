@@ -1,13 +1,4 @@
--- Atasan hanya melihat data bawahan yang DI-MAPPING kepadanya:
---   * mapping per user (user_supervisor_mappings), atau
---   * mapping grup (division_supervisor_mappings): anggota guest grup itu yang jabatannya lebih rendah
---     dan TIDAK punya mapping per user (mapping per user mengalahkan grup),
---   * berantai mengikuti mapping (maks 10 tingkat).
--- Logika sama dengan pilihBawahan di lib/atasan.ts. Dipakai RLS tickets, reminders, project_requests
--- supaya atasan bisa membaca tiket / jadwal / request tim yang di-mapping, termasuk yang berada di divisi lain.
--- Juga mengisi users.atasan_id (Struktur Organisasi) yang masih kosong dari mapping per user tunggal.
--- Aman dijalankan ulang. Batal: kembalikan qual tk_select / rm_select / pr_select seperti di 03 Nov
---   (tanpa klausa bawahan_*), lalu drop function bawahan_saya, bawahan_nama_saya, bawahan_username_saya.
+-- Lingkup bawahan mengikuti pemetaan atasan.
 
 create or replace function public.bawahan_saya()
 returns uuid[]
