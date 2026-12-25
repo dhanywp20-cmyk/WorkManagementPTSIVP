@@ -6,6 +6,9 @@
     "app/api/project-progress/ai-checklist/route.ts": {
       "maxDuration": 60
     },
+    "app/api/cron/*/route.ts": {
+      "maxDuration": 60
+    },
     "app/api/**/route.ts": {
       "maxDuration": 30
     }

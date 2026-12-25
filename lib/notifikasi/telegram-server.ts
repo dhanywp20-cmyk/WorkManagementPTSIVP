@@ -2,6 +2,7 @@ import { createHmac } from 'crypto';
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
 import { getAdminClient } from '@/lib/supabase/admin';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
+import { BATAS_KIRIM_MS } from '@/lib/notifikasi/batas-kirim';
 import { normalkanNomor } from '@/lib/notifikasi/telegram-pribadi';
 
 export function kodeHubungTelegram(userId: string, tokenBot: string): string {
@@ -14,7 +15,7 @@ export async function kirimTelegramKeChat(chatId: string, pesan: string): Promis
   try {
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text: pesan.trim() }),
+      body: JSON.stringify({ chat_id: chatId, text: pesan.trim() }), signal: AbortSignal.timeout(BATAS_KIRIM_MS),
     });
     const j = await r.json() as { ok?: boolean; description?: string };
     return j?.ok ? { ok: true } : { ok: false, alasan: j?.description ?? 'Telegram menolak pesan.' };

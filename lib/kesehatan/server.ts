@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaPengaturan, kanalUntuk } from '@/lib/notifikasi/pengaturan';
+import { kirimTelegramKeChat } from '@/lib/notifikasi/telegram-server';
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
 import { KUNCI_CRON_TERAKHIR, type JejakCron } from '@/lib/sistem/cron-catat';
 import { KUNCI_BRIEFING, rapikanBriefing } from '@/lib/notifikasi/briefing-pagi';
@@ -76,17 +77,9 @@ export async function kirimAlertKesehatan(db: SupabaseClient): Promise<{ merah: 
     const tujuan = Array.from(new Set(((admin ?? []) as { telegram_chat_id: string | null }[]).map(a => a.telegram_chat_id).filter((x): x is string => !!x)));
     if (!tujuan.length) return { merah: merah.length, terkirim: 0, alasan: 'tidak ada admin dengan Telegram tertaut' };
 
-    let terkirim = 0;
     const teks = pesanAlert(merah);
-    for (const chat of tujuan) {
-      try {
-        const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: chat, text: teks }),
-        });
-        if ((await r.json().catch(() => ({})))?.ok) terkirim++;
-      } catch {  }
-    }
+    const balasan = await Promise.all(tujuan.map(chat => kirimTelegramKeChat(chat, teks)));
+    const terkirim = balasan.filter(b => b.ok).length;
     if (terkirim) await db.from('app_settings').upsert({ key: KUNCI_ALERT_TERAKHIR, value: { sidik, waktu: new Date().toISOString() } }, { onConflict: 'key' });
     return { merah: merah.length, terkirim };
   } catch (e) {

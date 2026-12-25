@@ -13,6 +13,7 @@ import { hariDari, tanggalISO } from './_briefing/waktu';
 import { kirimAlertKesehatan } from '@/lib/kesehatan/server';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 const HARI_KE_DEPAN = 3;
 

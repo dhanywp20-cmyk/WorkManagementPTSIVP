@@ -6,11 +6,16 @@ import { catatCron } from '@/lib/sistem/cron-catat';
 import { kirimAlertKesehatan } from '@/lib/kesehatan/server';
 import { pesanGalat } from '@/lib/galat/pesan';
 import { SLA_JAM, SLA_JAM_BAWAAN, STATUS_DIPANTAU_SLA } from '@/lib/tiket/sla';
+import { msStempel } from '@/lib/tiket/tenggat';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 const ESCALATION_HOURS = SLA_JAM;
 const DEFAULT_HOURS = SLA_JAM_BAWAAN;
+const SERENTAK = 4;
+const BATAS_MULAI_MS = 35_000;
+const JEDA_ULANG_MS = 20 * 3_600_000;
 
 function isAuthorized(request: NextRequest): boolean {
   const secret = process.env.CRON_SECRET;
@@ -50,7 +55,7 @@ async function jalankanCron() {
       bersihkanNotifLama(supabase).catch(() => 0),
     ]);
     await catatCron(supabase, 'escalate', true,
-      `${hasil.escalated} ticket dieskalasi (WA ${hasil.whatsapp}, Telegram ${hasil.telegram}, gagal ${hasil.gagal}) · ${dibersihkan} catatan login lama · ${notifDibersihkan} notifikasi dibaca >90 hari dibersihkan`);
+      `${hasil.escalated} ticket dieskalasi${hasil.tertunda ? `, ${hasil.tertunda} ditunda ke putaran berikutnya` : ''} (WA ${hasil.whatsapp}, Telegram ${hasil.telegram}, gagal ${hasil.gagal}) · ${dibersihkan} catatan login lama · ${notifDibersihkan} notifikasi dibaca >90 hari dibersihkan`);
     const alert = await kirimAlertKesehatan(supabase);
     return { ...hasil, loginDibersihkan: dibersihkan, notifDibersihkan, alertKesehatan: alert };
   } catch (e) {
@@ -59,75 +64,83 @@ async function jalankanCron() {
   }
 }
 
-async function runEscalation(supabase: ReturnType<typeof klienCron>) {
+type TiketDipantau = {
+  id: string; project_name: string; issue_case: string; assign_name: string | null; status: string | null; priority: string | null;
+  created_at: string; escalation_notified_at: string | null; activity_logs: { created_at: string }[] | null;
+};
+type Penerima = TujuanNotif & { full_name?: string | null };
 
-  const { data: tickets } = await supabase
+function jamIdle(t: TiketDipantau, kini: number): number {
+  const log = (t.activity_logs ?? []).map(l => msStempel(l.created_at)).filter(Number.isFinite);
+  return (kini - (log.length ? Math.max(...log) : msStempel(t.created_at))) / 3_600_000;
+}
+
+function perluDikabari(t: TiketDipantau, kini: number): boolean {
+  if (!(jamIdle(t, kini) >= (ESCALATION_HOURS[t.priority ?? 'Medium'] ?? DEFAULT_HOURS))) return false;
+  return !t.escalation_notified_at || kini - msStempel(t.escalation_notified_at) >= JEDA_ULANG_MS;
+}
+
+function pesanEskalasi(t: TiketDipantau, kini: number): string {
+  const jam = jamIdle(t, kini);
+  const lama = jam < 1 ? `${Math.round(jam * 60)} menit` : `${Math.floor(jam)} jam`;
+  return [
+    `⚠️ *[ESKALASI] Tiket Idle ${lama}*`,
+    '━━━━━━━━━━━━━━━━━━',
+    `📌 *Project :* ${t.project_name}`,
+    `⚠️ *Issue   :* ${t.issue_case}`,
+    `🔴 *Status  :* ${t.status}`,
+    `👷 *Handler :* ${t.assign_name || '-'}`,
+    `⏱️ *Idle    :* ${lama}`,
+    '━━━━━━━━━━━━━━━━━━',
+    'Mohon segera ditindaklanjuti.',
+    `🔗 ${appLink()}`,
+  ].join('\n');
+}
+
+async function muatPenerima(supabase: ReturnType<typeof klienCron>, daftar: TiketDipantau[]) {
+  const nama = Array.from(new Set(daftar.map(t => t.assign_name).filter((n): n is string => !!n)));
+  const [handler, admin] = await Promise.all([
+    nama.length ? supabase.from('users').select('full_name, phone_number, telegram_chat_id').in('full_name', nama) : Promise.resolve({ data: [], error: null }),
+    supabase.from('users').select('phone_number, telegram_chat_id').or('role.in.(admin,superadmin),access_level.eq.full'),
+  ]);
+  const galat = handler.error ?? admin.error;
+  if (galat) throw new Error(`Daftar penerima tidak terbaca: ${galat.message}`);
+  const senama = (n: string | null) => ((handler.data ?? []) as Penerima[]).filter(u => u.full_name === n);
+  return (t: TiketDipantau): TujuanNotif[] => {
+    const milik = senama(t.assign_name);
+    return [...(milik.length === 1 ? milik : []), ...((admin.data ?? []) as Penerima[])];
+  };
+}
+
+async function runEscalation(supabase: ReturnType<typeof klienCron>) {
+  const mulai = Date.now();
+  const { data, error } = await supabase
     .from('tickets')
     .select('id, project_name, issue_case, assign_name, status, priority, created_at, escalation_notified_at, activity_logs(created_at)')
-    .in('status', STATUS_DIPANTAU_SLA);
+    .in('status', STATUS_DIPANTAU_SLA)
+    .not('is_deleted', 'is', true);
+  if (error) throw new Error(`Daftar ticket tidak terbaca: ${error.message}`);
 
   const kiriman = { whatsapp: 0, telegram: 0, gagal: 0 };
-  if (!tickets?.length) return { escalated: 0, ...kiriman };
+  const antre = ((data ?? []) as TiketDipantau[]).filter(t => perluDikabari(t, mulai))
+    .sort((a, b) => jamIdle(b, mulai) - jamIdle(a, mulai));
+  if (!antre.length) return { escalated: 0, tertunda: 0, ...kiriman };
 
-  const now = Date.now();
-  const escalatedIds: string[] = [];
-
-  for (const ticket of tickets) {
-    const threshold = ESCALATION_HOURS[ticket.priority ?? 'Medium'] ?? DEFAULT_HOURS;
-    const logs = (ticket.activity_logs ?? []) as { created_at: string }[];
-    const lastActivity = logs.length
-      ? Math.max(...logs.map(l => new Date(l.created_at).getTime()))
-      : new Date(ticket.created_at).getTime();
-
-    const hoursIdle = (now - lastActivity) / 3_600_000;
-    if (hoursIdle < threshold) continue;
-
-    if (ticket.escalation_notified_at) {
-      const lastEsc = new Date(ticket.escalation_notified_at).getTime();
-      if (now - lastEsc < 24 * 3_600_000) continue;
+  const penerimaTiket = await muatPenerima(supabase, antre);
+  const ids: string[] = [];
+  const kerja = async () => {
+    while (antre.length && Date.now() - mulai < BATAS_MULAI_MS) {
+      const tiket = antre.shift()!;
+      const h = await kirimNotifServer(penerimaTiket(tiket), pesanEskalasi(tiket, mulai), 'system.overdue_escalation');
+      kiriman.whatsapp += h.whatsapp; kiriman.telegram += h.telegram; kiriman.gagal += h.gagal;
+      const { error: gagalCatat } = await supabase.from('tickets')
+        .update({ escalation_notified_at: new Date().toISOString() }).eq('id', tiket.id);
+      if (gagalCatat) console.error(`[eskalasi] waktu kabar ticket ${tiket.id} tidak tercatat: ${gagalCatat.message}`);
+      ids.push(tiket.id);
     }
-
-    const { data: handlerUser } = await supabase
-      .from('users')
-      .select('phone_number, telegram_chat_id')
-      .eq('full_name', ticket.assign_name)
-      .maybeSingle();
-
-    const { data: admins } = await supabase
-      .from('users')
-      .select('phone_number, telegram_chat_id')
-      .or('role.in.(admin,superadmin),access_level.eq.full');
-
-    const hoursStr = hoursIdle < 1
-      ? `${Math.round(hoursIdle * 60)} menit`
-      : `${Math.floor(hoursIdle)} jam`;
-
-    const waMsg = [
-      `⚠️ *[ESKALASI] Tiket Idle ${hoursStr}*`,
-      '━━━━━━━━━━━━━━━━━━',
-      `📌 *Project :* ${ticket.project_name}`,
-      `⚠️ *Issue   :* ${ticket.issue_case}`,
-      `🔴 *Status  :* ${ticket.status}`,
-      `👷 *Handler :* ${ticket.assign_name || '-'}`,
-      `⏱️ *Idle    :* ${hoursStr}`,
-      '━━━━━━━━━━━━━━━━━━',
-      'Mohon segera ditindaklanjuti.',
-      `🔗 ${appLink()}`,
-    ].join('\n');
-
-    const tujuan: TujuanNotif[] = [...(handlerUser ? [handlerUser] : []), ...(admins ?? [])];
-    const h = await kirimNotifServer(tujuan, waMsg, 'system.overdue_escalation');
-    kiriman.whatsapp += h.whatsapp; kiriman.telegram += h.telegram; kiriman.gagal += h.gagal;
-
-    await supabase
-      .from('tickets')
-      .update({ escalation_notified_at: new Date().toISOString() })
-      .eq('id', ticket.id);
-
-    escalatedIds.push(ticket.id);
-  }
-
-  return { escalated: escalatedIds.length, ids: escalatedIds, ...kiriman };
+  };
+  await Promise.all(Array.from({ length: SERENTAK }, kerja));
+  return { escalated: ids.length, tertunda: antre.length, ids, ...kiriman };
 }
 
 export async function GET(request: NextRequest) {

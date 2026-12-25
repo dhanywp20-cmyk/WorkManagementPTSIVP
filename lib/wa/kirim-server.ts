@@ -1,6 +1,7 @@
 
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
 import { getAdminClient } from '@/lib/supabase/admin';
+import { BATAS_KIRIM_MS } from '@/lib/notifikasi/batas-kirim';
 import { penyediaWA, type PenyediaWA } from '@/lib/notifikasi/penyedia-wa';
 
 export interface HasilWA {
@@ -27,6 +28,7 @@ async function bacaKonfig(): Promise<KonfigWA> {
 }
 
 const GRAPH = 'https://graph.facebook.com/v21.0';
+const batasWaktu = () => AbortSignal.timeout(BATAS_KIRIM_MS);
 
 export async function cekKoneksiWA(): Promise<HasilWA> {
   const { penyedia, config } = await bacaKonfig();
@@ -40,7 +42,7 @@ export async function cekKoneksiWA(): Promise<HasilWA> {
     if (!token) return { ok: false, alasan: 'Token Fonnte belum diisi.' };
     try {
       const r = await fetch('https://api.fonnte.com/device', {
-        method: 'POST', headers: { Authorization: token },
+        method: 'POST', headers: { Authorization: token }, signal: batasWaktu(),
       });
       const j = await r.json() as { status?: boolean; reason?: string; device?: string; name?: string };
       if (j?.status === false) return { ok: false, alasan: j?.reason ?? 'Token ditolak Fonnte.' };
@@ -57,7 +59,7 @@ export async function cekKoneksiWA(): Promise<HasilWA> {
     if (!id) return { ok: false, alasan: 'Phone Number ID belum diisi.' };
     try {
       const r = await fetch(`${GRAPH}/${encodeURIComponent(id)}?fields=verified_name,display_phone_number`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}` }, signal: batasWaktu(),
       });
       const j = await r.json() as {
         error?: { message?: string }; verified_name?: string; display_phone_number?: string;
@@ -88,7 +90,7 @@ export async function kirimWA(target: string, pesan: string): Promise<HasilWA> {
       const r = await fetch('https://api.fonnte.com/send', {
         method: 'POST',
         headers: { Authorization: token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ target: nomor, message: isi }),
+        body: JSON.stringify({ target: nomor, message: isi }), signal: batasWaktu(),
       });
       const j = await r.json() as { status?: boolean; reason?: string };
       if (j?.status === false) return { ok: false, alasan: j?.reason ?? 'Fonnte menolak pesan.' };
@@ -114,6 +116,7 @@ export async function kirimWA(target: string, pesan: string): Promise<HasilWA> {
           type: 'text',
           text: { preview_url: false, body: isi },
         }),
+        signal: batasWaktu(),
       });
       const j = await r.json() as { error?: { message?: string; error_data?: { details?: string } } };
       if (j?.error) {
@@ -136,7 +139,7 @@ export async function kirimWA(target: string, pesan: string): Promise<HasilWA> {
           'Content-Type': 'application/json',
           ...(token ? { Authorization: token } : {}),
         },
-        body: JSON.stringify({ target: nomor, message: isi }),
+        body: JSON.stringify({ target: nomor, message: isi }), signal: batasWaktu(),
       });
       if (!r.ok) return { ok: false, alasan: `Endpoint membalas HTTP ${r.status}.` };
       return { ok: true };
