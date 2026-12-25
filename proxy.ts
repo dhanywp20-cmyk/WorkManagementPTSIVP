@@ -32,7 +32,6 @@ const PUBLIC_EXACT = [
   '/api/auth/logout',
   '/api/auth/forgot-password',
   '/api/auth/verify-otp',
-  '/api/auth/hash',
   '/api/auth/session',
   '/api/auth/set-credential',
   '/api/auth/register',

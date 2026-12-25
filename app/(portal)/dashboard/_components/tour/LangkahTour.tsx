@@ -152,7 +152,7 @@ export const ALL_STEPS: TourStep[] = [
   {
     id: 'done', menuKey: null, icon: '✅',
     title: 'Panduan selesai',
-    desc: 'Panduan ini dapat dibuka kembali dari menu bantuan. Pilih menu di sidebar untuk memulai.',
+    desc: 'Panduan ini dapat dibuka kembali dari Asisten Platform, tab Panduan. Pilih menu di sidebar untuk memulai.',
     color: '#be123c', accentBg: 'linear-gradient(135deg,#fff1f2,#fecdd3)',
   },
 ];
