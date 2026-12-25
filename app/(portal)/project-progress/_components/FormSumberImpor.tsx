@@ -2,9 +2,9 @@
 
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 import { FileSpreadsheet, FileText, Download, Loader2, Sparkles, Upload, X } from 'lucide-react';
-import { NETRAL } from '@/lib/desain';
+import { NETRAL } from '@/lib/tampilan/token';
 import { type DraftChecklist } from '@/lib/checklist/inti';
-import { TEMA, fontAngka } from './tampilan';
+import { TEMA, fontAngka } from './Tampilan';
 import { ukuran, CONTOH_TEKS } from './ModalImpor';
 import type { Tab } from './ModalImpor';
 

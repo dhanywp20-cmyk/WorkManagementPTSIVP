@@ -1,6 +1,6 @@
 'use client';
 import type { MenuItem } from '../dashboard/_components/shared';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 
 type ItemMenu = MenuItem['items'][0];
 

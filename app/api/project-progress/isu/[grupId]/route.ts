@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { NO_STORE, ambilAkun, galat, tokenBaru } from '@/lib/checklist/server';
 import { KOLOM_GRUP, hakIsu, isianGrup, muatGrup, muatLokasi, muatSemuaIsu } from '@/lib/isu/server';
-import { rapikanLatarShare } from '@/lib/share-latar';
+import { rapikanLatarShare } from '@/lib/proyek/share-latar';
 import type { TablesUpdate } from '@/types/database';
 
 export const dynamic = 'force-dynamic';

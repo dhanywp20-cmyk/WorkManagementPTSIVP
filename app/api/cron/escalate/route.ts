@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { kirimNotifServer, type TujuanNotif } from '@/lib/notifikasi/kirim-server';
-import { appLink } from '@/lib/app-url';
-import { catatCron } from '@/lib/cron-catat';
+import { appLink } from '@/lib/sistem/app-url';
+import { catatCron } from '@/lib/sistem/cron-catat';
 import { kirimAlertKesehatan } from '@/lib/kesehatan/server';
 import { pesanGalat } from '@/lib/galat/pesan';
 import { SLA_JAM, SLA_JAM_BAWAAN, STATUS_DIPANTAU_SLA } from '@/lib/tiket/sla';

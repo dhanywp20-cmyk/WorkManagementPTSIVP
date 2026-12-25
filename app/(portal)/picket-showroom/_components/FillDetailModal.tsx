@@ -1,14 +1,14 @@
 'use client';
 import type { TablesUpdate } from '@/types/database';
-import { denganNilai, useDaftarPilihan } from '@/lib/daftar-pilihan';
+import { denganNilai, useDaftarPilihan } from '@/lib/pengaturan/daftar-pilihan';
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { useDivisiSales } from '@/lib/merek/inti';
-import { ModalPortal, ConfirmDialog, type ConfirmState } from '@/components/shared';
+import { ModalPortal, ConfirmDialog, type ConfirmState } from '@/components';
 import { PiketRow, KegiatanEntry, JenisKegiatan, UserRow, ProdukLain, DAY_COLOR, TEAM_LABEL } from './shared';
 import { useKelompokPTS, namaKelompokPTS, labelKelompokPTS } from '@/lib/kelompok/inti';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 interface KFEntry {
   id?:string; jenis_kegiatan:JenisKegiatan; jam_mulai:string; jam_selesai:string; produk:string[];

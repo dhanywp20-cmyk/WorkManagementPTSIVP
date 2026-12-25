@@ -62,7 +62,7 @@ Diperiksa langsung ke `pg_policies`/`pg_constraint`/trigger produksi (baca-saja)
 
 Metodologi: dibaca middleware, `lib/auth/sesi.ts`, `lib/auth/server.ts`, `lib/auth/db-token.ts`,
 `lib/auth/penjaga-admin.ts`, seluruh 22 route di `app/api/*`, arsitektur JWT/RLS
-(`lib/supabase.ts`), lalu didelegasikan 3 sub-audit paralel untuk modul besar
+(`lib/supabase/klien.ts`), lalu didelegasikan 3 sub-audit paralel untuk modul besar
 (Ticketing+Services+Reminder; Incentive PTS+Admin Panel; Project
 Progress+Require Project+Tech Note+Daily Report+Picket Showroom). Setiap
 temuan RLS diverifikasi ulang terhadap **kronologi git** (bukan cuma isi file)
@@ -224,7 +224,7 @@ Note langsung `approved` tanpa direview siapa pun — bisa dipakai memalsukan pe
 ## High Findings — P1
 
 ### P1-1 — `supabaseServices` (basis data lintas-organisasi) dipanggil client tanpa identitas apa pun
-**Module**: Ticketing (Team Services) · **File**: `lib/supabase.ts:139-142`, pemanggil di `app/ticketing/page.tsx:1631-1736,1980-1982,2189-2201,2332-2427`
+**Module**: Ticketing (Team Services) · **File**: `lib/supabase/klien.ts:139-142`, pemanggil di `app/ticketing/page.tsx:1631-1736,1980-1982,2189-2201,2332-2427`
 Client dibuat dengan anon key polos (`NEXT_PUBLIC_SUPABASE_SERVICES_ANON_KEY`, ikut ter-bundle ke JS browser), sengaja tanpa token identitas — otorisasi sepenuhnya bergantung RLS proyek Supabase Services yang **terpisah dan di luar repo ini**, tidak bisa diverifikasi dari sini. Siapa pun yang mengekstrak anon key itu dari bundle JS publik bisa memanggil PostgREST proyek Services langsung. **Rekomendasi**: audit terpisah untuk RLS proyek Supabase Services — prasyarat untuk menyimpulkan keparahan sesungguhnya.
 
 ### P1-2 — `reminders.status` tanpa CHECK constraint di DB

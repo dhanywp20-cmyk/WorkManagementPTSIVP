@@ -1,6 +1,6 @@
 'use client';
 
-import { KotakInfo, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components/shared';
+import { KotakInfo, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components';
 import { ReviewForm } from './shared';
 
 export interface ModalHapusReviewProps {

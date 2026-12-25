@@ -1,4 +1,4 @@
-import type { Lembar, Seksi } from '../lembar-cetak';
+import type { Lembar, Seksi } from '../dokumen/lembar-cetak';
 
 export const BATAS_HASIL = { judul: 120, catatan: 500, ringkasan: 4000, teks: 300, seksi: 12, baris: 200, kolom: 12 } as const;
 

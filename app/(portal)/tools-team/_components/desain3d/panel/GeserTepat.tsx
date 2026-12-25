@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { geserTepat } from '../inti';
-import type { AlatDesain } from './alat';
+import type { AlatDesain } from './alat/daftar-alat';
 
 export function GeserTepat({ a, awal, onTutup }: { a: AlatDesain; awal: string; onTutup: () => void }) {
   const { batas, pilihLain, setBenda, sumbuGeserRef, terpilih } = a.K;

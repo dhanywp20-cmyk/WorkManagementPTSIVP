@@ -1,7 +1,7 @@
 'use client';
 
-import { NewFormModal } from '../Modals';
-import { useKonteksFormBaru } from './konteks-form-baru';
+import { NewFormModal } from '../form-baru/NewFormModal';
+import { useKonteksFormBaru } from './KonteksFormBaru';
 
 export function BlokFormBaru() {
   const k = useKonteksFormBaru();

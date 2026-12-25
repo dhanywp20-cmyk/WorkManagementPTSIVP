@@ -1,5 +1,5 @@
 'use client';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { AturObjek } from './AturObjek';
 import { AturDisplay } from './benda/AturDisplay';
 import { AturRak } from './benda/AturRak';

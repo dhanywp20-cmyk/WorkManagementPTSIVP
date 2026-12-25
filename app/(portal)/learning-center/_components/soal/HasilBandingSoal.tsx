@@ -1,7 +1,7 @@
 'use client';
 
-import { IkonTeks } from '@/components/shared/Ikon';
-import type { SisiBanding } from '../QuestionsPage';
+import { IkonTeks } from '@/components/ui/Ikon';
+import type { SisiBanding } from './QuestionsPage';
 
 export interface HasilBandingSoalProps {
   generating: boolean;

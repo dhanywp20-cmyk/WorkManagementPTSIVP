@@ -1,10 +1,10 @@
-import { POLA_ID } from '@/lib/id-sah';
+import { POLA_ID } from '@/lib/umum/id-sah';
 import type { Json } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { hasFullAccess } from '@/lib/constants';
-import { pimpinanDiDb, PESAN_HANYA_LIHAT } from '@/lib/pimpinan';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { pimpinanDiDb, PESAN_HANYA_LIHAT } from '@/lib/pengguna/pimpinan';
 import { bersihkanDok, tanpaFoto } from '@/lib/sld/dok';
 import { semuaPerangkat } from '@/lib/sld/ruang';
 

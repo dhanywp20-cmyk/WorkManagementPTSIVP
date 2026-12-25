@@ -1,5 +1,5 @@
 import { getCategoryType, REVIEW_TRIGGER_CATEGORIES } from '@/app/(portal)/form-review/_components/shared';
-import { hitungReviewMenggantung } from '@/lib/form-review-gate';
+import { hitungReviewMenggantung } from '@/lib/review/gerbang-review';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

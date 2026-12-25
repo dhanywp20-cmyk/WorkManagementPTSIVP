@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { type Bahasa, type KartuBanding, MAKS_PRODUK, MIN_PRODUK, periksaDaftarBerkas, periksaHasil } from '@/lib/perbandingan/inti';
 import { ambilJson, promptSalin, type SumberProduk, teksBertanda } from '@/lib/perbandingan/prompt';
-import { bacaTeksPdf } from './bacaPdf';
+import { bacaTeksPdf } from './baca-pdf';
 import type { Brosur } from './UnggahBrosur';
 
 export interface HasilSusun { data: KartuBanding; dicek: number; terpangkas: string[] }

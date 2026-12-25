@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { DAFTAR_WIDGET, rapikanDasbor, susunBaris } from '../lib/dasbor-widget';
+import { DAFTAR_WIDGET, rapikanDasbor, susunBaris } from '../lib/pengaturan/dasbor-widget';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };
@@ -25,7 +25,7 @@ cek('17 widget terdaftar, kunci unik', DAFTAR_WIDGET.length === 17 && new Set(DA
 console.log('\nTerpasang di dashboard');
 const isi = readFileSync('app/(portal)/dashboard/_components/beranda/IsiBeranda.tsx', 'utf8') + readFileSync('app/(portal)/dashboard/_components/beranda/RincianBento.tsx', 'utf8');
 cek('setiap widget dipakai di dashboard', DAFTAR_WIDGET.every(w => isi.includes(`'${w.kunci}'`) || isi.includes(`.${w.kunci}`) || w.kunci === 'agenda'));
-cek('pengaturan bisa diubah dari Admin Panel', /WidgetDasborInline/.test(readFileSync('app/(portal)/dashboard/_components/modal-admin-panel.tsx', 'utf8')));
+cek('pengaturan bisa diubah dari Admin Panel', /WidgetDasborInline/.test(readFileSync('app/(portal)/dashboard/_components/admin/AdminPanelModal.tsx', 'utf8')));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

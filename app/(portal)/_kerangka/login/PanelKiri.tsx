@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { daftarModulLogin, daftarTeks } from '@/lib/merek/login';
 import type { KonteksLogin } from './jenis';
 import { LogoLogin } from './LogoLogin';

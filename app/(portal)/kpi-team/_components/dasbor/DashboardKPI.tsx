@@ -1,0 +1,159 @@
+'use client';
+import type { PenggunaPortal as User } from '@/lib/pengguna/tipe';
+import { DEFAULT_KPI_SETTINGS, KPISettings } from '@/app/(portal)/kpi-team/_components/shared';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { muatKelompok, namaKelompokPTS } from '@/lib/kelompok/inti';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
+import { supabase } from '@/lib/supabase/klien';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ModalPengaturanDasborKPI } from './ModalPengaturanDasborKPI';
+import { simpanPengaturanKpi } from '../hooks/useSumberKpi';
+import { AuditEntry, KPIData, KPITeamState, Scope } from './TipeDasbor';
+import { useAuditKPI } from '../hooks/useAuditKPI';
+import { useMuatKPI } from '../hooks/useMuatKPI';
+import { IsiDashboardKPI } from './IsiDashboardKPI';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
+
+interface DashboardKPIProps {
+  currentUser: User;
+  renderIsi?: (p: { kpi: KPIData | null; loading: boolean; scope: Scope }) => React.ReactNode;
+}
+
+export default function DashboardKPI({ currentUser: userProp, renderIsi }: DashboardKPIProps) {
+  const userKey = JSON.stringify(userProp);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const currentUser = useMemo(() => userProp, [userKey]);
+  const [scope, setScope]           = useState<Scope>({ kind: 'none' });
+  const [scopeReady, setScopeReady] = useState(false);
+  const [kpi, setKpi]               = useState<KPIData | null>(null);
+  const [audit, setAudit]           = useState<AuditEntry[]>([]);
+  const [loading, setLoading]       = useState(true);
+  const [auditLoading, setAuditLoading] = useState(true);
+  const [tab, ]               = useState<'analytics'>('analytics');
+  const [auditFilter, setAuditFilter] = useState<'all'|'ticket'|'reminder'|'piket'|'user'>('all');
+  const [auditSearch, setAuditSearch] = useState('');
+  const [, setLastRefresh] = useState(new Date());
+  const [, ] = useState<KPITeamState>({
+    members: [],
+    loading: false,
+    editingMember: null,
+    editValues: {},
+    filterYear: new Date().getFullYear(),
+    filterPeriod: '6m',
+    filterStartMonth: new Date().getMonth() < 6 ? 1 : 7,
+    filterTeam: 'all',
+  });
+  const [showSettings, setShowSettings] = useState(false);
+  const [kpiSettings, setKpiSettings] = useState<KPISettings>(DEFAULT_KPI_SETTINGS);
+  const intervalRef = useRef<ReturnType<typeof setInterval>|null>(null);
+
+  useEffect(() => {
+    const loadSettings = async () => {
+      try {
+        const { data } = await supabase.from('kpi_global_settings').select('settings').eq('id', 1).single();
+        if (data?.settings) {
+          setKpiSettings({ ...DEFAULT_KPI_SETTINGS, ...(data.settings as Partial<KPISettings>) });
+          return;
+        }
+      } catch {  }
+      try {
+        const stored = typeof window !== 'undefined' ? localStorage.getItem('kpi_global_settings') : null;
+        if (stored) setKpiSettings({ ...DEFAULT_KPI_SETTINGS, ...JSON.parse(stored) });
+      } catch {  }
+    };
+    loadSettings();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const saveKpiSettings = simpanPengaturanKpi;
+
+  useEffect(() => {
+    (async () => {
+      await muatKelompok();
+      const role   = currentUser.role?.toLowerCase() ?? '';
+      const jabatan = currentUser.jabatan ?? '';
+      const PTS_TYPES = namaKelompokPTS();
+
+      if (['admin','superadmin'].includes(role) || hasFullAccess(currentUser) || isPimpinan(currentUser)) {
+        setScope({ kind: 'admin' }); setScopeReady(true); return;
+      }
+
+      if (role === 'team' && PTS_TYPES.includes(currentUser.team_type ?? '') && jabatan === 'Supervisor') {
+        const { data } = await supabase.from('users').select('full_name')
+          .eq('role','team').eq('team_type', currentUser.team_type ?? '');
+        setScope({
+          kind: 'pts_sup',
+          ptsTeamType: currentUser.team_type ?? '',
+          ptsMemberNames: (data ?? []).map((u) => u.full_name as string),
+        });
+        setScopeReady(true); return;
+      }
+
+      if (role === 'team' || role === 'team_pts') {
+        const hasDashboard = (currentUser.allowed_menus ?? []).includes('dashboard');
+        setScope({ kind: hasDashboard ? 'team' : 'none' }); setScopeReady(true); return;
+      }
+
+      setScope({ kind:'none' }); setScopeReady(true);
+    })();
+  }, [currentUser]);
+
+  const { fetchKPI } = useMuatKPI({ currentUser, scope, scopeReady, setKpi, setLoading });
+
+  const { fetchAudit } = useAuditKPI({ scope, scopeReady, setAudit, setAuditLoading });
+
+  useEffect(() => {
+    if (!scopeReady) return;
+    const segarkan = () => { fetchKPI(); fetchAudit(); setLastRefresh(new Date()); };
+    const mulaiPolling = () => {
+      if (intervalRef.current) return;
+      intervalRef.current = setInterval(segarkan, 3 * 60 * 1000);
+    };
+    const hentikanPolling = () => {
+      if (!intervalRef.current) return;
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    };
+    const saatVisibilitasBerubah = () => {
+      if (document.visibilityState === 'hidden') { hentikanPolling(); return; }
+      segarkan();
+      mulaiPolling();
+    };
+    segarkan();
+    if (document.visibilityState !== 'hidden') mulaiPolling();
+    document.addEventListener('visibilitychange', saatVisibilitasBerubah);
+    return () => {
+      hentikanPolling();
+      document.removeEventListener('visibilitychange', saatVisibilitasBerubah);
+    };
+  }, [scopeReady, fetchKPI, fetchAudit]);
+
+  const filteredAudit = audit.filter(a => {
+    const matchFilter = auditFilter==='all'
+      ||(auditFilter==='ticket'&&a.module==='Ticketing')
+      ||(auditFilter==='reminder'&&a.module==='Reminder')
+      ||(auditFilter==='piket'&&a.module==='Piket')
+      ||(auditFilter==='user'&&a.module==='User');
+    const q=auditSearch.toLowerCase();
+    return matchFilter && (!q||[a.actor,a.target,a.action,a.detail].some(x=>x.toLowerCase().includes(q)));
+  });
+
+  if (!scopeReady) return <InlineSpinner />;
+
+  return (
+    <div className="w-full">
+        {renderIsi
+          ? renderIsi({ kpi, loading, scope })
+          : <IsiDashboardKPI auditFilter={auditFilter} auditLoading={auditLoading} auditSearch={auditSearch} filteredAudit={filteredAudit} kpi={kpi} loading={loading} scope={scope} setAuditFilter={setAuditFilter} setAuditSearch={setAuditSearch} tab={tab} />}
+
+      <ModalPengaturanDasborKPI
+        kpiSettings={kpiSettings} saveKpiSettings={saveKpiSettings} setKpiSettings={setKpiSettings} setShowSettings={setShowSettings} showSettings={showSettings}
+      />
+    </div>
+  );
+}
+export * from './BantuDasbor';
+export * from './PitaRingkas';
+export * from './TipeDasbor';
+export * from './BarisAudit';
+export * from './UbinDasbor';

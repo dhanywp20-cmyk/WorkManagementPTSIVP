@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Plus, Search } from 'lucide-react';
-import { NETRAL } from '@/lib/desain';
+import { NETRAL } from '@/lib/tampilan/token';
 import type { IsuGrup } from '@/lib/isu/inti';
-import { TEMA } from '../tampilan';
+import { TEMA } from '../Tampilan';
 
 export function PilihGrup({ daftar, terpilih, onPilih, onBaru }: {
   daftar: IsuGrup[];

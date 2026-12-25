@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { pastikanAksesPenuh, pastikanMasuk } from '@/lib/auth/penjaga-admin';
 import { MAKS_TOKEN_PER_USER, buatTokenMentah, hashToken, namaSah } from '@/lib/integrasi/token';
 

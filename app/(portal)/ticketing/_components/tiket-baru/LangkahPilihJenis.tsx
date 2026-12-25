@@ -1,7 +1,7 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
-import { Modal, TombolModal } from '@/components/shared';
+import { Ikon } from '@/components/ui/Ikon';
+import { Modal, TombolModal } from '@/components';
 
 export interface LangkahPilihJenisProps {
   onClose: () => void;

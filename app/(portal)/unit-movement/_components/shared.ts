@@ -1,5 +1,5 @@
-import { supabase } from '@/lib/supabase';
-import { compressImage } from '@/lib/image-compress';
+import { supabase } from '@/lib/supabase/klien';
+import { compressImage } from '@/lib/dokumen/kompres-gambar';
 
 export interface User {
   id: string; username: string; password: string;

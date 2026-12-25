@@ -1,6 +1,6 @@
 'use client';
 
-import { useKonteksLaporan } from './konteks-laporan';
+import { useKonteksLaporan } from './KonteksLaporan';
 
 export function FilterLaporanHarian() {
   const k = useKonteksLaporan();

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import type { KunciLogin } from '@/lib/merek/kolom-login';
-import { DaftarKodeCadangan, InputKode2FA, PanelDaftar2FA } from '@/components/shared/DuaFaktor';
+import { DaftarKodeCadangan, InputKode2FA, PanelDaftar2FA } from '@/components/fitur/DuaFaktor';
 
 export interface HasilMasuk { user: Record<string, unknown>; db_token?: string | null; cadangan?: string[]; sisa_cadangan?: number }
 

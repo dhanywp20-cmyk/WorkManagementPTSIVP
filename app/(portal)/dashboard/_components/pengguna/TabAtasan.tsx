@@ -1,12 +1,12 @@
 'use client';
-import { Keterangan } from '@/components/shared/Keterangan';
+import { Keterangan } from '@/components/ui/Keterangan';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { User, JabatanType, JABATAN_CONFIG } from '../shared';
-import { Username } from '@/components/shared';
-import { maskPhone } from '../modal-bersama';
+import { Username } from '@/components';
+import { maskPhone } from '../akun/BantuAkun';
 import React from 'react';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export interface TabAtasanProps {
   ATASAN_JABATAN: ("Staff" | "Supervisor" | "Manager" | "Deputy General Manager" | "General Manager" | "Direktur")[];

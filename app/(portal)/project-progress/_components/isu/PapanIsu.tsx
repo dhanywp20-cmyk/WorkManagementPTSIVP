@@ -1,19 +1,19 @@
 'use client';
 
-import { banyakPilihan, cocokPilihan, gabungPilihan, teksPilihan, tukarPilihanTeks, uraiPilihan } from '@/lib/pilihan-ganda';
+import { banyakPilihan, cocokPilihan, gabungPilihan, teksPilihan, tukarPilihanTeks, uraiPilihan } from '@/lib/kuis/pilihan-ganda';
 import { useMemo, useState, type ReactNode } from 'react';
 import { BarChart3, CalendarDays, ChevronDown, Copy, Layers, MapPin, Package, Search, Tag, Users, X, type LucideIcon } from 'lucide-react';
-import { StatCardGrid, TombolEkspor } from '@/components/shared';
-import { FilterLipat } from '@/components/shared/FilterLipat';
-import { NETRAL } from '@/lib/desain';
-import type { Ekspor } from '@/lib/ekspor-tabel';
+import { StatCardGrid, TombolEkspor } from '@/components';
+import { FilterLipat } from '@/components/ui/FilterLipat';
+import { NETRAL } from '@/lib/tampilan/token';
+import type { Ekspor } from '@/lib/dokumen/ekspor-tabel';
 import {
   PRIORITAS_ISU, STATUS_ISU, URUTAN_STATUS, daftarUpdate, geserTanggal, hariIni, hitungPer, kodeIsu, kunciTeks, labelHari, labelWaktu, pecahProduk,
   ringkasHarian, ringkasLaporan, tanggalSelesai, teksRingkasan, teksSemuaUpdate, umurIsu,
   type Isu, type LokasiIsu, type StatusIsu,
 } from '@/lib/isu/inti';
-import { TEMA, fontAngka } from '../tampilan';
-import { BarisIsu, KepalaDaftarIsu, NavTanggal, TabelKota } from './tampilan-isu';
+import { TEMA, fontAngka } from '../Tampilan';
+import { BarisIsu, KepalaDaftarIsu, NavTanggal, TabelKota } from './TampilanIsu';
 import { StatistikIsu, petaWarna } from './GrafikIsu';
 import { RingkasanLaporan } from './LaporanIsu';
 

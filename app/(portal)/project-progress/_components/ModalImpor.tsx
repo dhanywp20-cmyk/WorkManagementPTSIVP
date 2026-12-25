@@ -1,13 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Modal, TombolModal } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
-import { loadXLSX } from '@/lib/xlsx-loader';
-import { compressImage } from '@/lib/image-compress';
+import { Modal, TombolModal } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
+import { loadXLSX } from '@/lib/dokumen/xlsx-loader';
+import { compressImage } from '@/lib/dokumen/kompres-gambar';
 import { BATAS, type DraftChecklist } from '@/lib/checklist/inti';
 import { bacaBaris, bacaTeks, hitungItemDraft, CONTOH_TEMPLATE } from '@/lib/checklist/inti-baca';
-import { TEMA } from './tampilan';
+import { TEMA } from './Tampilan';
 import { PratinjauImpor } from './PratinjauImpor';
 import { FormSumberImpor } from './FormSumberImpor';
 

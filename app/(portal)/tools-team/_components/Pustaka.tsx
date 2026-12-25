@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { Ikon } from '@/components/shared/Ikon';
-import { JENIS_PUSTAKA, type KelompokPustaka } from '@/lib/pustaka';
+import { Ikon } from '@/components/ui/Ikon';
+import { JENIS_PUSTAKA, type KelompokPustaka } from '@/lib/pustaka/inti';
 import { DaftarPustaka } from './pustaka/DaftarPustaka';
 
 const KELOMPOK: { v: KelompokPustaka; l: string }[] = [

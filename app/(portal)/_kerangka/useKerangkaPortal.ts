@@ -2,20 +2,20 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback, useTransition } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { supabase, SESI_HABIS } from '@/lib/supabase';
+import { supabase, SESI_HABIS } from '@/lib/supabase/klien';
 import { setSession, clearSession, getSession, verifySessionFromCookie, cekSesiServer } from '@/lib/auth/sesi';
-import { hasFullAccess } from '@/lib/constants';
-import { isPimpinan } from '@/lib/pimpinan';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import type { PrefetchKind } from 'next/dist/client/components/router-reducer/router-reducer-types';
 import type { User, MenuItem } from '../dashboard/_components/shared';
-import { tujuanLanjutAman } from '@/lib/tujuan-lanjut';
-import { DAFTAR_MENU, LEARNING_KEYS, PROJECT_KEYS, INTERNAL_DAILY_KEYS } from './daftar-menu';
+import { tujuanLanjutAman } from '@/lib/umum/tujuan-lanjut';
+import { DAFTAR_MENU, LEARNING_KEYS, PROJECT_KEYS, INTERNAL_DAILY_KEYS } from './DaftarMenu';
 import { useMerek, useNamaMenu } from '@/lib/merek/inti';
 import { terapkanNamaMenu } from '@/lib/merek/nama-menu';
-import { kembaliTerang } from '@/components/shared/Tema';
-import { catatPemakaian } from '@/lib/pemakaian';
-import { pasangMiring3D } from '@/lib/miring3d';
-import { useLisensi } from '@/components/shared/Lisensi';
+import { kembaliTerang } from '@/components/sistem/Tema';
+import { catatPemakaian } from '@/lib/sistem/pemakaian';
+import { pasangMiring3D } from '@/lib/tampilan/miring-3d';
+import { useLisensi } from '@/components/fitur/Lisensi';
 import { modulBoleh } from '@/lib/lisensi/klien';
 
 export type KonteksKerangka = ReturnType<typeof useKerangkaPortal>;

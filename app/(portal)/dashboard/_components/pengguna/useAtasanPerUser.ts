@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { pesanGalat } from '@/lib/galat/pesan';
 import { User, JabatanType, JABATAN_CONFIG, JABATAN_CC_RULES } from '../shared';
 

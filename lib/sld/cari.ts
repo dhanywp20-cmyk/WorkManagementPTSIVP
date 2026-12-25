@@ -1,5 +1,5 @@
-import { kodeKabel } from './geometri';
-import { satuBaris } from './teks';
+import { kodeKabel } from './gambar/geometri';
+import { satuBaris } from './gambar/teks';
 import type { DokSLD } from './tipe';
 
 export interface Temuan { jenis: 'p' | 't' | 'z' | 'k'; id: string; judul: string; ket: string }

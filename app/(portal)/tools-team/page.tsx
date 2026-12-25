@@ -2,20 +2,20 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
-import { PageHeader } from '@/components/shared';
+import { PageHeader } from '@/components';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import type { SubLED } from './_components/KalkulatorLED';
-import { bolehLihatPustaka } from '@/lib/pustaka';
+import { bolehLihatPustaka } from '@/lib/pustaka/inti';
 import { alatAvBoleh } from '@/lib/lisensi/klien';
 import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
-import { muatLisensi } from '@/components/shared/Lisensi';
-import { catatPemakaian } from '@/lib/pemakaian';
+import { muatLisensi } from '@/components/fitur/Lisensi';
+import { catatPemakaian } from '@/lib/sistem/pemakaian';
 import { PenjagaAlat } from './_components/bersama/PenjagaAlat';
-import { KonteksLayarPenuh, useLayarPenuh } from './_components/bersama/layarPenuh';
+import { KonteksLayarPenuh, useLayarPenuh } from './_components/bersama/layar-penuh';
 import { Expand, Minimize } from 'lucide-react';
-import { useBukaAlat } from './_components/bersama/antarAlat';
-import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
+import { useBukaAlat } from './_components/bersama/antar-alat';
+import { LoadingScreen, InlineSpinner } from '@/components/ui/LoadingScreen';
 
 const Memuat = () => <InlineSpinner label="Memuat alat…" className="h-[420px]" />;
 const Desain3D = dynamic(() => import('./_components/Desain3D'), { ssr: false, loading: Memuat });

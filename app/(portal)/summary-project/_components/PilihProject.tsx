@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { cariProjectUntukPilih, type SaranProject } from '@/lib/summary-project';
+import { cariProjectUntukPilih, type SaranProject } from '@/lib/proyek/ringkasan';
 
 export function PilihProject({ kecuali, onPilih, sibuk, placeholder = 'Cari project tujuan (nama / PRJ-xxxx)...' }: {
   kecuali?: string;

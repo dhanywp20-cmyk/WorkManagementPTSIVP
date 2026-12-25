@@ -1,18 +1,18 @@
 'use client';
 
-import { IkonTeks } from '@/components/shared/Ikon';
-import { formatRupiah } from './calc';
-import { FilterProyekInsentif } from './FilterProyekInsentif';
-import { RingkasanProyekInsentif } from './RingkasanProyekInsentif';
-import { DaftarProyekInsentifHP } from './DaftarProyekInsentifHP';
-import { TabelProyekInsentif } from './TabelProyekInsentif';
-import { TabJadwalTranche } from './TabJadwalTranche';
-import { TabLateTicket } from './TabLateTicket';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { formatRupiah } from './perhitungan';
+import { FilterProyekInsentif } from './proyek/FilterProyekInsentif';
+import { RingkasanProyekInsentif } from './proyek/RingkasanProyekInsentif';
+import { DaftarProyekInsentifHP } from './proyek/DaftarProyekInsentifHP';
+import { TabelProyekInsentif } from './proyek/TabelProyekInsentif';
+import { TabJadwalTranche } from './pencairan/TabJadwalTranche';
+import { TabLateTicket } from './pencairan/TabLateTicket';
 import { bisaKonfig } from './aturan-halaman';
-import { SchemeTab } from './SchemeTab';
-import { TabPengaturanAkses } from './TabPengaturanAkses';
-import { useKonteksInsentif } from './konteks-insentif';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { SchemeTab } from './pengaturan/SchemeTab';
+import { TabPengaturanAkses } from './pengaturan/TabPengaturanAkses';
+import { useKonteksInsentif } from './KonteksInsentif';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export function IsiInsentif() {
   const k = useKonteksInsentif();

@@ -1,7 +1,7 @@
-import type { PenggunaDasar } from '@/lib/tipe-pengguna';
+import type { PenggunaDasar } from '@/lib/pengguna/tipe';
 
-import { supabase } from '@/lib/supabase';
-import { cariTargetCC } from '@/lib/atasan';
+import { supabase } from '@/lib/supabase/klien';
+import { cariTargetCC } from '@/lib/pengguna/atasan';
 
 export interface User extends PenggunaDasar {
   password: string;
@@ -163,7 +163,7 @@ export interface ProjectAttachment {
 
 export { sendWANotif } from '@/lib/wa/inti';
 
-import { JABATAN_TIER, JABATAN_CC_RULES as JABATAN_CC_RULES_KETAT } from '@/lib/jabatan';
+import { JABATAN_TIER, JABATAN_CC_RULES as JABATAN_CC_RULES_KETAT } from '@/lib/pengguna/jabatan';
 const JABATAN_CC_RULES: Record<string, string[]> = JABATAN_CC_RULES_KETAT;
 export { JABATAN_TIER, JABATAN_CC_RULES };
 

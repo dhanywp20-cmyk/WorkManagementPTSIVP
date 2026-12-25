@@ -5,10 +5,10 @@ function cek(nama: string, syarat: boolean) {
   if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama}`); }
 }
 const D = 'app/(portal)/reminder-schedule/_components/';
-const popup = readFileSync(D + 'ReminderDetailPopup.tsx', 'utf8') + readFileSync(D + 'RiwayatJadwal.tsx', 'utf8');
-const mode = readFileSync(D + 'ModePenyelesaianPanel.tsx', 'utf8');
-const state = readFileSync(D + 'useStateApproval.ts', 'utf8');
-const alur = readFileSync('components/shared/FlowSteps.tsx', 'utf8');
+const popup = readFileSync(D + 'detail/ReminderDetailPopup.tsx', 'utf8') + readFileSync(D + 'daftar/RiwayatJadwal.tsx', 'utf8');
+const mode = readFileSync(D + 'detail/ModePenyelesaianPanel.tsx', 'utf8');
+const state = readFileSync(D + 'hooks/useStateApproval.ts', 'utf8');
+const alur = readFileSync('components/ui/FlowSteps.tsx', 'utf8');
 const PANEL_HP = /fixed inset-3 z-(\d+) md:static md:inset-auto md:z-auto md:max-w-sm/;
 const zHeader = Number((popup.match(/sticky top-0 z-(\d+) relative bg-white/) ?? [])[1] ?? 0);
 const zPanel = (isi: string) => Number((isi.match(PANEL_HP) ?? [])[1] ?? 0);

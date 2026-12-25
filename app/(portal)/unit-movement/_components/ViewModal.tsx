@@ -1,7 +1,7 @@
 'use client';
 import { MovementLog, fmtDate, splitTypeLines } from './shared';
-import { ModalPortal } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { ModalPortal } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
 export function ViewModal({ log, onClose }: { log:MovementLog; onClose:()=>void }) {
   const suratUrls  = log.foto_surat_url  ? log.foto_surat_url.split(',').map(s=>s.trim()).filter(Boolean) : [];

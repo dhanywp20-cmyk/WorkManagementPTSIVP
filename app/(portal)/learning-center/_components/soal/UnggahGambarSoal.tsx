@@ -1,6 +1,6 @@
 'use client';
 
-import { kirimFormTahan } from '@/lib/unggah-tahan';
+import { kirimFormTahan } from '@/lib/umum/unggah-tahan';
 import { useRef, useState } from 'react';
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react';
 
@@ -13,7 +13,7 @@ export function UnggahGambarSoal({ url, ubah }: { url: string | null | undefined
     if (!berkas) return;
     setSibuk(true); setGalat('');
     let siap = berkas;
-    try { const { compressImage } = await import('@/lib/image-compress'); siap = await compressImage(berkas, { maxDim: 1600, quality: 0.82 }); } catch {  }
+    try { const { compressImage } = await import('@/lib/dokumen/kompres-gambar'); siap = await compressImage(berkas, { maxDim: 1600, quality: 0.82 }); } catch {  }
     const fd = new FormData();
     fd.append('berkas', siap); fd.append('jenis', 'soal');
     try {

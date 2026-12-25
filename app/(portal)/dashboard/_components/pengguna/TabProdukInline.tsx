@@ -1,7 +1,7 @@
 'use client';
-import { Keterangan } from '@/components/shared/Keterangan';
+import { Keterangan } from '@/components/ui/Keterangan';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { PRODUCT_TYPES } from '@/lib/jadwal/tampilan';
 import React from 'react';
 import { User } from '../shared';

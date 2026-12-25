@@ -1,5 +1,5 @@
 'use client';
-import { Segmen, Catatan } from '../../../bersama/ui';
+import { Segmen, Catatan } from '../../../bersama/Ui';
 import { bendaBaru, type TipeKamera } from '../../inti';
 import type { KonteksAtur } from './konteks';
 

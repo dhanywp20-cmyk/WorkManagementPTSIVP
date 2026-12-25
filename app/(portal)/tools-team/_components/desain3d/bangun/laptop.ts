@@ -1,9 +1,9 @@
 import type * as T from 'three';
 import type { Konteks } from './dasar';
 import { blok, mat, papan } from './dasar';
-import { bidangBulat, layar, tuts } from './bantuPerangkat';
+import { bidangBulat, layar, tuts } from './bantu-perangkat';
 import { modelDongle } from './dongle';
-import { teksturDesktop } from './teksturPerangkat';
+import { teksturDesktop } from './tekstur-perangkat';
 
 function teksturGrill(THREE: typeof T): T.Texture {
   const c = document.createElement('canvas'); c.width = 64; c.height = 256;

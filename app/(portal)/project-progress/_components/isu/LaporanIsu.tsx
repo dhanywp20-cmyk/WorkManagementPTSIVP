@@ -2,10 +2,10 @@
 
 import type { ReactNode } from 'react';
 import { MapPin, TrendingUp } from 'lucide-react';
-import { StatCard, type StatCardItem } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { StatCard, type StatCardItem } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import { STATUS_ISU, labelTanggalLengkap, labelTanggalPendek, type HariTren, type LaporanIsu, type StatusIsu } from '@/lib/isu/inti';
-import { TEMA, fontAngka } from '../tampilan';
+import { TEMA, fontAngka } from '../Tampilan';
 
 type SaringStatus = string;
 

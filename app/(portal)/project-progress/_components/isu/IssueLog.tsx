@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link2, Plus, Settings2 } from 'lucide-react';
-import { NETRAL } from '@/lib/desain';
-import { compressImage } from '@/lib/image-compress';
-import { kirimFormTahan } from '@/lib/unggah-tahan';
+import { NETRAL } from '@/lib/tampilan/token';
+import { compressImage } from '@/lib/dokumen/kompres-gambar';
+import { kirimFormTahan } from '@/lib/umum/unggah-tahan';
 import { pecahProduk, type HakIsu, type Isu, type IsuGrup, type LokasiIsu, type RiwayatIsu } from '@/lib/isu/inti';
-import { TEMA } from '../tampilan';
+import { TEMA } from '../Tampilan';
 import { panggil, pesanGalat } from '../api';
 import { ModalShare } from '../ModalShare';
 import { PapanIsu } from './PapanIsu';
@@ -14,7 +14,7 @@ import { PilihGrup } from './PilihGrup';
 import { ModalDetailIsu, type UpdateCepat } from './DetailIsu';
 import { ModalFormIsu, type IsianFormIsu } from './FormIsu';
 import { ModalGrup, type IsianGrup, type ProyekPilihan } from './ModalGrup';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 const KUNCI_GRUP = 'pp-isu-grup';
 const tombol = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12.5px] font-bold';

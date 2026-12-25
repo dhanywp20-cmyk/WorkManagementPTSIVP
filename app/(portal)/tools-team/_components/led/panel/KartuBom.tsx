@@ -1,6 +1,6 @@
 'use client';
 import { bukaCetak, namaBerkas, unduhLembarPNG } from '../../bersama/cetak';
-import { Angka, Catatan, f, Kartu, TombolSalin } from '../../bersama/ui';
+import { Angka, Catatan, f, Kartu, TombolSalin } from '../../bersama/Ui';
 import { KirimAlat } from '../../bersama/KirimAlat';
 import { TabelBom } from '../../bersama/TabelBom';
 import type { AlatLED } from './alat';

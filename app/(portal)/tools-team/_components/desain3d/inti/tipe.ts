@@ -1,8 +1,8 @@
-import type { SisiVent } from '@/lib/av/badan-proyektor';
-import type { PerangkatRak } from './rak';
+import type { SisiVent } from '@/lib/av/proyektor/badan-proyektor';
+import type { PerangkatRak } from './perangkat/rak';
 import type { Kontur } from '../impor/kontur';
 import type { Satuan } from '../impor/berkas3d';
-import type { Siang } from './cahaya';
+import type { Siang } from './proyektor/cahaya';
 
 export type GolonganKabelSinyal = 'lan' | 'hdmi' | 'audio' | 'speaker' | 'usb' | 'fiber';
 export interface KabelCustom { golongan: GolonganKabelSinyal; jumlah: number }

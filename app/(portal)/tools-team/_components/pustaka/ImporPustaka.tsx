@@ -1,10 +1,10 @@
 'use client';
 import { useRef, useState } from 'react';
 import { AlertTriangle, Download, FileSpreadsheet, Loader2, Upload } from 'lucide-react';
-import { Modal } from '@/components/shared/Modal';
-import { loadXLSX } from '@/lib/xlsx-loader';
-import type { EntriPustaka, JenisPustaka } from '@/lib/pustaka';
-import { bacaImpor, type BarisImpor, kepalaTemplate, petunjukTemplate } from '@/lib/pustaka-impor';
+import { Modal } from '@/components/dialog/Modal';
+import { loadXLSX } from '@/lib/dokumen/xlsx-loader';
+import type { EntriPustaka, JenisPustaka } from '@/lib/pustaka/inti';
+import { bacaImpor, type BarisImpor, kepalaTemplate, petunjukTemplate } from '@/lib/pustaka/impor';
 import { imporEntri } from './usePustaka';
 
 const tombol = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50';

@@ -2,20 +2,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCheck, FileDown, FileSpreadsheet, Pencil, Plus, RotateCcw, Search, Trash2, Upload } from 'lucide-react';
 import { getSession } from '@/lib/auth/sesi';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
+import { ConfirmDialog, type ConfirmState } from '@/components/dialog/ConfirmDialog';
 import {
   bacaDraf, dokBaru, type DokChecklist, type ItemBarang, itemBaru, MAKS_ITEM, MAKS_PENANDA, type Penanda, ringkas, selisihTerima, snGanda,
 } from '@/lib/checklist/barang';
-import { Catatan, Kartu, kelasInput, Nilai, Segmen } from './bersama/ui';
+import { Catatan, Kartu, kelasInput, Nilai, Segmen } from './bersama/Ui';
 import { BarisBarang, GRID_CEK } from './cekbarang/BarisBarang';
 import { PadTtd } from './cekbarang/PadTtd';
 import { FormTambah } from './cekbarang/FormTambah';
 import { type Impor, PratinjauImpor } from './cekbarang/PratinjauImpor';
 import { useFotoCek } from './cekbarang/useFotoCek';
 import { TombolLabelQr } from './cekbarang/LabelQr';
-import { useTitipan } from './bersama/antarAlat';
+import { useTitipan } from './bersama/antar-alat';
 import { imporBerkas, unduhExcelHasil, unduhPdfChecklist, unduhTemplate } from './cekbarang/berkas';
-import { isPimpinan } from '@/lib/pimpinan';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { adapterTim } from './bersama/berkas/tipe';
 import { useBerkas } from './bersama/berkas/useBerkas';
 import { BilahFile } from './bersama/berkas/BilahFile';

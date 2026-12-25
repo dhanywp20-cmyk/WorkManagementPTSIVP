@@ -1,5 +1,5 @@
 'use client';
-import { Angka, f, Segmen } from '../../../bersama/ui';
+import { Angka, f, Segmen } from '../../../bersama/Ui';
 import { type Benda, type BentukBidang, bolaBidang, kedalamanBidang, lengkungDari, SUDUT_ATAS_BOLA, sudutAtasBola, terapkanUkuran, tinggiMaksBola, ubahAtasBola, ubahLebarBidang, ukuranBidang } from '../../inti';
 import type { KonteksAtur } from './konteks';
 

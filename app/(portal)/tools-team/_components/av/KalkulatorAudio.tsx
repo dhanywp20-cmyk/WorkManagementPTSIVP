@@ -1,6 +1,6 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Segmen } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Segmen } from '../bersama/Ui';
 import { AudioAkustik } from './audio/AudioAkustik';
 import { AudioKabel } from './audio/AudioKabel';
 import { AudioLine } from './audio/AudioLine';

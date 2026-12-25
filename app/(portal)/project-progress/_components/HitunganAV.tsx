@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Calculator, Copy, Download, Printer, Trash2 } from 'lucide-react';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
-import { bukaCetak, namaBerkas, unduhLembarPNG, type Lembar } from '@/lib/lembar-cetak';
+import { ConfirmDialog, type ConfirmState } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
+import { bukaCetak, namaBerkas, unduhLembarPNG, type Lembar } from '@/lib/dokumen/lembar-cetak';
 import { formatWaktu } from '@/lib/checklist/inti';
-import { TEMA } from './tampilan';
-import { PemuatTeks } from '@/components/shared/LoadingScreen';
+import { TEMA } from './Tampilan';
+import { PemuatTeks } from '@/components/ui/LoadingScreen';
 import { alatAvBoleh } from '@/lib/lisensi/klien';
 
 interface HasilAV {

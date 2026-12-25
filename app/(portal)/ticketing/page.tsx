@@ -1,28 +1,28 @@
 "use client";
 
 import { Suspense } from "react";
-import { NewTicketModal } from "./_components/NewTicketModal";
-import { LapisanMemuatTicket } from "./_components/LapisanMemuatTicket";
+import { NewTicketModal } from "./_components/tiket-baru/NewTicketModal";
+import { LapisanMemuatTicket } from "./_components/daftar/LapisanMemuatTicket";
 import { GayaTicketing } from "./_components/GayaTicketing";
 import {
   OverdueSettingModal, ReopenPTSModal, ReopenServicesModal, RejectModal, DeleteModal,
-} from "./_components/SimpleActionModals";
+} from "./_components/modal/SimpleActionModals";
 import {
   BulkDeleteConfirmModal, ServicesApprovalModal, ReminderScheduleModal, SupervisorAssignModal,
-} from "./_components/AssignApprovalModals";
-import { AccountSettingsModal } from "./_components/AccountSettingsModal";
-import { ActivitySummaryModal } from "./_components/ActivitySummaryModal";
-import { AdminEditModal } from "./_components/AdminEditModal";
-import { ApprovalModal } from "./_components/ApprovalModal";
-import { TicketDetailPopup } from "./_components/TicketDetailPopup";
-import { Toast, ConfirmDialog } from "@/components/shared";
-import { PopupDaftarNotifikasi } from './_components/PopupDaftarNotifikasi';
-import { PopupNotifikasiBaru } from './_components/PopupNotifikasiBaru';
+} from "./_components/modal/AssignApprovalModals";
+import { AccountSettingsModal } from "./_components/modal/AccountSettingsModal";
+import { ActivitySummaryModal } from "./_components/modal/ActivitySummaryModal";
+import { AdminEditModal } from "./_components/detail/AdminEditModal";
+import { ApprovalModal } from "./_components/modal/ApprovalModal";
+import { TicketDetailPopup } from "./_components/detail/TicketDetailPopup";
+import { Toast, ConfirmDialog } from "@/components";
+import { PopupDaftarNotifikasi } from './_components/modal/PopupDaftarNotifikasi';
+import { PopupNotifikasiBaru } from './_components/modal/PopupNotifikasiBaru';
 import { IsiTicketing } from './_components/IsiTicketing';
-import { KepalaTicketing } from './_components/KepalaTicketing';
-import { KonteksTicket, type NilaiKonteksTicket } from './_components/konteks-ticket';
-import { useTicketing } from './_components/useTicketing';
-import { LoadingScreen } from '@/components/shared/LoadingScreen';
+import { KepalaTicketing } from './_components/daftar/KepalaTicketing';
+import { KonteksTicket, type NilaiKonteksTicket } from './_components/KonteksTicket';
+import { useTicketing } from './_components/hooks/useTicketing';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
 
 function TicketingSystemInner() {
   const {

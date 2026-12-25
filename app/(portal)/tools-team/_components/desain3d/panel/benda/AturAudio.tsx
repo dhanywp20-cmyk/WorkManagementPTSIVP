@@ -1,5 +1,5 @@
 'use client';
-import { Angka, f, Segmen, Catatan } from '../../../bersama/ui';
+import { Angka, f, Segmen, Catatan } from '../../../bersama/Ui';
 import { bendaBaru, berkasLineArray, cakupanSpeakerPlafon, jangkauanDari, modulLA, sebaranSpeaker, sebaranVSpeaker, sudutModulLA, tiltLADari, telingaPenonton, TINGGI_DENGAR, type TipeSpeaker, tipeSpeakerDari } from '../../inti';
 import type { KonteksAtur } from './konteks';
 

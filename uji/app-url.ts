@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { adalahPreviewVercel } from '../lib/app-url';
+import { adalahPreviewVercel } from '../lib/sistem/app-url';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -17,8 +17,8 @@ console.log('\n2. Semua pembuat link untuk orang lain memakai appBaseUrl');
 const sumber: Record<string, string> = {
   'lib/checklist/inti.ts (link tim isi checklist)': 'lib/checklist/inti.ts',
   'ModalShare (link lihat saja)': 'app/(portal)/project-progress/_components/ModalShare.tsx',
-  'ics-jadwal (.ics jadwal)': 'app/(portal)/reminder-schedule/_components/ics-jadwal.ts',
-  'modal-kode-acara (link daftar)': 'app/(portal)/dashboard/_components/modal-kode-acara.tsx',
+  'ics-jadwal (.ics jadwal)': 'app/(portal)/reminder-schedule/_components/data/ics-jadwal.ts',
+  'modal-kode-acara (link daftar)': 'app/(portal)/dashboard/_components/akun/KodeAcaraInline.tsx',
 };
 for (const [nama, f] of Object.entries(sumber)) {
   const t = readFileSync(f, 'utf8');

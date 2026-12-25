@@ -1,17 +1,17 @@
 'use client';
 
-import { denganNilai, useDaftarPilihan, produkSpesifik } from '@/lib/daftar-pilihan';
+import { denganNilai, useDaftarPilihan, produkSpesifik } from '@/lib/pengaturan/daftar-pilihan';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { getSession } from '@/lib/auth/sesi';
-import { logAudit } from '@/lib/audit';
-import { hasFullAccess } from '@/lib/constants';
-import { hitungLingkupProject, filterLingkup } from '@/lib/project-scope';
+import { logAudit } from '@/lib/audit/catat';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { hitungLingkupProject, filterLingkup } from '@/lib/proyek/lingkup';
 import { bisaLihatSemuaTamu, bisaIsiKegiatan } from '@/lib/piket/akses';
 import { PiketRow, KegiatanEntry, UserRow, DayOfWeek, DAYS_OF_WEEK, KEGIATAN_COLORS, PIE_COLORS, getMonday, addDays, toKey, getDayDate, getRollingNameForDate, tulisPicPiket } from './shared';
 import { namaKelompokPTS } from '@/lib/kelompok/inti';
-import { type ConfirmState, type Notif } from '@/components/shared';
+import { type ConfirmState, type Notif } from '@/components';
 import { exportToExcel } from './excel-export';
 import { pesanGalat } from '@/lib/galat/pesan';
 

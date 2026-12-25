@@ -1,16 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import { ingat } from '@/lib/cache-singkat';
+import { supabase } from '@/lib/supabase/klien';
+import { ingat } from '@/lib/umum/cache-singkat';
 import { namaKelompokPTS } from '@/lib/kelompok/inti';
 import { hasMenu, canAccessAnalytics, canSeeTeamMonitoring } from './permissions';
 import {
   getMonday, getDayDate, toKey, DAYS_OF_WEEK, getRollingNameForDate, type PiketRow,
 } from '@/lib/piket/inti';
 import { AnalyticsPlatform } from '@/app/analytics-dashboard/_components/AnalyticsPlatform';
-import { isSalesGuest } from '@/lib/constants';
-import { isPimpinan } from '@/lib/pimpinan';
+import { isSalesGuest } from '@/lib/pengguna/wewenang';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { ambilPeringkatSaya, type HasilPeringkat } from '@/lib/kuis/peringkat';
 import { PopupJawabanQuiz } from './PopupJawabanQuiz';
 import { SalesAnalyticsWidget, hasSalesAnalyticsData } from './SalesAnalyticsWidget';
@@ -19,11 +19,11 @@ import { JadwalMingguWidget } from './JadwalMingguWidget';
 import {
   type WidgetProps, type WidgetSize, type WidgetDef,
   WidgetCard, EmptyState, Loading, AKSEN_UTAMA,
-} from './primitives';
+} from './Primitives';
 export type { WidgetProps, WidgetSize, WidgetDef };
 export { WidgetCard, EmptyState, Loading };
 import PanelAgenda from '../workcenter/PanelAgenda';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { modulBoleh } from '@/lib/lisensi/klien';
 import { TeamMonitoringWidget } from './WidgetMonitoringTim';
 

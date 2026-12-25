@@ -2,7 +2,7 @@
 import type React from 'react';
 import { ClipboardCopy, Info, Loader2, Sparkles, X } from 'lucide-react';
 import { type Bahasa, MAKS_PRODUK, MIN_PRODUK } from '@/lib/perbandingan/inti';
-import { Segmen } from '../bersama/ui';
+import { Segmen } from '../bersama/Ui';
 import { UnggahBrosur } from './UnggahBrosur';
 import type { useBuatPerbandingan } from './useBuatPerbandingan';
 

@@ -1,4 +1,4 @@
-import { supabase } from '../supabase';
+import { supabase } from '../supabase/klien';
 
 function polaAman(q: string): string {
   return `%${q.trim().replace(/([%_\\])/g, '\\$1')}%`;

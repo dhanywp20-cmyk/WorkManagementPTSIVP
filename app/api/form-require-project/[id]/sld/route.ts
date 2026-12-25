@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { POLA_ID, gagal, jumlahRuang, muatRequest, type Req } from '@/lib/request-desain/lampiran-server';
-import { bolehUbahTautan, statusRuangan } from '@/lib/tools-team';
+import { bolehUbahTautan, statusRuangan } from '@/lib/tools/desain-ruang';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

@@ -1,8 +1,8 @@
 'use client';
 
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { Question, SearchInput } from '../shared';
-import { DIFF_BG, DIFF_BORDER, DIFF_TEXT } from '../QuestionsPage';
+import { DIFF_BG, DIFF_BORDER, DIFF_TEXT } from './QuestionsPage';
 
 export interface HeaderBankSoalProps {
   easyCount: number;

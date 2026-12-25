@@ -1,9 +1,9 @@
 import crypto from 'crypto';
-import { updateSah, wajibCatatan } from '@/lib/alur-status-ticket';
+import { updateSah, wajibCatatan } from '@/lib/tiket/alur-status';
 import { hakAtas } from '@/lib/checklist/server';
 import { simpanPerubahan } from '@/lib/checklist/server-simpan';
-import { KOLOM_KABAR_TIKET, kabarkanTicketSelesai, tutupJadwalTicket, type TiketUntukKabar } from '@/lib/tiket-selesai';
-import { hasFullAccess } from '@/lib/constants';
+import { KOLOM_KABAR_TIKET, kabarkanTicketSelesai, tutupJadwalTicket, type TiketUntukKabar } from '@/lib/tiket/selesai';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { adalahAtasan, bersih, gagal, hariIniWIB, idSah, jamSah, jamWIB, teks, tglSah, type HasilAksi, type KonteksAksi } from '@/lib/integrasi/bantu';
 import { AKSI_MENU_BACA } from '@/lib/integrasi/menu';
 import { AKSI_MENU_TULIS } from '@/lib/integrasi/tulis';

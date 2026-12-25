@@ -1,8 +1,8 @@
 'use client';
 
-import { type StatusRahasia } from '../modal-integrasi';
-import { type PengaturanAI, type PengaturanPenilai } from '@/lib/ai-pengaturan';
-import { BlokToken, PilihModel } from '../modal-integrasi';
+import { type StatusRahasia } from './IntegrasiInline';
+import { type PengaturanAI, type PengaturanPenilai } from '@/lib/ai/pengaturan';
+import { BlokToken, PilihModel } from './IntegrasiInline';
 
 export interface SeksiAIProps {
   ai: PengaturanAI;

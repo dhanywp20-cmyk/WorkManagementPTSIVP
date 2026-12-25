@@ -1,5 +1,5 @@
 'use client';
-import { f } from '../../../bersama/ui';
+import { f } from '../../../bersama/Ui';
 import { type Benda, keDunia, LABEL_PLAFON, lensaProyektor, letakDiPlafon, type LetakModul, type Ruang } from '../../inti';
 
 const cm = (m: number) => Math.round(m * 100);

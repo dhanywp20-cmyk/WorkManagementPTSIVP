@@ -1,11 +1,11 @@
-import { type Hardware, SENDING_CARD, VIDEO_PROCESSOR } from '@/lib/av/hitung';
-import { PANEL_CONTROLLER } from '@/lib/av/panel-controller';
-import { bersihkanRancangan, bertumpuk, dariPanelResmi, jumlahLanRancangan, MAKS_PORT_PANEL, nomorLan, type PanelRancangan, rancanganAwal, svgPanelRancangan, tambahPort, urutkanLan } from '@/lib/av/panel-rancangan';
-import { jumlahLanPanel } from '@/lib/av/panel-controller';
-import { BAWAAN_REF_LED, gabungPerubahan, selisihRef } from '@/lib/av/referensi-led';
-import { bereskanKembar } from '@/lib/av/referensi-kembar';
-import { bersihkanReferensiLED, bersihkanSvgKoneksi } from '@/lib/tools-team';
-import { bacaRefPakai, gabungRef } from '@/app/(portal)/tools-team/_components/led/refPakai';
+import { type Hardware, SENDING_CARD, VIDEO_PROCESSOR } from '@/lib/av/hitung/inti';
+import { PANEL_CONTROLLER } from '@/lib/av/led/panel-controller';
+import { bersihkanRancangan, bertumpuk, dariPanelResmi, jumlahLanRancangan, MAKS_PORT_PANEL, nomorLan, type PanelRancangan, rancanganAwal, svgPanelRancangan, tambahPort, urutkanLan } from '@/lib/av/led/panel-rancangan';
+import { jumlahLanPanel } from '@/lib/av/led/panel-controller';
+import { BAWAAN_REF_LED, gabungPerubahan, selisihRef } from '@/lib/av/led/referensi';
+import { bereskanKembar } from '@/lib/av/led/referensi-kembar';
+import { bersihkanReferensiLED, bersihkanSvgKoneksi } from '@/lib/tools/desain-ruang';
+import { bacaRefPakai, gabungRef } from '@/app/(portal)/tools-team/_components/led/ref-pakai';
 import { type DataKoneksi, KONEKSI_AWAL, susunKoneksi } from '@/app/(portal)/tools-team/_components/led/koneksi/data';
 import { gambarPanelKoneksi } from '@/app/(portal)/tools-team/_components/led/koneksi/panel';
 

@@ -1,8 +1,8 @@
 'use client';
 
 import type { MenuItem } from '../dashboard/_components/shared';
-import { Ikon } from '@/components/shared/Ikon';
-import { MENU_ICONS, IKON_BERANDA, LEARNING_KEYS, PROJECT_KEYS, INTERNAL_DAILY_KEYS } from './daftar-menu';
+import { Ikon } from '@/components/ui/Ikon';
+import { MENU_ICONS, IKON_BERANDA, LEARNING_KEYS, PROJECT_KEYS, INTERNAL_DAILY_KEYS } from './DaftarMenu';
 
 export interface SidebarLengkapProps {
   onBeranda: () => void;

@@ -1,5 +1,5 @@
-import { getAdminClient } from '@/lib/supabase-admin';
-import { jawabMonitor } from '@/lib/monitor';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { jawabMonitor } from '@/lib/sistem/monitor';
 
 export const dynamic = 'force-dynamic';
 

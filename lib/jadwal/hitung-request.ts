@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { jumlahJadwal } from './sebatch';
 
 export async function hitungRequestSalesTertunda(): Promise<number | null> {

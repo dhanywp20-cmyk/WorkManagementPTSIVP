@@ -1,5 +1,5 @@
-import type { getAdminClient } from '@/lib/supabase-admin';
-import { SARING_PENERIMA_ADMIN } from '@/lib/penerima-admin';
+import type { getAdminClient } from '@/lib/supabase/admin';
+import { SARING_PENERIMA_ADMIN } from '@/lib/notifikasi/penerima-admin';
 import { EVENT_MINTA_RESET } from './otp-reset';
 import { bacaPengaturan, kanalUntuk } from './pengaturan';
 import { kirimNotifServer } from './kirim-server';

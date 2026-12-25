@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { Angka, Pilih, Catatan, f } from '../../../bersama/ui';
+import { Angka, Pilih, Catatan, f } from '../../../bersama/Ui';
 import { type Benda, DISPLAY, kedalamanBidang, pasangBadan, type KontenLayar, PERMUKAAN_LAYAR, type PermukaanLayar, permukaanLayarDari, ubahLebarBidang, warnaSah } from '../../inti';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import type { KonteksAtur } from './konteks';
 import { Bagian } from './TabAtur';
 import { PosisiProyektor } from './PosisiProyektor';

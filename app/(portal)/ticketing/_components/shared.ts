@@ -1,15 +1,15 @@
-import { supabase } from '@/lib/supabase';
-import { cariTargetCC } from '@/lib/atasan';
+import { supabase } from '@/lib/supabase/klien';
+import { cariTargetCC } from '@/lib/pengguna/atasan';
 import { namaSemuaKelompokTim } from '@/lib/kelompok/inti';
-import { hasFullAccess } from '@/lib/constants';
-import { BRAND_OPTIONS } from '@/lib/brand-routing';
-import type { AdminField } from '@/lib/admin-edit';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { BRAND_OPTIONS } from '@/lib/proyek/brand-routing';
+import type { AdminField } from '@/lib/audit/perubahan';
 import { tenggatTiket, tiketLewatTenggat } from '@/lib/tiket/tenggat';
 
 export { sendWANotif } from '@/lib/wa/inti';
 
-import { JABATAN_TIER, JABATAN_CC_RULES as JABATAN_CC_RULES_KETAT } from '@/lib/jabatan';
-import type { PenggunaDasar } from '@/lib/tipe-pengguna';
+import { JABATAN_TIER, JABATAN_CC_RULES as JABATAN_CC_RULES_KETAT } from '@/lib/pengguna/jabatan';
+import type { PenggunaDasar } from '@/lib/pengguna/tipe';
 const JABATAN_CC_RULES: Record<string, string[]> = JABATAN_CC_RULES_KETAT;
 export { JABATAN_TIER, JABATAN_CC_RULES };
 

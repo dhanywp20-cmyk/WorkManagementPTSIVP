@@ -27,7 +27,7 @@ cek('muat ulang otomatis: pertama kali boleh', bolehMuatUlang(null, kini));
 cek('muat ulang otomatis: < 1 menit sesudah yang terakhir TIDAK (cegah putaran)', !bolehMuatUlang(String(kini - 5_000), kini));
 cek('muat ulang otomatis: deploy berikutnya di tab yang sama boleh lagi', bolehMuatUlang(String(kini - JEDA_MUAT_ULANG_MS - 1), kini));
 cek("muat ulang otomatis: penanda lama '1' tidak mengunci selamanya", bolehMuatUlang('1', kini));
-cek('LayarGalat menyimpan waktu, bukan penanda sekali-seumur-tab', /bolehMuatUlang\(sessionStorage\.getItem\(KUNCI_MUAT_ULANG\), Date\.now\(\)\)/.test(readFileSync('components/shared/LayarGalat.tsx', 'utf8')));
+cek('LayarGalat menyimpan waktu, bukan penanda sekali-seumur-tab', /bolehMuatUlang\(sessionStorage\.getItem\(KUNCI_MUAT_ULANG\), Date\.now\(\)\)/.test(readFileSync('components/sistem/LayarGalat.tsx', 'utf8')));
 
 console.log('\n2b. Sesi panjang di Chrome: pindah menu tidak macet, tidak menumpuk');
 const kerangka = (readFileSync('app/(portal)/_kerangka/KerangkaPortal.tsx', 'utf8') + readFileSync('app/(portal)/_kerangka/useKerangkaPortal.ts', 'utf8'));

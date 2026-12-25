@@ -1,7 +1,7 @@
 'use client';
 
-import { Modal, TombolModal } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Modal, TombolModal } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { User, QuizSession } from '../shared';
 
 export interface ModalAlihkanSesiProps {

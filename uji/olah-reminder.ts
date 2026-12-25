@@ -1,4 +1,4 @@
-import { kelompokkanReminder, pieKategori, pieDivisiSales, pieTeamPts, pieProduk } from '../app/(portal)/reminder-schedule/_components/olah-data';
+import { kelompokkanReminder, pieKategori, pieDivisiSales, pieTeamPts, pieProduk } from '../app/(portal)/reminder-schedule/_components/daftar/olah-data';
 import { PIE_COLORS } from '../app/(portal)/reminder-schedule/_components/shared';
 
 let lulus = 0, gagal = 0;

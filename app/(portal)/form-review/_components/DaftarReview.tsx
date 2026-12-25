@@ -1,13 +1,13 @@
 'use client';
-import { TombolEkspor } from '@/components/shared/TombolEkspor';
-import type { Ekspor } from '@/lib/ekspor-tabel';
+import { TombolEkspor } from '@/components/ui/TombolEkspor';
+import type { Ekspor } from '@/lib/dokumen/ekspor-tabel';
 
-import { StarRating, ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup, Paginasi, ErrorState, MobileListCard, MobileCardBadge, ListEmptyState } from '@/components/shared';
-import { Ikon } from '@/components/shared/Ikon';
+import { StarRating, ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup, Paginasi, ErrorState, MobileListCard, MobileCardBadge, ListEmptyState } from '@/components';
+import { Ikon } from '@/components/ui/Ikon';
 import { ReviewForm, formatDatetime } from './shared';
 import { type CSSProperties } from 'react';
-import { useKonteksDaftarReview } from './konteks-daftar-review';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { useKonteksDaftarReview } from './KonteksDaftarReview';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export function DaftarReview() {
   const k = useKonteksDaftarReview();

@@ -1,8 +1,8 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, lembarAV } from './lembar';
-import { hitungMikrofon, type IsianMikrofon } from '@/lib/av/mikrofon';
+import { hitungMikrofon, type IsianMikrofon } from '@/lib/av/audio/mikrofon';
 
 const AWAL: IsianMikrofon = { panjang: 8, lebar: 5, tinggiPlafon: 2.8, tinggiMulut: 1.2, cara: 'sudut', sudut: 120, sisiKotak: 6, peserta: 12, micTerbuka: 1 };
 const CATATAN = 'Cara sudut: jari-jari cakupan = (tinggi mic - tinggi mulut) × tan(sudut tangkap ÷ 2). Sudut tangkap dari datasheet mikrofon (mis. pola polar atau "pickup angle"). '

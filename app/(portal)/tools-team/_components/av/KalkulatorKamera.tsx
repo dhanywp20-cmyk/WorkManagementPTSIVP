@@ -1,8 +1,8 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, lembarAV } from './lembar';
-import { DORI, hitungKamera, type IsianKamera, RESOLUSI_KAMERA } from '@/lib/av/kamera';
+import { DORI, hitungKamera, type IsianKamera, RESOLUSI_KAMERA } from '@/lib/av/perangkat/kamera';
 
 const AWAL: IsianKamera = { resolusi: '1920x1080', hfov: 80, hfovTele: 0, jarak: 6, lebarPerlu: 4 };
 const CATATAN = 'HFOV = sudut pandang horizontal dari datasheet kamera (wide = zoom terluas, tele = zoom terdekat). Kerapatan piksel = lebar piksel stream ÷ lebar tangkapan. '

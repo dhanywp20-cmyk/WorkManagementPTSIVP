@@ -1,5 +1,5 @@
-import { hitungLED, pikselUnit, pitchNyata } from '../lib/av/hitung';
-import { susunanLED } from '../app/(portal)/tools-team/_components/desain3d/inti/produk';
+import { hitungLED, pikselUnit, pitchNyata } from '../lib/av/hitung/inti';
+import { susunanLED } from '../app/(portal)/tools-team/_components/desain3d/inti/perangkat/produk';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

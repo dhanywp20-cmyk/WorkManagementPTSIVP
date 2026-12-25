@@ -1,4 +1,4 @@
-import { filterLingkup, hitungLingkupProject, type LingkupProject } from '@/lib/project-scope';
+import { filterLingkup, hitungLingkupProject, type LingkupProject } from '@/lib/proyek/lingkup';
 
 const kasus: { nama: string; l: LingkupProject; bocor: boolean }[] = [
   { nama: 'Admin / Team PTS (lingkup penuh)',

@@ -1,5 +1,5 @@
 import { readdirSync, statSync } from 'node:fs';
-import { MODUL_DICATAT, kelompokAkun, modulSah, ringkasPemakaian, subSah, type AkunPemakaian, type BarisPemakaian } from '../lib/pemakaian';
+import { MODUL_DICATAT, kelompokAkun, modulSah, ringkasPemakaian, subSah, type AkunPemakaian, type BarisPemakaian } from '../lib/sistem/pemakaian';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

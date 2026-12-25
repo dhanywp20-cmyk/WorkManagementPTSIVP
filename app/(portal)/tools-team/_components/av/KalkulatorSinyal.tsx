@@ -1,8 +1,8 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, lembarAV } from './lembar';
-import { ANTARMUKA, bandwidthGbps, type Chroma, kebutuhanAntarmuka } from '@/lib/av/hitung';
+import { ANTARMUKA, bandwidthGbps, type Chroma, kebutuhanAntarmuka } from '@/lib/av/hitung/inti';
 
 import { PanelJaringanAV } from './sinyal/PanelJaringanAV';
 import { PanelTransport } from './sinyal/PanelTransport';

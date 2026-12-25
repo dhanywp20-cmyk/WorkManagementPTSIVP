@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { ClipboardCheck, Workflow } from 'lucide-react';
-import { type AlatTujuan, type BarangKirim, kirimKeAlat } from './antarAlat';
+import { type AlatTujuan, type BarangKirim, kirimKeAlat } from './antar-alat';
 import { alatAvBoleh } from '@/lib/lisensi/klien';
 
 const kelas = 'inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px] font-bold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800';

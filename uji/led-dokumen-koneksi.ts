@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { KONEKSI_AWAL, type DataKoneksi, susunKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/data';
 import { svgKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/svg';
-import { ketLabelSel } from '../app/(portal)/tools-team/_components/led/koneksi/svgModul';
+import { ketLabelSel } from '../app/(portal)/tools-team/_components/led/koneksi/svg-modul';
 import { seksiCetakKoneksi, sidikKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
-import { seksiPanggung } from '../app/(portal)/tools-team/_components/led/panggung/seksiPanggung';
-import { htmlLembar, type Lembar } from '../lib/lembar-cetak';
-import { svgLembar } from '../lib/lembar-svg';
-import { sisiTajamSvg } from '../lib/pdf-gambar';
-import { bersihkanSvgKoneksi, MAKS_SVG_KONEKSI, ringkasSvgLama, svgKoneksiLama } from '../lib/tools-team';
-import { formatLamaScreen } from '../app/(portal)/form-require-project/_components/screen-connection-request';
+import { seksiPanggung } from '../app/(portal)/tools-team/_components/led/panggung/seksi-panggung';
+import { htmlLembar, type Lembar } from '../lib/dokumen/lembar-cetak';
+import { svgLembar } from '../lib/dokumen/lembar-svg';
+import { sisiTajamSvg } from '../lib/dokumen/pdf-gambar';
+import { bersihkanSvgKoneksi, MAKS_SVG_KONEKSI, ringkasSvgLama, svgKoneksiLama } from '../lib/tools/desain-ruang';
+import { formatLamaScreen } from '../app/(portal)/form-require-project/_components/alat/screen-connection-request';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
@@ -83,14 +83,14 @@ console.log('\n3. Jalur simpan & unduh memakai dokumen yang sama');
 console.log('\n4. Nama menu LED Configurator');
 {
   cek('menu AV Solution Tools', baca(`${T}page.tsx`).includes("{ k: 'led', judul: 'LED Configurator',"));
-  const berkas = [`${T}page.tsx`, `${L}panel/BarSub.tsx`, `${L}panel/KartuBom.tsx`, `${L}useEksporLED.ts`, 'app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx',
+  const berkas = [`${T}page.tsx`, `${L}panel/BarSub.tsx`, `${L}panel/KartuBom.tsx`, `${L}useEksporLED.ts`, 'app/(portal)/form-require-project/_components/alat/ScreenConnectionTools.tsx',
     'app/(portal)/form-require-project/_components/detail/PanelLampiranDetail.tsx', 'app/api/form-require-project/[id]/screen-connection/route.ts',
-    'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/inti/tipe.ts`, `${T}_components/desain3d/inti/katalog.ts`, `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/panduan.ts'];
+    'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/inti/tipe.ts`, `${T}_components/desain3d/inti/perangkat/katalog.ts`, `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/tampilan/panduan.ts'];
   const sisa = berkas.filter(b => /LED Videotron/.test(baca(b)));
   cek('tidak ada lagi label "LED Videotron" di menu, dokumen, Request Design, analitik & Desain 3D', sisa.length === 0, sisa.join(', '));
-  const menu = [`${T}page.tsx`, `${L}panel/BarSub.tsx`, `${L}panel/KartuBom.tsx`, 'app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx',
+  const menu = [`${T}page.tsx`, `${L}panel/BarSub.tsx`, `${L}panel/KartuBom.tsx`, 'app/(portal)/form-require-project/_components/alat/ScreenConnectionTools.tsx',
     'app/(portal)/form-require-project/_components/detail/PanelLampiranDetail.tsx', 'app/api/form-require-project/[id]/screen-connection/route.ts',
-    'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/panduan.ts'].filter(b => /LED Display/.test(baca(b)));
+    'app/analytics-dashboard/_components/PanelPemakaian.tsx', `${T}_components/desain3d/panel/benda/AturLED.tsx`, 'lib/tampilan/panduan.ts'].filter(b => /LED Display/.test(baca(b)));
   cek('semua rujukan ke menu memakai nama "LED Configurator"', menu.length === 0 && baca(`${L}useEksporLED.ts`).includes("judul: 'LED Configurator',"), menu.join(', '));
 }
 
@@ -98,7 +98,7 @@ console.log('\n5. Request Design memberi petunjuk bila gambar tersimpan masih fo
 {
   const lama = '<svg xmlns="http://www.w3.org/2000/svg"><text x="20" y="30">PEMBAGIAN PORT LAN</text><text>S kolom</text></svg>';
   cek('poster lama dikenali, dokumen baru tidak', formatLamaScreen(lama) && !formatLamaScreen(dok));
-  const ui = baca('app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx');
+  const ui = baca('app/(portal)/form-require-project/_components/alat/ScreenConnectionTools.tsx');
   cek('petunjuk manual hanya bila tidak bisa diubah otomatis: Buka di AV Solution Tools → Simpan → Perbarui, plus alasan kunci', ui.includes('{formatLamaScreen(svg) && !t.bisa_format && (') && ui.includes('tekan Simpan, lalu tekan Perbarui')
     && ui.includes('Ruangan sudah Completed, jadi Perbarui terkunci.') && ui.includes('`Perbarui belum bisa: ${kunci}`') && ui.includes('kunci={kunci}'));
   cek('alasan kunci tidak tampil dua kali untuk ruangan Completed', ui.includes('{kunci && !kunciBawah && ') && ui.includes('{kunciBawah && tautan.length > 0 && ('));
@@ -119,9 +119,9 @@ console.log('\n6. Gambar format lama diubah otomatis ke format Export AV Design'
     && rute.includes(".eq('sumber_diubah_at', sumber.updated_at).like('svg', POLA_LAMA)") && rute.includes('formatSaja && timPTS(role)'));
   const ubah = rute.slice(rute.indexOf('async function ubahFormat'), rute.indexOf('export async function DELETE'));
   cek('ubah format tidak mengirim pesan chat, hanya audit', !ubah.includes('project_messages') && ubah.includes("from('audit_trail')"));
-  const klien = baca('app/(portal)/form-require-project/_components/PerbaruiFormatScreen.tsx'), buat = baca(`${L}BuatUlangKoneksi.tsx`);
-  const ui = baca('app/(portal)/form-require-project/_components/ScreenConnectionTools.tsx');
-  cek('Request Design menghitung ulang dari hitungan sumber & hanya menyimpan bila sidik sama', klien.includes("import('../../tools-team/_components/led/BuatUlangKoneksi')") && klien.includes('ringkasSvgLama(lama')
+  const klien = baca('app/(portal)/form-require-project/_components/alat/PerbaruiFormatScreen.tsx'), buat = baca(`${L}BuatUlangKoneksi.tsx`);
+  const ui = baca('app/(portal)/form-require-project/_components/alat/ScreenConnectionTools.tsx');
+  cek('Request Design menghitung ulang dari hitungan sumber & hanya menyimpan bila sidik sama', klien.includes("import('../../../tools-team/_components/led/BuatUlangKoneksi')") && klien.includes('ringkasSvgLama(lama')
     && klien.includes('format_baru: { svg, sumber_updated_at: sumber.diubah }') && buat.includes('sidikKoneksi(K.layarKoneksi, K.pisahKartu) !== sidik') && buat.includes('onHasil(E.svgKoneksi())'));
   cek('ScreenConnectionTools menjalankan ubah otomatis untuk tautan bisa_format', ui.includes('{t.bisa_format && <PerbaruiFormatScreen requestId={requestId} t={t} onSelesai={muatUlang} />}'));
 }

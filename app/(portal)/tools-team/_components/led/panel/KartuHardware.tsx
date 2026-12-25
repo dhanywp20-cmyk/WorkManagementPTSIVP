@@ -1,8 +1,8 @@
 'use client';
-import { Catatan, f, Kartu, Pilih, Segmen } from '../../bersama/ui';
-import { KECERAHAN } from '@/lib/av/hitung';
+import { Catatan, f, Kartu, Pilih, Segmen } from '../../bersama/Ui';
+import { KECERAHAN } from '@/lib/av/hitung/inti';
 import { ArrowRight, Cable, Zap } from 'lucide-react';
-import { KartuHw, TombolRef } from './komponen';
+import { KartuHw, TombolRef } from './Komponen';
 import type { AlatLED } from './alat';
 
 export function KartuHardware({ a }: { a: AlatLED }) {

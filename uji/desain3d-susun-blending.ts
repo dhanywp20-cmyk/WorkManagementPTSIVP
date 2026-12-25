@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import type { EntriPustaka } from '../lib/pustaka';
+import type { EntriPustaka } from '../lib/pustaka/inti';
 import {
   arahSinar, batasShift, bendaBaru, cakupanProyektor, daftarRuang, hitungBlending, isiDariPustaka, jarakUntukLebar, lensaDari,
   permukaanBenda, pikselBlending, susunBlending, zoomLensa, type Benda, type Lensa, type Ruang, type Titik,

@@ -1,5 +1,5 @@
 
-import { filterLingkup } from '@/lib/project-scope';
+import { filterLingkup } from '@/lib/proyek/lingkup';
 import { BARIS, akunTambahan, bersih, gagal, idSah } from '@/lib/integrasi/bantu';
 import { str, lingkupServer, type Aksi, type Baris } from '@/lib/integrasi/menu-dasar';
 import { catatanCari, catatanDetail, unitCari, reviewCari, piketJadwal, kpi, insentifSaya, belajar } from './menu-lain';

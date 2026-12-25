@@ -1,7 +1,7 @@
 'use client';
 import { Copy, Trash2 } from 'lucide-react';
-import { JENIS_PORT, nomorLan, portLan } from '@/lib/av/panel-rancangan';
-import { sel } from '../komponen';
+import { JENIS_PORT, nomorLan, portLan } from '@/lib/av/led/panel-rancangan';
+import { sel } from '../Komponen';
 import type { Perancang } from './usePerancang';
 
 const kelas = 'inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[12px] font-bold text-slate-700 hover:bg-slate-50';

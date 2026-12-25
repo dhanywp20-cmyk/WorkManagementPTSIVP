@@ -1,5 +1,5 @@
-import { hasFullAccess } from '@/lib/constants';
-import { filterLingkup } from '@/lib/project-scope';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { filterLingkup } from '@/lib/proyek/lingkup';
 import { bisaLihatSemuaTamu } from '@/lib/piket/akses';
 import { BARIS, akunTambahan, bersih, gagal, hariIniWIB, idSah, peranDari, tglSah, type AkunTambahan, type KonteksAksi } from '@/lib/integrasi/bantu';
 import { str, lingkupServer, type Aksi, type Baris } from '@/lib/integrasi/menu-dasar';

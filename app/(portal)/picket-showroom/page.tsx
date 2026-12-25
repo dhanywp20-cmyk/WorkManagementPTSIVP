@@ -1,24 +1,24 @@
 'use client';
-import { denganNilai } from '@/lib/daftar-pilihan';
+import { denganNilai } from '@/lib/pengaturan/daftar-pilihan';
 
 import { Suspense } from 'react';
 import { bisaLihatSemuaTamu } from '@/lib/piket/akses';
 import { KegiatanEntry, DAYS_OF_WEEK, DAY_COLOR, TEAM_LABEL, DEFAULT_TEAM_COLOR, KEGIATAN_COLORS, toKey, bacaPicPiket } from './_components/shared';
 import { labelKelompokPTS } from '@/lib/kelompok/inti';
-import { MiniPieChart, tukarPilihan, PageHeader, ConfirmDialog, ErrorState, ListEmptyState, Toast } from '@/components/shared';
+import { MiniPieChart, tukarPilihan, PageHeader, ConfirmDialog, ErrorState, ListEmptyState, Toast } from '@/components';
 import { TamuSummaryCards } from './_components/TamuSummaryCards';
 import { MiniCalendarPopup } from './_components/MiniCalendarPopup';
 import { FillDetailModal } from './_components/FillDetailModal';
 import { ScheduleModal } from './_components/ScheduleModal';
 import { ViewDetailModal } from './_components/ViewDetailModal';
 import { exportToExcel } from './_components/excel-export';
-import { ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { DaftarPiketHp } from './_components/DaftarPiketHp';
 import { SpandukHariIni } from './_components/SpandukHariIni';
-import { LapisanMemuatPiket, NavigasiMinggu, ChipFilterAktif } from './_components/bilah-piket';
+import { LapisanMemuatPiket, NavigasiMinggu, ChipFilterAktif } from './_components/BilahPiket';
 import { usePiketShowroom } from './_components/usePiketShowroom';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 function PiketShowroomPageInner() {
   const {

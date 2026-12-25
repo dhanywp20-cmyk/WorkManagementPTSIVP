@@ -1,7 +1,7 @@
 // Staff yang dipindah tim: proyek lama tetap milik atasan pada saat proyek berjalan.
-import { findUpline, atasanPada, tanggalAcuanProyek, type OrgUser } from '@/app/(portal)/incentive-pts/_components/calc';
-import { kunciBrand, kunciMode, tahunProyek, statusInsentif, ringkasanPie, lolosFilter, FILTER_KOSONG } from '@/app/(portal)/incentive-pts/_components/filter-proyek';
-import type { IncentiveProjectRow } from '@/app/(portal)/incentive-pts/_components/calc-tipe';
+import { findUpline, atasanPada, tanggalAcuanProyek, type OrgUser } from '@/app/(portal)/incentive-pts/_components/perhitungan';
+import { kunciBrand, kunciMode, tahunProyek, statusInsentif, ringkasanPie, lolosFilter, FILTER_KOSONG } from '@/app/(portal)/incentive-pts/_components/proyek/filter-proyek';
+import type { IncentiveProjectRow } from '@/app/(portal)/incentive-pts/_components/perhitungan/tipe';
 
 let gagal = 0;
 const cek = (judul: string, dapat: unknown, harap: unknown) => {

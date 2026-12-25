@@ -1,7 +1,7 @@
 'use client';
 import { PiketRow, KegiatanEntry, MONTH_NAMES } from './shared';
-import { Ikon } from '@/components/shared/Ikon';
-import { produkSpesifik, useDaftarPilihan } from '@/lib/daftar-pilihan';
+import { Ikon } from '@/components/ui/Ikon';
+import { produkSpesifik, useDaftarPilihan } from '@/lib/pengaturan/daftar-pilihan';
 
 export function TamuSummaryCards({allRows,kegiatanList,selectedYear,selectedMonth,onYearChange,onMonthChange}:{
   allRows:PiketRow[];kegiatanList:KegiatanEntry[];

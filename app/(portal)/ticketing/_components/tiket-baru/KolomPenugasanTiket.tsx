@@ -1,10 +1,10 @@
 'use client';
 
-import { salinBerkas } from '@/lib/unggah-tahan';
-import { Ikon } from '@/components/shared/Ikon';
-import { SalesPicker } from '@/components/shared';
+import { salinBerkas } from '@/lib/umum/unggah-tahan';
+import { Ikon } from '@/components/ui/Ikon';
+import { SalesPicker } from '@/components';
 import { User, TeamMember } from '../shared';
-import { type NewTicketForm } from '../NewTicketModal';
+import { type NewTicketForm } from './NewTicketModal';
 
 export interface KolomPenugasanTiketProps {
   canAssignDirect: boolean;

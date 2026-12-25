@@ -2,7 +2,7 @@
 
 import { Suspense } from 'react';
 import { AnalyticsPlatform } from './_components/AnalyticsPlatform';
-import { LoadingScreen } from '@/components/shared/LoadingScreen';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
 
 export default function Page() {
   return (

@@ -1,10 +1,10 @@
 'use client';
 import type React from 'react';
 import { useState } from 'react';
-import type { BarisBOM } from '@/lib/av/hitung-bom';
+import type { BarisBOM } from '@/lib/av/hitung/bom';
 import { type BarisBomExcel, dataEksporBom } from '@/lib/av/bom-excel';
-import { type Ekspor, eksporExcel } from '@/lib/ekspor-tabel';
-import { Ikon } from '@/components/shared/Ikon';
+import { type Ekspor, eksporExcel } from '@/lib/dokumen/ekspor-tabel';
+import { Ikon } from '@/components/ui/Ikon';
 import { rupiah } from './cetak';
 
 function TombolExcelBom({ data }: { data: () => Ekspor<BarisBomExcel> }) {

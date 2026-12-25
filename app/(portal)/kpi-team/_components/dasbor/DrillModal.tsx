@@ -1,0 +1,176 @@
+'use client';
+
+import React from 'react';
+
+import { MonthBarChart, TrendBadge, ModalPortal } from '@/components';
+
+import { KPIMember, PeriodKey, warnaTim, progressColor } from '../shared';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+
+export function DrillModal({ member, onClose, period, onViewBreakdown }: { member: KPIMember; onClose: () => void; period: PeriodKey; onViewBreakdown?: () => void }) {
+  const solveRate = member.ticketsHandled > 0 ? Math.round((member.ticketsSolved / member.ticketsHandled) * 100) : 0;
+  const remRate   = member.remindersAssigned > 0 ? Math.round((member.remindersDone / member.remindersAssigned) * 100) : 0;
+  const teamColor = warnaTim(member.team_type);
+
+  return (
+  <ModalPortal>
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-1000 flex items-center justify-center p-4"
+      style={{ background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)' }}
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="bg-white rounded-kartu shadow-modal w-full max-w-md overflow-hidden flex flex-col"
+        style={{ maxHeight: '100%' }}>
+
+        <div className="px-5 py-4 bg-white border-b border-slate-100 text-slate-800 flex items-center gap-3 shrink-0 relative">
+          <button aria-label="Tutup" onClick={onClose} className="absolute top-3 right-3 w-8 h-8 rounded-kecil bg-black/5 text-slate-500 hover:text-rose-600 flex items-center justify-center font-bold text-sm">✕</button>
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full flex items-center justify-center text-lg font-black text-slate-800"
+              style={{ background: '#f1f5f9' }}>
+              {member.name.charAt(0)}
+            </div>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">Nama</p>
+              <div className="text-slate-800 font-black text-sm leading-tight">{member.name}</div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1.5 mb-0.5">Tim · Jabatan · Periode</p>
+              <div className="text-slate-600 text-[11px]">{member.team_type.replace('Team ','')} · {member.jabatan} · {period}</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-5 space-y-5 overflow-y-auto flex-1 min-h-0">
+
+          <section>
+            <p className="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-3"><IkonTeks nama="🎫" />Ticketing</p>
+            <div className="grid grid-cols-3 gap-2 mb-3">
+              {[
+                { label: 'Ditangani', value: member.ticketsHandled, c: teamColor },
+                { label: 'Solved',    value: member.ticketsSolved,  c: '#10b981' },
+                { label: 'Overdue',   value: member.ticketsOverdue, c: '#ef4444' },
+              ].map(s => (
+                <div key={s.label} className="flex flex-col items-center p-2.5 rounded-xl"
+                  style={{ background: `${s.c}12` }}>
+                  <span className="text-lg sm:text-2xl sm:leading-8 font-black leading-none" style={{ color: s.c }}>{s.value}</span>
+                  <span className="text-[11px] text-slate-500 mt-0.5 text-center leading-tight">{s.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-2">
+              <div>
+                <div className="flex justify-between text-[11px] mb-1">
+                  <span className="text-slate-500">Solve Rate</span>
+                  <span className="font-bold" style={{ color: progressColor(solveRate) }}>{solveRate}%</span>
+                </div>
+                <ProgressBar value={member.ticketsSolved} max={member.ticketsHandled} showPct={false} h={7} />
+              </div>
+              <div className="flex justify-between text-[11px]">
+                <span className="text-slate-500">Rata-rata resolusi</span>
+                <span className="font-semibold text-slate-600">
+                  {member.avgResolutionDays === 0 ? '—' : `${member.avgResolutionDays} hari`}
+                </span>
+              </div>
+              <div className="flex justify-between text-[11px]">
+                <span className="text-slate-500">Avg first response</span>
+                <span className="font-semibold text-slate-600">
+                  {member.ticketAvgResponseHours === 0 ? '—' : `${member.ticketAvgResponseHours} jam`}
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <p className="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-3"><IkonTeks nama="📅" />Reminder Schedule</p>
+            <div>
+              <div className="flex justify-between text-[11px] mb-1">
+                <span className="text-slate-500">Done Rate</span>
+                <span className="font-bold" style={{ color: progressColor(remRate) }}>{remRate}%</span>
+              </div>
+              <ProgressBar value={member.remindersDone} max={member.remindersAssigned} showPct={false} h={7} />
+              <div className="flex justify-between text-[11px] mt-1.5">
+                <span className="text-slate-500">Diselesaikan</span>
+                <span className="font-semibold text-slate-600">{member.remindersDone} / {member.remindersAssigned}</span>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <p className="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-3"><IkonTeks nama="📚" />Learning Center</p>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { label: 'Quiz Attempts', value: member.lcAttempts,  c: '#6366f1' },
+                { label: 'Passed',        value: member.lcPassed,    c: '#10b981' },
+                { label: 'Avg Score',     value: member.lcAvgScore === 0 ? '—' : member.lcAvgScore, c: teamColor },
+              ].map(s => (
+                <div key={s.label} className="flex flex-col items-center p-2.5 rounded-xl"
+                  style={{ background: `${s.c}12` }}>
+                  <span className="text-lg sm:text-2xl sm:leading-8 font-black leading-none" style={{ color: s.c }}>{s.value}</span>
+                  <span className="text-[11px] text-slate-500 mt-0.5 text-center leading-tight">{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2"><IkonTeks nama="🏪" />Piket Showroom</p>
+            <div className="flex items-center gap-3">
+              <span className="text-xl sm:text-3xl font-black" style={{ color: '#0d9488' }}>{member.piketFilled}</span>
+              <span className="text-[11px] text-slate-500">hari piket pada periode ini</span>
+            </div>
+          </section>
+
+          <section>
+            <p className="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-3"><IkonTeks nama="📈" />Trend Ticket per Bulan</p>
+            <MonthBarChart values={member.monthlyTickets} color={teamColor} />
+          </section>
+
+          {onViewBreakdown && (
+            <button onClick={onViewBreakdown}
+              className="w-full py-2.5 rounded-xl text-xs font-bold text-white transition-all hover:opacity-90 flex items-center justify-center gap-1.5"
+              style={{ background: `linear-gradient(135deg, ${teamColor}, ${teamColor}cc)` }}>
+              <IkonTeks nama="📊" />Lihat Breakdown KPI &amp; Yang Perlu Diperbaiki →
+            </button>
+          )}
+
+        </div>
+      </div>
+    </div>
+  </ModalPortal>
+  );
+}
+
+export function SummaryCard({ icon, label, value, sub, color, trend, lowerIsBetter }: {
+  icon: string; label: string; value: string | number; sub?: string;
+  color: string; trend?: number; lowerIsBetter?: boolean;
+}) {
+  return (
+    <div className="rounded-2xl p-3.5 flex flex-col gap-1.5 relative overflow-hidden"
+      style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.06)', boxShadow: '0 1px 8px rgba(0,0,0,0.05)' }}>
+      <div className="absolute top-0 right-0 w-16 h-16 rounded-full opacity-[0.08]"
+        style={{ background: color, transform: 'translate(30%,-30%)' }} />
+      <div className="flex items-center gap-1.5">
+        <span className="text-sm"><Ikon nama={icon} ukuran="1.1em" className="inline-block align-[-0.18em]" /></span>
+        <span className="text-[11px] font-bold uppercase tracking-widest truncate" style={{ color: 'rgba(0,0,0,0.56)' }}>{label}</span>
+      </div>
+      <div className="text-lg sm:text-2xl sm:leading-8 font-black leading-none tracking-tight" style={{ color }}>{value}</div>
+      <div className="flex items-center justify-between gap-1 min-h-[14px]">
+        {sub && <span className="text-[11px] text-slate-500 truncate">{sub}</span>}
+        {trend !== undefined && <TrendBadge delta={trend} lowerIsBetter={lowerIsBetter} />}
+      </div>
+    </div>
+  );
+}
+
+export function ProgressBar({ value, max, showPct = true, h = 6 }: { value: number; max: number; showPct?: boolean; h?: number }) {
+  const pct = max > 0 ? Math.min(100, (value / max) * 100) : 0;
+  const color = progressColor(pct);
+  return (
+    <div className="flex items-center gap-1.5 w-full min-w-0">
+      <div className="flex-1 rounded-full overflow-hidden shrink-0" style={{ height: h, background: '#f1f5f9', minWidth: 40 }}>
+        <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: color }} />
+      </div>
+      {showPct && (
+        <span className="text-[11px] font-bold min-w-7 text-right shrink-0" style={{ color }}>
+          {Math.round(pct)}%
+        </span>
+      )}
+    </div>
+  );
+}

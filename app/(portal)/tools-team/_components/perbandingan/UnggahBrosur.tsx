@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { CheckCircle2, FileText, Loader2, Star, Trash2, TriangleAlert, Upload } from 'lucide-react';
 import { MAKS_PRODUK } from '@/lib/perbandingan/inti';
-import type { HasilBaca } from './bacaPdf';
+import type { HasilBaca } from './baca-pdf';
 
 export interface Brosur { id: string; file: File; nama: string; status: 'membaca' | 'siap' | 'galat'; hasil?: HasilBaca; galat?: string }
 

@@ -1,6 +1,6 @@
 import { idBaru, kabelBaru } from './dok';
-import { hurufPerangkat, kotakTampak } from './geometri';
-import { letakLabel } from './lembar1';
+import { hurufPerangkat, kotakTampak } from './gambar/geometri';
+import { letakLabel } from './gambar/lembar-1';
 import { areaDok, type DokSLD, type Kabel, MAKS_KABEL, MAKS_PERANGKAT, type Perangkat, type Titik } from './tipe';
 
 

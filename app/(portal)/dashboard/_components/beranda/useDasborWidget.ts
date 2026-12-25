@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import { DASBOR_BAWAAN, EVENT_DASBOR_WIDGET, KUNCI_DASBOR_WIDGET, rapikanDasbor, type PengaturanDasbor } from '@/lib/dasbor-widget';
+import { supabase } from '@/lib/supabase/klien';
+import { DASBOR_BAWAAN, EVENT_DASBOR_WIDGET, KUNCI_DASBOR_WIDGET, rapikanDasbor, type PengaturanDasbor } from '@/lib/pengaturan/dasbor-widget';
 
 let muat: Promise<PengaturanDasbor> | null = null;
 

@@ -1,13 +1,13 @@
 'use client';
 
-import { kirimFormTahan } from '@/lib/unggah-tahan';
+import { kirimFormTahan } from '@/lib/umum/unggah-tahan';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ImagePlus, Search, Trash2, Upload } from 'lucide-react';
-import { Modal, TombolModal } from '@/components/shared';
-import { supabase } from '@/lib/supabase';
+import { Modal, TombolModal } from '@/components';
+import { supabase } from '@/lib/supabase/klien';
 import { ISIAN_PESERTA, type IsianPeserta, type JenisKelas, type KelasEksternal } from '@/lib/kuis/kelas-eksternal';
 import { PALET_TEMA, PILIHAN_DETIK, WARNA_BAWAAN, teksDiAtas } from '@/lib/kuis/live';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 interface SoalRingkas { id: string; materi_name: string | null; batch_name: string | null; question: string }
 
@@ -41,7 +41,7 @@ export function FormKelas({ awal, onTutup, onSimpan }: {
     setMengunggah(jenis); setGalat('');
     let siap = berkas;
     if (jenis === 'latar') {
-      try { const { compressImage } = await import('@/lib/image-compress'); siap = await compressImage(berkas, { maxDim: 1920, quality: 0.8 }); } catch {  }
+      try { const { compressImage } = await import('@/lib/dokumen/kompres-gambar'); siap = await compressImage(berkas, { maxDim: 1920, quality: 0.8 }); } catch {  }
     }
     const fd = new FormData();
     fd.append('berkas', siap); fd.append('jenis', jenis);

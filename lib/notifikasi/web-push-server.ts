@@ -1,6 +1,6 @@
 
 import webpush from 'web-push';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
 import { kirimFcmKeUser } from '@/lib/notifikasi/fcm-server';
 

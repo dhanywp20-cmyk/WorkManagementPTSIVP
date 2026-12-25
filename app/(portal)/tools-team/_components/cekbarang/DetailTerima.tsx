@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, ChevronLeft, ChevronRight, Minus, Plus, ScanLine, Trash2, X } from 'lucide-react';
 import { angkaQty, daftarSn, type ItemBarang, selisihTerima, type SnGanda } from '@/lib/checklist/barang';
 import { bisaPindai, PindaiSn } from './PindaiSn';
-import { TipBantuan } from '../bersama/ui';
+import { TipBantuan } from '../bersama/Ui';
 import { MAKS_FOTO } from './foto-cek';
 
 const kelasIsian = 'min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-base sm:text-[13px] text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-200 focus:border-blue-400';

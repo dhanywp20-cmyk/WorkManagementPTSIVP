@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { type WidgetProps, AKSEN_UTAMA, BAYANG_UBIN, EmptyState, LABEL_UBIN, Loading, UBIN } from '../widgets/primitives';
+import { type WidgetProps, AKSEN_UTAMA, BAYANG_UBIN, EmptyState, LABEL_UBIN, Loading, UBIN } from '../widgets/Primitives';
 import { isAdminRole, isTeamMember, hasMenu } from '../widgets/permissions';
 import { useWorkQueue, type ActionItem, type Urgency } from './useWorkQueue';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 
 type TabAgenda = 'aksi' | 'hari' | 'nanti';
 

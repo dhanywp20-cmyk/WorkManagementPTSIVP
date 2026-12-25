@@ -1,8 +1,8 @@
 import { readFileSync } from 'fs';
-import { hitungSTI, jarakKritisM, kelasSTI, mtiOktaf, nilaiSTI, pembatasSTI, stiDariMti } from '../lib/av/sti';
-import { bebanUPS, kebutuhanBank, runtimeUPS } from '../lib/av/ups';
-import { pilihTransport } from '../lib/av/transport';
-import { bandwidthGbps } from '../lib/av/hitung';
+import { hitungSTI, jarakKritisM, kelasSTI, mtiOktaf, nilaiSTI, pembatasSTI, stiDariMti } from '../lib/av/audio/sti';
+import { bebanUPS, kebutuhanBank, runtimeUPS } from '../lib/av/perangkat/ups';
+import { pilihTransport } from '../lib/av/perangkat/transport';
+import { bandwidthGbps } from '../lib/av/hitung/inti';
 
 let lulus = 0, gagal = 0;
 const dekat = (a: number, b: number, t = 0.01) => Math.abs(a - b) <= t;

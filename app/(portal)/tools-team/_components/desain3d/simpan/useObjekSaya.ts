@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { unduhUrl } from '@/lib/lembar-cetak';
-import { bacaBerkasObjekSaya, berkasObjekSaya, type IsiObjekSaya, MAKS_BYTE_MODEL, periksaObjekSaya } from '@/lib/objek-saya';
+import { unduhUrl } from '@/lib/dokumen/lembar-cetak';
+import { bacaBerkasObjekSaya, berkasObjekSaya, type IsiObjekSaya, MAKS_BYTE_MODEL, periksaObjekSaya } from '@/lib/tools/objek-saya';
 import { type Benda, bendaBaru, idBaru } from '../inti';
 import type { KeadaanDesain } from '../useKeadaanDesain';
-import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 
 const API = '/api/tools-team/objek-saya';
 

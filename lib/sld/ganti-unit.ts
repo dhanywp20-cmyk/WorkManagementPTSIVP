@@ -1,7 +1,7 @@
 import { perangkatBaru } from './dok';
-import { FOTO_PRODUK } from './foto-produk';
-import { KATALOG, URUTAN_KELOMPOK, templatIkon, type TemplatPerangkat } from './katalog';
-import { perangkatDariTim, type ItemTim } from './katalog-tim';
+import { FOTO_PRODUK } from './katalog/foto-produk';
+import { KATALOG, URUTAN_KELOMPOK, templatIkon, type TemplatPerangkat } from './katalog/inti';
+import { perangkatDariTim, type ItemTim } from './katalog/tim';
 import type { Perangkat } from './tipe';
 
 export type SumberGanti = { k: string } | { tim: ItemTim };

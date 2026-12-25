@@ -1,7 +1,7 @@
 import epson from '../lib/data/epson-tdc.json';
 import vivitek from '../lib/data/vivitek-tdc.json';
 import panasonic from '../lib/data/panasonic-tdc.json';
-import { bacaKoefRasio } from '../lib/pustaka';
+import { bacaKoefRasio } from '../lib/pustaka/inti';
 import {
   batasShift, bendaBaru, daftarRuang, isiDariKatalog, isiDariKatalogLain, type KatalogLain, type KatalogTdc, lensaPadaRasio, lensaPadaRasioLain,
   RASIO_PROYEKTOR, type RasioProyektor, shiftMuat, shiftOtomatis, type Benda, type Ruang,

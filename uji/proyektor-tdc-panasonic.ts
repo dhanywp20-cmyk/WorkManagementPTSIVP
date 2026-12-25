@@ -4,9 +4,9 @@ import {
   batasShift, bendaBaru, daftarRuang, gantiRasioProyektor, hasilPadaJarak, hasilPanasonic, isiDariKatalog, jarakProyeksi, type KatalogTdc,
   aturJarakProyeksi, cekDataLensa, KATEGORI_TDC, kontrasProyektor, LENSA_MZ882, lensaPadaRasio, RASIO_PROYEKTOR, resolusiProyektorDari, sinarProyektor, type Benda, type Ruang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { ukuranDariDiagonal } from '../lib/av/hitung';
-import { bersihkanAturProduk } from '../lib/tools-team';
-import { rentangJarakLempar, rumusLensaDariDuaTitik } from '../lib/av/layar-proyektor';
+import { ukuranDariDiagonal } from '../lib/av/hitung/inti';
+import { bersihkanAturProduk } from '../lib/tools/desain-ruang';
+import { rentangJarakLempar, rumusLensaDariDuaTitik } from '../lib/av/proyektor/layar-proyektor';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {
@@ -61,7 +61,7 @@ cek('jarakProyeksi = L hasil', jarakProyeksi(q, [layar, q], ruang).jarak === h.L
 const dinding = { ...q, rot: 90 };
 const hd = hasilPanasonic(dinding, [dinding], ruang), sd = sinarProyektor(dinding, [dinding], ruang);
 cek('ke dinding: L sama dengan sinar (tanpa potongan 5 mm di ukuran)', Math.abs((hd.L ?? 0) - sd.jarak) < 1e-9 && Math.abs(hd.lebar - sd.lebar) < 1e-9);
-const src = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/sinar.ts', 'utf8');
+const src = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/cahaya/sinar.ts', 'utf8');
 cek('keterangan kanvas memakai hasilPanasonic (bukan distanceTo miring)', /hasilPanasonic\(p, benda, ruang\)/.test(src) && !/tengah\.distanceTo\(O\)/.test(src));
 
 console.log('\n4. Lens shift poligon VMZ51 (UP saja)');

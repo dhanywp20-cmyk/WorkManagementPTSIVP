@@ -1,7 +1,7 @@
-import { POLA_ID } from '@/lib/id-sah';
+import { POLA_ID } from '@/lib/umum/id-sah';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

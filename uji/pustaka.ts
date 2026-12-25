@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { bolehLihatPustaka, bolehUbahEntri, JENIS_PUSTAKA, KUNCI_MENU_PUSTAKA, periksaEntri, tapPertama } from '../lib/pustaka';
+import { bolehLihatPustaka, bolehUbahEntri, JENIS_PUSTAKA, KUNCI_MENU_PUSTAKA, periksaEntri, tapPertama } from '../lib/pustaka/inti';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

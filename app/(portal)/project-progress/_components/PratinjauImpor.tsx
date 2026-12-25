@@ -2,9 +2,9 @@
 
 import type { Dispatch, SetStateAction } from 'react';
 import type { DraftBagian } from '@/lib/checklist/inti';
-import { NETRAL } from '@/lib/desain';
+import { NETRAL } from '@/lib/tampilan/token';
 import { BATAS, type DraftChecklist } from '@/lib/checklist/inti';
-import { TEMA, fontAngka } from './tampilan';
+import { TEMA, fontAngka } from './Tampilan';
 
 export interface PratinjauImporProps {
   draft: DraftChecklist | null;

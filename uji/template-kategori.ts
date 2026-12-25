@@ -1,4 +1,4 @@
-import { ID_KATEGORI_RUANG, kategoriRuangSah } from '../lib/tools-team';
+import { ID_KATEGORI_RUANG, kategoriRuangSah } from '../lib/tools/desain-ruang';
 import { KATEGORI_RUANG } from '../app/(portal)/tools-team/_components/desain3d/inti/template';
 
 let lulus = 0, gagal = 0;

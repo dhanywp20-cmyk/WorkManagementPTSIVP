@@ -1,4 +1,4 @@
-import { atasanEfektif, pilihBawahan, cariTargetCC, type OrangAtasan, type PemetaanAtasan, type PemetaanGrup } from '../lib/atasan';
+import { atasanEfektif, pilihBawahan, cariTargetCC, type OrangAtasan, type PemetaanAtasan, type PemetaanGrup } from '../lib/pengguna/atasan';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

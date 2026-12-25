@@ -1,7 +1,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import { LoadingScreen } from '@/components/shared/LoadingScreen';
-import { DAFTAR_MENU } from './daftar-menu';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
+import { DAFTAR_MENU } from './DaftarMenu';
 
 export function LayarMemuatMenu() {
   const jalur = usePathname() ?? '';

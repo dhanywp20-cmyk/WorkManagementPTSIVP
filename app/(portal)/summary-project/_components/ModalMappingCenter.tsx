@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Modal, ConfirmDialog, type ConfirmState } from '@/components/shared';
+import { Modal, ConfirmDialog, type ConfirmState } from '@/components';
 import {
   ambilAntrean, ambilStatistikMapping, saranProject, petakanKeProject,
   abaikanRecord, buatProjectDariGrup, cariProjectUntukPilih,
   type GrupAntrean, type SaranProject, type StatistikMapping, type ModulTerpeta,
-} from '@/lib/summary-project';
+} from '@/lib/proyek/ringkasan';
 import { PanelDuplikat } from './PanelDuplikat';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 const MODUL_LABEL: Record<ModulTerpeta, { label: string; color: string }> = {
   reminders: { label: '🗓️ Schedule', color: '#0e7490' },

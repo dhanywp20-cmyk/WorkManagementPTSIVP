@@ -1,6 +1,6 @@
 import type * as T from 'three';
 import { type Benda, formatPanjang, type GarisPenggaris, jarakGrid, jarakKeDinding, type Kotak, mm, rincianGaris, type Snap, sudutTapak, type Titik } from '../inti';
-import { mengalah } from './label';
+import { mengalah } from './garis/label';
 import type { Mesin } from './tipe';
 
 type GizmoSnap = { setTranslationSnap?: (v: number | null) => void; setRotationSnap?: (v: number | null) => void };

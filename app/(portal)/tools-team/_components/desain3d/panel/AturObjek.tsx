@@ -1,5 +1,5 @@
 'use client';
-import { Angka, f, Pilih, Segmen, Catatan } from '../../bersama/ui';
+import { Angka, f, Pilih, Segmen, Catatan } from '../../bersama/Ui';
 import { type Benda, type BentukObjek, LABEL_BENTUK_OBJEK } from '../inti';
 import { FAKTOR_SATUAN, LABEL_SATUAN, type Satuan, ukuranModel } from '../impor/berkas3d';
 

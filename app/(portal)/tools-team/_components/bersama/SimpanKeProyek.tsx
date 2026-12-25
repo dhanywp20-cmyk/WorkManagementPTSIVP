@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { Modal, TombolModal } from '@/components/shared';
-import type { Lembar } from '@/lib/lembar-cetak';
+import { Modal, TombolModal } from '@/components';
+import type { Lembar } from '@/lib/dokumen/lembar-cetak';
 
 interface ProyekPilihan { id: string; nama: string; client: string | null; status: string }
 

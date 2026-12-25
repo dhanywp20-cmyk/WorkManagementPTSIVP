@@ -1,9 +1,9 @@
 'use client';
-import { useIsi } from '../../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/ui';
+import { useIsi } from '../../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/Ui';
 import { aksiLembar, lembarAV } from '../lembar';
-import { amplifierLine, bebanAmplifier, rugiKabel, saranKabel } from '@/lib/av/audio-jaringan';
-import { angkaDari, tapPertama } from '@/lib/pustaka';
+import { amplifierLine, bebanAmplifier, rugiKabel, saranKabel } from '@/lib/av/audio/audio-jaringan';
+import { angkaDari, tapPertama } from '@/lib/pustaka/inti';
 import { PilihPustaka } from '../../pustaka/PilihPustaka';
 
 interface Tap { nama: string; watt: number; jumlah: number }

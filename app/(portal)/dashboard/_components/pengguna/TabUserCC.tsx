@@ -1,6 +1,6 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { JabatanType, JABATAN_CONFIG } from '../shared';
 import React from 'react';
 import type { useAtasanPerUser } from './useAtasanPerUser';

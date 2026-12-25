@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { appLink } from '@/lib/app-url';
-import { tanpaIdentitas, cobaIdentitas } from '@/lib/identitas';
-import type { EfekSamping } from '@/lib/efek-samping';
+import { appLink } from '@/lib/sistem/app-url';
+import { tanpaIdentitas, cobaIdentitas } from '@/lib/pengguna/identitas';
+import type { EfekSamping } from '@/lib/efek/tipe';
 import { REVIEW_TRIGGER_CATEGORIES, formatDate, type JadwalRingkas, type StatusJadwal } from '@/lib/jadwal/aturan';
 
 export interface BarisJadwal extends JadwalRingkas {

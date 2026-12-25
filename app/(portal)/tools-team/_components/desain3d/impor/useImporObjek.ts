@@ -3,7 +3,7 @@ import { type MutableRefObject, useState } from 'react';
 import type * as T from 'three';
 import { type Benda, bendaBaru, idBaru, type Kotak } from '../inti';
 import { bacaBerkas3D, GalatImpor, ukuranModel } from './berkas3d';
-import type { HasilObjekGambar } from '../panel/ModalObjekGambar';
+import type { HasilObjekGambar } from '../panel/modal/ModalObjekGambar';
 
 const UKURAN_WAJAR = { min: 0.03, maks: 150 };
 

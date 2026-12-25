@@ -1,8 +1,8 @@
 import { readFileSync } from 'fs';
 import { deflateSync } from 'zlib';
-import { pdfDariGambar, ukuranSvgPiksel } from '@/lib/pdf-gambar';
-import { berkasPaketScreen, htmlSeksiScreen } from '@/app/(portal)/form-require-project/_components/screen-connection-paket';
-import type { TautanScreen } from '@/app/(portal)/form-require-project/_components/screen-connection-request';
+import { pdfDariGambar, ukuranSvgPiksel } from '@/lib/dokumen/pdf-gambar';
+import { berkasPaketScreen, htmlSeksiScreen } from '@/app/(portal)/form-require-project/_components/alat/screen-connection-paket';
+import type { TautanScreen } from '@/app/(portal)/form-require-project/_components/alat/screen-connection-request';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };

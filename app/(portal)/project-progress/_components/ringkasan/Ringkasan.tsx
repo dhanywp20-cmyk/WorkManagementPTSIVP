@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { BarChart3, ChevronDown, ListChecks } from 'lucide-react';
-import { MiniPieChart } from '@/components/shared';
-import { NETRAL, BAYANG } from '@/lib/desain';
+import { MiniPieChart } from '@/components';
+import { NETRAL, BAYANG } from '@/lib/tampilan/token';
 import type { StatChecklist } from '@/lib/checklist/inti';
 import type { Kontribusi } from '@/lib/checklist/ringkasan';
-import { KepingKendala, TEMA, fontAngka } from '../tampilan';
+import { KepingKendala, TEMA, fontAngka } from '../Tampilan';
 import type { Ringkasan, RingkasanChecklist as DataChecklist, RingkasanDaftar, TitikLaju, Waktu } from './hitung';
 
 const kartu = { background: NETRAL.permukaan, border: `1px solid ${NETRAL.garis}`, boxShadow: BAYANG.kartu3d };

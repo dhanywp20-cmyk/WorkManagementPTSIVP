@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { NETRAL } from '@/lib/desain';
-import { TEMA } from './tampilan';
+import { NETRAL } from '@/lib/tampilan/token';
+import { TEMA } from './Tampilan';
 
 export interface CalonAnggota {
   id: string;

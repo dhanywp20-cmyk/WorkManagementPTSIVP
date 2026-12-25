@@ -3,18 +3,18 @@ import { useState } from 'react';
 import { esc, siapkanCetak, type Lembar, namaBerkas, unduhKanvasPNG, unduhLembarPNG, unduhUrl } from '../../bersama/cetak';
 import { instalasiDari, LABEL_INSTALASI } from '../inti';
 import { jalurKabel, berkasLineArray, cekRuangGerak, denahDari, dxfDenah, daftarPandang2D, gambar2D, tampilDi, formatPanjang, penggarisSah, rincianGaris, type Benda, kelompokGambar, type KelompokGambar, sebaranGambar, sisiTembak, teksSebaran, bomDesain, cakupanSpeakerPlafon, checklistDariBom, daftarBenda, jangkauanDari, blendingPerProyektor, kontrasProyektor, namaPendek, potretDari, rollDari, SISI_GAMBAR, ukuranTampak, lumenDari, lumenLampu, luxBidangKerja, gambarDiSasaran, modulLA, objekDisinari, rekapKabel, ruangDari, sambunganKe, sebaranSpeaker, sebaranVSpeaker, sinarProyektor, SPEK_LAMPU, sudutLampuDari, svgElevasiRak, telingaPenonton, throwRatioDari, tipeSpeakerDari, ukuranBidang } from '../inti';
-import { denganLegendaSamping, gambarLegendaBaris, htmlLegendaKabel } from '../panel/LegendaKabel';
-import { f } from '../../bersama/ui';
+import { denganLegendaSamping, gambarLegendaBaris, htmlLegendaKabel } from '../panel/info/LegendaKabel';
+import { f } from '../../bersama/Ui';
 import { getSession } from '@/lib/auth/sesi';
-import { loadXLSX } from '@/lib/xlsx-loader';
+import { loadXLSX } from '@/lib/dokumen/xlsx-loader';
 import type { KeadaanDesain } from '../useKeadaanDesain';
 import type { useKamera } from '../mesin/useKamera';
 import { ARAH_SUDUT, type Sudut, TAMPAK } from '../mesin/tipe';
-import { gambarLabel } from '../mesin/label';
+import { gambarLabel } from '../mesin/garis/label';
 import { posisiPas } from '../mesin/kamera';
-import { legendaTampak2D, opsi2DDari, svgTampak2D, tinggiPas } from './svgTampak2D';
-import { potongLatar, useIsiFoto } from './isiFoto';
-import { BAGIAN_RINGKAS, useRekamTersimpan } from './isiCetak';
+import { legendaTampak2D, opsi2DDari, svgTampak2D, tinggiPas } from './svg-tampak-2d';
+import { potongLatar, useIsiFoto } from './isi-foto';
+import { BAGIAN_RINGKAS, useRekamTersimpan } from './isi-cetak';
 
 const gabungBaris = (isi: string[][]) => [...isi.reduce((m, r) => {
   const k = r.join(''), ada = m.get(k);

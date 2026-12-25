@@ -1,8 +1,8 @@
 'use client';
 
 import { Material, Question, FolderNode } from '../shared';
-import { Ikon } from '@/components/shared/Ikon';
-import { getFolderColor } from '../QuestionsPage';
+import { Ikon } from '@/components/ui/Ikon';
+import { getFolderColor } from './QuestionsPage';
 
 export interface IsiFolderSoalProps {
   folderTree: FolderNode;

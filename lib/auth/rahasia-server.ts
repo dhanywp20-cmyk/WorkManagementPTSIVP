@@ -1,5 +1,5 @@
 
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { FITUR_INTEGRASI } from '@/lib/lisensi/edisi';
 import { fiturAktif } from '@/lib/lisensi/server';
 

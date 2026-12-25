@@ -1,6 +1,6 @@
 'use client';
-import { Angka, Segmen, Catatan } from '../../bersama/ui';
-import { AngkaKecil, kelasJudul, kelasTombol } from './komponen';
+import { Angka, Segmen, Catatan } from '../../bersama/Ui';
+import { AngkaKecil, kelasJudul, kelasTombol } from './Komponen';
 import { EditorUrutanModul } from './EditorUrutanModul';
 import { SquareDashed } from 'lucide-react';
 import type { AlatRuangKoneksi } from './useRuangKoneksi';

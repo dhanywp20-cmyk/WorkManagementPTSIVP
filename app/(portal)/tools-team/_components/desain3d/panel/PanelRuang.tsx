@@ -1,10 +1,10 @@
 'use client';
 import { Copy } from 'lucide-react';
-import { Angka, f, Pilih, Segmen, Catatan } from '../../bersama/ui';
+import { Angka, f, Pilih, Segmen, Catatan } from '../../bersama/Ui';
 import { type Benda, type Bukaan, daftarRuang, type JenisPlafon, JENDELA_AWAL, type Kotak, LUX_LUAR, MODUL_PLAFON, modulPlafon, luxBidangKerja, luxRuangDari, luxSiang,
   PILIHAN_CAHAYA, MAKS_RUANG, panjangDinding, pintuSekat, type Ruang, ruangDari, type RuangSambung, sambungan, sambunganKe, type Siang, type SisiDinding, sisiLuar, ukuranPintu } from '../inti';
-import { PilihWarna } from './ModalBuka';
-import { PilihTekstur, type PetaTeksturPanel } from './PilihTekstur';
+import { PilihWarna } from './modal/ModalBuka';
+import { PilihTekstur, type PetaTeksturPanel } from './tambah/PilihTekstur';
 
 export function PanelRuang({ ruang, setRuang, ubahUkuran, benda, kotakRuang, tambahBukaan, ubahBukaan, tambahRuang, hapusRuangTerakhir, ubahSambungan, pasangSambungan, gantiIsi, setGantiIsi, salinIsiRuang, duaRuang, peta, lihatPlafon }: {
   ruang: Ruang;

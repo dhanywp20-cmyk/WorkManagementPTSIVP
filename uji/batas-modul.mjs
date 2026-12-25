@@ -33,6 +33,6 @@ for (const f of berkas) {
 }
 
 console.log(`\nBatas antar modul app/ (${berkas.length} berkas)`);
-for (const p of pelanggar) console.log(`  GAGAL ${p} (pindahkan yang dipakai bersama ke lib/ atau components/shared/)`);
+for (const p of pelanggar) console.log(`  GAGAL ${p} (pindahkan yang dipakai bersama ke lib/ atau components/)`);
 if (pelanggar.length) process.exit(1);
 console.log('  ok   tidak ada impor _components modul lain di luar daftar BOLEH');

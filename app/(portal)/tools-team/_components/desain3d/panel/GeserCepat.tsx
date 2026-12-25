@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowBigDown, ArrowBigUp, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 import { jepitProyektor } from '../inti';
-import type { AlatDesain } from './alat';
+import type { AlatDesain } from './alat/daftar-alat';
 
 const LANGKAH = [0.01, 0.05, 0.1, 0.5];
 const label = (m: number) => (m < 1 ? `${Math.round(m * 100)} cm` : `${m} m`);

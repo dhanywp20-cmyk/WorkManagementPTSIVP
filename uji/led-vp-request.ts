@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { cariVP, VIDEO_PROCESSOR, type Hardware } from '@/lib/av/hitung';
+import { cariVP, VIDEO_PROCESSOR, type Hardware } from '@/lib/av/hitung/inti';
 import { sinkronkanTautanScreen, teksSinkron } from '@/lib/request-desain/sinkron-screen';
 
 let lulus = 0, gagal = 0;
@@ -61,8 +61,8 @@ cek('akun di luar tim PTS tidak mengubah request', tamu.diperbarui === 0 && t1.s
 
 console.log('\n3. Cetak & .zip mengambil tautan terbaru dari server');
 const F = 'app/(portal)/form-require-project/_components/';
-cek('cetak', /tautanScreenTerbaru\(asli\.id, screen\)/.test(readFileSync(`${F}cetak-request.ts`, 'utf8')));
-cek('.zip', /tautanScreenTerbaru\(selectedRequest\.id, screen\)/.test(readFileSync(`${F}paket-unduhan.ts`, 'utf8')));
+cek('cetak', /tautanScreenTerbaru\(asli\.id, screen\)/.test(readFileSync(`${F}dokumen/cetak-request.ts`, 'utf8')));
+cek('.zip', /tautanScreenTerbaru\(selectedRequest\.id, screen\)/.test(readFileSync(`${F}dokumen/paket-unduhan.ts`, 'utf8')));
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

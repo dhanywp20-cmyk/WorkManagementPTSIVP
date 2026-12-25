@@ -1,9 +1,9 @@
-import { POLA_ID } from '@/lib/id-sah';
+import { POLA_ID } from '@/lib/umum/id-sah';
 import type { TablesInsert } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { ambilAkun, bolehLihatProyek, galat, NO_STORE, type Db } from '@/lib/checklist/server';
-import { hasFullAccess } from '@/lib/constants';
-import { PESAN_HANYA_LIHAT } from '@/lib/pimpinan';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { PESAN_HANYA_LIHAT } from '@/lib/pengguna/pimpinan';
 import { periksaHasilAV } from '@/lib/av/hasil';
 
 export const dynamic = 'force-dynamic';

@@ -1,5 +1,5 @@
-import { jumlahLanPanel, merekController, panelUmum, panelUntuk, svgPanelController, type PanelController, type TandaPort } from '@/lib/av/panel-controller';
-import { svgPanelRancangan } from '@/lib/av/panel-rancangan';
+import { jumlahLanPanel, merekController, panelUmum, panelUntuk, svgPanelController, type PanelController, type TandaPort } from '@/lib/av/led/panel-controller';
+import { svgPanelRancangan } from '@/lib/av/led/panel-rancangan';
 import { type DataKoneksi, kodePort, rancanganDipakai, type Susunan, warnaPort } from './data';
 
 export const MAKS_PANEL = 4;

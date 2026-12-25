@@ -1,6 +1,6 @@
 'use client';
-import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
-import { f } from '../../bersama/ui';
+import { HURUF_GAMBAR } from '@/lib/dokumen/muat-gambar';
+import { f } from '../../bersama/Ui';
 
 const RAD = Math.PI / 180;
 const W = 560, H = 200, PAD_X = 40, ATAS = 26, BAWAH = 58;

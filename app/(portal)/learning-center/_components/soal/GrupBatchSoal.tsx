@@ -1,10 +1,10 @@
 'use client';
 
 import { bandingkanUrutan } from '@/lib/kuis/urutan-soal';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { Material, Question, BtnEdit, BtnDelete } from '../shared';
-import { GambarSoal } from '@/components/shared/GambarSoal';
-import { DIFF_BG, DIFF_BORDER, DIFF_LABEL, DIFF_NUM_BG, DIFF_TEXT } from '../QuestionsPage';
+import { GambarSoal } from '@/components/fitur/GambarSoal';
+import { DIFF_BG, DIFF_BORDER, DIFF_LABEL, DIFF_NUM_BG, DIFF_TEXT } from './QuestionsPage';
 
 export interface GrupBatchSoalProps {
   batchKeys: string[];

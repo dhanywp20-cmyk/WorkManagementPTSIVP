@@ -30,7 +30,7 @@ const route = readFileSync('app/api/galat/route.ts', 'utf8');
 cek('route membatasi ukuran badan', /teks\.length > 4096/.test(route));
 cek('route membatasi jenis per hari', /BATAS_JENIS_PER_HARI/.test(route));
 cek('route membersihkan catatan > 30 hari', /30 \* 86_400_000/.test(route));
-cek('LayarGalat melapor', /laporGalat\(/.test(readFileSync('components/shared/LayarGalat.tsx', 'utf8')));
+cek('LayarGalat melapor', /laporGalat\(/.test(readFileSync('components/sistem/LayarGalat.tsx', 'utf8')));
 cek('PelaporGalat dipasang di layout', /<PelaporGalat \/>/.test(readFileSync('app/layout.tsx', 'utf8')));
 const sql = readFileSync('supabase/migrations/048_galat_klien.sql', 'utf8');
 cek('tabel tanpa akses peramban', /REVOKE ALL ON public\.galat_klien FROM PUBLIC, anon, authenticated/.test(sql));

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { bacaMerekServer } from '@/lib/merek/server';
 import { MEREK_BAWAAN } from '@/lib/merek/bawaan';
 import { isiTeks } from '@/lib/merek/login';

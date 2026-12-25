@@ -1,4 +1,4 @@
-import { buatIcs, escIcs, lipat, utcDariWib } from '../lib/ics';
+import { buatIcs, escIcs, lipat, utcDariWib } from '../lib/jadwal/ics';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

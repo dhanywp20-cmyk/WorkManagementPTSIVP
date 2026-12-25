@@ -1,7 +1,7 @@
 'use client';
 
 import { supabase, Question, FolderNode, DialogState } from '../shared';
-import { getFolderColor } from '../QuestionsPage';
+import { getFolderColor } from './QuestionsPage';
 
 export interface GridSubfolderSoalProps {
   currentFolderNode: FolderNode | null;

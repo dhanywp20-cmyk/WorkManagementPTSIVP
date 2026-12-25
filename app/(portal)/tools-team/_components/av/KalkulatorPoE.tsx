@@ -1,10 +1,10 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, lembarAV } from './lembar';
-import { hitungPoE, KELAS_POE, type KodePoE } from '@/lib/av/audio-jaringan';
+import { hitungPoE, KELAS_POE, type KodePoE } from '@/lib/av/audio/audio-jaringan';
 
-import { angkaDari, teksDari } from '@/lib/pustaka';
+import { angkaDari, teksDari } from '@/lib/pustaka/inti';
 import { PilihPustaka } from '../pustaka/PilihPustaka';
 
 interface PerangkatPoE { nama: string; watt: number; jumlah: number; kelas: KodePoE }

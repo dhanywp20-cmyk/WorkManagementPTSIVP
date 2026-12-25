@@ -2,8 +2,8 @@ import { createHash } from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaPengaturan, kanalUntuk } from '@/lib/notifikasi/pengaturan';
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
-import { KUNCI_CRON_TERAKHIR, type JejakCron } from '@/lib/cron-catat';
-import { KUNCI_BRIEFING, rapikanBriefing } from '@/lib/briefing-pagi';
+import { KUNCI_CRON_TERAKHIR, type JejakCron } from '@/lib/sistem/cron-catat';
+import { KUNCI_BRIEFING, rapikanBriefing } from '@/lib/notifikasi/briefing-pagi';
 import { ringkasKesehatan, type DataKesehatan, type Peringatan } from '@/lib/kesehatan/inti';
 
 export async function kumpulkanKesehatan(db: SupabaseClient): Promise<DataKesehatan> {

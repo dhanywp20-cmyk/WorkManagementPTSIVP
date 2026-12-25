@@ -1,12 +1,12 @@
 'use client';
 
-import { StatsSection } from './StatsSection';
-import { FilterBar } from './FilterBar';
-import { ReminderListBody } from './ReminderListBody';
-import { useKonteksJadwal } from './konteks-jadwal';
-import { MiniCalendar } from './MiniCalendar';
-import { KalenderJadwal } from './KalenderJadwal';
-import { NILAI_DAFTAR_KALENDER, useTampilan } from '@/components/shared/PilihTampilan';
+import { StatsSection } from './daftar/StatsSection';
+import { FilterBar } from './daftar/FilterBar';
+import { ReminderListBody } from './daftar/ReminderListBody';
+import { useKonteksJadwal } from './KonteksJadwal';
+import { MiniCalendar } from './daftar/MiniCalendar';
+import { KalenderJadwal } from './daftar/KalenderJadwal';
+import { NILAI_DAFTAR_KALENDER, useTampilan } from '@/components/ui/PilihTampilan';
 
 export function IsiJadwal() {
   const k = useKonteksJadwal();

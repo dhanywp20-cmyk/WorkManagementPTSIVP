@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { NO_STORE, akunAdmin, ambilAkun, galat } from '@/lib/checklist/server';
 import { akunManager } from '@/lib/isu/server';
-import { BATAS_LATAR_SHARE, BUCKET_LATAR_SHARE, FOLDER_LATAR_SHARE } from '@/lib/share-latar';
+import { BATAS_LATAR_SHARE, BUCKET_LATAR_SHARE, FOLDER_LATAR_SHARE } from '@/lib/proyek/share-latar';
 
 export const dynamic = 'force-dynamic';
 

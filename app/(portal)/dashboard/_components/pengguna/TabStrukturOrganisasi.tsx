@@ -1,8 +1,8 @@
 'use client';
-import { Keterangan } from '@/components/shared/Keterangan';
+import { Keterangan } from '@/components/ui/Keterangan';
 
 import { User } from '../shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import React from 'react';
 
 export interface TabStrukturOrganisasiProps {

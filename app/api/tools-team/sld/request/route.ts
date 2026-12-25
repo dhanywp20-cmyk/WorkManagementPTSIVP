@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { klienSebagaiUser, muatUser } from '@/lib/ai-server';
-import { bolehUbahTautan, statusRuangan } from '@/lib/tools-team';
+import { klienSebagaiUser, muatUser } from '@/lib/ai/server';
+import { bolehUbahTautan, statusRuangan } from '@/lib/tools/desain-ruang';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

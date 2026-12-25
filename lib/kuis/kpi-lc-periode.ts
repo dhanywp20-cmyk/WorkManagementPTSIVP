@@ -1,4 +1,4 @@
-import { supabase } from '../supabase';
+import { supabase } from '../supabase/klien';
 
 export interface RekapLCPeriode {
   attempts: number;

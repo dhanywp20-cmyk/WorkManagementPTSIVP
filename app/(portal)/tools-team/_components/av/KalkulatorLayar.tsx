@@ -1,8 +1,8 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, type Baris, lembarAV } from './lembar';
-import { FAKTOR_PANDANG, jarakMaksDariLayar, type JenisPandang, layarDariJarak, ukuranDariDiagonal } from '@/lib/av/hitung';
+import { FAKTOR_PANDANG, jarakMaksDariLayar, type JenisPandang, layarDariJarak, ukuranDariDiagonal } from '@/lib/av/hitung/inti';
 
 import { GambarPandang } from './gambar/GambarPandang';
 import { seksiGambar } from './gambar/ekspor';

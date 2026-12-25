@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { ListOrdered, RotateCcw } from 'lucide-react';
-import { Catatan, Pilih } from '../../bersama/ui';
+import { Catatan, Pilih } from '../../bersama/Ui';
 import { SUDUT } from './data';
-import { kelasJudul, kelasTombol } from './komponen';
-import { MAKS_MODUL_URUT, nomoriModul, type PolaUrutan, polaDari, tukarModul, urutanPola } from './urutanModul';
+import { kelasJudul, kelasTombol } from './Komponen';
+import { MAKS_MODUL_URUT, nomoriModul, type PolaUrutan, polaDari, tukarModul, urutanPola } from './urutan-modul';
 import type { AlatRuangKoneksi } from './useRuangKoneksi';
 
 const kePola = (v: string, bolak: boolean): PolaUrutan => {

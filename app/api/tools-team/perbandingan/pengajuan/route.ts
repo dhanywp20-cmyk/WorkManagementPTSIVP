@@ -1,8 +1,8 @@
-import { POLA_ID } from '@/lib/id-sah';
+import { POLA_ID } from '@/lib/umum/id-sah';
 import type { Json, TablesUpdate } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { kirimNotifServer, type TujuanNotif } from '@/lib/notifikasi/kirim-server';
 import { bolehPerbandingan, jumlahCek, periksaKartu } from '@/lib/perbandingan/inti';
 import { MAKS_PUSTAKA, ringkasPustaka } from '@/lib/perbandingan/pustaka';

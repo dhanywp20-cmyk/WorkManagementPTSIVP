@@ -1,10 +1,10 @@
 'use client';
-import { useIsi } from '../../bersama/berkas/isian';
-import { Angka, Catatan, f, fTetap, Kartu, Nilai, Pilih, TombolSalin } from '../../bersama/ui';
+import { useIsi } from '../../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, fTetap, Kartu, Nilai, Pilih, TombolSalin } from '../../bersama/Ui';
 import { aksiLembar, lembarAV } from '../lembar';
-import { MATERIAL_AKUSTIK, rt60Sabine, serapanTambahanM2, TARGET_RT60 } from '@/lib/av/audio-jaringan';
-import { ARAH_SPEAKER, hitungSTI, kelasSTI, nilaiSTI, pembatasSTI, STI_EVAKUASI, TARGET_STI } from '@/lib/av/sti';
-import { angkaDari } from '@/lib/pustaka';
+import { MATERIAL_AKUSTIK, rt60Sabine, serapanTambahanM2, TARGET_RT60 } from '@/lib/av/audio/audio-jaringan';
+import { ARAH_SPEAKER, hitungSTI, kelasSTI, nilaiSTI, pembatasSTI, STI_EVAKUASI, TARGET_STI } from '@/lib/av/audio/sti';
+import { angkaDari } from '@/lib/pustaka/inti';
 import { usePustaka } from '../../pustaka/usePustaka';
 
 interface Tambahan { material: string; luas: number }

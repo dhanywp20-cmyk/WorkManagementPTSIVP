@@ -1,6 +1,6 @@
 import type { Json } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { getSessionUser } from '@/lib/auth/server';
 import { bisaInputNominal, bisaKonfigPenuh } from '@/lib/incentive/akses';
 import {

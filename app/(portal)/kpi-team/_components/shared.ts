@@ -2,8 +2,8 @@
 
 
 import type { RekapLCTahunan } from '@/lib/kuis/kpi-lc-tahunan';
-import { WARNA_STATUS_TICKET } from '@/lib/desain';
-import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { WARNA_STATUS_TICKET } from '@/lib/tampilan/token';
+import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 
 export interface KPIUser {
   id: string; full_name: string; role: string;

@@ -2,9 +2,9 @@
 import { useEffect } from 'react';
 import { unduhUrl } from '../../bersama/cetak';
 import { type Benda, idBaru, rapikanMuat, type Ruang } from '../inti';
-import { denganLegendaSamping } from '../panel/LegendaKabel';
+import { denganLegendaSamping } from '../panel/info/LegendaKabel';
 import { bacaDesainGLB, dataDesainFile, KUNCI_DESAIN, namaFileDesain } from './file-glb';
-import { daftarkanTekstur, teksturUntukFile, teksturUntukSimpan } from './teksturRuang';
+import { daftarkanTekstur, teksturUntukFile, teksturUntukSimpan } from './tekstur-ruang';
 import { muatGambarLayar } from './aset';
 import type * as T from 'three';
 import type { KeadaanDesain } from '../useKeadaanDesain';

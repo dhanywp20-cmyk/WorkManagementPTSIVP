@@ -1,6 +1,6 @@
 'use client';
 import type React from 'react';
-import { IkonGaya, NAMA_GAYA, useGaya } from '@/components/shared/Tema';
+import { IkonGaya, NAMA_GAYA, useGaya } from '@/components/sistem/Tema';
 import type { User, MenuItem } from '../dashboard/_components/shared';
 import { SidebarLengkap } from './SidebarLengkap';
 import { SidebarRingkas } from './SidebarRingkas';

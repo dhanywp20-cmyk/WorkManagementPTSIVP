@@ -1,9 +1,9 @@
-import { bendaBaru, contohAwal, setRuangKelas } from './katalog';
-import { BADAN_VMZ7ST, LENSA_MZ882, LENSA_VMZ7ST, type LensaPanasonic, lensaMZ882 } from './lensaPanasonic';
-import { bolaBidang, lengkungDari, PESAWAT_ACUAN, terapkanUkuran } from './produk';
-import { arahkanKe, keDunia, lensaProyektor, titikBadan } from './proyektor';
-import { isiRakTemplate } from './rak';
-import { daftarRuang } from './ruang';
+import { bendaBaru, contohAwal, setRuangKelas } from './perangkat/katalog';
+import { BADAN_VMZ7ST, LENSA_MZ882, LENSA_VMZ7ST, type LensaPanasonic, lensaMZ882 } from './proyektor/lensa-panasonic';
+import { bolaBidang, lengkungDari, PESAWAT_ACUAN, terapkanUkuran } from './perangkat/produk';
+import { arahkanKe, keDunia, lensaProyektor, titikBadan } from './proyektor/inti';
+import { isiRakTemplate } from './perangkat/rak';
+import { daftarRuang } from './ruang/inti';
 import type { Benda, Kotak, Ruang, Titik } from './tipe';
 
 export type KategoriRuang = 'kosong' | 'meeting' | 'auditorium' | 'kelas' | 'control-room' | 'mapping-lengkung' | 'mapping-cembung' | 'mapping-objek' | 'immersive' | 'simulator';

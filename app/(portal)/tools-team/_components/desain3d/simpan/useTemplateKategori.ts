@@ -4,8 +4,8 @@ import { contohAwal, KATEGORI_RUANG, type KategoriRuang } from '../inti';
 import { RUANG_AWAL, type KeadaanDesain } from '../useKeadaanDesain';
 import type { IsiTemplateKategori, useAksiDesain } from '../aksi/useAksiDesain';
 import type { useSimpanDesain } from './useSimpanDesain';
-import { isiDariIngatan, KATEGORI_AWAL, tulisIngatanAwal } from './templateAwal';
-import { daftarkanTekstur, teksturUntukSimpan } from './teksturRuang';
+import { isiDariIngatan, KATEGORI_AWAL, tulisIngatanAwal } from './template-awal';
+import { daftarkanTekstur, teksturUntukSimpan } from './tekstur-ruang';
 import { muatGambarLayar } from './aset';
 
 const API = '/api/tools-team/template-kategori';

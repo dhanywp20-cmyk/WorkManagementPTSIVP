@@ -97,7 +97,7 @@ console.log('\n6. Panel lokasi desktop');
 const panel = readFileSync('app/project-progress/share/[token]/_bagian/PanelLokasi.tsx', 'utf8');
 cek('desktop lebar dengan daftar lokasi', /lg:w-\[min\(1480px,96vw\)\]/.test(panel) && /hidden lg:flex flex-col w-72/.test(panel));
 cek('bagian 2 kolom di layar lebar', /xl:columns-2/.test(panel) && /break-inside-avoid/.test(panel));
-cek('item selesai tanpa coretan', !/line-through/.test(readFileSync('app/(portal)/project-progress/_components/tampilan.tsx', 'utf8')));
+cek('item selesai tanpa coretan', !/line-through/.test(readFileSync('app/(portal)/project-progress/_components/Tampilan.tsx', 'utf8')));
 cek('panel: grafik lokasi (waktu, handler, laju)', /ringkasChecklist\(jadwal, items, anggota\)/.test(panel) && /<RingkasanChecklist r=\{ringkasan\}/.test(panel));
 cek('panel: nama Handler & Support di lokasi', /<TimLokasi handler=\{handler\} support=\{support\}/.test(panel));
 cek('panel: bagian belum selesai terbuka + Buka semua', /s\.selesai < s\.total/.test(panel) && /Buka semua/.test(panel));

@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { Ikon } from '@/components/shared/Ikon';
-import { ModalPortal } from '@/components/shared/ModalPortal';
-import { PANDUAN, cariPanduan, type Panduan } from '@/lib/panduan';
+import { Ikon } from '@/components/ui/Ikon';
+import { ModalPortal } from '@/components/dialog/ModalPortal';
+import { PANDUAN, cariPanduan, type Panduan } from '@/lib/tampilan/panduan';
 
 type Pesan = { peran: 'user' | 'model'; teks: string; galat?: boolean };
 

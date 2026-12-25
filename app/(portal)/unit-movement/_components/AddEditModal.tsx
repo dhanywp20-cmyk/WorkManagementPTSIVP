@@ -1,14 +1,14 @@
 'use client';
-import { denganNilai, useDaftarPilihan } from '@/lib/daftar-pilihan';
+import { denganNilai, useDaftarPilihan } from '@/lib/pengaturan/daftar-pilihan';
 import { useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { User, MovementLog, KONDISI_BARANG_LIST, KondisiBarang, uploadFiles, splitTypeLines, fmtDate, adalahPinjaman } from './shared';
 import { MultiFileField } from './MultiFileField';
 import { UrlListField } from './UrlListField';
-import { ModalPortal } from '@/components/shared';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { tanggalLokal } from '@/lib/tanggal-lokal';
-import { createNotificationForAdmins } from '@/lib/notifications';
+import { ModalPortal } from '@/components';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
+import { createNotificationForAdmins } from '@/lib/notifikasi/dalam-aplikasi';
 
 export function AddEditModal({ log, kembaliDari, currentUser, teamMembers, onClose, onSave }: {
   log?:MovementLog|null; kembaliDari?:MovementLog|null; currentUser:User; teamMembers:string[]; onClose:()=>void; onSave:()=>void;

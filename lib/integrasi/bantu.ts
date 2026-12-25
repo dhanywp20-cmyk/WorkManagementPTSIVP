@@ -1,9 +1,9 @@
-import { PERAN_INTERNAL } from '@/lib/peran';
+import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { UserLengkap } from '@/lib/ai-server';
+import type { UserLengkap } from '@/lib/ai/server';
 import type { Cakupan } from '@/lib/integrasi/token';
-import type { EfekSamping } from '@/lib/efek-samping';
-import { SARING_PENERIMA_ADMIN, type PenerimaAdmin } from '@/lib/penerima-admin';
+import type { EfekSamping } from '@/lib/efek/tipe';
+import { SARING_PENERIMA_ADMIN, type PenerimaAdmin } from '@/lib/notifikasi/penerima-admin';
 
 export interface KonteksAksi {
   db: SupabaseClient;

@@ -1,11 +1,11 @@
 'use client';
 import dynamic from 'next/dynamic';
-import { Modal } from '@/components/shared';
+import { Modal } from '@/components';
 import type { User } from '../shared';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 const UserAnswerReview = dynamic(
-  () => import('@/app/(portal)/learning-center/_components/UlasanJawaban').then(m => m.UserAnswerReview),
+  () => import('@/app/(portal)/learning-center/_components/penilaian/UserAnswerReview').then(m => m.UserAnswerReview),
   {
     ssr: false,
     loading: () => (

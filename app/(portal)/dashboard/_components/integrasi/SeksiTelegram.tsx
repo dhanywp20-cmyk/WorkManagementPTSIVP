@@ -1,9 +1,9 @@
 'use client';
 
-import { type StatusRahasia, type StatusKoneksi } from '../modal-integrasi';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { type StatusRahasia, type StatusKoneksi } from './IntegrasiInline';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { type PengaturanNotifikasi } from '@/lib/notifikasi/pengaturan';
-import { BlokToken, LencanaStatus, PesanKotak } from '../modal-integrasi';
+import { BlokToken, LencanaStatus, PesanKotak } from './IntegrasiInline';
 
 export interface SeksiTelegramProps {
   belumTG: number;

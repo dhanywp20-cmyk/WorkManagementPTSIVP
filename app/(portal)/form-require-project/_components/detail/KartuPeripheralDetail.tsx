@@ -1,6 +1,6 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 
 export interface KartuPeripheralDetailProps {
   ChipDisplay: ({ items }: { items: (string | undefined)[]; }) => import("react").JSX.Element;

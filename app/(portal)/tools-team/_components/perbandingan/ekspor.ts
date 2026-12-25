@@ -1,8 +1,8 @@
 'use client';
 import { type KartuBanding, namaBerkasPdf } from '@/lib/perbandingan/inti';
-import { unduhUrl } from '@/lib/lembar-cetak';
-import { buatPdf } from './unduhPdf';
-import { pdfjs } from './bacaPdf';
+import { unduhUrl } from '@/lib/dokumen/lembar-cetak';
+import { buatPdf } from './unduh-pdf';
+import { pdfjs } from './baca-pdf';
 
 export type FormatUnduh = 'pdf' | 'png' | 'pptx';
 export const FORMAT_UNDUH: { f: FormatUnduh; label: string; ket: string }[] = [

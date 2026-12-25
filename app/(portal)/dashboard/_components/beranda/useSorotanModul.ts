@@ -1,15 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { statDari } from '@/lib/checklist/inti';
-import { hasFullAccess } from '@/lib/constants';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { hasMenu } from '../widgets/permissions';
 import { modulBoleh } from '@/lib/lisensi/klien';
 import { hitungRequestSalesTertunda } from '@/lib/jadwal/hitung-request';
 import { bolehPerbandingan } from '@/lib/perbandingan/inti';
 import { alatAvBoleh } from '@/lib/lisensi/klien';
-import { ingat } from '@/lib/cache-singkat';
+import { ingat } from '@/lib/umum/cache-singkat';
 import type { User } from '../shared';
 import { tanggalLokal } from './periode';
 import type { BarisDesain } from './desain';

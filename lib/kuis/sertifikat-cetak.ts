@@ -1,6 +1,6 @@
 import { merek } from '@/lib/merek/inti';
 import { nomorSertifikat, ringkasJudul, tanggalSertifikat, type AttemptSertifikat } from '@/lib/kuis/sertifikat';
-import { namaBerkas, unduhKanvasPNG } from '@/lib/lembar-cetak';
+import { namaBerkas, unduhKanvasPNG } from '@/lib/dokumen/lembar-cetak';
 
 export interface DataSertifikat { nama: string; instansi?: string | null; sesi: string; materi?: string | null; passing?: number | null; attempt: AttemptSertifikat }
 

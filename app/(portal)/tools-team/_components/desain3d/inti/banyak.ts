@@ -1,5 +1,5 @@
-import { idBaru } from './katalog';
-import { terapkanUkuran } from './produk';
+import { idBaru } from './perangkat/katalog';
+import { terapkanUkuran } from './perangkat/produk';
 import type { Benda } from './tipe';
 
 const bulat = (v: number, d = 3) => Math.round(v * 10 ** d) / 10 ** d;

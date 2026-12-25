@@ -1,4 +1,4 @@
-import type { PenggunaDasar } from '@/lib/tipe-pengguna';
+import type { PenggunaDasar } from '@/lib/pengguna/tipe';
 
 export interface User extends PenggunaDasar {
   password: string;
@@ -34,7 +34,7 @@ export interface NotificationItem {
 
 export { DIVISI_BAWAAN as SALES_DIVISIONS } from '@/lib/merek/inti';
 
-export { JABATAN_LIST, JABATAN_CONFIG, JABATAN_CC_RULES, type JabatanType } from '@/lib/jabatan';
+export { JABATAN_LIST, JABATAN_CONFIG, JABATAN_CC_RULES, type JabatanType } from '@/lib/pengguna/jabatan';
 
 export const ALL_MENU_KEYS = [
   'dashboard',

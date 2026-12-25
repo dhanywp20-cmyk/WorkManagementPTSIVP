@@ -1,9 +1,9 @@
 'use client';
 
-import { type StatusRahasia } from '../modal-integrasi';
-import { Ikon } from '@/components/shared/Ikon';
-import { type ConfirmState } from '@/components/shared';
-import { BlokToken, PesanKotak } from '../modal-integrasi';
+import { type StatusRahasia } from './IntegrasiInline';
+import { Ikon } from '@/components/ui/Ikon';
+import { type ConfirmState } from '@/components';
+import { BlokToken, PesanKotak } from './IntegrasiInline';
 
 export interface SeksiPushProps {
   aktifkanPushServer: (paksa: boolean) => Promise<void>;

@@ -1,9 +1,9 @@
 'use client';
 import { Plus, Trash2 } from 'lucide-react';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, kelasInput, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, kelasInput, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, lembarAV } from './lembar';
-import { hitungKonduit, type IsianKonduit, type KabelKonduit, PIPA_EMT } from '@/lib/av/konduit';
+import { hitungKonduit, type IsianKonduit, type KabelKonduit, PIPA_EMT } from '@/lib/av/perangkat/konduit';
 
 const AWAL: IsianKonduit = {
   jenis: 'pipa', pipa: '1', dalamManual: 20, lebarTray: 100, tinggiTray: 50, batasTray: 40,

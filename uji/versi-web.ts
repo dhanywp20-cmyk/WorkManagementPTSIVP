@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { adaVersiBaru, JEDA_PERIKSA_MS, perluPeriksa } from '../lib/versi-web';
+import { adaVersiBaru, JEDA_PERIKSA_MS, perluPeriksa } from '../lib/sistem/versi-web';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

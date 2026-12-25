@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { CalendarDays, Lock, RefreshCw, UserRound } from 'lucide-react';
-import { ConfirmDialog, Modal, Toast, TombolModal, type ConfirmState, type Notif } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { ConfirmDialog, Modal, Toast, TombolModal, type ConfirmState, type Notif } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import {
   BATAS, formatTanggal, statDari, validasiNama, type ChecklistDetail, type ChecklistItem, type ChecklistRiwayat,
 } from '@/lib/checklist/inti';
 import {
   BarProgres, CatatanTeks, KepingKendala, ModalKendala, PanelBagian, TEMA, itemPerBagian, kirimFoto, progresDariStat,
-} from '@/app/(portal)/project-progress/_components/tampilan';
-import { BilahSimpan, useTertunda } from '@/app/(portal)/project-progress/_components/tertunda';
+} from '@/app/(portal)/project-progress/_components/Tampilan';
+import { BilahSimpan, useTertunda } from '@/app/(portal)/project-progress/_components/BilahSimpan';
 import { ringkasChecklist } from '@/app/(portal)/project-progress/_components/ringkasan/hitung';
 import { LipatRingkasan, RingkasanChecklist, adaRingkasanChecklist } from '@/app/(portal)/project-progress/_components/ringkasan/Ringkasan';
 

@@ -1,4 +1,4 @@
-import { esc } from '@/lib/teks-aman';
+import { esc } from '@/lib/umum/teks-aman';
 import type { DokChecklist, ItemBarang } from './barang';
 
 export type UkuranLabel = 'a4-24' | 'a4-40' | 'termal-50x30';

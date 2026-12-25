@@ -1,9 +1,9 @@
 'use client';
-import { unduhUrl } from '@/lib/lembar-cetak';
-import { CSS_BOQ, htmlBoq } from '@/lib/sld/boq';
-import { bytesExcel, bytesVsdx, lembarSvg, lembarSvgProyek, namaEkspor, pakaiSheet3, pngDariSvg, type OpsiEkspor, ukuranSvgMm } from '@/lib/sld/ekspor';
-import { sematkanFoto } from '@/lib/sld/sematkan';
-import { esc } from '@/lib/sld/teks';
+import { unduhUrl } from '@/lib/dokumen/lembar-cetak';
+import { CSS_BOQ, htmlBoq } from '@/lib/sld/ekspor/boq';
+import { bytesExcel, bytesVsdx, lembarSvg, lembarSvgProyek, namaEkspor, pakaiSheet3, pngDariSvg, type OpsiEkspor, ukuranSvgMm } from '@/lib/sld/ekspor/inti';
+import { sematkanFoto } from '@/lib/sld/gambar/sematkan';
+import { esc } from '@/lib/sld/gambar/teks';
 import type { DokSLD } from '@/lib/sld/tipe';
 
 export async function cetakPdf(d: DokSLD, o: OpsiEkspor = {}): Promise<void> {

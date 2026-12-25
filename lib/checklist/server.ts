@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 import { aktivitasProyek, type ItemSelesai } from '@/lib/checklist/ringkasan';
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
-import { getAdminClient } from '../supabase-admin';
+import { getAdminClient } from '../supabase/admin';
 import { getSessionUser } from '../auth/server';
 import { bacaRahasia } from '../auth/rahasia-server';
 import { bacaPengaturan } from '../notifikasi/pengaturan';

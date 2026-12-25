@@ -1,5 +1,5 @@
 'use client';
-import { f, fTetap } from '../../../bersama/ui';
+import { f, fTetap } from '../../../bersama/Ui';
 import { type Benda, efekRasio, hasilPanasonic, type Ruang } from '../../inti';
 
 const KELAS_CATATAN = 'text-[12px] leading-snug text-slate-600';

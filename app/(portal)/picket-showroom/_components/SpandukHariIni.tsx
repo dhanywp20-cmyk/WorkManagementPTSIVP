@@ -1,6 +1,6 @@
 'use client';
 import { PiketRow, DAYS_OF_WEEK, DAY_COLOR, toKey, bacaPicPiket } from './shared';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 
 export function SpandukHariIni({ displayRows }: { displayRows: PiketRow[] }) {
   const now=new Date();

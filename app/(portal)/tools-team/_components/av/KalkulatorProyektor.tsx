@@ -1,6 +1,6 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, fTetap, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, fTetap, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/Ui';
 import {
   BATAS_B, bagianPanelRasio, type KatalogLain, type LensaLain, type LensaPadaRasio, type LensaTdc, lensaPadaRasio, lensaPadaRasioLain, type ModelLain, type ModelTdc,
   RASIO_PROYEKTOR as RASIO_GAMBAR, type RasioProyektor, resolusiPanel, SUMBER_LAIN,
@@ -12,13 +12,13 @@ import { PanelBlending } from './proyektor/PanelBlending';
 import { alatAvBoleh } from '@/lib/lisensi/klien';
 import { PilihPanasonic } from '../pustaka/PilihPanasonic';
 import { PilihMerekLain } from '../pustaka/PilihMerekLain';
-import { KATALOG_PABRIKAN } from '@/lib/av/katalog-pabrikan';
+import { KATALOG_PABRIKAN } from '@/lib/av/proyektor/katalog-pabrikan';
 import { PilihPustaka } from '../pustaka/PilihPustaka';
 import { RumusLensaPabrikan } from '../pustaka/RumusLensaPabrikan';
 import { usePustaka } from '../pustaka/usePustaka';
-import { angkaDari, type EntriPustaka, teksDari } from '@/lib/pustaka';
-import { KONTRAS_ANSI, type KategoriKontras, kontrasDiLayar, lumenSpesifikasi, lumenUntukKontras, luminanceLayar, type Pemasangan, rentangJarakLempar, rentangTinggiLensa, tinggiLensaTetap } from '@/lib/av/layar-proyektor';
-import { ukuranDariDiagonal } from '@/lib/av/hitung';
+import { angkaDari, type EntriPustaka, teksDari } from '@/lib/pustaka/inti';
+import { KONTRAS_ANSI, type KategoriKontras, kontrasDiLayar, lumenSpesifikasi, lumenUntukKontras, luminanceLayar, type Pemasangan, rentangJarakLempar, rentangTinggiLensa, tinggiLensaTetap } from '@/lib/av/proyektor/layar-proyektor';
+import { ukuranDariDiagonal } from '@/lib/av/hitung/inti';
 
 const SUMBER = [
   { v: 'laser', l: 'Laser (susut ±20% sampai 20.000 jam)', susut: 20 },

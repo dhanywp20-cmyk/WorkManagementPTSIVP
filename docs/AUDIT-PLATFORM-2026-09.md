@@ -285,7 +285,7 @@ seluruhnya sudah ber-`role="dialog"`/`aria-modal` di panel dalamnya.
 
 ## 🟢 A7 — Logika "siapa penerima admin" disalin di 4 tempat
 
-`lib/penerima-admin.ts` · `lib/notifications.ts:62` ·
+`lib/notifikasi/penerima-admin.ts` · `lib/notifikasi/dalam-aplikasi.ts:62` ·
 `app/api/auth/register/route.ts:127` · `app/ticketing/page.tsx:844`
 
 Keempatnya **sudah benar hari ini** — semuanya menyertakan pemegang Full
@@ -298,9 +298,9 @@ diubah di empat tempat, dan yang terlewat tidak akan memunculkan galat —
 hanya berhenti mengabari seseorang. `penerima-admin.ts` sudah ada untuk ini
 dan tinggal dipakai tiga tempat sisanya.
 
-**SUDAH DIKERJAKAN (2026-09-24).** `lib/notifications.ts`,
+**SUDAH DIKERJAKAN (2026-09-24).** `lib/notifikasi/dalam-aplikasi.ts`,
 `/api/auth/register` (lewat `SARING_PENERIMA_ADMIN` dengan klien admin
-route-nya), dan approval Ticketing kini memakai `lib/penerima-admin.ts`.
+route-nya), dan approval Ticketing kini memakai `lib/notifikasi/penerima-admin.ts`.
 Penerima di produksi tidak berubah: satu-satunya pemegang Full Access
 ber-role `team`.
 
@@ -311,7 +311,7 @@ ber-role `team`.
 Ditulis supaya penyisiran berikutnya tidak mengulang jalan yang sama:
 
 - **Saringan assign konsisten.** Keempat modul yang meng-assign memakai
-  `bolehDitugaskan()`/`isAssignablePTSTeam()` dari `lib/teams.ts`. Tidak ada
+  `bolehDitugaskan()`/`isAssignablePTSTeam()` dari `lib/pengguna/tim.ts`. Tidak ada
   yang menawarkan orang di luar tim yang ditugaskan, dan toggle
   `bisa_ditugaskan` dihormati di semuanya.
 - **Kunci menu bersih.** 13 menu, tidak ada kunci di `ALL_MENU_KEYS` yang

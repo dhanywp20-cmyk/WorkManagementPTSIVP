@@ -1,6 +1,6 @@
 'use client';
-import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
-import { f } from '../../bersama/ui';
+import { HURUF_GAMBAR } from '@/lib/dokumen/muat-gambar';
+import { f } from '../../bersama/Ui';
 
 const W = 720, H = 200, KIRI = 54, KANAN = 22, ATAS = 24, BAWAH = 46;
 const HURUF = HURUF_GAMBAR;

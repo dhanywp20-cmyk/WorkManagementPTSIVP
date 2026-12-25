@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionUser, isAdminRole } from '@/lib/auth/server';
 import { issueDbToken } from '@/lib/auth/db-token';
-import { hasServiceRole, serviceRoleWajib } from '@/lib/supabase-admin';
-import { periksaKonfigurasiServices } from '@/lib/supabase';
+import { hasServiceRole, serviceRoleWajib } from '@/lib/supabase/admin';
+import { periksaKonfigurasiServices } from '@/lib/supabase/klien';
 
 export const dynamic = 'force-dynamic';
 

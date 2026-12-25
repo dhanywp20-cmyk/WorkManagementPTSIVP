@@ -1,8 +1,8 @@
 'use client';
 
-import { cocokPilihan, uraiPilihan } from '@/lib/pilihan-ganda';
-import { daftarKebutuhan } from '../ruangan';
-import { usePaginasi } from '@/components/shared';
+import { cocokPilihan, uraiPilihan } from '@/lib/kuis/pilihan-ganda';
+import { daftarKebutuhan } from '../detail/ruangan';
+import { usePaginasi } from '@/components';
 import { ProjectRequest, PIE_COLORS } from '../shared';
 
 export interface StatistikRequestKonteks {

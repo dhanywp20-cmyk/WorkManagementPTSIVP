@@ -1,16 +1,16 @@
 'use client';
-import { Catatan } from '../../bersama/ui';
+import { Catatan } from '../../bersama/Ui';
 import { BarisModul } from './BarisModul';
 import { PanelKembar } from './PanelKembar';
 import { bukaCetak, type Lembar, unduhLembarPNG } from '../../bersama/cetak';
 import { TabelHardware } from './TabelHardware';
-import { Hapus, NamaBrand, Tambah, th } from './komponen';
+import { Hapus, NamaBrand, Tambah, th } from './Komponen';
 import type { ReferensiLED } from './useReferensiLED';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
-import { Ikon } from '@/components/shared/Ikon';
-import { Modal } from '@/components/shared/Modal';
-import { BRAND_LED, BRAND_UMUM, type BrandLED, brandModul, daftarBrand, type Hardware, type ModulLED } from '@/lib/av/hitung';
-import { namaUnik } from '@/lib/av/referensi-led';
+import { ConfirmDialog, type ConfirmState } from '@/components/dialog/ConfirmDialog';
+import { Ikon } from '@/components/ui/Ikon';
+import { Modal } from '@/components/dialog/Modal';
+import { BRAND_LED, BRAND_UMUM, type BrandLED, brandModul, daftarBrand, type Hardware, type ModulLED } from '@/lib/av/hitung/inti';
+import { namaUnik } from '@/lib/av/led/referensi';
 import { useEffect, useState } from 'react';
 
 export function EditorReferensiLED({ refLED, buka, onTutup }: { refLED: ReferensiLED; buka: boolean; onTutup: () => void }) {

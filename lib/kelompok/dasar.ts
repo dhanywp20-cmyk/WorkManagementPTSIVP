@@ -1,4 +1,4 @@
-import { supabase } from '../supabase';
+import { supabase } from '../supabase/klien';
 import { modulBoleh } from '../lisensi/klien';
 
 export const SEMUA_LONCENG = ['tiket', 'require', 'jadwal', 'review'] as const;

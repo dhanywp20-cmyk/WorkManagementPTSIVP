@@ -5,7 +5,7 @@ import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Grid3x3, Timer 
 import type { AlasanKirimOtomatis } from '@/lib/kuis/kelas-eksternal';
 import { bacaDraf, panggilKelas, tulisDraf, type InfoKelas, type Percobaan } from './api';
 import { usePengawas } from './usePengawas';
-import { GambarSoal } from '@/components/shared/GambarSoal';
+import { GambarSoal } from '@/components/fitur/GambarSoal';
 
 const CEK_DIAKHIRI_MS = 15_000;
 

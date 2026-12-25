@@ -1,0 +1,139 @@
+'use client';
+
+import { bisaKonfig, bisaInput } from '../aturan-halaman';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { formatRupiah } from '../perhitungan';
+import { useKonteksInsentif } from '../KonteksInsentif';
+import { FILTER_KOSONG, adaFilterProyek } from './filter-proyek';
+import { PanelEksporSummary } from '../ekspor/PanelEksporSummary';
+
+export function FilterProyekInsentif() {
+  const k = useKonteksInsentif();
+  const { currentUser } = k.sesi;
+  const { bolehHapus } = k.izin;
+  const {
+    filteredProjects, filterProyek, kandidatBulkGenerate, kandidatGabung, labelTahun, pilihHapus, searchProject, setBulkGenerateConfirm,
+    setFilterProyek, setKonfirmGabung, setPilihHapus, setSearchProject,
+  } = k.proyek;
+  const adaFilter = !!searchProject || adaFilterProyek(filterProyek);
+  const resetFilter = () => { setSearchProject(''); setFilterProyek(FILTER_KOSONG); };
+  const kandidatMassal = bisaKonfig(currentUser) ? kandidatBulkGenerate() : [];
+  const { mintaKonfirmasiHapus } = k.aksi;
+  return (
+    <>
+      <div className="px-4 pt-4 pb-3 border-b border-gray-200 space-y-2">
+        <div className="flex flex-wrap gap-2 items-center justify-between">
+          <input aria-label="Cari project atau handler..." value={searchProject} onChange={e => setSearchProject(e.target.value)}
+            placeholder="Cari project atau handler..."
+            className="flex-1 min-w-[180px] max-w-sm px-4 py-2 rounded-lg text-sm outline-hidden bg-gray-50 border border-gray-200 text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-rose-400" />
+          {adaFilter && (
+            <button type="button" onClick={resetFilter}
+              className="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">
+              Reset filter
+            </button>
+          )}
+          <div className="flex items-center gap-2 flex-wrap">
+            {bisaInput(currentUser) && (
+              <span className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200"><IkonTeks nama="✏" />Anda bisa input nominal</span>
+            )}
+            {bisaInput(currentUser) && <PanelEksporSummary />}
+            {kandidatMassal.length > 0 && (
+              <button onClick={() => setBulkGenerateConfirm(kandidatMassal)}
+                title={`Project terfilter (${labelTahun}) yang sudah BAST & bernominal tapi belum punya tahapan`}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 flex items-center gap-1.5">
+                <IkonTeks nama="🚀" />Generate Tahapan Massal ({kandidatMassal.length})
+              </button>
+            )}
+            {bolehHapus && pilihHapus.size > 0 && (
+              <>
+                <span className="px-2 py-1.5 rounded-lg text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200">
+                  {pilihHapus.size} dipilih
+                </span>
+                <button onClick={() => setPilihHapus(new Set())}
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 bg-white border border-slate-300 hover:bg-slate-50">
+                  Batal pilih
+                </button>
+                <button onClick={() => mintaKonfirmasiHapus(filteredProjects.filter(p => pilihHapus.has(p.id)))}
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-red-600 border border-red-700 hover:bg-red-700 flex items-center gap-1.5">
+                  <IkonTeks nama="🗑" />Keluarkan dari Incentive
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {bolehHapus && kandidatGabung.length > 0 && (
+          <div className="mb-3 rounded-xl border border-amber-300 bg-amber-50 overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-amber-200">
+              <p className="text-[13px] font-bold text-amber-900">
+                {kandidatGabung.length} proyek terdeteksi tercatat lebih dari sekali
+              </p>
+              <p className="text-[11px] text-amber-800 leading-relaxed mt-0.5">
+                Nama proyeknya sama dan tanggal BAST-nya berdekatan (selisih maksimal 7 hari),
+                tapi jadwalnya terpisah. Biasanya Konfigurasi dan Training yang dijadwalkan
+                di hari berbeda dan ditutup dengan dua BAST berurutan. Selama belum
+                digabungkan, masing-masing punya pool nominal sendiri.
+                <b> Periksa terlebih dahulu:</b> bila ini memang dua kontrak berbeda, biarkan terpisah.
+              </p>
+            </div>
+            <div className="divide-y divide-amber-200">
+              {kandidatGabung.map((k, i) => (
+                <div key={i} className="px-4 py-2.5 flex items-center gap-3 flex-wrap">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] font-bold text-slate-800 truncate">{k.nama}</p>
+                    <p className="text-[11px] text-slate-600">
+                      BAST {k.bast_date} · {k.anggota.length} jadwal ·{' '}
+                      {k.anggota.map(a => `${a.category ?? '-'} (${a.assign_name ?? '-'})`).join(' + ')}
+                    </p>
+                  </div>
+                  <button type="button" onClick={() => setKonfirmGabung(k)}
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 shrink-0">
+                    Gabungkan
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {bisaInput(currentUser) && (() => {
+          const tanpaMode  = filteredProjects.filter(p => !p.mode_penyelesaian);
+          const tanpaBrand = filteredProjects.filter(p => !p.brand);
+          if (tanpaMode.length === 0 && tanpaBrand.length === 0) return null;
+          return (
+            <div className="mb-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5">
+              <p className="text-[13px] font-bold text-sky-900">Data proyek belum lengkap</p>
+              <p className="text-[11px] text-sky-800 leading-relaxed mt-0.5">
+                {tanpaMode.length > 0 && (
+                  <>
+                    <b>{tanpaMode.length} proyek tanpa mode penyelesaian</b> (Remote/Onsite) - proyek ini
+                    akan <b>gagal</b> saat Process Batch karena porsinya tidak bisa dihitung.
+                    Isi dari Request Schedule, atau lewat tombol Input Nominal.{' '}
+                  </>
+                )}
+                {tanpaBrand.length > 0 && (
+                  <>
+                    <b>{tanpaBrand.length} proyek tanpa brand</b> - masih ikut terhitung, tapi terlihat
+                    oleh semua petugas apa pun lingkup brand-nya. Klik lencana brand di baris proyeknya
+                    untuk menetapkan MVI / IVP / Kedua Brand.
+                  </>
+                )}
+              </p>
+            </div>
+          );
+        })()}
+        <p className="text-xs text-gray-500">
+          <span className="font-bold text-gray-600">{filteredProjects.length}</span> project
+          {bisaInput(currentUser) && (<>
+            &nbsp;·&nbsp;<span className="font-bold text-emerald-700">{filteredProjects.filter(p => (p.incentive_value||0)>0).length}</span> ada nominal ·&nbsp;
+            <span className="font-bold text-amber-700">{filteredProjects.filter(p => !(p.incentive_value||0)).length}</span> belum isi nominal
+          </>)}
+          {(() => {
+            const jumlah = filteredProjects.reduce((s, p) => s + (p.incentive_value || 0), 0);
+            if (jumlah <= 0 && !bisaInput(currentUser)) return null;
+            return (<>&nbsp;·&nbsp;Total:&nbsp;<span className="font-bold text-emerald-700">{formatRupiah(jumlah)}</span></>);
+          })()}
+        </p>
+      </div>
+    </>
+  );
+}

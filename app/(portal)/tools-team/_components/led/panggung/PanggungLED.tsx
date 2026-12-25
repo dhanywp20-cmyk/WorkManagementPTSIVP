@@ -2,7 +2,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type React from 'react';
 import { Image as IkonGambar, Minus, PersonStanding, Plus, RotateCcw, Ruler } from 'lucide-react';
-import { f } from '../../bersama/ui';
+import { f } from '../../bersama/Ui';
 import { RUANG_AWAL } from '../ruang';
 import type { AlatLED } from '../panel/alat';
 import { GambarPanggung, type KontenPanggung, type OpsiGambar } from './GambarPanggung';

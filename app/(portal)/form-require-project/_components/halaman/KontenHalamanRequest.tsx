@@ -1,14 +1,14 @@
 'use client';
 
-import { tukarPilihanTeks, teksPilihan, uraiPilihan } from '@/lib/pilihan-ganda';
-import { MiniPieChart, StatCard, TombolEkspor } from '@/components/shared';
-import { FilterRequest } from '../FilterRequest';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { DaftarRequest } from '../DaftarRequest';
-import { useKonteksRequest } from '../konteks-request';
-import { dataEksporRequest } from '../ekspor-request';
-import { PapanRequest } from '../PapanRequest';
-import { NILAI_DAFTAR_PAPAN, OPSI_DAFTAR_PAPAN, PilihTampilan, useTampilan } from '@/components/shared/PilihTampilan';
+import { tukarPilihanTeks, teksPilihan, uraiPilihan } from '@/lib/kuis/pilihan-ganda';
+import { MiniPieChart, StatCard, TombolEkspor } from '@/components';
+import { FilterRequest } from '../daftar/FilterRequest';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { DaftarRequest } from '../daftar/DaftarRequest';
+import { useKonteksRequest } from '../KonteksRequest';
+import { dataEksporRequest } from '../daftar/ekspor-request';
+import { PapanRequest } from '../daftar/PapanRequest';
+import { NILAI_DAFTAR_PAPAN, OPSI_DAFTAR_PAPAN, PilihTampilan, useTampilan } from '@/components/ui/PilihTampilan';
 
 export function KontenHalamanRequest() {
   const k = useKonteksRequest();

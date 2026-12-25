@@ -1,7 +1,7 @@
-import { type HasilKoneksi, hitungKoneksi, NAMA_RC_LAMA, RECEIVING_CARD, type SelRC, type SudutMulai, unitPerRC } from '@/lib/av/hitung';
-import { jumlahLanPanel, lanPerKartu, panelUntuk } from '@/lib/av/panel-controller';
-import { jumlahLanRancangan, type PanelRancangan } from '@/lib/av/panel-rancangan';
-import { bersihkanUrutan, type UrutanModul, urutanPakai } from './urutanModul';
+import { type HasilKoneksi, hitungKoneksi, NAMA_RC_LAMA, RECEIVING_CARD, type SelRC, type SudutMulai, unitPerRC } from '@/lib/av/hitung/inti';
+import { jumlahLanPanel, lanPerKartu, panelUntuk } from '@/lib/av/led/panel-controller';
+import { jumlahLanRancangan, type PanelRancangan } from '@/lib/av/led/panel-rancangan';
+import { bersihkanUrutan, type UrutanModul, urutanPakai } from './urutan-modul';
 
 const rcTersimpan = (nama: unknown) => { const n = NAMA_RC_LAMA[nama as string] ?? nama; return RECEIVING_CARD.some(r => r.nama === n) ? (n as string) : null; };
 

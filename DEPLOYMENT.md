@@ -77,7 +77,7 @@ project Supabase dan deployment Vercel yang benar-benar terpisah dari yang sekar
    - `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`
    - `NEXT_PUBLIC_SUPABASE_SERVICES_URL`, `NEXT_PUBLIC_SUPABASE_SERVICES_ANON_KEY`,
      `SUPABASE_SERVICES_SERVICE_ROLE_KEY` (kalau company baru juga pakai project Supabase kedua
-     untuk "services" — cek `lib/supabase.ts` untuk detail kapan ini dibutuhkan)
+     untuk "services" — cek `lib/supabase/klien.ts` untuk detail kapan ini dibutuhkan)
    - `SUPABASE_SECRET_KEY`, `REQUIRE_SERVICE_ROLE` (kalau dipakai di setup Anda)
    - `CRON_SECRET` (dicocokkan dengan cron job di `vercel.json`)
    - `MONITOR_TOKEN` (opsional) — token pemantau eksternal untuk `/api/monitor`, lihat bagian
@@ -135,7 +135,7 @@ sebelum basis data disentuh. Dengan token, jawabannya (selalu `200`, `Cache-Cont
 ```
 
 - `ok` = `db.ok`: basis data menjawab satu bacaan kecil (`HEAD app_settings limit 1`, batas 5 detik).
-- `cron`: dari jejak `app_settings.cron_terakhir` yang ditulis cron Vercel (`lib/cron-catat.ts`).
+- `cron`: dari jejak `app_settings.cron_terakhir` yang ditulis cron Vercel (`lib/sistem/cron-catat.ts`).
   `null` per kolom = belum tercatat; `cron: null` = jejak tidak terbaca. pg_cron di Supabase tidak
   termasuk (hanya terlihat di Admin Panel → Kesehatan Sistem).
 - `errors.last_24h`: jumlah kejadian galat **di layar pengguna** (tabel `galat_klien`) yang terjadi

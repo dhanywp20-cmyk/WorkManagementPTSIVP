@@ -1,6 +1,6 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
 export interface KartuKategoriDetailProps {
   ChipDisplay: ({ items }: { items: (string | undefined)[]; }) => import("react").JSX.Element;

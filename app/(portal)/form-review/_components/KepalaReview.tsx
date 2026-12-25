@@ -1,5 +1,5 @@
 'use client';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 
 export function KepalaReview({ loadingBar, setShowBellPopup, jumlahAktif }: {
   loadingBar: number; setShowBellPopup: (v: boolean) => void; jumlahAktif: number;

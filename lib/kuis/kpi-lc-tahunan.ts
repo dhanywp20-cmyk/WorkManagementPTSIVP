@@ -1,5 +1,5 @@
 
-import { supabase } from '../supabase';
+import { supabase } from '../supabase/klien';
 
 export interface SesiLC {
   id: string;

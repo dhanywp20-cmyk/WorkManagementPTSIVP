@@ -1,13 +1,13 @@
 import { MEREK_BAWAAN } from '../merek/bawaan';
-import { FOTO_PRODUK, fotoSah } from './foto-produk';
-import { cariTemplat } from './katalog';
-import { rasioDinding } from './dinding';
-import { URUTAN_JENIS } from './gaya';
-import { sudutSah } from './geometri';
-import { bersihkanGayaUjung } from './ujung-garis';
+import { FOTO_PRODUK, fotoSah } from './katalog/foto-produk';
+import { cariTemplat } from './katalog/inti';
+import { rasioDinding } from './gambar/dinding';
+import { URUTAN_JENIS } from './gambar/gaya';
+import { sudutSah } from './gambar/geometri';
+import { bersihkanGayaUjung } from './gambar/ujung-garis';
 import { bersihkanKelompok } from './kelompok';
 import { GAYA_ZONA, TEBAL_ZONA } from './zona';
-import { PANJANG_MIN_GARIS } from './garis-bebas';
+import { PANJANG_MIN_GARIS } from './gambar/garis-bebas';
 import {
   AREA, areaDok, type BlokJudul, type GarisBebas, MAKS_GARIS_BEBAS, type CatatanPasang, type DokSLD, halamanDok, HURUF_MAKS, HURUF_MIN, type JenisKabel, type Kabel, type Kertas, KERTAS,
   MAKS_BYTE_GAMBAR_SLD, MAKS_CATATAN, MAKS_KABEL, MAKS_PERANGKAT, MAKS_TITIK_JALUR, MAKS_RUANG, MAKS_TEKS, MAKS_ZONA, type Perangkat, type PilihSisi,

@@ -26,7 +26,7 @@ cek('search_path dipulihkan sebelum bagian storage (pg_dump mengosongkannya)', i
 cek('tanpa komentar "jalankan berurutan" & cron kosong tidak dibuat', !gabung.lengkap.includes('Jalankan berurutan') && gabung.cron === null);
 
 console.log('\nMenu Database PTS');
-const menu = buangMenuPemilik(readFileSync('app/(portal)/_kerangka/daftar-menu.tsx', 'utf8'));
+const menu = buangMenuPemilik(readFileSync('app/(portal)/_kerangka/DaftarMenu.tsx', 'utf8'));
 cek('menu & tautan OneDrive pemilik hilang', !menu.includes('Database PTS') && !menu.includes('1drv.ms/f/') && !menu.includes('database-pts'));
 cek('menu lain utuh', menu.includes("key: 'unit-movement'") && menu.includes("key: 'daily-report'") && /INTERNAL_DAILY_KEYS = \['picket-showroom', 'daily-report', 'unit-movement'\]/.test(menu));
 
@@ -41,7 +41,7 @@ cek('pilihan menu Database PTS dibuang dari kode lain (User Management, nav)', !
 
 const ubin = buangKunciPemilik("const W = {\n  'unit-movement': ['#f1f5f9', '#334155'], 'database-pts': ['#f0fdfa', '#0f766e'],\n  'database-pts': ['#a', '#b'], 'tech-note': ['#c', '#d'],\n};\n");
 cek('pasangan kunci: nilai di tengah baris ikut terbuang (ubin menu tidak rusak)', !ubin.includes('database-pts') && ubin.includes("'unit-movement': ['#f1f5f9', '#334155'],\n") && ubin.includes("  'tech-note': ['#c', '#d'],\n") && !/:\s*\[[^\]]*\]:/.test(ubin));
-const menuAsli = buangMenuPemilik(readFileSync('app/(portal)/_kerangka/daftar-menu.tsx', 'utf8'));
+const menuAsli = buangMenuPemilik(readFileSync('app/(portal)/_kerangka/DaftarMenu.tsx', 'utf8'));
 cek('daftar menu asli tetap kode yang sah setelah Database PTS dibuang (ikon JSX ikut terbuang utuh)', !/ellipse cx="12" cy="6" rx="7.5"/.test(menuAsli) && menuAsli.includes("'unit-movement': ik(<>"));
 const proxyPaket = jagaSemuaJalur(readFileSync('proxy.ts', 'utf8'));
 cek('paket pelanggan: proxy juga menjaga pindah menu (header RSC), server pemilik tetap hemat', !/key: 'rsc'/.test(proxyPaket) && /matcher: \[\n {4}'\/api\/:path\*',\n {4}'\/\(\(\?!api/.test(proxyPaket)

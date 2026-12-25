@@ -1,7 +1,7 @@
 'use client';
 
 import { Material, MAX_PDF_BYTES, DialogState } from '../shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
 export interface IsianGenerateSoalProps {
   batchName: string;

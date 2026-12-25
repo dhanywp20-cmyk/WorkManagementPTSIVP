@@ -1,7 +1,7 @@
 'use client';
 
-import { Modal, TombolModal } from '@/components/shared';
-import { supabase } from '@/lib/supabase';
+import { Modal, TombolModal } from '@/components';
+import { supabase } from '@/lib/supabase/klien';
 import { ProjectRequest } from '../shared';
 
 export interface ModalHapusMassalProps {

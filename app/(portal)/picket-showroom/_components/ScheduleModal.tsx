@@ -1,15 +1,15 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
-import { ModalPortal } from '@/components/shared';
+import { supabase } from '@/lib/supabase/klien';
+import { ModalPortal } from '@/components';
 import {
   PiketRow, UserRow, DayOfWeek,
   DAYS_OF_WEEK, DAY_COLOR, DAY_EN, TEAM_LABEL, tulisPicPiket,
   addDays, toKey, getDayDate, isToday, getRollingUserIdForDate,
 } from './shared';
 import { useKelompokPTS, labelKelompokPTS } from '@/lib/kelompok/inti';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export function ScheduleModal({weekStart,users,currentUser,onClose,onSaved}:{weekStart:Date;users:UserRow[];currentUser:any;onClose:()=>void;onSaved:()=>void}) {
   const kelompokPTSList = useKelompokPTS();

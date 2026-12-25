@@ -14,7 +14,7 @@ Cara audit:
    Review, Notifikasi) ikut dipindai.
 
 Acuan gaya: skill `design-md` (Linear untuk daftar kerja, Stripe untuk angka & formulir) diterjemahkan ke
-token platform (`lib/desain.ts`, `tailwind.config.ts`, kelas `.tombol-utama` / `.tombol-kedua`,
+token platform (`lib/tampilan/token.ts`, `tailwind.config.ts`, kelas `.tombol-utama` / `.tombol-kedua`,
 `.tabel-kartu`).
 
 Prioritas: 🔴 tinggi (rusak / tak terbaca) · 🟠 sedang (tidak seragam, terlihat) · 🟢 rendah (rapi-rapi).
@@ -237,7 +237,7 @@ diambil per model dari `lib/data/badan-proyektor.json` (gambar dimensi & buku pe
 
 1. ✅ **Polling berkala** (aturan hemat egress): Ticketing, panel notifikasi, KPI & Analytics sudah berhenti saat
    tab tersembunyi. Desember 2026: chat Request Design, Kelas Eksternal, Layar Host & ruang tunggu kelas ikut
-   dilewati saat tab tersembunyi (`lib/tab-tampak.ts`).
+   dilewati saat tab tersembunyi (`lib/tampilan/tab-tampak.ts`).
 2. **`select('*')`**: Learning Center 16, Request Schedule 8, Ticketing 6, Tech Note 5, Piket 5,
    Incentive 4 titik. Mengganti ke kolom eksplisit menghemat egress tapi berisiko memutus field yang
    dipakai; dikerjakan per menu dengan uji.

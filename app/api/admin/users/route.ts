@@ -1,6 +1,6 @@
 import type { TablesInsert, TablesUpdate } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { getSessionUser, isAdminRole } from '@/lib/auth/server';
 import { bukaKunciUser, daftarKunciUser } from '@/lib/auth/masuk-server';
 

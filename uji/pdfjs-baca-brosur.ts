@@ -17,7 +17,7 @@ function buatPdf(): Promise<Uint8Array> {
 }
 
 (async () => {
-  const kode = readFileSync('app/(portal)/tools-team/_components/perbandingan/bacaPdf.ts', 'utf8');
+  const kode = readFileSync('app/(portal)/tools-team/_components/perbandingan/baca-pdf.ts', 'utf8');
   cek('tidak memanggil dok.destroy() (tidak ada di pdf.js 6)', !/dok\.destroy\(/.test(kode));
   cek('ditutup lewat tugas pemuat', /tugas\.destroy\(\)/.test(kode));
   cek('tanpa opsi isEvalSupported (dihapus pdf.js 6)', !/isEvalSupported/.test(kode));

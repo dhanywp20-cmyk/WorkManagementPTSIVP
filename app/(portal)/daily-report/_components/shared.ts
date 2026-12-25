@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 
 export { CATEGORIES, formatDate, type StatusJadwal as Status } from '@/lib/jadwal/aturan';
 export { DIVISI_BAWAAN as SALES_DIVISIONS } from '@/lib/merek/inti';

@@ -1,4 +1,4 @@
-import type { DetailProject, SourceModule } from '@/lib/summary-project';
+import type { DetailProject, SourceModule } from '@/lib/proyek/ringkasan';
 import type { AktivitasTipe } from './tampilan';
 
 export const LABEL_STATUS: Record<'schedule' | 'design', Record<string, string>> = {

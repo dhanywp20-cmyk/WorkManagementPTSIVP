@@ -1,5 +1,5 @@
-import { bacaRefPakai, gabungRef } from '../app/(portal)/tools-team/_components/led/refPakai';
-import { cariModul, kunciModul, MODUL_LED, SENDING_CARD, VIDEO_PROCESSOR } from '../lib/av/hitung';
+import { bacaRefPakai, gabungRef } from '../app/(portal)/tools-team/_components/led/ref-pakai';
+import { cariModul, kunciModul, MODUL_LED, SENDING_CARD, VIDEO_PROCESSOR } from '../lib/av/hitung/inti';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };

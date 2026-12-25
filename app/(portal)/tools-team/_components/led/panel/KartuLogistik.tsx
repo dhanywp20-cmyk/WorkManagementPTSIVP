@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { hitungLogistik, isiCaseAwal, kolomPerBarAwal, type ModePasang } from '@/lib/av/logistik-led';
-import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/ui';
+import { hitungLogistik, isiCaseAwal, kolomPerBarAwal, type ModePasang } from '@/lib/av/led/logistik';
+import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/Ui';
 import type { AlatLED } from './alat';
 
 interface SetelanLogistik {

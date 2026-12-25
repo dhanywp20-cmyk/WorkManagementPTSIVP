@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { muatUser, klienSebagaiUser } from '@/lib/ai-server';
-import { POLA_ID } from '@/lib/id-sah';
+import { muatUser, klienSebagaiUser } from '@/lib/ai/server';
+import { POLA_ID } from '@/lib/umum/id-sah';
 
 export { POLA_ID };
 export const gagal = (alasan: string, status = 400) => NextResponse.json({ ok: false, alasan }, { status });

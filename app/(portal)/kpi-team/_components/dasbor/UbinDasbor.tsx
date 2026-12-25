@@ -1,0 +1,167 @@
+'use client';
+import { BAYANG_UBIN, RelAksen, UBIN } from '@/components/ui/Ubin';
+import { Ikon } from '@/components/ui/Ikon';
+import React from 'react';
+
+export const AKSEN  = '#4f46e5';
+
+export const BAIK   = '#059669';
+
+export const HATI   = '#d97706';
+
+export const KRITIS = '#e11d48';
+
+export { HBarChart } from '@/components/grafik/GrafikKpi';
+
+export function BarisRincian({ label, value, total, warna, teks }: {
+  label:string; value?:number; total?:number; warna?:string; teks?:React.ReactNode;
+}) {
+  const pct = (total ?? 0) > 0 ? Math.min(100, ((value ?? 0) / (total as number)) * 100) : 0;
+  return (
+    <div className="grid items-center gap-2" style={{ gridTemplateColumns:'4.5rem 1fr auto' }}>
+      <span className="text-[11px] font-semibold text-slate-600 truncate">{label}</span>
+      {teks !== undefined
+        ? <span className="text-[11px] text-slate-700 truncate">{teks}</span>
+        : <div className="h-1.5 rounded-full overflow-hidden" style={{ background:'rgba(15,23,42,0.07)' }}>
+            <div className="h-full rounded-full" style={{ width:`${pct}%`, background: warna ?? AKSEN }}/>
+          </div>}
+      {teks === undefined &&
+        <span className="text-[11px] font-bold text-slate-600 text-right tabular-nums w-6">{value}</span>}
+    </div>
+  );
+}
+
+export function KartuModul({ ikon, judul, warna, catatan, angka, satuan, percik, kaki, kelas, children }: {
+  ikon: string; judul: string; warna: string; catatan?: React.ReactNode;
+  angka: React.ReactNode; satuan: string; percik?: number[];
+  kaki?: React.ReactNode; kelas?: string; children: React.ReactNode;
+}) {
+  return (
+    <div className={`${UBIN} h-full ${kelas ?? ''}`} style={{ boxShadow: BAYANG_UBIN }}>
+      <RelAksen warna={warna}/>
+      <KepalaUbin ikon={ikon} judul={judul} warna={warna} catatan={catatan}/>
+      <div className="flex items-end justify-between gap-2">
+        <div className="flex items-baseline gap-1.5 min-w-0">
+          <span className="text-[38px] font-black leading-[0.92] text-slate-900 tabular-nums" style={{ letterSpacing: '-0.035em' }}>{angka}</span>
+          <span className="text-[11px] font-bold text-slate-500 truncate">{satuan}</span>
+        </div>
+        {percik && percik.length > 1 && <Percik nilai={percik} warna={warna} lebar={88} tinggi={32}/>}
+      </div>
+      <div className="flex flex-col gap-[7px] mt-auto pt-3.5">{children}</div>
+      {kaki}
+    </div>
+  );
+}
+
+export function Percik({ nilai, warna, lebar = 88, tinggi = 30 }: {
+  nilai: number[]; warna: string; lebar?: number; tinggi?: number;
+}) {
+  if (nilai.length < 2) return null;
+  const mx = Math.max(...nilai), mn = Math.min(...nilai), rg = (mx - mn) || 1, pad = 3;
+  const tt = nilai.map((v, i) => [
+    (i / (nilai.length - 1)) * lebar,
+    tinggi - pad - ((v - mn) / rg) * (tinggi - pad * 2),
+  ] as const);
+  const d  = tt.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+  const ak = tt[tt.length - 1];
+  const gid = `pk${warna.replace('#', '')}${lebar}x${tinggi}`;
+  return (
+    <svg aria-hidden="true" focusable="false" width={lebar} height={tinggi}
+      viewBox={`0 0 ${lebar} ${tinggi}`} className="shrink-0">
+      <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={warna} stopOpacity="0.30"/>
+        <stop offset="1" stopColor={warna} stopOpacity="0"/>
+      </linearGradient></defs>
+      <path d={`${d} L ${lebar} ${tinggi} L 0 ${tinggi} Z`} fill={`url(#${gid})`}/>
+      <path d={d} fill="none" stroke={warna} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx={ak[0].toFixed(1)} cy={ak[1].toFixed(1)} r={2.8} fill={warna}/>
+    </svg>
+  );
+}
+
+export function Cincin({ nilai, dari, warna, ukuran = 84, teks }: {
+  nilai: number; dari: number; warna: string; ukuran?: number; teks: React.ReactNode;
+}) {
+  const pct = dari > 0 ? Math.min(1, nilai / dari) : 0;
+  const r = ukuran / 2 - 7, kel = 2 * Math.PI * r;
+  return (
+    <div className="relative shrink-0" style={{ width: ukuran, height: ukuran }}>
+      <svg aria-hidden="true" focusable="false" width={ukuran} height={ukuran} viewBox={`0 0 ${ukuran} ${ukuran}`}>
+        <circle cx={ukuran/2} cy={ukuran/2} r={r} fill="none" stroke="rgba(15,23,42,0.07)" strokeWidth={9}/>
+        <circle cx={ukuran/2} cy={ukuran/2} r={r} fill="none" stroke={warna} strokeWidth={9} strokeLinecap="round"
+          strokeDasharray={kel} strokeDashoffset={kel * (1 - pct)}
+          transform={`rotate(-90 ${ukuran/2} ${ukuran/2})`}
+          style={{ transition: 'stroke-dashoffset .8s ease' }}/>
+      </svg>
+      <span className="absolute inset-0 grid place-items-center font-black"
+        style={{ color: warna, fontSize: Math.round(ukuran * 0.215), letterSpacing: '-0.03em' }}>{teks}</span>
+    </div>
+  );
+}
+
+export function RelSeksi({ judul }: { judul: string }) {
+  return (
+    <div className="lg:col-span-12 flex items-center gap-2.5 mt-1 -mb-0.5">
+      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 shrink-0 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-xs">{judul}</span>
+      <span aria-hidden="true" className="flex-1 h-px bg-slate-200"/>
+    </div>
+  );
+}
+
+export function KepalaUbin({ judul, catatan }: {
+  ikon: string; judul: string; warna: string; catatan?: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-center gap-2 mb-4">
+      <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500 flex-1 truncate">{judul}</h3>
+      {catatan && <span className="text-[11px] font-semibold text-slate-500 shrink-0">{catatan}</span>}
+    </div>
+  );
+}
+
+export function KakiUbin({ kiri, kanan, warna }: { kiri: React.ReactNode; kanan: React.ReactNode; warna?: string }) {
+  return (
+    <div className="flex justify-between items-center mt-2.5 pt-2.5" style={{ borderTop: '1px dashed rgba(15,23,42,0.10)' }}>
+      <span className="text-[11px] font-bold text-slate-500">{kiri}</span>
+      <span className="text-[11.5px] font-black" style={{ color: warna ?? '#475569' }}>{kanan}</span>
+    </div>
+  );
+}
+
+export function PitaItem({ label, angka, satuan, ikon, warna, visual, children }: {
+  label: string; angka: React.ReactNode; satuan?: string; ikon: string; warna: string;
+  visual?: React.ReactNode; children?: React.ReactNode;
+}) {
+  return (
+    <div className={`${UBIN} p-4! flex-row! items-center! gap-3 text-left`} style={{ boxShadow: BAYANG_UBIN }}>
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 truncate">
+          <span className="w-6 h-6 rounded-lg grid place-items-center shrink-0" style={{ background: `${warna}14`, color: warna }}>
+            <Ikon nama={ikon} ukuran={13} />
+          </span>
+          <span className="truncate">{label}</span>
+        </p>
+        <p className="text-[26px] sm:text-[28px] font-extrabold leading-none mt-2.5 tabular-nums text-slate-900" style={{ letterSpacing: '-0.03em' }}>
+          {angka}{satuan && <span className="text-[13px] font-semibold ml-1 text-slate-500">{satuan}</span>}
+        </p>
+        <div className="flex items-center gap-2 mt-2 min-h-[18px]">{children}</div>
+      </div>
+      {visual && <div className="shrink-0">{visual}</div>}
+    </div>
+  );
+}
+
+export function CincinMini({ pct, warna }: { pct: number; warna: string }) {
+  const r = 20, k = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct));
+  return (
+    <svg viewBox="0 0 48 48" className="w-14 h-14 -rotate-90" aria-hidden="true">
+      <circle cx="24" cy="24" r={r} fill="none" stroke="#e2e8f0" strokeWidth="6" />
+      {p > 0 && <circle cx="24" cy="24" r={r} fill="none" stroke={warna} strokeWidth="6" strokeLinecap="round"
+        strokeDasharray={`${(p / 100) * k} ${k}`} className="transition-[stroke-dasharray] duration-700" />}
+    </svg>
+  );
+}
+
+export function LabelPita({ children }: { children: React.ReactNode }) {
+  return <span className="text-[11px] font-medium whitespace-nowrap text-slate-500">{children}</span>;
+}

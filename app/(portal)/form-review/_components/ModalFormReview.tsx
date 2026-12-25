@@ -1,7 +1,7 @@
 'use client';
 
-import { FormField, SectionHeader, StarRating, ModalPortal, KepalaModal, LATAR_MODAL, KARTU_MODAL } from '@/components/shared';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { FormField, SectionHeader, StarRating, ModalPortal, KepalaModal, LATAR_MODAL, KARTU_MODAL } from '@/components';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { ReviewForm } from './shared';
 
 export interface ModalFormReviewProps {

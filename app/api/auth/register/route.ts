@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { TIM_TERTUNDA } from '@/lib/auth/akun-tertunda';
-import { SARING_PENERIMA_ADMIN } from '@/lib/penerima-admin';
+import { SARING_PENERIMA_ADMIN } from '@/lib/notifikasi/penerima-admin';
 import {
   TABEL_KODE_ACARA, dariBaris, periksaKodeAcara,
   type PengaturanKodeAcara, type BarisKodeAcara,
-} from '@/lib/kode-acara';
+} from '@/lib/pengguna/kode-acara';
 
 export const dynamic = 'force-dynamic';
 

@@ -1,9 +1,9 @@
 'use client';
 
-import { StarRating, ModalPortal } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { StarRating, ModalPortal } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { ReviewForm, formatDatetime } from './shared';
-import { bukaCetak, namaBerkas, unduhLembarPNG } from '@/lib/lembar-cetak';
+import { bukaCetak, namaBerkas, unduhLembarPNG } from '@/lib/dokumen/lembar-cetak';
 import { lembarReview } from '@/lib/review/lembar-review';
 
 export interface ModalDetailReviewProps {

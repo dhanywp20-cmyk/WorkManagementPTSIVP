@@ -3,7 +3,7 @@ import { namaMenu } from '@/lib/merek/inti';
 import { judulMenu } from '@/lib/merek/nama-menu';
 import type { ComponentType, SVGProps } from 'react';
 
-export type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
+export type { PenggunaPortal as User } from '@/lib/pengguna/tipe';
 
 export interface MenuItem {
   title: string;
@@ -35,7 +35,7 @@ export interface NotificationItem {
 
 export { DIVISI_BAWAAN as SALES_DIVISIONS } from '@/lib/merek/inti';
 
-export { JABATAN_LIST, JABATAN_CONFIG, JABATAN_CC_RULES, type JabatanType } from '@/lib/jabatan';
+export { JABATAN_LIST, JABATAN_CONFIG, JABATAN_CC_RULES, type JabatanType } from '@/lib/pengguna/jabatan';
 
 export const ALL_MENU_KEYS = [
   'dashboard',

@@ -1,5 +1,5 @@
-import { hashGambar, MAKS_TOTAL_GAMBAR_DESAIN, rujukGambarDesain } from '../lib/gambar-desain-server';
-import { periksaDesain, POLA_REF_GAMBAR } from '../lib/tools-team';
+import { hashGambar, MAKS_TOTAL_GAMBAR_DESAIN, rujukGambarDesain } from '../lib/tools/gambar-desain-server';
+import { periksaDesain, POLA_REF_GAMBAR } from '../lib/tools/desain-ruang';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

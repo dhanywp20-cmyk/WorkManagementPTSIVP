@@ -59,7 +59,7 @@ console.log('\n4. Pemasangan');
 const ekspor = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/useEkspor.ts', 'utf8');
 cek('lembar cetak memakai daftarBenda (satu logika dengan BOM)', /const baris = daftarBenda\(benda\)/.test(ekspor) && !/const urutKat = /.test(ekspor));
 cek('BOM Excel & draf checklist dari bomDesain', /const bom = bomDesain\(benda, kabelLengkap\(\)\)/.test(ekspor) && /checklistDariBom\(judul, bomDesain\(benda, kabelLengkap\(\)\)\)/.test(ekspor));
-const modal = readFileSync('app/(portal)/tools-team/_components/desain3d/panel/ModalChecklistBom.tsx', 'utf8');
+const modal = readFileSync('app/(portal)/tools-team/_components/desain3d/panel/modal/ModalChecklistBom.tsx', 'utf8');
 cek('checklist dibuat lewat API impor yang sudah ada (admin)', /\/api\/project-progress\/\$\{pilih\}\/checklist/.test(modal) && /isi: 'impor'/.test(modal) && /disabled=\{sibuk \|\| !admin/.test(modal));
 
 console.log('\nAudit BOM dari template');

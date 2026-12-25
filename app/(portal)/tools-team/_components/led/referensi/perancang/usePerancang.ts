@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { bertumpuk, jepit, jumlahLanRancangan, type JenisRancangan, MAKS_RAK, nomorLan, type PanelRancangan, portLan, type PortRancangan, tambahPort, urutkanLan } from '@/lib/av/panel-rancangan';
+import { bertumpuk, jepit, jumlahLanRancangan, type JenisRancangan, MAKS_RAK, nomorLan, type PanelRancangan, portLan, type PortRancangan, tambahPort, urutkanLan } from '@/lib/av/led/panel-rancangan';
 
 const TANPA: ReadonlySet<number> = new Set();
 

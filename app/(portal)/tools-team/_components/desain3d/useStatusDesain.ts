@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { type Benda, KATEGORI_RUANG, type Ruang } from './inti';
-import { isiDariIngatan, KATEGORI_AWAL } from './simpan/templateAwal';
+import { isiDariIngatan, KATEGORI_AWAL } from './simpan/template-awal';
 import type { DesainTim } from './useKeadaanDesain';
 
 export const KUNCI_SIMPAN = 'wm_desain3d';

@@ -1,17 +1,17 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ConfirmDialog, type ConfirmState, Toast, useNotif } from '@/components/shared';
-import { Modal } from '@/components/shared/Modal';
+import { ConfirmDialog, type ConfirmState, Toast, useNotif } from '@/components';
+import { Modal } from '@/components/dialog/Modal';
 import { ArrowDown, ArrowUp, ArrowUpDown, GitCompare, Upload } from 'lucide-react';
-import { type EntriPustaka, type JenisPustaka, teksDari } from '@/lib/pustaka';
-import { MAKS_BANDING, MIN_BANDING, tampilBidang, tukarPilihan } from '@/lib/pustaka-banding';
+import { type EntriPustaka, type JenisPustaka, teksDari } from '@/lib/pustaka/inti';
+import { MAKS_BANDING, MIN_BANDING, tampilBidang, tukarPilihan } from '@/lib/pustaka/banding';
 import { FormEntri } from './FormEntri';
 import { BandingPustaka } from './BandingPustaka';
 import { ImporPustaka } from './ImporPustaka';
 import { hapusEntri, usePustaka } from './usePustaka';
 import { SaringPustaka } from './SaringPustaka';
 import { HitungProyeksi } from './HitungProyeksi';
-import { type Saring, SARING_KOSONG, saringEntri, type Urutan, urutBerikut, urutkanEntri } from '@/lib/pustaka-saring';
+import { type Saring, SARING_KOSONG, saringEntri, type Urutan, urutBerikut, urutkanEntri } from '@/lib/pustaka/saring';
 
 const tampil = (e: EntriPustaka, k: string, jenis: JenisPustaka) => tampilBidang(e, jenis.bidang.find(x => x.k === k)!);
 

@@ -1,4 +1,4 @@
-import { filterAktif, lebarKolom, lembarTabel, susunAoa } from '../lib/ekspor-tabel';
+import { filterAktif, lebarKolom, lembarTabel, susunAoa } from '../lib/dokumen/ekspor-tabel';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

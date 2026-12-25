@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import { hitungTelatKPI, tenggatTiket, tiketLewatTenggat, type SetelanTenggat, type TiketTenggat } from '../lib/tiket/tenggat';
 import { hitungSkorKPI, DEFAULT_KPI_SETTINGS, type KPIMember } from '../app/(portal)/kpi-team/_components/shared';
 import { getDeadline, isTicketOverdue, type Ticket } from '../app/(portal)/ticketing/_components/shared';
-import { barisFormulirKPI } from '../app/(portal)/kpi-team/_components/ekspor-kpi';
+import { barisFormulirKPI } from '../app/(portal)/kpi-team/_components/penilaian/ekspor-kpi';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, ok: boolean, c = '') => {
@@ -52,7 +52,7 @@ for (const a of anggota) {
 }
 
 console.log('\nSumber data');
-const sumber = readFileSync('app/(portal)/kpi-team/_components/useSumberKpi.ts', 'utf8');
+const sumber = readFileSync('app/(portal)/kpi-team/_components/hooks/useSumberKpi.ts', 'utf8');
 cek('nilai Demo & BAST dua-duanya diambil', /grade_product_knowledge\.not\.is\.null,grade_product_knowledge_bast\.not\.is\.null/.test(sumber));
 cek('overdue KPI memakai aturan bersama', /hitungTelatKPI\(/.test(sumber) && !/t\.date < todayStr/.test(sumber));
 cek('rekap LC tahunan terbuka untuk pimpinan', /admin_atau_full_access\(\) or public\.pimpinan_lihat_semua\(\)/.test(readFileSync('supabase/migrations/089_rekap_lc_pimpinan.sql', 'utf8')));

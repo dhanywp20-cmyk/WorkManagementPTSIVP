@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../../bersama/ui';
+import { Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../../bersama/Ui';
 import { namaBerkas, unduhKanvasPNG } from '../../bersama/cetak';
-import { polaUjiBisa } from '@/lib/av/led-banding';
+import { polaUjiBisa } from '@/lib/av/led/banding';
 import { BarSub } from '../panel/BarSub';
 import { KartuLayar } from '../panel/KartuLayar';
 import { ModalBersama } from '../panel/ModalBersama';
 import type { AlatLED } from '../panel/alat';
-import { type JenisPola, kanvasPola, type PolaUji, WARNA_POLOS } from './polaUji';
+import { type JenisPola, kanvasPola, type PolaUji, WARNA_POLOS } from './pola-uji';
 
 const SUMBER = [{ l: 'Full HD 1920 × 1080', x: 1920, y: 1080 }, { l: '4K UHD 3840 × 2160', x: 3840, y: 2160 }];
 const JENIS: { v: JenisPola; l: string }[] = [{ v: 'grid', l: 'Grid cabinet' }, { v: 'warna', l: 'Bar warna' }, { v: 'polos', l: 'Warna polos' }];

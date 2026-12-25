@@ -1,9 +1,9 @@
-import { satuBaris } from './teks';
-import { URUTAN_JENIS } from './gaya';
-import { IKON_DINDING } from './dinding';
-import { FOTO_PRODUK } from './foto-produk';
-import { kodeKabel, tergambar } from './geometri';
-import { KATALOG } from './katalog';
+import { satuBaris } from './gambar/teks';
+import { URUTAN_JENIS } from './gambar/gaya';
+import { IKON_DINDING } from './gambar/dinding';
+import { FOTO_PRODUK } from './katalog/foto-produk';
+import { kodeKabel, tergambar } from './gambar/geometri';
+import { KATALOG } from './katalog/inti';
 import type { DokSLD, JenisKabel, Kabel, Perangkat, Ujung } from './tipe';
 
 export interface BarisKoneksi { id: string; kode: string; dari: string; ke: string; media: string; fungsi: string; catatan: string }

@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { type WidgetProps, WidgetCard, EmptyState, Loading } from './primitives';
+import { type WidgetProps, WidgetCard, EmptyState, Loading } from './Primitives';
 import { useDaftarTim } from './daftar-tim';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { CincinProgres } from './bagian-widget';
-import { WARNA_STATUS } from './ringkasan-tim';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { CincinProgres } from './BagianWidget';
+import { WARNA_STATUS } from './RingkasanTim';
 
 export const TeamMonitoringWidget: React.FC<WidgetProps> = ({ openMenu }) => {
   const { loading, rows, tanggal } = useDaftarTim();

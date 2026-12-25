@@ -7,13 +7,13 @@ import { CATEGORY_CONFIG, type TeamUser, type GuestUser } from '@/lib/jadwal/tam
 
 import { todayISO, type ReminderActivity, type TicketActivity, type ManualActivity, type TeamEntry, type DailyReport, hapusAktivitasManual } from './_components/shared';
 
-import { hasFullAccess } from '@/lib/constants';
-import { isPimpinan } from '@/lib/pimpinan';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { useKelompokPTSDitugaskan } from '@/lib/kelompok/inti';
 
-import { LoadingScreen, ModalPortal, ConfirmDialog, type ConfirmState } from '@/components/shared';
-import { PageHeader } from '@/components/shared';
-import { sb, PW, Toast, type FlatRow } from './_components/bantu-halaman';
+import { LoadingScreen, ModalPortal, ConfirmDialog, type ConfirmState } from '@/components';
+import { PageHeader } from '@/components';
+import { sb, PW, Toast, type FlatRow } from './_components/BantuHalaman';
 import { IsiLaporan } from './_components/IsiLaporan';
 import { DetailLaporan } from './_components/DetailLaporan';
 import { FormLaporan } from './_components/FormLaporan';
@@ -21,8 +21,8 @@ import { useFormLaporan } from './_components/useFormLaporan';
 import { useDrafLaporan } from './_components/useDrafLaporan';
 import { useDataLaporan } from './_components/useDataLaporan';
 import { useMuatLaporan } from './_components/useMuatLaporan';
-import { KonteksLaporan, type NilaiKonteksLaporan } from './_components/konteks-laporan';
-import { KonteksFormLaporan } from './_components/konteks-form-laporan';
+import { KonteksLaporan, type NilaiKonteksLaporan } from './_components/KonteksLaporan';
+import { KonteksFormLaporan } from './_components/KonteksFormLaporan';
 
 export default function DailyReportPage() {
   const [appReady, setAppReady]       = useState(false);

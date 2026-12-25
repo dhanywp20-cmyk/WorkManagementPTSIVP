@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
-import { escObjek, urlAman } from '../lib/lembar-cetak';
+import { escObjek, urlAman } from '../lib/dokumen/lembar-cetak';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {
@@ -49,7 +49,7 @@ for (const r of ['desain', 'led', 'sld', 'sld/katalog', 'objek-saya', 'produk', 
   const isi = readFileSync(`app/api/tools-team/${r}/route.ts`, 'utf8');
   cek(`tools-team/${r}: wajib izin menu tools-team`, isi.includes("pastikanMenu(req, 'tools-team')") && !isi.includes('pastikanMasuk('));
 }
-for (const f of ['app/(portal)/ticketing/_components/cetak-ticket.ts', 'app/(portal)/form-require-project/_components/cetak-request.ts']) {
+for (const f of ['app/(portal)/ticketing/_components/data/cetak-ticket.ts', 'app/(portal)/form-require-project/_components/dokumen/cetak-request.ts']) {
   const isi = readFileSync(f, 'utf8');
   cek(`${f.split('/').pop()}: data di-escape lewat escObjek sebelum ditulis`, /= escObjek\(asli\)/.test(isi) && isi.indexOf('escObjek(asli)') < isi.indexOf('document.write'));
 }

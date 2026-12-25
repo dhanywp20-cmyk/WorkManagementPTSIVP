@@ -1,8 +1,8 @@
 'use client';
-import { useIsi } from '../../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../../bersama/ui';
+import { useIsi } from '../../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../../bersama/Ui';
 import { aksiLembar, lembarAV } from '../lembar';
-import { impedansiSpeaker, rugiKabel, saranKabel, type Susunan, UKURAN_KABEL_MM2 } from '@/lib/av/audio-jaringan';
+import { impedansiSpeaker, rugiKabel, saranKabel, type Susunan, UKURAN_KABEL_MM2 } from '@/lib/av/audio/audio-jaringan';
 
 const SUSUNAN: { v: Susunan; l: string }[] = [
   { v: 'paralel', l: 'Paralel' }, { v: 'seri', l: 'Seri' }, { v: 'seri-paralel', l: 'Seri-paralel' },

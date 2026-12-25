@@ -2,7 +2,7 @@
 
 Status saat ini: project Supabase Services di-pause, jadi tidak ada DB Services yang aktif.
 Aplikasi tetap jalan normal. Ticketing tidak tertahan karena panggilan ke Services diputus
-setelah 8 detik dan dilewati selama 60 detik berikutnya (`lib/supabase.ts`, `fetchServices`).
+setelah 8 detik dan dilewati selama 60 detik berikutnya (`lib/supabase/klien.ts`, `fetchServices`).
 
 Dokumen ini langkah menyambungkan kembali saat Services group sudah siap.
 

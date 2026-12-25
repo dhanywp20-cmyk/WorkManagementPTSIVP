@@ -1,23 +1,23 @@
 'use client';
 
 import { Suspense } from 'react';
-import { LoadingScreen } from '@/components/shared';
-import { RescheduleModal } from './_components/RescheduleModal';
-import { RequestJadwalModal } from './_components/RequestJadwalModal';
-import { ReminderFormModal, type ReminderForm } from './_components/ReminderFormModal';
-import { KonfirmasiApproveInternal, ModalHapus, PopupNotifikasi, PopupLonceng } from './_components/PopupRingkas';
-import { RejectReasonModal } from './_components/RejectReasonModal';
-import { BulkDeleteConfirmModal } from './_components/BulkDeleteConfirmModal';
-import { TanyaLanjutanModal, PilihTipeReminderModal, CariProyekLamaModal } from './_components/LapisEmpatModals';
-import { ApproveAssignModal, SupervisorAssignModal } from './_components/ApproveAssignModals';
-import { ReminderDetailPopup } from './_components/ReminderDetailPopup';
-import { Toast } from '@/components/shared/Toast';
+import { LoadingScreen } from '@/components';
+import { RescheduleModal } from './_components/modal/RescheduleModal';
+import { RequestJadwalModal } from './_components/permintaan/RequestJadwalModal';
+import { ReminderFormModal, type ReminderForm } from './_components/formulir/ReminderFormModal';
+import { KonfirmasiApproveInternal, ModalHapus, PopupNotifikasi, PopupLonceng } from './_components/modal/PopupRingkas';
+import { RejectReasonModal } from './_components/modal/RejectReasonModal';
+import { BulkDeleteConfirmModal } from './_components/modal/BulkDeleteConfirmModal';
+import { TanyaLanjutanModal, PilihTipeReminderModal, CariProyekLamaModal } from './_components/modal/ReminderLanjutanModals';
+import { ApproveAssignModal, SupervisorAssignModal } from './_components/modal/ApproveAssignModals';
+import { ReminderDetailPopup } from './_components/detail/ReminderDetailPopup';
+import { Toast } from '@/components/dialog/Toast';
 import { IsiJadwal } from './_components/IsiJadwal';
-import { KepalaJadwal } from './_components/KepalaJadwal';
-import { KonteksJadwal } from './_components/konteks-jadwal';
+import { KepalaJadwal } from './_components/daftar/KepalaJadwal';
+import { KonteksJadwal } from './_components/KonteksJadwal';
 import { GayaJadwal } from './_components/GayaJadwal';
-import { useHalamanJadwal } from './_components/useHalamanJadwal';
-import { jumlahJadwal } from './_components/olah-data';
+import { useHalamanJadwal } from './_components/hooks/useHalamanJadwal';
+import { jumlahJadwal } from './_components/daftar/olah-data';
 
 function ReminderSchedulePageInner() {
   const {

@@ -1,9 +1,9 @@
 import { readFileSync } from 'fs';
-import { BAWAAN_REF_LED, gabungPerubahan, kunciBaris, lengkapiRefLama, masalahRef, namaUnik, pemilikBaru, selisihRef, terapkanHak } from '../lib/av/referensi-led';
-import { bereskanKembar, cariKembar } from '../lib/av/referensi-kembar';
-import { bersihkanReferensiLED, pulihkanReferensiLED, type RefLED } from '../lib/tools-team';
-import { ubahSetelanBersama } from '../lib/setelan-bersama-server';
-import type { ModulLED } from '../lib/av/hitung';
+import { BAWAAN_REF_LED, gabungPerubahan, kunciBaris, lengkapiRefLama, masalahRef, namaUnik, pemilikBaru, selisihRef, terapkanHak } from '../lib/av/led/referensi';
+import { bereskanKembar, cariKembar } from '../lib/av/led/referensi-kembar';
+import { bersihkanReferensiLED, pulihkanReferensiLED, type RefLED } from '../lib/tools/desain-ruang';
+import { ubahSetelanBersama } from '../lib/pengaturan/setelan-bersama-server';
+import type { ModulLED } from '../lib/av/hitung/inti';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };

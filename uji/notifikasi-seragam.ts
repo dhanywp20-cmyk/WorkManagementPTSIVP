@@ -19,11 +19,11 @@ cek('tidak ada window.confirm / confirm()', confirmBawaan.length === 0, confirmB
 const alertBawaan = berkas.filter(f => /window\.alert\(|(?<![\w.])alert\(/.test(tanpaKomentar(baca(f))));
 cek('tidak ada alert()', alertBawaan.length === 0, alertBawaan.join(', '));
 cek('Admin Panel 2FA & token DIWAYPI memakai ConfirmDialog',
-  /<ConfirmDialog/.test(baca('app/(portal)/dashboard/_components/modal-keamanan.tsx')) && /<ConfirmDialog/.test(baca('app/(portal)/dashboard/_components/profil-integrasi.tsx')));
+  /<ConfirmDialog/.test(baca('app/(portal)/dashboard/_components/admin/KeamananInline.tsx')) && /<ConfirmDialog/.test(baca('app/(portal)/dashboard/_components/profil/ProfilIntegrasi.tsx')));
 
 console.log('\n2. Pemberitahuan memakai Toast bersama');
-cek('useNotif tersedia di components/shared', /export function useNotif/.test(baca('components/shared/Toast.tsx')) && /useNotif/.test(baca('components/shared/index.ts')));
-cek('Brand PIC memakai InlineToast (bukan kotak sendiri)', (baca('app/(portal)/dashboard/_components/modal-brand-pic.tsx').match(/<InlineToast notif=\{notif\} \/>/g) ?? []).length === 2);
+cek('useNotif tersedia di @/components', /export function useNotif/.test(baca('components/dialog/Toast.tsx')) && /useNotif/.test(baca('components/index.ts')));
+cek('Brand PIC memakai InlineToast (bukan kotak sendiri)', (baca('app/(portal)/dashboard/_components/admin/BrandPicSetting.tsx').match(/<InlineToast notif=\{notif\} \/>/g) ?? []).length === 2);
 cek('Pustaka memakai Toast bersama', /<Toast notif=\{notif\} \/>/.test(baca('app/(portal)/tools-team/_components/pustaka/DaftarPustaka.tsx')));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);

@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared';
-import { ambilKandidatDuplikat, gabungkanProject, type KandidatDuplikat } from '@/lib/summary-project';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { ConfirmDialog, type ConfirmState } from '@/components';
+import { ambilKandidatDuplikat, gabungkanProject, type KandidatDuplikat } from '@/lib/proyek/ringkasan';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export function PanelDuplikat({ currentUserName, onBerubah }: {
   currentUserName: string;

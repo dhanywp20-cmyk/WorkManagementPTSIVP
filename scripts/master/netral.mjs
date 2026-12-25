@@ -40,7 +40,7 @@ const DIVISI_CONTOH = [
 ].join('\n');
 
 export const GANTI_TEKS = {
-  'lib/av/katalog-pabrikan.ts': [['export const KATALOG_PABRIKAN: boolean = true;', 'export const KATALOG_PABRIKAN: boolean = false;']],
+  'lib/av/proyektor/katalog-pabrikan.ts': [['export const KATALOG_PABRIKAN: boolean = true;', 'export const KATALOG_PABRIKAN: boolean = false;']],
   'lib/merek/tema-edisi.ts': [["export const TEMA_EDISI = 'utama' as 'utama' | 'studio';", "export const TEMA_EDISI = 'studio' as 'utama' | 'studio';"]],
   'lib/merek/bawaan.ts': [
     ["namaPortal: 'PTS Portal',", "namaPortal: 'Portal Tim',"],
@@ -61,13 +61,13 @@ export const GANTI_TEKS = {
     ["    title: 'PTS Portal',", "    title: 'Work Management',"],
   ],
   'proxy.ts': [["'/IVP_Background',", "'/latar-dasbor',"]],
-  'app/(portal)/dashboard/_components/langkah-tour.tsx': [["laporan harian tim PTS IndoVisual.'", "laporan harian tim.'"]],
-  'app/(portal)/form-require-project/_components/cetak-request.ts': [['<div>🏗️ IndoVisual Professional Tools - Request Design Project</div>', '<div>🏗️ Request Design Project</div>']],
-  'app/(portal)/form-require-project/_components/paket-unduhan.ts': [['Request Design Project - IndoVisual Pratama · ', 'Request Design Project · ']],
-  'app/(portal)/kpi-team/_components/ekspor-kpi.ts': [["['INDOVISUAL GROUP', ", "[merek().namaPerusahaan.toUpperCase(), "]],
+  'app/(portal)/dashboard/_components/tour/LangkahTour.tsx': [["laporan harian tim PTS IndoVisual.'", "laporan harian tim.'"]],
+  'app/(portal)/form-require-project/_components/dokumen/cetak-request.ts': [['<div>🏗️ IndoVisual Professional Tools - Request Design Project</div>', '<div>🏗️ Request Design Project</div>']],
+  'app/(portal)/form-require-project/_components/dokumen/paket-unduhan.ts': [['Request Design Project - IndoVisual Pratama · ', 'Request Design Project · ']],
+  'app/(portal)/kpi-team/_components/penilaian/ekspor-kpi.ts': [["['INDOVISUAL GROUP', ", "[merek().namaPerusahaan.toUpperCase(), "]],
   'app/(portal)/picket-showroom/page.tsx': [['subtitle="IndoVisual Presentama · Jadwal Piket Tim PTS"', 'subtitle="Jadwal Piket Tim"']],
-  'app/(portal)/ticketing/_components/cetak-ticket.ts': [['<div>🎫 IndoVisual Professional Tools - Ticket Troubleshooting System</div>', '<div>🎫 Ticket Troubleshooting System</div>']],
-  'app/(portal)/tools-team/_components/desain3d/inti/lensaPanasonic.ts': [
+  'app/(portal)/ticketing/_components/data/cetak-ticket.ts': [['<div>🎫 IndoVisual Professional Tools - Ticket Troubleshooting System</div>', '<div>🎫 Ticket Troubleshooting System</div>']],
+  'app/(portal)/tools-team/_components/desain3d/inti/proyektor/lensa-panasonic.ts': [
     ["'Panasonic PT-MZ882 + ET-ELU20 (ultra short throw)'", "'Proyektor contoh 8.000 lm + lensa ultra short throw'"],
     ["'Panasonic PT-MZ882 + ET-ELW22'", "'Proyektor contoh 8.000 lm + lensa wide'"],
     ["'Panasonic PT-MZ882 + ET-ELW20'", "'Proyektor contoh 8.000 lm + lensa wide-zoom'"],
@@ -93,17 +93,17 @@ export const GANTI_TEKS = {
   ],
   'app/(portal)/tools-team/_components/desain3d/bangun/tekstur.ts': [["tulis('PTS IndoVisual · pratinjau',", "tulis('Pratinjau',"]],
   'app/(portal)/tools-team/_components/led/daya/svg.ts': [[`IndoVisual Professional Tools - ${AV} · `, `${AV} · `]],
-  'app/(portal)/tools-team/_components/sld/PengaturanWatermark.tsx': [['title="Kembali ke logo IndoVisual"', 'title="Kembali ke logo bawaan"']],
+  'app/(portal)/tools-team/_components/sld/properti/PengaturanWatermark.tsx': [['title="Kembali ke logo IndoVisual"', 'title="Kembali ke logo bawaan"']],
   'app/api/asisten/draf-daily-report/route.ts': [['teknisi/tim PTS IndoVisual dalam', 'teknisi/tim dalam']],
   'app/api/asisten/route.ts': [['Work Management Platform milik tim PTS IndoVisual.', 'Work Management Platform milik tim Anda.']],
-  'lib/lembar-cetak.ts': [[`l.kaki ?? 'IndoVisual Professional Tools - ${AV}'`, `l.kaki ?? '${AV}'`]],
-  'lib/lembar-svg.ts': [[`l.kaki ?? 'IndoVisual Professional Tools - ${AV}'`, `l.kaki ?? '${AV}'`]],
+  'lib/dokumen/lembar-cetak.ts': [[`l.kaki ?? 'IndoVisual Professional Tools - ${AV}'`, `l.kaki ?? '${AV}'`]],
+  'lib/dokumen/lembar-svg.ts': [[`l.kaki ?? 'IndoVisual Professional Tools - ${AV}'`, `l.kaki ?? '${AV}'`]],
   'lib/notifikasi/web-push-server.ts': [["'mailto:admin@indovisual.local'", "'mailto:admin@example.com'"]],
   'lib/merek/inti.ts': [[DIVISI_PEMILIK, DIVISI_CONTOH]],
   'app/(portal)/ticketing/_components/shared.ts': [[DIVISI_PEMILIK, DIVISI_CONTOH]],
   'app/(portal)/dashboard/_components/pengguna/TabAtasan.tsx': [['misal Handono SGP 1 → Rainata SGP)', 'misal Budi Cabang 1 → Sari Cabang Barat)']],
-  'app/(portal)/incentive-pts/_components/filter-proyek.ts': [["MVI: 'MVI', IVP: 'IVP', BOTH: 'Kedua Brand',", "MVI: 'Brand MVI', IVP: 'Brand IVP', BOTH: 'Kedua Brand',"]],
-  'lib/daftar-pilihan-bawaan.ts': [["bawaan: ['Microvision', 'Philips',", "bawaan: ['Philips',"]],
+  'app/(portal)/incentive-pts/_components/proyek/filter-proyek.ts': [["MVI: 'MVI', IVP: 'IVP', BOTH: 'Kedua Brand',", "MVI: 'Brand MVI', IVP: 'Brand IVP', BOTH: 'Kedua Brand',"]],
+  'lib/pengaturan/daftar-pilihan-bawaan.ts': [["bawaan: ['Microvision', 'Philips',", "bawaan: ['Philips',"]],
   'lib/perbandingan/prompt.ts': [
     ['at PT Indovisual Group (Indonesia)', 'at an audio-visual solutions company in Indonesia'],
     ['purpose for PT Indovisual Group.', 'purpose for the sales team.'],
@@ -111,7 +111,7 @@ export const GANTI_TEKS = {
 };
 
 const TAMBAH_IMPOR = {
-  'app/(portal)/kpi-team/_components/ekspor-kpi.ts': "import { merek } from '@/lib/merek/inti';\n",
+  'app/(portal)/kpi-team/_components/penilaian/ekspor-kpi.ts': "import { merek } from '@/lib/merek/inti';\n",
 };
 
 export const KODE_PEMILIK = { IVP: 'A', MVI: 'B', UMP: 'C', MLDS: 'D', OSS: 'E' };

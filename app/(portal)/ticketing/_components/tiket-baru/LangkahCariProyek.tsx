@@ -1,8 +1,8 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
-import { Modal, TombolModal } from '@/components/shared';
-import { type ReminderRef } from '../NewTicketModal';
+import { Ikon } from '@/components/ui/Ikon';
+import { Modal, TombolModal } from '@/components';
+import { type ReminderRef } from './NewTicketModal';
 import { formatTanggal } from '@/lib/checklist/inti';
 
 export interface LangkahCariProyekProps {

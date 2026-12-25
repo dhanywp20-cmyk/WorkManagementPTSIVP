@@ -2,25 +2,25 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { getSession } from '@/lib/auth/sesi';
-import { LoadingScreen, ConfirmDialog, ModalPortal } from '@/components/shared';
+import { LoadingScreen, ConfirmDialog, ModalPortal } from '@/components';
 import { User, statusConfig, getRoomStatus, getRoomAssignName } from './_components/shared';
-import { Ikon } from '@/components/shared/Ikon';
-import { ModalEditForm } from './_components/ModalEditForm';
-import { ModalReroute } from './_components/ModalReroute';
-import { ModalDetailRequest } from './_components/ModalDetailRequest';
-import { PopupTicketAktif } from './_components/PopupTicketAktif';
-import { ModalHapusRequest } from './_components/ModalHapusRequest';
-import { ModalUpdateStatus } from './_components/ModalUpdateStatus';
-import { ModalApproveInternal } from './_components/ModalApproveInternal';
-import { HeaderFormRequire } from './_components/HeaderFormRequire';
+import { Ikon } from '@/components/ui/Ikon';
+import { ModalEditForm } from './_components/detail/ModalEditForm';
+import { ModalReroute } from './_components/modal/ModalReroute';
+import { ModalDetailRequest } from './_components/detail/ModalDetailRequest';
+import { PopupTicketAktif } from './_components/modal/PopupTicketAktif';
+import { ModalHapusRequest } from './_components/modal/ModalHapusRequest';
+import { ModalUpdateStatus } from './_components/modal/ModalUpdateStatus';
+import { ModalApproveInternal } from './_components/modal/ModalApproveInternal';
+import { HeaderFormRequire } from './_components/daftar/HeaderFormRequire';
 import { ModalTolakRequest } from './_components/halaman/ModalTolakRequest';
 import { ModalHapusMassal } from './_components/halaman/ModalHapusMassal';
 import { KontenHalamanRequest } from './_components/halaman/KontenHalamanRequest';
 import { BlokAssignPTS } from './_components/halaman/BlokAssignPTS';
 import { BlokFormBaru } from './_components/halaman/BlokFormBaru';
-import { KonteksRequest, type NilaiKonteksRequest } from './_components/konteks-request';
-import { KonteksFormBaru } from './_components/halaman/konteks-form-baru';
-import { useHalamanRequest } from './_components/useHalamanRequest';
+import { KonteksRequest, type NilaiKonteksRequest } from './_components/KonteksRequest';
+import { KonteksFormBaru } from './_components/halaman/KonteksFormBaru';
+import { useHalamanRequest } from './_components/hooks/useHalamanRequest';
 
 function FormRequireProject({ currentUser }: { currentUser: User }) {
   const {

@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { ModalPortal } from '@/components/shared';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { KepalaDetailTicket } from '@/app/(portal)/ticketing/_components/TicketDetailPopup';
-import { IsiDetailTicket } from '@/app/(portal)/ticketing/_components/IsiDetailTicket';
-import { cetakTicket } from '@/app/(portal)/ticketing/_components/cetak-ticket';
+import { ModalPortal } from '@/components';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { KepalaDetailTicket } from '@/app/(portal)/ticketing/_components/detail/TicketDetailPopup';
+import { IsiDetailTicket } from '@/app/(portal)/ticketing/_components/detail/IsiDetailTicket';
+import { cetakTicket } from '@/app/(portal)/ticketing/_components/data/cetak-ticket';
 import type { TiketIsu } from '@/lib/isu/inti';
 import { keTicket } from './tiket-isu';
 

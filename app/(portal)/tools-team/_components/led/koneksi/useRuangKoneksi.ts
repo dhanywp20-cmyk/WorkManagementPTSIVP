@@ -4,7 +4,7 @@ import { namaBerkas, unduhSvgPNG, unduhUrl } from '../../bersama/cetak';
 import { type PengaturanKoneksi, rantaiDari, rapikanManual, susunKoneksi } from './data';
 import { KUNCI_VP, type LayarKoneksi, susunMulti } from './multi';
 import { svgKoneksiMulti } from './svg';
-import type { SelRC } from '@/lib/av/hitung';
+import type { SelRC } from '@/lib/av/hitung/inti';
 
 export interface PropsRuangKoneksi {
   layar: LayarKoneksi[];

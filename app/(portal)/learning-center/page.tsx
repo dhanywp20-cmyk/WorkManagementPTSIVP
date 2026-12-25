@@ -1,25 +1,25 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { getSession, setSession } from '@/lib/auth/sesi';
-import { hasFullAccess } from '@/lib/constants';
-import { isPimpinan } from '@/lib/pimpinan';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { User, AdminView, TeamView } from './_components/shared';
-import { AdminDashboard } from './_components/AdminDashboard';
-import { MateriPage } from './_components/MateriPage';
-import { QuestionsPage } from './_components/QuestionsPage';
-import { SessionsPage } from './_components/SessionsPage';
-import { TeamPage } from './_components/TeamPage';
-import { ReportPage } from './_components/ReportPage';
-import { AnalyticsPage } from './_components/AnalyticsPage';
-import { MyQuizPage } from './_components/MyQuizPage';
-import { HistoryPage } from './_components/HistoryPage';
-import { ScorePage } from './_components/ScorePage';
+import { AdminDashboard } from './_components/analitik/AdminDashboard';
+import { MateriPage } from './_components/materi/MateriPage';
+import { QuestionsPage } from './_components/soal/QuestionsPage';
+import { SessionsPage } from './_components/sesi/SessionsPage';
+import { TeamPage } from './_components/analitik/TeamPage';
+import { ReportPage } from './_components/analitik/ReportPage';
+import { AnalyticsPage } from './_components/analitik/AnalyticsPage';
+import { MyQuizPage } from './_components/kuis/MyQuizPage';
+import { HistoryPage } from './_components/penilaian/HistoryPage';
+import { ScorePage } from './_components/penilaian/ScorePage';
 import { KelasEksternalPage } from './_components/kelas-eksternal/KelasEksternalPage';
-import { Ikon } from '@/components/shared/Ikon';
-import { NETRAL } from '@/lib/desain';
-import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
+import { Ikon } from '@/components/ui/Ikon';
+import { NETRAL } from '@/lib/tampilan/token';
+import { LoadingScreen, InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export default function LearningCenterPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);

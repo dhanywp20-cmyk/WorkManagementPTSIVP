@@ -1,8 +1,8 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { BRAND_OPTIONS } from '@/lib/brand-routing';
-import { type NewTicketForm, type ReminderRef } from '../NewTicketModal';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { BRAND_OPTIONS } from '@/lib/proyek/brand-routing';
+import { type NewTicketForm, type ReminderRef } from './NewTicketModal';
 import { formatTanggal } from '@/lib/checklist/inti';
 
 export interface KolomInfoTiketProps {

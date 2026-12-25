@@ -1,6 +1,6 @@
 'use client';
 
-import { AuditTrailPanel } from '@/components/shared';
+import { AuditTrailPanel } from '@/components';
 import { ProjectRequest } from '../shared';
 
 export interface RiwayatDetailProps {

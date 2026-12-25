@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { supabase } from '../supabase';
+import { supabase } from '../supabase/klien';
 import { type Merek, MEREK_BAWAAN, FIELD_LOGIN, KUNCI_MEREK, KUNCI_DIVISI } from './bawaan';
 import { hexAtau } from './login';
 import { KUNCI_NAMA_MENU, type NamaMenu, rapikanNamaMenu } from './nama-menu';
@@ -226,7 +226,7 @@ export async function unggahBerkasMerek(
   let siap = berkas;
   if (jenis !== 'logo') {
     try {
-      const { compressImage } = await import('../image-compress');
+      const { compressImage } = await import('../dokumen/kompres-gambar');
       siap = await compressImage(berkas, { maxDim: 2400, quality: 0.82, transparan: jenis === 'gambarLogin' });
     } catch {  }
   }

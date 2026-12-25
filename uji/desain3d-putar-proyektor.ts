@@ -54,8 +54,8 @@ cek('sisi atas panel proyektor potret +90° tampil di kanan (cocok dengan arah l
 const keArah = (x: number) => arahSinar(L90, ...uvAsli(L90.putar, x, 0));
 cek('titik kanan di tampilan = arah kanan dunia pada proyektor potret', titik(keArah(0.4), L0.kanan) > titik(keArah(-0.4), L0.kanan) + 0.1);
 const dir = 'app/(portal)/tools-team/_components/desain3d/', baca = (p: string) => readFileSync(dir + p, 'utf8');
-cek('adegan 3D: badan diputar di sumbu z, konten & label diputar balik per 90°', /gulung\.rotation\.z = gb\.g/.test(baca('bangun/display.ts')) && /g\.rotate\(\(-L\.putar \* Math\.PI\) \/ 2\)/.test(baca('mesin/proyektorNyata.ts'))
-  && /uvTampil\(Lp\.putar/.test(baca('mesin/sinar.ts')) && /sisiTampil\(bg\.L\.putar/.test(baca('mesin/sinar.ts')));
+cek('adegan 3D: badan diputar di sumbu z, konten & label diputar balik per 90°', /gulung\.rotation\.z = gb\.g/.test(baca('bangun/display.ts')) && /g\.rotate\(\(-L\.putar \* Math\.PI\) \/ 2\)/.test(baca('mesin/cahaya/proyektor-nyata.ts'))
+  && /uvTampil\(Lp\.putar/.test(baca('mesin/cahaya/sinar.ts')) && /sisiTampil\(bg\.L\.putar/.test(baca('mesin/cahaya/sinar.ts')));
 cek('panel Posisi: roll dalam derajat + tombol Landscape / Potret 90° / Potret −90° / Terbalik 180°', /Roll \(putar di sumbu lensa\)/.test(baca('panel/benda/AturProyektor.tsx')) && /Potret 90°/.test(baca('panel/benda/AturProyektor.tsx')));
 
 console.log('\n5. Tabel blending ekspor: satu baris per proyektor');

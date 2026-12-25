@@ -1,4 +1,4 @@
-import { PERAN_INTERNAL } from '@/lib/peran';
+import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
 
 export interface PenggunaPiket {
   role?: string | null;

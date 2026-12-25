@@ -1,4 +1,4 @@
-import { itemTahapTertahan, type BarisTahap } from '../lib/eskalasi-tahap';
+import { itemTahapTertahan, type BarisTahap } from '../lib/tiket/eskalasi-tahap';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

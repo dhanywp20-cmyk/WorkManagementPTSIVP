@@ -15,7 +15,7 @@ const daya = (p: Panel[]) => p.reduce((a, x) => a + x.terang * x.luas, 0);
 
 console.log('\n1. Lampu ruang dari atas (seperti lampu plafon), tidak menyinari satu dinding saja');
 {
-  const src = readFileSync(`${D3}mesin/matahari.ts`, 'utf8');
+  const src = readFileSync(`${D3}mesin/cahaya/matahari.ts`, 'utf8');
   cek('arah lampu ruang tegak lurus ke bawah', /const ARAH: \[number, number, number\] = \[0, 1, 0\];/.test(src));
   cek('kamera bayangan tidak segaris dengan arah lampu (tidak degenerate)', /atas = new THREE\.Vector3\(0, 0, -1\)/.test(src) && /k\.up\.copy\(atas\)/.test(src) && /lookAt\(L\.position, pusat, atas\)/.test(src));
 }
@@ -39,7 +39,7 @@ console.log('\n2. Pantulan lingkungan simetris: dinding berhadapan menerima caha
 
 console.log('\n3. Label produk & tulisan kanvas tidak saling meniadakan');
 {
-  const src = readFileSync(`${D3}panel/MenuKanvas.tsx`, 'utf8');
+  const src = readFileSync(`${D3}panel/alat/MenuKanvas.tsx`, 'utf8');
   cek('Tulisan di kanvas di urutan pertama (sakelar induk)', src.indexOf("l: 'Tulisan di kanvas'") < src.indexOf("l: 'Ukuran'"));
   cek('label produk, keterangan sinar & blending tampil mati bila tulisan disembunyikan, dan menyalakannya ikut menyalakan tulisan',
     /v: v && !sembunyiTeks, s: ikutTulisan\(s\)/.test(src) && /if \(v && sembunyiTeks\) setSembunyiTeks\(false\)/.test(src)

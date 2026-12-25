@@ -5,9 +5,9 @@ import {
   type Benda, bulatkanKe, daftarPandang2D, daftarRuang, deteksiTransformasi, diDalam, gambar2D, geserDunia, idBaru, jepitProyektor, kedalamanDari,
   ke2D, ke3D, kepalaTampak, MAKS_PENGGARIS, proyektorPandang, type T2, tampilDi, type Titik, titikMagnetUkur, togglePilih,
 } from '../inti';
-import { htmlCetakTampak2D, isiTampak2D, opsi2DDari, WARNA_PENGGARIS } from '../ekspor/svgTampak2D';
-import type { AlatDesain } from './alat';
-import { catatSalinan } from './transformTerakhir';
+import { htmlCetakTampak2D, isiTampak2D, opsi2DDari, WARNA_PENGGARIS } from '../ekspor/svg-tampak-2d';
+import type { AlatDesain } from './alat/daftar-alat';
+import { catatSalinan } from './alat/transform-terakhir';
 
 type Seret = { jenis: 'benda' | 'kanvas'; x0: number; y0: number; dx: number; dy: number; ids: string[]; ox0: number; oy0: number; salin: boolean };
 const HURUF_PX = 12, MAGNET_PX = 12, TEPI_PX = 8;

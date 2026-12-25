@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type React from 'react';
 import { ArrowRight, Cable, ChevronDown, FileDown, Image as IkonGambar, Zap } from 'lucide-react';
-import { Angka, TombolSalin } from '../../bersama/ui';
+import { Angka, TombolSalin } from '../../bersama/Ui';
 import { KartuProject } from './KartuProject';
 import { KartuSpesifikasi } from './KartuSpesifikasi';
 import type { AlatLED } from './alat';

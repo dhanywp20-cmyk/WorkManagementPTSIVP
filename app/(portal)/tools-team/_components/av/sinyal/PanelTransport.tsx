@@ -1,8 +1,8 @@
 'use client';
-import { useIsi } from '../../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, TombolSalin } from '../../bersama/ui';
+import { useIsi } from '../../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, TombolSalin } from '../../bersama/Ui';
 import { aksiLembar, lembarAV } from '../lembar';
-import { KEBUTUHAN_TRANSPORT, type Kebutuhan, labelJarakMaks, pilihTransport } from '@/lib/av/transport';
+import { KEBUTUHAN_TRANSPORT, type Kebutuhan, labelJarakMaks, pilihTransport } from '@/lib/av/perangkat/transport';
 
 const CATATAN = 'Jarak maksimum adalah angka tipikal kabel / extender bersertifikat; cek datasheet perangkat. HDBaseT memakai kabel Cat solid STP terminasi rapi tanpa sambungan; '
   + 'AV-over-IP butuh switch managed (IGMP snooping, jumbo frame untuk 10 GbE). Kebutuhan yang tidak dibawa transport bisa ditarik kabel terpisah (mis. USB extender sendiri).';

@@ -1,8 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { appLink } from '@/lib/app-url';
-import { tanpaIdentitas, cobaIdentitas } from '@/lib/identitas';
+import { appLink } from '@/lib/sistem/app-url';
+import { tanpaIdentitas, cobaIdentitas } from '@/lib/pengguna/identitas';
 import type { ReminderSnapshot } from '@/lib/checklist/sinkron-progress';
-import type { EfekSamping } from '@/lib/efek-samping';
+import type { EfekSamping } from '@/lib/efek/tipe';
 import { barisJadwalWA, formatDate, newBatchId, pesanJadwalBaru } from '@/lib/jadwal/aturan';
 
 export interface IsianJadwal {

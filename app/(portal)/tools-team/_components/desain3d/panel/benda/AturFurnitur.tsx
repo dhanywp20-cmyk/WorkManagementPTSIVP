@@ -1,5 +1,5 @@
 'use client';
-import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/ui';
+import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/Ui';
 import { barisTribun, bendaBaru, type BentukMeja, type Finish, kursiTribunPerBaris, type TipeKursi } from '../../inti';
 import type { KonteksAtur } from './konteks';
 

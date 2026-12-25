@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import crypto from 'crypto';
-import { getAdminClient } from '../supabase-admin';
+import { getAdminClient } from '../supabase/admin';
 import { akunTertunda } from './akun-tertunda';
 
 export interface SessionUser {

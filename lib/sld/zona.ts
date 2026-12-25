@@ -1,4 +1,4 @@
-import { lebarTeks, n, teks } from './teks';
+import { lebarTeks, n, teks } from './gambar/teks';
 import type { WarnaZona, ZonaSLD } from './tipe';
 
 export const WARNA_ZONA: Record<WarnaZona, string> = { abu: '#57606a', biru: '#0969da', merah: '#cf222e', hijau: '#1a7f37', oranye: '#bc4c00' };

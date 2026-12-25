@@ -1,7 +1,7 @@
 'use client';
 
-import { AssignPTSModal } from '../Modals';
-import { supabase } from '@/lib/supabase';
+import { AssignPTSModal } from '../form-baru/NewFormModal';
+import { supabase } from '@/lib/supabase/klien';
 import { User, ProjectRequest, RoomDetail } from '../shared';
 
 export interface BlokAssignPTSProps {

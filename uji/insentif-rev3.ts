@@ -1,8 +1,8 @@
-import { calculateStandardScheme } from '@/app/(portal)/incentive-pts/_components/calc';
+import { calculateStandardScheme } from '@/app/(portal)/incentive-pts/_components/perhitungan';
 import { SKEMA_BAWAAN, periksaSkema, type SkemaInsentif } from '@/lib/incentive/scheme';
 import { hitungSplitTahap } from '@/lib/incentive/tahap';
 import { terapkanRedistribusi } from '@/lib/incentive/redistribusi';
-import { siapkanDataSummary } from '@/app/(portal)/incentive-pts/_components/exportPengajuan-data';
+import { siapkanDataSummary } from '@/app/(portal)/incentive-pts/_components/ekspor/data-summary';
 import { readFileSync } from 'fs';
 
 let lulus = 0, gagal = 0;
@@ -102,7 +102,7 @@ const embA = rekap.perOrangTahun.get('Support A');
 cek('rekap: Support A hanya menerima tahap 2027 (jatuh tempo sebelum resign)', embA?.get(2027) === 425000 && !embA?.get(2028) && !embA?.get(2029));
 cek('rekap: tahap 2028 & 2029 milik A tampil sebagai baris "Redistribusi dari"',
   rekap.redistribusiList.map(r => `${r.dari}|${r.proyek}|${r.tahap}|${r.tahun}|${r.jumlah}`).join() === 'Support A|Proyek X|2|2028|297500,Support A|Proyek X|3|2029|127500');
-const batch = readFileSync('app/(portal)/incentive-pts/_components/calc-batch.ts', 'utf8');
+const batch = readFileSync('app/(portal)/incentive-pts/_components/perhitungan/batch.ts', 'utf8');
 cek('batch memakai terapkanRedistribusi & mencatat log incentive_redistribusi', /terapkanRedistribusi\(/.test(batch) && /from\('incentive_redistribusi'\)\.insert/.test(batch));
 
 console.log(`\n${gagal ? 'GAGAL' : 'OK'}: ${lulus} lulus, ${gagal} gagal`);

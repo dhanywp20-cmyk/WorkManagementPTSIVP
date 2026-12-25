@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { AKSEN_UTAMA } from '../widgets/primitives';
-import { sisaHari, teksSisa } from '@/lib/papan';
-import { Bilah } from './grafik';
+import { AKSEN_UTAMA } from '../widgets/Primitives';
+import { sisaHari, teksSisa } from '@/lib/tampilan/papan';
+import { Bilah } from './Grafik';
 import { inisial, warnaOrang } from './KartuJadwalTim';
 import { LABEL_STATUS_DESAIN, type HasilDesain } from './desain';
 

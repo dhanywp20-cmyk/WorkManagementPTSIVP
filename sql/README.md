@@ -145,7 +145,7 @@ uuid-nya dan tetap bekerja lewat nama.
 
 **Urutan menjalankannya tidak mengikat.** Aplikasi mencoba menulis kolom uuid,
 dan kalau basis datanya belum punya kolom itu, ia mengulang tanpa kolom uuid
-(`cobaIdentitas` di `lib/identitas.ts`). Jadi men-deploy kode lebih dulu tidak
+(`cobaIdentitas` di `lib/pengguna/identitas.ts`). Jadi men-deploy kode lebih dulu tidak
 membuat pembuatan ticket/jadwal/request gagal - fiturnya hanya belum aktif
 sampai SQL-nya dijalankan. Jalur mundur itu boleh dihapus setelah SQL-nya
 dipastikan sudah jalan.

@@ -1,7 +1,7 @@
 'use client';
 
-import { Modal, TombolModal } from '@/components/shared';
-import { bisaDiklik } from '@/components/shared/bisaDiklik';
+import { Modal, TombolModal } from '@/components';
+import { bisaDiklik } from '@/components/ui/bisa-diklik';
 import { ReviewForm } from './shared';
 
 export interface PopupNotifikasiReviewProps {

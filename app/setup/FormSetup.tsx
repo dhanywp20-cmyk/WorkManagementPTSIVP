@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { Keterangan } from '@/components/shared/Keterangan';
-import { PemuatTeks } from '@/components/shared/LoadingScreen';
+import { Keterangan } from '@/components/ui/Keterangan';
+import { PemuatTeks } from '@/components/ui/LoadingScreen';
 
 type Isian = { kunci: string; perusahaan: string; nama: string; username: string; sandi: string; ulang: string };
 const KOSONG: Isian = { kunci: '', perusahaan: '', nama: '', username: '', sandi: '', ulang: '' };

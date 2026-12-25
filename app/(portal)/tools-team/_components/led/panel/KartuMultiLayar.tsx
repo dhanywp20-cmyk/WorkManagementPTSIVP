@@ -1,5 +1,5 @@
 'use client';
-import { Angka, f, kelasInput, Pilih, Segmen } from '../../bersama/ui';
+import { Angka, f, kelasInput, Pilih, Segmen } from '../../bersama/Ui';
 import { Copy, Monitor, Plus, Trash2 } from 'lucide-react';
 import { BULAT } from '../data';
 import { MAKS_LAYAR } from '../layar';

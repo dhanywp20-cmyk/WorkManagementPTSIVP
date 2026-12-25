@@ -2,15 +2,15 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { FileText, Copy as IkonSalin, Search, Upload } from 'lucide-react';
-import { Modal, SalesPicker, TombolModal, type SalesPickerUser } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { Modal, SalesPicker, TombolModal, type SalesPickerUser } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import { BATAS, STATUS_PROYEK, type ChecklistProyek, type DraftChecklist, type StatusProyek } from '@/lib/checklist/inti';
 import { hitungItemDraft } from '@/lib/checklist/inti-baca';
-import { TEMA } from './tampilan';
+import { TEMA } from './Tampilan';
 import { ModalImpor } from './ModalImpor';
 import { PilihAnggota, type CalonAnggota } from './PilihAnggota';
 import { panggil } from './api';
-import { PemuatTeks } from '@/components/shared/LoadingScreen';
+import { PemuatTeks } from '@/components/ui/LoadingScreen';
 
 const isian = 'mt-1 w-full rounded-xl px-3 py-2 text-[13px] outline-hidden focus:ring-2';
 const gayaIsian = { border: `1px solid ${NETRAL.garis}`, color: NETRAL.tinta, background: NETRAL.permukaan };

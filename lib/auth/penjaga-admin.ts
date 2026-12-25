@@ -1,9 +1,9 @@
-import { PERAN_INTERNAL } from '@/lib/peran';
+import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
 
 import { NextRequest } from 'next/server';
 import crypto from 'crypto';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { bolehDiwaypiDan2FA } from '@/lib/constants';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { bolehDiwaypiDan2FA } from '@/lib/pengguna/wewenang';
 import { akunTertunda, PESAN_TERTUNDA } from '@/lib/auth/akun-tertunda';
 
 export interface Pemanggil {

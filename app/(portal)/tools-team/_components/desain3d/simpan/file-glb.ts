@@ -1,4 +1,4 @@
-import { periksaDesain } from '@/lib/tools-team';
+import { periksaDesain } from '@/lib/tools/desain-ruang';
 import { type Benda, POLA_KUNCI_TEKSTUR, type Ruang } from '../inti';
 
 export const KUNCI_DESAIN = 'desainPTS';

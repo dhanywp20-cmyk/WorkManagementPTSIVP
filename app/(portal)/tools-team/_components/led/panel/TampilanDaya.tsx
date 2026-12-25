@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { bukaCetak, namaBerkas, unduhLembarPNG } from '../../bersama/cetak';
-import { TombolSalin } from '../../bersama/ui';
+import { TombolSalin } from '../../bersama/Ui';
 import { RuangDaya } from '../daya/RuangDaya';
 import { BarSub } from './BarSub';
 import { KartuLayar } from './KartuLayar';

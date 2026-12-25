@@ -1,9 +1,9 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, lembarAV } from './lembar';
-import { type Beban, hitungDaya } from '@/lib/av/hitung';
-import { bebanUPS, KAPASITAS_AKHIR_UMUR, kebutuhanBank, runtimeUPS } from '@/lib/av/ups';
+import { type Beban, hitungDaya } from '@/lib/av/hitung/inti';
+import { bebanUPS, KAPASITAS_AKHIR_UMUR, kebutuhanBank, runtimeUPS } from '@/lib/av/perangkat/ups';
 import { useMemo } from 'react';
 
 const BEBAN_AWAL: Beban[] = [

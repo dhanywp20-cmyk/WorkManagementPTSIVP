@@ -9,8 +9,8 @@ import { ISIAN_KOSONG, IsianTambahan, isianLengkap, type NilaiIsian } from './_b
 import { adalahLive, hapusDraf, panggilKelas, simpanTokenPeserta, type Hasil, type InfoKelas, type InfoLive, type Percobaan } from './_bagian/api';
 import { KuisLive } from './_bagian/KuisLive';
 import { LayarQuiz } from './_bagian/LayarQuiz';
-import { PutaranMemuat } from '@/components/shared/LoadingScreen';
-import { tabTampak } from '@/lib/tab-tampak';
+import { PutaranMemuat } from '@/components/ui/LoadingScreen';
+import { tabTampak } from '@/lib/tampilan/tab-tampak';
 
 const CEK_MULAI_MS = 4000;
 

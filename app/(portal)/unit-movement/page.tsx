@@ -1,17 +1,17 @@
 'use client';
-import { denganNilai } from '@/lib/daftar-pilihan';
-import { banyakPilihan, tukarPilihanTeks, uraiPilihan } from '@/lib/pilihan-ganda';
+import { denganNilai } from '@/lib/pengaturan/daftar-pilihan';
+import { banyakPilihan, tukarPilihanTeks, uraiPilihan } from '@/lib/kuis/pilihan-ganda';
 
 import { Suspense, useState, type CSSProperties } from 'react';
-import { isPimpinan } from '@/lib/pimpinan';
-import { MiniPieChart, ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup, PageHeader, ErrorState, MobileListCard, MobileCardBadge, ListEmptyState, StatCard, ModalPortal, Paginasi } from '@/components/shared';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
+import { MiniPieChart, ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup, PageHeader, ErrorState, MobileListCard, MobileCardBadge, ListEmptyState, StatCard, ModalPortal, Paginasi } from '@/components';
 import { splitTypeLines, fmtDate, bisaDicatatKembali, type MovementLog } from './_components/shared';
 import { ViewModal } from './_components/ViewModal';
 import { AddEditModal } from './_components/AddEditModal';
-import { Ikon } from '@/components/shared/Ikon';
-import { Toast } from '@/components/shared/Toast';
+import { Ikon } from '@/components/ui/Ikon';
+import { Toast } from '@/components/dialog/Toast';
 import { useUnitMovement } from './_components/useUnitMovement';
-import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
+import { LoadingScreen, InlineSpinner } from '@/components/ui/LoadingScreen';
 
 function UnitMovementPageInner() {
   const {

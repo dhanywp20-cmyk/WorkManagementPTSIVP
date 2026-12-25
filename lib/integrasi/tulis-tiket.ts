@@ -1,8 +1,8 @@
-import { hasFullAccess } from '@/lib/constants';
-import { KUNCI_PENGATURAN } from '@/lib/kunci-pengaturan';
-import { cobaIdentitas, idDariNama, tanpaIdentitas } from '@/lib/identitas';
-import { appLink } from '@/lib/app-url';
-import type { NotifPayload } from '@/lib/notifications';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { KUNCI_PENGATURAN } from '@/lib/pengaturan/kunci';
+import { cobaIdentitas, idDariNama, tanpaIdentitas } from '@/lib/pengguna/identitas';
+import { appLink } from '@/lib/sistem/app-url';
+import type { NotifPayload } from '@/lib/notifikasi/dalam-aplikasi';
 import { gagal, hariIniWIB, idSah, peranDari, penerimaAdminServer, teks, tglSah } from '@/lib/integrasi/bantu';
 import { adalahGalat } from '@/lib/integrasi/menu-desain';
 

@@ -2,7 +2,7 @@
 
 import { type ManualActivity } from './shared';
 import { useEffect } from 'react';
-import { emptyManual } from './bantu-halaman';
+import { emptyManual } from './BantuHalaman';
 import { type TeamUser } from '@/lib/jadwal/tampilan';
 
 export interface DrafLaporanKonteks {

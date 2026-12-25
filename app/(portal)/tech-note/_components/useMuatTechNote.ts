@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useCallback } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { TechNoteFolder, TechNote } from './shared';
-import type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
+import type { PenggunaPortal as User } from '@/lib/pengguna/tipe';
 
 export interface MuatTechNoteKonteks {
   canManage: boolean;

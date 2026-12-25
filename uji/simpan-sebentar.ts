@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { hapusSimpanan, kosongkanSimpanan, simpanSebentar } from '../lib/simpan-sebentar';
+import { hapusSimpanan, kosongkanSimpanan, simpanSebentar } from '../lib/umum/simpan-sebentar';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, ok: boolean, c = '') => {

@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/lib/supabase';
-import { isPimpinan } from '@/lib/pimpinan';
+import { supabase } from '@/lib/supabase/klien';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
-import { hasFullAccess } from '@/lib/constants';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import type { User, Tab, Stats, AuditRow, TicketRow, ReminderRow, ProjectRow } from './AnalyticsPlatform';
-import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 import { satuPerJadwal } from '@/lib/jadwal/sebatch';
 
 export interface AnalyticsPlatformKonteks {

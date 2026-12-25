@@ -10,7 +10,7 @@ Backlog **P2-3** dari [audit Summary Project](../audit/project-summary-current-s
     (`auto` | `manual` | `ignored`), `confidence`, `match_reason`, `mapped_by`.
   - `source_module` saat ini dibatasi CHECK ke: `reminders`, `tickets`, `project_requests`, `form_reviews`.
 - Ringkasan daftar: view `v_project_summary` (security_invoker, jadi RLS pemanggil tetap berlaku).
-- Lingkup akses per akun: `lib/project-scope.ts` + RLS tabel sumber.
+- Lingkup akses per akun: `lib/proyek/lingkup.ts` + RLS tabel sumber.
 
 ## 2. Cara record terhubung ke project
 | Cara | Kapan | Siapa | Ditimpa otomatis? |

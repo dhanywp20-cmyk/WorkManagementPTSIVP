@@ -1,7 +1,7 @@
 'use client';
 
-import { UBIN, BAYANG_UBIN, RelAksen } from '@/components/shared/ubin';
-import { AKSEN, HBarChart, KakiUbin, KepalaUbin, inisial, type KPIData } from '../DashboardKPI';
+import { UBIN, BAYANG_UBIN, RelAksen } from '@/components/ui/Ubin';
+import { AKSEN, HBarChart, KakiUbin, KepalaUbin, inisial, type KPIData } from './DashboardKPI';
 
 export interface BarisRingkasanKPIProps {
   kpi: KPIData | null;

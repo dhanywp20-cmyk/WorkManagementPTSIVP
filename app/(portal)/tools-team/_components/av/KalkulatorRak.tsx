@@ -1,10 +1,10 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, TombolSalin } from '../bersama/ui';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, TombolSalin } from '../bersama/Ui';
 import { aksiLembar, lembarAV } from './lembar';
-import { hitungRak, type ItemRak } from '@/lib/av/audio-jaringan';
+import { hitungRak, type ItemRak } from '@/lib/av/audio/audio-jaringan';
 
-import { angkaDari } from '@/lib/pustaka';
+import { angkaDari } from '@/lib/pustaka/inti';
 import { PilihPustaka } from '../pustaka/PilihPustaka';
 import { ElevasiRak } from './gambar/ElevasiRak';
 import { seksiGambar } from './gambar/ekspor';

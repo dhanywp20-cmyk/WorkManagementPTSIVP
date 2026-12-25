@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, CalendarDays, HardHat, Link2, MapPin, Pencil, Plus, Trash2, Users } from 'lucide-react';
-import { ConfirmDialog, type ConfirmState, type SalesPickerUser } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { ConfirmDialog, type ConfirmState, type SalesPickerUser } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import {
   STATUS_PROYEK, formatTanggal, keadaanJadwal, type ChecklistRingkas, type ProyekDetail,
 } from '@/lib/checklist/inti';
-import { BarProgres, CatatanTeks, KepingKendala, TEMA, progresDariStat } from './tampilan';
+import { BarProgres, CatatanTeks, KepingKendala, TEMA, progresDariStat } from './Tampilan';
 import { ModalShare } from './ModalShare';
 import { ModalChecklistBaru, ModalProyek, type IsianProyek } from './FormProyek';
 import type { CalonAnggota } from './PilihAnggota';
@@ -15,7 +15,7 @@ import { ringkasDariLokasi } from './ringkasan/hitung';
 import { LABEL_STATUS_LOKASI, LABEL_TENGGAT, RingkasanProyek, type SaringRingkasan } from './ringkasan/Ringkasan';
 import { HitunganAV } from './HitunganAV';
 import { panggil, pesanGalat } from './api';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 const kecil = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12px] font-bold transition-colors';
 

@@ -2,25 +2,25 @@
 
 import { useState, useEffect, useCallback, useMemo, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
-import { bisaDiklik } from '@/components/shared/bisaDiklik';
+import { bisaDiklik } from '@/components/ui/bisa-diklik';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
-import type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
+import type { PenggunaPortal as User } from '@/lib/pengguna/tipe';
 import {
   Toast, PageHeader, StatCardGrid, EmptyState, ListEmptyState, ErrorState, ViewIconBtn, LoadingScreen,
   MobileListCard, MobileCardBadge, Paginasi, usePaginasi, type Notif,
-} from '@/components/shared';
-import { hasFullAccess } from '@/lib/constants';
+} from '@/components';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { diMasaDepan } from './_components/linimasa';
 import {
   hitungLingkupProject, daftarProject, ambilStatistikMapping, normalisasiNamaProject,
   type LingkupProject, type RingkasanProject,
-} from '@/lib/summary-project';
+} from '@/lib/proyek/ringkasan';
 import { ModalMappingCenter } from './_components/ModalMappingCenter';
 import { ModalDetailProject } from './_components/ModalDetailProject';
 import { TIPE_CFG, STATUS_PROJECT, STATUS_PROJECT_WARNA, fmtTgl, type AktivitasTipe } from './_components/tampilan';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { TombolEkspor } from '@/components/shared/TombolEkspor';
-import type { Ekspor } from '@/lib/ekspor-tabel';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { TombolEkspor } from '@/components/ui/TombolEkspor';
+import type { Ekspor } from '@/lib/dokumen/ekspor-tabel';
 
 const THEME = { color: '#6366f1', colorLight: '#4f46e5' };
 const fontMono: CSSProperties = { fontFamily: "'JetBrains Mono', ui-monospace, monospace" };

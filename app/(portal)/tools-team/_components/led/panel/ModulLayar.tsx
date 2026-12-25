@@ -1,6 +1,6 @@
 'use client';
-import { Angka, f, Pilih, Segmen } from '../../bersama/ui';
-import { brandModul, kunciModul, type ModulLED, pitchNyata } from '@/lib/av/hitung';
+import { Angka, f, Pilih, Segmen } from '../../bersama/Ui';
+import { brandModul, kunciModul, type ModulLED, pitchNyata } from '@/lib/av/hitung/inti';
 import { CABINET, LINGKUNGAN_TIPE, PITCH } from '../data';
 import type { SpekModul } from '../layar';
 import type { AlatLED } from './alat';

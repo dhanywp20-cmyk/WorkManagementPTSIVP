@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import type { KPIData } from '@/lib/kpi-dasbor';
-import { AKSEN_UTAMA } from '../widgets/primitives';
-import { fmtId } from './grafik';
+import type { KPIData } from '@/lib/kpi/dasbor';
+import { AKSEN_UTAMA } from '../widgets/Primitives';
+import { fmtId } from './Grafik';
 
 type Baris = { label: string; nilai: number; warna?: string };
 type KunciDimensi = 'produk' | 'divisi' | 'handler' | 'status';

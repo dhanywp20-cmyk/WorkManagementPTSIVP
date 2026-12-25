@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/ui';
+import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/Ui';
 import {
   badanDariKatalog, BATAS_B, BATAS_TR, batasShift, bendaBaru, pasangBadan, SUMBER_LAIN, gantiRasioProyektor, isiDariKatalog, isiDariKatalogLain, geserLensaDari, koreksiJarakDari, lumenDari,
   instalasiBawaan, instalasiDari, type InstalasiProyektor, LABEL_INSTALASI,
@@ -9,7 +9,7 @@ import {
 } from '../../inti';
 import { PilihPanasonic } from '../../../pustaka/PilihPanasonic';
 import { PilihMerekLain } from '../../../pustaka/PilihMerekLain';
-import { KATALOG_PABRIKAN } from '@/lib/av/katalog-pabrikan';
+import { KATALOG_PABRIKAN } from '@/lib/av/proyektor/katalog-pabrikan';
 import { RumusLensaPabrikan } from '../../../pustaka/RumusLensaPabrikan';
 import type { KonteksAtur } from './konteks';
 import { Bagian } from './TabAtur';

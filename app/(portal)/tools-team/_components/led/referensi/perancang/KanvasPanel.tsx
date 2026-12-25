@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
-import { LEBAR_PANEL, lebarPort, nomorLan, svgPort, tinggiPanel, tinggiPort } from '@/lib/av/panel-rancangan';
+import { LEBAR_PANEL, lebarPort, nomorLan, svgPort, tinggiPanel, tinggiPort } from '@/lib/av/led/panel-rancangan';
 import type { Perancang } from './usePerancang';
 
 const LANGKAH = 2, MAGNET = 5;

@@ -105,7 +105,7 @@ console.log('\n6. Panel & jalur buka desain');
   const atur = readFileSync(`${D3}panel/benda/AturProyektor.tsx`, 'utf8');
   cek('panel posisi punya pilihan Instalasi Ceiling / Desktop', atur.includes('label="Instalasi (menu Installation proyektor)"') && atur.includes("set({ instalasi: v })"));
   cek('ganti pemasangan ikut mengganti instalasi bawaan', atur.includes('instalasi: instalasiBawaan({ pasangProyektor: pasang })'));
-  const jalur = [['simpan/useSimpanDesain.ts', 2], ['simpan/DrafDesain.tsx', 1], ['aksi/useAksiDesain.ts', 1], ['panel/ModalSimpan.tsx', 1]] as const;
+  const jalur = [['simpan/useSimpanDesain.ts', 2], ['simpan/DrafDesain.tsx', 1], ['aksi/useAksiDesain.ts', 1], ['panel/modal/ModalSimpan.tsx', 1]] as const;
   const kurang = jalur.filter(([f, n]) => (readFileSync(`${D3}${f}`, 'utf8').match(/rapikanMuat\(/g) ?? []).length < n).map(([f]) => f);
   cek('semua jalur buka desain (server, file, draf, template Admin, simpanan lokal) merapikan proyektor lama', kurang.length === 0, kurang.join(', '));
 }

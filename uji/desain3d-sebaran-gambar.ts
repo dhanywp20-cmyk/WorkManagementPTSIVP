@@ -37,7 +37,7 @@ const layar = { ...dasar, id: 'L1', jenis: 'layar', nama: 'Layar 120"' } as Bend
 cek('proyektor ke layar dikelompokkan per layar', kelompokGambar(medan.slice(0, 2), () => ({ k: kotak, i: 0 }), () => layar).map(x => x.nama).join() === 'Layar 120"');
 
 const D = 'app/(portal)/tools-team/_components/desain3d';
-const ekspor = readFileSync(`${D}/ekspor/useEkspor.ts`, 'utf8'), isi = readFileSync(`${D}/ekspor/isiCetak.ts`, 'utf8'), info = readFileSync(`${D}/panel/InfoProyektor.tsx`, 'utf8');
+const ekspor = readFileSync(`${D}/ekspor/useEkspor.ts`, 'utf8'), isi = readFileSync(`${D}/ekspor/isi-cetak.ts`, 'utf8'), info = readFileSync(`${D}/panel/info/InfoProyektor.tsx`, 'utf8');
 cek('lembar cetak: satu bagian per foto (halaman 1 tidak kosong)', /foto\.filter\(x => x\.url\)\.map\(x => \(\{ judul: `Tampilan desain · \$\{x\.judul\}`/.test(ekspor));
 cek('lembar cetak: close-up per dinding memakai kamera fotoKanvas(g)', /closeup\.map\(g => \(\{ judul: `Close-up · \$\{g\.nama\}`/.test(ekspor) && /fotoKanvas\(g, 2\)/.test(ekspor));
 cek('close-up ikut Ringkas', /ruang: true, foto: true, closeup: true/.test(isi));

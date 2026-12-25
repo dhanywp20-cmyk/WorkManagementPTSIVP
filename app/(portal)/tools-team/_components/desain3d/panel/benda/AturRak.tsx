@@ -1,6 +1,6 @@
 'use client';
 import { namaBerkas, unduhSvgPNG } from '../../../bersama/cetak';
-import { Angka, Pilih, Segmen, Catatan } from '../../../bersama/ui';
+import { Angka, Pilih, Segmen, Catatan } from '../../../bersama/Ui';
 import { type Benda, isiRakDari, JENIS_RAK, type JenisPerangkatRak, PERANGKAT_RAK, type PerangkatRak, RAK_U, susunRak, svgElevasiRak } from '../../inti';
 import { useState } from 'react';
 import type { KonteksAtur } from './konteks';

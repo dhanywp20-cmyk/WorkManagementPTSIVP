@@ -21,9 +21,9 @@ cek(kunciJadwal({ id: 's1', batch_id: null }) !== kunciJadwal({ id: 's2', batch_
 cek(satuPerJadwal([]).length === 0, 'daftar kosong aman');
 
 console.log('\n2. Menu yang menghitung per jadwal');
-const kpi = baca('app/(portal)/kpi-team/_components/useSumberKpi.ts');
+const kpi = baca('app/(portal)/kpi-team/_components/hooks/useSumberKpi.ts');
 cek(/satuPerJadwal\(reminders\.filter\(\(r\) => r\.assign_name === name\)\)/.test(kpi) && /created_at,batch_id'\)/.test(kpi), 'KPI per anggota: Reminder assigned/done per jadwal');
-const dkpi = baca('app/(portal)/kpi-team/_components/useMuatKPI.ts');
+const dkpi = baca('app/(portal)/kpi-team/_components/hooks/useMuatKPI.ts');
 cek(/const jadwalUnik = satuPerJadwal\(reminders\)/.test(dkpi) && /total:jadwalUnik\.length/.test(dkpi) && /\(r\.tanggal_akhir\?\?r\.due_date\)<today/.test(dkpi), 'Dashboard KPI: total/kategori/produk/terlambat per jadwal');
 cek(/jumlah:reminders\.filter\(\(r\) =>r\.due_date===kunci/.test(dkpi), 'Dashboard KPI: beban per hari tetap per hari');
 const req = baca('lib/jadwal/hitung-request.ts');

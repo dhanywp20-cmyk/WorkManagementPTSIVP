@@ -11,9 +11,9 @@ import { KalkulatorSinyal } from './av/KalkulatorSinyal';
 import { KalkulatorKonversi } from './av/KalkulatorKonversi';
 import { KalkulatorKonduit } from './av/KalkulatorKonduit';
 import { KalkulatorMikrofon } from './av/KalkulatorMikrofon';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { useState } from 'react';
-import { RuangBerkas } from './bersama/berkas/isian';
+import { RuangBerkas } from './bersama/berkas/RuangBerkas';
 
 const KUNCI = 'wm_kalkulator_av_sub';
 const subAwal = () => { try { const v = localStorage.getItem(KUNCI); return SUB_AV.some(x => x.k === v) ? v! : 'layar'; } catch { return 'layar'; } };

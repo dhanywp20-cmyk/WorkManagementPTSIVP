@@ -6,13 +6,13 @@ import { contohVoiceKamar } from '@/lib/sld/contoh';
 import {
   bersihkanDok, dokBaru, garisBebasBaru, hapusFotoLokal, hurufSah, idBaru, kabelBaru, kabelYatim, pasangFoto, zonaBaru, perangkatBaru, petaFoto, tanpaFoto, teksBaru, ubahKertas, ujungBaru,
 } from '@/lib/sld/dok';
-import { rasioDinding } from '@/lib/sld/dinding';
+import { rasioDinding } from '@/lib/sld/gambar/dinding';
 import { dokRuang, duplikatRuang, gabungRuang, hapusRuang, jumlahRuang, namaiRuang, semuaPerangkat, tambahRuang } from '@/lib/sld/ruang';
 import { rapikanLabel, terapkanQtyDiNama } from '@/lib/sld/rapikan';
-import { geometri, kotakTampak, sudutSah } from '@/lib/sld/geometri';
-import { cariTemplat } from '@/lib/sld/katalog';
-import { perangkatDariTim, segarkanFotoTim as segarkanFotoTimDok, type ItemTim } from '@/lib/sld/katalog-tim';
-import { isiPreset, presetKabel } from '@/lib/sld/preset-kabel';
+import { geometri, kotakTampak, sudutSah } from '@/lib/sld/gambar/geometri';
+import { cariTemplat } from '@/lib/sld/katalog/inti';
+import { perangkatDariTim, segarkanFotoTim as segarkanFotoTimDok, type ItemTim } from '@/lib/sld/katalog/tim';
+import { isiPreset, presetKabel } from '@/lib/sld/katalog/preset-kabel';
 import { periksaDok } from '@/lib/sld/turunan';
 import { type Format, hapusObjek, type Klip, klipKosong, type Rata, ratakan, salinObjek, samakanUkuran, tempelKlip, geserObjek, terapkanFormat, urutkan } from '@/lib/sld/pilih';
 import { gantiTeks } from '@/lib/sld/cari';
@@ -25,7 +25,7 @@ import { useRiwayat } from '../bersama/riwayat';
 import {
   type FotoGaleri, hapusIngatanLama, muatFotoDraf, muatGaleri, muatLogo, simpanFotoDraf, simpanGaleri, simpanLogo,
 } from './foto-lokal';
-import type { FotoSiap } from './gambar';
+import type { FotoSiap } from './kanvas/gambar';
 
 const KUNCI = 'tools-team-sld-v1';
 const KUNCI_PRESET = 'tools-team-sld-kabel';

@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import type { AcaraMinggu, HariMinggu } from '@/lib/jadwal-minggu-sales';
-import { Ikon } from '@/components/shared/Ikon';
+import type { AcaraMinggu, HariMinggu } from '@/lib/jadwal/minggu-sales';
+import { Ikon } from '@/components/ui/Ikon';
 
 interface IsiProps { hari: HariMinggu[]; hariIni: string; loading: boolean }
 

@@ -1,4 +1,4 @@
-import { denganUnggahTahan, bodiDiMemori, kirimFormTahan, PESAN_BERKAS_TAK_TERBACA } from '../lib/unggah-tahan';
+import { denganUnggahTahan, bodiDiMemori, kirimFormTahan, PESAN_BERKAS_TAK_TERBACA } from '../lib/umum/unggah-tahan';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, ok: boolean, c = '') => {

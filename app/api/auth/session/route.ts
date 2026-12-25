@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { issueDbToken } from '@/lib/auth/db-token';
 import { akunTertunda } from '@/lib/auth/akun-tertunda';
 import { SESSION_HOURS } from '@/lib/auth/masuk-server';

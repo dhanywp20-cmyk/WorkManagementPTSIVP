@@ -1,11 +1,11 @@
 'use client';
 
-import { IkonTeks } from '@/components/shared/Ikon';
-import { TombolSetujui, TombolTolak, TombolTugaskan } from '@/components/shared';
-import { unduhPaketRequest } from '../paket-unduhan';
-import { cetakRequest } from '../cetak-request';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { TombolSetujui, TombolTolak, TombolTugaskan } from '@/components';
+import { unduhPaketRequest } from '../dokumen/paket-unduhan';
+import { cetakRequest } from '../dokumen/cetak-request';
 import { ProjectRequest } from '../shared';
-import { useKonteksRequest } from '../konteks-request';
+import { useKonteksRequest } from '../KonteksRequest';
 
 export interface HeaderDetailProps {
   selectedRequest: ProjectRequest;

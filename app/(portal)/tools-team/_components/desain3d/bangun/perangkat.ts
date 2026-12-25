@@ -1,9 +1,9 @@
 import { tipePerangkatDari } from '../inti';
 import { blok, type Konteks, mat, papan } from './dasar';
 import { modelDongle } from './dongle';
-import { bidangBulat, layar, tuts } from './bantuPerangkat';
+import { bidangBulat, layar, tuts } from './bantu-perangkat';
 import { laptop } from './laptop';
-import { teksturDesktop, teksturHomeScreen } from './teksturPerangkat';
+import { teksturDesktop, teksturHomeScreen } from './tekstur-perangkat';
 
 function pc({ THREE, g, b, W }: Konteks) {
   const { w, d } = b, mati = b.konten === 'mati';

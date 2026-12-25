@@ -2,20 +2,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRiwayat } from '../bersama/riwayat';
 import { useBerkas } from '../bersama/berkas/useBerkas';
-import { f } from '../bersama/ui';
-import { adapterLED, type EkstraLED } from './adapterLED';
+import { f } from '../bersama/Ui';
+import { adapterLED, type EkstraLED } from './adapter-led';
 import type { PengaturanKoneksi } from './koneksi/data';
 import { layarBaru, type LayarTambahan, MAKS_LAYAR } from './layar';
 import { useReferensiLED } from './referensi/useReferensiLED';
 import { getSession } from '@/lib/auth/sesi';
-import { brandModul, cariModul, cariVP, kunciModul } from '@/lib/av/hitung';
-import { isPimpinan } from '@/lib/pimpinan';
+import { brandModul, cariModul, cariVP, kunciModul } from '@/lib/av/hitung/inti';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { CABINET, LINGKUNGAN_TIPE } from './data';
 import type { SubLED } from './panel/BarSub';
 import { useIsianLED } from './useIsianLED';
 import { useTurunanLED } from './useTurunanLED';
-import { gabungRef } from './refPakai';
-import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { gabungRef } from './ref-pakai';
+import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 
 export function useKeadaanLED({ subAwal = 'led', onSub }: { subAwal?: SubLED; onSub?: (sub: SubLED) => void }) {
   const [tampilan, setTampilan] = useState<SubLED>(subAwal);

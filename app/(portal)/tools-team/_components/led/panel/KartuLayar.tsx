@@ -1,6 +1,6 @@
 'use client';
 import type React from 'react';
-import { f, Kartu } from '../../bersama/ui';
+import { f, Kartu } from '../../bersama/Ui';
 import { ArrowRight } from 'lucide-react';
 import { AksiFile } from './AksiFile';
 import type { AlatLED } from './alat';

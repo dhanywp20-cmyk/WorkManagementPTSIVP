@@ -1,7 +1,7 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { type NewTicketForm } from '../NewTicketModal';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { type NewTicketForm } from './NewTicketModal';
 
 export interface KolomBarangKeluhanProps {
   form: NewTicketForm;

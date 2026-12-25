@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { type Snap, snapSah } from './inti';
-import { lupakanPilihanKartu } from './mesin/ukurBlending';
+import { lupakanPilihanKartu } from './mesin/cahaya/ukur-blending';
 
 export interface OpsiGambar { grid: boolean; kipas: boolean; penggaris: boolean }
 const OPSI_GAMBAR_AWAL: OpsiGambar = { grid: false, kipas: true, penggaris: true };

@@ -1,6 +1,6 @@
 'use client';
 
-import { FlowSteps } from '@/components/shared';
+import { FlowSteps } from '@/components';
 import { ProjectRequest } from '../shared';
 
 export interface AlurDetailProps {

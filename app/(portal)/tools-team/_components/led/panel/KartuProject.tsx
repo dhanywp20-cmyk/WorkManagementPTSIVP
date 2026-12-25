@@ -1,6 +1,6 @@
 'use client';
-import { Kartu } from '../../bersama/ui';
-import { Teks } from './komponen';
+import { Kartu } from '../../bersama/Ui';
+import { Teks } from './Komponen';
 import { AksiFile } from './AksiFile';
 import type { AlatLED } from './alat';
 

@@ -1,6 +1,6 @@
-import { cariTargetCC } from '@/lib/atasan';
-import { adalahAdminMurni, bolehDitugaskanOleh, isAssignablePTSTeam } from '@/lib/teams';
-import type { AuditAction } from '@/lib/audit';
+import { cariTargetCC } from '@/lib/pengguna/atasan';
+import { adalahAdminMurni, bolehDitugaskanOleh, isAssignablePTSTeam } from '@/lib/pengguna/tim';
+import type { AuditAction } from '@/lib/audit/catat';
 import { gagal, samaNama, type HasilAksi, type KonteksAksi } from '@/lib/integrasi/bantu';
 
 

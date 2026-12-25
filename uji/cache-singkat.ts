@@ -1,4 +1,4 @@
-import { ingat, lupakan } from '../lib/cache-singkat';
+import { ingat, lupakan } from '../lib/umum/cache-singkat';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

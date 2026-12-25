@@ -1,14 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { type ConfirmState } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
-import { loadXLSX } from '@/lib/xlsx-loader';
+import { type ConfirmState } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
+import { loadXLSX } from '@/lib/dokumen/xlsx-loader';
 import { formatWaktu, statDari, type ChecklistDetail, type ChecklistItem, type ChecklistRiwayat, type DraftChecklist } from '@/lib/checklist/inti';
 import { KOLOM_TEMPLATE } from '@/lib/checklist/inti-baca';
-import { itemPerBagian, kirimFoto } from './tampilan';
+import { itemPerBagian, kirimFoto } from './Tampilan';
 import { ringkasChecklist } from './ringkasan/hitung';
-import { useTertunda } from './tertunda';
+import { useTertunda } from './BilahSimpan';
 import { panggil, pesanGalat } from './api';
 import type { FormItem, FormBagian, FormInfo } from './DetailChecklist';
 

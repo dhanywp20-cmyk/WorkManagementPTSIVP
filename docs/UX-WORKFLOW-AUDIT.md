@@ -52,7 +52,7 @@ untuk tiap temuan. Total 32 temuan: 4 Critical, 17 Major, 11 Minor.
 ## 🔴 CRITICAL (4) — alur benar-benar buntu atau pengamanan nyaris nol
 
 ### C1 — Lonceng notifikasi personal TIDAK PERNAH tampil di mana pun
-**File**: `app/dashboard/_components/modal-notifikasi.tsx:123,549-567,589-607`, `lib/notifications.ts:100,113`
+**File**: `app/dashboard/_components/modal-notifikasi.tsx:123,549-567,589-607`, `lib/notifikasi/dalam-aplikasi.ts:100,113`
 
 Tabel `notifications` (dipakai untuk: KPI alert skor rendah, "user baru menunggu approval", tiket di-assign, jadwal disetujui, status project berubah) di-fetch ke state `personalNotifs` — tapi **tidak pernah dirender**. Buktinya konkret:
 - `hasAnyBell = true` dideklarasikan tapi tidak dipakai di JSX manapun.

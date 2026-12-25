@@ -1,11 +1,11 @@
 import { bersihkanDok, dokBaru, garisBebasBaru, ubahKertas } from '../lib/sld/dok';
-import { arahGaris, kotakGB, svgGarisBebas, titikGB, ubahUjungGB } from '../lib/sld/garis-bebas';
-import { svgLembar1 } from '../lib/sld/lembar1';
+import { arahGaris, kotakGB, svgGarisBebas, titikGB, ubahUjungGB } from '../lib/sld/gambar/garis-bebas';
+import { svgLembar1 } from '../lib/sld/gambar/lembar-1';
 import { formatDari, geserObjek, hapusObjek, idDalamKotak, posisiAwal, salinObjek, tempelKlip, terapkanFormat } from '../lib/sld/pilih';
 import { kelompokkan, semuaIdObjek } from '../lib/sld/kelompok';
 import { dokRuang, duplikatRuang, gabungRuang, tambahRuang } from '../lib/sld/ruang';
-import { buatVsdx } from '../lib/sld/vsdx';
-import { bacaZip } from '../lib/sld/zip';
+import { buatVsdx } from '../lib/sld/ekspor/vsdx';
+import { bacaZip } from '../lib/sld/ekspor/zip';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

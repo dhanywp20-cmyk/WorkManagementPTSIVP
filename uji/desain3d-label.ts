@@ -1,4 +1,4 @@
-import { type KotakLayar, pilihTempatLabel } from '../app/(portal)/tools-team/_components/desain3d/mesin/labelProduk';
+import { type KotakLayar, pilihTempatLabel } from '../app/(portal)/tools-team/_components/desain3d/mesin/garis/label-produk';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

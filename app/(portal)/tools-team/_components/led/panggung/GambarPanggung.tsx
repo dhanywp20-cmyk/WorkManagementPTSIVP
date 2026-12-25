@@ -1,8 +1,8 @@
 'use client';
 import type { Panggung } from './geometri';
-import { isiPanggung, type OpsiGambar } from './svgPanggung';
+import { isiPanggung, type OpsiGambar } from './svg-panggung';
 
-export type { KontenPanggung, OpsiGambar } from './svgPanggung';
+export type { KontenPanggung, OpsiGambar } from './svg-panggung';
 
 export function GambarPanggung({ p, o, id, diagonal, multi }: { p: Panggung; o: OpsiGambar; id: string; diagonal: string; multi: boolean }) {
   return (

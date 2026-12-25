@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ConfirmDialog, type ConfirmState, ModalTolak, TombolSetujui, TombolTolak } from '@/components/shared';
+import { ConfirmDialog, type ConfirmState, ModalTolak, TombolSetujui, TombolTolak } from '@/components';
 import { CheckCheck, Eraser, Send, ShieldCheck, Trophy } from 'lucide-react';
 import { type Bahasa, jumlahCek, type KartuBanding, loloskanSemua } from '@/lib/perbandingan/inti';
 import { buangBarisSama, hitungUnggul, jumlahBarisSama, labelProduk } from '@/lib/perbandingan/rapikan';
@@ -12,9 +12,9 @@ import { type RingkasPengajuan, usePengajuan } from './perbandingan/usePengajuan
 import { type FormatUnduh, unduhBanding } from './perbandingan/ekspor';
 import { TombolUnduh } from './perbandingan/TombolUnduh';
 import { LibraryBanding } from './perbandingan/LibraryBanding';
-import { useDrafLokal } from './bersama/penjagaKerja';
+import { useDrafLokal } from './bersama/penjaga-kerja';
 import { getSession } from '@/lib/auth/sesi';
-import { isPimpinan } from '@/lib/pimpinan';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { adapterTim } from './bersama/berkas/tipe';
 import { useBerkas } from './bersama/berkas/useBerkas';
 import { BilahFile } from './bersama/berkas/BilahFile';

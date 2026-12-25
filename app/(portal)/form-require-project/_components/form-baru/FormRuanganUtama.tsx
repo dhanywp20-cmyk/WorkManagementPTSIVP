@@ -1,12 +1,12 @@
 'use client';
-import { denganNilai, useDaftarPilihan } from '@/lib/daftar-pilihan';
+import { denganNilai, useDaftarPilihan } from '@/lib/pengaturan/daftar-pilihan';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { User, RoomDetail, BrandPicMapping } from '../shared';
-import { RoomSection, type InitialFormType } from '../Modals';
+import { RoomSection, type InitialFormType } from './NewFormModal';
 import { BagianPerangkatRuangan } from './BagianPerangkatRuangan';
-import { CheckGroup, KolomTeks, PilihanYaTidak } from '../InputPilihan';
-import { PERAN_INTERNAL } from '@/lib/peran';
+import { CheckGroup, KolomTeks, PilihanYaTidak } from './InputPilihan';
+import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
 
 export interface FormRuanganUtamaProps {
   activeRoomIdx: number;

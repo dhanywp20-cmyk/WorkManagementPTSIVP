@@ -1,8 +1,8 @@
 'use client';
 import { PiketRow, KegiatanEntry, DAY_COLOR, TEAM_LABEL, toKey, bacaPicPiket } from './shared';
 import { labelKelompokPTS } from '@/lib/kelompok/inti';
-import { ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup } from '@/components/shared';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { ViewIconBtn, EditIconBtn, DeleteIconBtn, ActionGroup } from '@/components';
+import { IkonTeks } from '@/components/ui/Ikon';
 
 export function DaftarPiketHp({ displayRows, holidays, kegiatanList, isAdmin, bolehIsi, setViewDetail, setFillDetail, handleFillVirtual,
   handleDeleteRow, toggleHoliday }: {

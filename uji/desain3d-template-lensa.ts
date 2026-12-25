@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import type { EntriPustaka } from '../lib/pustaka';
+import type { EntriPustaka } from '../lib/pustaka/inti';
 import {
   batasShift, bendaBaru, daftarRuang, isiDariPustaka, LENSA_MZ882, lensaMZ882, templateRuang, zoomLensa, type Benda,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';

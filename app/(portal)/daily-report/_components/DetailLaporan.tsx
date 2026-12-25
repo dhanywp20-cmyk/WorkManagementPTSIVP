@@ -1,8 +1,8 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
-import { avc, ini, type FlatRow } from './bantu-halaman';
-import { Username } from '@/components/shared';
+import { Ikon } from '@/components/ui/Ikon';
+import { avc, ini, type FlatRow } from './BantuHalaman';
+import { Username } from '@/components';
 import { formatDate } from '@/lib/jadwal/aturan';
 import { type DailyReport } from './shared';
 

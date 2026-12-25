@@ -1,5 +1,5 @@
 'use client';
-import { Angka, Catatan, Pilih } from '../../../bersama/ui';
+import { Angka, Catatan, Pilih } from '../../../bersama/Ui';
 import { type Benda, fisikResmi, lensaDatar, pasangBadan, resmiUntuk, SISI_VENT, type SisiVent, tonjolLensa } from '../../inti';
 import type { KonteksAtur } from './konteks';
 

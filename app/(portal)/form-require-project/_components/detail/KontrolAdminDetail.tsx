@@ -1,7 +1,7 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { supabase } from '@/lib/supabase';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { supabase } from '@/lib/supabase/klien';
 import { ProjectRequest } from '../shared';
 
 export interface KontrolAdminDetailProps {

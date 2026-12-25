@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import { ingat } from '@/lib/cache-singkat';
-import { ASSIGNABLE_PTS_TEAMS } from '@/lib/teams';
+import { supabase } from '@/lib/supabase/klien';
+import { ingat } from '@/lib/umum/cache-singkat';
+import { ASSIGNABLE_PTS_TEAMS } from '@/lib/pengguna/tim';
 
 export type StatusLapor = 'manual' | 'otomatis' | 'kosong';
 

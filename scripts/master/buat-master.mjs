@@ -25,7 +25,7 @@ fs.mkdirSync(tahap, { recursive: true });
 const daftar = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', cwd: akar }).split('\0').filter(Boolean).filter(berkasMasuk)
   .filter(f => !BUANG_BERKAS.includes(f) && !f.startsWith(FOLDER_CONTOH));
 const UBAH = {
-  'app/(portal)/_kerangka/daftar-menu.tsx': buangMenuPemilik,
+  'app/(portal)/_kerangka/DaftarMenu.tsx': buangMenuPemilik,
   'package.json': rapikanPaket,
   'lib/lisensi/mode.ts': nyalakanLisensi,
   'proxy.ts': jagaSemuaJalur,

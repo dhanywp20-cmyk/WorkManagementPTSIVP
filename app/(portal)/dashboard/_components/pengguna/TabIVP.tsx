@@ -1,11 +1,11 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { Username } from '@/components/shared';
-import { maskPhone } from '../modal-bersama';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { Username } from '@/components';
+import { maskPhone } from '../akun/BantuAkun';
 import React from 'react';
 import { User } from '../shared';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export interface TabIVPProps {
   activeTab: "atasan" | "ivp" | "user_cc";

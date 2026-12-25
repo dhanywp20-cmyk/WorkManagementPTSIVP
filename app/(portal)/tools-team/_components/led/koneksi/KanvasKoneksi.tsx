@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { kodePort, warnaPort } from './data';
-import { kelasTombol } from './komponen';
+import { kelasTombol } from './Komponen';
 import { Download, Image as IkonGambar, Maximize, ZoomIn, ZoomOut } from 'lucide-react';
 import type { AlatRuangKoneksi } from './useRuangKoneksi';
 

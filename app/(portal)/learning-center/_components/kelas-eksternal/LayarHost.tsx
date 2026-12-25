@@ -2,20 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BarChart3, Check, Maximize, Minimize, Pause, Play, RefreshCcw, RotateCcw, SkipBack, SkipForward, Square, Users, X } from 'lucide-react';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared';
-import { ModalPortal } from '@/components/shared/ModalPortal';
-import { GambarSoal } from '@/components/shared/GambarSoal';
-import { appBaseUrl } from '@/lib/app-url';
+import { ConfirmDialog, type ConfirmState } from '@/components';
+import { ModalPortal } from '@/components/dialog/ModalPortal';
+import { GambarSoal } from '@/components/fitur/GambarSoal';
+import { appBaseUrl } from '@/lib/sistem/app-url';
 import type { KelasEksternal, Pilihan } from '@/lib/kuis/kelas-eksternal';
 import type { AksiLive, Tahap } from '@/lib/kuis/live';
 import type { KeadaanHost } from '@/lib/kuis/live-server';
-import { Z } from '@/lib/z-index';
-import { PutaranMemuat } from '@/components/shared/LoadingScreen';
+import { Z } from '@/lib/tampilan/z-index';
+import { PutaranMemuat } from '@/components/ui/LoadingScreen';
 import {
   BilahSoal, BilahWaktu, HitungMundur, LatarKuis, LogoEvent, PILIHAN_KUIS, Podium, WARNA_PILIHAN,
   formatPoin, ukuranTeks, useDetak, useJamServer, type TemaKuis,
-} from '@/components/kuis-live/tema';
-import { tabTampak } from '@/lib/tab-tampak';
+} from '@/components/kuis-live/Tema';
+import { tabTampak } from '@/lib/tampilan/tab-tampak';
 
 const LEBAR = 1280;
 const TINGGI = 720;

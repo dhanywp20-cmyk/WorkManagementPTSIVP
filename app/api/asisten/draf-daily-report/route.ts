@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { jatahAI, panggilGemini } from '@/lib/ai-server';
+import { jatahAI, panggilGemini } from '@/lib/ai/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

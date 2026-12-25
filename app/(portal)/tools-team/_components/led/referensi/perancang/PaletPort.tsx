@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { JENIS_PORT, type JenisRancangan, lebarPort, svgPort } from '@/lib/av/panel-rancangan';
-import { sel } from '../komponen';
+import { JENIS_PORT, type JenisRancangan, lebarPort, svgPort } from '@/lib/av/led/panel-rancangan';
+import { sel } from '../Komponen';
 
 const ikon = (j: JenisRancangan) => {
   const p = { j, x: 0, y: 0, label: '' };

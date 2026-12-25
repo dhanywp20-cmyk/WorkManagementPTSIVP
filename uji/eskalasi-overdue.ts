@@ -19,10 +19,10 @@ cek(!perluDieskalasi(tiket('Pending Action', [24 * 7]), [{ id: 'o1', ticket_id: 
 for (const s of ['Solved', 'Overdue', 'Waiting Approval', 'Rejected', 'Cancelled'])
   cek(!perluDieskalasi(tiket(s), tenggat(4)), `${s} tidak pernah dieskalasi`);
 
-const efek = readFileSync('app/(portal)/ticketing/_components/useEfekLiveTicketing.ts', 'utf8');
+const efek = readFileSync('app/(portal)/ticketing/_components/hooks/useEfekLiveTicketing.ts', 'utf8');
 cek(/tickets\.filter\(t => perluDieskalasi\(t, overdueSettings\)\)/.test(efek), 'eskalasi otomatis memakai perluDieskalasi');
 
-const aktivitas = readFileSync('app/(portal)/ticketing/_components/useTambahAktivitas.ts', 'utf8');
+const aktivitas = readFileSync('app/(portal)/ticketing/_components/hooks/useTambahAktivitas.ts', 'utf8');
 cek(/if \(!catatanSaja && !validStatusesPTS\.includes/.test(aktivitas), '"Tambah catatan saja" pada ticket Overdue tidak ditolak "Invalid status!"');
 
 console.log(gagal ? `\nGAGAL: ${gagal}` : '\nLULUS');

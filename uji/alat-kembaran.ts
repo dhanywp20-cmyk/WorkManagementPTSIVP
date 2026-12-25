@@ -1,9 +1,9 @@
-import { GRUP_KONVERSI, konversi, teksAwg, fKonversi } from '../lib/av/konversi';
-import { hitungLogistik, isiCaseAwal, kolomPerBarAwal } from '../lib/av/logistik-led';
+import { GRUP_KONVERSI, konversi, teksAwg, fKonversi } from '../lib/av/hitung/konversi';
+import { hitungLogistik, isiCaseAwal, kolomPerBarAwal } from '../lib/av/led/logistik';
 import { daftarLabel, htmlLabel, isiQr } from '../lib/checklist/label-qr';
-import { skorBanding, terbaikBanding, barisBanding } from '../lib/pustaka-banding';
-import { jenisPustaka, type EntriPustaka } from '../lib/pustaka';
-import { hitungProyeksi } from '../lib/av/proyeksi-cepat';
+import { skorBanding, terbaikBanding, barisBanding } from '../lib/pustaka/banding';
+import { jenisPustaka, type EntriPustaka } from '../lib/pustaka/inti';
+import { hitungProyeksi } from '../lib/av/proyektor/proyeksi-cepat';
 import { buangBarisSama, hitungUnggul, jumlahBarisSama, labelProduk } from '../lib/perbandingan/rapikan';
 import type { KartuBanding } from '../lib/perbandingan/inti';
 

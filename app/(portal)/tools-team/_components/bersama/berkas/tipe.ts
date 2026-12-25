@@ -1,4 +1,4 @@
-import type { AlatFile } from '@/lib/tools-file';
+import type { AlatFile } from '@/lib/tools/berkas';
 
 export interface FileAktif { id: string; nama: string; bolehUbah: boolean }
 export interface BarisFile { id: string; nama: string; ket: string; oleh: string; pada: string; bolehUbah: boolean }

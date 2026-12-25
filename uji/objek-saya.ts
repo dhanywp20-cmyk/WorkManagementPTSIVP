@@ -1,6 +1,6 @@
 import {
   bacaBerkasObjekSaya, berkasObjekSaya, bersihkanAturObjek, JENIS_OBJEK, MAKS_BYTE_MODEL, MAKS_IMPOR_SEKALI, periksaObjekSaya,
-} from '../lib/objek-saya';
+} from '../lib/tools/objek-saya';
 import { bendaBaru, LABEL } from '../app/(portal)/tools-team/_components/desain3d/inti';
 
 let lulus = 0, gagal = 0;

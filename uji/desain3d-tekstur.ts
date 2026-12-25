@@ -1,7 +1,7 @@
 import {
   kunciTeksturBaru, kunciTeksturDipakai, POLA_KUNCI_TEKSTUR, teksturSah, UBIN_MAKS, UBIN_MIN, ubinSah, ulangTekstur,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { MAKS_TEKSTUR_RUANG, periksaDesain } from '../lib/tools-team';
+import { MAKS_TEKSTUR_RUANG, periksaDesain } from '../lib/tools/desain-ruang';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

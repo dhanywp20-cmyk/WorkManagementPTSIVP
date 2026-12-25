@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { getSessionUser, isAdminRole } from '@/lib/auth/server';
 import { cabutSemuaToken } from '@/lib/integrasi/token';
 

@@ -11,9 +11,9 @@ Tanggal: 31 Okt 2026 · Cabang kerja: `claude/sinkron-main` (= `main` 8d531688) 
 | Stack | Next 16.4 (App Router, Turbopack), React 19.3, TypeScript 5.7, Tailwind 3.4.17, Supabase JS 2.117 |
 
 ## B. Implementasi aktual (Verified dari kode / DB)
-- Halaman `app/(portal)/summary-project/page.tsx`; detail `ModalDetailProject.tsx`; admin `ModalMappingCenter.tsx`, `PanelDuplikat.tsx`; data `lib/summary-project.ts`.
+- Halaman `app/(portal)/summary-project/page.tsx`; detail `ModalDetailProject.tsx`; admin `ModalMappingCenter.tsx`, `PanelDuplikat.tsx`; data `lib/proyek/ringkasan.ts`.
 - Sumber: master `projects` (292 baris), pemetaan `project_source_links` (464: reminders 304, tickets 105, project_requests 55), view `v_project_summary` (security_invoker). Form Review ikut reminder-nya.
-- Lingkup akses `lib/project-scope.ts` + RLS.
+- Lingkup akses `lib/proyek/lingkup.ts` + RLS.
 
 ### Temuan UX / fungsi (sebelum Phase 1)
 | # | Temuan | Status |
@@ -63,7 +63,7 @@ Tanggal: 31 Okt 2026 · Cabang kerja: `claude/sinkron-main` (= `main` 8d531688) 
 Phase 1: **tidak ada perubahan skema / data**. Rollback = revert berkas yang berubah.
 
 ## F. Phase 1 — yang diubah
-- `lib/summary-project.ts`: kueri detail melempar galat (bukan diam kosong); `created_at` Design & Form Review ikut dimuat; `tidakTampil`.
+- `lib/proyek/ringkasan.ts`: kueri detail melempar galat (bukan diam kosong); `created_at` Design & Form Review ikut dimuat; `tidakTampil`.
 - `_components/linimasa.ts` (baru, murni): label status menu asal, terbuka/terlambat, label tanggal, penyaring.
 - `ModalDetailProject.tsx`: ErrorState + Coba Lagi, penyaring Semua/Belum selesai/Terlambat, label status & tanggal, penanda "akan datang"/"Terlambat", keterangan record tak tampil, waktu dimuat, tautan "Buka di …".
 - `page.tsx`: layar izin (aturan = sidebar), ErrorState + Coba Lagi, ListEmptyState + Reset filter, chip filter aktif, kartu mengikuti pencarian, penjelasan angka & waktu dimuat, penanda tanggal mendatang, konteks `?project=`.

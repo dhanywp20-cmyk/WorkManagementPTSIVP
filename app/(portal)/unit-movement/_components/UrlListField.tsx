@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 
 export function UrlListField({ label, icon, value, onChange }: {
   label:string; icon:string; value:string; onChange:(v:string)=>void;

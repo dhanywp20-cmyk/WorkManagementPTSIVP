@@ -1,9 +1,9 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import React from 'react';
 import { TechNoteFolder } from './shared';
-import { Field, KATEGORI_FOLDER, Modal, inputCls } from './bagian-tech-note';
+import { Field, KATEGORI_FOLDER, Modal, inputCls } from './BagianTechNote';
 
 export interface ModalBuatFolderProps {
   folderForm: { name: string; icon: string; color: string; parent_id: string; category: string; };

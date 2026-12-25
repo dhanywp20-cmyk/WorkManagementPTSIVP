@@ -1,14 +1,14 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { ListEmptyState, ErrorState } from '@/components/shared';
-import { bisaDiklik } from '@/components/shared/bisaDiklik';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { ListEmptyState, ErrorState } from '@/components';
+import { bisaDiklik } from '@/components/ui/bisa-diklik';
 import { TechNoteFolder, TechNote, formatDateShort, STATUS_CONFIG } from './shared';
-import { TombolEkspor } from '@/components/shared/TombolEkspor';
-import type { Ekspor } from '@/lib/ekspor-tabel';
+import { TombolEkspor } from '@/components/ui/TombolEkspor';
+import type { Ekspor } from '@/lib/dokumen/ekspor-tabel';
 import React from 'react';
-import type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
-import { Avatar, FolderSidebar, Spinner, StatusBadge, TechNoteKPISummary, hrefAman } from './bagian-tech-note';
+import type { PenggunaPortal as User } from '@/lib/pengguna/tipe';
+import { Avatar, FolderSidebar, Spinner, StatusBadge, TechNoteKPISummary, hrefAman } from './BagianTechNote';
 
 export interface IsiTechNoteProps {
   canManage: boolean;

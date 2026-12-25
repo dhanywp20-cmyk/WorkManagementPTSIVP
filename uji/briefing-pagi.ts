@@ -1,4 +1,4 @@
-import { rapikanBriefing, BRIEFING_BAWAAN } from '../lib/briefing-pagi';
+import { rapikanBriefing, BRIEFING_BAWAAN } from '../lib/notifikasi/briefing-pagi';
 import { pesanAlert, perluKirimAlert, sidikPeringatan, JEDA_ALERT_JAM } from '../lib/kesehatan/server';
 import type { Peringatan } from '../lib/kesehatan/inti';
 

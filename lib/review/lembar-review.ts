@@ -1,4 +1,4 @@
-import type { Lembar, Seksi } from '@/lib/lembar-cetak';
+import type { Lembar, Seksi } from '@/lib/dokumen/lembar-cetak';
 
 export interface DataLembarReview {
   project_name: string; address?: string; sales_name?: string; sales_division?: string;

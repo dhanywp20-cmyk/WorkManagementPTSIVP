@@ -4,7 +4,7 @@ import {
   permukaanBenda, proyektorKeLayar, salinIsi, barisKeterangan, bomDesain, daftarBenda, lensaDari, rapikanLED, susunanLED,
   sesuaikanUkuranRuang, sinarProyektor, templateRuang, throwRatioDari, ukuranGambarDisplay, type Benda, type Blending, type Ruang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { hitungLED, MODUL_LED, ukuranDariDiagonal } from '../lib/av/hitung';
+import { hitungLED, MODUL_LED, ukuranDariDiagonal } from '../lib/av/hitung/inti';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
@@ -16,7 +16,7 @@ const k3 = daftarRuang(r3)[0];
 
 console.log('\n1. Tinggi ruangan tampil');
 {
-  const alat = readFileSync(`${D3}/mesin/alatBantu.ts`, 'utf8');
+  const alat = readFileSync(`${D3}/mesin/alat-bantu.ts`, 'utf8');
   cek('kanvas 3D (Ukuran): garis tegak lantai-plafon + label "plafon N m" tiap ruang', /label\(`plafon \$\{f\(k\.t\)\} m`/.test(alat) && /new THREE\.Vector3\(xt, k\.t, zt\)/.test(alat));
   const rr: Ruang = { ...r3, r2: { aktif: true, p: 6, l: 6, t: 4.2, sekat: 'tembok' } as Ruang['r2'] };
   const tulisan = denahDari(rr, []).tulisan.map(t => t.teks);
@@ -76,7 +76,7 @@ console.log('\n4. Jarak pandang 4-6-8 memakai tinggi gambar');
   cek('IFP 86" di penonton 6,79 m (aturan 6x, perlu 1,13 m): kurang, bukan "cukup" dari tinggi bodi', ukuranGambarDisplay(ifp).h < perlu && ifp.h >= perlu);
   const keadaan = readFileSync(`${D3}/useAnalisisDisplay.ts`, 'utf8');
   cek('analisis tampilan membandingkan tinggi gambar', /cukup: gambar\.h >= tinggiPerlu/.test(keadaan) && !/cukup: d\.h >= tinggiPerlu/.test(keadaan));
-  cek('kartu analisis & lembar cetak menulis ukuran gambar', /a\.gambar\.h/.test(readFileSync(`${D3}/panel/KartuAnalisis.tsx`, 'utf8')) && /a\.gambar\.w/.test(readFileSync(`${D3}/ekspor/useEkspor.ts`, 'utf8')));
+  cek('kartu analisis & lembar cetak menulis ukuran gambar', /a\.gambar\.h/.test(readFileSync(`${D3}/panel/info/KartuAnalisis.tsx`, 'utf8')) && /a\.gambar\.w/.test(readFileSync(`${D3}/ekspor/useEkspor.ts`, 'utf8')));
 }
 
 console.log('\n5. Benda di bawah plafon yang diturunkan');
@@ -130,13 +130,13 @@ console.log('\n7. Proyektor tertanam di plafon / dinding (hanya lensa di dalam r
 
 console.log('\n8. Keterangan blending tidak mengganggu');
 {
-  const ukur = readFileSync(`${D3}/mesin/ukurBlending.ts`, 'utf8');
+  const ukur = readFileSync(`${D3}/mesin/cahaya/ukur-blending.ts`, 'utf8');
   const keadaan = readFileSync(`${D3}/usePreferensiKanvas.ts`, 'utf8');
   cek('bawaan tersembunyi & diingat per perangkat', /localStorage\.getItem\('wm_desain3d_detail_blending'\) === '1'/.test(keadaan));
   cek('zona & angka cm tetap tampil; kartu, garis penunjuk & titiknya disembunyikan lewat .visible', !/if \(!detail\) return;/.test(ukur) && /objKartu\.visible = buka; penunjuk\.visible = buka; titikTengah\.visible = buka;/.test(ukur));
   cek('klik ⓘ di angka cm / klik kartu = buka / tutup satu area (bertahan saat digambar ulang)', /angka\.append\(cm, ikon\)/.test(ukur) && /pilihanKartu\.set\(kunci, buka\)/.test(ukur) && /for \(const el of \[angka, kartu\]\)/.test(ukur));
   cek('lembar cetak menulis angka tanpa ⓘ', /angka\.dataset\.teks = cm/.test(ukur));
-  { const m = readFileSync(`${D3}/panel/MenuKanvas.tsx`, 'utf8'); cek('centang bernama "Keterangan blending"', m.includes("l: 'Keterangan blending'") || m.includes("teks(detailBlending, setDetailBlending, 'Keterangan blending')")); }
+  { const m = readFileSync(`${D3}/panel/alat/MenuKanvas.tsx`, 'utf8'); cek('centang bernama "Keterangan blending"', m.includes("l: 'Keterangan blending'") || m.includes("teks(detailBlending, setDetailBlending, 'Keterangan blending')")); }
 }
 
 console.log('\n9. Rasio aspek proyektor (16:9 / 16:10 / 4:3 / 21:9)');

@@ -1,8 +1,8 @@
 'use client';
 
 import type { Dispatch, SetStateAction } from 'react';
-import { type InitialFormType } from '../Modals';
-import { PilihanYaTidak } from '../InputPilihan';
+import { type InitialFormType } from './NewFormModal';
+import { PilihanYaTidak } from './InputPilihan';
 
 export interface BagianPerangkatRuanganProps {
   setForm: Dispatch<SetStateAction<InitialFormType>>;

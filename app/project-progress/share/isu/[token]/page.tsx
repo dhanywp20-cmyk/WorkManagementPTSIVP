@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Lock, RefreshCw } from 'lucide-react';
-import { Toast, type Notif } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
-import { gayaLatarShare } from '@/lib/share-latar';
+import { Toast, type Notif } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
+import { gayaLatarShare } from '@/lib/proyek/share-latar';
 import { formatWaktu } from '@/lib/checklist/inti';
 import { HAK_BACA, type Isu, type IsuGrup, type LokasiIsu, type RiwayatIsu } from '@/lib/isu/inti';
-import { TEMA } from '@/app/(portal)/project-progress/_components/tampilan';
+import { TEMA } from '@/app/(portal)/project-progress/_components/Tampilan';
 import { PapanIsu } from '@/app/(portal)/project-progress/_components/isu/PapanIsu';
 import { ModalDetailIsu } from '@/app/(portal)/project-progress/_components/isu/DetailIsu';
 import { KepalaLaporan, KerangkaShare } from '../../_bagian/KerangkaShare';

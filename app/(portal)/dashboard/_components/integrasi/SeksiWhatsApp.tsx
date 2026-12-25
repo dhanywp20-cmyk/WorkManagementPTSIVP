@@ -1,10 +1,10 @@
 'use client';
 
-import { type StatusRahasia, type StatusKoneksi } from '../modal-integrasi';
+import { type StatusRahasia, type StatusKoneksi } from './IntegrasiInline';
 import { PENYEDIA_WA } from '@/lib/notifikasi/penyedia-wa';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { type PengaturanNotifikasi } from '@/lib/notifikasi/pengaturan';
-import { BlokToken, LencanaStatus, PesanKotak } from '../modal-integrasi';
+import { BlokToken, LencanaStatus, PesanKotak } from './IntegrasiInline';
 
 export interface SeksiWhatsAppProps {
   hapusRahasia: (kunci: string) => Promise<void>;

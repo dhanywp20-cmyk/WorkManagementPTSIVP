@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { AKSEN_UTAMA, BAYANG_UBIN, LABEL_UBIN, UBIN } from '../widgets/primitives';
-import type { KPIData } from '@/lib/kpi-dasbor';
-import { Angka, IkonPanah } from './grafik';
+import { AKSEN_UTAMA, BAYANG_UBIN, LABEL_UBIN, UBIN } from '../widgets/Primitives';
+import type { KPIData } from '@/lib/kpi/dasbor';
+import { Angka, IkonPanah } from './Grafik';
 
 const BARIS_MAKS = 2;
 

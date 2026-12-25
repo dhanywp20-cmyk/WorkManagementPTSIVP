@@ -51,7 +51,7 @@ cek('judul login text-4xl = 36 px + 10 px (2.875rem)', /\.layar-masuk\.skala-asl
 cek('teks login lain proporsional (sm 14 -> ~18 px)', /--text-sm: 1\.12rem;/.test(css));
 cek('scrollbar kolom samping hanya muncul saat hover', /\.bb-samping :is\(\.bb-isi-ubin, \[role="tabpanel"\]\) \{ scrollbar-color: transparent transparent; \}/.test(css) && /\.bb-samping:hover :is/.test(css));
 console.log('\nGrafik dasbor');
-const grafik = readFileSync('components/shared/grafik-kpi.tsx', 'utf8');
+const grafik = readFileSync('components/grafik/GrafikKpi.tsx', 'utf8');
 cek('Tren tiket: teks grafik ukuran piksel tetap (viewBox = lebar asli, bukan diperbesar)', /ResizeObserver/.test(grafik) && /width=\{W\} height=\{H\}/.test(grafik) && !/w-full h-auto/.test(grafik));
 cek('Tren tiket: label nilai teratas tidak terpotong', /Math\.max\(11, Y\(/.test(grafik) && /pt = 24/.test(grafik));
 const bento = readFileSync('app/(portal)/dashboard/_components/beranda/RincianBento.tsx', 'utf8');

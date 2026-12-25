@@ -1,8 +1,8 @@
 'use client';
 
 import { User, JABATAN_LIST, JABATAN_CONFIG, ALL_MENU_KEYS } from '../shared';
-import { IkonTeks } from '@/components/shared/Ikon';
-import { Ikon } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { modulBoleh } from '@/lib/lisensi/klien';
 import React from 'react';
 

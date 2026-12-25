@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
 import type { PushPayload } from '@/lib/notifikasi/web-push-server';
 

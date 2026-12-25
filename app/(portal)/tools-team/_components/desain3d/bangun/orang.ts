@@ -1,5 +1,5 @@
 import type * as T from 'three';
-import { tinggiOrangSah } from '../inti/orang';
+import { tinggiOrangSah } from '../inti/perangkat/orang';
 import { type Konteks, mat } from './dasar';
 
 type Profil = [number, number][];

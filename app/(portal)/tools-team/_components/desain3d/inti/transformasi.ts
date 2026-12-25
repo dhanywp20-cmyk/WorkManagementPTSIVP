@@ -1,6 +1,6 @@
-import { idBaru } from './katalog';
-import { sinarProyektor } from './proyektor';
-import { tapak } from './tata';
+import { idBaru } from './perangkat/katalog';
+import { sinarProyektor } from './proyektor/inti';
+import { tapak } from './ruang/tata';
 import type { Benda, Kotak, Ruang, SisiDinding } from './tipe';
 
 

@@ -2,15 +2,15 @@
 
 import type { TablesUpdate } from '@/types/database';
 import { TechNote, TechNoteHistory } from './shared';
-import { KATEGORI_FOLDER, linkOneDriveSah } from '@/lib/aturan-tech-note';
-import { supabase } from '@/lib/supabase';
-import { logAudit } from '@/lib/audit';
-import { createNotification, createNotificationForAdmins } from '@/lib/notifications';
+import { KATEGORI_FOLDER, linkOneDriveSah } from '@/lib/tech-note/aturan';
+import { supabase } from '@/lib/supabase/klien';
+import { logAudit } from '@/lib/audit/catat';
+import { createNotification, createNotificationForAdmins } from '@/lib/notifikasi/dalam-aplikasi';
 import { sendWANotif } from '@/lib/wa/inti';
-import { appLink } from '@/lib/app-url';
+import { appLink } from '@/lib/sistem/app-url';
 import React from 'react';
-import { type ConfirmState } from '@/components/shared';
-import type { PenggunaPortal as User } from '@/lib/tipe-pengguna';
+import { type ConfirmState } from '@/components';
+import type { PenggunaPortal as User } from '@/lib/pengguna/tipe';
 
 export interface AksiTechNoteKonteks {
   approvalForm: { action: string; note: string; };

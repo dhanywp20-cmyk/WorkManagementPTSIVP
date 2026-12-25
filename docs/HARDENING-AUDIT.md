@@ -170,7 +170,7 @@ project_messages 2 pasangan lama (Jun/Jul 2026, pesan status otomatis) — kosme
    Lint kini 0 error.
 
 Catatan uji: `npm test` 152/153 — yang gagal `uji/struktur-kode.mjs` (21 komentar penjelasan dari commit lain
-sebelum putaran ini, mis. `components/shared/Tema.tsx`); perubahan putaran ini tidak menambah pelanggaran.
+sebelum putaran ini, mis. `components/sistem/Tema.tsx`); perubahan putaran ini tidak menambah pelanggaran.
 
 **Keputusan bisnis — DIPUTUSKAN Dhany 2026-11-29 & diterapkan**
 - Snapshot KPI → opsi (b). Migration `086_kpi_snapshot_supervisor_pts` (sudah diterapkan ke produksi):
@@ -207,7 +207,7 @@ sebelum putaran ini, mis. `components/shared/Tema.tsx`); perubahan putaran ini t
 `modal-merek.tsx` 418 → 356 baris (pratinjau dipindah utuh ke `merek-pratinjau.tsx`). `npm test` 154/154.
 
 **P3/P4 — dicatat, sengaja tidak dikerjakan**
-- ~~53 dari 63 dialog dibuat manual tanpa Esc/focus-trap~~ — KOREKSI: `components/shared/PenjagaDialog.tsx`
+- ~~53 dari 63 dialog dibuat manual tanpa Esc/focus-trap~~ — KOREKSI: `components/dialog/PenjagaDialog.tsx`
   (dipasang global di `app/layout.tsx`) sudah memberi Esc (klik tombol Tutup/✕/Batal), kunci Tab, dan
   pengembalian fokus ke SEMUA `role="dialog"`. Pindai statis 62 berkas: 13 tanpa tombol tutup yang dikenali,
   diperiksa satu per satu → 6 salah positif (tombol di komponen anak/bersama, string selektor, Esc sendiri),
@@ -258,7 +258,7 @@ hasilnya SELALU mundur sehari; untuk `new Date()` mundur sehari bila dipanggil 0
   Team bergeser sehari ("Bulan Ini" November = 31 Okt–29 Nov; label periode ikut salah; hari terakhir periode
   tidak dihitung, hari terakhir periode lalu ikut). Juga `monthStart()`/`getMonday()`/`todayStr()` &
   "seminggu lagi" di Dashboard KPI (`DashboardKPI-bantu.tsx`, `useMuatKPI.ts`).
-  Helper baru `lib/tanggal-lokal.ts` (`tanggalLokal`, getter lokal). Uji `uji/tanggal-lokal-wib.ts`
+  Helper baru `lib/umum/tanggal-lokal.ts` (`tanggalLokal`, getter lokal). Uji `uji/tanggal-lokal-wib.ts`
   (TZ Asia/Jakarta): kode lama 7/8 GAGAL, kode baru 8/8 lulus.
 - Ringan (hanya salah bila dipakai 00.00–07.00 WIB) — DIPERBAIKI juga atas persetujuan pemilik: 22 berkas
   klien kini memakai `tanggalLokal()` — tanggal bawaan form (Reminder Schedule `due_date`/BAST, Unit Movement,

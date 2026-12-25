@@ -2,18 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Camera, ExternalLink, Pencil, Trash2 } from 'lucide-react';
-import { Modal, TombolModal } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { Modal, TombolModal } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import { formatWaktu } from '@/lib/checklist/inti';
 import {
   PRIORITAS_ISU, STATUS_ISU, URUTAN_STATUS, dariTiket, hariIni, kodeIsu, labelHari, tanggalSelesai, umurIsu,
   type HakIsu, type Isu, type RiwayatIsu, type StatusIsu,
 } from '@/lib/isu/inti';
-import { TEMA } from '../tampilan';
-import { KepingPrioritas, KepingStatus, TimelineRiwayat } from './tampilan-isu';
+import { TEMA } from '../Tampilan';
+import { KepingPrioritas, KepingStatus, TimelineRiwayat } from './TampilanIsu';
 import { ModalDetailTiket } from './DetailTiket';
 import { isuKeTicket } from './tiket-isu';
-import { cetakTicket } from '@/app/(portal)/ticketing/_components/cetak-ticket';
+import { cetakTicket } from '@/app/(portal)/ticketing/_components/data/cetak-ticket';
 
 const isian = 'mt-1 w-full rounded-xl px-3 py-2 text-[13px] outline-hidden focus:ring-2';
 const gayaIsian = { border: `1px solid ${NETRAL.garis}`, color: NETRAL.tinta, background: NETRAL.permukaan };

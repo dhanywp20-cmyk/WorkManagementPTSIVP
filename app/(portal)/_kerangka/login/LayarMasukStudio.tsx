@@ -1,6 +1,6 @@
 'use client';
 import type React from 'react';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { daftarModulLogin, daftarTeks, kelasLogin, varLogin } from '@/lib/merek/login';
 import { SapaanMasuk } from '../SapaanMasuk';
 import { useLayarMasuk, type LayarMasukKonteks } from '../useLayarMasuk';

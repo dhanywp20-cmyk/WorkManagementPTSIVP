@@ -1,10 +1,10 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
-import { SalesPicker } from '@/components/shared';
-import { BRAND_OPTIONS } from '@/lib/brand-routing';
+import { Ikon } from '@/components/ui/Ikon';
+import { SalesPicker } from '@/components';
+import { BRAND_OPTIONS } from '@/lib/proyek/brand-routing';
 import { User } from '../shared';
-import { type InitialFormType } from '../Modals';
+import { type InitialFormType } from './NewFormModal';
 
 export interface KolomInfoProyekBaruProps {
   currentUser: User;

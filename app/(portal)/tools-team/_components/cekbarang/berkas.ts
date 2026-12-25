@@ -3,10 +3,10 @@ import {
   bacaPdf, bacaTabel, daftarSn, type DokChecklist, type ItemBarang, namaBerkasPdf, type PotongPdf, selisihTerima,
 } from '@/lib/checklist/barang';
 import { type DokCek, gambarChecklist } from '@/lib/checklist/barang-gambar';
-import { loadXLSX } from '@/lib/xlsx-loader';
-import { unduhUrl } from '@/lib/lembar-cetak';
-import { pdfjs } from '../perbandingan/bacaPdf';
-import { siapkan } from '../perbandingan/unduhPdf';
+import { loadXLSX } from '@/lib/dokumen/xlsx-loader';
+import { unduhUrl } from '@/lib/dokumen/lembar-cetak';
+import { pdfjs } from '../perbandingan/baca-pdf';
+import { siapkan } from '../perbandingan/unduh-pdf';
 
 const MAKS_BYTE = 15_000_000;
 const MAKS_HALAMAN = 50;

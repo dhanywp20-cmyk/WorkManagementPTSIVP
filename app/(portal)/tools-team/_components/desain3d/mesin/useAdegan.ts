@@ -10,11 +10,11 @@ import { bangunRuangan } from '../bangun/ruangan';
 import { bangunPlafon } from '../bangun/plafon';
 import { aturSnapGizmo, gambarGridSnap, gambarJarakDinding, gambarPenggaris } from './presisi';
 import { penggarisSah, ruangDari, tampilDi } from '../inti';
-import { gambarAlatBantu } from './alatBantu';
-import { gambarBayangan } from './bayangan';
-import { aturTeksTersembunyi } from './label';
-import { aturCahayaRuang } from './proyektorNyata';
-import { pasMatahari } from './matahari';
+import { gambarAlatBantu } from './alat-bantu';
+import { gambarBayangan } from './cahaya/bayangan';
+import { aturTeksTersembunyi } from './garis/label';
+import { aturCahayaRuang } from './cahaya/proyektor-nyata';
+import { pasMatahari } from './cahaya/matahari';
 import { bukaanPlafon, faktorCahayaRuang } from '../inti';
 
 export function useAdegan(K: KeadaanDesain) {

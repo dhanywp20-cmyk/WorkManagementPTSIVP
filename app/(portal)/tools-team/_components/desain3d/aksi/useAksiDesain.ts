@@ -5,7 +5,7 @@ import { KATEGORI_IMMERSIVE } from '../inti';
 import { alatAvBoleh } from '@/lib/lisensi/klien';
 import { ambilKunci, R2_AWAL, RUANG_AWAL } from '../useKeadaanDesain';
 import type { Sisi } from '../mesin/tipe';
-import { daftarkanTekstur } from '../simpan/teksturRuang';
+import { daftarkanTekstur } from '../simpan/tekstur-ruang';
 import { muatGambarLayar } from '../simpan/aset';
 
 export interface IsiTemplateKategori { nama: string; ruang: Ruang; benda: Benda[]; layar?: Record<string, string>; tekstur?: Record<string, string> }

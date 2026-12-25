@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { StatCard } from '@/components/shared';
-import { DAFTAR_MENU } from '@/app/(portal)/_kerangka/daftar-menu';
-import { LABEL_KELOMPOK, URUTAN_KELOMPOK, type RingkasPemakaian } from '@/lib/pemakaian';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { StatCard } from '@/components';
+import { DAFTAR_MENU } from '@/app/(portal)/_kerangka/DaftarMenu';
+import { LABEL_KELOMPOK, URUTAN_KELOMPOK, type RingkasPemakaian } from '@/lib/sistem/pemakaian';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 import { useNamaMenu } from '@/lib/merek/inti';
 import { gantiTeksMenu } from '@/lib/merek/nama-menu';
 

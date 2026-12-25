@@ -1,7 +1,7 @@
 import { bersihkanKoneksi, type DataKoneksi, KONEKSI_AWAL, susunKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/data';
 import { svgKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/svg';
 import { ringkasanKoneksi, ringkasanKoneksiMulti, seksiCetakKoneksi } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
-import { bersihkanUrutan, nomoriModul, polaDari, teksUrutan, tukarModul, urutanPakai, urutanPola } from '../app/(portal)/tools-team/_components/led/koneksi/urutanModul';
+import { bersihkanUrutan, nomoriModul, polaDari, teksUrutan, tukarModul, urutanPakai, urutanPola } from '../app/(portal)/tools-team/_components/led/koneksi/urutan-modul';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };

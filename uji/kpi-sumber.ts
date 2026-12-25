@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { saringSumberKPI, type SumberKPI } from '../lib/kpi-sumber';
+import { saringSumberKPI, type SumberKPI } from '../lib/kpi/sumber';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -28,7 +28,7 @@ cek('batas awal & akhir ikut, sebelum/sesudahnya tidak (seperti gte/lte server)'
 cek('stempel berzona dibaca sebagai waktu mutlak (06:00 WIB = 23:00 UTC hari sebelumnya)', okt.tickets.some(t => t.id === 'zona-wib'));
 cek('tech note disaring menurut reviewed_at', okt.techNotes.length === 1);
 cek('piket memakai tanggal polos: akhir bulan ikut, hari sesudah/sebelum tidak', okt.piketRows.map(p => p.day_date).join() === '2026-10-31');
-cek('jadwal disaring menurut created_at (kolom ini wajib ikut di-select)', okt.reminders.length === 1 && /from\('reminders'\)\.select\('[^']*created_at/.test(readFileSync('app/(portal)/kpi-team/_components/useSumberKpi.ts', 'utf8')));
+cek('jadwal disaring menurut created_at (kolom ini wajib ikut di-select)', okt.reminders.length === 1 && /from\('reminders'\)\.select\('[^']*created_at/.test(readFileSync('app/(portal)/kpi-team/_components/hooks/useSumberKpi.ts', 'utf8')));
 cek('baris tanpa tanggal dibuang', !okt.tickets.some(t => t.id === 'kosong'));
 const sep = saringSumberKPI(s, '2026-09-01', '2026-09-30');
 cek('periode sebelumnya mengambil sisanya', sep.tickets.map(t => t.id).join() === 'sebelum' && sep.piketRows.length === 1);

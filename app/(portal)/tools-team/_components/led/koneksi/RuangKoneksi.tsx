@@ -1,5 +1,5 @@
 'use client';
-import { Catatan, f, Nilai } from '../../bersama/ui';
+import { Catatan, f, Nilai } from '../../bersama/Ui';
 import { PX_RC_UMUM } from './data';
 import { PanelCara } from './PanelCara';
 import { PanelUkuranRC } from './PanelUkuranRC';

@@ -1,8 +1,8 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { type QuizQuestion } from './bantu-kuis';
-import { GambarSoal } from '@/components/shared/GambarSoal';
+import { GambarSoal } from '@/components/fitur/GambarSoal';
 
 export interface IsiSoalKuisProps {
   answers: Record<string, string>;

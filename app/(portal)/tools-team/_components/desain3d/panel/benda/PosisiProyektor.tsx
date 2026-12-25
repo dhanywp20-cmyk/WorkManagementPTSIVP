@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Angka, Catatan, f, fTetap } from '../../../bersama/ui';
+import { Angka, Catatan, f, fTetap } from '../../../bersama/Ui';
 import {
   aturJarakProyeksi, type Benda, jarakProyeksi, jepitProyektor, keDunia, lebarGambarDi, lensaProyektor, ukuranTampak, posisiDariLensa,
   rasioGambarProyektor, throwRatioDari,

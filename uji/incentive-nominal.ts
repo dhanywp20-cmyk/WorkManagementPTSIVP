@@ -59,11 +59,11 @@ cek('bolehLihatBrand tanpa lingkup = bebas', bolehLihatBrand(null, 'IVP'));
 console.log('\n5. Tidak ada tulis nominal ke reminders dari peramban');
 const DIR_HAL = 'app/(portal)/incentive-pts/';
 const page = [readFileSync(DIR_HAL + 'page.tsx', 'utf8'),
-  ...readdirSync(DIR_HAL + '_components').filter(f => /^use[A-Z]\w*\.ts$/.test(f)).map(f => readFileSync(DIR_HAL + '_components/' + f, 'utf8'))].join('\n');
+  ...readdirSync(DIR_HAL + '_components/hooks').map(f => readFileSync(DIR_HAL + '_components/hooks/' + f, 'utf8'))].join('\n');
 cek('layar menyimpan lewat server (simpanNominal)', /simpanNominal\(/.test(page));
 cek('tidak ada update reminders berisi incentive_value', !/from\('reminders'\)\s*\.update\(\s*\{[^}]*incentive_value/.test(page) && !/incentive_value:\s*Number\(nominalValue\)/.test(page));
-const DIR_CALC = 'app/(portal)/incentive-pts/_components/';
-const calc = readdirSync(DIR_CALC).filter(f => /^calc(-[a-z]+)?\.ts$/.test(f)).map(f => readFileSync(DIR_CALC + f, 'utf8')).join('\n');
+const DIR_CALC = 'app/(portal)/incentive-pts/_components/perhitungan/';
+const calc = readdirSync(DIR_CALC).map(f => readFileSync(DIR_CALC + f, 'utf8')).join('\n');
 cek('daftar proyek ditempeli nominal dari server', /lengkapiNominal\(gabungkanProyek/.test(calc));
 cek('jadwal tahapan ditempeli nominal dari server', /tempelkanNominal\(\[t\.project\]/.test(calc));
 cek('Process Batch berhenti bila nominal tidak terbuka', /if \(!nominal\.terbuka\)/.test(calc) && /nominal belum diisi - dilewati/.test(calc));

@@ -1,8 +1,8 @@
 'use client';
 import type { Dispatch, SetStateAction } from 'react';
-import { supabase } from '@/lib/supabase';
-import { logAudit } from '@/lib/audit';
-import { ModalPortal, KepalaModal } from '@/components/shared';
+import { supabase } from '@/lib/supabase/klien';
+import { logAudit } from '@/lib/audit/catat';
+import { ModalPortal, KepalaModal } from '@/components';
 import { ReviewForm, GuestUser } from './shared';
 
 export function ModalHapusMassalReview({ selectedIds, setSelectedIds, setBulkConfirm, setBulkDeleting, setSelectMode, setReviews, currentUser, notify }: {

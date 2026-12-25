@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { EntriPustaka } from '@/lib/pustaka';
+import type { EntriPustaka } from '@/lib/pustaka/inti';
 
 const API = '/api/tools-team/pustaka';
 interface HasilMuat { entri: EntriPustaka[]; bolehAtur: boolean; gagal: boolean }

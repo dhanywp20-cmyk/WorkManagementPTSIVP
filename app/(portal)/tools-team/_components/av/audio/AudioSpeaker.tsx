@@ -1,12 +1,12 @@
 'use client';
-import { useIsi } from '../../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/ui';
+import { useIsi } from '../../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/Ui';
 import { aksiLembar, lembarAV } from '../lembar';
 import { DenahSpeaker } from '../gambar/DenahSpeaker';
 import { seksiGambar } from '../gambar/ekspor';
-import { speakerPlafon, splMaks, splPadaJarak } from '@/lib/av/hitung';
-import { dayaUntukSPL } from '@/lib/av/audio-jaringan';
-import { angkaDari } from '@/lib/pustaka';
+import { speakerPlafon, splMaks, splPadaJarak } from '@/lib/av/hitung/inti';
+import { dayaUntukSPL } from '@/lib/av/audio/audio-jaringan';
+import { angkaDari } from '@/lib/pustaka/inti';
 import { PilihPustaka } from '../../pustaka/PilihPustaka';
 
 export function AudioSpeaker() {

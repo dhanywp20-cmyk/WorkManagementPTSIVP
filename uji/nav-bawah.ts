@@ -1,4 +1,4 @@
-import { LABEL_PENDEK, MENU_TETAP, PINTASAN_REQUEST, PRIORITAS_MENU, TOMBOL_TERLIHAT, bagiNav, jumlahLencana, sisipTengah, urutNav } from '../app/(portal)/dashboard/_components/nav-bawah';
+import { LABEL_PENDEK, MENU_TETAP, PINTASAN_REQUEST, PRIORITAS_MENU, TOMBOL_TERLIHAT, bagiNav, jumlahLencana, sisipTengah, urutNav } from '../app/(portal)/dashboard/_components/mobile/nav-bawah';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, catatan = '') {

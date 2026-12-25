@@ -1,13 +1,13 @@
 'use client';
 
-import { ListEmptyState } from '@/components/shared';
+import { ListEmptyState } from '@/components';
 import { CATEGORY_CONFIG } from '@/lib/jadwal/tampilan';
-import { TH, TD, SB, sb, avc, ini } from './bantu-halaman';
-import { Ikon } from '@/components/shared/Ikon';
+import { TH, TD, SB, sb, avc, ini } from './BantuHalaman';
+import { Ikon } from '@/components/ui/Ikon';
 import { type CSSProperties } from 'react';
-import { Paginasi } from '@/components/shared';
-import { useKonteksLaporan } from './konteks-laporan';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { Paginasi } from '@/components';
+import { useKonteksLaporan } from './KonteksLaporan';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export function DaftarLaporanHarian() {
   const k = useKonteksLaporan();

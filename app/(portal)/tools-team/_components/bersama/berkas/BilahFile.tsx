@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { FilePlus2, FolderOpen, Save, SaveAll } from 'lucide-react';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
+import { ConfirmDialog, type ConfirmState } from '@/components/dialog/ConfirmDialog';
 import type { Berkas } from './useBerkas';
 
 const kelasTombol = 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 bg-white hover:bg-slate-50 disabled:opacity-50';

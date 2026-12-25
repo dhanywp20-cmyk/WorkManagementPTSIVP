@@ -1,6 +1,6 @@
-import { esc } from '@/lib/lembar-cetak';
+import { esc } from '@/lib/dokumen/lembar-cetak';
 
-export * from '@/lib/lembar-cetak';
+export * from '@/lib/dokumen/lembar-cetak';
 
 export const rupiah = (v: number) => `Rp ${Math.round(v).toLocaleString('id-ID')}`;
 

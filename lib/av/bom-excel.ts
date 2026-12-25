@@ -1,5 +1,5 @@
-import type { Ekspor } from '@/lib/ekspor-tabel';
-import type { BarisBOM } from './hitung-bom';
+import type { Ekspor } from '@/lib/dokumen/ekspor-tabel';
+import type { BarisBOM } from './hitung/bom';
 
 export interface BarisBomExcel { no: number | ''; item: string; qty: number | ''; satuan: string; harga: number | ''; jumlah: number | ''; ket: string }
 

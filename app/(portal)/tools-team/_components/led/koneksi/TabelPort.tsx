@@ -1,5 +1,5 @@
 'use client';
-import { f } from '../../bersama/ui';
+import { f } from '../../bersama/Ui';
 import { namaCadangan, namaPort, warnaPort } from './data';
 import type { AlatRuangKoneksi } from './useRuangKoneksi';
 

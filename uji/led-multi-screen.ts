@@ -2,9 +2,9 @@ import { bersihkanKoneksi, KONEKSI_AWAL, type DataKoneksi, kodePort, rapikanManu
 import { susunMulti, teksRentangPort } from '../app/(portal)/tools-team/_components/led/koneksi/multi';
 import { svgKoneksiMulti } from '../app/(portal)/tools-team/_components/led/koneksi/svg';
 import { ringkasanKoneksiMulti, seksiCetakKoneksiMulti } from '../app/(portal)/tools-team/_components/led/koneksi/teks';
-import { svgLembar } from '../lib/lembar-svg';
+import { svgLembar } from '../lib/dokumen/lembar-svg';
 import { bersihkanLayar, bersihkanSpek, dayaUmum, layarBaru, susunanLayar, unitLED } from '../app/(portal)/tools-team/_components/led/layar';
-import { bomLED, MODUL_LED } from '../lib/av/hitung';
+import { bomLED, MODUL_LED } from '../lib/av/hitung/inti';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, catatan = '') {

@@ -1,4 +1,4 @@
-import { jendelaSupportTahap } from '@/app/(portal)/incentive-pts/_components/calc';
+import { jendelaSupportTahap } from '@/app/(portal)/incentive-pts/_components/perhitungan';
 
 const didalam = (t: string, r: { dari: string | null; sampai: string | null }) => {
   if (!t) return false;

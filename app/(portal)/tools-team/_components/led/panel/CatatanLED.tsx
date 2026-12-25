@@ -1,5 +1,5 @@
 'use client';
-import { f } from '../../bersama/ui';
+import { f } from '../../bersama/Ui';
 import { PER_M2 } from '../data';
 import type { AlatLED } from './alat';
 

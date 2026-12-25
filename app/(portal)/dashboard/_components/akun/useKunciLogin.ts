@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { adminBukaKunci, adminDaftarKunci } from '@/lib/admin-users';
-import { logAudit } from '@/lib/audit';
+import { adminBukaKunci, adminDaftarKunci } from '@/lib/pengguna/kelola-akun';
+import { logAudit } from '@/lib/audit/catat';
 import { getSession } from '@/lib/auth/sesi';
 
 type Notify = (type: 'success' | 'error', msg: string) => void;

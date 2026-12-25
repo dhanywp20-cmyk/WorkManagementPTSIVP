@@ -1,13 +1,13 @@
 'use client';
 import { bukaCetak, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
-import { svgLembar } from '@/lib/lembar-svg';
+import { svgLembar } from '@/lib/dokumen/lembar-svg';
 import { merek } from '@/lib/merek/inti';
-import { f } from '../bersama/ui';
+import { f } from '../bersama/Ui';
 import { ringkasanDaya, seksiCetakDaya } from './daya/teks';
 import { ringkasanKoneksiMulti, seksiCetakKoneksiMulti } from './koneksi/teks';
-import { KECERAHAN } from '@/lib/av/hitung';
+import { KECERAHAN } from '@/lib/av/hitung/inti';
 import { rupiah } from './data';
-import { seksiPanggung } from './panggung/seksiPanggung';
+import { seksiPanggung } from './panggung/seksi-panggung';
 import { isiLembarBom } from '../bersama/TabelBom';
 import type { KeadaanLED } from './useKeadaanLED';
 

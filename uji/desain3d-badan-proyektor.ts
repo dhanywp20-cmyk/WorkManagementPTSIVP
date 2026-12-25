@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import {
   badanDariKatalog, bendaBaru, ke2D, ke3D, kedalamanDari, lensaDatar, lensaProyektor, pasangBadan, tampak2D, titikBadan, type Benda, type ModelTdc, type Ruang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { isiTampak2D, OPSI_2D_PENUH, tinggiPas } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svgTampak2D';
+import { isiTampak2D, OPSI_2D_PENUH, tinggiPas } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svg-tampak-2d';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };

@@ -1,5 +1,5 @@
 'use client';
-import type { EntriPustaka } from '@/lib/pustaka';
+import type { EntriPustaka } from '@/lib/pustaka/inti';
 import { usePustaka } from './usePustaka';
 
 export function PilihPustaka({ jenis, onPilih, label = 'Isi dari Pustaka', saring }: {

@@ -5,7 +5,7 @@
     "props": 25
   },
   "berkas": {
-    "app/(portal)/_kerangka/daftar-menu.tsx": {
+    "app/(portal)/_kerangka/DaftarMenu.tsx": {
       "baris": 117,
       "barisPanjang": 13,
       "propsMaks": 2
@@ -50,6 +50,21 @@
       "barisPanjang": 2,
       "propsMaks": 9
     },
+    "app/(portal)/dashboard/_components/admin/AdminPanelModal.tsx": {
+      "baris": 276,
+      "barisPanjang": 8,
+      "propsMaks": 3
+    },
+    "app/(portal)/dashboard/_components/admin/KeamananInline.tsx": {
+      "baris": 106,
+      "barisPanjang": 1,
+      "propsMaks": 2
+    },
+    "app/(portal)/dashboard/_components/akun/AccountSettingsInline.tsx": {
+      "baris": 372,
+      "barisPanjang": 6,
+      "propsMaks": 15
+    },
     "app/(portal)/dashboard/_components/akun/FormEditAkunInline.tsx": {
       "baris": 231,
       "barisPanjang": 7,
@@ -60,40 +75,30 @@
       "barisPanjang": 5,
       "propsMaks": 2
     },
-    "app/(portal)/dashboard/_components/modal-admin-panel.tsx": {
-      "baris": 276,
-      "barisPanjang": 8,
-      "propsMaks": 3
-    },
-    "app/(portal)/dashboard/_components/modal-akun.tsx": {
-      "baris": 372,
-      "barisPanjang": 6,
-      "propsMaks": 15
-    },
-    "app/(portal)/dashboard/_components/modal-integrasi.tsx": {
-      "baris": 310,
-      "barisPanjang": 3,
-      "propsMaks": 15
-    },
-    "app/(portal)/dashboard/_components/modal-keamanan.tsx": {
-      "baris": 106,
-      "barisPanjang": 1,
-      "propsMaks": 2
-    },
-    "app/(portal)/dashboard/_components/modal-merek.tsx": {
-      "baris": 300,
-      "barisPanjang": 1,
-      "propsMaks": 5
-    },
-    "app/(portal)/dashboard/_components/modal-user.tsx": {
+    "app/(portal)/dashboard/_components/akun/UserManagementModal.tsx": {
       "baris": 366,
       "barisPanjang": 3,
       "propsMaks": 16
     },
-    "app/(portal)/dashboard/_components/NavBawahMobile.tsx": {
+    "app/(portal)/dashboard/_components/integrasi/IntegrasiInline.tsx": {
+      "baris": 310,
+      "barisPanjang": 3,
+      "propsMaks": 15
+    },
+    "app/(portal)/dashboard/_components/merek/MerekSettingInline.tsx": {
+      "baris": 300,
+      "barisPanjang": 1,
+      "propsMaks": 5
+    },
+    "app/(portal)/dashboard/_components/mobile/NavBawahMobile.tsx": {
       "baris": 88,
       "barisPanjang": 1,
       "propsMaks": 3
+    },
+    "app/(portal)/dashboard/_components/notifikasi/useMuatNotifikasi.ts": {
+      "baris": 393,
+      "barisPanjang": 3,
+      "propsMaks": 0
     },
     "app/(portal)/dashboard/_components/pengguna/TabAtasanInline.tsx": {
       "baris": 83,
@@ -110,12 +115,7 @@
       "barisPanjang": 1,
       "propsMaks": 2
     },
-    "app/(portal)/dashboard/_components/useMuatNotifikasi.ts": {
-      "baris": 393,
-      "barisPanjang": 3,
-      "propsMaks": 0
-    },
-    "app/(portal)/form-require-project/_components/DaftarRequest.tsx": {
+    "app/(portal)/form-require-project/_components/daftar/DaftarRequest.tsx": {
       "baris": 234,
       "barisPanjang": 1,
       "propsMaks": 1
@@ -150,6 +150,16 @@
       "barisPanjang": 2,
       "propsMaks": 0
     },
+    "app/(portal)/form-require-project/_components/detail/ModalDetailRequest.tsx": {
+      "baris": 254,
+      "barisPanjang": 4,
+      "propsMaks": 15
+    },
+    "app/(portal)/form-require-project/_components/detail/ModalEditForm.tsx": {
+      "baris": 302,
+      "barisPanjang": 3,
+      "propsMaks": 2
+    },
     "app/(portal)/form-require-project/_components/detail/PanelChatDetail.tsx": {
       "baris": 147,
       "barisPanjang": 4,
@@ -160,52 +170,42 @@
       "barisPanjang": 5,
       "propsMaks": 3
     },
+    "app/(portal)/form-require-project/_components/detail/RoomSection.tsx": {
+      "baris": 316,
+      "barisPanjang": 7,
+      "propsMaks": 3
+    },
     "app/(portal)/form-require-project/_components/form-baru/FormRuanganUtama.tsx": {
       "baris": 345,
       "barisPanjang": 19,
       "propsMaks": 3
+    },
+    "app/(portal)/form-require-project/_components/form-baru/NewFormModal.tsx": {
+      "baris": 187,
+      "barisPanjang": 1,
+      "propsMaks": 21
     },
     "app/(portal)/form-require-project/_components/halaman/KontenHalamanRequest.tsx": {
       "baris": 151,
       "barisPanjang": 2,
       "propsMaks": 14
     },
-    "app/(portal)/form-require-project/_components/ModalDetailRequest.tsx": {
-      "baris": 254,
-      "barisPanjang": 4,
-      "propsMaks": 15
-    },
-    "app/(portal)/form-require-project/_components/ModalEditForm.tsx": {
-      "baris": 302,
-      "barisPanjang": 3,
-      "propsMaks": 2
-    },
-    "app/(portal)/form-require-project/_components/Modals-RoomSection.tsx": {
-      "baris": 316,
-      "barisPanjang": 7,
-      "propsMaks": 3
-    },
-    "app/(portal)/form-require-project/_components/Modals.tsx": {
-      "baris": 187,
-      "barisPanjang": 1,
-      "propsMaks": 21
-    },
-    "app/(portal)/form-require-project/_components/useAksiPersetujuan.ts": {
+    "app/(portal)/form-require-project/_components/hooks/useAksiPersetujuan.ts": {
       "baris": 226,
       "barisPanjang": 2,
       "propsMaks": 0
     },
-    "app/(portal)/form-require-project/_components/useEditRequest.ts": {
+    "app/(portal)/form-require-project/_components/hooks/useEditRequest.ts": {
       "baris": 273,
       "barisPanjang": 3,
       "propsMaks": 0
     },
-    "app/(portal)/form-require-project/_components/useKirimRequest.ts": {
+    "app/(portal)/form-require-project/_components/hooks/useKirimRequest.ts": {
       "baris": 344,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/form-require-project/_components/usePesanLampiran.ts": {
+    "app/(portal)/form-require-project/_components/hooks/usePesanLampiran.ts": {
       "baris": 156,
       "barisPanjang": 2,
       "propsMaks": 0
@@ -225,70 +225,55 @@
       "barisPanjang": 4,
       "propsMaks": 3
     },
-    "app/(portal)/incentive-pts/_components/DaftarProyekInsentifHP.tsx": {
+    "app/(portal)/incentive-pts/_components/hooks/useTahapanInsentif.ts": {
+      "baris": 205,
+      "barisPanjang": 1,
+      "propsMaks": 0
+    },
+    "app/(portal)/incentive-pts/_components/proyek/DaftarProyekInsentifHP.tsx": {
       "baris": 84,
       "barisPanjang": 2,
       "propsMaks": 2
     },
-    "app/(portal)/incentive-pts/_components/TabelProyekInsentif.tsx": {
+    "app/(portal)/incentive-pts/_components/proyek/TabelProyekInsentif.tsx": {
       "baris": 228,
       "barisPanjang": 3,
       "propsMaks": 3
-    },
-    "app/(portal)/incentive-pts/_components/useTahapanInsentif.ts": {
-      "baris": 205,
-      "barisPanjang": 1,
-      "propsMaks": 0
     },
     "app/(portal)/incentive-pts/page.tsx": {
       "baris": 289,
       "barisPanjang": 2,
       "propsMaks": 11
     },
-    "app/(portal)/kpi-team/_components/BagianPenilaianKPI.tsx": {
-      "baris": 166,
-      "barisPanjang": 2,
-      "propsMaks": 4
-    },
-    "app/(portal)/kpi-team/_components/useAuditKPI.ts": {
+    "app/(portal)/kpi-team/_components/hooks/useAuditKPI.ts": {
       "baris": 72,
       "barisPanjang": 1,
       "propsMaks": 0
+    },
+    "app/(portal)/kpi-team/_components/penilaian/BagianPenilaianKPI.tsx": {
+      "baris": 166,
+      "barisPanjang": 2,
+      "propsMaks": 4
     },
     "app/(portal)/kpi-team/page.tsx": {
       "baris": 167,
       "barisPanjang": 2,
       "propsMaks": 17
     },
-    "app/(portal)/learning-center/_components/HistoryPage.tsx": {
-      "baris": 104,
-      "barisPanjang": 1,
-      "propsMaks": 4
-    },
-    "app/(portal)/learning-center/_components/IsiBankSoal.tsx": {
-      "baris": 190,
-      "barisPanjang": 1,
-      "propsMaks": 17
-    },
-    "app/(portal)/learning-center/_components/KepalaTambahSoal.tsx": {
-      "baris": 62,
-      "barisPanjang": 1,
-      "propsMaks": 1
-    },
     "app/(portal)/learning-center/_components/kuis/IsiSoalKuis.tsx": {
       "baris": 141,
       "barisPanjang": 3,
       "propsMaks": 2
     },
-    "app/(portal)/learning-center/_components/MyQuizPage.tsx": {
+    "app/(portal)/learning-center/_components/kuis/MyQuizPage.tsx": {
       "baris": 336,
       "barisPanjang": 1,
       "propsMaks": 13
     },
-    "app/(portal)/learning-center/_components/QuestionsPage.tsx": {
-      "baris": 383,
-      "barisPanjang": 3,
-      "propsMaks": 16
+    "app/(portal)/learning-center/_components/penilaian/HistoryPage.tsx": {
+      "baris": 104,
+      "barisPanjang": 1,
+      "propsMaks": 4
     },
     "app/(portal)/learning-center/_components/sesi/FormSesi.tsx": {
       "baris": 298,
@@ -300,7 +285,7 @@
       "barisPanjang": 1,
       "propsMaks": 3
     },
-    "app/(portal)/learning-center/_components/SessionsPage.tsx": {
+    "app/(portal)/learning-center/_components/sesi/SessionsPage.tsx": {
       "baris": 358,
       "barisPanjang": 3,
       "propsMaks": 19
@@ -310,12 +295,27 @@
       "barisPanjang": 2,
       "propsMaks": 2
     },
-    "app/(portal)/learning-center/_components/useBuatSoal.ts": {
+    "app/(portal)/learning-center/_components/soal/IsiBankSoal.tsx": {
+      "baris": 190,
+      "barisPanjang": 1,
+      "propsMaks": 17
+    },
+    "app/(portal)/learning-center/_components/soal/KepalaTambahSoal.tsx": {
+      "baris": 62,
+      "barisPanjang": 1,
+      "propsMaks": 1
+    },
+    "app/(portal)/learning-center/_components/soal/QuestionsPage.tsx": {
+      "baris": 383,
+      "barisPanjang": 3,
+      "propsMaks": 16
+    },
+    "app/(portal)/learning-center/_components/soal/useBuatSoal.ts": {
       "baris": 168,
       "barisPanjang": 2,
       "propsMaks": 0
     },
-    "app/(portal)/learning-center/_components/useKelolaSoal.ts": {
+    "app/(portal)/learning-center/_components/soal/useKelolaSoal.ts": {
       "baris": 101,
       "barisPanjang": 2,
       "propsMaks": 0
@@ -330,77 +330,77 @@
       "barisPanjang": 5,
       "propsMaks": 6
     },
-    "app/(portal)/reminder-schedule/_components/FilterBar.tsx": {
+    "app/(portal)/reminder-schedule/_components/daftar/FilterBar.tsx": {
       "baris": 178,
       "barisPanjang": 9,
       "propsMaks": 2
     },
-    "app/(portal)/reminder-schedule/_components/KepalaJadwal.tsx": {
+    "app/(portal)/reminder-schedule/_components/daftar/KepalaJadwal.tsx": {
       "baris": 71,
       "barisPanjang": 1,
       "propsMaks": 2
     },
-    "app/(portal)/reminder-schedule/_components/ModePenyelesaianPanel.tsx": {
+    "app/(portal)/reminder-schedule/_components/detail/ModePenyelesaianPanel.tsx": {
       "baris": 184,
       "barisPanjang": 1,
       "propsMaks": 2
     },
-    "app/(portal)/reminder-schedule/_components/ReminderDetailPopup.tsx": {
+    "app/(portal)/reminder-schedule/_components/detail/ReminderDetailPopup.tsx": {
       "baris": 323,
       "barisPanjang": 1,
       "propsMaks": 6
     },
-    "app/(portal)/reminder-schedule/_components/useAksiStatus.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useAksiStatus.ts": {
       "baris": 190,
       "barisPanjang": 3,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useAlurPersetujuan.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useAlurPersetujuan.ts": {
       "baris": 148,
       "barisPanjang": 3,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useModePenyelesaian.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useModePenyelesaian.ts": {
       "baris": 101,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/usePersetujuanAdmin.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/usePersetujuanAdmin.ts": {
       "baris": 277,
       "barisPanjang": 2,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useSimpanJadwal.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useSimpanJadwal.ts": {
       "baris": 300,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useStateApproval.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useStateApproval.ts": {
       "baris": 31,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useStateModePenyelesaian.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useStateModePenyelesaian.ts": {
       "baris": 23,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useTinjauInternal.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useTinjauInternal.ts": {
       "baris": 160,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useTurunanJadwal.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useTurunanJadwal.ts": {
       "baris": 85,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/reminder-schedule/_components/useUbahStatus.ts": {
+    "app/(portal)/reminder-schedule/_components/hooks/useUbahStatus.ts": {
       "baris": 106,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/tech-note/_components/bagian-tech-note.tsx": {
+    "app/(portal)/tech-note/_components/BagianTechNote.tsx": {
       "baris": 389,
       "barisPanjang": 2,
       "propsMaks": 22
@@ -415,55 +415,55 @@
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/ticketing/_components/FilterBar.tsx": {
+    "app/(portal)/ticketing/_components/daftar/FilterBar.tsx": {
       "baris": 194,
       "barisPanjang": 4,
       "propsMaks": 2
     },
-    "app/(portal)/ticketing/_components/KepalaTicketing.tsx": {
+    "app/(portal)/ticketing/_components/daftar/KepalaTicketing.tsx": {
       "baris": 92,
       "barisPanjang": 2,
       "propsMaks": 1
     },
-    "app/(portal)/ticketing/_components/NewTicketModal.tsx": {
-      "baris": 202,
-      "barisPanjang": 2,
-      "propsMaks": 14
-    },
-    "app/(portal)/ticketing/_components/StatsSection.tsx": {
+    "app/(portal)/ticketing/_components/daftar/StatsSection.tsx": {
       "baris": 90,
       "barisPanjang": 8,
       "propsMaks": 6
     },
-    "app/(portal)/ticketing/_components/TicketDetailPopup.tsx": {
-      "baris": 133,
-      "barisPanjang": 1,
-      "propsMaks": 6
-    },
-    "app/(portal)/ticketing/_components/TicketListBody.tsx": {
+    "app/(portal)/ticketing/_components/daftar/TicketListBody.tsx": {
       "baris": 334,
       "barisPanjang": 1,
       "propsMaks": 2
     },
-    "app/(portal)/ticketing/_components/useBuatTicket.ts": {
+    "app/(portal)/ticketing/_components/detail/TicketDetailPopup.tsx": {
+      "baris": 133,
+      "barisPanjang": 1,
+      "propsMaks": 6
+    },
+    "app/(portal)/ticketing/_components/hooks/useBuatTicket.ts": {
       "baris": 248,
       "barisPanjang": 3,
       "propsMaks": 0
     },
-    "app/(portal)/ticketing/_components/useBukaTicket.ts": {
+    "app/(portal)/ticketing/_components/hooks/useBukaTicket.ts": {
       "baris": 95,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/ticketing/_components/useTambahAktivitas.ts": {
+    "app/(portal)/ticketing/_components/hooks/useTambahAktivitas.ts": {
       "baris": 310,
       "barisPanjang": 2,
       "propsMaks": 0
     },
-    "app/(portal)/ticketing/_components/useTolakBukaUlang.ts": {
+    "app/(portal)/ticketing/_components/hooks/useTolakBukaUlang.ts": {
       "baris": 191,
       "barisPanjang": 1,
       "propsMaks": 0
+    },
+    "app/(portal)/ticketing/_components/tiket-baru/NewTicketModal.tsx": {
+      "baris": 202,
+      "barisPanjang": 2,
+      "propsMaks": 14
     },
     "app/(portal)/ticketing/page.tsx": {
       "baris": 285,
@@ -510,12 +510,12 @@
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/tools-team/_components/desain3d/mesin/alatBantu.ts": {
+    "app/(portal)/tools-team/_components/desain3d/mesin/alat-bantu.ts": {
       "baris": 163,
       "barisPanjang": 1,
       "propsMaks": 0
     },
-    "app/(portal)/tools-team/_components/desain3d/mesin/sinar.ts": {
+    "app/(portal)/tools-team/_components/desain3d/mesin/cahaya/sinar.ts": {
       "baris": 386,
       "barisPanjang": 2,
       "propsMaks": 0
@@ -524,6 +524,11 @@
       "baris": 121,
       "barisPanjang": 2,
       "propsMaks": 0
+    },
+    "app/(portal)/tools-team/_components/desain3d/panel/alat/KontrolKanvas.tsx": {
+      "baris": 101,
+      "barisPanjang": 1,
+      "propsMaks": 3
     },
     "app/(portal)/tools-team/_components/desain3d/panel/benda/AturAudio.tsx": {
       "baris": 98,
@@ -535,22 +540,17 @@
       "barisPanjang": 3,
       "propsMaks": 5
     },
-    "app/(portal)/tools-team/_components/desain3d/panel/InfoProyektor.tsx": {
+    "app/(portal)/tools-team/_components/desain3d/panel/info/InfoProyektor.tsx": {
       "baris": 266,
       "barisPanjang": 4,
       "propsMaks": 4
     },
-    "app/(portal)/tools-team/_components/desain3d/panel/KartuKabel.tsx": {
+    "app/(portal)/tools-team/_components/desain3d/panel/info/KartuKabel.tsx": {
       "baris": 58,
       "barisPanjang": 1,
       "propsMaks": 2
     },
-    "app/(portal)/tools-team/_components/desain3d/panel/KontrolKanvas.tsx": {
-      "baris": 101,
-      "barisPanjang": 1,
-      "propsMaks": 3
-    },
-    "app/(portal)/tools-team/_components/desain3d/panel/ModalSimpan.tsx": {
+    "app/(portal)/tools-team/_components/desain3d/panel/modal/ModalSimpan.tsx": {
       "baris": 98,
       "barisPanjang": 1,
       "propsMaks": 4
@@ -605,7 +605,7 @@
       "barisPanjang": 2,
       "propsMaks": 0
     },
-    "components/shared/MiniPieChart.tsx": {
+    "components/grafik/MiniPieChart.tsx": {
       "baris": 175,
       "barisPanjang": 1,
       "propsMaks": 6

@@ -1,4 +1,4 @@
-import { blokTerlihat, geserKeTerlihat, kotakTerlihat, type BlokTeks } from '../app/(portal)/tools-team/_components/desain3d/mesin/teksCahaya';
+import { blokTerlihat, geserKeTerlihat, kotakTerlihat, type BlokTeks } from '../app/(portal)/tools-team/_components/desain3d/mesin/cahaya/teks-cahaya';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };

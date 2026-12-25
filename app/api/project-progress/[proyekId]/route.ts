@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { NO_STORE, akunAdmin, ambilAkun, galat, muatProyek, tokenBaru } from '@/lib/checklist/server';
 import { isianProyek, statusProyek } from '@/lib/checklist/isian';
-import { rapikanLatarShare } from '@/lib/share-latar';
+import { rapikanLatarShare } from '@/lib/proyek/share-latar';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;

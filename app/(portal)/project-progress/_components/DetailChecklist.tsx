@@ -1,19 +1,19 @@
 'use client';
 import { Pencil, RefreshCw, Trash2 } from 'lucide-react';
-import { ConfirmDialog, Modal, TombolModal } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { ConfirmDialog, Modal, TombolModal } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import { BATAS, formatWaktu, keadaanJadwal, type ChecklistAnggota, type ChecklistBagian, type ChecklistItem } from '@/lib/checklist/inti';
-import { ModalKendala, TEMA } from './tampilan';
+import { ModalKendala, TEMA } from './Tampilan';
 import { LipatRingkasan, RingkasanChecklist, adaRingkasanChecklist } from './ringkasan/Ringkasan';
 import { ModalImpor } from './ModalImpor';
 import { ModalShare } from './ModalShare';
 import { PilihAnggota, type CalonAnggota } from './PilihAnggota';
 import { ModalSalinChecklist, type ProyekPilihan } from './FormProyek';
-import { BilahSimpan } from './tertunda';
+import { BilahSimpan } from './BilahSimpan';
 import { useDetailChecklist } from './useDetailChecklist';
 import { RingkasanDetailChecklist } from './RingkasanDetailChecklist';
 import { KepalaDetailChecklist } from './KepalaDetailChecklist';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export type FormItem = { mode: 'tambah' | 'ubah'; bagianId: string; item?: ChecklistItem; teks: string; kelompok: string; catatan: string };
 export type FormBagian = { bagian: ChecklistBagian | null; judul: string; catatan: string };

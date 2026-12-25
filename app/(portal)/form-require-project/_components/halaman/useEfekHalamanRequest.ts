@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { User, ProjectRequest, ProjectMessage } from '../shared';
-import { tabTampak } from '@/lib/tab-tampak';
+import { tabTampak } from '@/lib/tampilan/tab-tampak';
 
 export interface EfekHalamanRequestKonteks {
   activeRequestIdRef: import("react").RefObject<string | null>;

@@ -1,19 +1,19 @@
 'use client';
 
-import { useDaftarPilihan } from '@/lib/daftar-pilihan';
+import { useDaftarPilihan } from '@/lib/pengaturan/daftar-pilihan';
 import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
-import { cocokPilihan } from '@/lib/pilihan-ganda';
-import { isPimpinan } from '@/lib/pimpinan';
+import { supabase } from '@/lib/supabase/klien';
+import { cocokPilihan } from '@/lib/kuis/pilihan-ganda';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { namaKelompokPTSDitugaskan } from '@/lib/kelompok/inti';
-import { usePaginasi } from '@/components/shared';
+import { usePaginasi } from '@/components';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
 import { User, MovementLog, COLORS, fmtDate } from './shared';
-import { logAudit } from '@/lib/audit';
-import { hasFullAccess } from '@/lib/constants';
-import { loadXLSX, type PustakaXlsx } from '@/lib/xlsx-loader';
-import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { logAudit } from '@/lib/audit/catat';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { loadXLSX, type PustakaXlsx } from '@/lib/dokumen/xlsx-loader';
+import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 
 export function useUnitMovement() {
   const daftarEvent = useDaftarPilihan('unit-event');

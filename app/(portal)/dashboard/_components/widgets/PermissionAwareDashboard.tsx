@@ -3,20 +3,20 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { User } from '../shared';
 import { WIDGETS } from './Widgets';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { useKelompok } from '@/lib/kelompok/inti';
 import { AnalyticsPlatform, type Tab as AnalyticsTab } from '@/app/analytics-dashboard/_components/AnalyticsPlatform';
-import { Ikon } from '@/components/shared/Ikon';
-import { LoadingScreen } from '@/components/shared/LoadingScreen';
-import { hasFullAccess } from '@/lib/constants';
+import { Ikon } from '@/components/ui/Ikon';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import PanelAgenda, { type RingkasAgenda } from '../workcenter/PanelAgenda';
 import { IsiBeranda } from '../beranda/IsiBeranda';
 import { muatDasborWidget, useDasborWidget } from '../beranda/useDasborWidget';
 import { KonteksGerbang, useGerbangData } from '../beranda/kesiapan';
 import { useSkalaMuat, type OpsiSkalaMuat } from '../beranda/useSkalaMuat';
 import { KepalaSuperApp } from '../beranda/KepalaSuperApp';
-import type { MenuNav } from '../nav-bawah';
+import type { MenuNav } from '../mobile/nav-bawah';
 
 const SIZE_SPAN: Record<string, string> = {
   lg: 'sm:col-span-2 lg:col-span-2',

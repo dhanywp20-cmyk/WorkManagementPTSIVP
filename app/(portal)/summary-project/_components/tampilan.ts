@@ -1,5 +1,5 @@
-import type { RingkasanProject } from '@/lib/summary-project';
-import { WARNA, warnaUntukStatus } from '@/lib/desain';
+import type { RingkasanProject } from '@/lib/proyek/ringkasan';
+import { WARNA, warnaUntukStatus } from '@/lib/tampilan/token';
 
 export type AktivitasTipe = 'schedule' | 'ticket' | 'design' | 'review';
 

@@ -11,15 +11,15 @@ function semua(dir: string): string[] {
   });
 }
 const KECUALI = ['_kerangka/LayarMasuk.tsx'];
-const KECUALI_TUTUP = ['dashboard/_components/modal-profil.tsx'];
+const KECUALI_TUTUP = ['dashboard/_components/profil/UserProfileModal.tsx'];
 const ditulis = (f: string, daftar: string[]) => daftar.some(k => f.replace(/\\/g, '/').endsWith(k));
 const berkas = semua('app/(portal)').filter(f => !ditulis(f, KECUALI)).map(f => ({ f, s: readFileSync(f, 'utf8') }));
 
 console.log('\n1. Kerangka bersama');
-const modal = readFileSync('components/shared/Modal.tsx', 'utf8');
+const modal = readFileSync('components/dialog/Modal.tsx', 'utf8');
 cek('KepalaModal dipakai Modal sendiri (satu sumber kepala)', /<KepalaModal judul=\{judul\}/.test(modal) && /export function KepalaModal/.test(modal));
 cek('kelas tombol baku ada di globals.css', /\.tombol-utama \{[^}]*--merek-utama/.test(bacaGaya()) && /\.tombol-kedua/.test(bacaGaya()) && /\.tombol-bahaya/.test(bacaGaya()));
-const formActions = readFileSync('components/shared/FormActions.tsx', 'utf8');
+const formActions = readFileSync('components/formulir/FormActions.tsx', 'utf8');
 cek('tombol kirim form selalu warna merek', /var\(--merek-utama\), var\(--merek-utama-2\)/.test(formActions) && !/background: gradient/.test(formActions));
 const pakaiGradien = berkas.filter(x => /<SubmitFormButton[\s\S]{0,400}?gradient=/.test(x.s)).map(x => x.f);
 cek('tidak ada menu yang memberi warna sendiri pada tombol kirim form', pakaiGradien.length === 0, pakaiGradien.join(', '));
@@ -34,13 +34,13 @@ cek('tombol tutup baku (bukan putih-transparan di kepala berwarna)', tutupLama.l
 
 console.log('\n3. Menu utama memakai Modal / KepalaModal');
 const WAJIB: Record<string, RegExp> = {
-  'ticketing/_components/NewTicketModal.tsx': /<Modal buka/,
-  'ticketing/_components/AdminEditModal.tsx': /<Modal buka/,
-  'reminder-schedule/_components/ReminderFormModal.tsx': /<KepalaModal/,
-  'reminder-schedule/_components/RescheduleModal.tsx': /<Modal buka/,
-  'form-require-project/_components/Modals.tsx': /<KepalaModal/,
+  'ticketing/_components/tiket-baru/NewTicketModal.tsx': /<Modal buka/,
+  'ticketing/_components/detail/AdminEditModal.tsx': /<Modal buka/,
+  'reminder-schedule/_components/formulir/ReminderFormModal.tsx': /<KepalaModal/,
+  'reminder-schedule/_components/modal/RescheduleModal.tsx': /<Modal buka/,
+  'form-require-project/_components/form-baru/NewFormModal.tsx': /<KepalaModal/,
   'form-review/_components/ModalFormReview.tsx': /<KepalaModal/,
-  'incentive-pts/_components/ModalKonfirmBatch.tsx': /<Modal buka/,
+  'incentive-pts/_components/modal/ModalKonfirmBatch.tsx': /<Modal buka/,
 };
 for (const [f, re] of Object.entries(WAJIB)) cek(f, re.test(readFileSync(`app/(portal)/${f}`, 'utf8')));
 

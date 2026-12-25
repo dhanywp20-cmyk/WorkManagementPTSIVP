@@ -1,16 +1,16 @@
 import ExcelJS from 'exceljs';
 import { bersihkanDok, dokBaru, kabelBaru, perangkatBaru, teksBaru } from '../lib/sld/dok';
-import { pakaiSheet2, pakaiSheet3 } from '../lib/sld/ekspor';
-import { bukuExcel, type MasukanExcel } from '../lib/sld/excel';
-import { geometri } from '../lib/sld/geometri';
-import { svgKabel } from '../lib/sld/lembar1';
+import { pakaiSheet2, pakaiSheet3 } from '../lib/sld/ekspor/inti';
+import { bukuExcel, type MasukanExcel } from '../lib/sld/ekspor/excel';
+import { geometri } from '../lib/sld/gambar/geometri';
+import { svgKabel } from '../lib/sld/gambar/lembar-1';
 import { aturKunci, kelompokkan, perluasGrup, pisahkan, terkunci } from '../lib/sld/kelompok';
 import { posisiAwal, salinObjek, tempelKlip } from '../lib/sld/pilih';
 import { areaPerangkat, geserUlang, hubungkanBanyak, sudahTersambung, tambahTerhubung } from '../lib/sld/sambung-cepat';
 import { areaDok } from '../lib/sld/tipe';
-import { bersihkanGayaUjung, keduaUjung, panahVisio, ujungAkhir, ujungAwal } from '../lib/sld/ujung-garis';
-import { buatVsdx } from '../lib/sld/vsdx';
-import { bacaZip } from '../lib/sld/zip';
+import { bersihkanGayaUjung, keduaUjung, panahVisio, ujungAkhir, ujungAwal } from '../lib/sld/gambar/ujung-garis';
+import { buatVsdx } from '../lib/sld/ekspor/vsdx';
+import { bacaZip } from '../lib/sld/ekspor/zip';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

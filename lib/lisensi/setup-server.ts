@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import type { getAdminClient } from '@/lib/supabase-admin';
+import type { getAdminClient } from '@/lib/supabase/admin';
 import { KUNCI_MEREK } from '@/lib/merek/bawaan';
 import { LABEL_ALASAN } from './inti';
 import { KUNCI_SETELAN_LISENSI, lupakanLisensi, periksaKunci } from './server';

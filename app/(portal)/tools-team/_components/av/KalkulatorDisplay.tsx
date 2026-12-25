@@ -1,18 +1,18 @@
 'use client';
-import { useIsi } from '../bersama/berkas/isian';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
 
-import { Angka, Catatan, f, Kartu, kelasInput, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/ui';
+import { Angka, Catatan, f, Kartu, kelasInput, Nilai, Pilih, Segmen, TombolSalin } from '../bersama/Ui';
 import { bukaCetak, diagramSusunan, type Info, type Lembar, namaBerkas, unduhLembarPNG } from '../bersama/cetak';
 import { isiLembarBom, TabelBom, teksBarisBom } from '../bersama/TabelBom';
 import { KirimAlat } from '../bersama/KirimAlat';
 import { usePustaka } from '../pustaka/usePustaka';
-import { PANEL_VIDEOWALL, videowallUntuk } from '@/lib/av/layar-proyektor';
-import { totalPenawaran, type JenisPandang, ukuranDariDiagonal } from '@/lib/av/hitung';
+import { PANEL_VIDEOWALL, videowallUntuk } from '@/lib/av/proyektor/layar-proyektor';
+import { totalPenawaran, type JenisPandang, ukuranDariDiagonal } from '@/lib/av/hitung/inti';
 import {
   bomIFP, bomVideowall, dayaIFP, dayaVideowall, IFP_BAWAAN, type MasukanIFP, type MasukanVideowall, PASANG_VIDEOWALL,
   type PasangVideowall, saranIFP, SINYAL_VIDEOWALL, type SinyalVideowall, USB_PASIF_MAKS_M, WATT_PANEL_BAWAAN,
-} from '@/lib/av/hitung-display';
-import { angkaDari, teksDari } from '@/lib/pustaka';
+} from '@/lib/av/hitung/display';
+import { angkaDari, teksDari } from '@/lib/pustaka/inti';
 import { GambarPandang } from './gambar/GambarPandang';
 import { GambarVideowall } from './gambar/GambarVideowall';
 import { seksiGambar } from './gambar/ekspor';

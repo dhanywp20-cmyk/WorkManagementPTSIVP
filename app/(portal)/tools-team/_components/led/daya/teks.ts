@@ -1,5 +1,5 @@
 import { esc, type Seksi } from '../../bersama/cetak';
-import { f } from '../../bersama/ui';
+import { f } from '../../bersama/Ui';
 import { type DataDaya, type PengaturanDaya, susunDaya } from './data';
 import { svgDaya } from './svg';
 

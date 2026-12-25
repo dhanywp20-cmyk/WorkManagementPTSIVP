@@ -1,6 +1,6 @@
 'use client';
-import { LABEL_JENIS } from '@/lib/av/referensi-butir';
-import { idBaris } from './komponen';
+import { LABEL_JENIS } from '@/lib/av/led/referensi-butir';
+import { idBaris } from './Komponen';
 import type { ReferensiLED } from './useReferensiLED';
 
 const tombol = 'rounded-lg border border-rose-300 bg-white px-2 py-1 text-[12px] font-bold text-rose-800 hover:bg-rose-100';

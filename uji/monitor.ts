@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { tokenCocok, bentukCron, jawabMonitor, kumpulkanMonitor, PANJANG_TOKEN_MIN } from '../lib/monitor';
-import { catatCron, type JejakCron } from '../lib/cron-catat';
+import { tokenCocok, bentukCron, jawabMonitor, kumpulkanMonitor, PANJANG_TOKEN_MIN } from '../lib/sistem/monitor';
+import { catatCron, type JejakCron } from '../lib/sistem/cron-catat';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, detail = '') {

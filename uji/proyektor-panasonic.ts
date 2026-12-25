@@ -2,7 +2,7 @@ import {
   batasShift, bendaBaru, isiDariPustaka, jarakUntukLebar, keDunia, keGambar, kontrasProyektor, lebarGambarDi, lensaDari,
   lensaProyektor, luminanceDari, proyektorKeLayar, rasioGambarProyektor, sinarProyektor, type Benda, type Ruang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import type { EntriPustaka } from '../lib/pustaka';
+import type { EntriPustaka } from '../lib/pustaka/inti';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, catatan = '') {

@@ -1,4 +1,4 @@
-import { tanggalLokal } from '../lib/tanggal-lokal';
+import { tanggalLokal } from '../lib/umum/tanggal-lokal';
 import { getPeriodRange } from '../app/(portal)/kpi-team/_components/shared';
 
 process.env.TZ = 'Asia/Jakarta';

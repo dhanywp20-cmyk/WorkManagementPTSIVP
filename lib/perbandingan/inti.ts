@@ -1,4 +1,4 @@
-import { PERAN_INTERNAL } from '@/lib/peran';
+import { PERAN_INTERNAL } from '@/lib/pengguna/peran';
 
 export const MIN_PRODUK = 2, MAKS_PRODUK = 4;
 export const MAKS_BYTE_BERKAS = 25_000_000, MAKS_BYTE_TOTAL = 60_000_000;

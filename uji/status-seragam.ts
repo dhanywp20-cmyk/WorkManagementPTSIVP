@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { warnaUntukStatus, WARNA_STATUS_TICKET } from '../lib/desain';
+import { warnaUntukStatus, WARNA_STATUS_TICKET } from '../lib/tampilan/token';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ' - ' + ket : ''}`); } };
@@ -51,10 +51,10 @@ const HARUS: [string, string, string][] = [
   [`${P}tech-note/_components/shared.ts`, 'approved', 'hijau'],
   [`${P}tech-note/_components/shared.ts`, 'revision', 'amber'],
   [`${P}tech-note/_components/shared.ts`, 'rejected', 'merah'],
-  [`${P}daily-report/_components/bantu-halaman.tsx`, 'pending', 'amber'],
-  [`${P}daily-report/_components/bantu-halaman.tsx`, 'completed', 'hijau'],
-  [`${P}incentive-pts/_components/calc-format.ts`, 'pending', 'amber'],
-  [`${P}incentive-pts/_components/calc-format.ts`, 'paid', 'hijau'],
+  [`${P}daily-report/_components/BantuHalaman.tsx`, 'pending', 'amber'],
+  [`${P}daily-report/_components/BantuHalaman.tsx`, 'completed', 'hijau'],
+  [`${P}incentive-pts/_components/perhitungan/format.ts`, 'pending', 'amber'],
+  [`${P}incentive-pts/_components/perhitungan/format.ts`, 'paid', 'hijau'],
 ];
 for (const [f, k, w] of HARUS) {
   const b = baris(f, k);
@@ -69,7 +69,7 @@ cek('Process Repair biru (sedang dikerjakan)', HEX[WARNA_STATUS_TICKET['Process 
 cek('warna seri chart tetap berbeda satu sama lain', new Set(Object.values(WARNA_STATUS_TICKET)).size === Object.keys(WARNA_STATUS_TICKET).length);
 
 console.log('\n4. Kepala halaman tanpa warna per menu');
-const kepala = readFileSync('components/shared/PageHeader.tsx', 'utf8');
+const kepala = readFileSync('components/ui/PageHeader.tsx', 'utf8');
 cek('PageHeader memakai warna merek', /inset 0 2px 0 var\(--merek-utama\)/.test(kepala) && !/\$\{color\}/.test(kepala));
 const { execSync } = require('child_process') as typeof import('child_process');
 const pemanggil = execSync('git grep -l "<PageHeader" -- app', { encoding: 'utf8' }).trim().split('\n').filter(Boolean);

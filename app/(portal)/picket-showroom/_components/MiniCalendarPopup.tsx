@@ -1,8 +1,8 @@
 'use client';
 import { useState, useMemo } from 'react';
 import { PiketRow, DayOfWeek, DAY_COLOR, DAYS_OF_WEEK, MONTH_NAMES, addDays, toKey, getRollingNameForDate } from './shared';
-import { ModalPortal } from '@/components/shared';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { ModalPortal } from '@/components';
+import { IkonTeks } from '@/components/ui/Ikon';
 
 export function MiniCalendarPopup({allRows,holidays=[],onClose}:{allRows:PiketRow[];holidays?:string[];onClose:()=>void}) {
   const [calMonth,setCalMonth]=useState(()=>new Date());

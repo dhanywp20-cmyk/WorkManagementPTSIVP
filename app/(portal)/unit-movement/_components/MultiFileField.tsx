@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
 export function MultiFileField({ label, icon, files, onAdd, onRemove }: {
   label:string; icon:string; files:File[]; onAdd:(f:File[])=>void; onRemove:(i:number)=>void;

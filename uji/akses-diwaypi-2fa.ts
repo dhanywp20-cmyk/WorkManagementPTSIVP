@@ -1,4 +1,4 @@
-import { bolehDiwaypiDan2FA } from '../lib/constants';
+import { bolehDiwaypiDan2FA } from '../lib/pengguna/wewenang';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

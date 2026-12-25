@@ -1,5 +1,5 @@
 'use client';
-import { f, Kartu, Nilai, TombolSalin } from '../../bersama/ui';
+import { f, Kartu, Nilai, TombolSalin } from '../../bersama/Ui';
 import type { AlatLED } from './alat';
 
 export function KartuHasil({ a }: { a: AlatLED }) {

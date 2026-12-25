@@ -1,17 +1,17 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Modal, ConfirmDialog, ErrorState, type ConfirmState } from '@/components/shared';
+import { Modal, ConfirmDialog, ErrorState, type ConfirmState } from '@/components';
 import {
   ambilDetailProject, ubahProject, lepasLink, pindahkanLink, gabungkanProject,
   type LingkupProject, type RingkasanProject, type DetailProject,
-} from '@/lib/summary-project';
+} from '@/lib/proyek/ringkasan';
 import { PilihProject } from './PilihProject';
 import { TIPE_CFG, STATUS_PROJECT, fmtRentang, warnaStatus, type AktivitasTipe } from './tampilan';
 import { bangunLinimasa, diMasaDepan, sedangBerjalan, LABEL_TANGGAL, saringLinimasa, type SaringLinimasa } from './linimasa';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { TombolEkspor } from '@/components/shared/TombolEkspor';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { TombolEkspor } from '@/components/ui/TombolEkspor';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 const INPUT = 'w-full px-3 py-2 rounded-lg text-sm outline-hidden bg-white border border-gray-200 focus:ring-2 focus:ring-indigo-400';
 

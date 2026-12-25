@@ -1,7 +1,7 @@
 'use client';
 import { SlidersHorizontal, X } from 'lucide-react';
-import type { JenisPustaka } from '@/lib/pustaka';
-import { bidangAngka, punyaThrow, type Saring, SARING_KOSONG, saringAktif } from '@/lib/pustaka-saring';
+import type { JenisPustaka } from '@/lib/pustaka/inti';
+import { bidangAngka, punyaThrow, type Saring, SARING_KOSONG, saringAktif } from '@/lib/pustaka/saring';
 
 const isian = 'rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-base sm:text-[13px] tabular-nums';
 

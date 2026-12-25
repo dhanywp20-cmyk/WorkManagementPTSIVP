@@ -1,4 +1,4 @@
-import { getAdminClient } from '../supabase-admin';
+import { getAdminClient } from '../supabase/admin';
 import { akunAdmin, akunBacaSemua, akunLihatSemua, tokenSah, type Akun, type Db } from '../checklist/server';
 import {
   KATEGORI_BAWAAN, STATUS_ISU, PRIORITAS_ISU, tanggalWib, tebakKategori,

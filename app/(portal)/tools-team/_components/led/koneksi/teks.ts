@@ -1,13 +1,13 @@
 import type { Seksi } from '../../bersama/cetak';
-import { f } from '../../bersama/ui';
+import { f } from '../../bersama/Ui';
 import { type DataKoneksi, type PengaturanKoneksi, SUDUT, type Susunan, susunKoneksi } from './data';
 import { gambarPanelKoneksi } from './panel';
 import { svgKoneksi, svgKoneksiMulti } from './svg';
 import { type LayarKoneksi, susunMulti, teksRentangPort } from './multi';
-import { ringkasPort, teksRentang } from './ringkasPort';
-import type { SudutMulai } from '@/lib/av/hitung';
-import { ketLabelSel, namaUnitKoneksi } from './svgModul';
-import { teksUrutan } from './urutanModul';
+import { ringkasPort, teksRentang } from './ringkas-port';
+import type { SudutMulai } from '@/lib/av/hitung/inti';
+import { ketLabelSel, namaUnitKoneksi } from './svg-modul';
+import { teksUrutan } from './urutan-modul';
 
 export const teksCadangan = (t: Susunan) => (t.cadangan === 'loop' ? ` · loop cadangan +${t.portCadangan} kabel`
   : t.cadangan === 'controller' ? ` · +${t.controllerCadangan} controller cadangan` : '');

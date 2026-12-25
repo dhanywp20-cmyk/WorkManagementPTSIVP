@@ -1,8 +1,8 @@
-import { loadXLSX, type PustakaXlsx } from '@/lib/xlsx-loader';
+import { loadXLSX, type PustakaXlsx } from '@/lib/dokumen/xlsx-loader';
 import { PiketRow, KegiatanEntry, bacaPicPiket } from './shared';
 import { labelKelompokPTS } from '@/lib/kelompok/inti';
-import { daftarPilihan, denganNilai, produkSpesifik } from '@/lib/daftar-pilihan';
-import { tanggalLokal } from '@/lib/tanggal-lokal';
+import { daftarPilihan, denganNilai, produkSpesifik } from '@/lib/pengaturan/daftar-pilihan';
+import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 
 export function exportToExcel(allRows:PiketRow[], kegiatanList:KegiatanEntry[], periodLabel?:string) {
   const runExport = (XLSX: PustakaXlsx) => {

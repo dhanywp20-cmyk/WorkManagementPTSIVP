@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { susunPanggung, VB_W, VB_W_KOMPAK } from '../app/(portal)/tools-team/_components/led/panggung/geometri';
-import { svgPanggung } from '../app/(portal)/tools-team/_components/led/panggung/svgPanggung';
+import { svgPanggung } from '../app/(portal)/tools-team/_components/led/panggung/svg-panggung';
 import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;

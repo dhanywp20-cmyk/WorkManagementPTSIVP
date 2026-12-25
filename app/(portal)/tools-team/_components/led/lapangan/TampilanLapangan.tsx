@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { useDrafLokal } from '../../bersama/penjagaKerja';
-import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/ui';
-import { biayaEnergi, hitungLengkung, kepadatanPiksel, SUDUT_LENGKUNG_UMUM, sudutStandarTerdekat, sudutUntukRadius } from '@/lib/av/led-lapangan';
+import { useDrafLokal } from '../../bersama/penjaga-kerja';
+import { Angka, Catatan, f, Kartu, Nilai, Segmen, TombolSalin } from '../../bersama/Ui';
+import { biayaEnergi, hitungLengkung, kepadatanPiksel, SUDUT_LENGKUNG_UMUM, sudutStandarTerdekat, sudutUntukRadius } from '@/lib/av/led/lapangan';
 import { rupiah } from '../data';
 import { BarSub } from '../panel/BarSub';
 import { KartuLayar } from '../panel/KartuLayar';

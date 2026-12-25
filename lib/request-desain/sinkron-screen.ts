@@ -1,5 +1,5 @@
-import type { getAdminClient } from '@/lib/supabase-admin';
-import { bersihkanSvgKoneksi, bolehUbahTautan, statusRuangan } from '@/lib/tools-team';
+import type { getAdminClient } from '@/lib/supabase/admin';
+import { bersihkanSvgKoneksi, bolehUbahTautan, statusRuangan } from '@/lib/tools/desain-ruang';
 
 type Db = ReturnType<typeof getAdminClient>;
 interface Sumber { id: string; nama: string; svg: string | null; updated_at: string }

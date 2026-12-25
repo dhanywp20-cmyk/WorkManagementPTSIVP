@@ -1,6 +1,6 @@
 
 import { bacaPengaturan, kanalUntuk, type Kanal } from './pengaturan';
-import { createNotification, type NotifPayload } from '@/lib/notifications';
+import { createNotification, type NotifPayload } from '@/lib/notifikasi/dalam-aplikasi';
 import { sendWA } from '@/lib/wa/inti';
 
 export type PenerimaWA = { nama: string; telepon: string | null | undefined };

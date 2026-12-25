@@ -1,10 +1,10 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { TechNote, TechNoteHistory, STATUS_CONFIG, formatDate } from './shared';
 import React from 'react';
-import { TombolSetujui, TombolTolak, TombolTugaskan } from '@/components/shared';
-import { HistoryTimeline, Modal, StatusBadge, hrefAman } from './bagian-tech-note';
+import { TombolSetujui, TombolTolak, TombolTugaskan } from '@/components';
+import { HistoryTimeline, Modal, StatusBadge, hrefAman } from './BagianTechNote';
 
 export interface ModalDetailNoteProps {
   bolehEditNote: (n: TechNote) => boolean;

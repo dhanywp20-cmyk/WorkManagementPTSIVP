@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { useDaftarTim } from '../widgets/daftar-tim';
-import { AKSEN_UTAMA, BAYANG_UBIN, LABEL_UBIN, UBIN } from '../widgets/primitives';
-import type { KPIData, Scope } from '@/lib/kpi-dasbor';
+import { AKSEN_UTAMA, BAYANG_UBIN, LABEL_UBIN, UBIN } from '../widgets/Primitives';
+import type { KPIData, Scope } from '@/lib/kpi/dasbor';
 import type { User } from '../shared';
 import {
   KartuNilaiSales, KartuPembelajaran, KartuProyek, KartuSumber, KartuTiketTerlama, KartuTren, KartuUnit,
@@ -11,16 +11,16 @@ import {
 } from './RincianBento';
 import { useSorotanModul } from './useSorotanModul';
 import { BarisTindak, susunTindak } from './BarisTindak';
-import { Angka, Bilah, GrafikKolom, IkonPanah, fmtId } from './grafik';
+import { Angka, Bilah, GrafikKolom, IkonPanah, fmtId } from './Grafik';
 import { KartuJadwalTim } from './KartuJadwalTim';
 import { IsiKartuDesain } from './IsiKartuDesain';
 import { hitungDesain } from './desain';
 import { KartuKinerjaTim } from './KartuKinerjaTim';
 import { hasMenu } from '../widgets/permissions';
-import { hasFullAccess } from '@/lib/constants';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { modulBoleh } from '@/lib/lisensi/klien';
 import { DAFTAR_PERIODE, hitungJadwal, hitungTiket, rentangPeriode, tanggalLokal, type KunciPeriode } from './periode';
-import { susunBaris, tampil, type KunciWidget } from '@/lib/dasbor-widget';
+import { susunBaris, tampil, type KunciWidget } from '@/lib/pengaturan/dasbor-widget';
 import { useDasborWidget } from './useDasborWidget';
 import { useTungguData } from './kesiapan';
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { ProjectRequest } from '../shared';
 
 export interface KartuInfoDetailProps {

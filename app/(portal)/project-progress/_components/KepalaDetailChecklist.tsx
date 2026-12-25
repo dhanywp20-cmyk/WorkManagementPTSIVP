@@ -3,9 +3,9 @@
 import type { ChecklistDaftar, ChecklistProyek, HakChecklist, KeadaanJadwal, StatChecklist } from '@/lib/checklist/inti';
 import type { Dispatch, SetStateAction } from 'react';
 import { ArrowLeft, CalendarDays, Copy, Download, HardHat, Link2, Pencil, Trash2, Upload, Users } from 'lucide-react';
-import { NETRAL } from '@/lib/desain';
+import { NETRAL } from '@/lib/tampilan/token';
 import { formatTanggal, type ChecklistDetail } from '@/lib/checklist/inti';
-import { BarProgres, CatatanTeks, KepingKendala, TEMA, progresDariStat } from './tampilan';
+import { BarProgres, CatatanTeks, KepingKendala, TEMA, progresDariStat } from './Tampilan';
 import { kecil } from './DetailChecklist';
 import type { FormInfo } from './DetailChecklist';
 

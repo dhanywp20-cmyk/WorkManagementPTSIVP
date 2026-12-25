@@ -1,7 +1,7 @@
 'use client';
 
-import { MiniPieChart } from '@/components/shared';
-import { tukarPilihanTeks, uraiPilihan } from '@/lib/pilihan-ganda';
+import { MiniPieChart } from '@/components';
+import { tukarPilihanTeks, uraiPilihan } from '@/lib/kuis/pilihan-ganda';
 import { STATUS_ISU, URUTAN_STATUS, type BatangIsu, type StatusIsu } from '@/lib/isu/inti';
 
 const WARNA = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899', '#06B6D4', '#84CC16', '#F97316', '#6366F1', '#14B8A6', '#F43F5E', '#A855F7', '#22D3EE', '#EAB308'];

@@ -1,18 +1,18 @@
 'use client';
-import { isPimpinan } from '@/lib/pimpinan';
-import { PageHeader } from '@/components/shared';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
+import { PageHeader } from '@/components';
 import { PERIODS, KPI_COLOR } from './_components/shared';
-import { DrillModal } from './_components/DrillModal';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { ModalPengaturanKPI } from './_components/ModalPengaturanKPI';
-import { ModalDetailSnapshot } from './_components/ModalDetailSnapshot';
-import { ModalMulaiKPI } from './_components/ModalMulaiKPI';
-import { ModalDetailAnggotaKPI } from './_components/ModalDetailAnggotaKPI';
-import { BagianRiwayatKPI } from './_components/BagianRiwayatKPI';
-import { TabelKinerjaHandler } from './_components/TabelKinerjaHandler';
-import { BagianPenilaianKPI } from './_components/BagianPenilaianKPI';
-import { useKpiTeam } from './_components/useKpiTeam';
-import { LoadingScreen } from '@/components/shared/LoadingScreen';
+import { DrillModal } from './_components/dasbor/DrillModal';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { ModalPengaturanKPI } from './_components/modal/ModalPengaturanKPI';
+import { ModalDetailSnapshot } from './_components/modal/ModalDetailSnapshot';
+import { ModalMulaiKPI } from './_components/modal/ModalMulaiKPI';
+import { ModalDetailAnggotaKPI } from './_components/modal/ModalDetailAnggotaKPI';
+import { BagianRiwayatKPI } from './_components/penilaian/BagianRiwayatKPI';
+import { TabelKinerjaHandler } from './_components/dasbor/TabelKinerjaHandler';
+import { BagianPenilaianKPI } from './_components/penilaian/BagianPenilaianKPI';
+import { useKpiTeam } from './_components/hooks/useKpiTeam';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
 
 export default function KPITeamPage() {
   const {
@@ -72,7 +72,7 @@ export default function KPITeamPage() {
               </svg>
               Pengaturan KPI
             </button>}
-            <button onClick={async () => { const { exportKPIExcel } = await import('./_components/ekspor-kpi'); exportKPIExcel(kpiFiltered, kpiSettings, kpiPeriodLabel); }}
+            <button onClick={async () => { const { exportKPIExcel } = await import('./_components/penilaian/ekspor-kpi'); exportKPIExcel(kpiFiltered, kpiSettings, kpiPeriodLabel); }}
               disabled={kpiLoading || kpiFiltered.length === 0}
               className="tombol-kedua flex items-center gap-1.5 px-4 py-2 rounded-kontrol text-sm font-bold transition-all">
               <IkonTeks nama="⬇" />Export KPI Excel

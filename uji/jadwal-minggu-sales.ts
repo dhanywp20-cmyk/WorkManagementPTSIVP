@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { susunJadwalMinggu, jumlahAcara, lokasiSingkat, type BarisJadwalMinggu } from '../lib/jadwal-minggu-sales';
+import { susunJadwalMinggu, jumlahAcara, lokasiSingkat, type BarisJadwalMinggu } from '../lib/jadwal/minggu-sales';
 import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;

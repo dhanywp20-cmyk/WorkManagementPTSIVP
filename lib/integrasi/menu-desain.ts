@@ -1,4 +1,4 @@
-import { hasFullAccess } from '@/lib/constants';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { BARIS, adalahPTS, akunTambahan, gagal, idSah, peranDari, samaNama, type AkunTambahan, type HasilAksi, type KonteksAksi } from '@/lib/integrasi/bantu';
 import { str, type Aksi, type Baris } from '@/lib/integrasi/menu-dasar';
 

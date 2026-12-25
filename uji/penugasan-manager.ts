@@ -1,4 +1,4 @@
-import { bolehDitugaskanOleh, adalahAdminMurni } from '@/lib/teams';
+import { bolehDitugaskanOleh, adalahAdminMurni } from '@/lib/pengguna/tim';
 
 let gagal = 0;
 const cek = (s: boolean, l: string) => { console.log(`${s ? 'OK  ' : 'GAGAL'}  ${l}`); if (!s) gagal++; };

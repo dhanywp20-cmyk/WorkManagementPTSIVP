@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
 import { adaAdmin, jalankanSetup, periksaIsianSetup } from '@/lib/lisensi/setup-server';
 

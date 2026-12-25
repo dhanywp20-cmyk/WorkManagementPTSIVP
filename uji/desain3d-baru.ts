@@ -5,7 +5,7 @@ function cek(nama: string, syarat: boolean) {
   if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama}`); }
 }
 const D = 'app/(portal)/tools-team/_components/desain3d';
-const bilah = readFileSync(`${D}/panel/BilahAlat.tsx`, 'utf8'), aksi = readFileSync(`${D}/aksi/useAksiDesain.ts`, 'utf8');
+const bilah = readFileSync(`${D}/panel/alat/BilahAlat.tsx`, 'utf8'), aksi = readFileSync(`${D}/aksi/useAksiDesain.ts`, 'utf8');
 
 const menu = bilah.slice(bilah.indexOf('<Menu label="Menu file"'), bilah.indexOf('</Menu>'));
 cek('menu File punya item Baru (ruang kosong)', /label="Baru \(ruang kosong\)"[^\n]*onClick=\{a\.aksi\.desainBaru\}/.test(menu));

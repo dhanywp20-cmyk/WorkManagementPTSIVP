@@ -9,9 +9,9 @@ import { BISA_TEMPEL, duplikatBanyak, kunciSembunyi, larik, MAKS_LARIK, ratakan,
 import type { Sisi } from '../mesin/tipe';
 import { GarisMenu, ItemMenu, JudulMenu, kelasIkon, kelasIkonAktif, Menu, TombolIkon, useTutupMenu } from '../../bersama/MenuBilah';
 import { GeserCepat } from './GeserCepat';
-import { MenuTransformasi } from './MenuTransformasi';
+import { MenuTransformasi } from './alat/MenuTransformasi';
 import { GeserTepat } from './GeserTepat';
-import type { AlatDesain } from './alat';
+import type { AlatDesain } from './alat/daftar-alat';
 
 const ikonKecil = 'grid place-items-center h-7 w-7 rounded-md text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:hover:bg-transparent';
 const isian = 'w-full h-7 rounded-md border border-slate-200 px-2 text-base sm:text-[12.5px] tabular-nums focus:border-blue-400 focus:outline-hidden';

@@ -1,5 +1,5 @@
 
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { MEREK_BAWAAN, KUNCI_MEREK, type Merek } from '@/lib/merek/bawaan';
 import { buangTeksUsang } from '@/lib/merek/teks-usang';
 

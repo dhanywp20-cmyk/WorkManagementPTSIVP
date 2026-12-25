@@ -1,6 +1,6 @@
 'use client';
-import { Angka } from '../../../bersama/ui';
-import { namaOrangOtomatis, PRESET_TINGGI_ORANG, TINGGI_ORANG_MAKS, TINGGI_ORANG_MIN, tinggiOrangSah, ukuranOrang } from '../../inti/orang';
+import { Angka } from '../../../bersama/Ui';
+import { namaOrangOtomatis, PRESET_TINGGI_ORANG, TINGGI_ORANG_MAKS, TINGGI_ORANG_MIN, tinggiOrangSah, ukuranOrang } from '../../inti/perangkat/orang';
 import type { KonteksAtur } from './konteks';
 
 export function AturOrang({ c }: { c: KonteksAtur }) {

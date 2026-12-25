@@ -1,6 +1,6 @@
 'use client';
 
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { type QuizQuestion } from './bantu-kuis';
 
 export interface BilahNavigasiSoalProps {

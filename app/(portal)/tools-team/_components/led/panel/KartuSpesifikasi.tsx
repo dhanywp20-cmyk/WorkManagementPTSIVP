@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { EditorLayar, KepalaLayar, RingkasanMulti, TabLayar } from './KartuMultiLayar';
-import { Angka, Catatan, f, Kartu, Pilih, Segmen } from '../../bersama/ui';
-import { kunciModul, pitchNyata } from '@/lib/av/hitung';
+import { Angka, Catatan, f, Kartu, Pilih, Segmen } from '../../bersama/Ui';
+import { kunciModul, pitchNyata } from '@/lib/av/hitung/inti';
 import { CABINET, PITCH } from '../data';
-import { TombolRef } from './komponen';
+import { TombolRef } from './Komponen';
 import type { AlatLED } from './alat';
 
 export function KartuSpesifikasi({ a, polos }: { a: AlatLED; polos?: boolean }) {

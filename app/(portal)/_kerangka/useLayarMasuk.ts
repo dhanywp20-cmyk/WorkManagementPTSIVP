@@ -6,7 +6,7 @@ import { useDivisiSales, useMerek, type Merek } from '@/lib/merek/inti';
 import { animasiMasuk, isiTeks } from '@/lib/merek/login';
 import type { KunciLogin } from '@/lib/merek/kolom-login';
 import { useKelompokPTS } from '@/lib/kelompok/inti';
-import { kembaliTerang } from '@/components/shared/Tema';
+import { kembaliTerang } from '@/components/sistem/Tema';
 import { type HasilMasuk } from './LangkahDuaFaktor';
 import { akunTertunda, PESAN_TERTUNDA } from '@/lib/auth/akun-tertunda';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';

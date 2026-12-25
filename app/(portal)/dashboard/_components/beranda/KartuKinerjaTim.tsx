@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import type { KPIData, Scope } from '@/lib/kpi-dasbor';
-import { BATAS_GESER_MINGGU, BATAS_LULUS_QUIZ, BATAS_TERLAMBAT, hitungKinerja, labelMinggu, type HariLapor } from '@/lib/kinerja-tim';
+import type { KPIData, Scope } from '@/lib/kpi/dasbor';
+import { BATAS_GESER_MINGGU, BATAS_LULUS_QUIZ, BATAS_TERLAMBAT, hitungKinerja, labelMinggu, type HariLapor } from '@/lib/kpi/kinerja-tim';
 import type { DaftarTim } from '../widgets/daftar-tim';
 import { useMingguTim } from '../widgets/minggu-tim';
-import { AKSEN_UTAMA } from '../widgets/primitives';
-import { Kartu, Kosong } from './kartu';
+import { AKSEN_UTAMA } from '../widgets/Primitives';
+import { Kartu, Kosong } from './Kartu';
 import { useTungguData } from './kesiapan';
 
 const KATA_LAPOR: Record<HariLapor['status'], string> = {

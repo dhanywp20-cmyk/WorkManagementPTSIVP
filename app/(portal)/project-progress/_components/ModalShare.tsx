@@ -1,14 +1,14 @@
 'use client';
 
-import { appBaseUrl } from '@/lib/app-url';
+import { appBaseUrl } from '@/lib/sistem/app-url';
 import { useRef, useState } from 'react';
 import { Copy, RefreshCw, ExternalLink, ImagePlus, Undo2 } from 'lucide-react';
-import { Modal, TombolModal } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { Modal, TombolModal } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import { urlShareChecklist } from '@/lib/checklist/inti';
 import { urlShareIsu } from '@/lib/isu/inti';
-import { kirimFormTahan } from '@/lib/unggah-tahan';
-import { TEMA } from './tampilan';
+import { kirimFormTahan } from '@/lib/umum/unggah-tahan';
+import { TEMA } from './Tampilan';
 
 export interface TargetShare {
   jenis: 'checklist' | 'proyek' | 'isu';
@@ -62,7 +62,7 @@ export function ModalShare({ target, latar, onTutup, onUbah, beritahu }: {
     setSibuk(true);
     try {
       let siap = berkas;
-      try { const { compressImage } = await import('@/lib/image-compress'); siap = await compressImage(berkas, { maxDim: 2400, quality: 0.82 }); } catch {  }
+      try { const { compressImage } = await import('@/lib/dokumen/kompres-gambar'); siap = await compressImage(berkas, { maxDim: 2400, quality: 0.82 }); } catch {  }
       const fd = new FormData();
       fd.append('berkas', siap);
       const r = await kirimFormTahan('/api/project-progress/share/latar', fd, { credentials: 'include' });

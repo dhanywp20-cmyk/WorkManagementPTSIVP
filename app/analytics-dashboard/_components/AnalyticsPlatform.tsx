@@ -1,14 +1,14 @@
 'use client';
 
 import { type ComponentProps } from 'react';
-import DashboardKPI from '@/app/(portal)/kpi-team/_components/DashboardKPI';
-import type { PenggunaPortal as DashUser } from '@/lib/tipe-pengguna';
-import { FooterPlatform, StatCard } from '@/components/shared';
-import { Ikon } from '@/components/shared/Ikon';
+import DashboardKPI from '@/app/(portal)/kpi-team/_components/dasbor/DashboardKPI';
+import type { PenggunaPortal as DashUser } from '@/lib/pengguna/tipe';
+import { FooterPlatform, StatCard } from '@/components';
+import { Ikon } from '@/components/ui/Ikon';
 import { PanelPemakaian } from './PanelPemakaian';
-import { Panel, Empty, Row, ACTION_STYLE, MODULE_ICON } from './panel-analitik';
+import { Panel, Empty, Row, ACTION_STYLE, MODULE_ICON } from './PanelAnalitik';
 import { useAnalyticsPlatform } from './useAnalyticsPlatform';
-import { LoadingScreen, InlineSpinner } from '@/components/shared/LoadingScreen';
+import { LoadingScreen, InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export interface User {
   id: string; full_name: string; role: string | null;

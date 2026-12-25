@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanAdmin } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { ubahSetelanBersama } from '@/lib/setelan-bersama-server';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { ubahSetelanBersama } from '@/lib/pengaturan/setelan-bersama-server';
 import { LABEL_ALASAN } from '@/lib/lisensi/inti';
 import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
 import { KUNCI_SETELAN_LISENSI, kunciDariEnv, lupakanLisensi, periksaKunci, statusLisensi } from '@/lib/lisensi/server';

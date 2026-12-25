@@ -1,4 +1,4 @@
-import { bacaDaftarPilihan, bawaanSemua, DAFTAR_PILIHAN, defDaftar, denganNilai, MAKS_PANJANG, produkSpesifik, rapikanDaftar, ringkasDaftarPilihan } from '../lib/daftar-pilihan-bawaan';
+import { bacaDaftarPilihan, bawaanSemua, DAFTAR_PILIHAN, defDaftar, denganNilai, MAKS_PANJANG, produkSpesifik, rapikanDaftar, ringkasDaftarPilihan } from '../lib/pengaturan/daftar-pilihan-bawaan';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

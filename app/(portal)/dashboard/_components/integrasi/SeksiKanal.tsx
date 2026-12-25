@@ -2,7 +2,7 @@
 
 import { KANAL, kanalUntuk, type Kanal, type PengaturanNotifikasi } from '@/lib/notifikasi/pengaturan';
 import { KATALOG_EVENT, EVENT_TERSAMBUNG, eventTersambung, type KategoriEvent } from '@/lib/notifikasi/katalog';
-import { JUDUL_KATEGORI, Saklar } from '../modal-integrasi';
+import { JUDUL_KATEGORI, Saklar } from './IntegrasiInline';
 
 export interface SeksiKanalProps {
   cariEvent: string;

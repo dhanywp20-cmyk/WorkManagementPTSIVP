@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { hasFullAccess } from '@/lib/constants';
-import { ubahSetelanBersama } from '@/lib/setelan-bersama-server';
-import { KUNCI_PRODUK, MAKS_PRODUK, bacaDaftarProduk, periksaProduk, type ProdukTim } from '@/lib/tools-team';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { ubahSetelanBersama } from '@/lib/pengaturan/setelan-bersama-server';
+import { KUNCI_PRODUK, MAKS_PRODUK, bacaDaftarProduk, periksaProduk, type ProdukTim } from '@/lib/tools/desain-ruang';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

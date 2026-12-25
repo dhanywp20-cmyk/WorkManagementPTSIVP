@@ -1,5 +1,5 @@
 'use client';
-import { LogoMerek } from '@/components/shared';
+import { LogoMerek } from '@/components';
 import { useMerek } from '@/lib/merek/inti';
 
 export function MerekSidebarStudio({ ringkas }: { ringkas: boolean }) {

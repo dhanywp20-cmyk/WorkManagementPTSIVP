@@ -65,7 +65,7 @@ Ini *gejala* S1/S2: page besar karena memegang state semua anak-anaknya.
   memecah modul lain.
 - **`lib/` mengimpor `app/`** (terbalik — lib seharusnya lapisan paling bawah):
   `lib/integrasi/aksi.ts` → `ticketing/_components/alur-status`, `lib/integrasi/tulis.ts` → `tech-note/_components/aturan-tech-note`,
-  `lib/objek-saya.ts` & `lib/tools-team.ts` → `tools-team/_components/desain3d/inti/rak`.
+  `lib/tools/objek-saya.ts` & `lib/tools/desain-ruang.ts` → `tools-team/_components/desain3d/inti/rak`.
 - **Tipe pengguna ganda**: 11 definisi `User`/`TeamUser`/`KPIUser` — penyebab langsung bug sesi Full Access
   (PR #153): tiap modul punya bentuk `User` sendiri, jadi kolom `access_level` bisa hilang di satu jalur tanpa ketahuan.
 
@@ -83,7 +83,7 @@ Ini *gejala* S1/S2: page besar karena memegang state semua anak-anaknya.
    state-nya sendiri, tidak meminjam setter page.
 4. **Arah ketergantungan satu jalan**: `app/<modul>` → `components/shared` → `lib/`. `lib/` tidak mengimpor `app/`.
    Modul tidak mengimpor `_components` modul lain — yang dipakai bersama naik ke `lib/<domain>/` atau `components/shared/`.
-5. **Satu tipe pengguna** bersama (`lib/tipe-pengguna.ts`), modul memperluasnya bila perlu (`Pengguna & {…}`).
+5. **Satu tipe pengguna** bersama (`lib/pengguna/tipe.ts`), modul memperluasnya bila perlu (`Pengguna & {…}`).
 6. **Tanpa komentar penjelasan di kode** (`app/`, `lib/`, `components/`): kode harus terbaca dari nama & strukturnya.
    Hanya direktif alat yang boleh (`eslint-disable…`, `@ts-expect-error`, `/// <reference>`). Dijaga `uji/struktur-kode.mjs`.
 7. **Ambang yang dijaga otomatis** (`uji/struktur-kode.mjs`, sistem *ratchet*):
@@ -217,9 +217,9 @@ Tambah Report), Form Review, Learning Center (Bank Soal) dan Request Design Proj
 ## 6. Fase 3 — batas `lib` / `app`
 
 - `lib/` dan `components/` tidak lagi mengimpor dari `app/` (sebelumnya 4 impor). Modul aturan murni dipindah:
-  `ticketing/_components/alur-status.ts` → `lib/alur-status-ticket.ts`, `tech-note/_components/aturan-tech-note.ts` →
-  `lib/aturan-tech-note.ts`, katalog perangkat rak → `lib/av/perangkat-rak.ts` (`inti/rak.ts` mengekspor ulang).
-- `lib/tipe-pengguna.ts` (`PenggunaDasar`): kolom bersama tipe `User` di Dashboard, Ticketing, Request Design Project dan
+  `ticketing/_components/alur-status.ts` → `lib/tiket/alur-status.ts`, `tech-note/_components/aturan-tech-note.ts` →
+  `lib/tech-note/aturan.ts`, katalog perangkat rak → `lib/av/perangkat/rak.ts` (`inti/rak.ts` mengekspor ulang).
+- `lib/pengguna/tipe.ts` (`PenggunaDasar`): kolom bersama tipe `User` di Dashboard, Ticketing, Request Design Project dan
   Analytics; tiap modul hanya menambah kolom khususnya.
 - Dijaga `uji/batas-lib-app.mjs`: gagal bila ada berkas `lib/` atau `components/` yang mengimpor dari `app/`.
 
@@ -280,11 +280,11 @@ Tambah Report), Form Review, Learning Center (Bank Soal) dan Request Design Proj
   `components/shared/`; berkas lama hanya mengekspor ulang, jadi impor di dalam modulnya tidak berubah:
   - `picket-showroom/_components/shared.ts` → `lib/piket/inti.ts` (jadwal & PIC piket, dipakai Dashboard, KPI, pencarian)
   - `learning-center/_components/sertifikat.ts` → `lib/kuis/sertifikat-cetak.ts` (dipakai halaman Kelas)
-  - tipe `User` Dashboard → `PenggunaPortal` di `lib/tipe-pengguna.ts` (dipakai Tech Note, KPI, Summary, Progress, Analytics)
+  - tipe `User` Dashboard → `PenggunaPortal` di `lib/pengguna/tipe.ts` (dipakai Tech Note, KPI, Summary, Progress, Analytics)
   - `TeamUser`, `GuestUser`, `CATEGORY_CONFIG`, `DAILY_REPORT_CATEGORIES`, `PRODUCT_TYPES`, `PIE_COLORS`,
     `formatDatetime`, `Priority`, `RepeatType` → `lib/jadwal/tampilan.ts` (dipakai Daily Report & Dashboard)
-  - `UBIN`, `BAYANG_UBIN`, `AKSEN_UTAMA`, `LABEL_UBIN`, `RelAksen` → `components/shared/ubin.tsx` (dipakai KPI)
-  - tipe `KPIData`, `Scope` & deret beranda → `lib/kpi-dasbor.ts`; `HBarChart`, `TrenBulanan` → `components/shared/grafik-kpi.tsx` (dipakai Dashboard & KPI). Isi beranda dikirim ke `DashboardKPI` lewat prop `renderIsi`, jadi `kpi-team` tidak mengimpor `dashboard`
+  - `UBIN`, `BAYANG_UBIN`, `AKSEN_UTAMA`, `LABEL_UBIN`, `RelAksen` → `components/ui/Ubin.tsx` (dipakai KPI)
+  - tipe `KPIData`, `Scope` & deret beranda → `lib/kpi/dasbor.ts`; `HBarChart`, `TrenBulanan` → `components/grafik/GrafikKpi.tsx` (dipakai Dashboard & KPI). Isi beranda dikirim ke `DashboardKPI` lewat prop `renderIsi`, jadi `kpi-team` tidak mengimpor `dashboard`
 - Sisa yang memang komposisi fitur, dicatat di `uji/batas-modul.mjs` (daftar `BOLEH`):
   - `_kerangka` → `dashboard` (kerangka portal memakai pencarian, nav bawah, modal akun)
   - `checklist` → `project-progress` (halaman bagikan checklist memakai tampilan Project Progress)
@@ -349,11 +349,11 @@ Berkas raksasa sudah tidak ada; yang tersisa adalah **data & bantuan yang dituli
 
 | Ditulis ulang | Tempat | Sekarang satu sumber |
 |---|---|---|
-| Pola UUID `POLA_ID` | 11 route API Tools Team + `request-desain/lampiran-server` | `lib/id-sah.ts` |
-| `esc` (escape HTML / XML) | 7 berkas, 3 varian (sebagian tidak meng-escape `'`) | `lib/teks-aman.ts` (varian lengkap); `lembar-cetak` & `sld/teks` mengekspor ulang |
-| Daftar peran internal `admin / superadmin / team / team_pts` | 9 berkas | `lib/peran.ts` (`PERAN_INTERNAL`, `PERAN_ADMIN`); `PERAN_PTS` di `tools-team` jadi alias |
-| Huruf gambar SVG `Segoe UI, Inter, Arial` | 7 gambar Kalkulator AV & LED | `lib/gambar-bersama.ts` (`HURUF_GAMBAR`) |
-| `muatGambar` (Image → Promise) | 4 berkas | `lib/gambar-bersama.ts` (pesan galat tetap per pemakai) |
+| Pola UUID `POLA_ID` | 11 route API Tools Team + `request-desain/lampiran-server` | `lib/umum/id-sah.ts` |
+| `esc` (escape HTML / XML) | 7 berkas, 3 varian (sebagian tidak meng-escape `'`) | `lib/umum/teks-aman.ts` (varian lengkap); `lembar-cetak` & `sld/teks` mengekspor ulang |
+| Daftar peran internal `admin / superadmin / team / team_pts` | 9 berkas | `lib/pengguna/peran.ts` (`PERAN_INTERNAL`, `PERAN_ADMIN`); `PERAN_PTS` di `tools-team` jadi alias |
+| Huruf gambar SVG `Segoe UI, Inter, Arial` | 7 gambar Kalkulator AV & LED | `lib/dokumen/muat-gambar.ts` (`HURUF_GAMBAR`) |
+| `muatGambar` (Image → Promise) | 4 berkas | `lib/dokumen/muat-gambar.ts` (pesan galat tetap per pemakai) |
 | Grup centang & isian berlabel Form Request | `FormRuanganUtama.tsx` menyalin `CheckGroup` 5× dan label + input 11× | `CheckGroup` & `KolomTeks` di `InputPilihan.tsx`; id label pakai `useId` |
 
 Perilaku sama: isi daftar & regex identik, `includes` tidak bergantung urutan, `esc` lengkap juga sah di SVG / XML

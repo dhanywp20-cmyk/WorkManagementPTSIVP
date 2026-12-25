@@ -1,6 +1,6 @@
 'use client';
-import { HURUF_GAMBAR } from '@/lib/gambar-bersama';
-import type { ItemRak } from '@/lib/av/audio-jaringan';
+import { HURUF_GAMBAR } from '@/lib/dokumen/muat-gambar';
+import type { ItemRak } from '@/lib/av/audio/audio-jaringan';
 
 const HURUF = HURUF_GAMBAR;
 const TINGGI_U = 13, LEBAR = 230, REL = 22, ATAS = 12;

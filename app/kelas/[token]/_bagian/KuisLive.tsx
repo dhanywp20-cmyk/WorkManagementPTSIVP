@@ -6,11 +6,11 @@ import type { Pilihan } from '@/lib/kuis/kelas-eksternal';
 import {
   BilahSoal, BilahWaktu, HIJAU, HitungMundur, LatarKuis, LogoEvent, MERAH, PILIHAN_KUIS, Podium,
   WARNA_PILIHAN, formatPoin, ukuranTeks, useDetak, useJamServer,
-} from '@/components/kuis-live/tema';
+} from '@/components/kuis-live/Tema';
 import { panggilKelas, simpanTokenPeserta, type InfoLive } from './api';
 import { ISIAN_KOSONG, IsianTambahan, isianLengkap, type NilaiIsian } from './IsianPeserta';
-import { GambarSoal } from '@/components/shared/GambarSoal';
-import { PutaranMemuat } from '@/components/shared/LoadingScreen';
+import { GambarSoal } from '@/components/fitur/GambarSoal';
+import { PutaranMemuat } from '@/components/ui/LoadingScreen';
 
 type JawabanLokal = { sesi: number; indeks: number; mulai: number | null; pilihan: Pilihan; galat?: string };
 

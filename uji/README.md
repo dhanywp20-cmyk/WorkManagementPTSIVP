@@ -17,7 +17,7 @@ yang terbentuk):
 
 Siapa boleh menemukan project siapa. Sales HANYA project atas namanya
 sendiri; Sales Internal ditambah divisi yang dipetakan kepadanya; admin dan
-Team PTS tanpa batas (lihat alasannya di lib/project-scope.ts).
+Team PTS tanpa batas (lihat alasannya di lib/proyek/lingkup.ts).
 
 Ikut diuji: nama atau divisi yang memuat tanda kutip tidak boleh MENAMBAH
 kondisi pada filter — kalau bisa, seorang Sales cukup mengganti namanya

@@ -1,11 +1,11 @@
 'use client';
 
-import { StatsSection } from './StatsSection';
-import { FilterBar } from './FilterBar';
-import { TicketListBody } from './TicketListBody';
-import { PapanTicket } from './PapanTicket';
-import { NILAI_DAFTAR_PAPAN, useTampilan } from '@/components/shared/PilihTampilan';
-import { useKonteksTicket } from './konteks-ticket';
+import { StatsSection } from './daftar/StatsSection';
+import { FilterBar } from './daftar/FilterBar';
+import { TicketListBody } from './daftar/TicketListBody';
+import { PapanTicket } from './daftar/PapanTicket';
+import { NILAI_DAFTAR_PAPAN, useTampilan } from '@/components/ui/PilihTampilan';
+import { useKonteksTicket } from './KonteksTicket';
 
 export function IsiTicketing() {
   const k = useKonteksTicket();

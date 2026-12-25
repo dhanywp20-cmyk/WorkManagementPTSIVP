@@ -116,7 +116,7 @@ Server pemilik tidak berubah: logo, foto gedung, "IndoVisual Professional Tools"
 | Divisi sales bawaan IVP, MVI, MLDS, UMP, OSS, IOC…, SGP…, VISIONMEDIA… | Divisi contoh A, B, C, D, E, Enterprise, Retail, Proyek, Cabang… |
 | Judul ekspor & pesan WA "— PTS IVP", "Work Management PTS IVP", tanda tangan "Manager PTS IVP" | Tanpa PTS IVP |
 | "Microvision" di contoh isian & daftar merek bawaan, nama karyawan di keterangan Atasan | Brand B / dihapus / nama contoh |
-| Katalog proyektor pabrikan Panasonic, Epson, Vivitek & data badan proyektor (`lib/data/*.json`, ±2 MB) | Katalog kosong (`scripts/master/merek-contoh/*-kosong.json`); saklar `KATALOG_PABRIKAN` di `lib/av/katalog-pabrikan.ts` dimatikan sehingga tombol pilih katalog pabrikan hilang. Pelanggan mengisi proyektor di Pustaka (form atau impor Excel) |
+| Katalog proyektor pabrikan Panasonic, Epson, Vivitek & data badan proyektor (`lib/data/*.json`, ±2 MB) | Katalog kosong (`scripts/master/merek-contoh/*-kosong.json`); saklar `KATALOG_PABRIKAN` di `lib/av/proyektor/katalog-pabrikan.ts` dimatikan sehingga tombol pilih katalog pabrikan hilang. Pelanggan mengisi proyektor di Pustaka (form atau impor Excel) |
 
 Nama penyetuju dokumen SLD & LED kini diatur di **Pengaturan Merek → Nama Penyetuju Dokumen**. Di server pemilik bawaannya tetap "DWP".
 

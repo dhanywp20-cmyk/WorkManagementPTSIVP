@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import type { User } from '../shared';
 import { isAdminRole, isTeamMember } from '../widgets/permissions';
 import { modulBoleh } from '@/lib/lisensi/klien';
 import { hariIni as todayStr, keadaanJadwal, statDari } from '@/lib/checklist/inti';
-import { antreanAssignDesain, selisihHari as daysBetween, tambahHari as addDays, tugasPiket, tugasRequestDesain, tugasReviewInternal } from './tugasLintasMenu';
+import { antreanAssignDesain, selisihHari as daysBetween, tambahHari as addDays, tugasPiket, tugasRequestDesain, tugasReviewInternal } from './tugas-lintas-menu';
 
 interface TugasChecklist {
   id: string;

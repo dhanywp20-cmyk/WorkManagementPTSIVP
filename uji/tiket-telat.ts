@@ -1,4 +1,4 @@
-import { cariKandidatTelat, barisLampiran, supportUntukProyek, type SumberSupport, type IncentiveTranche, type IncentiveProjectRow, type IncentiveSplit, type LateTicketLink } from '@/app/(portal)/incentive-pts/_components/calc';
+import { cariKandidatTelat, barisLampiran, supportUntukProyek, type SumberSupport, type IncentiveTranche, type IncentiveProjectRow, type IncentiveSplit, type LateTicketLink } from '@/app/(portal)/incentive-pts/_components/perhitungan';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, ok: boolean, c = '') => {

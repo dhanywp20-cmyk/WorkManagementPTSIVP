@@ -1,36 +1,36 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { getSession, startSessionWatcher } from '@/lib/auth/sesi';
-import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, deteksiKandidatGabung, type KandidatGabung, insertSplits, validateSplitTotal, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek, type SkemaInsentif, formatRupiah } from './_components/calc';
-import { fetchLateTickets } from './_components/calc';
-import { PageHeader, ConfirmDialog, type ConfirmState, usePaginasi } from '@/components/shared';
-import { Toast } from '@/components/shared/Toast';
-import { ModalKonfirmHapus } from './_components/ModalKonfirmHapus';
-import { ModalKonfirmGabung } from './_components/ModalKonfirmGabung';
-import { ModalHapusTahapan } from './_components/ModalHapusTahapan';
-import { ModalBatalBatch } from './_components/ModalBatalBatch';
-import { ModalKonfirmBatch } from './_components/ModalKonfirmBatch';
-import { ModalHasilGenerateMassal } from './_components/ModalHasilGenerateMassal';
-import { ModalKonfirmGenerateMassal } from './_components/ModalKonfirmGenerateMassal';
-import { ModalGenerateTranche } from './_components/ModalGenerateTranche';
+import { IncentiveProjectRow, IncentiveTranche, IncentiveSplit, LateTicketLink, deteksiKandidatGabung, type KandidatGabung, insertSplits, validateSplitTotal, findUpline, resolveUserId, OrgUser, tanggalAcuanProyek, type SkemaInsentif, formatRupiah } from './_components/perhitungan';
+import { fetchLateTickets } from './_components/perhitungan';
+import { PageHeader, ConfirmDialog, type ConfirmState, usePaginasi } from '@/components';
+import { Toast } from '@/components/dialog/Toast';
+import { ModalKonfirmHapus } from './_components/modal/ModalKonfirmHapus';
+import { ModalKonfirmGabung } from './_components/modal/ModalKonfirmGabung';
+import { ModalHapusTahapan } from './_components/modal/ModalHapusTahapan';
+import { ModalBatalBatch } from './_components/modal/ModalBatalBatch';
+import { ModalKonfirmBatch } from './_components/modal/ModalKonfirmBatch';
+import { ModalHasilGenerateMassal } from './_components/modal/ModalHasilGenerateMassal';
+import { ModalKonfirmGenerateMassal } from './_components/modal/ModalKonfirmGenerateMassal';
+import { ModalGenerateTranche } from './_components/modal/ModalGenerateTranche';
 
 void insertSplits; void validateSplitTotal;
 
 import { bolehLihatBrand, bisaKonfig, bisaInput, type CurrentUser, type TabKey } from './_components/aturan-halaman';
-import { ModalDetailProyekInsentif } from './_components/ModalDetailProyekInsentif';
-import { ModalNominalProyek } from './_components/ModalNominalProyek';
-import { usePengaturanInsentif } from './_components/usePengaturanInsentif';
-import { useGabungHapusProyek } from './_components/useGabungHapusProyek';
-import { useMuatInsentif } from './_components/useMuatInsentif';
-import { useEksporInsentif } from './_components/useEksporInsentif';
-import { PILIHAN_EKSPOR_AWAL, type PilihanEkspor } from './_components/ekspor-pilihan';
-import { useTahapanInsentif } from './_components/useTahapanInsentif';
+import { ModalDetailProyekInsentif } from './_components/modal/ModalDetailProyekInsentif';
+import { ModalNominalProyek } from './_components/modal/ModalNominalProyek';
+import { usePengaturanInsentif } from './_components/hooks/usePengaturanInsentif';
+import { useGabungHapusProyek } from './_components/hooks/useGabungHapusProyek';
+import { useMuatInsentif } from './_components/hooks/useMuatInsentif';
+import { useEksporInsentif } from './_components/hooks/useEksporInsentif';
+import { PILIHAN_EKSPOR_AWAL, type PilihanEkspor } from './_components/ekspor/pilihan';
+import { useTahapanInsentif } from './_components/hooks/useTahapanInsentif';
 import { IsiInsentif } from './_components/IsiInsentif';
-import { KonteksInsentif, type NilaiKonteksInsentif } from './_components/konteks-insentif';
-import { LoadingScreen } from '@/components/shared/LoadingScreen';
-import { FILTER_KOSONG, labelTahunFilter, lolosFilter, ringkasanPie, statusInsentif, tahunProyek, type FilterProyek, type StatusInsentif } from './_components/filter-proyek';
+import { KonteksInsentif, type NilaiKonteksInsentif } from './_components/KonteksInsentif';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
+import { FILTER_KOSONG, labelTahunFilter, lolosFilter, ringkasanPie, statusInsentif, tahunProyek, type FilterProyek, type StatusInsentif } from './_components/proyek/filter-proyek';
 
 export default function IncentivePTSPage() {
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);

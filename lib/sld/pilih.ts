@@ -1,7 +1,7 @@
 import { hapusPerangkat, idBaru } from './dok';
-import { kotakTampak, type Kotak } from './geometri';
-import { kotakTeks } from './teks-bebas';
-import { kotakGB } from './garis-bebas';
+import { kotakTampak, type Kotak } from './gambar/geometri';
+import { kotakTeks } from './gambar/teks-bebas';
+import { kotakGB } from './gambar/garis-bebas';
 import type { DokSLD, GarisBebas, Kabel, Perangkat, TeksBebas, Titik, ZonaSLD } from './tipe';
 
 export interface Klip { perangkat: Perangkat[]; kabel: Kabel[]; teks: TeksBebas[]; zona: ZonaSLD[]; garis?: GarisBebas[] }

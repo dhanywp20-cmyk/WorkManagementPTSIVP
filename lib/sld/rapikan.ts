@@ -1,6 +1,6 @@
-import { geometri, hurufPerangkat, kotakTampak, type Kotak } from './geometri';
-import { letakLabel } from './lembar1';
-import { potongKotak, potongRuas } from './rute';
+import { geometri, hurufPerangkat, kotakTampak, type Kotak } from './gambar/geometri';
+import { letakLabel } from './gambar/lembar-1';
+import { potongKotak, potongRuas } from './gambar/rute';
 import { areaDok, type DokSLD, type GeoKabel, type Perangkat, type PosisiLabel } from './tipe';
 
 const POLA_JUMLAH = /\s+(?:\(\s*(\d{1,4})\s*[x×]\s*\)|[x×]\s?(\d{1,4})|(\d{1,4})\s?[x×])\s*$/i;

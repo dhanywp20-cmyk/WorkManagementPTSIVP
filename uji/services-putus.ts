@@ -15,7 +15,7 @@ globalThis.fetch = (async (_input: unknown, init?: RequestInit) => { panggil++; 
 const jamAsli = Date.now;
 
 (async () => {
-  const { supabaseServices } = await import('../lib/supabase');
+  const { supabaseServices } = await import('../lib/supabase/klien');
   const ambil = () => supabaseServices.from('activity_logs').select('id').in('ticket_id', ['a']);
 
   console.log('\n1. Domain mati: gagal sekali, tanpa pengulangan');

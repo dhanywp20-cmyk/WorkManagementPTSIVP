@@ -1,6 +1,6 @@
 
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
 
 export const runtime = 'nodejs';

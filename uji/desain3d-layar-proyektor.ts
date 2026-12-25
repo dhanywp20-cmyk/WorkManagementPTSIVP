@@ -4,9 +4,9 @@ import { buatModel } from '../app/(portal)/tools-team/_components/desain3d/bangu
 import {
   type Benda, bendaBaru, bomDesain, daftarRuang, gainLayarDari, hasilPanasonic, kontrasProyektor, objekDisinari, pantulRuang, PERMUKAAN_LAYAR, permukaanLayarDari, proyektorKeLayar, type Ruang, silauLayar, tandaBentuk, templateRuang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { bersihkanAturProduk } from '../lib/tools-team';
-import { bersihkanAturObjek } from '../lib/objek-saya';
-import { AWAL_HALO, EKSPOSUR_MIN, eksposurLayar, gulungTerang, kuatHalo, PUTIH_LAYAR } from '../app/(portal)/tools-team/_components/desain3d/mesin/proyektorNyata';
+import { bersihkanAturProduk } from '../lib/tools/desain-ruang';
+import { bersihkanAturObjek } from '../lib/tools/objek-saya';
+import { AWAL_HALO, EKSPOSUR_MIN, eksposurLayar, gulungTerang, kuatHalo, PUTIH_LAYAR } from '../app/(portal)/tools-team/_components/desain3d/mesin/cahaya/proyektor-nyata';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -68,7 +68,7 @@ cek('panel layar proyektor: pilihan "Permukaan layar proyektor", bukan "Konten l
 cek('adegan tidak lagi memberi konten ke layar proyektor di mode apa pun; TV / IFP / videowall / LED tetap memakai konten sendiri',
   /x\.jenis === 'layar' \? null : x\.konten === 'gambar' \? gambarLayar\.current\.get\(x\.id\) \?\? null : teksturKonten\(THREE, x\)/.test(adegan) && !/layarPolos/.test(adegan));
 
-const sinarSrc = readFileSync(`${dir}mesin/sinar.ts`, 'utf8');
+const sinarSrc = readFileSync(`${dir}mesin/cahaya/sinar.ts`, 'utf8');
 cek('gambar konten proyektor selalu diproyeksikan saat "Sinar proyektor" aktif; "Sinar nyata" hanya gaya sinar di udara',
   /const gambarNyata = sinar && daftarProj\.length > 0 && menyala\.length <= batasProyektorNyata\(m\), nyata = gambarNyata && sinarNyata;/.test(sinarSrc)
   && /if \(gambarNyata\) bahanKerucut\.opacity = Math\.sqrt\(aturLampuProyektor\(/.test(sinarSrc) && !/if \(nyata\) aturLampuProyektor/.test(sinarSrc));
@@ -90,14 +90,14 @@ cek(`halo silau di adegan 3D mulai di atas ${AWAL_HALO}× batas nyaman & makin k
   kuatHalo(1.5) === 0 && kuatHalo(k35.silau.rasio) > kuatHalo(k5.silau.rasio) && kuatHalo(1000) === 1);
 cek('dinding abu-abu / gelap memantulkan lebih sedikit -> kontras naik', pantulRuang({}) === 0.45 && pantulRuang({ warnaDinding: '#374151' }) < 0.1
   && kontrasProyektor(p35, [layar, p35], { ...rGelap, warnaDinding: '#374151' }, 15).kontras > k35.kontras);
-const nyataSrc = readFileSync(`${dir}mesin/proyektorNyata.ts`, 'utf8'), info = readFileSync(`${dir}panel/InfoProyektor.tsx`, 'utf8');
+const nyataSrc = readFileSync(`${dir}mesin/cahaya/proyektor-nyata.ts`, 'utf8'), info = readFileSync(`${dir}panel/info/InfoProyektor.tsx`, 'utf8');
 cek('adegan 3D: adaptasi mata parsial (akar pangkat tiga silau) & halo per proyektor', /eksposurLayar\(putih\) \* Math\.cbrt\(silau\)/.test(nyataSrc) && /kuatHalo\(u\.silau\)/.test(nyataSrc)
   && /silau: kp\.silau\.rasio/.test(sinarSrc) && /pusat: bg\.pusat/.test(sinarSrc));
 cek('panel proyektor: status & peringatan silau, pantulan gambar di rincian cahaya, pesan batas pantulan, dimmer tidak menghitung pantulan', /Terlalu terang \/ silau/.test(info) && /pantulan gambar proyektor/.test(info)
   && /kp\.batasPantul <= targetKontras/.test(info) && /kp\.cahaya\.total - kp\.cahaya\.siang - kp\.cahaya\.layar/.test(info));
 
 console.log('\n5. Ekspor: pilihan isi & objek yang disinari');
-const ekspor = readFileSync(`${dir}ekspor/useEkspor.ts`, 'utf8'), menu = readFileSync(`${dir}panel/MenuEkspor.tsx`, 'utf8');
+const ekspor = readFileSync(`${dir}ekspor/useEkspor.ts`, 'utf8'), menu = readFileSync(`${dir}panel/alat/MenuEkspor.tsx`, 'utf8');
 cek('Cetak / Lembar lengkap bisa tanpa Jadwal kabel & Rack elevation (pilihan bagian tersimpan, bawaan Ringkas)', /const kabel = B\.kabel \? kabelLengkap\(\) : \[\];/.test(ekspor) && /B\.rak && benda\.some\(b => b\.jenis === 'rak'\)/.test(ekspor)
   && /useRekamTersimpan\('wm_desain3d_isi_cetak', BAGIAN_RINGKAS\)/.test(ekspor) && /ModalIsiCetak/.test(menu));
 const tLengkung = templateRuang('mapping-lengkung'), oLengkung = objekDisinari(tLengkung.benda, tLengkung.ruang);

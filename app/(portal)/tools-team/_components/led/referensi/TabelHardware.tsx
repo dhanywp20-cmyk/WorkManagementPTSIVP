@@ -1,11 +1,11 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
-import type { Hardware } from '@/lib/av/hitung';
-import { panelUntuk } from '@/lib/av/panel-controller';
-import { jumlahLanRancangan } from '@/lib/av/panel-rancangan';
-import { namaUnik } from '@/lib/av/referensi-led';
-import { AsalBaris, Hapus, idBaris, kelasNo, SelAngka, SelTeks, Tambah, td, th, warnaBaris } from './komponen';
+import type { Hardware } from '@/lib/av/hitung/inti';
+import { panelUntuk } from '@/lib/av/led/panel-controller';
+import { jumlahLanRancangan } from '@/lib/av/led/panel-rancangan';
+import { namaUnik } from '@/lib/av/led/referensi';
+import { AsalBaris, Hapus, idBaris, kelasNo, SelAngka, SelTeks, Tambah, td, th, warnaBaris } from './Komponen';
 import type { InfoBaris } from './useReferensiLED';
 
 const PerancangPanel = dynamic(() => import('./perancang/PerancangPanel').then(m => m.PerancangPanel), { ssr: false });

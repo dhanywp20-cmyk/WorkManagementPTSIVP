@@ -13,24 +13,24 @@ function semuaTsx(dir: string): string[] {
 }
 
 console.log('\n1. Komponen bersama');
-const pola = baca('components/shared/Persetujuan.tsx');
+const pola = baca('components/fitur/Persetujuan.tsx');
 cek('label baku Setujui / Tolak / Tugaskan ke', /setujui: 'Setujui'/.test(pola) && /tolak: 'Tolak'/.test(pola) && /tugaskan: 'Tugaskan ke'/.test(pola));
 cek('ModalTolak: tombol Tolak mati bila alasan kosong', /disabled=\{sibuk \|\| !rapi\}/.test(pola));
 cek('Setujui = tombol utama (warna merek), Tolak = bahaya', /jenis="utama" onClick=\{onSetujui\}/.test(pola) && /jenis="bahaya" onClick=\{\(\) => onTolak\(rapi\)\}/.test(pola));
-cek('diekspor lewat components/shared', /ModalSetujui, ModalTolak/.test(baca('components/shared/index.ts')));
+cek('diekspor lewat @/components', /ModalSetujui, ModalTolak/.test(baca('components/index.ts')));
 
 console.log('\n2. Semua menu memakai pola yang sama');
 const MEMAKAI: Record<string, RegExp> = {
-  'ticketing/_components/SimpleActionModals.tsx': /ModalTolak/,
-  'ticketing/_components/ApprovalModal.tsx': /TombolSetujui/,
-  'ticketing/_components/AssignApprovalModals.tsx': /ModalSetujui/,
-  'ticketing/_components/IsiDetailTicket.tsx': /TombolTugaskan/,
-  'reminder-schedule/_components/ApproveAssignModals.tsx': /PilihPenugasan/,
-  'reminder-schedule/_components/RejectReasonModal.tsx': /ModalTolak/,
-  'reminder-schedule/_components/PopupRingkas.tsx': /ModalSetujui/,
-  'reminder-schedule/_components/ReminderDetailPopup.tsx': /TombolSetujui/,
-  'form-require-project/_components/Modals-AssignPTSModal.tsx': /PilihPenugasan/,
-  'form-require-project/_components/ModalApproveInternal.tsx': /ModalSetujui/,
+  'ticketing/_components/modal/SimpleActionModals.tsx': /ModalTolak/,
+  'ticketing/_components/modal/ApprovalModal.tsx': /TombolSetujui/,
+  'ticketing/_components/modal/AssignApprovalModals.tsx': /ModalSetujui/,
+  'ticketing/_components/detail/IsiDetailTicket.tsx': /TombolTugaskan/,
+  'reminder-schedule/_components/modal/ApproveAssignModals.tsx': /PilihPenugasan/,
+  'reminder-schedule/_components/modal/RejectReasonModal.tsx': /ModalTolak/,
+  'reminder-schedule/_components/modal/PopupRingkas.tsx': /ModalSetujui/,
+  'reminder-schedule/_components/detail/ReminderDetailPopup.tsx': /TombolSetujui/,
+  'form-require-project/_components/modal/AssignPTSModal.tsx': /PilihPenugasan/,
+  'form-require-project/_components/modal/ModalApproveInternal.tsx': /ModalSetujui/,
   'form-require-project/_components/halaman/ModalTolakRequest.tsx': /ModalTolak/,
   'form-require-project/_components/detail/HeaderDetail.tsx': /TombolSetujui/,
   'tech-note/_components/ModalDetailNote.tsx': /TombolSetujui/,

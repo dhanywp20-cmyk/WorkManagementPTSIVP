@@ -2,7 +2,7 @@
 
 import { TechNote, formatDateShort } from './shared';
 import React from 'react';
-import { KotakInfo, LabelIsian, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components/shared';
+import { KotakInfo, LabelIsian, Modal, TombolModal, kelasIsianPersetujuan as kelasIsian } from '@/components';
 
 export interface ModalApprovalNoteProps {
   approvalForm: { action: string; note: string; };

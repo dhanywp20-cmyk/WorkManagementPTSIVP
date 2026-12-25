@@ -1,11 +1,11 @@
 'use client';
 import React, { createElement, useEffect, useState } from 'react';
-import { setDbToken } from '@/lib/supabase';
+import { setDbToken } from '@/lib/supabase/klien';
 import { setSession } from '@/lib/auth/sesi';
 import { useMerekSiap } from '@/lib/merek/inti';
 import { WAJIB_LISENSI } from '@/lib/lisensi/mode';
-import { LogoMerek } from '@/components/shared/LogoMerek';
-import { PengalihSetup } from '@/components/shared/Lisensi';
+import { LogoMerek } from '@/components/ui/LogoMerek';
+import { PengalihSetup } from '@/components/fitur/Lisensi';
 import { LayarMasuk } from './LayarMasuk';
 import { useKerangkaPortal } from './useKerangkaPortal';
 

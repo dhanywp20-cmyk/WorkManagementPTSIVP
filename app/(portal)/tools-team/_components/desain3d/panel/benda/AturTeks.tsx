@@ -1,5 +1,5 @@
 'use client';
-import { Angka, Pilih } from '../../../bersama/ui';
+import { Angka, Pilih } from '../../../bersama/Ui';
 import { type HadapTeks, LABEL_HADAP_TEKS, MAKS_TEKS, TINGGI_HURUF_MAKS, TINGGI_HURUF_MIN, tinggiHurufSah, warnaSah } from '../../inti';
 import type { KonteksAtur } from './konteks';
 

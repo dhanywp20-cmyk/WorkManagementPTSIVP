@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { Catatan } from '../bersama/ui';
+import { Catatan } from '../bersama/Ui';
 import {
   cekDataLensa, KATEGORI_TDC, type KatalogTdc, type LensaTdc, type ModelTdc, muatKatalogPanasonic, type RasioProyektor, rasioUntukLensa,
 } from '../desain3d/inti';

@@ -1,4 +1,4 @@
-import { type LingkupProject } from '@/lib/project-scope';
+import { type LingkupProject } from '@/lib/proyek/lingkup';
 import { adalahPTS, type AkunTambahan, type HasilAksi, type KonteksAksi } from '@/lib/integrasi/bantu';
 
 export type Baris = Record<string, unknown>;

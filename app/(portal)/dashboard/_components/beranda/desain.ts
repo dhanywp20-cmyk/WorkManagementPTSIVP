@@ -1,4 +1,4 @@
-import { sisaHari } from '@/lib/papan';
+import { sisaHari } from '@/lib/tampilan/papan';
 
 export interface BarisDesain {
   id: string; nama: string; status: string; dibuat: string; tenggat: string | null; pic: string;

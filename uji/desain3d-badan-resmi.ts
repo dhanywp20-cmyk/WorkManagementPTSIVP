@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import {
   BADAN_RESMI, badanDariKatalog, badanResmi, type Benda, bendaBaru, daftarRuang, fisikResmi, isiDariPustaka, keDunia, lensaProyektor, templateRuang, titikVent,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { type EntriPustaka, periksaEntri } from '../lib/pustaka';
+import { type EntriPustaka, periksaEntri } from '../lib/pustaka/inti';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, syarat: boolean) => { if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama}`); } };

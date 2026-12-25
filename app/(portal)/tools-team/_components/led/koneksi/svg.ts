@@ -1,6 +1,6 @@
 import { esc } from '../../bersama/cetak';
 import { type DataKoneksi, kodePort, kunci, type Susunan, warnaPort } from './data';
-import { bisaUbin, detailRC, jariLencana, modulPerSel, namaUnitKoneksi, pathSiku, penandaSE, selTidakPenuh, skalaKoneksi, tengahLangkah, teksSpekRC, titikSiku, ubinModul, ujungPort } from './svgModul';
+import { bisaUbin, detailRC, jariLencana, modulPerSel, namaUnitKoneksi, pathSiku, penandaSE, selTidakPenuh, skalaKoneksi, tengahLangkah, teksSpekRC, titikSiku, ubinModul, ujungPort } from './svg-modul';
 import { type SusunanMulti, teksRentangPort } from './multi';
 
 export interface OpsiSvgKoneksi {

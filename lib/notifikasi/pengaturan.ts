@@ -1,5 +1,5 @@
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { KATALOG_EVENT } from './katalog';
 import type { PenyediaWA } from './penyedia-wa';
 import { pesanGalat } from '@/lib/galat/pesan';

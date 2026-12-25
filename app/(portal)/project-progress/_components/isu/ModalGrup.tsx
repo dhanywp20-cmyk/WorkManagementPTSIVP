@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, TombolModal } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { Modal, TombolModal } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import { STATUS_PROYEK, type StatusProyek } from '@/lib/checklist/inti';
 import { KATEGORI_BAWAAN, type IsuGrup } from '@/lib/isu/inti';
-import { TEMA } from '../tampilan';
+import { TEMA } from '../Tampilan';
 
 const isian = 'mt-1 w-full rounded-xl px-3 py-2 text-[13px] outline-hidden focus:ring-2';
 const gayaIsian = { border: `1px solid ${NETRAL.garis}`, color: NETRAL.tinta, background: NETRAL.permukaan };

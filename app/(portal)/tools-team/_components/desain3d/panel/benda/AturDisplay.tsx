@@ -1,5 +1,5 @@
 'use client';
-import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/ui';
+import { Angka, f, Pilih, Segmen, Catatan } from '../../../bersama/Ui';
 import { BISA_PASANG, CELAH_PASANG, gantiRasioLayar, IFP_DIAG, panelUntukLayar, LABEL_PASANG, LAYAR_DIAG, type ModelVW, PANEL_VW_AWAL, type PanelVW, type Pasang, pasangDari, RASIO_LAYAR, type RasioLayar, spekVideowall, TV_DIAG, VIDEOWALL } from '../../inti';
 import type { KonteksAtur } from './konteks';
 import { AturLED } from './AturLED';

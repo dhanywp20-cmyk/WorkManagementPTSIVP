@@ -9,9 +9,9 @@ import { kenaPermukaan } from './kena';
 import { buangAdegan, lingkunganSimetris } from './lingkungan';
 import type { Mesin } from './tipe';
 import { batasDunia, terbangKe } from './kamera';
-import { hindariTumpuk } from './label';
-import { pasangPatchProyektor } from './proyektorNyata';
-import { buatPenjagaBayangan } from './bayanganHemat';
+import { hindariTumpuk } from './garis/label';
+import { pasangPatchProyektor } from './cahaya/proyektor-nyata';
+import { buatPenjagaBayangan } from './cahaya/bayangan-hemat';
 import { gambarPratinjauUkur } from './presisi';
 
 export function useMesin(K: KeadaanDesain) {

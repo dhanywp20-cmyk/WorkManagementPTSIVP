@@ -1,5 +1,5 @@
 'use client';
-import { TombolSalin } from '../../bersama/ui';
+import { TombolSalin } from '../../bersama/Ui';
 import { RuangKoneksi } from '../koneksi/RuangKoneksi';
 import { BarSub } from './BarSub';
 import { KartuLayar } from './KartuLayar';

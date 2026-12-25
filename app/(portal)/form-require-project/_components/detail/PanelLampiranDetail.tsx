@@ -1,12 +1,12 @@
 'use client';
 
-import { Ikon } from '@/components/shared/Ikon';
-import { Desain3DTools } from '../Desain3DTools';
-import { SldTools } from '../SldTools';
-import { ScreenConnectionTools } from '../ScreenConnectionTools';
-import { KELAS_KATEGORI, LABEL_KATEGORI } from '../lampiran-kategori';
+import { Ikon } from '@/components/ui/Ikon';
+import { Desain3DTools } from '../alat/Desain3DTools';
+import { SldTools } from '../alat/SldTools';
+import { ScreenConnectionTools } from '../alat/ScreenConnectionTools';
+import { KELAS_KATEGORI, LABEL_KATEGORI } from '../dokumen/lampiran-kategori';
 import { ProjectRequest } from '../shared';
-import { useKonteksRequest } from '../konteks-request';
+import { useKonteksRequest } from '../KonteksRequest';
 import { alatAvBoleh } from '@/lib/lisensi/klien';
 
 export interface PanelLampiranDetailProps {

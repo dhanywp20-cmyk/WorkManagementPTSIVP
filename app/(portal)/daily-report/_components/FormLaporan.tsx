@@ -1,9 +1,9 @@
 'use client';
 
-import { inp, inpCls, card, avc, ini, emptyManual, CatPicker, SalesDrop } from './bantu-halaman';
-import { FormField, SectionHeaderSmall } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
-import { useKonteksFormLaporan } from './konteks-form-laporan';
+import { inp, inpCls, card, avc, ini, emptyManual, CatPicker, SalesDrop } from './BantuHalaman';
+import { FormField, SectionHeaderSmall } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
+import { useKonteksFormLaporan } from './KonteksFormLaporan';
 
 export function FormLaporan() {
   const k = useKonteksFormLaporan();

@@ -1,9 +1,9 @@
 'use client';
 import { useState } from 'react';
 import { AlignEndHorizontal, AlignEndVertical, AlignStartHorizontal, AlignStartVertical, Copy, RotateCw, Trash2 } from 'lucide-react';
-import { Ikon } from '@/components/shared/Ikon';
+import { Ikon } from '@/components/ui/Ikon';
 import { type Benda, duplikatBanyak, ikutUtama, rataBanyak, type Rata, skalaBanyak, ukuranBanyak } from '../inti';
-import type { AlatDesain } from './alat';
+import type { AlatDesain } from './alat/daftar-alat';
 
 const mm = (m: number) => Math.round(m * 1000);
 const bersama = (v: number[]) => (v.every(x => Math.abs(x - v[0]) < 0.0005) ? String(mm(v[0])) : '');

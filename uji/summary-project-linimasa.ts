@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import { fmtRentang } from '../app/(portal)/summary-project/_components/tampilan';
-import type { DetailProject } from '../lib/summary-project';
+import type { DetailProject } from '../lib/proyek/ringkasan';
 import { bangunLinimasa, diMasaDepan, sedangBerjalan, LABEL_STATUS, saringLinimasa } from '../app/(portal)/summary-project/_components/linimasa';
 
 let lulus = 0, gagal = 0;
@@ -65,7 +65,7 @@ cek('diMasaDepan: hari ini bukan masa depan, null aman', !diMasaDepan('2026-10-3
 console.log('\n4. Halaman & detail');
 const hal = readFileSync('app/(portal)/summary-project/page.tsx', 'utf8');
 const mod = readFileSync('app/(portal)/summary-project/_components/ModalDetailProject.tsx', 'utf8');
-const lib = readFileSync('lib/summary-project.ts', 'utf8');
+const lib = readFileSync('lib/proyek/ringkasan.ts', 'utf8');
 cek('keadaan izin: menu tidak diberikan -> layar terkunci (aturan sama dengan sidebar)', /function bolehBukaMenu/.test(hal) && /includes\('summary-project'\)/.test(hal) && /hasFullAccess\(u\)/.test(hal) && /!bolehBukaMenu\(currentUser\)/.test(hal));
 cek('galat daftar: ErrorState + Coba Lagi, tanpa pesan teknis', /<ErrorState message=\{galat\} onRetry=/.test(hal) && !/Gagal memuat project: \{galat\}/.test(hal));
 cek('kosong: ListEmptyState dengan Reset filter', /<ListEmptyState adaFilterAktif=/.test(hal) && /onReset=\{resetFilter\}/.test(hal));

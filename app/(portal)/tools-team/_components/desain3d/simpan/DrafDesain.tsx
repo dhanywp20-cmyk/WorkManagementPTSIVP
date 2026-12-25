@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { History, X } from 'lucide-react';
 import { type Benda, rapikanMuat, type Ruang } from '../inti';
 import { RUANG_AWAL } from '../useKeadaanDesain';
-import type { AlatDesain } from '../panel/alat';
+import type { AlatDesain } from '../panel/alat/daftar-alat';
 
 const KUNCI = 'wm_desain3d_draf';
 type Draf = { nama: string; ruang: Ruang; benda: Benda[]; waktu: number };

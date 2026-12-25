@@ -1,4 +1,4 @@
-import { tujuanLanjutAman } from '../lib/tujuan-lanjut';
+import { tujuanLanjutAman } from '../lib/umum/tujuan-lanjut';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

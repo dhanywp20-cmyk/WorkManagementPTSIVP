@@ -1,6 +1,6 @@
 'use client';
 
-import { ModalTolak } from '@/components/shared';
+import { ModalTolak } from '@/components';
 import { ProjectRequest } from '../shared';
 
 export interface ModalTolakRequestProps {

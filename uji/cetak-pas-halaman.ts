@@ -1,5 +1,5 @@
-import { HITUNG_HALAMAN, htmlLembar, SKALA_GAMBAR } from '../lib/lembar-cetak';
-import { tengahLangkah } from '../app/(portal)/tools-team/_components/led/koneksi/svgModul';
+import { HITUNG_HALAMAN, htmlLembar, SKALA_GAMBAR } from '../lib/dokumen/lembar-cetak';
+import { tengahLangkah } from '../app/(portal)/tools-team/_components/led/koneksi/svg-modul';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {

@@ -1,7 +1,7 @@
 
 import type { User } from '../shared';
 import { gayaDashboard } from '@/lib/kelompok/inti';
-import { isPimpinan } from '@/lib/pimpinan';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { modulBoleh } from '@/lib/lisensi/klien';
 
 const ADMIN_ROLES = ['admin', 'superadmin'];

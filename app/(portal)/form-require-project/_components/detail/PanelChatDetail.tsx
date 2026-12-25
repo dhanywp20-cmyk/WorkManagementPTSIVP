@@ -1,6 +1,6 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { User, ProjectRequest, ProjectMessage } from '../shared';
 
 export interface PanelChatDetailProps {

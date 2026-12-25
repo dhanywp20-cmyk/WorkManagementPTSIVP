@@ -1,7 +1,7 @@
 'use client';
 import { Fragment, useState } from 'react';
-import { Modal } from '@/components/shared/Modal';
-import { type Bidang, type EntriPustaka, type JenisPustaka, periksaEntri } from '@/lib/pustaka';
+import { Modal } from '@/components/dialog/Modal';
+import { type Bidang, type EntriPustaka, type JenisPustaka, periksaEntri } from '@/lib/pustaka/inti';
 import { simpanEntri } from './usePustaka';
 
 const kelas = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-base sm:text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-200';

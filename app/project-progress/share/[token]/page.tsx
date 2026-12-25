@@ -1,9 +1,9 @@
 'use client';
 
-import { BarProgres, CatatanTeks, KepingKendala, TEMA, progresDariStat } from '@/app/(portal)/project-progress/_components/tampilan';
+import { BarProgres, CatatanTeks, KepingKendala, TEMA, progresDariStat } from '@/app/(portal)/project-progress/_components/Tampilan';
 import { STATUS_PROYEK, formatTanggal, formatWaktu, keadaanJadwal, statDari, type ChecklistBagian, type ChecklistItem, type StatusProyek } from '@/lib/checklist/inti';
-import { NETRAL } from '@/lib/desain';
-import { gayaLatarShare } from '@/lib/share-latar';
+import { NETRAL } from '@/lib/tampilan/token';
+import { gayaLatarShare } from '@/lib/proyek/share-latar';
 import { CalendarDays, ChevronRight, Lock, MapPin } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';

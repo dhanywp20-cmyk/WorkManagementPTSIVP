@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Camera } from 'lucide-react';
-import { Modal, TombolModal } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
+import { Modal, TombolModal } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
 import { PRIORITAS_ISU, STATUS_ISU, URUTAN_STATUS, hariIni, type Isu, type LokasiIsu, type PrioritasIsu, type StatusIsu } from '@/lib/isu/inti';
 
 const isian = 'mt-1 w-full rounded-xl px-3 py-2 text-[13px] outline-hidden focus:ring-2';

@@ -18,7 +18,7 @@ import { BannerReferensi } from './led/referensi/BannerReferensi';
 import { useKeadaanLED } from './led/useKeadaanLED';
 import { useEksporLED } from './led/useEksporLED';
 import type { AlatLED } from './led/panel/alat';
-import { useDrafLokal } from './bersama/penjagaKerja';
+import { useDrafLokal } from './bersama/penjaga-kerja';
 import type { SubLED } from './led/panel/BarSub';
 
 export type { SubLED };

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { hasFullAccess } from '@/lib/constants';
-import { modulSah, ringkasPemakaian, subSah, type AkunPemakaian, type BarisPemakaian } from '@/lib/pemakaian';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { modulSah, ringkasPemakaian, subSah, type AkunPemakaian, type BarisPemakaian } from '@/lib/sistem/pemakaian';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

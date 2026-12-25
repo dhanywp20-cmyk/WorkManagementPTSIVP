@@ -1,4 +1,4 @@
-import { saudaraBatch, menungguSupervisor } from '@/app/(portal)/reminder-schedule/_components/olah-data';
+import { saudaraBatch, menungguSupervisor } from '@/app/(portal)/reminder-schedule/_components/daftar/olah-data';
 
 let gagal = 0;
 const cek = (s: boolean, l: string) => { console.log(`${s ? 'OK  ' : 'GAGAL'}  ${l}`); if (!s) gagal++; };

@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import type { KPIData } from '@/lib/kpi-dasbor';
-import { MiniPieChart } from '@/components/shared';
+import type { KPIData } from '@/lib/kpi/dasbor';
+import { MiniPieChart } from '@/components';
 
 export function PiePembelajaran({ kpi, techNote }: { kpi: KPIData | null; techNote: { disetujui: number; menunggu: number } | null }) {
   const lc = kpi?.learning;

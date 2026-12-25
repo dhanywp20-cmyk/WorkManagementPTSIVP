@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { gayaLatarShare, rapikanLatarShare } from '../lib/share-latar';
+import { gayaLatarShare, rapikanLatarShare } from '../lib/proyek/share-latar';
 import { daftarUpdate, ringkasLaporan, teksSemuaUpdate, geserTanggal, hitungPer, kodeIsu, pecahProduk,labelStatusPada, peranPada, ringkasHarian, teksRingkasan, terbukaPada, umurIsu, type Isu } from '../lib/isu/inti';
 import { hakIsu, isianIsu, kolomBerubah, normalNama, statusTiket } from '../lib/isu/server';
 

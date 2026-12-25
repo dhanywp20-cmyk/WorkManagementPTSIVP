@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import { ingat, UMUR_RUJUKAN } from '@/lib/cache-singkat';
-import { hariDariSenin, type DataMinggu } from '@/lib/kinerja-tim';
+import { supabase } from '@/lib/supabase/klien';
+import { ingat, UMUR_RUJUKAN } from '@/lib/umum/cache-singkat';
+import { hariDariSenin, type DataMinggu } from '@/lib/kpi/kinerja-tim';
 import { UMUR_HARIAN, ambilJadwalMinggu, rentangMinggu, tanggalWIB } from './daftar-tim';
 
 export interface MingguTim extends DataMinggu { loading: boolean; mulai: string; akhir: string }

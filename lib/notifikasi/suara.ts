@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../supabase';
+import { supabase } from '../supabase/klien';
 import { bacaSuaraNotif, KUNCI_SUARA_NOTIF, periksaBerkasSuara, periksaDurasiSuara, SUARA_BAWAAN, type SuaraNotif, TIPE_SUARA } from './suara-bawaan';
 
 export * from './suara-bawaan';

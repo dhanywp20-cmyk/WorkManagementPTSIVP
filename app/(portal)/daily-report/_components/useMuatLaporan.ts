@@ -1,6 +1,6 @@
 'use client';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { namaKelompokPTSDitugaskan } from '@/lib/kelompok/inti';
 import { type TeamUser, type GuestUser } from '@/lib/jadwal/tampilan';
 import { useCallback } from 'react';

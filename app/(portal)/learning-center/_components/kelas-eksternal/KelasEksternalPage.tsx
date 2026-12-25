@@ -2,16 +2,16 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { BarChart3, Copy, ExternalLink, MonitorPlay, Pencil, Play, Plus, QrCode, RotateCcw, Square, Trash2, Users } from 'lucide-react';
-import { ConfirmDialog, Modal, TombolModal, type ConfirmState } from '@/components/shared';
-import { appBaseUrl } from '@/lib/app-url';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { ConfirmDialog, Modal, TombolModal, type ConfirmState } from '@/components';
+import { appBaseUrl } from '@/lib/sistem/app-url';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { statusKelas, type KelasEksternal, type StatusKelas } from '@/lib/kuis/kelas-eksternal';
 import { WARNA_BAWAAN, jadwalLive, labelTahap, statusLive, type StatusLive } from '@/lib/kuis/live';
 import { FormKelas } from './FormKelas';
 import { HasilKelas } from './HasilKelas';
 import { LayarHost, masukLayarPenuh } from './LayarHost';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
-import { tabTampak } from '@/lib/tab-tampak';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
+import { tabTampak } from '@/lib/tampilan/tab-tampak';
 
 type Baris = KelasEksternal & StatusLive & { jumlahPeserta: number; jumlahSelesai: number; rataRata: number | null };
 

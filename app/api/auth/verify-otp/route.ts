@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { polaUsername } from '@/lib/notifikasi/otp-reset';
 import { cabutSemuaToken } from '@/lib/integrasi/token';
 

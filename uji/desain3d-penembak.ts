@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { type Benda, bendaBaru, bolaBidang, daftarRuang, lengkungDari, type Ruang, terapkanUkuran } from '../app/(portal)/tools-team/_components/desain3d/inti';
 import { bangunBidang, bangunObjek } from '../app/(portal)/tools-team/_components/desain3d/bangun/mapping';
 import { buatPenembak } from '../app/(portal)/tools-team/_components/desain3d/mesin/penembak';
-import { buatPenjagaBayangan } from '../app/(portal)/tools-team/_components/desain3d/mesin/bayanganHemat';
+import { buatPenjagaBayangan } from '../app/(portal)/tools-team/_components/desain3d/mesin/cahaya/bayangan-hemat';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean) {
@@ -92,7 +92,7 @@ cek('loop render memakai penjaga bayangan; ekspor & pratinjau memaksa bayangan t
   && /shadowMap\.needsUpdate = true;\r?\n\s+m\.renderer\.render/.test(readFileSync(`${D}simpan/useSimpanDesain.ts`, 'utf8')));
 
 console.log('\n3. Sinar nyata memakai penembak cepat');
-const sinarTs = readFileSync(`${D}mesin/sinar.ts`, 'utf8'), blend = readFileSync(`${D}mesin/blending.ts`, 'utf8');
+const sinarTs = readFileSync(`${D}mesin/cahaya/sinar.ts`, 'utf8'), blend = readFileSync(`${D}mesin/cahaya/blending.ts`, 'utf8');
 cek('sinar & blending tidak lagi memakai Raycaster three.js', !/Raycaster/.test(sinarTs) && !/Raycaster/.test(blend) && /buatPenembak\(THREE, sasaran\)/.test(sinarTs));
 cek('info blending proyektor ber-Mask hanya dihitung di layar (bukan di pesawat / dinding yang tidak disinari)', /return h && \(!p\.maskBidang \|\| diBidang\(h\.id\)\) \? \[h\.p\.x, h\.p\.y, h\.p\.z\] : null;/.test(sinarTs));
 

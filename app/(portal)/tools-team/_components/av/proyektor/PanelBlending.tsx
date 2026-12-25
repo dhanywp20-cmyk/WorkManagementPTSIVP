@@ -1,8 +1,8 @@
 'use client';
-import { useIsi } from '../../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../../bersama/ui';
+import { useIsi } from '../../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Pilih, Segmen, TombolSalin } from '../../bersama/Ui';
 import { aksiLembar, lembarAV } from '../lembar';
-import { type RencanaBlending, rencanaBlending, saranSusunanBlending, teksRasio } from '@/lib/av/layar-proyektor';
+import { type RencanaBlending, rencanaBlending, saranSusunanBlending, teksRasio } from '@/lib/av/proyektor/layar-proyektor';
 
 
 const RESOLUSI = [

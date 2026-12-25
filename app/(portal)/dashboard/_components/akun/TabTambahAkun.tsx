@@ -1,9 +1,9 @@
 'use client';
 
 import { JABATAN_LIST, JABATAN_CONFIG, ALL_MENU_KEYS, DEFAULT_MENU_KEYS } from '../shared';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 import React from 'react';
-import { paketMenuKelompok } from '../modal-akun';
+import { paketMenuKelompok } from './AccountSettingsInline';
 
 export interface TabTambahAkunProps {
   MenuPermissionSelector: ({ selected, target }: { selected: string[]; target: "new" | "edit"; }) => React.JSX.Element;

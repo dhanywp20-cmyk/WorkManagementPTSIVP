@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { biayaEnergi, hitungLengkung, kepadatanPiksel, sudutStandarTerdekat, sudutUntukRadius } from '../lib/av/led-lapangan';
-import { svgPanggung } from '../app/(portal)/tools-team/_components/led/panggung/svgPanggung';
+import { biayaEnergi, hitungLengkung, kepadatanPiksel, sudutStandarTerdekat, sudutUntukRadius } from '../lib/av/led/lapangan';
+import { svgPanggung } from '../app/(portal)/tools-team/_components/led/panggung/svg-panggung';
 import { susunPanggung } from '../app/(portal)/tools-team/_components/led/panggung/geometri';
 
 let lulus = 0, gagal = 0;

@@ -1,4 +1,4 @@
-import { ringkasPort, teksRentang } from '../app/(portal)/tools-team/_components/led/koneksi/ringkasPort';
+import { ringkasPort, teksRentang } from '../app/(portal)/tools-team/_components/led/koneksi/ringkas-port';
 import type { Susunan } from '../app/(portal)/tools-team/_components/led/koneksi/data';
 
 let lulus = 0, gagal = 0;

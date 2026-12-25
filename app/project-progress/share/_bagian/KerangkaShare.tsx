@@ -2,9 +2,9 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { Eye } from 'lucide-react';
-import { FooterPlatform, LogoMerek } from '@/components/shared';
-import { NETRAL } from '@/lib/desain';
-import { TEMA } from '@/app/(portal)/project-progress/_components/tampilan';
+import { FooterPlatform, LogoMerek } from '@/components';
+import { NETRAL } from '@/lib/tampilan/token';
+import { TEMA } from '@/app/(portal)/project-progress/_components/Tampilan';
 
 export function KerangkaShare({ latar, label, judul, sub, aksi, lebar = 'max-w-6xl', children }: {
   latar: CSSProperties;

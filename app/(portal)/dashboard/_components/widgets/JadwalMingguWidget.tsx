@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import { ingat } from '@/lib/cache-singkat';
-import { BATAS_GESER_MINGGU, labelMinggu } from '@/lib/kinerja-tim';
-import { fmtTanggal, jumlahAcara, susunJadwalMinggu, type BarisJadwalMinggu } from '@/lib/jadwal-minggu-sales';
-import { UBIN, BAYANG_UBIN, LABEL_UBIN, AKSEN_UTAMA } from '@/components/shared/ubin';
+import { supabase } from '@/lib/supabase/klien';
+import { ingat } from '@/lib/umum/cache-singkat';
+import { BATAS_GESER_MINGGU, labelMinggu } from '@/lib/kpi/kinerja-tim';
+import { fmtTanggal, jumlahAcara, susunJadwalMinggu, type BarisJadwalMinggu } from '@/lib/jadwal/minggu-sales';
+import { UBIN, BAYANG_UBIN, LABEL_UBIN, AKSEN_UTAMA } from '@/components/ui/Ubin';
 import { rentangMinggu, tanggalWIB } from './daftar-tim';
-import type { WidgetProps } from './primitives';
+import type { WidgetProps } from './Primitives';
 import { DaftarJadwalHp, KalenderMinggu } from './JadwalMingguIsi';
 import { useTungguData } from '../beranda/kesiapan';
 

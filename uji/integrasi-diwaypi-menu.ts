@@ -4,10 +4,10 @@ import { AKSI_MENU_TULIS } from '../lib/integrasi/tulis';
 import { hakDesain, type RequestDesain } from '../lib/integrasi/menu-desain';
 import { periodeAnalisa } from '../lib/integrasi/analisa';
 import type { AkunTambahan } from '../lib/integrasi/bantu';
-import type { UserLengkap } from '../lib/ai-server';
-import type { EfekSamping } from '../lib/efek-samping';
-import type { NotifPayload } from '../lib/notifications';
-import type { AuditPayload } from '../lib/audit';
+import type { UserLengkap } from '../lib/ai/server';
+import type { EfekSamping } from '../lib/efek/tipe';
+import type { NotifPayload } from '../lib/notifikasi/dalam-aplikasi';
+import type { AuditPayload } from '../lib/audit/catat';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, detail = '') {

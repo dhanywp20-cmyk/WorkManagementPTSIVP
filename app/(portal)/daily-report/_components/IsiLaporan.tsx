@@ -1,12 +1,12 @@
 'use client';
 
-import { MiniPieChart, StatCardGrid, TombolEkspor, tukarPilihan } from '@/components/shared';
+import { MiniPieChart, StatCardGrid, TombolEkspor, tukarPilihan } from '@/components';
 import { todayISO, RENTANG_HARI } from './shared';
-import { Ikon } from '@/components/shared/Ikon';
-import { card, cardHdr } from './bantu-halaman';
+import { Ikon } from '@/components/ui/Ikon';
+import { card, cardHdr } from './BantuHalaman';
 import { FilterLaporanHarian } from './FilterLaporanHarian';
 import { DaftarLaporanHarian } from './DaftarLaporanHarian';
-import { useKonteksLaporan } from './konteks-laporan';
+import { useKonteksLaporan } from './KonteksLaporan';
 
 export function IsiLaporan() {
   const k = useKonteksLaporan();

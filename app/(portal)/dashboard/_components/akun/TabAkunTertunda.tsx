@@ -1,11 +1,11 @@
 'use client';
 
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { User, ALL_MENU_KEYS, DEFAULT_MENU_KEYS, menuAkunTersedia } from '../shared';
-import { TombolSetujui, TombolTolak, Username } from '@/components/shared';
-import { Ikon } from '@/components/shared/Ikon';
+import { TombolSetujui, TombolTolak, Username } from '@/components';
+import { Ikon } from '@/components/ui/Ikon';
 import React from 'react';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export interface TabAkunTertundaProps {
   activeTab: "list" | "add" | "pending";

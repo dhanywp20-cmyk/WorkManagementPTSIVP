@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { hariDariSenin, hitungKinerja, inisial, labelHari, labelMinggu, type AnggotaRingkas, type DataMinggu } from '../lib/kinerja-tim';
+import { hariDariSenin, hitungKinerja, inisial, labelHari, labelMinggu, type AnggotaRingkas, type DataMinggu } from '../lib/kpi/kinerja-tim';
 import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;

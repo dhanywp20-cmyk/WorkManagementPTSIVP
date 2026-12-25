@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { Ikon } from '@/components/shared/Ikon';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { Ikon } from '@/components/ui/Ikon';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export function AnalyticsIframe() {
   const [iframeState, setIframeState] = useState<'loading' | 'ready' | 'error'>('loading');

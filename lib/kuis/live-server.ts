@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { acakUrutan, type KelasEksternal, type Pilihan } from './kelas-eksternal';
-import { hapusSimpanan, simpanSebentar } from '../simpan-sebentar';
+import { hapusSimpanan, simpanSebentar } from '../umum/simpan-sebentar';
 import {
   anulirDari, distribusi, indeksTerhitung, jadwalLive, posisiSaya, rapikanUrlGambar, semuaMenjawab, susunPapan, transisiLive, wujudkanLive,
   type AksiLive, type BarisPapan, type RekapPeserta, type StatusLive, type Tahap,

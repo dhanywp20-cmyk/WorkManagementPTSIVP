@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { jatahAI, panggilGemini } from '@/lib/ai-server';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { jatahAI, panggilGemini } from '@/lib/ai/server';
 import { bolehPerbandingan, periksaHasil } from '@/lib/perbandingan/inti';
 import { ambilJson, periksaKiriman, promptPengguna, promptSistem, SKEMA_GEMINI, teksBertanda } from '@/lib/perbandingan/prompt';
 

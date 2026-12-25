@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { Calculator } from 'lucide-react';
-import { Modal } from '@/components/shared/Modal';
-import { angkaDari, type EntriPustaka, teksDari } from '@/lib/pustaka';
-import { hitungProyeksi, RASIO_RESOLUSI } from '@/lib/av/proyeksi-cepat';
-import { Angka, Catatan, f, Nilai, Segmen } from '../bersama/ui';
+import { Modal } from '@/components/dialog/Modal';
+import { angkaDari, type EntriPustaka, teksDari } from '@/lib/pustaka/inti';
+import { hitungProyeksi, RASIO_RESOLUSI } from '@/lib/av/proyektor/proyeksi-cepat';
+import { Angka, Catatan, f, Nilai, Segmen } from '../bersama/Ui';
 
 const ket = 'Rumus lensa pabrikan: jarak = throw ratio × lebar gambar − koreksi b (bila diisi di Pustaka). Kecerahan = lumen brosur × gain ÷ luas layar (ft²) → foot-lambert, '
   + '× 3,426 = nits. Lumen brosur diukur di mode paling terang; mode warna akurat / ECO biasanya 20-40% lebih redup.';

@@ -1,8 +1,8 @@
 'use client';
 
-import { UBIN, BAYANG_UBIN, RelAksen } from '@/components/shared/ubin';
-import { Ikon } from '@/components/shared/Ikon';
-import { AKSEN, BAIK, Cincin, HATI, KRITIS, KepalaUbin, TrenBulanan, type KPIData, type Scope } from '../DashboardKPI';
+import { UBIN, BAYANG_UBIN, RelAksen } from '@/components/ui/Ubin';
+import { Ikon } from '@/components/ui/Ikon';
+import { AKSEN, BAIK, Cincin, HATI, KRITIS, KepalaUbin, TrenBulanan, type KPIData, type Scope } from './DashboardKPI';
 
 export interface BarisTrenKPIProps {
   kpi: KPIData | null;

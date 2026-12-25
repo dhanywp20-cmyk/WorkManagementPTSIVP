@@ -4,9 +4,9 @@ import type { HakChecklist, StatChecklist } from '@/lib/checklist/inti';
 import type { JSX } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { Pencil, Plus, Upload } from 'lucide-react';
-import { NETRAL } from '@/lib/desain';
+import { NETRAL } from '@/lib/tampilan/token';
 import { type ChecklistDetail, type ChecklistItem } from '@/lib/checklist/inti';
-import { PanelBagian, TEMA, fontAngka } from './tampilan';
+import { PanelBagian, TEMA, fontAngka } from './Tampilan';
 import { kecil } from './DetailChecklist';
 import type { FormBagian, FormItem } from './DetailChecklist';
 

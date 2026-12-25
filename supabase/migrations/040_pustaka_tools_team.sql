@@ -13,7 +13,7 @@ create table if not exists public.tools_pustaka (
 create index if not exists tools_pustaka_jenis_idx on public.tools_pustaka (jenis, nama);
 alter table public.tools_pustaka enable row level security;
 comment on table public.tools_pustaka is
-  'Pustaka Tools Team (produk, data acuan, artikel). Jenis & bidang: lib/pustaka.ts. Akses lewat /api/tools-team/pustaka.';
+  'Pustaka Tools Team (produk, data acuan, artikel). Jenis & bidang: lib/pustaka/inti.ts. Akses lewat /api/tools-team/pustaka.';
 
 insert into public.tools_pustaka (jenis, nama, data, diubah_oleh_nama) values
 

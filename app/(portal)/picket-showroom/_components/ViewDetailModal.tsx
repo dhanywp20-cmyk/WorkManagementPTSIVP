@@ -1,8 +1,8 @@
 'use client';
 import { PiketRow, KegiatanEntry, DAY_COLOR, TEAM_LABEL, DEFAULT_TEAM_COLOR, KEGIATAN_COLORS, bacaPicPiket } from './shared';
 import { labelKelompokPTS } from '@/lib/kelompok/inti';
-import { ModalPortal } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { ModalPortal } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
 export function ViewDetailModal({row,kegiatanList,onClose,onEdit}:{row:PiketRow;kegiatanList:KegiatanEntry[];currentUser?:any;onClose:()=>void;onEdit?:()=>void}) {
   const dc=DAY_COLOR[row.day_of_week];

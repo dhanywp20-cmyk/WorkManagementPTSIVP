@@ -1,7 +1,7 @@
 'use client';
 
-import { Cek } from '../modal-integrasi';
-import { PemuatTeks } from '@/components/shared/LoadingScreen';
+import { Cek } from './IntegrasiInline';
+import { PemuatTeks } from '@/components/ui/LoadingScreen';
 
 export interface SeksiTimProps {
   belumTG: number;

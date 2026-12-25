@@ -1,6 +1,6 @@
 'use client';
-import { BRAND_UMUM, brandModul, type ModulLED } from '@/lib/av/hitung';
-import { AsalBaris, Hapus, idBaris, kelasNo, Salin, sel, SelAngka, SelTeks, td, warnaBaris } from './komponen';
+import { BRAND_UMUM, brandModul, type ModulLED } from '@/lib/av/hitung/inti';
+import { AsalBaris, Hapus, idBaris, kelasNo, Salin, sel, SelAngka, SelTeks, td, warnaBaris } from './Komponen';
 import type { InfoBaris } from './useReferensiLED';
 
 const TIPE = ['Indoor', 'Indoor/Outdoor', 'Outdoor'] as const;

@@ -1,10 +1,10 @@
 'use client';
-import { muatGambar as muatGambarDasar } from '@/lib/gambar-bersama';
+import { muatGambar as muatGambarDasar } from '@/lib/dokumen/muat-gambar';
 import { useCallback, useEffect, useState } from 'react';
-import { bersihkanItemTim, MAKS_FOTO_TIM, SISI_FOTO_TIM, type IsiItemTim, type ItemTim } from '@/lib/sld/katalog-tim';
-import { templatIkon } from '@/lib/sld/katalog';
+import { bersihkanItemTim, MAKS_FOTO_TIM, SISI_FOTO_TIM, type IsiItemTim, type ItemTim } from '@/lib/sld/katalog/tim';
+import { templatIkon } from '@/lib/sld/katalog/inti';
 import type { Perangkat } from '@/lib/sld/tipe';
-import { useSegarkanSaatKembali } from '@/lib/use-segarkan-saat-kembali';
+import { useSegarkanSaatKembali } from '@/lib/tampilan/useSegarkanSaatKembali';
 
 const API = '/api/tools-team/sld/katalog';
 

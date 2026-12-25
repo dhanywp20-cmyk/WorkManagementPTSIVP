@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { FolderOpen, Replace, SaveAll, Search, Trash2 } from 'lucide-react';
-import { Modal, TombolModal } from '@/components/shared/Modal';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared/ConfirmDialog';
+import { Modal, TombolModal } from '@/components/dialog/Modal';
+import { ConfirmDialog, type ConfirmState } from '@/components/dialog/ConfirmDialog';
 import type { BarisFile } from './tipe';
 import type { Berkas } from './useBerkas';
-import { PemuatTeks } from '@/components/shared/LoadingScreen';
+import { PemuatTeks } from '@/components/ui/LoadingScreen';
 
 const tgl = (x: string) => new Date(x).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const sama = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();

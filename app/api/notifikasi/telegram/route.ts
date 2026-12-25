@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
 import { pastikanAdmin, pastikanMasuk } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { kirimTelegramKeNomorServer, kodeHubungTelegram } from '@/lib/notifikasi/telegram-server';
 

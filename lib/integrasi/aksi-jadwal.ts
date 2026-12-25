@@ -3,11 +3,11 @@ import { KOLOM_BARIS_JADWAL, simpanDetailPelaksanaan, ubahStatusJadwal, type Bar
 import { buatJadwal, tandaiGrupInsentif, type IsianJadwal, type OrangTim } from '@/lib/jadwal/buat';
 import { triggersProjectProgress } from '@/lib/checklist/sinkron-progress';
 import { sinkronkanReminderKeProgress } from '@/lib/checklist/sinkron-progress-server';
-import { bolehDitugaskanOleh } from '@/lib/teams';
-import { hasFullAccess } from '@/lib/constants';
-import { KUNCI_PENGATURAN } from '@/lib/kunci-pengaturan';
-import { idDariNama } from '@/lib/identitas';
-import { appBaseUrl } from '@/lib/app-url';
+import { bolehDitugaskanOleh } from '@/lib/pengguna/tim';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { KUNCI_PENGATURAN } from '@/lib/pengaturan/kunci';
+import { idDariNama } from '@/lib/pengguna/identitas';
+import { appBaseUrl } from '@/lib/sistem/app-url';
 import { gagal, hariIniWIB, idSah, jamSah, teks, tglSah, type HasilAksi, type KonteksAksi } from '@/lib/integrasi/bantu';
 
 import { akunChecklist } from '@/lib/integrasi/aksi-dasar';

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { biasKeArahLampu, NORMAL_BIAS_SPOT } from '../app/(portal)/tools-team/_components/desain3d/mesin/proyektorNyata';
+import { biasKeArahLampu, NORMAL_BIAS_SPOT } from '../app/(portal)/tools-team/_components/desain3d/mesin/cahaya/proyektor-nyata';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

@@ -1,6 +1,6 @@
-import { batasIsiPipa, hitungKonduit, luasLingkaran, PIPA_EMT, type IsianKonduit } from '../lib/av/konduit';
-import { hitungMikrofon, penguranganNom, radiusCakupan, type IsianMikrofon } from '../lib/av/mikrofon';
-import { ALAT_FILE } from '../lib/tools-file';
+import { batasIsiPipa, hitungKonduit, luasLingkaran, PIPA_EMT, type IsianKonduit } from '../lib/av/perangkat/konduit';
+import { hitungMikrofon, penguranganNom, radiusCakupan, type IsianMikrofon } from '../lib/av/audio/mikrofon';
+import { ALAT_FILE } from '../lib/tools/berkas';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

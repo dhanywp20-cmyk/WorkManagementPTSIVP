@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { kuatUdara, UDARA, volumeSinar, type V3 } from '../app/(portal)/tools-team/_components/desain3d/mesin/volumeSinar';
+import { kuatUdara, UDARA, volumeSinar, type V3 } from '../app/(portal)/tools-team/_components/desain3d/mesin/cahaya/volume-sinar';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, ok: boolean) => { if (ok) lulus++; else gagal++; console.log(`${ok ? 'v' : 'X'} ${nama}`); };
@@ -49,7 +49,7 @@ const halus = volumeSinar(U, (() => { const N2 = 17, M2 = 9, t: (V3 | null)[] = 
 const a1 = Math.max(...halus.warna.filter((_, s) => s % 4 === 3));
 cek(`jumlah alfa per arah sama walau grid lebih rapat (${(a0 * NY).toFixed(2)} vs ${(a1 * 9).toFixed(2)})`, Math.abs(a0 * NY - a1 * 9) < 1e-9 && Math.abs(a0 * NY - UDARA.kuat) < 1e-9);
 cek('lumen besar sedikit lebih terang, dibatasi 0,7–1,3', kuatUdara(2000) === 0.7 || (kuatUdara(2000) >= 0.7 && kuatUdara(9000) <= 1.3 && kuatUdara(6000) > kuatUdara(3000)));
-const sinar = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/sinar.ts', 'utf8');
+const sinar = readFileSync('app/(portal)/tools-team/_components/desain3d/mesin/cahaya/sinar.ts', 'utf8');
 cek('mode Sinar nyata tidak memakai redam jumlah proyektor & proyektor mati tanpa sinar', /if \(nyata && p\.konten !== 'mati'\)/.test(sinar) && !/CAHAYA_UDARA\.lensa \* redam/.test(sinar));
 cek('sinar nyata ikut masker layar (bidang mapping)', /!mask \|\| dalamMask\(gu\(s % NX\), gv\(Math\.floor\(s \/ NX\)\)\)/.test(sinar));
 

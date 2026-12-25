@@ -1,8 +1,8 @@
-export { AccountSettingsInline } from './modal-akun';
-export { UserProfileModal } from './modal-profil';
-export { UserManagementModal } from './modal-user';
+export { AccountSettingsInline } from './akun/AccountSettingsInline';
+export { UserProfileModal } from './profil/UserProfileModal';
+export { UserManagementModal } from './akun/UserManagementModal';
 export { UserManagementInline } from './pengguna/KelolaPenggunaInline';
-export { BrandPicSettingModal, BrandPicSettingContent, BrandPicSettingInline } from './modal-brand-pic';
-export { NotifBell, NotificationBar } from './modal-notifikasi';
-export { AdminPanelModal } from './modal-admin-panel';
-export { KpiRosterInline } from './KpiRosterInline';
+export { BrandPicSettingModal, BrandPicSettingContent, BrandPicSettingInline } from './admin/BrandPicSetting';
+export { NotifBell, NotificationBar } from './notifikasi/NotificationBar';
+export { AdminPanelModal } from './admin/AdminPanelModal';
+export { KpiRosterInline } from './admin/KpiRosterInline';

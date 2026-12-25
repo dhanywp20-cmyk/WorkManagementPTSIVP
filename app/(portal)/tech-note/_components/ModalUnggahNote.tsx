@@ -1,9 +1,9 @@
 'use client';
 
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 import React from 'react';
 import { TechNoteFolder, TechNote } from './shared';
-import { Field, Modal, inputCls, linkOneDriveSah } from './bagian-tech-note';
+import { Field, Modal, inputCls, linkOneDriveSah } from './BagianTechNote';
 
 export interface ModalUnggahNoteProps {
   canManage: boolean;

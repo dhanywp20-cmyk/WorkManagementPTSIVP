@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { hasFullAccess } from '@/lib/constants';
-import { PESAN_HANYA_LIHAT } from '@/lib/pimpinan';
-import { bersihkanReferensiLED, KUNCI_REFERENSI_LED, pulihkanReferensiLED, type RefLED } from '@/lib/tools-team';
-import { bacaPemilik, BAWAAN_REF_LED, gabungPerubahan, lengkapiRefLama, masalahRef, pemilikBaru, type PemilikRef, type Selisih, selisihRef, terapkanHak } from '@/lib/av/referensi-led';
-import { ubahSetelanBersama } from '@/lib/setelan-bersama-server';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { PESAN_HANYA_LIHAT } from '@/lib/pengguna/pimpinan';
+import { bersihkanReferensiLED, KUNCI_REFERENSI_LED, pulihkanReferensiLED, type RefLED } from '@/lib/tools/desain-ruang';
+import { bacaPemilik, BAWAAN_REF_LED, gabungPerubahan, lengkapiRefLama, masalahRef, pemilikBaru, type PemilikRef, type Selisih, selisihRef, terapkanHak } from '@/lib/av/led/referensi';
+import { ubahSetelanBersama } from '@/lib/pengaturan/setelan-bersama-server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

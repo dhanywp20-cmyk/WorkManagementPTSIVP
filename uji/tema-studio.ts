@@ -33,7 +33,7 @@ cek('layout memuat CSS Studio & menandai <html>', tata.includes("import './gaya/
 const kerangka = baca('app/(portal)/_kerangka/KerangkaPortal.tsx');
 cek('kerangka dashboard punya susunan Studio sendiri', /if \(STUDIO\) \{/.test(kerangka) && kerangka.includes('kerangka-studio') && kerangka.includes('<MerekSidebarStudio'));
 cek('layar masuk memilih template Studio', /STUDIO \? <LayarMasukStudio/.test(baca('app/(portal)/_kerangka/LayarMasuk.tsx')));
-cek('Pengaturan Merek punya bagian Terang & Gelap untuk Studio', /\{STUDIO && <BagianTampilanStudio/.test(baca('app/(portal)/dashboard/_components/modal-merek.tsx')));
+cek('Pengaturan Merek punya bagian Terang & Gelap untuk Studio', /\{STUDIO && <BagianTampilanStudio/.test(baca('app/(portal)/dashboard/_components/merek/MerekSettingInline.tsx')));
 
 console.log('\nCSS Studio tidak bocor ke platform utama');
 const pecahKoma = (s: string) => {
@@ -56,7 +56,7 @@ cek('setiap aturan login-studio.css terbatas pada .ls / tema-studio', bocorLogin
 
 console.log('\nBerkas Studio bersih dari merek pemilik setelah dinetralkan');
 const berkas = ['lib/merek/studio.ts', 'lib/merek/tema-edisi.ts', 'app/gaya/tema/studio.css', 'app/gaya/login/login-studio.css',
-  'app/(portal)/_kerangka/KerangkaStudio.tsx', 'app/(portal)/_kerangka/login/LayarMasukStudio.tsx', 'components/shared/huruf-studio.ts'];
+  'app/(portal)/_kerangka/KerangkaStudio.tsx', 'app/(portal)/_kerangka/login/LayarMasukStudio.tsx', 'components/sistem/huruf-studio.ts'];
 const sisa = berkas.flatMap(f => cariMerekPemilik(netralkan(f, baca(f))).map(t => `${f}: ${t}`));
 cek('tidak ada merek pemilik di berkas Studio', sisa.length === 0, sisa.join('\n        '));
 

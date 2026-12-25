@@ -1,4 +1,4 @@
-import { PERAN_ADMIN, PERAN_INTERNAL } from '@/lib/peran';
+import { PERAN_ADMIN, PERAN_INTERNAL } from '@/lib/pengguna/peran';
 export const KUNCI_ATURAN_PERBANDINGAN = 'tools.perbandingan';
 
 export interface AturanPerbandingan {

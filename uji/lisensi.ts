@@ -124,19 +124,19 @@ const baca = (p: string) => readFileSync(p, 'utf8');
   cek('tidak ada jalan pintas mode pengembangan', !/pengembangan|NODE_ENV/.test(baca('lib/lisensi/server.ts')));
   cek('pasang kunci hanya admin', /pastikanAdmin\(req\)/.test(baca('app/api/lisensi/route.ts').split('export async function PUT')[1]));
   cek('platform tidak bisa menerbitkan lisensi (License Manager terpisah)', !existsSync('app/api/admin/lisensi/route.ts')
-    && !/LISENSI_KUNCI_PRIVAT|terbitkanKunci/.test(baca('app/(portal)/dashboard/_components/modal-lisensi.tsx') + baca('app/api/lisensi/route.ts') + baca('lib/lisensi/setup-server.ts')));
+    && !/LISENSI_KUNCI_PRIVAT|terbitkanKunci/.test(baca('app/(portal)/dashboard/_components/admin/LisensiInline.tsx') + baca('app/api/lisensi/route.ts') + baca('lib/lisensi/setup-server.ts')));
   cek('setup tertutup di server pemilik dan sesudah admin ada', /if \(!WAJIB_LISENSI\) return tidakAda\(\)/.test(baca('app/api/setup/route.ts')) && /adaAdmin\(db\)\) return/.test(baca('lib/lisensi/setup-server.ts')));
   cek('lonceng notifikasi ikut modul lisensi', /modulBoleh\(MODUL_LONCENG\[opts\.lonceng\]\)/.test(baca('lib/kelompok/dasar.ts')));
-  cek('kartu dasbor, pencarian & antrean ikut modul lisensi', /widgetTersedia\(k\)/.test(baca('lib/dasbor-widget.ts'))
-    && /modulBoleh\(kunci\)/.test(baca('app/(portal)/dashboard/_components/useGlobalSearch.ts'))
+  cek('kartu dasbor, pencarian & antrean ikut modul lisensi', /widgetTersedia\(k\)/.test(baca('lib/pengaturan/dasbor-widget.ts'))
+    && /modulBoleh\(kunci\)/.test(baca('app/(portal)/dashboard/_components/cari/useGlobalSearch.ts'))
     && /modulBoleh\(i\.menuKey\)/.test(baca('app/(portal)/dashboard/_components/workcenter/useWorkQueue.ts'))
     && /if \(!modulBoleh\(key\)\) return false/.test(baca('app/(portal)/dashboard/_components/widgets/permissions.ts')));
 
   cek('widget & pengaturan Piket ikut lisensi', /modulBoleh\('picket-showroom'\) && !canAccessAnalytics/.test(baca('app/(portal)/dashboard/_components/widgets/Widgets.tsx'))
     && /modulBoleh\('picket-showroom'\) && \(/.test(baca('app/(portal)/dashboard/_components/akun/FormEditAkunInline.tsx')));
-  cek('server pemilik: banner merah & penyaringan menu tidak pernah aktif', /if \(!WAJIB_LISENSI \|\| !s \|\| s\.pemilik\) return null/.test(baca('components/shared/Lisensi.tsx'))
+  cek('server pemilik: banner merah & penyaringan menu tidak pernah aktif', /if \(!WAJIB_LISENSI \|\| !s \|\| s\.pemilik\) return null/.test(baca('components/fitur/Lisensi.tsx'))
     && /if \(!WAJIB_LISENSI \|\| typeof window === 'undefined'\) return true/.test(baca('lib/lisensi/klien.ts')));
-  cek('notifikasi pribadi yang menaut ke menu di luar lisensi disembunyikan', /filter\(n => urlBoleh\(n\.action_url\)\)/.test(baca('app/(portal)/dashboard/_components/useMuatNotifikasi.ts')));
+  cek('notifikasi pribadi yang menaut ke menu di luar lisensi disembunyikan', /filter\(n => urlBoleh\(n\.action_url\)\)/.test(baca('app/(portal)/dashboard/_components/notifikasi/useMuatNotifikasi.ts')));
 
   console.log('\nServer pemilik vs paket pelanggan');
   const pemilik = await statusLisensi('work-management-ptsivp.vercel.app', false);

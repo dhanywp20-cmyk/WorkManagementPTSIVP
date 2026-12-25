@@ -1,6 +1,6 @@
 import { dataEksporBom } from '../lib/av/bom-excel';
-import { susunAoa } from '../lib/ekspor-tabel';
-import type { BarisBOM } from '../lib/av/hitung-bom';
+import { susunAoa } from '../lib/dokumen/ekspor-tabel';
+import type { BarisBOM } from '../lib/av/hitung/bom';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

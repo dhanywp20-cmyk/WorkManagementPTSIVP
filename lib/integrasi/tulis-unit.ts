@@ -1,8 +1,8 @@
 import crypto from 'crypto';
-import { hasFullAccess } from '@/lib/constants';
-import { daftarTimDitugaskan } from '@/lib/teams';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { daftarTimDitugaskan } from '@/lib/pengguna/tim';
 import { bisaIsiKegiatan } from '@/lib/piket/akses';
-import { bacaDaftarPilihan, KUNCI_DAFTAR_PILIHAN, type KunciDaftar } from '@/lib/daftar-pilihan-bawaan';
+import { bacaDaftarPilihan, KUNCI_DAFTAR_PILIHAN, type KunciDaftar } from '@/lib/pengaturan/daftar-pilihan-bawaan';
 import { akunTambahan, gagal, hariIniWIB, idSah, jamSah, peranDari, samaNama, teks, tglSah, type KonteksAksi } from '@/lib/integrasi/bantu';
 import { orangDalamUnit } from '@/lib/integrasi/menu-lain';
 

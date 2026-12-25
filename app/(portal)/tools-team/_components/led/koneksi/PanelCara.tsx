@@ -1,10 +1,10 @@
 'use client';
-import { f, Segmen, Catatan } from '../../bersama/ui';
+import { f, Segmen, Catatan } from '../../bersama/Ui';
 import { kodePort, SUDUT, warnaPort } from './data';
-import { IkonPola, kelasJudul, kelasTombol } from './komponen';
+import { IkonPola, kelasJudul, kelasTombol } from './Komponen';
 import { Cable, Eraser, Plus, Trash2, Wand2 } from 'lucide-react';
 import type { AlatRuangKoneksi } from './useRuangKoneksi';
-import type { SelRC } from '@/lib/av/hitung';
+import type { SelRC } from '@/lib/av/hitung/inti';
 
 const labelKartu = (g: string) => { const [c, k] = g.slice(1).split('/'); return k ? `C${c} · Kartu ${k}` : `Kartu ${c}`; };
 

@@ -1,6 +1,6 @@
 'use client';
 import { namaBerkas, unduhSvgPNG, unduhUrl } from '../../bersama/cetak';
-import { Angka, Catatan, f, Nilai, Pilih, Segmen } from '../../bersama/ui';
+import { Angka, Catatan, f, Nilai, Pilih, Segmen } from '../../bersama/Ui';
 import { warnaPort } from '../koneksi/data';
 import { type DataDaya, MCB_SIRKUIT, type PengaturanDaya, susunDaya, WARNA_FASE } from './data';
 import { svgDaya, svgPosterDaya } from './svg';

@@ -1,5 +1,5 @@
 'use client';
-import { Angka, f, Pilih } from '../../../bersama/ui';
+import { Angka, f, Pilih } from '../../../bersama/Ui';
 import { bendaBaru, lumenLampu, luxLampuLangsung, type Ruang, SPEK_LAMPU, sudutLampuDari, type TipeLampu } from '../../inti';
 import type { KonteksAtur } from './konteks';
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { Material } from '../shared';
 import { UnggahGambarSoal } from './UnggahGambarSoal';
 

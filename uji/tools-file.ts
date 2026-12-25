@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { ALAT_FILE, MAKS_BYTE_FILE, MAKS_NAMA_FILE, periksaFile } from '../lib/tools-file';
+import { ALAT_FILE, MAKS_BYTE_FILE, MAKS_NAMA_FILE, periksaFile } from '../lib/tools/berkas';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean) => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}`); } };

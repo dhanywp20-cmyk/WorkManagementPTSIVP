@@ -1,6 +1,6 @@
 import { createHmac } from 'crypto';
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { normalkanNomor } from '@/lib/notifikasi/telegram-pribadi';
 

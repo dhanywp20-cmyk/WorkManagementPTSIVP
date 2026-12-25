@@ -1,10 +1,10 @@
 'use client';
 import type { RingkasAgenda } from '../workcenter/PanelAgenda';
 import type { Urgency } from '../workcenter/useWorkQueue';
-import { bukaAkunMobile, type MenuNav } from '../nav-bawah';
-import { bukaCari, bukaNotif, useJumlahNotif } from '../sinyal-hp';
-import { NAVY, EMAS } from '../tema-hp';
-import { LogoMerek } from '@/components/shared';
+import { bukaAkunMobile, type MenuNav } from '../mobile/nav-bawah';
+import { bukaCari, bukaNotif, useJumlahNotif } from '../mobile/sinyal-hp';
+import { NAVY, EMAS } from '../mobile/tema-hp';
+import { LogoMerek } from '@/components';
 import { useMerek } from '@/lib/merek/inti';
 
 const TEKS_REDUP = '#4a5872';

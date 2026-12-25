@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { supabase } from '@/lib/supabase';
-import { ModalPortal } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { supabase } from '@/lib/supabase/klien';
+import { ModalPortal } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
 export interface User {
   id: string;

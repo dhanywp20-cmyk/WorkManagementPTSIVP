@@ -1,24 +1,24 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { KUNCI_PENGATURAN } from '@/lib/kunci-pengaturan';
-import { supabase } from '@/lib/supabase';
-import { adminUpdateUser } from '@/lib/admin-users';
+import { KUNCI_PENGATURAN } from '@/lib/pengaturan/kunci';
+import { supabase } from '@/lib/supabase/klien';
+import { adminUpdateUser } from '@/lib/pengguna/kelola-akun';
 import { User, JabatanType, JABATAN_CONFIG } from '../shared';
-import { GRUP_INTERNAL } from '@/lib/atasan';
+import { GRUP_INTERNAL } from '@/lib/pengguna/atasan';
 import { useAtasanPerUser } from './useAtasanPerUser';
 import { useDivisiSales } from '@/lib/merek/inti';
-import { DivisiSalesInline } from '../divisi-sales';
-import { LingkupManagerInline } from '../lingkup-manager';
-import { ConfirmDialog, type ConfirmState } from '@/components/shared';
-import { Ikon, IkonTeks } from '@/components/shared/Ikon';
+import { DivisiSalesInline } from '../admin/DivisiSalesInline';
+import { LingkupManagerInline } from '../admin/LingkupManagerInline';
+import { ConfirmDialog, type ConfirmState } from '@/components';
+import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 import { TabProdukInline } from './TabProdukInline';
 import { TabIVPInline } from './TabIVPInline';
 import { TabAtasanInline } from './TabAtasanInline';
 import { TabStrukturOrganisasi } from './TabStrukturOrganisasi';
 import { TabUserCC } from './TabUserCC';
 import { PilihModeAtasan } from './PilihModeAtasan';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 export function UserManagementInline() {
   const [allUsers, setAllUsers] = useState<User[]>([]);

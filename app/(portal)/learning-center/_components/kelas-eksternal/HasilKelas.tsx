@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
-import { Modal, TombolModal } from '@/components/shared';
+import { Modal, TombolModal } from '@/components';
 import { LABEL_PELANGGARAN, type JenisPelanggaran } from '@/lib/kuis/kelas-eksternal';
-import { InlineSpinner } from '@/components/shared/LoadingScreen';
+import { InlineSpinner } from '@/components/ui/LoadingScreen';
 
 const LABEL_OTOMATIS: Record<string, string> = { waktu: 'Waktu habis', pelanggaran: 'Batas pelanggaran', diakhiri: 'Diakhiri admin' };
 const SINGKAT: Record<JenisPelanggaran, string> = { pindah_tab: 'Tab', keluar_jendela: 'Jendela', salin_tempel: 'Salin' };

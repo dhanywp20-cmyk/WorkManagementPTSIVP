@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase/klien';
 import { hasMenu } from './permissions';
 import { satuPerJadwal } from '@/lib/jadwal/sebatch';
-import { type WidgetProps, WidgetCard, Loading, QuickActionChip } from './primitives';
+import { type WidgetProps, WidgetCard, Loading, QuickActionChip } from './Primitives';
 
 interface SalesAnalytics {
   schedule: { total: number; active: number; done: number };

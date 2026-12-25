@@ -1,6 +1,6 @@
-import { type EntriPustaka, jenisPustaka } from '../lib/pustaka';
-import { barisBanding, MAKS_BANDING, tsvBanding, tukarPilihan } from '../lib/pustaka-banding';
-import { bacaImpor, kepalaTemplate, MAKS_IMPOR, nilaiSel, petaKolom, petunjukTemplate } from '../lib/pustaka-impor';
+import { type EntriPustaka, jenisPustaka } from '../lib/pustaka/inti';
+import { barisBanding, MAKS_BANDING, tsvBanding, tukarPilihan } from '../lib/pustaka/banding';
+import { bacaImpor, kepalaTemplate, MAKS_IMPOR, nilaiSel, petaKolom, petunjukTemplate } from '../lib/pustaka/impor';
 import { kategoriPustaka, ringkasPustaka, saringPustaka } from '../lib/perbandingan/pustaka';
 
 let lulus = 0, gagal = 0;

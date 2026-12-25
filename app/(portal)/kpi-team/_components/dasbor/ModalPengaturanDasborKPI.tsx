@@ -1,9 +1,9 @@
 'use client';
 
 import { createPortal } from 'react-dom';
-import { IkonTeks } from '@/components/shared/Ikon';
+import { IkonTeks } from '@/components/ui/Ikon';
 import { KPISettings, DEFAULT_KPI_SETTINGS, pesanBobotKpi } from '@/app/(portal)/kpi-team/_components/shared';
-import { TotalBobotKPI } from '@/app/(portal)/kpi-team/_components/TotalBobotKPI';
+import { TotalBobotKPI } from '@/app/(portal)/kpi-team/_components/penilaian/TotalBobotKPI';
 import React, { useState } from 'react';
 
 export interface ModalPengaturanDasborKPIProps {

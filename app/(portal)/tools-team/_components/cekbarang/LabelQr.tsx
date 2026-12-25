@@ -1,11 +1,11 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { Printer, QrCode } from 'lucide-react';
-import { Modal } from '@/components/shared/Modal';
+import { Modal } from '@/components/dialog/Modal';
 import type { DokChecklist } from '@/lib/checklist/barang';
 import { daftarLabel, htmlLabel, MAKS_LABEL, UKURAN_LABEL, type UkuranLabel } from '@/lib/checklist/label-qr';
-import { siapkanCetakHtml } from '@/lib/lembar-cetak';
-import { kelasInput, Segmen } from '../bersama/ui';
+import { siapkanCetakHtml } from '@/lib/dokumen/lembar-cetak';
+import { kelasInput, Segmen } from '../bersama/Ui';
 
 const KUNCI = 'tools-team-label-qr';
 

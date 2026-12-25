@@ -6,12 +6,12 @@ import {
   luxLampuLangsung, luxCahayaDi, kontrasProyektor, setLampuGrid, luxBidangKerja, nyalaLampu, zoomLensa, arahkanKe, arahProyektor, tiltDari, titikPenonton, cakupanSpeakerPlafon, kecerahanProyektor, analisisDari, offsetLensaDari,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
 import * as M3 from '../app/(portal)/tools-team/_components/desain3d/inti';
-import * as R from '../app/(portal)/tools-team/_components/desain3d/inti/rak';
+import * as R from '../app/(portal)/tools-team/_components/desain3d/inti/perangkat/rak';
 import { templateRuang, KATEGORI_RUANG } from '../app/(portal)/tools-team/_components/desain3d/inti/template';
 import * as TP from '../app/(portal)/tools-team/_components/desain3d/inti/template';
-import * as K from '../app/(portal)/tools-team/_components/desain3d/inti/kabel';
-import { ringkasanDesain as ringkasRuang } from '../lib/tools-team';
-import { periksaProduk, bersihkanAturProduk, bacaDaftarProduk } from '../lib/tools-team';
+import * as K from '../app/(portal)/tools-team/_components/desain3d/inti/perangkat/kabel';
+import { ringkasanDesain as ringkasRuang } from '../lib/tools/desain-ruang';
+import { periksaProduk, bersihkanAturProduk, bacaDaftarProduk } from '../lib/tools/desain-ruang';
 import { bacaDesainGLB, dataDesainFile, jsonDariGLB, namaFileDesain, KUNCI_DESAIN } from '../app/(portal)/tools-team/_components/desain3d/simpan/file-glb';
 
 let lulus = 0, gagal = 0;

@@ -77,7 +77,7 @@ cek(`kalkulator menangkap retak tipis yang lolos dari sampel grid (proyektor 4 d
   celahTepi(retak.map(lensaDari), P2).length > 0 && cRetak.tertutup < 1 && cRetak.celah.includes('tengah'));
 const masalah2 = cekRuangGerak(t2.benda, t2.ruang).filter(x => x.kode === 'tumpang' || x.kode === 'keluar');
 cek(`proyektor Opsi 2 tidak bertumpuk dengan layar / pesawat & di dalam ruangan${masalah2.length ? ` (${masalah2.map(x => x.pesan).join('; ')})` : ''}`, !masalah2.length);
-const panelKat = readFileSync('app/(portal)/tools-team/_components/desain3d/panel/PanelKategori.tsx', 'utf8');
+const panelKat = readFileSync('app/(portal)/tools-team/_components/desain3d/panel/tambah/PanelKategori.tsx', 'utf8');
 const tplKat = readFileSync('app/(portal)/tools-team/_components/desain3d/simpan/useTemplateKategori.ts', 'utf8');
 const aksiD = readFileSync('app/(portal)/tools-team/_components/desain3d/aksi/useAksiDesain.ts', 'utf8');
 cek('panel kategori: kartu simulator tanpa tombol Opsi 1 / Opsi 2 (keduanya desain tim di server), klik kartu memasang template bawaan / default Admin',
@@ -130,7 +130,7 @@ const D = 'app/(portal)/tools-team/_components/desain3d/';
 const display = readFileSync(`${D}bangun/display.ts`, 'utf8'), panel = readFileSync(`${D}panel/benda/AturProyektor.tsx`, 'utf8');
 cek('model 3D: tiang, sendi & pelat plafon tidak digambar saat melayang', /if \(!meja && !b\.tanpaTiang\) \{/.test(display) && /\} else if \(!b\.tanpaTiang\) \{/.test(display));
 cek('panel Pemasangan: Gantung plafon / Melayang / Portabel meja', /\{ v: 'melayang', l: 'Melayang' \}/.test(panel));
-cek('tersimpan di Objek saya & produk tim', /tanpaTiang: 'bool'/.test(readFileSync('lib/objek-saya.ts', 'utf8')) && /hasil\.tanpaTiang = a\.tanpaTiang/.test(readFileSync('lib/tools-team.ts', 'utf8')));
+cek('tersimpan di Objek saya & produk tim', /tanpaTiang: 'bool'/.test(readFileSync('lib/tools/objek-saya.ts', 'utf8')) && /hasil\.tanpaTiang = a\.tanpaTiang/.test(readFileSync('lib/tools/desain-ruang.ts', 'utf8')));
 
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 if (gagal) process.exit(1);

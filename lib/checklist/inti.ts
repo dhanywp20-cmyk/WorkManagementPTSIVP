@@ -1,5 +1,5 @@
 
-import { appBaseUrl } from '../app-url';
+import { appBaseUrl } from '../sistem/app-url';
 
 export interface DraftItem {
   kelompok: string;

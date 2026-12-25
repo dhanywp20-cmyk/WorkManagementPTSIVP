@@ -1,7 +1,7 @@
-import { kelompokkanKolom, sisaHari, teksSisa, teksUmur, umurMs } from '../lib/papan';
+import { kelompokkanKolom, sisaHari, teksSisa, teksUmur, umurMs } from '../lib/tampilan/papan';
 import { cariBentrok, menitDari, orangJadwal, selBulan, urutJam } from '../lib/jadwal/kalender';
-import { buatIcs, buatIcsBanyak } from '../lib/ics';
-import { KOLOM_TICKET } from '../app/(portal)/ticketing/_components/kolom-papan';
+import { buatIcs, buatIcsBanyak } from '../lib/jadwal/ics';
+import { KOLOM_TICKET } from '../app/(portal)/ticketing/_components/daftar/kolom-papan';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

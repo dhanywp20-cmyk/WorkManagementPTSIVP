@@ -1,6 +1,6 @@
-import { hasFullAccess } from '@/lib/constants';
-import { appLink } from '@/lib/app-url';
-import { linkOneDriveSah } from '@/lib/aturan-tech-note';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { appLink } from '@/lib/sistem/app-url';
+import { linkOneDriveSah } from '@/lib/tech-note/aturan';
 import { gagal, idSah, penerimaAdminServer, samaNama, teks } from '@/lib/integrasi/bantu';
 
 import { type Aksi, GARIS, kirimWA, audit } from '@/lib/integrasi/tulis-bersama';

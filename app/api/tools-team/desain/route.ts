@@ -1,12 +1,12 @@
-import { POLA_ID } from '@/lib/id-sah';
+import { POLA_ID } from '@/lib/umum/id-sah';
 import type { Json } from '@/types/database';
 import { NextRequest, NextResponse } from 'next/server';
 import { pastikanMenu } from '@/lib/auth/penjaga-admin';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { hasFullAccess } from '@/lib/constants';
-import { pimpinanDiDb, PESAN_HANYA_LIHAT } from '@/lib/pimpinan';
-import { periksaDesain, ringkasanDesain, ringkasPerangkat, type RingkasanDesain, bersihkanGambar, MAKS_BYTE_GAMBAR_HD, SIMPAN_VERSI } from '@/lib/tools-team';
-import { bersihkanGambarDesain, rujukGambarDesain } from '@/lib/gambar-desain-server';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { pimpinanDiDb, PESAN_HANYA_LIHAT } from '@/lib/pengguna/pimpinan';
+import { periksaDesain, ringkasanDesain, ringkasPerangkat, type RingkasanDesain, bersihkanGambar, MAKS_BYTE_GAMBAR_HD, SIMPAN_VERSI } from '@/lib/tools/desain-ruang';
+import { bersihkanGambarDesain, rujukGambarDesain } from '@/lib/tools/gambar-desain-server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

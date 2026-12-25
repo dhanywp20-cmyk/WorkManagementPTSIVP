@@ -1,5 +1,5 @@
-import { jenisPustaka, type EntriPustaka } from '../lib/pustaka';
-import { SARING_KOSONG, saringAktif, saringEntri, urutBerikut, urutkanEntri } from '../lib/pustaka-saring';
+import { jenisPustaka, type EntriPustaka } from '../lib/pustaka/inti';
+import { SARING_KOSONG, saringAktif, saringEntri, urutBerikut, urutkanEntri } from '../lib/pustaka/saring';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, syarat: boolean) => { if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama}`); } };

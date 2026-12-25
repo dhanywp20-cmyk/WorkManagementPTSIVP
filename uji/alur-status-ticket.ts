@@ -1,6 +1,6 @@
 import {
   ALUR_STATUS_PTS, alasanBelumBisa, bolehCatatanSaja, jejakProgres, statusBerikutnya, updateSah, wajibCatatan,
-} from '@/lib/alur-status-ticket';
+} from '@/lib/tiket/alur-status';
 
 let gagal = 0;
 const cek = (s: boolean, l: string) => { console.log(`${s ? 'OK  ' : 'GAGAL'}  ${l}`); if (!s) gagal++; };

@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAdminClient } from '@/lib/supabase-admin';
-import { klienSebagaiUser, muatUser } from '@/lib/ai-server';
+import { getAdminClient } from '@/lib/supabase/admin';
+import { klienSebagaiUser, muatUser } from '@/lib/ai/server';
 import { ambilBearer, verifikasiToken } from '@/lib/integrasi/token';
-import { bolehDiwaypiDan2FA } from '@/lib/constants';
+import { bolehDiwaypiDan2FA } from '@/lib/pengguna/wewenang';
 import { AKSI_BACA, AKSI_TULIS, jalankanAksi } from '@/lib/integrasi/aksi';
-import { buatEfekServer } from '@/lib/efek-server';
+import { buatEfekServer } from '@/lib/efek/server';
 import { muatKelompok } from '@/lib/kelompok/dasar';
 import { muatKategoriInsentif } from '@/lib/incentive/scheme';
 

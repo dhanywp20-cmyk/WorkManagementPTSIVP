@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { tebakTemplat } from '../lib/sld/katalog';
+import { tebakTemplat } from '../lib/sld/katalog/inti';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, info?: unknown) => {
@@ -11,7 +11,7 @@ const K = 'app/(portal)/tools-team/_components/';
 (async () => {
   const sasaran = new EventTarget();
   Object.assign(globalThis, { window: sasaran });
-  const { kirimKeAlat } = await import(`../${K}bersama/antarAlat`);
+  const { kirimKeAlat } = await import(`../${K}bersama/antar-alat`);
 
   console.log('1. Kirim antar alat');
   const acara: string[] = [];
@@ -29,7 +29,7 @@ const K = 'app/(portal)/tools-team/_components/';
   console.log('\n3. Tombol lanjutan terpasang di tiap alat');
   cek('LED: BOM ke SLD & Checklist', /<KirimAlat sumber="BOM LED Configurator"[^>]*sld=\{keSld\}/.test(baca(`${K}led/panel/KartuBom.tsx`)));
   cek('Videowall / IFP: BOM ke SLD & Checklist', baca(`${K}av/KalkulatorDisplay.tsx`).includes('<KirimAlat sumber={`BOM ${judulAlat}`}'));
-  cek('Desain 3D: BOM ke Checklist Barang', baca(`${K}desain3d/panel/MenuEkspor.tsx`).includes("kirimKeAlat('cekbarang'"));
+  cek('Desain 3D: BOM ke Checklist Barang', baca(`${K}desain3d/panel/alat/MenuEkspor.tsx`).includes("kirimKeAlat('cekbarang'"));
   cek('SLD: BOQ ke Checklist Barang', baca(`${K}SLD.tsx`).includes("kirimKeAlat('cekbarang'"));
   cek('SLD & Checklist menerima titipan', baca(`${K}SLD.tsx`).includes("useTitipan('sld'") && baca(`${K}ChecklistBarang.tsx`).includes("useTitipan('cekbarang'"));
   cek('halaman membuka alat tujuan', baca('app/(portal)/tools-team/page.tsx').includes('useBukaAlat(pilih)'));

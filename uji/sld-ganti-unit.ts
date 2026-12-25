@@ -1,8 +1,8 @@
 import { bersihkanDok, dokBaru, kabelBaru, perangkatBaru } from '../lib/sld/dok';
-import { FOTO_PRODUK } from '../lib/sld/foto-produk';
+import { FOTO_PRODUK } from '../lib/sld/katalog/foto-produk';
 import { daftarPengganti, gantiUnit, perangkatPengganti, templatSama, timCocok } from '../lib/sld/ganti-unit';
-import { cariTemplat } from '../lib/sld/katalog';
-import { urlFotoTim, type ItemTim } from '../lib/sld/katalog-tim';
+import { cariTemplat } from '../lib/sld/katalog/inti';
+import { urlFotoTim, type ItemTim } from '../lib/sld/katalog/tim';
 
 let lulus = 0, gagal = 0;
 function cek(nama: string, syarat: boolean, info = '') {

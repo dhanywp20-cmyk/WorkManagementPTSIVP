@@ -2,7 +2,7 @@ import { SKEMA_BAWAAN, periksaSkema } from './scheme-aturan';
 import type { Json } from '@/types/database';
 import { aturKategoriBerlaku } from './scheme-kategori';
 import { SkemaInsentif } from './scheme-tipe';
-import { supabase } from '../supabase';
+import { supabase } from '../supabase/klien';
 
 function bacaManagerPic(raw: unknown): SkemaInsentif['managerSebagaiPic'] {
   const r = raw as Partial<SkemaInsentif['managerSebagaiPic']> & Record<string, unknown>;

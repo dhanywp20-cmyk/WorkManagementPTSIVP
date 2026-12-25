@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import {
   bendaBaru, daftarBenda, daftarPandang2D, gambar2D, potongan2D, proyektorPandang, tembakanProyektor, type Benda, type Ruang,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';
-import { isiTampak2D, legendaTampak2D, namaArah, OPSI_2D_PENUH } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svgTampak2D';
+import { isiTampak2D, legendaTampak2D, namaArah, OPSI_2D_PENUH } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svg-tampak-2d';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, s: boolean, ket = '') => { if (s) { lulus++; console.log(`  ok   ${n}`); } else { gagal++; console.log(`  GAGAL ${n}${ket ? ` - ${ket}` : ''}`); } };
@@ -78,7 +78,7 @@ cek('model sama beda TR = 1 baris (5 unit), TR digabung', bom.length === 1 && bo
 const ekspor = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/useEkspor.ts', 'utf8');
 cek('jadwal kabel & proyektor menggabung baris kembar', /gabungBaris\(kabel\.map/.test(ekspor) && /isi: gabungBaris\(proyektor\.map/.test(ekspor));
 cek('cetak memakai denah + tampak samping dinding yang ditembak', /daftarPandang2D\(ruang, benda, tampil2D\)/.test(ekspor) && !/ARAH_TAMPAK/.test(ekspor));
-const isiFoto = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/isiFoto.ts', 'utf8'), isiCetak = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/isiCetak.ts', 'utf8');
+const isiFoto = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/isi-foto.ts', 'utf8'), isiCetak = readFileSync('app/(portal)/tools-team/_components/desain3d/ekspor/isi-cetak.ts', 'utf8');
 cek('foto 3D cetak: satu kolom besar, dipotong ke isi ruang, label & blending ikut pilihan', /foto\.filter\(x => x\.url\)\.map/.test(ekspor) && /potongLatar\(fotoKanvas\(t\.arah, 2\)\)/.test(ekspor)
   && /tampilBlending: i\.ketSinar/.test(isiFoto) && /lembarSiap\(\)\.then\(tulis\.isi/.test(ekspor));
 cek('preset Ringkas: ruang, foto, 2D & daftar perangkat saja', /ruang: true, foto: true, closeup: true, gambar2D: true, perangkat: true, proyektor: false/.test(isiCetak) && /B\.perangkat \?/.test(ekspor) && /proyektor\.length && B\.proyektor/.test(ekspor));

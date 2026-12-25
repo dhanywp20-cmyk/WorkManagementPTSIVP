@@ -1,6 +1,6 @@
-import { setDbToken, dbTokenExpiryMs, refreshDbToken } from '../supabase';
+import { setDbToken, dbTokenExpiryMs, refreshDbToken } from '../supabase/klien';
 
-import { SESSION_DURATION_MS } from '../constants';
+import { SESSION_DURATION_MS } from '../pengguna/wewenang';
 
 const SS_USER = 'ivp_user';
 const SS_TIME = 'ivp_login_time';

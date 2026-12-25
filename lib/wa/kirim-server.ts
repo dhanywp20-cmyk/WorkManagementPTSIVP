@@ -1,6 +1,6 @@
 
 import { bacaRahasia } from '@/lib/auth/rahasia-server';
-import { getAdminClient } from '@/lib/supabase-admin';
+import { getAdminClient } from '@/lib/supabase/admin';
 import { penyediaWA, type PenyediaWA } from '@/lib/notifikasi/penyedia-wa';
 
 export interface HasilWA {

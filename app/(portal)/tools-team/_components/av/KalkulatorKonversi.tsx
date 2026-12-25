@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { Check, Copy, Search } from 'lucide-react';
-import { Ikon } from '@/components/shared/Ikon';
-import { fKonversi, GRUP_KONVERSI, konversi, teksAwg, type GrupKonversi } from '@/lib/av/konversi';
-import { useIsi } from '../bersama/berkas/isian';
-import { kelasInput, TipBantuan } from '../bersama/ui';
+import { Ikon } from '@/components/ui/Ikon';
+import { fKonversi, GRUP_KONVERSI, konversi, teksAwg, type GrupKonversi } from '@/lib/av/hitung/konversi';
+import { useIsi } from '../bersama/berkas/RuangBerkas';
+import { kelasInput, TipBantuan } from '../bersama/Ui';
 
 function KartuKonversi({ g, cari }: { g: GrupKonversi; cari: string }) {
   const [isi, setIsi] = useIsi<{ n: number; u: string }>(`konversi.${g.k}`, g.awal);

@@ -1,5 +1,5 @@
-import type { IncentiveProjectRow } from './calc';
-import { persenPicBerlaku, type SkemaInsentif } from './calc';
+import type { IncentiveProjectRow } from './perhitungan';
+import { persenPicBerlaku, type SkemaInsentif } from './perhitungan';
 import { bisaKonfigPenuh, bisaInputNominal } from '@/lib/incentive/akses';
 
 export interface CurrentUser { id?: string; username?: string; full_name?: string; role?: string; team_type?: string; incentive_akses?: string | null; allow_incentive_input?: boolean; incentive_brand_scope?: string | null; [k: string]: unknown; }

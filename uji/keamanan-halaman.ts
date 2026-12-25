@@ -3,11 +3,11 @@ import path from 'path';
 import { NextRequest } from 'next/server';
 import { buatNonce, KEPALA_NONCE, susunCsp } from '../lib/keamanan/csp';
 import { atributNonce } from '../lib/keamanan/nonce-klien';
-import { htmlLembar } from '../lib/lembar-cetak';
+import { htmlLembar } from '../lib/dokumen/lembar-cetak';
 import { GEDUNG_KECIL, LOGO_RINGAN } from '../lib/merek/gambar';
 import { MEREK_BAWAAN } from '../lib/merek/bawaan';
 import { merek, tanamPengaturanAwal } from '../lib/merek/inti';
-import { htmlCetakTampak2D } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svgTampak2D';
+import { htmlCetakTampak2D } from '../app/(portal)/tools-team/_components/desain3d/ekspor/svg-tampak-2d';
 import { proxy } from '../proxy';
 
 let lulus = 0, gagal = 0;

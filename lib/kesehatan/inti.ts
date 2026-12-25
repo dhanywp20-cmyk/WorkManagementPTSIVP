@@ -1,5 +1,5 @@
-import type { JejakCron } from '../cron-catat';
-import type { PengaturanBriefing } from '../briefing-pagi';
+import type { JejakCron } from '../sistem/cron-catat';
+import type { PengaturanBriefing } from '../notifikasi/briefing-pagi';
 
 export const BATAS_DB = 500 * 1024 * 1024;
 export const BATAS_STORAGE = 1024 * 1024 * 1024;

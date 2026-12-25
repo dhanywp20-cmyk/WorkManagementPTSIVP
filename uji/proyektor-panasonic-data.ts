@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
-import { lumenUntukKontras, rentangJarakLempar } from '../lib/av/layar-proyektor';
-import { ukuranDariDiagonal } from '../lib/av/hitung';
-import type { EntriPustaka } from '../lib/pustaka';
+import { lumenUntukKontras, rentangJarakLempar } from '../lib/av/proyektor/layar-proyektor';
+import { ukuranDariDiagonal } from '../lib/av/hitung/inti';
+import type { EntriPustaka } from '../lib/pustaka/inti';
 import {
   batasShift, bendaBaru, isiDariPustaka, jarakUntukLebar, koreksiJarakDari, offsetLensaDari, shiftMuat, type Benda,
 } from '../app/(portal)/tools-team/_components/desain3d/inti';

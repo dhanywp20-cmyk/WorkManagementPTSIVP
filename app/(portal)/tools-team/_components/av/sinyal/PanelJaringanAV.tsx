@@ -1,9 +1,9 @@
 'use client';
-import { useIsi } from '../../bersama/berkas/isian';
-import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../../bersama/ui';
+import { useIsi } from '../../bersama/berkas/RuangBerkas';
+import { Angka, Catatan, f, Kartu, Nilai, Pilih, TombolSalin } from '../../bersama/Ui';
 import { aksiLembar, lembarAV } from '../lembar';
-import { ALIRAN_IP, danteMbps, saranLink } from '@/lib/av/audio-jaringan';
-import { angkaDari } from '@/lib/pustaka';
+import { ALIRAN_IP, danteMbps, saranLink } from '@/lib/av/audio/audio-jaringan';
+import { angkaDari } from '@/lib/pustaka/inti';
 import { usePustaka } from '../../pustaka/usePustaka';
 
 interface Aliran { jenis: string; jumlah: number }

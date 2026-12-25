@@ -276,7 +276,7 @@ dilepas selama tahap tujuannya belum diproses. Menulis dijaga RLS
 
 Arah SEBALIKNYA dari T-9/T-10: bukan "gagal diam-diam", tapi "kelonggaran
 diam-diam". Toggle **Full Access** (`users.access_level`, `hasFullAccess()`
-di `lib/constants.ts`) mengatur apa yang TERLIHAT di layar - tombol Atur
+di `lib/pengguna/wewenang.ts`) mengatur apa yang TERLIHAT di layar - tombol Atur
 Jadwal/Edit/Hapus di Piket Showroom, hak kelola di modul data lain. Tapi
 diperiksa langsung: **tidak ada satu kebijakan RLS pun di seluruh basis data
 yang menyebut `access_level`.**
@@ -401,5 +401,5 @@ Supabase di `check_pending_tickets()` dan token Fonnte di
 | `lib/incentive/scheme.ts` | `kategoriProyek` + pemeriksaannya |
 | `lib/incentive/kelompok.ts` | toleransi tanggal BAST |
 | `app/reminder-schedule/page.tsx` | memakai kategori dari skema |
-| `lib/admin-users.ts`, `app/api/admin/users/route.ts` | jalur akses insentif yang kembar dihapus |
+| `lib/pengguna/kelola-akun.ts`, `app/api/admin/users/route.ts` | jalur akses insentif yang kembar dihapus |
 | `uji/kelompok-insentif.ts` | 5 pengujian toleransi BAST |

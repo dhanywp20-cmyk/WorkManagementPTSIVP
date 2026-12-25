@@ -1,4 +1,4 @@
-import { gabungHasilProyek, type BarisHasilProyek } from '@/lib/gabung-hasil-proyek';
+import { gabungHasilProyek, type BarisHasilProyek } from '@/lib/proyek/gabung-hasil';
 
 type B = BarisHasilProyek & { id: string };
 const jadwal = (id: string, nama: string, alamat: string, kategori: string): B =>

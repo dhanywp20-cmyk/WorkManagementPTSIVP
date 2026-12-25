@@ -1,5 +1,5 @@
-import { BRAND_UMUM, brandModul, cabinetUntukUkuran, cariModul, type ModulLED, type Pembulatan, pikselUnit } from '@/lib/av/hitung';
-import { bersihkanReferensiLED } from '@/lib/tools-team';
+import { BRAND_UMUM, brandModul, cabinetUntukUkuran, cariModul, type ModulLED, type Pembulatan, pikselUnit } from '@/lib/av/hitung/inti';
+import { bersihkanReferensiLED } from '@/lib/tools/desain-ruang';
 import { bersihkanKoneksi, KONEKSI_AWAL, type PengaturanKoneksi } from './koneksi/data';
 import { CABINET, type Lingkungan, PER_M2 } from './data';
 

@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import { AKSEN_UTAMA } from '../widgets/primitives';
-import type { KPIData } from '@/lib/kpi-dasbor';
-import { TrenBulanan } from '@/components/shared/grafik-kpi';
+import { AKSEN_UTAMA } from '../widgets/Primitives';
+import type { KPIData } from '@/lib/kpi/dasbor';
+import { TrenBulanan } from '@/components/grafik/GrafikKpi';
 import { PiePembelajaran } from './PieSumber';
-import { Bilah, fmtId } from './grafik';
-import { Kartu, KartuAngka, Kosong, MERAH } from './kartu';
+import { Bilah, fmtId } from './Grafik';
+import { Kartu, KartuAngka, Kosong, MERAH } from './Kartu';
 import { KalimatSumber, PeringkatSumber } from './PeringkatSumber';
 import type { BarisAntrean, SorotanModul } from './useSorotanModul';
 

@@ -1,20 +1,20 @@
 'use client';
 
-import { cocokPilihan } from '@/lib/pilihan-ganda';
+import { cocokPilihan } from '@/lib/kuis/pilihan-ganda';
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
-import { isPimpinan } from '@/lib/pimpinan';
+import { supabase } from '@/lib/supabase/klien';
+import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { clearSession, getSession } from '@/lib/auth/sesi';
 import { sendWANotif } from '@/lib/wa/inti';
-import { createNotification } from '@/lib/notifications';
-import { penerimaAdminBernomor } from '@/lib/penerima-admin';
-import { logAudit } from '@/lib/audit';
-import { compressImage } from '@/lib/image-compress';
-import { hasFullAccess } from '@/lib/constants';
-import { appLink } from '@/lib/app-url';
+import { createNotification } from '@/lib/notifikasi/dalam-aplikasi';
+import { penerimaAdminBernomor } from '@/lib/notifikasi/penerima-admin';
+import { logAudit } from '@/lib/audit/catat';
+import { compressImage } from '@/lib/dokumen/kompres-gambar';
+import { hasFullAccess } from '@/lib/pengguna/wewenang';
+import { appLink } from '@/lib/sistem/app-url';
 import { ReviewForm, GuestUser } from './shared';
-import { usePaginasi, type ConfirmState } from '@/components/shared';
+import { usePaginasi, type ConfirmState } from '@/components';
 import { hitungPieReview } from './hitung-pie-review';
 
 export function useFormReview() {

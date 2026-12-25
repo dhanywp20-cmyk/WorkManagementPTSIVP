@@ -1,4 +1,4 @@
-import { DORI, hitungKamera, jarakMaksDori, jarakUntukLebar, lebarTangkap, levelDari, vfovDari } from '../lib/av/kamera';
+import { DORI, hitungKamera, jarakMaksDori, jarakUntukLebar, lebarTangkap, levelDari, vfovDari } from '../lib/av/perangkat/kamera';
 
 let lulus = 0, gagal = 0;
 const cek = (nama: string, syarat: boolean) => { if (syarat) { lulus++; console.log(`  ok   ${nama}`); } else { gagal++; console.log(`  GAGAL ${nama}`); } };

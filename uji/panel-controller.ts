@@ -1,5 +1,5 @@
-import { SENDING_CARD, VIDEO_PROCESSOR } from '../lib/av/hitung-led';
-import { jumlahLanPanel, lanPerKartu, merekController, panelUmum, panelUntuk, PANEL_CONTROLLER, svgPanelController, type TandaPort } from '../lib/av/panel-controller';
+import { SENDING_CARD, VIDEO_PROCESSOR } from '../lib/av/hitung/led';
+import { jumlahLanPanel, lanPerKartu, merekController, panelUmum, panelUntuk, PANEL_CONTROLLER, svgPanelController, type TandaPort } from '../lib/av/led/panel-controller';
 
 let lulus = 0, gagal = 0;
 const cek = (n: string, ok: boolean, c = '') => {
