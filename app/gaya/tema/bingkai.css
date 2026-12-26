@@ -362,6 +362,7 @@ html.gelap .kerangka-bingkai[style*="url("] { background-color: #2a2420 !importa
     --hp-navy: #0b1f4a; --hp-emas: #f5b400; --hp-latar: #eef1f6;
     --hp-nav-latar: linear-gradient(180deg, rgba(27, 54, 112, .92) 0%, rgba(13, 34, 80, .96) 46%, rgba(6, 18, 46, .985) 100%);
   }
+  html.gelap { --hp-latar: #0d1117; --hp-tautan: #93b4ff; --hp-redup: #9aa7bd; --hp-bahaya: #f87171; --hp-waspada: #fbbf24; --hp-garis: rgba(255, 255, 255, .12); }
   html:not(#tema-hp) .kerangka-bingkai { background: var(--hp-latar) !important; }
   html:not(#tema-hp) .kerangka-bingkai :is(.panel-dasbor, .isi-portal:not(.fixed)) {
     inset: 0 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; background: var(--hp-latar) !important;

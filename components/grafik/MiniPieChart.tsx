@@ -142,8 +142,8 @@ export function MiniPieChart({
               onMouseEnter={() => setHov(s.i)} onMouseLeave={() => setHov(null)} onClick={() => klik(s)}
               style={{ cursor: bisaKlik && !s.lipat ? 'pointer' : 'default', transition: 'opacity .15s' }} />
           ))}
-          <text x="60" y="61" textAnchor="middle" fontSize="19" fontWeight="700" fill="#0f172a">{tengah.angka}</text>
-          <text x="60" y="75" textAnchor="middle" fontSize="7.5" fill="#64748b" fontWeight="500">
+          <text x="60" y="61" textAnchor="middle" fontSize="19" fontWeight="700" style={{ fill: 'var(--gt-0f172a, #0f172a)' }}>{tengah.angka}</text>
+          <text x="60" y="75" textAnchor="middle" fontSize="7.5" fontWeight="500" style={{ fill: 'var(--gt-475569, #475569)' }}>
             {tengah.ket.length > 22 ? tengah.ket.slice(0, 21) + '…' : tengah.ket}
           </text>
         </svg>
