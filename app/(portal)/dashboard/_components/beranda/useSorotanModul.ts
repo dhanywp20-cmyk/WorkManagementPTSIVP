@@ -160,7 +160,7 @@ async function muatSorotan(user: User): Promise<SorotanModul> {
   const boleh = (menu: string) => modulBoleh(menu) && (hasFullAccess(user) || hasMenu(user, menu));
   const pengelola = hasFullAccess(user) || ['admin', 'superadmin'].includes((user.role ?? '').toLowerCase());
   const kelola = (menu: string) => pengelola && modulBoleh(menu);
-  const tahun = `${new Date().getFullYear()}-01-01`;
+  const awalTahun = new Date(new Date().getFullYear(), 0, 1).toISOString();
   const tim = !pengelola && (user.role ?? '').toLowerCase() === 'team';
   const catatan = () => supabase.from('tech_notes').select('id', { count: 'exact', head: true });
   const gagal: string[] = [];
@@ -176,7 +176,7 @@ async function muatSorotan(user: User): Promise<SorotanModul> {
     kelola('reminder-schedule') ? bagian('Request jadwal', requestSalesTerlama(MENUNGGU_TAMPIL)) : null,
     kelola('request-design-project') ? bagian('Request Design', hitung(supabase.from('project_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending').not('is_deleted', 'is', true))) : null,
     kelola('tech-note') ? bagian('Tech Note', hitung(catatan().eq('status', 'pending'))) : null,
-    boleh('tech-note') ? bagian('Tech Note', hitung(catatan().eq('status', 'approved').gte('created_at', tahun))) : null,
+    boleh('tech-note') ? bagian('Tech Note', hitung(catatan().eq('status', 'approved').gte('reviewed_at', awalTahun))) : null,
     kelola('learning-center') ? bagian('Learning Center', hitung(supabase.from('lc_quiz_attempts').select('id', { count: 'exact', head: true }).eq('is_submitted', true).eq('grading_status', 'pending_review'))) : null,
     pengelola ? bagian('Akun baru', hitung(supabase.from('users').select('id', { count: 'exact', head: true }).eq('team_type', 'Pending Approval'))) : null,
     boleh('unit-movement') ? bagian('Unit Movement', muatUnit()) : null,

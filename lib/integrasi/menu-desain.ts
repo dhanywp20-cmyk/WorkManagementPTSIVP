@@ -126,8 +126,8 @@ export const desainDetail: Aksi = async (a, k) => {
   const [{ data: pesan }, { data: lampiran }, t] = await Promise.all([
     k.db.from('project_messages').select('sender_name, sender_role, message, created_at').eq('request_id', r.id)
       .order('created_at', { ascending: false }).limit(20),
-    k.db.from('project_attachments').select('file_name, attachment_category, uploaded_by, created_at, file_url')
-      .eq('request_id', r.id).order('created_at', { ascending: false }).limit(30),
+    k.db.from('project_attachments').select('file_name, attachment_category, uploaded_by, uploaded_at, file_url')
+      .eq('request_id', r.id).order('uploaded_at', { ascending: false }).limit(30),
     akunTambahan(k),
   ]);
   const ruangan = [0, ...(r.rooms ?? []).map((_, j) => j + 1)].map(j => ({
