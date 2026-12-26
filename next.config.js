@@ -9,6 +9,7 @@ const nextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   experimental: { staleTimes: { dynamic: 300, static: 1800 } },
+  turbopack: { resolveAlias: { '@aws-sdk/client-s3': './lib/umum/modul-kosong.js' } },
   env: {
     NEXT_PUBLIC_VERSI_APP: version,
     NEXT_PUBLIC_KOMIT_APP: KOMIT,
