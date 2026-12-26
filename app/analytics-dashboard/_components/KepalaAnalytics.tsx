@@ -2,7 +2,7 @@
 
 import { Ikon } from '@/components/ui/Ikon';
 import { TabBtn } from './TabBtn';
-import type { AuditRow, Tab, User } from './tipe';
+import type { Tab, User } from './tipe';
 
 interface KepalaAnalyticsProps {
   setTab: (t: Tab) => void;
@@ -11,11 +11,10 @@ interface KepalaAnalyticsProps {
   totalAlerts: number;
   loadStats: () => Promise<void>;
   tab: Tab;
-  auditRows: AuditRow[];
   lihatPemakaian: boolean;
 }
 
-export function KepalaAnalytics({ setTab, greeting, user, totalAlerts, loadStats, tab, auditRows, lihatPemakaian }: KepalaAnalyticsProps) {
+export function KepalaAnalytics({ setTab, greeting, user, totalAlerts, loadStats, tab, lihatPemakaian }: KepalaAnalyticsProps) {
   return (
     <header className="shrink-0 z-50"
       style={{background:'#ffffff',borderBottom:'1px solid #e2e8f0',boxShadow:'inset 0 2px 0 #d97706'}}>
@@ -59,7 +58,7 @@ export function KepalaAnalytics({ setTab, greeting, user, totalAlerts, loadStats
         <div className="flex gap-2 mt-3 overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0 sm:flex-wrap" style={{ scrollbarWidth: "none" }}>
           <TabBtn label="Analytics"      icon="📊" active={tab==='kpi'}     onClick={() => setTab('kpi')} />
           <TabBtn label="Command Center" icon="🏠" active={tab==='command'} onClick={() => setTab('command')} badge={totalAlerts || undefined} />
-          <TabBtn label="Audit Log"      icon="📋" active={tab==='audit'}   onClick={() => setTab('audit')} badge={auditRows.length > 0 ? auditRows.length : undefined} />
+          <TabBtn label="Audit Log"      icon="📋" active={tab==='audit'}   onClick={() => setTab('audit')} />
           {lihatPemakaian && <TabBtn label="Pemakaian" icon="👥" active={tab==='pemakaian'} onClick={() => setTab('pemakaian')} />}
         </div>
       </div>

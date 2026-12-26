@@ -70,10 +70,3 @@ export const ACTION_STYLE: Record<string, { bg: string; color: string; border: s
   'In Progress': { bg: '#dbeafe', color: '#1e40af', border: '#93c5fd' },
   'Waiting Approval': { bg: '#fef3c7', color: '#92400e', border: '#fcd34d' },
 };
-
-export const MODULE_ICON: Record<string, string> = {
-  ticket: '🎫', reminder: '📅', project: '🏗️', piket: '🏪',
-  kpi: '📊', incentive: '💰', movement: '🚚', user: '👥',
-  learning: '🎓', 'tech-note': '📝', 'form-review': '⭐',
-  'daily-report': '📈', system: '⚙️',
-};
