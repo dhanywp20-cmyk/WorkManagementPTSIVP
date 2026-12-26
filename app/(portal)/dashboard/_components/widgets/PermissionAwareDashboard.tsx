@@ -3,7 +3,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { User } from '../shared';
 import { WIDGETS } from './Widgets';
-import { isTeamMember } from './permissions';
 import { supabase } from '@/lib/supabase/klien';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { useKelompok } from '@/lib/kelompok/inti';
@@ -16,7 +15,6 @@ import PanelAgenda, { type RingkasAgenda } from '../workcenter/PanelAgenda';
 import { IsiBeranda } from '../beranda/IsiBeranda';
 import { muatDasborWidget, useDasborWidget } from '../beranda/useDasborWidget';
 import { KonteksGerbang, useGerbangData } from '../beranda/kesiapan';
-import { useSkalaMuat, type OpsiSkalaMuat } from '../beranda/useSkalaMuat';
 import { KepalaSuperApp } from '../beranda/KepalaSuperApp';
 import type { MenuNav } from '../mobile/nav-bawah';
 
@@ -25,16 +23,6 @@ const SIZE_SPAN: Record<string, string> = {
   md: '',
   sm: '',
 };
-
-const MUAT_BERANDA: OpsiSkalaMuat = {
-  min: 0.6,
-  tinggiMin: 480,
-  sasaran: w => w.querySelector('.bb-beranda .bb-kinerja')?.closest<HTMLElement>('.bb-baris') ?? w.querySelector<HTMLElement>('.bb-beranda .bb-utama'),
-};
-
-const MUAT_BERANDA_TIM: OpsiSkalaMuat = { ...MUAT_BERANDA, min: 0.7 };
-
-const MUAT_BERANDA_SALES: OpsiSkalaMuat = { min: 0.88, tinggiMin: 480, sasaran: w => w.querySelector<HTMLElement>('.bb-atas') };
 
 function TabHalaman({ tab, aktif, onPilih }: {
   tab: { kunci: AnalyticsTab; label: string; ikon: string }[];
@@ -80,13 +68,8 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const [tab, setTab] = useState<AnalyticsTab>('kpi');
   const [ringkasAgenda, setRingkasAgenda] = useState<RingkasAgenda | null>(null);
 
-  const akarRef = useRef<HTMLDivElement>(null);
-  const kepalaRef = useRef<HTMLElement>(null);
-  const wadahRef = useRef<HTMLDivElement>(null);
   const adaAnalytics = WIDGETS.some(w => w.id === 'analytics' && w.permission(currentUser));
-  const muat = isTeamMember(currentUser) ? MUAT_BERANDA_TIM : MUAT_BERANDA;
-  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? muat : MUAT_BERANDA_SALES);
-  const { gerbang, pertama, tutup, buka } = useGerbangData(adaAnalytics ? ['kpi', 'ajakan', 'susunan'] : ['ajakan', 'susunan'], skala);
+  const { gerbang, pertama, tutup, buka } = useGerbangData(adaAnalytics ? ['kpi', 'ajakan', 'susunan'] : ['ajakan', 'susunan']);
   const { siap, catat } = gerbang;
   const pilihTab = (t: AnalyticsTab) => {
     if (t === tab) return;
@@ -141,13 +124,13 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
 
   return (
     <KonteksGerbang.Provider value={gerbang}>
-    <div ref={akarRef} data-siap={siap ? 'ya' : pertama ? 'awal' : 'ulang'} aria-busy={!siap} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'}`}
+    <div data-siap={siap ? 'ya' : pertama ? 'awal' : 'ulang'} aria-busy={!siap} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'}`}
       style={widgetDasbor.latarRedup ? { background: 'rgba(241,245,249,0.9)' } : undefined}>
       {menuCepat && (
         <KepalaSuperApp judul={judulSapaan} inisial={(firstName.charAt(0) || 'U').toUpperCase()} menu={menuCepat}
           adaAgenda={!!panel} ringkas={ringkasAgenda} openMenu={openMenu} openUrl={openUrl} />
       )}
-      <header ref={kepalaRef} className={`dasbor-kepala sticky top-0 z-40 ${superApp && !adaAnalytics ? 'hidden md:block' : ''}`}
+      <header className={`dasbor-kepala sticky top-0 z-40 ${superApp && !adaAnalytics ? 'hidden md:block' : ''}`}
         style={{ background: 'rgba(255,255,255,0.96)', borderBottom: '1px solid #e2e8f0', backdropFilter: 'blur(16px)' }}>
         <div className="mx-auto px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-3 flex-wrap">
           <div className={`min-w-0 ${superApp ? 'hidden md:block' : ''}`}>
@@ -166,7 +149,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
 
       {!siap && <div className="bb-tunggu"><LoadingScreen message="Memuat Dashboard…" /></div>}
       <div className="bb-gulir">
-      <div ref={wadahRef} className="bb-wadah" style={skala < 1 ? { zoom: skala } : undefined}>
+      <div className="bb-wadah">
         {ajakTelegram && !tutupAjakan && (
           <div className="rounded-xl flex items-center gap-3 md:gap-4 px-4 py-3 mb-3 flex-wrap"
             style={{ background: '#fffbeb', border: '1px solid #fcd34d' }}>

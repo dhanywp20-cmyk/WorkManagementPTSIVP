@@ -5,7 +5,7 @@
 .bb-agenda-baris { display: flex; align-items: flex-start; gap: 9px; width: 100%; padding: 8px 6px; border-radius: 8px; text-align: left; border-bottom: 1px solid var(--gg-f1f5f9, #f1f5f9); transition: background-color .15s ease; }
 .bb-agenda-baris:last-child { border-bottom: 0; }
 .bb-agenda-baris:hover { background: var(--gb-f8fafc, #f8fafc); }
-.bb-aksi { display: flex; align-items: center; gap: 6px; min-width: 0; height: 30px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--gg-e2e8f0, #e2e8f0); background: var(--gb-ffffff, #fff); font-size: 11.5px; font-weight: 600; color: var(--gt-334155, #334155); transition: border-color .15s ease, background-color .15s ease; }
+.bb-aksi { display: flex; align-items: center; gap: 6px; min-width: 0; height: 30px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--gg-e2e8f0, #e2e8f0); background: var(--gb-ffffff, #fff); font-size: 12.5px; font-weight: 600; color: var(--gt-334155, #334155); transition: border-color .15s ease, background-color .15s ease; }
 .bb-aksi:hover { border-color: var(--gg-cbd5e1, #cbd5e1); background: var(--gb-f8fafc, #f8fafc); }
 .bb-geser { animation: bbGeser .35s var(--bb-halus); }
 
@@ -63,7 +63,7 @@
 .bb-stat:hover { border-color: rgba(15, 23, 42, .22); box-shadow: 0 2px 8px rgba(15, 23, 42, .08); }
 .bb-stat[data-perhatian="kuning"] { border-color: rgba(217, 119, 6, .45); background-image: linear-gradient(180deg, rgba(245, 158, 11, .09), transparent 70%); }
 .bb-stat[data-perhatian="merah"] { border-color: rgba(220, 38, 38, .45); background-image: linear-gradient(180deg, rgba(239, 68, 68, .08), transparent 70%); }
-.bb-stat-pil { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; line-height: 16px; white-space: nowrap; }
+.bb-stat-pil { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 700; line-height: 16px; white-space: nowrap; }
 .bb-stat-pil i { width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
 .bb-stat-pil[data-nada="kuning"] { background: rgba(245, 158, 11, .16); color: #b45309; }
 .bb-stat-pil[data-nada="merah"] { background: rgba(239, 68, 68, .14); color: #b91c1c; }
@@ -87,7 +87,7 @@
   .bb-tindak-item, .bb-tindak-sisa { padding: 2px 12px 2px 0; border-left: 0; }
   .bb-periode { width: 100%; }
   .bb-periode > .bb-segmen { display: flex; width: 100%; }
-  .bb-periode > .bb-segmen button { flex: 1 0 auto; padding: 5px 4px; font-size: 11.5px; }
+  .bb-periode > .bb-segmen button { flex: 1 0 auto; padding: 5px 4px; font-size: 12.5px; }
   .bb-kiri { gap: 12px; }
   .bb-sel-angka, .bb-sel-grafik, .bb-sel-piket { grid-column: span 6; }
   .bb-b3, .bb-b4, .bb-b5, .bb-b6, .bb-b7, .bb-b8, .bb-bv { grid-column: span 12; }

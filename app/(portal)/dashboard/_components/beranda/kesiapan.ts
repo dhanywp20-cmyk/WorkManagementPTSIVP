@@ -22,7 +22,7 @@ export function useTungguData(memuat: boolean, kunci?: string): void {
   }, [catat, nama, memuat]);
 }
 
-export function useGerbangData(awal: readonly string[], ukuran: number) {
+export function useGerbangData(awal: readonly string[]) {
   const menunggu = useRef(new Set(awal));
   const jam = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [siap, setSiap] = useState(false);
@@ -39,7 +39,7 @@ export function useGerbangData(awal: readonly string[], ukuran: number) {
   const tutup = useCallback((kunci: string) => { menunggu.current.add(kunci); setPertama(false); setSiap(false); }, []);
   const buka = useCallback(() => setSiap(true), []);
 
-  useEffect(() => { periksa(); }, [ukuran, periksa]);
+  useEffect(() => { periksa(); }, [periksa]);
   useEffect(() => {
     if (siap) return;
     const batas = setTimeout(() => setSiap(true), BATAS_MS);

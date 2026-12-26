@@ -36,9 +36,9 @@ function BarisAgenda({ item, onClick }: { item: ActionItem; onClick: () => void 
       <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full shrink-0 mt-[7px]" style={{ background: WARNA_URGENSI[item.urgency] }} />
       <span className="min-w-0 flex-1">
         <b className="block text-[13px] font-semibold text-slate-800 truncate leading-snug">{item.title}</b>
-        <small className="block text-[11px] text-slate-500 truncate">{item.subtitle}</small>
+        <small className="block text-[12px] text-slate-500 truncate">{item.subtitle}</small>
       </span>
-      {item.date && <time className="text-[11px] font-semibold text-slate-500 shrink-0 mt-0.5 tabular-nums">{tglPendek(item.date)}</time>}
+      {item.date && <time className="text-[12px] font-semibold text-slate-500 shrink-0 mt-0.5 tabular-nums">{tglPendek(item.date)}</time>}
     </button>
   );
 }
@@ -84,7 +84,7 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
           const on = t.k === aktif;
           return (
             <button key={t.k} type="button" role="tab" aria-selected={on} onClick={() => setPilihanTab(t.k)}
-              className={`flex-1 min-w-0 flex items-center justify-center gap-1 px-1 py-1.5 rounded-lg text-[11.5px] font-semibold transition-colors ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
+              className={`flex-1 min-w-0 flex items-center justify-center gap-1 px-1 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
               <span className="truncate">{t.label}</span>
               <span className="min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0"
                 style={t.items.length > 0 ? { background: t.warna, color: '#fff' } : { background: '#e2e8f0', color: '#475569' }}>{t.items.length}</span>
@@ -94,7 +94,7 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
       </div>
 
       {!loading && !error && gagal.length > 0 && (
-        <p role="status" className="shrink-0 mb-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11.5px] text-amber-900">
+        <p role="status" className="shrink-0 mb-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[12.5px] text-amber-900">
           Belum termuat: {gagal.join(', ')}. <button type="button" onClick={muatUlang} className="font-bold underline underline-offset-2">Muat ulang</button>
         </p>
       )}

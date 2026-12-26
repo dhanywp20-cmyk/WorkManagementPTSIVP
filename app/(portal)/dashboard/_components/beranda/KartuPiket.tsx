@@ -16,7 +16,7 @@ function KalimatPiket({ piket }: { piket: RingkasPiket }) {
 export function KartuPiket({ d, kol, piket, gagal, onBuka }: { d: number; kol?: number; piket: RingkasPiket | null; gagal: boolean; onBuka: () => void }) {
   return (
     <Kartu judul="Piket Showroom" d={d} kol={kol} aksen="kuning" kelas="bb-sel-piket" onBuka={onBuka}
-      sisi={<span className="text-[11px] font-semibold text-slate-500">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' })}</span>}
+      sisi={<span className="text-[12px] font-semibold text-slate-500">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' })}</span>}
       kalimat={piket && !gagal ? <KalimatPiket piket={piket} /> : undefined}>
       {gagal ? <p className="flex-1 grid place-items-center text-[12.5px] text-slate-500 py-3">Jadwal piket belum dapat dimuat.</p>
         : !piket ? <span className="bb-kerangka w-full flex-1" aria-hidden="true" /> : (

@@ -17,21 +17,21 @@
 .bb-tindak { display: flex; flex: 1 1 auto; align-items: baseline; flex-wrap: wrap; row-gap: 6px; min-width: 0; }
 .bb-tindak-judul { padding-right: 14px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748b; white-space: nowrap; }
 .bb-tindak-item, .bb-tindak-sisa { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 14px; border-left: 1px solid rgba(203, 213, 225, .8); white-space: nowrap; }
-.bb-tindak-item { font-size: 12.5px; font-weight: 500; color: var(--gt-334155, #334155); text-align: left; }
+.bb-tindak-item { font-size: 13px; font-weight: 500; color: var(--gt-334155, #334155); text-align: left; }
 .bb-tindak-item:not(:disabled):hover span { text-decoration: underline; text-underline-offset: 3px; }
 .bb-tindak-item i { flex-shrink: 0; align-self: center; width: 7px; height: 7px; border-radius: 99px; background: #d97706; }
 .bb-tindak-item b { font-size: 13.5px; font-weight: 700; color: var(--gt-0f172a, #0f172a); font-variant-numeric: tabular-nums; }
-.bb-tindak-item em { font-style: normal; font-size: 11.5px; font-weight: 600; color: #b45309; }
+.bb-tindak-item em { font-style: normal; font-size: 12.5px; font-weight: 600; color: #b45309; }
 .bb-tindak-item[data-nada="merah"] i { background: #dc2626; }
 .bb-tindak-item[data-nada="merah"] em { color: #dc2626; }
-.bb-tindak-sisa { font-size: 12px; color: #94a3b8; cursor: default; }
+.bb-tindak-sisa { font-size: 12.5px; color: #94a3b8; cursor: default; }
 .bb-segmen { display: inline-flex; gap: 2px; max-width: 100%; padding: 3px; border-radius: 10px; background: var(--gb-e8edf3, #e8edf3); overflow-x: auto; scrollbar-width: none; }
 .gulir-tanpa-bilah { scrollbar-width: none; }
 .gulir-tanpa-bilah::-webkit-scrollbar { display: none; }
-.bb-segmen button { padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--gt-475569, #475569); white-space: nowrap; transition: color .18s ease, background-color .18s ease; }
+.bb-segmen button { padding: 4px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--gt-475569, #475569); white-space: nowrap; transition: color .18s ease, background-color .18s ease; }
 .bb-segmen button:hover { color: var(--gt-0f172a, #0f172a); }
 .bb-segmen button[aria-pressed="true"], .bb-segmen button[aria-selected="true"] { background: var(--gb-ffffff, #fff); color: var(--gt-0f172a, #0f172a); box-shadow: 0 1px 2px rgba(15, 23, 42, .12) !important; }
-.bb-segmen-kecil button { padding: 2px 9px; font-size: 11.5px; }
+.bb-segmen-kecil button { padding: 2px 9px; font-size: 12px; }
 
 .bb-utama { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
 .bb-utama:has(> .bb-samping) { grid-template-columns: minmax(0, 1fr) 270px; }

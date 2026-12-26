@@ -113,7 +113,11 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
 
   if (!kpi && !loading) return (
     <div className="bb-beranda">
-      <PesanGagal bagian={gagal.length ? gagal : ['Dashboard']} adaData={false} onMuatUlang={muatSemua} />
+      {scope.kind === 'none' ? (
+        <p className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 mb-3 text-[13px] text-slate-600">
+          Ringkasan tim hanya tampil untuk akun dengan akses Analytics Dashboard. Hubungi admin bila Anda memerlukannya.
+        </p>
+      ) : <PesanGagal bagian={gagal.length ? gagal : ['Dashboard']} adaData={false} onMuatUlang={muatSemua} />}
       {panelSamping && <aside className="min-h-[460px] grid">{panelSamping}</aside>}
     </div>
   );

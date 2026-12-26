@@ -117,7 +117,7 @@ export function KartuTiketTerlama({ d, kpi, openMenu, openUrl }: Sel & { kpi: KP
           <button key={t.id} type="button" className="bb-antre bb-antre-dua" onClick={() => openUrl(`/ticketing?open=${t.id}`, t.proyek)}>
             <span className="min-w-0 flex-1 text-left">
               <span className="block truncate font-semibold text-slate-800">{t.proyek}</span>
-              <small className="block truncate text-[11px] text-slate-500">{t.handler} · {t.status}</small>
+              <small className="block truncate text-[12px] text-slate-500">{t.handler} · {t.status}</small>
             </span>
             <b className={t.hari > 7 ? 'text-red-600' : ''}>{t.hari} hari</b>
           </button>
@@ -131,7 +131,7 @@ export function KartuProyek({ d, s, openMenu }: Sel & { s: SorotanModul; openMen
   const proyek = s.proyek ?? [];
   return (
     <Kartu judul="Project Progress" d={d} onBuka={() => openMenu('project-progress')}
-      sisi={<span className="text-[11px] font-semibold text-slate-500">Target terdekat</span>}
+      sisi={<span className="text-[12px] font-semibold text-slate-500">Target terdekat</span>}
       kalimat={s.loading || proyek.length === 0 ? undefined : (() => {
         const kendala = proyek.reduce((n, p) => n + p.kendala, 0);
         const rata = proyek.reduce((n, p) => n + p.persen, 0) / proyek.length;
@@ -168,7 +168,7 @@ export function KartuNilaiSales({ d, s, openMenu }: Sel & { s: SorotanModul; ope
           <div className="flex flex-col gap-2">
             {r.rincian.map(n => (
               <div key={n.label} title={`${n.jumlah} penilaian`}>
-                <p className="flex justify-between gap-2 text-[11.5px] font-semibold text-slate-600 mb-1"><span className="truncate">{n.label}</span><b className="text-slate-900 tabular-nums">{fmtId(n.rata)}</b></p>
+                <p className="flex justify-between gap-2 text-[12.5px] font-semibold text-slate-600 mb-1"><span className="truncate">{n.label}</span><b className="text-slate-900 tabular-nums">{fmtId(n.rata)}</b></p>
                 <Bilah persen={(n.rata / 5) * 100} warna={AKSEN_UTAMA} label={n.label} />
               </div>
             ))}

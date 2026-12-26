@@ -39,7 +39,7 @@ export function KartuAlurKerja({ d, kol, tiket, jadwal, lalu, kataPeriode, openM
             selesai dari {data.total} {satuan}{lalu && <>, <BedaPeriode kini={data.total} lalu={lalu[seri].total} satuan={satuan} /></>}
           </span>
         </div>
-        <span className="flex items-center gap-3 text-[11px] font-medium text-slate-500">
+        <span className="flex items-center gap-3 text-[12px] font-medium text-slate-500">
           <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm" style={{ background: AKSEN_UTAMA }} />Selesai</span>
           <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm bg-slate-300" />Belum</span>
         </span>

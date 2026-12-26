@@ -28,7 +28,7 @@ export function IsiKartuDesain({ desain, loading, gagal, banding, onBuka, openUr
             return (
               <li key={r.id} className="bb-jadwal">
                 <button type="button" className="bb-jadwal-buka min-w-[48%] flex-1" title={`${r.nama} · ${status}`} onClick={() => openUrl(`/form-require-project?open=${r.id}`, r.nama)}><b>{r.nama}</b></button>
-                <span className={`min-w-0 truncate text-[11px] font-semibold ${hari !== null && hari < 0 ? 'text-red-600' : 'text-slate-500'}`}>
+                <span className={`min-w-0 truncate text-[12px] font-semibold ${hari !== null && hari < 0 ? 'text-red-600' : 'text-slate-500'}`}>
                   {hari === null ? status : `${teksSisa(hari)} · ${status}`}
                 </span>
                 <span className="bb-orang" title={r.pic || 'Belum di-assign'} style={warnaOrang(r.pic)} aria-label={r.pic || 'Belum di-assign'}>{inisial(r.pic) || '?'}</span>
@@ -36,7 +36,7 @@ export function IsiKartuDesain({ desain, loading, gagal, banding, onBuka, openUr
             );
           })}
           {sisa > 0 && (
-            <li><button type="button" onClick={onBuka} className="text-[11.5px] font-semibold hover:underline mt-1" style={{ color: AKSEN_UTAMA }}>+{sisa} request lainnya</button></li>
+            <li><button type="button" onClick={onBuka} className="text-[12.5px] font-semibold hover:underline mt-1" style={{ color: AKSEN_UTAMA }}>+{sisa} request lainnya</button></li>
           )}
         </ul>
       )}

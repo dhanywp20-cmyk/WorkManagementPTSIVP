@@ -41,7 +41,7 @@ export function KartuJadwalTim({ kpi, d, kol, onBuka, openUrl }: {
     <Kartu judul={judul} d={d} kol={kol} kelas="bb-sel-angka" onBuka={onBuka}>
       <div className="flex items-end gap-1.5 min-w-0">
         <span className="bb-angka-besar"><Angka nilai={jadwal?.total ?? 0} /></span>
-        <span className="flex-1 min-w-0 text-[11.5px] font-semibold leading-[14px] text-slate-500"><span className="block">jadwal</span><span className="block truncate" title={keterangan}>{keterangan}</span></span>
+        <span className="flex-1 min-w-0 text-[12.5px] font-semibold leading-[14px] text-slate-500"><span className="block">jadwal</span><span className="block truncate" title={keterangan}>{keterangan}</span></span>
         {(kpi?.bebanHari?.length ?? 0) > 0 && <BebanMini beban={kpi?.bebanHari ?? []} />}
       </div>
       <ul className="mt-2 flex flex-col">
@@ -54,7 +54,7 @@ export function KartuJadwalTim({ kpi, d, kol, onBuka, openUrl }: {
         ))}
         {!jadwal && <li className="bb-catatan">Belum ada jadwal terdekat</li>}
         {sisa > 0 && (
-          <li><button type="button" onClick={onBuka} className="text-[11.5px] font-semibold hover:underline mt-1" style={{ color: AKSEN_UTAMA }}>+{sisa} jadwal lainnya</button></li>
+          <li><button type="button" onClick={onBuka} className="text-[12.5px] font-semibold hover:underline mt-1" style={{ color: AKSEN_UTAMA }}>+{sisa} jadwal lainnya</button></li>
         )}
       </ul>
     </Kartu>

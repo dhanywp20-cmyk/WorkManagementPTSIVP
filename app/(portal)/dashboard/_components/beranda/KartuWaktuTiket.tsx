@@ -17,7 +17,7 @@ export function KartuWaktuTiket({ d, waktu, lalu, kataPeriode, onBuka }: {
   const puncak = Math.max(1, ...waktu.sebaran.map(s => s.jumlah));
   return (
     <Kartu judul="Waktu penyelesaian tiket" d={d} onBuka={onBuka}
-      sisi={<span className="text-[11px] font-semibold text-slate-500">{kataPeriode}</span>}>
+      sisi={<span className="text-[12px] font-semibold text-slate-500">{kataPeriode}</span>}>
       {waktu.median === null ? <Kosong teks="Belum ada tiket yang diselesaikan pada periode ini." /> : (
         <>
           <div className="flex items-baseline gap-x-2 gap-y-1 flex-wrap">

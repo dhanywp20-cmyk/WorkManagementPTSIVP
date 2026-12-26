@@ -27,7 +27,7 @@ function AnalyticStat({ accent, label, value, subs, perhatian, beres, gagal, onB
           : perhatian ? <span className="bb-stat-pil" data-nada={perhatian.nada}><i aria-hidden="true" />{perhatian.jumlah} {perhatian.label}</span>
             : beres && value > 0 ? <span className="bb-stat-pil" data-nada="hijau">✓ Selesai</span> : null}
       </div>
-      <div className="text-[11px] sm:text-[13px] font-bold mt-1 leading-tight" style={{ color: '#1e293b' }}>{label}</div>
+      <div className="text-[12px] sm:text-[13px] font-bold mt-1 leading-tight" style={{ color: '#1e293b' }}>{label}</div>
       <div className="flex gap-3 sm:gap-4 mt-2 sm:mt-2.5">
         {subs.map(s => (
           <div key={s.label} className={s.sorot && s.value > 0 ? 'bb-stat-sorot' : undefined}>
