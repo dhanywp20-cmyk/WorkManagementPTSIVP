@@ -51,8 +51,8 @@ integrasi (WhatsApp, Telegram, AI).
 - Perubahan data penting dicatat di `audit_trail`. Catatan hanya dapat ditulis atas nama
   sendiri, dan tidak dapat diubah atau dihapus dari peramban.
 - Catatan audit modul Incentive hanya terbaca oleh admin, Full Access, petugas Incentive dari
-  tim, dan pencatatnya sendiri. Aturan ini berlaku setelah migrasi
-  `090_audit_insentif_terbatas.sql` dijalankan; pembatalannya `sql/rollback/rollback-090.sql`.
+  tim, dan pencatatnya sendiri. Aturannya ada di migrasi `090_audit_insentif_terbatas.sql`,
+  berlaku di produksi sejak 26 Desember 2026; pembatalannya `sql/rollback/rollback-090.sql`.
 - Cadangan basis data mingguan dienkripsi sebelum disimpan.
 
 ## Pemeriksaan otomatis
