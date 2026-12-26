@@ -39,7 +39,7 @@ cek('garis rambut <= 2px & nilai calc/var dibiarkan', ubahRuang('1px') === null 
 const css = bacaGaya();
 cek('skala ruang 0.8 di desktop, 0.9 di HP (tombol tetap mudah disentuh)', /--skala-ruang: 0\.8;/.test(css) && /max-width: 640px\)[\s\S]{0,80}--skala-ruang: 0\.9;/.test(css));
 const beranda = readFileSync('app/(portal)/dashboard/_components/beranda/IsiBeranda.tsx', 'utf8');
-cek('Susunan atas tetap: Request Design 2 | Jadwal tim 2 | Terlambat 2 | Alur kerja 4 | Piket 2 (kisi 6)', /\{ kunci: 'request-design', lebar: 2 \}, \{ kunci: 'jadwal-tim', lebar: 2 \}, \{ kunci: 'terlambat', lebar: 2 \},\s*\{ kunci: 'alur-kerja', lebar: 4 \}, \{ kunci: 'piket', lebar: 2 \}/.test(beranda));
+cek('Baris pertama Jadwal tim 8 | Lewat tenggat 4, lalu Alur kerja 5 | Request Design 4 | Agenda 3', /kunci: 'jadwal-tim', lebar: 8[\s\S]*kunci: 'terlambat', lebar: 4[\s\S]*kunci: 'alur-kerja', lebar: 5[\s\S]*kunci: 'request-design', lebar: 4[\s\S]*kunci: 'agenda', lebar: 3/.test(beranda));
 cek('Daily Report Tim di kiri Kinerja anggota tim, satu baris sebelum Tren tiket', /kunci: 'daily-report-tim'[\s\S]*kunci: 'kinerja-tim'[\s\S]*kunci: 'tren-tiket'/.test(beranda) && !/bb-samping-tim/.test(beranda + css));
 cek('Agenda setinggi kolom kiri (tanpa celah kosong)', /\.bb-utama:has\(> \.bb-kiri\) > \.bb-samping \{ min-height: 100%; \}/.test(css));
 cek('HP: kolom samping turun jadi satu kolom', /\.bb-utama:has\(> \.bb-samping\) \{ grid-template-columns: minmax\(0, 1fr\); \}/.test(css));
@@ -55,7 +55,7 @@ const grafik = readFileSync('components/grafik/GrafikKpi.tsx', 'utf8');
 cek('Tren tiket: teks grafik ukuran piksel tetap (viewBox = lebar asli, bukan diperbesar)', /ResizeObserver/.test(grafik) && /width=\{W\} height=\{H\}/.test(grafik) && !/w-full h-auto/.test(grafik));
 cek('Tren tiket: label nilai teratas tidak terpotong', /Math\.max\(11, Y\(/.test(grafik) && /pt = 24/.test(grafik));
 const bento = readFileSync('app/(portal)/dashboard/_components/beranda/RincianBento.tsx', 'utf8');
-cek('Sumber tiket 8 | Unit pinjaman 4 dalam satu baris', /kunci: 'sumber-tiket', lebar: 8[\s\S]*kunci: 'unit-di-luar', lebar: 4/.test(beranda));
+cek('Sumber tiket 6 | Unit pinjaman 3 | Piket 3 dalam satu baris', /kunci: 'sumber-tiket', lebar: 6[\s\S]*kunci: 'unit-di-luar', lebar: 3[\s\S]*kunci: 'piket', lebar: 3/.test(beranda));
 cek('Menunggu keputusan di baris bawah (3 kolom) bersama Project, Nilai Sales & Pembelajaran', /<UbinMenunggu /.test(beranda) && /export function UbinMenunggu/.test(bento) && /kunci: 'menunggu-keputusan', lebar: 3/.test(beranda));
 const pie = readFileSync('app/(portal)/dashboard/_components/beranda/PieSumber.tsx', 'utf8');
 const peringkat = readFileSync('app/(portal)/dashboard/_components/beranda/PeringkatSumber.tsx', 'utf8');

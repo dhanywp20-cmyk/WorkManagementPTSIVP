@@ -31,12 +31,13 @@ export interface SorotanModul {
   menunggu: BarisMenunggu[];
   unit: { total: number; lewat: number; tanpaTanggal: number; daftar: BarisUnit[] } | null;
   review: RingkasReview | null;
+  reviewBelum: { belum: number; total: number } | null;
   techNote: { menunggu: number; disetujui: number } | null;
   desain: BarisDesain[] | null;
   gagal: string[];
 }
 
-const KOSONG: SorotanModul = { loading: true, proyek: [], antrean: [], menunggu: [], unit: null, review: null, techNote: null, desain: null, gagal: [] };
+const KOSONG: SorotanModul = { loading: true, proyek: [], antrean: [], menunggu: [], unit: null, review: null, reviewBelum: null, techNote: null, desain: null, gagal: [] };
 const PROYEK_TAMPIL = 5;
 const MENUNGGU_TAMPIL = 3;
 
@@ -122,6 +123,15 @@ async function muatReview(): Promise<RingkasReview | null> {
   return { rata: rataRata(nilai.map(n => n.skor)), jumlah: nilai.length, terendahNama: terendah.nama, terendahNilai: terendah.skor, rincian };
 }
 
+async function muatReviewBelum(): Promise<SorotanModul['reviewBelum']> {
+  const semua = () => supabase.from('form_reviews').select('id', { count: 'exact', head: true });
+  const [total, belum] = await Promise.all([
+    hitung(semua()),
+    hitung(NILAI_REVIEW.reduce((q, n) => q.is(n.kolom, null), semua())),
+  ]);
+  return total === null || belum === null ? null : { belum, total };
+}
+
 function muatTiket(namaHandler: string | null): Promise<number | null> {
   const q = supabase.from('tickets').select('id', { count: 'exact', head: true }).not('is_deleted', 'is', true)
     .not('status', 'in', '("Solved","Cancelled","Rejected")');
@@ -170,7 +180,7 @@ async function muatSorotan(user: User): Promise<SorotanModul> {
     return hasil;
   };
 
-  const [proyek, jadwal, jadwalTerlama, desain, approvalNote, disetujuiNote, koreksi, akun, unit, review, tiket, revisiNote, banding, daftarDesain] = await Promise.all([
+  const [proyek, jadwal, jadwalTerlama, desain, approvalNote, disetujuiNote, koreksi, akun, unit, review, tiket, revisiNote, banding, daftarDesain, reviewBelum] = await Promise.all([
     boleh('project-progress') ? bagian('Project Progress', muatProyek()) : [],
     kelola('reminder-schedule') ? bagian('Request jadwal', hitungRequestSalesTertunda()) : null,
     kelola('reminder-schedule') ? bagian('Request jadwal', requestSalesTerlama(MENUNGGU_TAMPIL)) : null,
@@ -185,6 +195,7 @@ async function muatSorotan(user: User): Promise<SorotanModul> {
     tim && boleh('tech-note') ? bagian('Tech Note', hitung(catatan().eq('author_id', user.id).eq('status', 'revision'))) : null,
     modulBoleh('tools-team') && alatAvBoleh('banding') && bolehPerbandingan(user) ? hitungPerbandingan() : null,
     boleh('request-design-project') ? bagian('Request Design', muatDesain()) : null,
+    boleh('form-bast') ? bagian('Form BAST & Demo', muatReviewBelum()) : null,
   ]);
 
   const antrean = ([
@@ -199,7 +210,7 @@ async function muatSorotan(user: User): Promise<SorotanModul> {
   ] as (Omit<BarisAntrean, 'jumlah'> & { jumlah: number | null })[]).filter((a): a is BarisAntrean => a.jumlah !== null);
 
   return {
-    loading: false, proyek, antrean, unit, review, desain: daftarDesain, gagal,
+    loading: false, proyek, antrean, unit, review, reviewBelum, desain: daftarDesain, gagal,
     menunggu: pengelola ? susunMenunggu(jadwalTerlama ?? [], daftarDesain) : [],
     techNote: disetujuiNote === null ? null : { menunggu: approvalNote ?? 0, disetujui: disetujuiNote },
   };

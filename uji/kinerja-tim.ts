@@ -94,10 +94,11 @@ cek('hanya anggota dalam daftar', sup.baris.length === 1 && sup.baris[0].id === 
 console.log('\nTerpasang di dashboard');
 const beranda = readFileSync('app/(portal)/dashboard/_components/beranda/IsiBeranda.tsx', 'utf8');
 const kartu = readFileSync('app/(portal)/dashboard/_components/beranda/KartuKinerjaTim.tsx', 'utf8');
+const pilih = readFileSync('app/(portal)/dashboard/_components/beranda/PilihMinggu.tsx', 'utf8');
 const css = bacaGaya();
 cek('baris baru sebelum Tren tiket & Tiket terlama', beranda.indexOf("kunci: 'kinerja-tim'") > 0 && beranda.indexOf("kunci: 'kinerja-tim'") < beranda.indexOf("kunci: 'tren-tiket'"));
 cek('hanya untuk yang berhak melihat Daily Report tim', /adaKinerja = !!rincianAtas && ada\('kinerja-tim'\)/.test(beranda));
-cek('tombol minggu sebelumnya / berikutnya / kembali ke minggu ini', /Minggu sebelumnya/.test(kartu) && /Minggu berikutnya/.test(kartu) && /Kembali ke minggu ini/.test(kartu));
+cek('tombol minggu sebelumnya / berikutnya / kembali ke minggu ini', /<PilihMinggu /.test(kartu) && /Minggu sebelumnya/.test(pilih) && /Minggu berikutnya/.test(pilih) && /Kembali ke minggu ini/.test(pilih));
 cek('kolom quiz disembunyikan bila tidak ada data', /adaQuiz && <th/.test(kartu));
 cek('tabel memakai th scope & caption', /scope="col"/.test(kartu) && /scope="row"/.test(kartu) && /<caption/.test(kartu));
 cek('Beranda dirapatkan (muat satu layar di zoom 90%)', /\.bb-beranda :is\(\.bb-kiri, \.bb-baris\) \.rounded-2xl\.p-5 \{ padding: 13px 16px; \}/.test(css) && /\.bb-kinerja :is\(tbody, tfoot\) :is\(th, td\) \{ padding: 4px 10px;/.test(css));

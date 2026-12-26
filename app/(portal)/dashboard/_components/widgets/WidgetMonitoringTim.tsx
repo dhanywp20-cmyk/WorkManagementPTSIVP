@@ -1,36 +1,13 @@
 'use client';
 
-import React, { useMemo } from 'react';
-import { hitungKinerja, laporPerHari, seringKosong, type LaporHarian } from '@/lib/kpi/kinerja-tim';
+import React from 'react';
 import { type WidgetProps, WidgetCard, EmptyState, Loading } from './Primitives';
-import { useDaftarTim, type Anggota, type DaftarTim } from './daftar-tim';
-import { useMingguTim } from './minggu-tim';
+import { useDaftarTim, type Anggota } from './daftar-tim';
+import { jumlahStatus, useLaporMinggu, type LaporPekan } from './lapor-tim';
 import { IkonTeks } from '@/components/ui/Ikon';
 import { CincinProgres } from './BagianWidget';
 import { LaporMingguan } from './LaporMingguan';
 import { WARNA_STATUS } from './RingkasanTim';
-
-const BANYAK_SERING_KOSONG = 6;
-
-interface LaporPekan { hari: LaporHarian[]; kosong: ReturnType<typeof seringKosong> }
-
-function useLaporMinggu(rows: Anggota[], tanggal: string): LaporPekan | null {
-  const minggu = useMingguTim(0);
-  return useMemo(() => {
-    if (minggu.loading || minggu.gagal || !rows.length) return null;
-    const { baris } = hitungKinerja({ anggota: rows, minggu, mingguIni: true, deret: undefined, mulai: minggu.mulai, akhir: minggu.akhir, hariIni: tanggal });
-    return { hari: laporPerHari(baris, minggu, tanggal), kosong: seringKosong(baris, BANYAK_SERING_KOSONG) };
-  }, [rows, tanggal, minggu]);
-}
-
-function jumlahStatus({ rows, hariKerja }: DaftarTim, minggu: LaporHarian[] | undefined) {
-  if (hariKerja || !minggu) {
-    const hitung = (s: Anggota['status']) => rows.filter(r => r.status === s).length;
-    return { manual: hitung('manual'), otomatis: hitung('otomatis'), kosong: hitung('kosong') };
-  }
-  const jumlah = (k: 'manual' | 'otomatis' | 'kosong') => minggu.reduce((n, h) => n + h[k], 0);
-  return { manual: jumlah('manual'), otomatis: jumlah('otomatis'), kosong: jumlah('kosong') };
-}
 
 function BelumLapor({ anggota, onBuka }: { anggota: Anggota[]; onBuka: () => void }) {
   if (!anggota.length) return <p className="text-xs font-semibold text-green-700 flex items-center"><IkonTeks nama="🎉" />Semua tim punya Daily Report atau aktivitas hari ini.</p>;
@@ -69,7 +46,7 @@ function SeringKosong({ anggota }: { anggota: LaporPekan['kosong'] }) {
 export const TeamMonitoringWidget: React.FC<WidgetProps> = ({ openMenu }) => {
   const tim = useDaftarTim();
   const { loading, gagal, rows, tanggal, hariKerja } = tim;
-  const minggu = useLaporMinggu(rows, tanggal);
+  const { minggu } = useLaporMinggu(rows, tanggal);
   const pekan = !hariKerja && !!minggu;
   const judul = `Daily Report Tim · ${pekan ? 'minggu ini' : new Date(`${tanggal}T00:00:00`).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' })}`;
 

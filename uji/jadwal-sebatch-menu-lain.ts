@@ -25,7 +25,7 @@ const kpi = baca('app/(portal)/kpi-team/_components/hooks/useSumberKpi.ts');
 cek(/satuPerJadwal\(reminders\.filter\(\(r\) => r\.assign_name === name\)\)/.test(kpi) && /created_at,batch_id'\)/.test(kpi), 'KPI per anggota: Reminder assigned/done per jadwal');
 const dkpi = baca('app/(portal)/kpi-team/_components/dasbor/susun-kpi.ts');
 cek(/const jadwalUnik = satuPerJadwal\(reminders\)/.test(dkpi) && /total:jadwalUnik\.length/.test(dkpi) && /\(r\.tanggal_akhir\?\?r\.due_date\)<today/.test(dkpi), 'Dashboard KPI: total/kategori/produk/terlambat per jadwal');
-cek(/jumlah:reminders\.filter\(\(r\) =>r\.due_date===kunci/.test(dkpi), 'Dashboard KPI: beban per hari tetap per hari');
+cek(/susunPekanTim\(kpi\?\.deret, anggota, hariIni, geser\)/.test(baca('app/(portal)/dashboard/_components/beranda/KartuPekanTim.tsx')), 'Dashboard: papan jadwal seminggu memakai hitungan per jadwal (uji/pekan-tim.ts)');
 const req = baca('lib/jadwal/hitung-request.ts');
 cek(/jumlahJadwal\(data/.test(req), 'hitungan Request Sales per jadwal');
 cek(/hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/_kerangka/useJumlahPersetujuan.ts')) && /hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/dashboard/_components/beranda/useSorotanModul.ts')), 'badge sidebar & Beranda memakai hitungan yang sama');

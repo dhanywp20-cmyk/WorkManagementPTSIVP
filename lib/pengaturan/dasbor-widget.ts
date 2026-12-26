@@ -4,10 +4,10 @@ export const KUNCI_DASBOR_WIDGET = 'dasbor_widget';
 export const EVENT_DASBOR_WIDGET = 'dasbor-widget-berubah';
 
 export const DAFTAR_WIDGET = [
-  { kunci: 'ringkasan', label: 'Kalimat ringkasan', ket: 'Baris status di atas kartu (hanya hal yang tidak tampil di kartu lain).', bagian: 'Atas' },
+  { kunci: 'ringkasan', label: 'Angka utama', ket: 'Lima angka utama per menu dan daftar hal yang perlu ditindak di bagian atas.', bagian: 'Atas' },
   { kunci: 'ringkasan-saya', label: 'Ringkasan saya', ket: 'Hanya untuk anggota tim: tiket, jadwal, keterlambatan, Daily Report, dan nilai quiz milik sendiri.', bagian: 'Atas' },
   { kunci: 'request-design', modul: 'request-design-project', label: 'Request Design Project', ket: 'Request design selesai pada periode & yang masih berjalan.', bagian: 'Atas' },
-  { kunci: 'jadwal-tim', modul: 'reminder-schedule', label: 'Jadwal tim berikutnya', ket: 'Jadwal terdekat tim beserta harinya.', bagian: 'Atas' },
+  { kunci: 'jadwal-tim', modul: 'reminder-schedule', label: 'Jadwal tim', ket: 'Papan jadwal satu minggu per anggota tim, bisa digeser ke minggu lain.', bagian: 'Atas' },
   { kunci: 'terlambat', modul: 'ticket-troubleshooting|reminder-schedule', label: 'Terlambat', ket: 'Tiket & jadwal yang saat ini lewat tenggat, dari yang paling lama.', bagian: 'Atas' },
   { kunci: 'alur-kerja', modul: 'ticket-troubleshooting|reminder-schedule', label: 'Grafik alur kerja', ket: 'Grafik harian tiket / jadwal selesai vs belum.', bagian: 'Atas' },
   { kunci: 'piket', modul: 'picket-showroom', label: 'Piket Showroom', ket: 'Petugas piket hari ini dan daftar piket Senin–Jumat.', bagian: 'Atas' },

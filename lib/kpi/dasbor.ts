@@ -1,11 +1,9 @@
 export interface DeretKPI {
   tiket: { t: string; s: string; h?: string; id?: string; proyek?: string; telat?: number; beres?: string; jam?: number; tepat?: boolean }[];
-  jadwal: { t: string; s: string; h?: string; b?: string; id?: string; proyek?: string; pic?: string }[];
+  jadwal: { t: string; s: string; h?: string; b?: string; id?: string; proyek?: string; pic?: string; k?: string; j?: string }[];
 }
 
-export interface JadwalTim { id: string; proyek: string; kategori: string; pic: string; jam: string; selesai: boolean }
-export interface JadwalDekat { hariIni: boolean; label: string; total: number; selesai: number; daftar: JadwalTim[] }
-export interface BebanHari { kunci: string; label: string; jumlah: number }
+export interface JadwalDekat { hariIni: boolean; label: string; total: number }
 export interface HariPiket { tanggal: string; label: string; nama: string | null; tim: string; libur: boolean; hariIni: boolean }
 export interface RingkasPiket {
   hariIni: { nama: string; tim: string } | null; libur: boolean; minggu: HariPiket[];
@@ -19,7 +17,6 @@ export interface KPIData {
   deret?: DeretKPI;
   quizPerAnggota?: Record<string, QuizAnggota>;
   jadwalDekat?: JadwalDekat | null;
-  bebanHari?: BebanHari[];
   tiketTua?: TiketTua[];
   tickets: {
     total: number; open: number; solved: number; waitingApproval: number;

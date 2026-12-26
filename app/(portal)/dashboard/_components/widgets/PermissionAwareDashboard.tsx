@@ -116,6 +116,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const widgetKisi = visible.filter(w => w.size !== 'full' && w.size !== 'lebar');
 
   const superApp = !!menuCepat;
+  const gedung = adaAnalytics && tab === 'kpi';
   const judulSapaan = firstName ? `${sapaan}, ${firstName}` : sapaan;
 
   const panel = adaAgenda && !widgetDasbor.sembunyi.includes('agenda')
@@ -124,7 +125,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
 
   return (
     <KonteksGerbang.Provider value={gerbang}>
-    <div data-siap={siap ? 'ya' : pertama ? 'awal' : 'ulang'} aria-busy={!siap} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'}`}
+    <div data-siap={siap ? 'ya' : pertama ? 'awal' : 'ulang'} aria-busy={!siap} className={`dasbor-3d tema-beranda w-full h-full overflow-y-auto overflow-x-hidden ${adaAnalytics ? '' : 'bb-muat'} ${gedung ? 'dasbor-gedung' : ''}`}
       style={widgetDasbor.latarRedup ? { background: 'rgba(241,245,249,0.9)' } : undefined}>
       {menuCepat && (
         <KepalaSuperApp judul={judulSapaan} inisial={(firstName.charAt(0) || 'U').toUpperCase()} menu={menuCepat}

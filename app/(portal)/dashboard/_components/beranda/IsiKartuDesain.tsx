@@ -3,11 +3,21 @@
 import React from 'react';
 import { AKSEN_UTAMA } from '../widgets/Primitives';
 import { sisaHari, teksSisa } from '@/lib/tampilan/papan';
-import { Bilah } from './Grafik';
-import { inisial, warnaOrang } from './KartuJadwalTim';
-import { LABEL_STATUS_DESAIN, type HasilDesain } from './desain';
+import { LABEL_STATUS_DESAIN, tahapDesain, type HasilDesain } from './desain';
+import { inisial, warnaOrang } from './orang';
 
-const BARIS_MAKS = 2;
+const BARIS_MAKS = 4;
+
+function PitaTahap({ desain }: { desain: HasilDesain }) {
+  const tahap = tahapDesain(desain.berjalan);
+  if (!tahap.length) return null;
+  return (
+    <div className="bd-tahap" role="img" aria-label={`Request berjalan: ${tahap.map(t => `${t.label} ${t.jumlah}`).join(', ')}`}>
+      <div>{tahap.map(t => <span key={t.status} data-status={t.status} style={{ flexGrow: t.jumlah }}>{t.jumlah}</span>)}</div>
+      <p>{tahap.map(t => <span key={t.status}><i data-status={t.status} />{t.label}</span>)}</p>
+    </div>
+  );
+}
 
 export function IsiKartuDesain({ desain, loading, gagal, banding, onBuka, openUrl }: {
   desain: HasilDesain; loading: boolean; gagal: boolean; banding?: React.ReactNode; onBuka: () => void; openUrl: (url: string, title: string) => void;
@@ -18,8 +28,8 @@ export function IsiKartuDesain({ desain, loading, gagal, banding, onBuka, openUr
   const sisa = desain.berjalan.length - tampil.length;
   return (
     <>
-      <Bilah persen={desain.persen} warna={AKSEN_UTAMA} label="Request design selesai" />
-      {banding && <p className="bb-catatan">{desain.total} request masuk, {banding}</p>}
+      <PitaTahap desain={desain} />
+      {banding && <p className="bb-catatan">{desain.selesai} dari {desain.total} request pada periode ini selesai, {banding}</p>}
       {tampil.length === 0 ? <p className="bb-catatan">Tidak ada request yang sedang berjalan</p> : (
         <ul className="mt-2 flex flex-col">
           {tampil.map(r => {

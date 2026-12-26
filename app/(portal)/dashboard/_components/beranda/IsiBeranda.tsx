@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useDaftarTim } from '../widgets/daftar-tim';
+import { jumlahStatus, useLaporMinggu } from '../widgets/lapor-tim';
 import type { KPIData, Scope } from '@/lib/kpi/dasbor';
 import type { User } from '../shared';
 import {
@@ -17,7 +18,9 @@ import { KartuPiket } from './KartuPiket';
 import { KartuTerlambat } from './KartuTerlambat';
 import { KartuWaktuTiket } from './KartuWaktuTiket';
 import { RingkasanSaya } from './RingkasanSaya';
-import { KartuJadwalTim } from './KartuJadwalTim';
+import { KartuPekanTim } from './KartuPekanTim';
+import { KepalaGedung } from './KepalaGedung';
+import { PitaAngka } from './PitaAngka';
 import { IsiKartuDesain } from './IsiKartuDesain';
 import { hitungDesain } from './desain';
 import { KartuKinerjaTim } from './KartuKinerjaTim';
@@ -25,6 +28,8 @@ import { hasMenu } from '../widgets/permissions';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { modulBoleh } from '@/lib/lisensi/klien';
 import { pekerjaanTerlambat } from '@/lib/kpi/terlambat';
+import { anggotaLingkup, susunPekanTim } from '@/lib/kpi/pekan-tim';
+import { judulHari, susunButir } from '@/lib/kpi/ringkasan-atas';
 import { hitungWaktuTiket } from '@/lib/kpi/waktu-tiket';
 import { PesanGagal } from '@/components/ui/PesanGagal';
 import { DAFTAR_PERIODE, hitungJadwal, hitungTiket, periodeSebelumnya, rentangPeriode, tanggalLokal, type KunciPeriode } from './periode';
@@ -69,6 +74,8 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
   useTungguData(loading, 'kpi');
   useTungguData(s.loading);
   useTungguData(tim.loading);
+  const lapor = useLaporMinggu(tim.rows, tim.tanggal);
+  useTungguData(lapor.memuat);
   const bolehDesain = modulBoleh('request-design-project') && (hasFullAccess(user) || hasMenu(user, 'request-design-project'));
   const ada = (k: KunciWidget) => tampil(w, k) && (k !== 'request-design' || bolehDesain);
   const adaDailyReport = !!rincianAtas && ada('daily-report-tim');
@@ -89,6 +96,9 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
   }, [periode, kpi, s.desain, hariIni]);
   const telat = useMemo(() => pekerjaanTerlambat(kpi?.deret, hariIni), [kpi, hariIni]);
 
+  const anggotaTim = useMemo(() => anggotaLingkup(tim.rows, scope.kind === 'pts_sup' ? scope.ptsMemberNames : undefined), [tim.rows, scope]);
+  const pekan = useMemo(() => susunPekanTim(kpi?.deret, anggotaTim, hariIni), [kpi, anggotaTim, hariIni]);
+
   const anggota = scope.kind !== 'admin' && (user.role ?? '').toLowerCase() === 'team';
   const adaSaya = anggota && ada('ringkasan-saya');
   const belumLapor = tim.hariKerja ? tim.rows.filter(r => r.status === 'kosong').length : 0;
@@ -102,17 +112,27 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
     terlambat: ada('terlambat') || adaSaya ? 0 : telat.total,
     jatuhTempo: kpi?.reminders.dueSoon ?? 0,
     belumLapor: adaDailyReport || adaSaya || tim.loading ? 0 : belumLapor,
+  }).filter(a => a.kunci !== 'tiket');
+
+  const adaTiket = modulBoleh('ticket-troubleshooting'), adaJadwal = modulBoleh('reminder-schedule');
+  const judul = judulHari({
+    memuat: loading, adaJadwal, jadwal: kpi?.jadwalDekat, telat, anggota: anggotaTim.length,
+    bertugas: anggotaTim.filter(a => a.jadwal.length + a.tiket.length > 0).length,
+  });
+  const status = jumlahStatus(tim, lapor.minggu?.hari);
+  const sudahLapor = status.manual + status.otomatis;
+  const butir = susunButir({
+    tiket: adaTiket && kpi ? { terbuka: kpi.tickets.open, telat: telat.tiket } : null,
+    desain: bolehDesain && s.desain ? { berjalan: desain.berjalan.length, menunggu: desain.berjalan.filter(r => r.status === 'pending').length } : null,
+    jadwal: adaJadwal && kpi ? pekan : null,
+    review: s.reviewBelum,
+    lapor: modulBoleh('daily-report') && tim.rows.length ? { sudah: sudahLapor, total: sudahLapor + status.kosong, pekan: !tim.hariKerja && !!lapor.minggu } : null,
   });
 
   const antrean = daftarAntrean(antreanTim);
-  const kol = susunBaris(([
-    { kunci: 'request-design', lebar: 2 }, { kunci: 'jadwal-tim', lebar: 2 }, { kunci: 'terlambat', lebar: 2 },
-    { kunci: 'alur-kerja', lebar: 4 }, { kunci: 'piket', lebar: 2 },
-  ] as { kunci: KunciWidget; lebar: number }[]).filter(x => ada(x.kunci)), 6);
-  const adaKiri = Object.keys(kol).length > 0;
 
   if (!kpi && !loading) return (
-    <div className="bb-beranda">
+    <div className="bb-beranda bd-lembar" data-polos="ya">
       {scope.kind === 'none' ? (
         <p className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 mb-3 text-[13px] text-slate-600">
           Ringkasan tim hanya tampil untuk akun dengan akses Analytics Dashboard. Hubungi admin bila Anda memerlukannya.
@@ -124,43 +144,51 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
 
   return (
     <div className="bb-beranda">
-      <PesanGagal bagian={bagianGagal} onMuatUlang={muatSemua} />
-      <div className="bb-baris-judul bb-naik">
-        {ada('ringkasan') ? <BarisTindak item={tindak} openMenu={openMenu} openUrl={openUrl} />
-          : <span />}
-        <div className="bb-periode">
-          <span className="text-[12px] font-medium text-slate-500 tabular-nums whitespace-nowrap">{fmtRentang(mulai)} – {fmtRentang(akhir, true)}</span>
-          <div className="bb-segmen" role="group" aria-label="Periode ringkasan">
-            {DAFTAR_PERIODE.map(p => (
-              <button key={p.kunci} type="button" aria-pressed={p.kunci === periode} onClick={() => setPeriode(p.kunci)}>{p.label}</button>
-            ))}
+      <KepalaGedung judul={judul}>
+        {ada('ringkasan') && <BarisTindak item={tindak} openMenu={openMenu} openUrl={openUrl} />}
+      </KepalaGedung>
+      <div className="bd-lembar">
+        {ada('ringkasan') && <PitaAngka butir={butir} openMenu={openMenu} />}
+        <PesanGagal bagian={bagianGagal} onMuatUlang={muatSemua} />
+        {adaSaya && <RingkasanSaya user={user} kpi={kpi} tim={tim} mulai={mulai} akhir={akhir} hariIni={hariIni} kataPeriode={kataPeriode} openMenu={openMenu} openUrl={openUrl} />}
+
+        <Baris item={[
+          {
+            kunci: 'jadwal-tim', lebar: 8, lebarMd: 12, aksen: 'hijau', ada: ada('jadwal-tim'),
+            render: () => <KartuPekanTim d={2} kpi={kpi} anggota={anggotaTim} hariIni={hariIni} onBuka={() => openMenu('reminder-schedule')} openUrl={openUrl} />,
+          },
+          {
+            kunci: 'terlambat', lebar: 4, lebarMd: 12, aksen: 'merah', ada: ada('terlambat'),
+            render: () => <KartuTerlambat d={3} judul={adaSaya ? 'Keterlambatan tim' : 'Lewat tenggat'} data={telat} openMenu={openMenu} openUrl={openUrl} />,
+          },
+        ]} />
+
+        <div className="bd-periode">
+          <h2>Ringkasan periode</h2>
+          <div className="bb-periode">
+            <span className="bd-periode-tanggal">{fmtRentang(mulai)} – {fmtRentang(akhir, true)}</span>
+            <div className="bb-segmen" role="group" aria-label="Periode ringkasan">
+              {DAFTAR_PERIODE.map(p => (
+                <button key={p.kunci} type="button" aria-pressed={p.kunci === periode} onClick={() => setPeriode(p.kunci)}>{p.label}</button>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      {adaSaya && <RingkasanSaya user={user} kpi={kpi} tim={tim} mulai={mulai} akhir={akhir} hariIni={hariIni} kataPeriode={kataPeriode} openMenu={openMenu} openUrl={openUrl} />}
-
-      <div className="bb-utama">
-        {adaKiri && <div className="bb-kiri">
-          {ada('request-design') && <KartuAngka d={0} kol={kol['request-design']} aksen="utama" judul="Request Design Project" nilai={desain.selesai} satuan={`dari ${desain.total} selesai`} kanan={desain.total ? `${fmtId(desain.persen)}%` : '—'}
-            onBuka={() => openMenu('request-design-project')}>
-            <IsiKartuDesain desain={desain} loading={s.loading} gagal={!s.desain} onBuka={() => openMenu('request-design-project')} openUrl={openUrl}
-              banding={lalu && <BedaPeriode kini={desain.total} lalu={lalu.desain.total} satuan="request" />} />
-          </KartuAngka>}
-
-          {ada('jadwal-tim') && <KartuJadwalTim kpi={kpi} d={1} kol={kol['jadwal-tim']} onBuka={() => openMenu('reminder-schedule')} openUrl={openUrl} />}
-
-          {ada('terlambat') && <KartuTerlambat d={2} kol={kol.terlambat} judul={adaSaya ? 'Keterlambatan tim' : 'Terlambat'} data={telat} openMenu={openMenu} openUrl={openUrl} />}
-
-          {ada('alur-kerja') && <KartuAlurKerja d={3} kol={kol['alur-kerja']} tiket={tiket} jadwal={jadwal} lalu={lalu} kataPeriode={kataPeriode} openMenu={openMenu} />}
-
-          {ada('piket') && <KartuPiket d={4} kol={kol.piket} piket={kpi?.piket ?? null} gagal={gagal.includes('Piket')} onBuka={() => openMenu('picket-showroom')} />}
-        </div>}
-
-        {panelSamping && ada('agenda') && <aside className="bb-samping bb-naik" data-aksen="utama" style={{ ['--d' as string]: 2 } as React.CSSProperties}>{panelSamping}</aside>}
-      </div>
-
-      <div className="bb-bawah">
+        <Baris item={[
+          { kunci: 'alur-kerja', lebar: 5, lebarMd: 12, aksen: 'utama', ada: ada('alur-kerja'), render: () => <KartuAlurKerja d={3} tiket={tiket} jadwal={jadwal} lalu={lalu} kataPeriode={kataPeriode} openMenu={openMenu} /> },
+          {
+            kunci: 'request-design', lebar: 4, lebarMd: 6, aksen: 'ungu', ada: ada('request-design'),
+            render: () => (
+              <KartuAngka d={4} judul="Request Design Project" nilai={desain.berjalan.length} satuan="berjalan" kanan={desain.total ? `${fmtId(desain.persen)}% selesai` : '—'}
+                onBuka={() => openMenu('request-design-project')}>
+                <IsiKartuDesain desain={desain} loading={s.loading} gagal={!s.desain} onBuka={() => openMenu('request-design-project')} openUrl={openUrl}
+                  banding={lalu && <BedaPeriode kini={desain.total} lalu={lalu.desain.total} satuan="request" />} />
+              </KartuAngka>
+            ),
+          },
+          { kunci: 'agenda', lebar: 3, lebarMd: 6, aksen: 'utama', ada: !!panelSamping && ada('agenda'), render: () => <aside className="bb-samping bb-naik" style={{ ['--d' as string]: 5 } as React.CSSProperties}>{panelSamping}</aside> },
+        ]} />
         <Baris item={[
           { kunci: 'daily-report-tim', lebar: 3, lebarMd: 12, aksen: 'hijau', ada: adaDailyReport, render: () => <div className="bb-naik bb-lapor-tim" style={{ ['--d' as string]: 5 } as React.CSSProperties}>{rincianAtas}</div> },
           {
@@ -178,8 +206,9 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
           { kunci: 'tiket-terlama', lebar: 3, lebarMd: 6, aksen: 'merah', ada: ada('tiket-terlama'), render: () => <KartuTiketTerlama d={7} kpi={kpi} openMenu={openMenu} openUrl={openUrl} /> },
         ]} />
         <Baris item={[
-          { kunci: 'sumber-tiket', lebar: 8, aksen: 'ungu', ada: ada('sumber-tiket'), render: () => <KartuSumber d={7} kpi={kpi} openMenu={openMenu} /> },
-          { kunci: 'unit-di-luar', lebar: 4, aksen: 'kuning', ada: !!s.unit && ada('unit-di-luar'), render: () => <KartuUnit d={8} kpi={kpi} s={s} openMenu={openMenu} /> },
+          { kunci: 'sumber-tiket', lebar: 6, lebarMd: 12, aksen: 'ungu', ada: ada('sumber-tiket'), render: () => <KartuSumber d={7} kpi={kpi} openMenu={openMenu} /> },
+          { kunci: 'unit-di-luar', lebar: 3, lebarMd: 6, aksen: 'kuning', ada: !!s.unit && ada('unit-di-luar'), render: () => <KartuUnit d={8} kpi={kpi} s={s} openMenu={openMenu} /> },
+          { kunci: 'piket', lebar: 3, lebarMd: 6, aksen: 'kuning', ada: ada('piket'), render: () => <KartuPiket d={8} piket={kpi?.piket ?? null} gagal={gagal.includes('Piket')} onBuka={() => openMenu('picket-showroom')} /> },
         ]} />
         <Baris item={[
           { kunci: 'menunggu-keputusan', lebar: 3, aksen: 'kuning', ada: antrean.length > 0 && ada('menunggu-keputusan'), render: () => <UbinMenunggu d={9} antrean={antrean} menunggu={s.menunggu} openMenu={openMenu} openUrl={openUrl} /> },

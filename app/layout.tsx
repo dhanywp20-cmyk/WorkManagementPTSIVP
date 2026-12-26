@@ -9,6 +9,7 @@ import './gaya/tema/glass-merah.css';
 import './gaya/tema/dark.css';
 import './gaya/tema/dasbor-kanvas.css';
 import './gaya/tema/bingkai-login.css';
+import './gaya/tema/dasbor-gedung.css';
 import './gaya/login/login-studio.css';
 import './gaya/tema/studio.css';
 import type { Metadata, Viewport } from 'next';

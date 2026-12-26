@@ -13,6 +13,10 @@ export const LABEL_STATUS_DESAIN: Record<string, string> = {
   pending: 'Menunggu approval', approved: 'Disetujui', in_progress: 'Dikerjakan',
 };
 
+export const tahapDesain = (berjalan: BarisDesain[]) => Object.entries(LABEL_STATUS_DESAIN)
+  .map(([status, label]) => ({ status, label, jumlah: berjalan.filter(r => r.status === status).length }))
+  .filter(t => t.jumlah > 0);
+
 const SELESAI = 'completed';
 const DITOLAK = 'rejected';
 

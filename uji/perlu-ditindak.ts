@@ -13,7 +13,7 @@ const bento = baca(`${B}RincianBento.tsx`);
 const api = baca('app/api/tools-team/perbandingan/pengajuan/route.ts');
 const css = bacaGaya();
 
-cek('baris status atas memakai BarisTindak (struktur tetap di .bb-baris-judul)', /<div className="bb-baris-judul bb-naik">\s*\{ada\('ringkasan'\) \? <BarisTindak item=\{tindak\}/.test(isi));
+cek('daftar tindakan memakai BarisTindak di dalam kepala dashboard', /<KepalaGedung judul=\{judul\}>\s*\{ada\('ringkasan'\) && <BarisTindak item=\{tindak\}/.test(isi));
 cek('jadwal jatuh tempo 7 hari tetap tampil di baris', /jatuhTempo: kpi\?\.reminders\.dueSoon \?\? 0/.test(isi) && /Jadwal tim jatuh tempo 7 hari/.test(bar));
 cek('ticket terbuka = bukan Solved/Cancelled/Rejected; yang terlambat dihitung dari tenggat di kartu Terlambat', /not\('status', 'in', '\("Solved","Cancelled","Rejected"\)'\)/.test(sorotan) && /pekerjaanTerlambat\(kpi\?\.deret, hariIni\)/.test(isi));
 cek('anggota tim hanya ticket miliknya', /muatTiket\(tim \? user\.full_name : null\)/.test(sorotan) && /eq\('assign_name', namaHandler\)/.test(sorotan));

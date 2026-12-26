@@ -124,26 +124,12 @@ export function susunKpi(d: DataMentahKpi, kini = new Date()): KPIData {
   const kiniLokal = today;
   const jadwalAktif = reminders.filter((r) =>r.status!=='cancelled' && r.due_date>=kiniLokal && (r.due_date===kiniLokal || r.status!=='done'));
   const tglDekat = jadwalAktif.reduce((m:string,r)=>(!m||r.due_date<m?r.due_date:m),'');
-  const jadwalTgl = jadwalAktif.filter((r) =>r.due_date===tglDekat).sort((a, b) =>Number(a.status==='done')-Number(b.status==='done')||String(a.due_time??'').localeCompare(String(b.due_time??'')));
+  const jadwalTgl = jadwalAktif.filter((r) =>r.due_date===tglDekat);
   const jadwalDekat = !tglDekat ? null : {
     hariIni: tglDekat===kiniLokal,
     label: new Date(`${tglDekat}T00:00:00`).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'}),
     total: jadwalTgl.length,
-    selesai: jadwalTgl.filter((r) =>r.status==='done').length,
-    daftar: jadwalTgl.slice(0,6).map((r) =>({
-      id:r.id as string,
-      proyek:(r.project_name as string)||'—',
-      kategori:(r.category as string)||'—',
-      pic:(r.assign_name as string)||'Belum di-assign',
-      jam:String(r.due_time??'').slice(0,5),
-      selesai:r.status==='done',
-    })),
   };
-  const bebanHari = Array.from({length:5},(_,i)=>{
-    const d = new Date(kini); d.setDate(d.getDate()+i+1);
-    const kunci = tanggalLokal(d);
-    return { kunci, label:d.toLocaleDateString('id-ID',{weekday:'short'}), jumlah:reminders.filter((r) =>r.due_date===kunci&&!['cancelled','done'].includes(r.status)).length };
-  });
   const tiketTua = tickets.filter((t) =>tiketTerbuka(t.status)&&t.created_at)
     .sort((a, b) =>String(a.created_at).localeCompare(String(b.created_at))).slice(0,4)
     .map((t) =>({
@@ -156,12 +142,11 @@ export function susunKpi(d: DataMentahKpi, kini = new Date()): KPIData {
 
   return {
     jadwalDekat,
-    bebanHari,
     tiketTua,
     deret:{
       tiket:deretTiket,
       jadwal:reminders.map((r) =>({ t:r.due_date as string, s:r.status as string, h:(r.assigned_to as string) || undefined, b:(r.batch_id as string) || undefined,
-        id:r.id, proyek:r.project_name || 'Tanpa nama proyek', pic:r.assign_name || undefined })),
+        id:r.id, proyek:r.project_name || 'Tanpa nama proyek', pic:r.assign_name || undefined, k:r.category || undefined, j:r.due_time?.slice(0, 5) || undefined })),
     },
     quizPerAnggota,
     tickets:{ total:tickets.length,open,solved,waitingApproval,byHandler,byStatus,byDivision,byProduct,resolvedToday:waktu.hariIni,avgResolutionDays,monthlyTickets },
