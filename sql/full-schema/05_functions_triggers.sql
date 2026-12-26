@@ -40,6 +40,28 @@ AS $function$
   SELECT NULLIF(jwt_claim('sub'), '')::uuid;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.admin_atau_full_access()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $$
+  SELECT jwt_claim('user_role') = ANY (ARRAY['admin', 'superadmin'])
+      OR jwt_claim('access_level') = 'full';
+$$;
+
+CREATE OR REPLACE FUNCTION public.pts_ditugaskan_di_rooms(rooms_json jsonb)
+RETURNS boolean
+LANGUAGE sql STABLE
+SET search_path TO 'public', 'pg_temp'
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM jsonb_array_elements(COALESCE(rooms_json, '[]'::jsonb)) elem
+    WHERE NULLIF(elem->>'assign_user_id', '')::uuid = jwt_user_id()
+       OR elem->>'assign_name' = jwt_full_name()
+  );
+$$;
+
 CREATE OR REPLACE FUNCTION public.lingkup_semua()
  RETURNS boolean
  LANGUAGE sql

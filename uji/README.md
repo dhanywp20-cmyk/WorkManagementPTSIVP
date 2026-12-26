@@ -36,4 +36,4 @@ dengan Node.
 5. Pemeriksaan yang membaca kode sumber memakai `uji/bantu/sumber.ts` dan `uji/bantu/gaya.ts`.
 
 Kebijakan Row Level Security diuji terpisah pada PostgreSQL lokal melalui
-`scripts/uji-rls/jalankan.sh`. Tes peramban berada di `e2e/`.
+`scripts/uji-rls/jalankan.sh` dan `scripts/uji-rls/audit-insentif.mjs`. Tes peramban berada di `e2e/`.

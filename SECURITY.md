@@ -48,7 +48,11 @@ integrasi (WhatsApp, Telegram, AI).
 
 - Kunci server hanya berada di variabel lingkungan atau tabel `rahasia_integrasi`, yang tidak
   dapat dibaca dari peramban.
-- Perubahan data penting dicatat di `audit_trail`.
+- Perubahan data penting dicatat di `audit_trail`. Catatan hanya dapat ditulis atas nama
+  sendiri, dan tidak dapat diubah atau dihapus dari peramban.
+- Catatan audit modul Incentive hanya terbaca oleh admin, Full Access, petugas Incentive dari
+  tim, dan pencatatnya sendiri. Aturan ini berlaku setelah migrasi
+  `090_audit_insentif_terbatas.sql` dijalankan; pembatalannya `sql/rollback/rollback-090.sql`.
 - Cadangan basis data mingguan dienkripsi sebelum disimpan.
 
 ## Pemeriksaan otomatis
@@ -58,6 +62,7 @@ integrasi (WhatsApp, Telegram, AI).
 | Hak akses endpoint dan halaman | `uji/keamanan-api.*`, `uji/keamanan-halaman.*` |
 | Verifikasi dua langkah | `uji/dua-faktor.*` |
 | Kebijakan Row Level Security | `scripts/uji-rls/jalankan.sh` |
+| Akses catatan audit Incentive dan skema pemasangan baru | `node scripts/uji-rls/audit-insentif.mjs` |
 | Akses anonim ke basis data | `node scripts/cek-anon.mjs` |
 
 ## Batasan yang diketahui
@@ -67,5 +72,9 @@ integrasi (WhatsApp, Telegram, AI).
   8 karakter.
 - Beberapa pustaka ekspor dokumen memiliki dependensi turunan dengan peringatan keamanan dari
   npm. Statusnya dapat dilihat dengan `npm audit --omit=dev`.
+- Ekspor `sql/full-schema/` dibuat pada 30 Agustus 2026 dan tertinggal dari produksi. Buat
+  ekspor baru sebelum pemasangan baru; lihat `sql/full-schema/README.md`.
+- Riwayat jadwal menampilkan keterangan bahwa sebuah proyek ikut atau dikeluarkan dari
+  Incentive, tanpa nilai uangnya, kepada akun yang dapat membuka jadwal tersebut.
 - Belum ada uji penetrasi oleh pihak independen. Uji tersebut disarankan sebelum platform
   dipakai untuk layanan pemerintah atau perbankan.

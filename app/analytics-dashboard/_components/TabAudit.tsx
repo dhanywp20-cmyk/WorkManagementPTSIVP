@@ -59,7 +59,8 @@ export function TabAudit({ audit }: { audit: AuditLog }) {
         ? <div className="flex flex-col items-center py-16 gap-2">
             <span className="text-4xl"><Ikon nama="📋" ukuran="1em" className="inline-block align-[-0.12em]" /></span>
             <p className="text-sm text-gray-500 font-medium">{disaring ? 'Tidak ada catatan yang sesuai saringan' : 'Belum ada catatan audit'}</p>
-            <p className="text-xs text-gray-500">{disaring ? 'Ubah kata pencarian, modul, atau aksi.' : 'Catatan tersimpan setiap kali data diubah di platform.'}</p>
+            <p className="text-xs text-gray-500">{modulAudit('incentive')?.kunci === audit.modul ? 'Catatan modul Incentive hanya tampil untuk petugas Incentive.'
+              : disaring ? 'Ubah kata pencarian, modul, atau aksi.' : 'Catatan tersimpan setiap kali data diubah di platform.'}</p>
           </div>
         : <div className="overflow-x-auto">
             <table className="w-full text-sm" style={{minWidth:750}}>

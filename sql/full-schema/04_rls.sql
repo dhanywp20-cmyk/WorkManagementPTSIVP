@@ -65,7 +65,7 @@ ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 CREATE POLICY al_baca ON public.activity_logs AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY al_tambah ON public.activity_logs AS PERMISSIVE FOR INSERT TO anon, authenticated
-  WITH CHECK (true);
+  WITH CHECK (((jwt_claim('sub'::text) <> ''::text) AND (EXISTS ( SELECT 1 FROM tickets t WHERE (t.id = activity_logs.ticket_id)))));
 CREATE POLICY as_baca ON public.app_settings AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((NOT kunci_rahasia(key)));
 CREATE POLICY as_delete ON public.app_settings AS PERMISSIVE FOR DELETE TO anon, authenticated
@@ -78,7 +78,7 @@ CREATE POLICY as_update ON public.app_settings AS PERMISSIVE FOR UPDATE TO anon,
 CREATE POLICY audit_trail_baca ON public.audit_trail AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY audit_trail_tambah ON public.audit_trail AS PERMISSIVE FOR INSERT TO anon, authenticated
-  WITH CHECK (true);
+  WITH CHECK ((user_id = jwt_claim('sub'::text)));
 CREATE POLICY bpm_baca ON public.brand_pic_mappings AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY bpm_tulis ON public.brand_pic_mappings AS PERMISSIVE FOR ALL TO anon, authenticated
@@ -118,8 +118,8 @@ CREATE POLICY iss_baca ON public.incentive_scheme_settings AS PERMISSIVE FOR SEL
 CREATE POLICY iss_tulis ON public.incentive_scheme_settings AS PERMISSIVE FOR ALL TO anon, authenticated
   USING (lingkup_semua())
   WITH CHECK (lingkup_semua());
-CREATE POLICY anon_insert_only ON public.incentive_splits AS PERMISSIVE FOR INSERT TO anon
-  WITH CHECK (true);
+CREATE POLICY anon_insert_only ON public.incentive_splits AS PERMISSIVE FOR INSERT TO anon, authenticated
+  WITH CHECK (admin_atau_full_access());
 CREATE POLICY it_baca ON public.incentive_tranches AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY it_tambah ON public.incentive_tranches AS PERMISSIVE FOR INSERT TO anon, authenticated
@@ -143,7 +143,7 @@ CREATE POLICY kps_tulis ON public.kpi_period_snapshots AS PERMISSIVE FOR ALL TO 
   USING (lingkup_semua())
   WITH CHECK (lingkup_semua());
 CREATE POLICY ksm_insert ON public.kpi_snapshot_members AS PERMISSIVE FOR INSERT TO anon, authenticated
-  WITH CHECK (true);
+  WITH CHECK (admin_atau_full_access());
 CREATE POLICY ltl_baca ON public.late_ticket_links AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY ltl_hapus ON public.late_ticket_links AS PERMISSIVE FOR DELETE TO anon, authenticated
@@ -180,9 +180,15 @@ CREATE POLICY ml_tambah ON public.movement_logs AS PERMISSIVE FOR INSERT TO anon
 CREATE POLICY ml_ubah ON public.movement_logs AS PERMISSIVE FOR UPDATE TO anon, authenticated
   USING (lingkup_semua())
   WITH CHECK (lingkup_semua());
-CREATE POLICY nt_own ON public.notifications AS PERMISSIVE FOR ALL TO anon, authenticated
-  USING (((user_id = jwt_claim('sub'::text)) OR lingkup_semua()))
-  WITH CHECK (true);
+CREATE POLICY nt_select ON public.notifications AS PERMISSIVE FOR SELECT TO anon, authenticated
+  USING (((user_id = jwt_claim('sub'::text)) OR admin_atau_full_access()));
+CREATE POLICY nt_insert ON public.notifications AS PERMISSIVE FOR INSERT TO anon, authenticated
+  WITH CHECK ((jwt_claim('sub'::text) <> ''::text));
+CREATE POLICY nt_update ON public.notifications AS PERMISSIVE FOR UPDATE TO anon, authenticated
+  USING (((user_id = jwt_claim('sub'::text)) OR admin_atau_full_access()))
+  WITH CHECK (((user_id = jwt_claim('sub'::text)) OR admin_atau_full_access()));
+CREATE POLICY nt_delete ON public.notifications AS PERMISSIVE FOR DELETE TO anon, authenticated
+  USING (((user_id = jwt_claim('sub'::text)) OR admin_atau_full_access()));
 CREATE POLICY os_baca ON public.overdue_settings AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY os_tulis ON public.overdue_settings AS PERMISSIVE FOR ALL TO anon, authenticated
@@ -291,23 +297,23 @@ CREATE POLICY psl_write ON public.project_source_links AS PERMISSIVE FOR ALL TO 
 CREATE POLICY pr_delete ON public.project_requests AS PERMISSIVE FOR DELETE TO anon, authenticated
   USING ((jwt_claim('user_role'::text) = ANY (ARRAY['admin'::text, 'superadmin'::text])));
 CREATE POLICY pr_insert ON public.project_requests AS PERMISSIVE FOR INSERT TO anon, authenticated
-  WITH CHECK (true);
+  WITH CHECK (((requester_id = jwt_claim('sub'::text)) OR admin_atau_full_access()));
 CREATE POLICY pr_select ON public.project_requests AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((boleh_lihat_baris(sales_user_id, sales_name, sales_division, NULL::text) OR (requester_id = jwt_claim('sub'::text)) OR (assign_user_id = jwt_user_id()) OR (assign_name = jwt_full_name()) OR (internal_sales_id = jwt_user_id())));
 CREATE POLICY pr_update ON public.project_requests AS PERMISSIVE FOR UPDATE TO anon, authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING ((admin_atau_full_access() OR (requester_id = jwt_claim('sub'::text)) OR (sales_name = jwt_full_name()) OR (assign_name = jwt_full_name()) OR (ivp_assignee = jwt_full_name()) OR (internal_sales_id = jwt_user_id()) OR (internal_sales_id_2 = jwt_user_id()) OR (assigned_supervisor_id = jwt_user_id()) OR pts_ditugaskan_di_rooms(rooms)))
+  WITH CHECK ((admin_atau_full_access() OR (requester_id = jwt_claim('sub'::text)) OR (sales_name = jwt_full_name()) OR (assign_name = jwt_full_name()) OR (ivp_assignee = jwt_full_name()) OR (internal_sales_id = jwt_user_id()) OR (internal_sales_id_2 = jwt_user_id()) OR (assigned_supervisor_id = jwt_user_id()) OR pts_ditugaskan_di_rooms(rooms)));
 CREATE POLICY ptsm_baca ON public.pts_team_mappings AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY rm_delete ON public.reminders AS PERMISSIVE FOR DELETE TO anon, authenticated
   USING (boleh_hapus_reminder());
 CREATE POLICY rm_insert ON public.reminders AS PERMISSIVE FOR INSERT TO anon, authenticated
-  WITH CHECK (true);
+  WITH CHECK (((created_by = jwt_claim('username'::text)) OR (created_by = jwt_full_name()) OR (sales_user_id = jwt_user_id()) OR admin_atau_full_access()));
 CREATE POLICY rm_select ON public.reminders AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((boleh_lihat_baris(sales_user_id, sales_name, sales_division, created_by) OR (assign_user_id = jwt_user_id()) OR (assigned_to = jwt_claim('username'::text)) OR (internal_sales_id = jwt_user_id()) OR (internal_sales_id_2 = jwt_user_id())));
 CREATE POLICY rm_update ON public.reminders AS PERMISSIVE FOR UPDATE TO anon, authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING ((admin_atau_full_access() OR (sales_user_id = jwt_user_id()) OR (sales_name = jwt_full_name()) OR (created_by = jwt_claim('username'::text)) OR (assign_user_id = jwt_user_id()) OR (assigned_to = jwt_claim('username'::text)) OR (assign_name = jwt_full_name()) OR (assigned_supervisor_id = jwt_user_id()) OR (internal_sales_id = jwt_user_id()) OR (internal_sales_id_2 = jwt_user_id())))
+  WITH CHECK ((admin_atau_full_access() OR (sales_user_id = jwt_user_id()) OR (sales_name = jwt_full_name()) OR (created_by = jwt_claim('username'::text)) OR (assign_user_id = jwt_user_id()) OR (assigned_to = jwt_claim('username'::text)) OR (assign_name = jwt_full_name()) OR (assigned_supervisor_id = jwt_user_id()) OR (internal_sales_id = jwt_user_id()) OR (internal_sales_id_2 = jwt_user_id())));
 CREATE POLICY tm_baca ON public.team_members AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY tm_tulis ON public.team_members AS PERMISSIVE FOR ALL TO anon, authenticated
@@ -335,12 +341,12 @@ CREATE POLICY tn_ubah ON public.tech_notes AS PERMISSIVE FOR UPDATE TO anon, aut
 CREATE POLICY tk_delete ON public.tickets AS PERMISSIVE FOR DELETE TO anon, authenticated
   USING ((jwt_claim('user_role'::text) = ANY (ARRAY['admin'::text, 'superadmin'::text])));
 CREATE POLICY tk_insert ON public.tickets AS PERMISSIVE FOR INSERT TO anon, authenticated
-  WITH CHECK (true);
+  WITH CHECK (((created_by = jwt_claim('username'::text)) OR admin_atau_full_access()));
 CREATE POLICY tk_select ON public.tickets AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((boleh_lihat_baris(sales_user_id, sales_name, sales_division, created_by) OR (assign_user_id = jwt_user_id()) OR (assign_name = jwt_full_name())));
 CREATE POLICY tk_update ON public.tickets AS PERMISSIVE FOR UPDATE TO anon, authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING ((admin_atau_full_access() OR (assign_name = jwt_full_name()) OR (created_by = jwt_claim('username'::text)) OR (assigned_supervisor_id = jwt_user_id())))
+  WITH CHECK ((admin_atau_full_access() OR (assign_name = jwt_full_name()) OR (created_by = jwt_claim('username'::text)) OR (assigned_supervisor_id = jwt_user_id())));
 CREATE POLICY user_supervisor_mappings_baca ON public.user_supervisor_mappings AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
 CREATE POLICY user_supervisor_mappings_tulis ON public.user_supervisor_mappings AS PERMISSIVE FOR ALL TO anon, authenticated
@@ -348,8 +354,6 @@ CREATE POLICY user_supervisor_mappings_tulis ON public.user_supervisor_mappings 
   WITH CHECK (lingkup_semua());
 CREATE POLICY users_baca ON public.users AS PERMISSIVE FOR SELECT TO anon, authenticated
   USING ((jwt_claim('sub'::text) <> ''::text));
-CREATE POLICY users_daftar ON public.users AS PERMISSIVE FOR INSERT TO anon, authenticated
-  WITH CHECK (true);
 CREATE POLICY users_hapus ON public.users AS PERMISSIVE FOR DELETE TO anon, authenticated
   USING ((jwt_claim('user_role'::text) = ANY (ARRAY['admin'::text, 'superadmin'::text])));
 CREATE POLICY users_ubah ON public.users AS PERMISSIVE FOR UPDATE TO anon, authenticated
