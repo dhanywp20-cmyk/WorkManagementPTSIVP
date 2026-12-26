@@ -1,0 +1,65 @@
+.bb-stat-kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.bb-stat-kisi:not(:has(> :nth-child(3))) { max-width: 520px; }
+.bb-kisi-lain > :empty { display: none; }
+
+:is(.bb-tahap, .bb-jalan-ikon, .bb-jalan-saring button, .bb-akt i, .bb-akt-legenda i)[data-jenis="jadwal"] { --jenis: #0e7490; --jenis-lembut: #cffafe; }
+:is(.bb-tahap, .bb-jalan-ikon, .bb-jalan-saring button, .bb-akt i, .bb-akt-legenda i)[data-jenis="desain"] { --jenis: #6d28d9; --jenis-lembut: #ede9fe; }
+:is(.bb-tahap, .bb-jalan-ikon, .bb-jalan-saring button, .bb-akt i, .bb-akt-legenda i)[data-jenis="tiket"] { --jenis: #be123c; --jenis-lembut: #ffe4e6; }
+html.gelap :is(.bb-tahap, .bb-jalan-ikon, .bb-jalan-saring button, .bb-akt i, .bb-akt-legenda i)[data-jenis="jadwal"] { --jenis: #22b8cf; --jenis-lembut: rgba(34, 184, 207, .18); }
+html.gelap :is(.bb-tahap, .bb-jalan-ikon, .bb-jalan-saring button, .bb-akt i, .bb-akt-legenda i)[data-jenis="desain"] { --jenis: #a78bfa; --jenis-lembut: rgba(167, 139, 250, .2); }
+html.gelap :is(.bb-tahap, .bb-jalan-ikon, .bb-jalan-saring button, .bb-akt i, .bb-akt-legenda i)[data-jenis="tiket"] { --jenis: #fb7185; --jenis-lembut: rgba(251, 113, 133, .18); }
+
+.bb-jalan-saring { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.bb-jalan-saring button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--gg-e2e8f0, #e2e8f0); font-size: 12px; font-weight: 600; color: var(--gt-475569, #475569); transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.bb-jalan-saring button:hover { background: var(--gb-f8fafc, #f8fafc); }
+.bb-jalan-saring button b { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--jenis, var(--gt-0f172a, #0f172a)); }
+.bb-jalan-saring button[aria-pressed="true"] { border-color: var(--jenis, #1d4ed8); background: var(--jenis, #1d4ed8); color: #fff; }
+.bb-jalan-saring button[aria-pressed="true"] b { color: #fff; }
+html.gelap .bb-jalan-saring button[data-jenis][aria-pressed="true"], html.gelap .bb-jalan-saring button[data-jenis][aria-pressed="true"] b { color: #0f172a; }
+
+.bb-jalan { margin: 0; padding: 0; list-style: none; }
+.bb-jalan[data-semua] { max-height: 460px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.bb-jalan li + li { border-top: 1px solid var(--gg-f1f5f9, #f1f5f9); }
+.bb-jalan-baris { display: grid; grid-template-columns: 32px minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr) 96px; align-items: center; gap: 12px; width: 100%; padding: 9px 6px; border-radius: 10px; text-align: left; transition: background-color .15s ease; }
+.bb-jalan-baris:hover { background: var(--gb-f8fafc, #f8fafc); }
+.bb-jalan-ikon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: var(--jenis); background: var(--jenis-lembut); }
+.bb-jalan-nama, .bb-jalan-tahap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bb-jalan-nama b { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: var(--gt-0f172a, #0f172a); }
+.bb-jalan-baris small { font-size: 12px; color: var(--gt-475569, #475569); }
+.bb-jalan-baris :is(b, small), .bb-jalan-petugas { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-jalan-tahap { gap: 5px; }
+.bb-tahap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; max-width: 170px; }
+.bb-tahap i { height: 5px; border-radius: 99px; background: var(--gb-e8edf3, #e8edf3); }
+.bb-tahap i[data-isi] { background: var(--jenis); }
+.bb-jalan-petugas { font-size: 12.5px; font-weight: 600; color: var(--gt-334155, #334155); }
+.bb-jalan-petugas[data-kosong] { font-weight: 500; color: #b45309; }
+.bb-jalan-waktu { font-size: 12.5px; font-weight: 700; text-align: right; white-space: nowrap; color: var(--gt-334155, #334155); font-variant-numeric: tabular-nums; }
+.bb-jalan-waktu[data-telat] { color: #dc2626; }
+.bb-jalan-lagi { align-self: flex-start; margin-top: 6px; padding: 6px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--aksen-ubin, #1d4ed8); }
+.bb-jalan-lagi:hover { background: var(--gb-f1f5f9, #f1f5f9); }
+
+.bb-akt { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; flex: 1; min-height: 132px; }
+.bb-akt-kolom { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; height: 100%; }
+.bb-akt-kolom > b { font-size: 11.5px; font-weight: 700; line-height: 1; min-height: 12px; color: var(--gt-334155, #334155); font-variant-numeric: tabular-nums; }
+.bb-akt-kolom > span { display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 34px; min-height: 0; flex-shrink: 1; }
+.bb-akt-kolom i { flex-basis: 0; min-height: 3px; border-radius: 3px; background: var(--jenis); }
+.bb-akt-kolom small { font-size: 11.5px; line-height: 1.2; color: var(--gt-475569, #475569); }
+.bb-akt-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--gt-475569, #475569); }
+.bb-akt-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.bb-akt-legenda i { width: 9px; height: 9px; border-radius: 3px; background: var(--jenis); }
+.bb-akt-legenda b { font-weight: 700; color: var(--gt-0f172a, #0f172a); }
+
+.bb-kinerja table.bb-tim-sales { min-width: 560px; font-size: 13px; }
+.bb-tim-sales thead button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.bb-tim-sales thead button:hover { color: var(--aksen-ubin, #1d4ed8); text-decoration: underline; text-underline-offset: 3px; }
+.bb-kinerja .bb-tim-sales thead th.angka { text-align: right; }
+.bb-kinerja .bb-tim-sales :is(tbody, tfoot) :is(th, td) { padding-block: 7px; }
+
+@container (max-width: 640px) {
+  .bb-stat-kisi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bb-jalan-baris { grid-template-columns: 32px minmax(0, 1fr) auto; row-gap: 6px; }
+  .bb-jalan-tahap { grid-column: 2; grid-row: 2; }
+  .bb-jalan-waktu { grid-column: 3; grid-row: 1; }
+  .bb-jalan-petugas { grid-column: 3; grid-row: 2; align-self: end; max-width: 116px; font-size: 12px; text-align: right; }
+}
+@media (max-width: 767px) { .bb-muat .bb-atas > .bb-samping { order: 0; } }

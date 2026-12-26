@@ -36,7 +36,7 @@ cek('tanpa jam/lokasi/tim tetap aman', jumat[0].jam === '' && jumat[0].lokasi ==
 
 console.log('\n4. Terpasang di Beranda guest/sales');
 const w = readFileSync('app/(portal)/dashboard/_components/widgets/Widgets.tsx', 'utf8');
-cek('kartu hanya untuk akun tanpa Analytics & punya menu Request Schedule', /id: 'jadwal-minggu',\s+permission: \(u\) => !canAccessAnalytics\(u\) && hasMenu\(u, 'reminder-schedule'\), priority: 0\.6, size: 'full'/.test(w));
+cek('kartu hanya untuk akun tanpa Analytics & punya menu Request Schedule', /id: 'jadwal-minggu',\s+permission: \(u\) => !canAccessAnalytics\(u\) && hasMenu\(u, 'reminder-schedule'\), priority: 0\.8, size: 'lebar'/.test(w));
 const kartu = readFileSync('app/(portal)/dashboard/_components/sales/JadwalMingguWidget.tsx', 'utf8');
 cek('hemat egress: hanya minggu terpilih, kolom dipilih, dibatasi, di-cache', /\.gte\('due_date', mulai\)\.lte\('due_date', akhir\)/.test(kartu) && !/select\('\*'\)/.test(kartu) && /\.limit\(200\)/.test(kartu) && /ingat\(kunci/.test(kartu));
 const isi = readFileSync('app/(portal)/dashboard/_components/sales/JadwalMingguIsi.tsx', 'utf8');
@@ -46,7 +46,7 @@ cek('tidak ada tab Ringkasan (satu menu Beranda)', !/Ringkasan/.test(dasbor));
 
 console.log('\n5. Susunan Beranda rapat');
 const css = bacaGaya();
-cek('Agenda di kanan setinggi kartu utama; Piket/Learning/Quiz lebar penuh di bawah', /<div className="bb-utama bb-atas">[\s\S]*widgetUtama\.map[\s\S]*<aside className="bb-samping bb-naik">\{panel\}<\/aside>\}\s*<\/div>\s*\{widgetKisi\.length > 0/.test(dasbor));
+cek('Agenda di kanan setinggi kartu utama; Tim & kalender minggu selebar halaman; Piket/Learning/Quiz di bawahnya', /<div className="bb-utama bb-atas">[\s\S]*widgetUtama\.map[\s\S]*<aside className="bb-samping bb-naik">\{panel\}<\/aside>\}\s*<\/div>\s*\{widgetLebar\.map\(.*\)\}\s*\{widgetKisi\.length > 0/.test(dasbor));
 cek('Agenda setinggi kartu utama (tinggi 0 + min 100%)', /\.bb-utama\.bb-atas > \.bb-samping \{ height: 0; min-height: max\(100%, 210px\); \}/.test(css));
 cek('laptop: kalender minggu, satu kolom per hari selebar sama (Opsi A pilihan pemilik)', /<div className="bb-jm-kalender/.test(isi) && /repeat\(\$\{hari\.length\}, minmax\(0, 1fr\)\)/.test(isi) && /<KalenderMinggu /.test(kartu));
 cek('tiap jadwal jadi kartu: jam + status, customer, kegiatan, lokasi, tim PTS', /function KartuAcara[\s\S]*<Status selesai=[\s\S]*a\.customer[\s\S]*a\.kegiatan[\s\S]*<Lokasi a=\{a\} \/>\s*<Tim a=\{a\} \/>/.test(isi));

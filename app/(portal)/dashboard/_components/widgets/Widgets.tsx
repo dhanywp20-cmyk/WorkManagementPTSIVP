@@ -13,12 +13,15 @@ import { isSalesGuest } from '@/lib/pengguna/wewenang';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { ambilPeringkatSaya, type HasilPeringkat } from '@/lib/kuis/peringkat';
 import { PopupJawabanQuiz } from './PopupJawabanQuiz';
-import { SalesAnalyticsWidget, hasSalesAnalyticsData } from '../sales/AngkaSales';
+import { AngkaSales, punyaAngkaSales } from '../sales/AngkaSales';
 import { JadwalMingguWidget } from '../sales/JadwalMingguWidget';
+import { KartuAktivitas } from '../sales/KartuAktivitas';
+import { KartuRequestBerjalan, punyaRequestBerjalan } from '../sales/KartuRequestBerjalan';
+import { KartuTimSales } from '../sales/KartuTimSales';
 
 import {
   type WidgetProps, type WidgetSize, type WidgetDef,
-  WidgetCard, EmptyState, Loading, AKSEN_UTAMA,
+  WidgetCard, EmptyState, Loading, BelumTermuat, AKSEN_UTAMA,
 } from './Primitives';
 export type { WidgetProps, WidgetSize, WidgetDef };
 export { WidgetCard, EmptyState, Loading };
@@ -63,7 +66,7 @@ function BarisAngka({ icon, label, value, sub }: { icon: string; label: string; 
     <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-indigo-50/70 border border-indigo-100">
       <span className="text-lg shrink-0" aria-hidden="true"><Ikon nama={icon} ukuran={18} /></span>
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] text-indigo-400 font-semibold leading-none">{label}</div>
+        <div className="text-[11px] text-indigo-400 font-semibold leading-tight">{label}</div>
         <div className="text-sm font-black text-indigo-800 leading-tight mt-0.5">
           {value}{sub && <span className="text-[11px] font-medium text-indigo-400 ml-1">{sub}</span>}
         </div>
@@ -77,6 +80,8 @@ const LearningWidget: React.FC<WidgetProps> = ({ user, openMenu }) => {
   const [milikSaya, setMilikSaya] = useState<{ total: number; avg: number } | null>(null);
   const [peringkat, setPeringkat] = useState<HasilPeringkat | null>(null);
   const [loading, setLoading] = useState(guest);
+  const [gagal, setGagal] = useState(false);
+  const [putaran, setPutaran] = useState(0);
 
   useEffect(() => {
     if (!guest) return;
@@ -88,6 +93,7 @@ const LearningWidget: React.FC<WidgetProps> = ({ user, openMenu }) => {
         ambilPeringkatSaya(),
       ]);
       if (!alive) return;
+      setGagal(!!attRes.error);
       const dinilai = ((attRes.data ?? []) as { score: number | null; grading_status: string | null }[])
         .filter(a => a.grading_status !== 'pending_review');
       setMilikSaya({
@@ -98,7 +104,7 @@ const LearningWidget: React.FC<WidgetProps> = ({ user, openMenu }) => {
       setLoading(false);
     })();
     return () => { alive = false; };
-  }, [guest, user.id]);
+  }, [guest, user.id, putaran]);
 
   return (
     <WidgetCard title="Learning Center" icon="🎓" accent="#4338ca">
@@ -112,9 +118,10 @@ const LearningWidget: React.FC<WidgetProps> = ({ user, openMenu }) => {
         </div>
       ) : loading ? <Loading /> : (
         <div className="flex flex-col gap-2.5 h-full">
+          {gagal && <BelumTermuat onUlang={() => setPutaran(n => n + 1)} />}
           <div className="grid grid-cols-2 gap-2">
-            <BarisAngka icon="📝" label="Quiz Diikuti" value={String(milikSaya?.total ?? 0)} />
-            <BarisAngka icon="📊" label="Rata-rata Skor" value={(milikSaya?.avg ?? 0).toFixed(0)} />
+            <BarisAngka icon="📝" label="Quiz Diikuti" value={gagal ? '—' : String(milikSaya?.total ?? 0)} />
+            <BarisAngka icon="📊" label="Rata-rata Skor" value={!gagal && milikSaya?.total ? milikSaya.avg.toFixed(0) : '—'} />
           </div>
           <div className="grid grid-cols-2 gap-2">
             <BarisAngka icon="🏆" label="Peringkat Global"
@@ -136,6 +143,8 @@ const LearningWidget: React.FC<WidgetProps> = ({ user, openMenu }) => {
 const RiwayatQuizWidget: React.FC<WidgetProps> = ({ user }) => {
   const [riwayat, setRiwayat] = useState<RiwayatQuizRingkas[] | null>(null);
   const [attemptDibuka, setAttemptDibuka] = useState<string | null>(null);
+  const [gagal, setGagal] = useState(false);
+  const [putaran, setPutaran] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -143,19 +152,20 @@ const RiwayatQuizWidget: React.FC<WidgetProps> = ({ user }) => {
       .select('id, score, passed, grading_status, submitted_at, lc_quiz_sessions(session_name)')
       .eq('user_id', user.id).eq('is_submitted', true)
       .order('submitted_at', { ascending: false }).limit(10)
-      .then(({ data }: { data: any[] | null }) => {
+      .then(({ data, error }: { data: any[] | null; error: unknown }) => {
         if (!alive) return;
+        setGagal(!!error);
         setRiwayat((data ?? []).map(a => ({
           id: a.id, score: a.score, passed: a.passed, grading_status: a.grading_status,
           submitted_at: a.submitted_at, sesi: a.lc_quiz_sessions?.session_name ?? 'Quiz',
         })));
       });
     return () => { alive = false; };
-  }, [user.id]);
+  }, [user.id, putaran]);
 
   return (
     <WidgetCard title="Riwayat Quiz" icon="🕐" accent="#4338ca">
-      {riwayat === null ? <Loading /> : riwayat.length === 0 ? (
+      {riwayat === null ? <Loading /> : gagal ? <BelumTermuat onUlang={() => setPutaran(n => n + 1)} /> : riwayat.length === 0 ? (
         <EmptyState text="Belum ada quiz yang diselesaikan." />
       ) : (
         <div className="flex flex-col h-full">
@@ -173,8 +183,10 @@ const RiwayatQuizWidget: React.FC<WidgetProps> = ({ user }) => {
 
 interface PicketDay { day: string; dateKey: string; name: string; isToday: boolean; team: string; libur: boolean; }
 
-const ShowroomWidget: React.FC<WidgetProps> = ({ openMenu }) => {
+const ShowroomWidget: React.FC<WidgetProps> = ({ user, openMenu }) => {
   const [loading, setLoading] = useState(true);
+  const [gagal, setGagal] = useState(false);
+  const [putaran, setPutaran] = useState(0);
   const [days, setDays] = useState<PicketDay[]>([]);
 
   useEffect(() => {
@@ -186,6 +198,7 @@ const ShowroomWidget: React.FC<WidgetProps> = ({ openMenu }) => {
           supabase.from('picket_holidays').select('date'),
           ingat(`users:kelompok-pts:${namaKelompokPTS().join(',')}`, () => supabase.from('users').select('full_name, team_type').in('team_type', namaKelompokPTS())),
         ]);
+        if (rowsRes.error || holRes.error) throw rowsRes.error ?? holRes.error;
         const allRows = (rowsRes.data ?? []) as unknown as PiketRow[];
         const holidays = (holRes.data ?? []).map((h) => h.date as string);
         const teamByName: Record<string, string> = {};
@@ -197,18 +210,19 @@ const ShowroomWidget: React.FC<WidgetProps> = ({ openMenu }) => {
           const name = getRollingNameForDate(date, allRows, holidays);
           return { day, dateKey: toKey(date), name, isToday: toKey(date) === todayKey, team: name ? (teamByName[name] ?? '') : '', libur: holidays.includes(toKey(date)) };
         });
-        if (alive) setDays(list);
-      } catch {  }
+        if (alive) { setDays(list); setGagal(false); }
+      } catch { if (alive) setGagal(true); }
       if (alive) setLoading(false);
     })();
     return () => { alive = false; };
-  }, []);
+  }, [putaran]);
 
   if (loading) return <WidgetCard title="Piket Showroom" icon="🏪" accent="#0d9488"><Loading /></WidgetCard>;
+  if (gagal) return <WidgetCard title="Piket Showroom" icon="🏪" accent="#0d9488"><BelumTermuat onUlang={() => setPutaran(n => n + 1)} /></WidgetCard>;
   const today = days.find(d => d.isToday);
 
   return (
-    <WidgetCard title="Piket Showroom" icon="🏪" accent="#0d9488" onSeeAll={() => openMenu('picket-showroom')}>
+    <WidgetCard title="Piket Showroom" icon="🏪" accent="#0d9488" onSeeAll={hasMenu(user, 'picket-showroom') ? () => openMenu('picket-showroom') : undefined}>
       <div className="rounded-xl p-3 mb-3 text-center" style={{ background: 'rgba(13,148,136,0.1)' }}>
         <div className="text-[11px] font-bold text-teal-700 uppercase tracking-wide">PIC Piket Hari Ini</div>
         {today && today.name ? (
@@ -238,8 +252,11 @@ const ShowroomWidget: React.FC<WidgetProps> = ({ openMenu }) => {
 
 export const WIDGETS: WidgetDef[] = [
   { id: 'work-queue',     permission: (u) => !isPimpinan(u), priority: 0,   size: 'full', Component: PanelAgenda },
-  { id: 'sales-analytics', permission: (u) => !canAccessAnalytics(u) && hasSalesAnalyticsData(u), priority: 0.5, size: 'full', Component: SalesAnalyticsWidget },
-  { id: 'jadwal-minggu',  permission: (u) => !canAccessAnalytics(u) && hasMenu(u, 'reminder-schedule'), priority: 0.6, size: 'full', Component: JadwalMingguWidget },
+  { id: 'sales-analytics', permission: (u) => !canAccessAnalytics(u) && punyaAngkaSales(u), priority: 0.5, size: 'full', Component: AngkaSales },
+  { id: 'request-berjalan', permission: (u) => !canAccessAnalytics(u) && punyaRequestBerjalan(u), priority: 0.6, size: 'full', Component: KartuRequestBerjalan },
+  { id: 'tim-sales',      permission: (u) => !canAccessAnalytics(u) && punyaRequestBerjalan(u), priority: 0.7, size: 'lebar', Component: KartuTimSales },
+  { id: 'jadwal-minggu',  permission: (u) => !canAccessAnalytics(u) && hasMenu(u, 'reminder-schedule'), priority: 0.8, size: 'lebar', Component: JadwalMingguWidget },
+  { id: 'aktivitas-sales', permission: (u) => !canAccessAnalytics(u) && punyaRequestBerjalan(u), priority: 5, size: 'lg', Component: KartuAktivitas },
   { id: 'team-monitoring', permission: canSeeTeamMonitoring, priority: 1, size: 'full', Component: TeamMonitoringWidget },
   { id: 'analytics',       permission: canAccessAnalytics,   priority: 2, size: 'full', Component: AnalyticsNativeWidget },
   { id: 'showroom',        permission: (u) => modulBoleh('picket-showroom') && !canAccessAnalytics(u), priority: 6, size: 'md', Component: ShowroomWidget },

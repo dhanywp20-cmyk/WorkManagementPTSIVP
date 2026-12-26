@@ -34,6 +34,8 @@ const MUAT_BERANDA: OpsiSkalaMuat = {
 
 const MUAT_BERANDA_TIM: OpsiSkalaMuat = { ...MUAT_BERANDA, min: 0.7 };
 
+const MUAT_BERANDA_SALES: OpsiSkalaMuat = { min: 0.88, tinggiMin: 480, sasaran: w => w.querySelector<HTMLElement>('.bb-atas') };
+
 function TabHalaman({ tab, aktif, onPilih }: {
   tab: { kunci: AnalyticsTab; label: string; ikon: string }[];
   aktif: AnalyticsTab;
@@ -83,7 +85,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const wadahRef = useRef<HTMLDivElement>(null);
   const adaAnalytics = WIDGETS.some(w => w.id === 'analytics' && w.permission(currentUser));
   const muat = isTeamMember(currentUser) ? MUAT_BERANDA_TIM : MUAT_BERANDA;
-  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? muat : undefined);
+  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? muat : MUAT_BERANDA_SALES);
   const { gerbang, pertama, tutup, buka } = useGerbangData(adaAnalytics ? ['kpi', 'ajakan', 'susunan'] : ['ajakan', 'susunan'], skala);
   const { siap, catat } = gerbang;
   const pilihTab = (t: AnalyticsTab) => {
@@ -127,7 +129,8 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const adaAgenda = visible.some(w => w.id === 'work-queue');
   const monitor = visible.find(w => w.id === 'team-monitoring');
   const widgetUtama = visible.filter(w => w.size === 'full' && !['work-queue', 'team-monitoring', 'analytics'].includes(w.id));
-  const widgetKisi = visible.filter(w => w.size !== 'full');
+  const widgetLebar = visible.filter(w => w.size === 'lebar');
+  const widgetKisi = visible.filter(w => w.size !== 'full' && w.size !== 'lebar');
 
   const superApp = !!menuCepat;
   const judulSapaan = firstName ? `${sapaan}, ${firstName}` : sapaan;
@@ -217,6 +220,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
                 )}
                 {panel && <aside className="bb-samping bb-naik">{panel}</aside>}
               </div>
+              {widgetLebar.map(w => <w.Component key={w.id} user={currentUser} openMenu={openMenu} openUrl={openUrl} />)}
               {widgetKisi.length > 0 && (
                 <div className="bb-kisi-lain">
                   {widgetKisi.map(w => (

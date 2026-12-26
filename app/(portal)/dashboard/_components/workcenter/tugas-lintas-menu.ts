@@ -1,3 +1,5 @@
+import { satuPerJadwal } from '@/lib/jadwal/sebatch';
+import { menungguReviewSaya } from '@/lib/sales/data';
 import { supabase } from '@/lib/supabase/klien';
 import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 import { selisihHari } from './susun-agenda';
@@ -58,14 +60,25 @@ export async function antreanAssignDesain(userId: string, admin: boolean): Promi
   }];
 }
 
+const KOLOM_REVIEW_INTERNAL = 'id, project_name, status, routing_status, internal_sales_id, internal_sales_id_2, internal_approved_at, internal_approved_at_2';
+
 export async function tugasReviewInternal(userId: string): Promise<ActionItem[]> {
-  const data = await wajib(supabase.from('project_requests').select('id, project_name')
-    .eq('internal_sales_id', userId).eq('routing_status', 'internal_review').eq('status', 'pending')
-    .is('internal_approved_at', null).limit(10));
-  return (data ?? []).map((r): ActionItem => ({
-    id: `rd-review-${r.id}`, urgency: 'pending', icon: '📝', title: r.project_name,
-    subtitle: 'Request design menunggu review Anda', menuKey: MENU_DESAIN, url: bukaDesain(r.id), isToday: false, date: null,
-  }));
+  const peninjau = `internal_sales_id.eq.${userId},internal_sales_id_2.eq.${userId}`;
+  const [desain, jadwal] = await Promise.all([
+    wajib(supabase.from('project_requests').select(KOLOM_REVIEW_INTERNAL).eq('routing_status', 'internal_review').eq('status', 'pending')
+      .not('is_deleted', 'is', true).or(peninjau).limit(100)),
+    wajib(supabase.from('reminders').select(`${KOLOM_REVIEW_INTERNAL}, batch_id` as const).eq('routing_status', 'internal_review').eq('status', 'pending')
+      .not('is_deleted', 'is', true).or(peninjau).limit(100)),
+  ]);
+  const dasar = { urgency: 'urgent' as const, isToday: false, date: null };
+  return [
+    ...(desain ?? []).filter(r => menungguReviewSaya(r, userId)).map((r): ActionItem => ({
+      ...dasar, id: `rd-review-${r.id}`, icon: '📝', title: r.project_name, subtitle: 'Request design menunggu review Anda', menuKey: MENU_DESAIN, url: bukaDesain(r.id),
+    })),
+    ...satuPerJadwal((jadwal ?? []).filter(r => menungguReviewSaya(r, userId))).map((r): ActionItem => ({
+      ...dasar, id: `rem-review-${r.id}`, icon: '📝', title: r.project_name, subtitle: 'Request jadwal menunggu review Anda', menuKey: 'reminder-schedule', url: `/reminder-schedule?open=${r.id}`,
+    })),
+  ];
 }
 
 export async function tugasPiket(userId: string, hari: string, batas: string, libur: Promise<Set<string>>): Promise<ActionItem[]> {

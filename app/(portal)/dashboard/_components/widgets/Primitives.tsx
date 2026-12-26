@@ -10,7 +10,7 @@ export interface WidgetProps {
   openUrl: (url: string, title: string) => void;
 }
 
-export type WidgetSize = 'sm' | 'md' | 'lg' | 'full';
+export type WidgetSize = 'sm' | 'md' | 'lg' | 'lebar' | 'full';
 
 export interface WidgetDef {
   id: string;
@@ -63,6 +63,14 @@ export function EmptyState({ text, judul, aksi }: {
         </button>
       )}
     </div>
+  );
+}
+
+export function BelumTermuat({ onUlang, text = 'Data belum termuat.' }: { onUlang: () => void; text?: string }) {
+  return (
+    <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-900">
+      {text} <button type="button" onClick={onUlang} className="font-bold underline underline-offset-2">Muat ulang</button>
+    </p>
   );
 }
 

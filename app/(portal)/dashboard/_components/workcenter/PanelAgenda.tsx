@@ -73,7 +73,8 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
   ];
   const sekarang = TAB.find(t => t.k === aktif)!;
   const [utama, ...sisa] = sekarang.items;
-  const aksiCepat = (isTeamMember(user) || isAdminRole(user)) ? AKSI_CEPAT.filter(a => hasMenu(user, a.key)) : [];
+  const pelaksana = isTeamMember(user) || isAdminRole(user);
+  const aksiCepat = pelaksana ? AKSI_CEPAT.filter(a => hasMenu(user, a.key)) : [];
 
   return (
     <div className={`${UBIN} h-full`} style={{ boxShadow: BAYANG_UBIN }}>
@@ -108,7 +109,7 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
         ) : !utama ? (
           <EmptyState
             judul={aktif === 'aksi' ? 'Tidak ada yang mendesak' : aktif === 'hari' ? 'Hari ini kosong' : 'Belum ada jadwal'}
-            text={aktif === 'nanti' ? 'Jadwal 5 hari ke depan akan tampil di sini.' : 'Agenda berikutnya ada pada tab lain.'}
+            text={aktif === 'nanti' ? 'Jadwal 5 hari ke depan akan tampil di sini.' : TAB.some(t => t.items.length > 0) ? 'Agenda berikutnya ada pada tab lain.' : 'Belum ada agenda untuk Anda.'}
             aksi={aktif === 'nanti' && hasMenu(user, 'reminder-schedule') ? { label: 'Buka Jadwal', onClick: () => openMenu('reminder-schedule') } : undefined} />
         ) : (
           <div key={aktif} className="bb-geser">
@@ -120,7 +121,7 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
                   <p className="text-[12px] text-slate-600 mt-0.5">{utama.subtitle}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => buka(utama)} className="bb-tombol-utama" style={{ background: AKSEN_UTAMA }}>Kerjakan sekarang</button>
+              <button type="button" onClick={() => buka(utama)} className="bb-tombol-utama" style={{ background: AKSEN_UTAMA }}>{pelaksana ? 'Kerjakan sekarang' : 'Buka detail'}</button>
             </div>
             {sisa.map(i => <BarisAgenda key={i.id} item={i} onClick={() => buka(i)} />)}
           </div>

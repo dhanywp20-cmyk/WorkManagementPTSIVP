@@ -77,9 +77,11 @@ export function KalenderMinggu({ hari, hariIni, loading }: IsiProps) {
 }
 
 export function DaftarJadwalHp({ hari, hariIni, loading }: IsiProps) {
+  const tampil = hari.filter(h => h.acara.length > 0 || h.tanggal === hariIni);
   return (
     <ul className="bb-jm-hp border-t border-slate-100 divide-y divide-slate-100 text-[12.5px]">
-      {hari.map(h => {
+      {tampil.length === 0 && <li className="px-5 py-3 text-slate-400">{loading ? '…' : 'Tidak ada jadwal pada minggu ini'}</li>}
+      {tampil.map(h => {
         const kini = h.tanggal === hariIni;
         return (
           <li key={h.tanggal} className={`grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 px-5 py-2.5 ${kini ? 'bg-teal-50 shadow-[inset_3px_0_0_#0d9488]' : ''}`}>
