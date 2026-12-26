@@ -39,6 +39,17 @@ export function msSelesai(tiket: TiketTenggat): number | null {
   return waktu.length ? Math.max(...waktu) : null;
 }
 
+export function jamPenyelesaian(tiket: TiketTenggat): number | null {
+  const selesai = tiket.status === 'Solved' ? msSelesai(tiket) : null;
+  const dibuat = tiket.created_at ? msStempel(tiket.created_at) : NaN;
+  return selesai !== null && Number.isFinite(dibuat) ? Math.max(0, selesai - dibuat) / JAM_MS : null;
+}
+
+export function rataHariPenyelesaian(tiket: TiketTenggat[]): number | null {
+  const jam = tiket.map(jamPenyelesaian).filter((j): j is number => j !== null);
+  return jam.length ? jam.reduce((a, b) => a + b, 0) / jam.length / 24 : null;
+}
+
 export function tiketLewatTenggat(tiket: TiketTenggat, setelan: SetelanTenggat[], kini = Date.now()): boolean {
   const tenggat = tenggatTiket(tiket, setelan)?.getTime();
   if (tenggat === undefined) return false;

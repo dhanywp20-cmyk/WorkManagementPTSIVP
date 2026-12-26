@@ -13,7 +13,7 @@ import { ingat } from '@/lib/umum/cache-singkat';
 import { saringSumberKPI, type SumberKPI } from '@/lib/kpi/sumber';
 import { ambilLCPeriode, LC_PERIODE_KOSONG } from '@/lib/kuis/kpi-lc-periode';
 import { satuPerJadwal } from '@/lib/jadwal/sebatch';
-import { hitungTelatKPI, msStempel } from '@/lib/tiket/tenggat';
+import { hitungTelatKPI, msStempel, rataHariPenyelesaian } from '@/lib/tiket/tenggat';
 
 export interface SumberKpiKonteks {
   currentUser: KPIUser | null;
@@ -99,10 +99,6 @@ export function useSumberKpi({ currentUser }: SumberKpiKonteks) {
       const myT   = tickets.filter((t) => t.assign_name === name);
       const tSol  = myT.filter((t) => t.status === 'Solved');
       const telat = hitungTelatKPI(myT, myT.flatMap((t) => t.overdue_settings ?? []));
-      const tDays = tSol.reduce((acc: number, t) => {
-        const d = (new Date(t.date ?? '').getTime() - new Date(t.created_at ?? '').getTime()) / 86400000;
-        return acc + Math.max(0, d);
-      }, 0);
 
       const myRem  = satuPerJadwal(reminders.filter((r) => r.assign_name === name));
       const remDone = myRem.filter((r) => r.status === 'done').length;
@@ -140,7 +136,7 @@ export function useSumberKpi({ currentUser }: SumberKpiKonteks) {
         id: uid, name, team_type: m.team_type ?? '', jabatan: m.jabatan ?? '',
         ticketsHandled: myT.length, ticketsSolved: tSol.length,
         ticketsOverdue: telat.total, ticketsSolvedLate: telat.selesaiTelat,
-        avgResolutionDays: tSol.length ? Math.round(tDays / tSol.length) : 0,
+        avgResolutionDays: rataHariPenyelesaian(tSol),
         remindersAssigned: myRem.length, remindersDone: remDone,
         lcAttempts: myLC.attempts, lcAvgScore: lcAvg,
         lcPassed: myLC.lulus,

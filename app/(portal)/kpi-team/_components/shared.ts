@@ -2,6 +2,7 @@
 
 
 import type { RekapLCTahunan } from '@/lib/kuis/kpi-lc-tahunan';
+import { teksDurasi } from '@/lib/kpi/waktu-tiket';
 import { WARNA_STATUS_TICKET } from '@/lib/tampilan/token';
 import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 
@@ -13,7 +14,7 @@ export interface KPIUser {
 
 export interface KPIMember {
   id: string; name: string; team_type: string; jabatan: string;
-  ticketsHandled: number; ticketsSolved: number; ticketsOverdue: number; ticketsSolvedLate?: number; avgResolutionDays: number;
+  ticketsHandled: number; ticketsSolved: number; ticketsOverdue: number; ticketsSolvedLate?: number; avgResolutionDays: number | null;
   remindersAssigned: number; remindersDone: number;
   lcAttempts: number; lcAvgScore: number; lcPassed: number;
   lcScores: number[];
@@ -168,6 +169,8 @@ export function getPeriodRange(period: PeriodKey) {
   const pe = new Date(now.getFullYear() - 1, 11, 31);
   return { start: fmt(s), end: fmt(e), prevStart: fmt(ps), prevEnd: fmt(pe) };
 }
+
+export const teksRataPenyelesaian = (hari: number | null) => (hari === null ? '—' : teksDurasi(hari * 24));
 
 export function progressColor(pct: number): string {
   if (pct >= 90) return '#10b981';

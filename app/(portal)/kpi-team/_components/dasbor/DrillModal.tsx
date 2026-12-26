@@ -4,7 +4,7 @@ import React from 'react';
 
 import { MonthBarChart, TrendBadge, ModalPortal } from '@/components';
 
-import { KPIMember, PeriodKey, warnaTim, progressColor } from '../shared';
+import { KPIMember, PeriodKey, warnaTim, progressColor, teksRataPenyelesaian } from '../shared';
 import { Ikon, IkonTeks } from '@/components/ui/Ikon';
 
 export function DrillModal({ member, onClose, period, onViewBreakdown }: { member: KPIMember; onClose: () => void; period: PeriodKey; onViewBreakdown?: () => void }) {
@@ -64,7 +64,7 @@ export function DrillModal({ member, onClose, period, onViewBreakdown }: { membe
               <div className="flex justify-between text-[11px]">
                 <span className="text-slate-500">Rata-rata resolusi</span>
                 <span className="font-semibold text-slate-600">
-                  {member.avgResolutionDays === 0 ? '—' : `${member.avgResolutionDays} hari`}
+                  {teksRataPenyelesaian(member.avgResolutionDays)}
                 </span>
               </div>
               <div className="flex justify-between text-[11px]">

@@ -2,7 +2,7 @@
 
 import { IkonTeks } from '@/components/ui/Ikon';
 import { MobileListCard, MobileCardBadge, MiniSpark, ListEmptyState } from '@/components';
-import { KPIMember, PeriodKey, SortKey, warnaTim } from '../shared';
+import { KPIMember, PeriodKey, SortKey, warnaTim, teksRataPenyelesaian } from '../shared';
 import { ProgressBar } from './DrillModal';
 import React from 'react';
 
@@ -62,7 +62,7 @@ export function TabelKinerjaHandler({ SortIcon, filterTeam, handleSort, loading,
                 badges={<MobileCardBadge style={{ background: `${teamCol}1a`, color: teamCol }}>{m.ticketsHandled} tiket</MobileCardBadge>}
                 fields={[
                   { label: 'Solve', value: `${solveRate}%` },
-                  { label: 'Avg', value: m.avgResolutionDays === 0 ? '—' : `${m.avgResolutionDays}h` },
+                  { label: 'Avg', value: teksRataPenyelesaian(m.avgResolutionDays) },
                   { label: 'Reminder', value: `${remRate}%` },
                   { label: 'LC', value: m.lcAvgScore === 0 ? '—' : m.lcAvgScore },
                   { label: 'Piket', value: `${m.piketFilled} hari` },
@@ -110,7 +110,7 @@ export function TabelKinerjaHandler({ SortIcon, filterTeam, handleSort, loading,
 
               {!loading && sortedMembers.map((m, idx) => {
                 const teamCol    = warnaTim(m.team_type);
-                const dayColor   = m.avgResolutionDays === 0 ? '#94a3b8'
+                const dayColor   = m.avgResolutionDays === null ? '#94a3b8'
                   : m.avgResolutionDays <= 3 ? '#10b981'
                   : m.avgResolutionDays <= 7 ? '#f59e0b' : '#ef4444';
                 const lcColor    = m.lcAvgScore === 0 ? '#94a3b8'
@@ -151,7 +151,7 @@ export function TabelKinerjaHandler({ SortIcon, filterTeam, handleSort, loading,
 
                     <td className="px-3 py-3 text-center">
                       <span className="font-bold" style={{ color: dayColor }}>
-                        {m.avgResolutionDays === 0 ? '—' : `${m.avgResolutionDays}h`}
+                        {teksRataPenyelesaian(m.avgResolutionDays)}
                       </span>
                     </td>
 

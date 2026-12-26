@@ -3,7 +3,7 @@ import { tanggalLokal } from '@/lib/umum/tanggal-lokal';
 import { satuPerJadwal, jumlahJadwal } from '@/lib/jadwal/sebatch';
 import { susunPiketMinggu, type BarisPiketMinggu } from '@/lib/piket/minggu';
 import { hitungWaktuTiket } from '@/lib/kpi/waktu-tiket';
-import { msSelesai, msStempel, tenggatTiket, tiketDihitung, tiketLewatTenggat, tiketTerbuka, type SetelanTenggat, type TiketTenggat } from '@/lib/tiket/tenggat';
+import { jamPenyelesaian, msSelesai, msStempel, tenggatTiket, tiketDihitung, tiketLewatTenggat, tiketTerbuka, type SetelanTenggat, type TiketTenggat } from '@/lib/tiket/tenggat';
 import type { DeretKPI, KPIData, Scope } from './TipeDasbor';
 
 export interface DataMentahKpi {
@@ -36,10 +36,11 @@ function barisTiket(t: DataMentahKpi['tiket'][number], kini: Date): DeretKPI['ti
     const tenggat = tenggatTiket(t, setelan)?.getTime() ?? kini.getTime();
     baris.telat = Math.floor((kini.getTime() - tenggat) / HARI_MS);
   }
-  const selesai = status === 'Solved' ? msSelesai(t) : null;
-  if (selesai !== null && Number.isFinite(dibuat)) {
+  const jam = jamPenyelesaian(t);
+  const selesai = msSelesai(t);
+  if (jam !== null && selesai !== null) {
     baris.beres = tanggalLokal(new Date(selesai));
-    baris.jam = Math.max(0, selesai - dibuat) / 3_600_000;
+    baris.jam = jam;
     baris.tepat = !tiketLewatTenggat(t, setelan, kini.getTime());
   }
   return baris;

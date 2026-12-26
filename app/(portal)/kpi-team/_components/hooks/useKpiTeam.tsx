@@ -106,7 +106,11 @@ export function useKpiTeam() {
     const totalRA = tot(members, m => m.remindersAssigned);
     const totalRD = tot(members, m => m.remindersDone);
     const lcAvg   = avg(members, m => m.lcAvgScore);
-    const avgDays = avg(members, m => m.avgResolutionDays);
+    const rataHari = (arr: KPIMember[]) => {
+      const berisi = arr.filter(m => m.avgResolutionDays !== null);
+      return berisi.length ? tot(berisi, m => m.avgResolutionDays ?? 0) / berisi.length : 0;
+    };
+    const avgDays = rataHari(members);
     const sr      = totalT > 0 ? Math.round((totalS / totalT) * 100) : 0;
     const rr      = totalRA > 0 ? Math.round((totalRD / totalRA) * 100) : 0;
 
@@ -116,7 +120,7 @@ export function useKpiTeam() {
     const pTotalRA = tot(prevMembers, m => m.remindersAssigned);
     const pTotalRD = tot(prevMembers, m => m.remindersDone);
     const pLcAvg   = avg(prevMembers, m => m.lcAvgScore);
-    const pAvgDays = avg(prevMembers, m => m.avgResolutionDays);
+    const pAvgDays = rataHari(prevMembers);
     const pSr      = pTotalT > 0 ? Math.round((pTotalS / pTotalT) * 100) : 0;
     const pRr      = pTotalRA > 0 ? Math.round((pTotalRD / pTotalRA) * 100) : 0;
 
@@ -139,13 +143,15 @@ export function useKpiTeam() {
       list = list.filter(m => m.name.toLowerCase().includes(q));
     }
     list.sort((a, b) => {
+      if (sortKey === 'avgDays' && (a.avgResolutionDays === null || b.avgResolutionDays === null))
+        return Number(a.avgResolutionDays === null) - Number(b.avgResolutionDays === null);
       const v = (m: KPIMember): number | string => {
         switch (sortKey) {
           case 'name':     return m.name;
           case 'tickets':  return m.ticketsHandled;
           case 'solved':   return m.ticketsSolved;
           case 'solveRate': return m.ticketsHandled > 0 ? m.ticketsSolved / m.ticketsHandled : 0;
-          case 'avgDays':  return m.avgResolutionDays;
+          case 'avgDays':  return m.avgResolutionDays ?? 0;
           case 'remRate':  return m.remindersAssigned > 0 ? m.remindersDone / m.remindersAssigned : 0;
           case 'lcScore':  return m.lcAvgScore;
           case 'piket':    return m.piketFilled;
