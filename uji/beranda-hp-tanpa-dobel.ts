@@ -6,7 +6,7 @@ const cek = (nama: string, syarat: boolean, info = '') => { if (syarat) { lulus+
 const D = 'app/(portal)/dashboard/_components/';
 const kepala = readFileSync(`${D}beranda/KepalaSuperApp.tsx`, 'utf8');
 const agenda = readFileSync(`${D}workcenter/PanelAgenda.tsx`, 'utf8');
-const sales = readFileSync(`${D}widgets/SalesAnalyticsWidget.tsx`, 'utf8');
+const sales = readFileSync(`${D}sales/AngkaSales.tsx`, 'utf8');
 
 cek('tidak ada grid Modul di Beranda HP (semua menu sudah ada di nav bawah)', !/MODUL/.test(kepala) && !/UbinModul/.test(kepala));
 cek('tidak ada ubin "Semua modul" (sudah ada tombol Menu di nav bawah)', !/Semua modul/.test(kepala) && !/bukaMenuMobile/.test(kepala));

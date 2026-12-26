@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
-import { hasMenu } from './permissions';
+import { hasMenu } from '../widgets/permissions';
 import { satuPerJadwal } from '@/lib/jadwal/sebatch';
-import { type WidgetProps, WidgetCard, Loading, QuickActionChip } from './Primitives';
+import { type WidgetProps, WidgetCard, Loading, QuickActionChip } from '../widgets/Primitives';
 
 interface SalesAnalytics {
   schedule: { total: number; active: number; done: number };

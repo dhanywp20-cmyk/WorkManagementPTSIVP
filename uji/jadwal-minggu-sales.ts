@@ -37,9 +37,9 @@ cek('tanpa jam/lokasi/tim tetap aman', jumat[0].jam === '' && jumat[0].lokasi ==
 console.log('\n4. Terpasang di Beranda guest/sales');
 const w = readFileSync('app/(portal)/dashboard/_components/widgets/Widgets.tsx', 'utf8');
 cek('kartu hanya untuk akun tanpa Analytics & punya menu Request Schedule', /id: 'jadwal-minggu',\s+permission: \(u\) => !canAccessAnalytics\(u\) && hasMenu\(u, 'reminder-schedule'\), priority: 0\.6, size: 'full'/.test(w));
-const kartu = readFileSync('app/(portal)/dashboard/_components/widgets/JadwalMingguWidget.tsx', 'utf8');
+const kartu = readFileSync('app/(portal)/dashboard/_components/sales/JadwalMingguWidget.tsx', 'utf8');
 cek('hemat egress: hanya minggu terpilih, kolom dipilih, dibatasi, di-cache', /\.gte\('due_date', mulai\)\.lte\('due_date', akhir\)/.test(kartu) && !/select\('\*'\)/.test(kartu) && /\.limit\(200\)/.test(kartu) && /ingat\(kunci/.test(kartu));
-const isi = readFileSync('app/(portal)/dashboard/_components/widgets/JadwalMingguIsi.tsx', 'utf8');
+const isi = readFileSync('app/(portal)/dashboard/_components/sales/JadwalMingguIsi.tsx', 'utf8');
 cek('lokasi & tim PTS tampil (ikon 📍 & 👥, alamat lengkap di tooltip)', /nama="📍"/.test(isi) && /nama="👥"/.test(isi) && /title=\{a\.alamat/.test(isi));
 const dasbor = readFileSync('app/(portal)/dashboard/_components/widgets/PermissionAwareDashboard.tsx', 'utf8');
 cek('tidak ada tab Ringkasan (satu menu Beranda)', !/Ringkasan/.test(dasbor));

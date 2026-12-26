@@ -13,8 +13,8 @@ import { isSalesGuest } from '@/lib/pengguna/wewenang';
 import { isPimpinan } from '@/lib/pengguna/pimpinan';
 import { ambilPeringkatSaya, type HasilPeringkat } from '@/lib/kuis/peringkat';
 import { PopupJawabanQuiz } from './PopupJawabanQuiz';
-import { SalesAnalyticsWidget, hasSalesAnalyticsData } from './SalesAnalyticsWidget';
-import { JadwalMingguWidget } from './JadwalMingguWidget';
+import { SalesAnalyticsWidget, hasSalesAnalyticsData } from '../sales/AngkaSales';
+import { JadwalMingguWidget } from '../sales/JadwalMingguWidget';
 
 import {
   type WidgetProps, type WidgetSize, type WidgetDef,

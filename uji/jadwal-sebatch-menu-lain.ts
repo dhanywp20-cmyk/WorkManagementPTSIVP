@@ -29,7 +29,7 @@ cek(/jumlah:reminders\.filter\(\(r\) =>r\.due_date===kunci/.test(dkpi), 'Dashboa
 const req = baca('lib/jadwal/hitung-request.ts');
 cek(/jumlahJadwal\(data/.test(req), 'hitungan Request Sales per jadwal');
 cek(/hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/_kerangka/useJumlahPersetujuan.ts')) && /hitungRequestSalesTertunda\(\)/.test(baca('app/(portal)/dashboard/_components/beranda/useSorotanModul.ts')), 'badge sidebar & Beranda memakai hitungan yang sama');
-cek(/satuPerJadwal\(\(remRes\.data/.test(baca('app/(portal)/dashboard/_components/widgets/SalesAnalyticsWidget.tsx')), 'widget Sales Analytics per jadwal');
+cek(/satuPerJadwal\(\(remRes\.data/.test(baca('app/(portal)/dashboard/_components/sales/AngkaSales.tsx')), 'widget Sales Analytics per jadwal');
 const an = baca('app/analytics-dashboard/_components/useAnalyticsPlatform.ts');
 cek(/pendingReminders = jadwalUnik\.filter/.test(an) && /due_date === today\)/.test(an), 'Analytics Dashboard: pending per jadwal, jadwal hari ini tetap per hari');
 const dg = ['tenggat', 'tiket', 'insight-mingguan'].map(n => baca(`app/api/cron/digest/_briefing/${n}.ts`)).join('\n');

@@ -6,8 +6,8 @@ import { ingat } from '@/lib/umum/cache-singkat';
 import { BATAS_GESER_MINGGU, labelMinggu } from '@/lib/kpi/kinerja-tim';
 import { fmtTanggal, jumlahAcara, susunJadwalMinggu, type BarisJadwalMinggu } from '@/lib/jadwal/minggu-sales';
 import { UBIN, BAYANG_UBIN, LABEL_UBIN, AKSEN_UTAMA } from '@/components/ui/Ubin';
-import { rentangMinggu, tanggalWIB } from './daftar-tim';
-import type { WidgetProps } from './Primitives';
+import { rentangMinggu, tanggalWIB } from '../widgets/daftar-tim';
+import type { WidgetProps } from '../widgets/Primitives';
 import { DaftarJadwalHp, KalenderMinggu } from './JadwalMingguIsi';
 import { useTungguData } from '../beranda/kesiapan';
 
