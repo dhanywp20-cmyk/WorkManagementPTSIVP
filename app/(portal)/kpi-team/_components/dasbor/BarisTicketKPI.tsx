@@ -59,18 +59,10 @@ export function BarisTicketKPI({ kpi, loading, scope }: BarisTicketKPIProps) {
               nilai={kpi?.piket.weekFilled??0} dari={kpi?.piket.weekTotal??0}
               teks={loading?'—':`${kpi?.piket.weekFilled??0}/${kpi?.piket.weekTotal??0}`}/>
             <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-              {[
-                {team:'IVP', person:kpi?.piket.todayIVP},
-                {team:'UMP', person:kpi?.piket.todayUMP},
-                {team:'MVI', person:kpi?.piket.todayMvi},
-              ].map(p=>(
-                <div key={p.team} className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[10px] bg-slate-50 border border-black/5">
-                  <span className="text-[11px] font-black tracking-[0.08em] shrink-0" style={{color:'#0e7490'}}>{p.team}</span>
-                  {loading
-                    ? <span className="inline-block h-2.5 w-16 rounded-sm bg-slate-100 animate-pulse"/>
-                    : p.person
-                      ? <span className="text-[11px] font-bold text-slate-600 truncate">{p.person}</span>
-                      : <span className="text-[11px] font-semibold text-slate-500 italic truncate">Belum diisi</span>}
+              {(loading ? [] : kpi?.piket.minggu ?? []).map(h=>(
+                <div key={h.tanggal} className={`flex items-center justify-between gap-2 px-2.5 py-1 rounded-[10px] border border-black/5 ${h.hariIni?'bg-cyan-50':'bg-slate-50'}`}>
+                  <span className="text-[11px] font-black tracking-[0.08em] shrink-0" style={{color:'#0e7490'}}>{h.label.toUpperCase()}</span>
+                  <span className={`text-[11px] truncate ${h.nama?'font-bold text-slate-600':'font-semibold text-slate-500 italic'}`}>{h.nama ?? (h.libur?'Libur':'Belum diisi')}</span>
                 </div>
               ))}
             </div>

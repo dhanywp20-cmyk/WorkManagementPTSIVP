@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
-import { ingat } from '@/lib/umum/cache-singkat';
+import { ingat, lupakan } from '@/lib/umum/cache-singkat';
+import { useSegarBerkala } from '@/lib/umum/useSegarBerkala';
+import { akhirPekan } from '@/lib/kpi/kinerja-tim';
 import { ASSIGNABLE_PTS_TEAMS } from '@/lib/pengguna/tim';
+import { ambilLibur } from './hari-libur';
 
 export type StatusLapor = 'manual' | 'otomatis' | 'kosong';
 
@@ -15,9 +18,11 @@ export interface Anggota {
 
 export interface DaftarTim {
   loading: boolean;
+  gagal: boolean;
   rows: Anggota[];
   minggu: { mulai: string; akhir: string };
   tanggal: string;
+  hariKerja: boolean;
 }
 
 export const UMUR_HARIAN = 60_000;
@@ -44,8 +49,9 @@ const masuk = (peta: Map<string, Set<string>>, kunci: string | null | undefined,
 
 type Log = { ticket_id: string | null; handler_username: string | null };
 
-export function useDaftarTim(): DaftarTim {
-  const [hasil, setHasil] = useState<DaftarTim>({ loading: true, rows: [], minggu: rentangMinggu(), tanggal: tanggalWIB() });
+export function useDaftarTim(): DaftarTim & { muatUlang: () => void } {
+  const [hasil, setHasil] = useState<DaftarTim>({ loading: true, gagal: false, rows: [], minggu: rentangMinggu(), tanggal: tanggalWIB(), hariKerja: !akhirPekan(tanggalWIB()) });
+  const { putaran, segarkan } = useSegarBerkala();
 
   useEffect(() => {
     let alive = true;
@@ -55,14 +61,19 @@ export function useDaftarTim(): DaftarTim {
       const awal = new Date(`${today}T00:00:00+07:00`).toISOString();
       const ujung = new Date(`${today}T23:59:59+07:00`).toISOString();
       try {
-        const [{ data: team }, { data: reports }, { data: rems }, { data: logs }, { data: isu }] = await Promise.all([
+        const hasilKueri = await Promise.all([
           ingat('users:team-pts-aktif', () => supabase.from('users').select('id, username, full_name, team_type, jabatan, atasan_id, tanggal_nonaktif').eq('role', 'team')
             .in('team_type', [...ASSIGNABLE_PTS_TEAMS])),
           ingat(`daily-tim:lapor:${today}`, () => supabase.from('daily_reports').select('user_id').eq('report_date', today), UMUR_HARIAN),
           ambilJadwalMinggu(minggu.mulai, minggu.akhir),
           ingat(`daily-tim:tiket:${today}`, () => supabase.from('activity_logs').select('ticket_id, handler_username').gte('created_at', awal).lte('created_at', ujung), UMUR_HARIAN),
           ingat(`daily-tim:isu:${today}`, () => supabase.from('ticket_issue_logs').select('ticket_id, handler_username').gte('created_at', awal).lte('created_at', ujung), UMUR_HARIAN),
+          ambilLibur(minggu.mulai, minggu.akhir),
         ]);
+
+        const galat = hasilKueri.find(h => h.error)?.error;
+        if (galat) throw galat;
+        const [{ data: team }, { data: reports }, { data: rems }, { data: logs }, { data: isu }, { data: libur }] = hasilKueri;
 
         const semuaLog = [...((logs ?? []) as Log[]), ...((isu ?? []) as Log[])].filter(l => l.ticket_id);
         const idTiket = Array.from(new Set(semuaLog.map(l => l.ticket_id as string))).sort();
@@ -105,13 +116,15 @@ export function useDaftarTim(): DaftarTim {
           })
           .sort((a: Anggota, b: Anggota) => URUTAN[a.status] - URUTAN[b.status] || b.active - a.active);
 
-        if (alive) setHasil({ loading: false, rows, minggu, tanggal: today });
+        if (alive) setHasil({ loading: false, gagal: false, rows, minggu, tanggal: today, hariKerja: !akhirPekan(today) && !(libur ?? []).includes(today) });
       } catch {
-        if (alive) setHasil(h => ({ ...h, loading: false }));
+        lupakan('daily-tim:');
+        lupakan('users:team-pts-aktif');
+        if (alive) setHasil(h => ({ ...h, loading: false, gagal: true }));
       }
     })();
     return () => { alive = false; };
-  }, []);
+  }, [putaran]);
 
-  return hasil;
+  return { ...hasil, muatUlang: () => { lupakan('daily-tim:'); lupakan('users:team-pts-aktif'); segarkan(); } };
 }

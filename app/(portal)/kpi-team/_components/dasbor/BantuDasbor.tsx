@@ -18,46 +18,10 @@ export function batasDenganLainnya<T extends { count: number }>(
   return [...daftar.slice(0, n), buatLainnya(sisa)];
 }
 
-export const SEVERITY_STYLE = {
-  info:     { bg: 'rgba(59,130,246,0.06)',  border: 'rgba(59,130,246,0.18)',  dot: '#3b82f6', text: '#1e40af' },
-  warn:     { bg: 'rgba(245,158,11,0.07)',  border: 'rgba(245,158,11,0.22)',  dot: '#d97706', text: '#92400e' },
-  critical: { bg: 'rgba(239,68,68,0.06)',   border: 'rgba(239,68,68,0.18)',   dot: '#ef4444', text: '#991b1b' },
-};
-
-export const todayStr   = () => tanggalLokal();
-
 export const monthStart = () => { const d = new Date(); return tanggalLokal(new Date(d.getFullYear(), d.getMonth(), 1)); };
 
-export function getMonday() {
-  const d = new Date(); const day = d.getDay();
-  d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
-  return tanggalLokal(d);
-}
+export { TrenBulanan } from '@/components/grafik/GrafikKpi';
 
-export type PiketPic = { pic_ivp_name: string|null; pic_ump_name: string|null; pic_mvi_name: string|null };
-
-export function computeCascadedPiketToday(
-  weekRows: (PiketPic & { day_date: string })[],
-  holidays: string[],
-  todayDate: string
-): PiketPic | null {
-  if (weekRows.length === 0) return null;
-  const holidaySet = new Set(holidays);
-  const sorted = [...weekRows].sort((a, b) => a.day_date.localeCompare(b.day_date));
-  const picPool: PiketPic[] = sorted.map(r => ({
-    pic_ivp_name: r.pic_ivp_name ?? null,
-    pic_ump_name: r.pic_ump_name ?? null,
-    pic_mvi_name: r.pic_mvi_name ?? null,
-  }));
-  let poolIdx = 0;
-  for (const row of sorted) {
-    if (holidaySet.has(row.day_date)) {
-      if (row.day_date === todayDate) return { pic_ivp_name: null, pic_ump_name: null, pic_mvi_name: null };
-    } else {
-      const pic = picPool[Math.min(poolIdx, picPool.length - 1)];
-      poolIdx++;
-      if (row.day_date === todayDate) return pic;
-    }
-  }
-  return null;
+export function inisial(nama: string) {
+  return nama.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() ?? '').join('') || '?';
 }

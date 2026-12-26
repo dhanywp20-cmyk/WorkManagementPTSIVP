@@ -2,25 +2,15 @@
 
 import React, { useMemo, useState } from 'react';
 import type { KPIData, Scope } from '@/lib/kpi/dasbor';
-import { BATAS_GESER_MINGGU, BATAS_LULUS_QUIZ, BATAS_TERLAMBAT, hitungKinerja, labelMinggu, type HariLapor } from '@/lib/kpi/kinerja-tim';
+import { BATAS_GESER_MINGGU, BATAS_LULUS_QUIZ, BATAS_TERLAMBAT, hitungKinerja, labelMinggu } from '@/lib/kpi/kinerja-tim';
 import type { DaftarTim } from '../widgets/daftar-tim';
 import { useMingguTim } from '../widgets/minggu-tim';
 import { AKSEN_UTAMA } from '../widgets/Primitives';
 import { Kartu, Kosong } from './Kartu';
+import { KotakLapor } from './KotakLapor';
 import { useTungguData } from './kesiapan';
 
-const KATA_LAPOR: Record<HariLapor['status'], string> = {
-  manual: 'Isi manual', otomatis: 'Otomatis dari tiket/jadwal', kosong: 'Kosong', libur: 'Akhir pekan', nanti: 'Belum berjalan',
-};
 const fmtTgl = (s: string) => new Date(`${s}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
-
-function KotakLapor({ hari }: { hari: HariLapor[] }) {
-  return (
-    <span className="bb-kotak-lapor" role="img" aria-label={hari.map(h => `${h.label}: ${KATA_LAPOR[h.status]}`).join(', ')}>
-      {hari.map(h => <i key={h.tanggal} data-s={h.status} title={`${h.label} · ${KATA_LAPOR[h.status]}`} />)}
-    </span>
-  );
-}
 
 function IkonJam() {
   return (
@@ -56,7 +46,7 @@ export function KartuKinerjaTim({ d, kpi, tim, scope, mulai, akhir, hariIni, kat
     anggota: tim.rows, minggu, mingguIni, deret: kpi?.deret, mulai, akhir, hariIni, quiz: kpi?.quizPerAnggota,
     saring: scope.kind === 'pts_sup' ? scope.ptsMemberNames : undefined,
   }), [tim, minggu, mingguIni, kpi, mulai, akhir, hariIni, scope]);
-  const adaQuiz = Object.keys(kpi?.quizPerAnggota ?? {}).length > 0;
+  const adaQuiz = scope.kind === 'admin' && Object.keys(kpi?.quizPerAnggota ?? {}).length > 0;
   const maks = Math.max(1, ...hasil.baris.map(b => b.jadwalMinggu));
   const kataMinggu = labelMinggu(geser);
   const { total } = hasil;
@@ -65,13 +55,14 @@ export function KartuKinerjaTim({ d, kpi, tim, scope, mulai, akhir, hariIni, kat
     <Kartu judul={`Kinerja anggota tim · ${kataPeriode}`} d={d} onBuka={onBuka} kelas="bb-kinerja"
       sisi={<PilihMinggu geser={geser} mulai={minggu.mulai} akhir={minggu.akhir} onGeser={setGeser} />}>
       <div className="bb-kinerja-ket">
-        <p>Jadwal, Daily Report & kolom terakhir ikut minggu terpilih · tiket & terlambat ikut periode di atas.</p>
+        <p>Jadwal, Daily Report & kolom terakhir ikut minggu terpilih · tiket ditangani ikut periode · terbuka & terlambat = keadaan sekarang.</p>
         <span className="bb-kinerja-legenda" aria-hidden="true">
           <span><i className="bb-kotak-lapor-i" data-s="manual" />Isi manual</span>
           <span><i className="bb-kotak-lapor-i" data-s="otomatis" />Otomatis</span>
           <span><i className="bb-kotak-lapor-i" data-s="kosong" />Kosong</span>
         </span>
       </div>
+      {minggu.gagal && <p role="status" className="text-[12px] font-semibold text-amber-700 mb-2">Data {kataMinggu} belum dapat dimuat lengkap. Jadwal dan Daily Report pada tabel mungkin belum terbaru.</p>}
       {tim.loading ? <span className="bb-kerangka w-full h-40" aria-hidden="true" />
         : !hasil.baris.length ? <Kosong teks="Belum ada anggota Team PTS terdaftar." />
           : (
@@ -83,6 +74,7 @@ export function KartuKinerjaTim({ d, kpi, tim, scope, mulai, akhir, hariIni, kat
                     <th scope="col">Anggota</th>
                     <th scope="col">Jadwal {kataMinggu}</th>
                     <th scope="col" className="angka">Tiket ditangani</th>
+                    <th scope="col" className="angka">Terbuka</th>
                     <th scope="col" className="angka">Terlambat</th>
                     <th scope="col">Daily report Sen–Min</th>
                     {adaQuiz && <th scope="col" className="angka">Skor quiz</th>}
@@ -105,6 +97,7 @@ export function KartuKinerjaTim({ d, kpi, tim, scope, mulai, akhir, hariIni, kat
                         </span>
                       </td>
                       <td className="angka" title={`${b.tiketSelesai} selesai`}>{b.tiket}</td>
+                      <td className="angka">{b.tiketTerbuka}</td>
                       <td className={`angka ${b.terlambat >= BATAS_TERLAMBAT ? 'bb-kinerja-merah' : ''}`} title={`${b.terlambatTiket} tiket · ${b.terlambatJadwal} jadwal`}>{b.terlambat}</td>
                       <td><KotakLapor hari={b.lapor} /></td>
                       {adaQuiz && (
@@ -131,6 +124,7 @@ export function KartuKinerjaTim({ d, kpi, tim, scope, mulai, akhir, hariIni, kat
                     <th scope="row">Tim ({total.anggota})</th>
                     <td>{total.jadwalMinggu} jadwal</td>
                     <td className="angka">{total.tiket}</td>
+                    <td className="angka">{total.tiketTerbuka}</td>
                     <td className={`angka ${total.terlambat > 0 ? 'bb-kinerja-merah' : ''}`}>{total.terlambat}</td>
                     <td>{mingguIni ? `${total.laporHariIni}/${total.anggota} hari ini` : total.hariWajib ? `${total.terisi}/${total.hariWajib} hari terisi` : '—'}</td>
                     {adaQuiz && <td className="angka">{total.quizRata ?? '—'}</td>}

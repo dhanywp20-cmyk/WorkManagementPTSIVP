@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { type WidgetProps, AKSEN_UTAMA, BAYANG_UBIN, EmptyState, LABEL_UBIN, Loading, UBIN } from '../widgets/Primitives';
 import { isAdminRole, isTeamMember, hasMenu } from '../widgets/permissions';
-import { useWorkQueue, type ActionItem, type Urgency } from './useWorkQueue';
+import { useWorkQueue } from './useWorkQueue';
+import type { ActionItem, Urgency } from './tipe-agenda';
 import { Ikon } from '@/components/ui/Ikon';
 
 type TabAgenda = 'aksi' | 'hari' | 'nanti';
@@ -43,9 +44,8 @@ function BarisAgenda({ item, onClick }: { item: ActionItem; onClick: () => void 
 }
 
 const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => void }> = ({ user, openMenu, openUrl, onRingkas }) => {
-  const { loading, error, myAction, today, upcoming } = useWorkQueue(user);
-  const idAksi = useMemo(() => new Set(myAction.map(i => i.id)), [myAction]);
-  const hariIni = useMemo(() => today.filter(i => !idAksi.has(i.id)), [today, idAksi]);
+  const { loading, error, gagal, myAction, today: hariIni, upcoming, muatUlang } = useWorkQueue(user);
+  const buka = (i: ActionItem) => (i.url ? openUrl(i.url, i.title) : openMenu(i.menuKey));
   const tabAwal: TabAgenda = myAction.length ? 'aksi' : hariIni.length ? 'hari' : upcoming.length ? 'nanti' : 'aksi';
   const [pilihanTab, setPilihanTab] = useState<TabAgenda | null>(null);
   const aktif = pilihanTab ?? tabAwal;
@@ -92,17 +92,23 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
         })}
       </div>
 
+      {!loading && !error && gagal.length > 0 && (
+        <p role="status" className="shrink-0 mb-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11.5px] text-amber-900">
+          Belum termuat: {gagal.join(', ')}. <button type="button" onClick={muatUlang} className="font-bold underline underline-offset-2">Muat ulang</button>
+        </p>
+      )}
+
       <div role="tabpanel" className="flex-1 min-h-0 overflow-y-auto overscroll-contain -mx-1 px-1">
         {loading ? <Loading /> : error ? (
           <div className="flex flex-col items-center justify-center gap-2 text-center py-6">
             <p className="text-sm font-semibold text-rose-700">Gagal memuat daftar tugas.</p>
-            <button type="button" onClick={() => window.location.reload()}
+            <button type="button" onClick={muatUlang}
               className="text-xs font-bold px-3 py-1.5 rounded-lg text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100">Coba lagi</button>
           </div>
         ) : !utama ? (
           <EmptyState
             judul={aktif === 'aksi' ? 'Tidak ada yang mendesak' : aktif === 'hari' ? 'Hari ini kosong' : 'Belum ada jadwal'}
-            text={aktif === 'nanti' ? 'Jadwal 5 hari ke depan akan muncul di sini.' : 'Cek tab lain untuk agenda berikutnya.'}
+            text={aktif === 'nanti' ? 'Jadwal 5 hari ke depan akan tampil di sini.' : 'Agenda berikutnya ada pada tab lain.'}
             aksi={aktif === 'nanti' && hasMenu(user, 'reminder-schedule') ? { label: 'Buka Jadwal', onClick: () => openMenu('reminder-schedule') } : undefined} />
         ) : (
           <div key={aktif} className="bb-geser">
@@ -114,9 +120,9 @@ const PanelAgenda: React.FC<WidgetProps & { onRingkas?: (r: RingkasAgenda) => vo
                   <p className="text-[12px] text-slate-600 mt-0.5">{utama.subtitle}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => openMenu(utama.menuKey)} className="bb-tombol-utama" style={{ background: AKSEN_UTAMA }}>Kerjakan sekarang</button>
+              <button type="button" onClick={() => buka(utama)} className="bb-tombol-utama" style={{ background: AKSEN_UTAMA }}>Kerjakan sekarang</button>
             </div>
-            {sisa.map(i => <BarisAgenda key={i.id} item={i} onClick={() => openMenu(i.menuKey)} />)}
+            {sisa.map(i => <BarisAgenda key={i.id} item={i} onClick={() => buka(i)} />)}
           </div>
         )}
       </div>

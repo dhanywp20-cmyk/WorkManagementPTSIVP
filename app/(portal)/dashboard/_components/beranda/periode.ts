@@ -1,4 +1,6 @@
 import type { DeretKPI } from '@/lib/kpi/dasbor';
+import { jadwalTerlambat, kelompokJadwal, tiketTerlambat } from '@/lib/kpi/terlambat';
+import { tiketDihitung } from '@/lib/tiket/tenggat';
 
 export type KunciPeriode = '7' | '30' | '90' | 'tahun' | 'semua';
 
@@ -52,6 +54,19 @@ export function rentangPeriode(kunci: KunciPeriode, deret: DeretKPI | undefined,
   return { mulai: tanggalLokal(m), akhir };
 }
 
+export function periodeSebelumnya(kunci: KunciPeriode, deret: DeretKPI | undefined, kini = new Date()): { mulai: string; akhir: string } | null {
+  if (kunci === 'semua') return null;
+  const { mulai, akhir } = rentangPeriode(kunci, deret, kini);
+  let lalu: { mulai: string; akhir: string };
+  if (kunci === 'tahun') {
+    lalu = { mulai: `${kini.getFullYear() - 1}-01-01`, akhir: tanggalLokal(new Date(kini.getFullYear() - 1, kini.getMonth(), kini.getDate())) };
+  } else {
+    const geser = (tgl: string) => { const d = keTanggal(tgl); d.setDate(d.getDate() - Number(kunci)); return tanggalLokal(d); };
+    lalu = { mulai: geser(mulai), akhir: geser(akhir) };
+  }
+  return rentangPeriode('semua', deret, kini).mulai <= lalu.mulai ? lalu : null;
+}
+
 function bingkaiTitik(mulai: string, akhir: string) {
   const dMulai = keTanggal(mulai), dAkhir = keTanggal(akhir);
   const hari = Math.round((dAkhir.getTime() - dMulai.getTime()) / MS_HARI) + 1;
@@ -75,18 +90,17 @@ function bingkaiTitik(mulai: string, akhir: string) {
 }
 
 const STATUS_SELESAI = 'Solved';
-const STATUS_BATAL = 'Cancelled';
 
 export function hitungTiket(deret: DeretKPI | undefined, mulai: string, akhir: string): HasilTiket {
   const { titik, posisi } = bingkaiTitik(mulai, akhir);
   const peta: Record<string, number> = {};
   let total = 0, selesai = 0, terlambat = 0;
   for (const r of deret?.tiket ?? []) {
-    if (!r.t || r.t < mulai || r.t > akhir || r.s === STATUS_BATAL) continue;
+    if (!r.t || r.t < mulai || r.t > akhir || !tiketDihitung(r.s)) continue;
     total += 1;
     peta[r.s] = (peta[r.s] ?? 0) + 1;
     if (r.s === STATUS_SELESAI) selesai += 1;
-    if (r.s === 'Overdue') terlambat += 1;
+    if (tiketTerlambat(r)) terlambat += 1;
     const p = titik[posisi(r.t)];
     if (p) { p.total += 1; if (r.s === STATUS_SELESAI) p.tanda += 1; }
   }
@@ -99,14 +113,15 @@ export function hitungTiket(deret: DeretKPI | undefined, mulai: string, akhir: s
 export function hitungJadwal(deret: DeretKPI | undefined, mulai: string, akhir: string, hariIni: string): HasilJadwal {
   const { titik, posisi } = bingkaiTitik(mulai, akhir);
   let total = 0, selesai = 0, berjalan = 0, terlambat = 0;
-  for (const r of deret?.jadwal ?? []) {
-    if (!r.t || r.t < mulai || r.t > akhir || r.s === 'cancelled') continue;
+  for (const j of kelompokJadwal(deret)) {
+    const pertama = j.baris.find(r => r.t >= mulai && r.t <= akhir);
+    if (!pertama) continue;
     total += 1;
-    if (r.s === 'done') selesai += 1;
-    else if (r.t < hariIni) terlambat += 1;
+    if (j.selesai) selesai += 1;
+    else if (jadwalTerlambat(j, hariIni)) terlambat += 1;
     else berjalan += 1;
-    const p = titik[posisi(r.t)];
-    if (p) { p.total += 1; if (r.s === 'done') p.tanda += 1; }
+    const p = titik[posisi(pertama.t)];
+    if (p) { p.total += 1; if (j.selesai) p.tanda += 1; }
   }
   return { total, selesai, berjalan, terlambat, persen: total ? (selesai / total) * 100 : 0, titik };
 }

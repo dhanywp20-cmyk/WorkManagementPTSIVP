@@ -20,6 +20,7 @@
 .bb-piket-baris span { flex-shrink: 0; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #0e7490; }
 .bb-piket-baris b { min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--gt-0f172a, #0f172a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bb-piket-baris em { font-size: 11.5px; color: #64748b; }
+.bb-piket-baris[data-hari-ini] { outline: 1.5px solid #f59e0b; outline-offset: -1.5px; }
 
 .bb-proyek { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 10px; width: calc(100% + 12px); margin: 0 -6px; padding: 8px 6px; border-radius: 8px; text-align: left; transition: background-color .15s ease; }
 .bb-proyek:hover { background: var(--gb-f1f5f9, #f1f5f9); }
@@ -34,6 +35,9 @@
 .bb-jadwal { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
 .bb-jadwal time { flex-shrink: 0; font-size: 11.5px; font-weight: 700; color: var(--gt-334155, #334155); font-variant-numeric: tabular-nums; }
 .bb-jadwal b { font-size: 12.5px; font-weight: 600; color: var(--gt-1e293b, #1e293b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-jadwal-buka { display: block; min-width: 0; text-align: left; border-radius: 4px; }
+.bb-jadwal-buka b { display: block; }
+.bb-jadwal-buka:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .bb-jadwal-selesai b { color: #64748b; text-decoration: line-through; text-decoration-color: #cbd5e1; }
 .bb-beban { display: flex; align-items: flex-end; gap: 3px; flex-shrink: 0; height: 36px; }
 .bb-beban > span { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; width: 11px; height: 100%; }
@@ -46,7 +50,10 @@
 .bb-antre b { flex-shrink: 0; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; }
 .bb-antre-ada, .bb-antre-dua b { color: var(--gt-0f172a, #0f172a); }
 .bb-antre-dua b.text-red-600 { color: #dc2626; }
-.bb-antre b.bb-antre-merah { color: #dc2626; }
+.bb-antre b.bb-antre-merah, .bb-antre-rapat b.text-red-600 { color: #dc2626; }
+.bb-antre-rapat { padding: 3px 6px; font-size: 12px; }
+.bb-antre-rapat b { font-size: 11.5px; color: var(--gt-334155, #334155); }
+.bb-subjudul { margin: 8px 0 2px; padding-top: 8px; border-top: 1px solid var(--gg-f1f5f9, #f1f5f9); font-size: 11px; font-weight: 600; color: #64748b; }
 .bb-pie-wadah { container-type: inline-size; }
 .bb-pie-kisi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .bb-pie-sel { min-width: 0; container-type: inline-size; }

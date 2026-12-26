@@ -8,7 +8,7 @@ export function CincinProgres({ pct, sudah, total }: { pct: number; sudah: numbe
   return (
     <div className="relative w-[88px] h-[88px] shrink-0" role="img" aria-label={`${sudah} dari ${total} sudah isi daily report (${pct}%)`}>
       <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90" aria-hidden="true">
-        <circle cx="40" cy="40" r={r} fill="none" stroke="#e2e8f0" strokeWidth="8" />
+        <circle cx="40" cy="40" r={r} fill="none" style={{ stroke: 'var(--gb-f1f5f9, #f1f5f9)' }} strokeWidth="8" />
         {pct > 0 && <circle cx="40" cy="40" r={r} fill="none" stroke={warna} strokeWidth="8" strokeLinecap="round"
           strokeDasharray={`${(Math.max(0, Math.min(100, pct)) / 100) * k} ${k}`} className="transition-[stroke-dasharray] duration-700" />}
       </svg>

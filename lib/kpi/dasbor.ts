@@ -1,11 +1,16 @@
 export interface DeretKPI {
-  tiket: { t: string; s: string; h?: string }[];
-  jadwal: { t: string; s: string; h?: string; b?: string }[];
+  tiket: { t: string; s: string; h?: string; id?: string; proyek?: string; telat?: number; beres?: string; jam?: number; tepat?: boolean }[];
+  jadwal: { t: string; s: string; h?: string; b?: string; id?: string; proyek?: string; pic?: string }[];
 }
 
 export interface JadwalTim { id: string; proyek: string; kategori: string; pic: string; jam: string; selesai: boolean }
 export interface JadwalDekat { hariIni: boolean; label: string; total: number; selesai: number; daftar: JadwalTim[] }
 export interface BebanHari { kunci: string; label: string; jumlah: number }
+export interface HariPiket { tanggal: string; label: string; nama: string | null; tim: string; libur: boolean; hariIni: boolean }
+export interface RingkasPiket {
+  hariIni: { nama: string; tim: string } | null; libur: boolean; minggu: HariPiket[];
+  weekFilled: number; weekTotal: number; kegiatanToday: number;
+}
 export interface TiketTua { id: string; proyek: string; handler: string; status: string; hari: number }
 
 export interface QuizAnggota { rata: number; n: number }
@@ -31,10 +36,7 @@ export interface KPIData {
     byProduct: { product: string; byCategory: { cat: string; count: number }[] }[];
     overdueCount: number;
   };
-  piket: {
-    todayIVP: string | null; todayUMP: string | null; todayMvi: string | null;
-    weekFilled: number; weekTotal: number; kegiatanToday: number;
-  };
+  piket: RingkasPiket;
   units: { totalLogs: number; keluarThisMonth: number; masukThisMonth: number };
   users: { total: number; byRole: { role: string; count: number }[] };
   learning: { totalSessions: number; completedSessions: number; totalParticipants: number; avgScore: number };

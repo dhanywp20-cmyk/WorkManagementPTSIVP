@@ -8,33 +8,43 @@ import { PiePembelajaran } from './PieSumber';
 import { Bilah, fmtId } from './Grafik';
 import { Kartu, KartuAngka, Kosong, MERAH } from './Kartu';
 import { KalimatSumber, PeringkatSumber } from './PeringkatSumber';
-import type { BarisAntrean, SorotanModul } from './useSorotanModul';
+import { bukaAntrean } from './BarisTindak';
+import type { BarisAntrean, BarisMenunggu, SorotanModul } from './useSorotanModul';
 
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
 type Buka = (key: string) => void;
 type Sel = { d: number };
 
-export function daftarAntrean(s: SorotanModul): BarisAntrean[] {
-  return s.antrean.filter(a => a.jumlah > 0).sort((a, b) => Number(!!b.mendesak) - Number(!!a.mendesak) || b.jumlah - a.jumlah);
+export function daftarAntrean(antrean: BarisAntrean[]): BarisAntrean[] {
+  return antrean.filter(a => a.jumlah > 0).sort((a, b) => Number(!!b.mendesak) - Number(!!a.mendesak) || b.jumlah - a.jumlah);
 }
 
-const ANTREAN_TAMPIL = 3;
+type BukaUrl = (url: string, title: string) => void;
 
-export function UbinMenunggu({ d, antrean, openMenu }: Sel & { antrean: BarisAntrean[]; openMenu: Buka }) {
+export function UbinMenunggu({ d, antrean, menunggu, openMenu, openUrl }: Sel & { antrean: BarisAntrean[]; menunggu: BarisMenunggu[]; openMenu: Buka; openUrl: BukaUrl }) {
   const total = antrean.reduce((n, a) => n + a.jumlah, 0);
-  const tampil = antrean.slice(0, ANTREAN_TAMPIL);
   return (
     <KartuAngka d={d} judul="Menunggu keputusan" nilai={total} satuan={total ? 'hal perlu ditindak' : 'semua selesai'} warnaNilai={total ? '#b45309' : undefined}>
       {total === 0 ? <p className="bb-catatan text-emerald-700">✓ Tidak ada antrean yang tertunda.</p> : (
         <div className="flex flex-col -mb-1">
-          {tampil.map(a => (
-            <button key={a.kunci} type="button" disabled={!a.menu} onClick={() => a.menu && openMenu(a.menu)} className="bb-antre">
+          {antrean.map(a => (
+            <button key={a.kunci} type="button" onClick={() => bukaAntrean(a, openMenu, openUrl)} className="bb-antre bb-antre-rapat">
               <span className="truncate">{a.label}</span>
               <b className={a.mendesak ? 'bb-antre-ada bb-antre-merah' : 'bb-antre-ada'} title={a.detail}>{a.jumlah}</b>
             </button>
           ))}
-          {antrean.length > ANTREAN_TAMPIL && <p className="bb-catatan mt-1">+{antrean.length - ANTREAN_TAMPIL} antrean lain</p>}
+          {menunggu.length > 0 && (
+            <>
+              <p className="bb-subjudul">Paling lama menunggu</p>
+              {menunggu.map(m => (
+                <button key={m.url} type="button" className="bb-antre bb-antre-rapat" onClick={() => openUrl(m.url, m.nama)} title={`${m.jenis} · ${m.nama}`}>
+                  <span className="truncate">{m.nama}</span>
+                  <b className={m.hari > 7 ? 'text-red-600' : ''}>{m.hari < 1 ? 'hari ini' : `${m.hari} hari`}</b>
+                </button>
+              ))}
+            </>
+          )}
         </div>
       )}
     </KartuAngka>
@@ -54,9 +64,9 @@ export function KartuUnit({ d, kpi, s, openMenu }: Sel & { kpi: KPIData | null; 
   if (!u) return null;
   return (
     <Kartu judul="Unit pinjaman di luar" d={d} onBuka={() => openMenu('unit-movement')}
-      kalimat={u.total === 0 ? <span className="text-emerald-700">✓ Semua unit pinjaman sudah kembali.</span>
+      kalimat={u.total === 0 ? <>Tidak ada pinjaman bertenggat yang masih di luar.</>
         : u.lewat > 0 ? <><span style={{ color: MERAH }}>{u.lewat} unit</span> lewat tanggal kembali.</>
-          : <>{u.total} unit dipinjam, semua masih dalam tenggat.</>}>
+          : <>{u.total} unit bertenggat, semua masih dalam batas waktu.</>}>
       {u.daftar.length > 0 ? (
         <div className="flex flex-col">
           {u.daftar.map(x => (
@@ -66,10 +76,11 @@ export function KartuUnit({ d, kpi, s, openMenu }: Sel & { kpi: KPIData | null; 
             </div>
           ))}
         </div>
-      ) : <Kosong teks="Tidak ada unit pinjaman bertenggat yang masih di luar." />}
+      ) : <Kosong teks="Unit yang dicatat dengan tanggal kembali akan tampil di sini." />}
       <div className="bb-statistik-mini mt-auto">
         <span><b>{kpi?.units.keluarThisMonth ?? 0}</b> keluar bulan ini</span>
         <span><b>{kpi?.units.masukThisMonth ?? 0}</b> masuk bulan ini</span>
+        {u.tanpaTanggal > 0 && <span title="Unit berstatus Keluar yang tidak punya tanggal kembali, sehingga tidak dapat dinilai terlambat atau tidak"><b>{u.tanpaTanggal}</b> keluar tanpa tanggal kembali</span>}
       </div>
     </Kartu>
   );
@@ -96,14 +107,14 @@ export function KartuTren({ d, kpi }: Sel & { kpi: KPIData | null }) {
   );
 }
 
-export function KartuTiketTerlama({ d, kpi, openMenu }: Sel & { kpi: KPIData | null; openMenu: Buka }) {
+export function KartuTiketTerlama({ d, kpi, openMenu, openUrl }: Sel & { kpi: KPIData | null; openMenu: Buka; openUrl: BukaUrl }) {
   const tua = kpi?.tiketTua ?? [];
   return (
     <Kartu judul="Tiket terbuka terlama" d={d} onBuka={() => openMenu('ticket-troubleshooting')}
       kalimat={tua.length ? <>Tiket tertua sudah terbuka <span style={{ color: tua[0].hari > 7 ? MERAH : undefined }}>{tua[0].hari} hari</span>.</> : <span className="text-emerald-700">✓ Tidak ada tiket terbuka.</span>}>
       <div className="flex flex-col">
         {tua.map(t => (
-          <button key={t.id} type="button" className="bb-antre bb-antre-dua" onClick={() => openMenu('ticket-troubleshooting')}>
+          <button key={t.id} type="button" className="bb-antre bb-antre-dua" onClick={() => openUrl(`/ticketing?open=${t.id}`, t.proyek)}>
             <span className="min-w-0 flex-1 text-left">
               <span className="block truncate font-semibold text-slate-800">{t.proyek}</span>
               <small className="block truncate text-[11px] text-slate-500">{t.handler} · {t.status}</small>
@@ -117,23 +128,24 @@ export function KartuTiketTerlama({ d, kpi, openMenu }: Sel & { kpi: KPIData | n
 }
 
 export function KartuProyek({ d, s, openMenu }: Sel & { s: SorotanModul; openMenu: Buka }) {
+  const proyek = s.proyek ?? [];
   return (
     <Kartu judul="Project Progress" d={d} onBuka={() => openMenu('project-progress')}
       sisi={<span className="text-[11px] font-semibold text-slate-500">Target terdekat</span>}
-      kalimat={s.loading || s.proyek.length === 0 ? undefined : (() => {
-        const kendala = s.proyek.reduce((n, p) => n + p.kendala, 0);
-        const rata = s.proyek.reduce((n, p) => n + p.persen, 0) / s.proyek.length;
-        return <>{s.proyek.length} proyek terdekat, rata-rata {fmtId(rata, 0)}% selesai{kendala > 0 ? <> · <span style={{ color: MERAH }}>{kendala} kendala</span></> : ' · tanpa kendala'}.</>;
+      kalimat={s.loading || proyek.length === 0 ? undefined : (() => {
+        const kendala = proyek.reduce((n, p) => n + p.kendala, 0);
+        const rata = proyek.reduce((n, p) => n + p.persen, 0) / proyek.length;
+        return <>{proyek.length} proyek terdekat, rata-rata {fmtId(rata, 0)}% selesai{kendala > 0 ? <> · <span style={{ color: MERAH }}>{kendala} kendala</span></> : ' · tanpa kendala'}.</>;
       })()}>
       <div className="flex flex-col">
         {s.loading ? <span className="bb-kerangka w-full h-12" aria-hidden="true" />
-          : s.proyek.length === 0 ? <Kosong teks="Belum ada proyek berjalan." />
-            : s.proyek.map(p => (
+          : proyek.length === 0 ? <Kosong teks={s.proyek ? 'Belum ada proyek berjalan.' : 'Data proyek belum dapat dimuat.'} />
+            : proyek.map(p => (
               <button key={p.id} type="button" className="bb-proyek" onClick={() => openMenu('project-progress')}>
                 <span className="bb-proyek-nama" title={p.nama}>{p.nama}</span>
                 <span className="bb-proyek-angka">{p.persen}%</span>
                 <span className="bb-proyek-bilah"><Bilah persen={p.persen} warna={AKSEN_UTAMA} label={p.nama} /></span>
-                <span className="bb-proyek-info">Target {p.target}{p.kendala > 0 && <em> · {p.kendala} kendala</em>}</span>
+                <span className="bb-proyek-info">{p.lewat ? <em>Target {p.target} terlewati</em> : <>Target {p.target}</>}{p.kendala > 0 && <em> · {p.kendala} kendala</em>}</span>
               </button>
             ))}
       </div>
@@ -153,7 +165,14 @@ export function KartuNilaiSales({ d, s, openMenu }: Sel & { s: SorotanModul; ope
             <span className="bb-angka-besar">{fmtId(r.rata)}</span>
             <span className="text-[12.5px] font-semibold text-slate-500">dari 5 · rata-rata</span>
           </div>
-          <Bilah persen={(r.rata / 5) * 100} warna={AKSEN_UTAMA} label="Rata-rata nilai review" />
+          <div className="flex flex-col gap-2">
+            {r.rincian.map(n => (
+              <div key={n.label} title={`${n.jumlah} penilaian`}>
+                <p className="flex justify-between gap-2 text-[11.5px] font-semibold text-slate-600 mb-1"><span className="truncate">{n.label}</span><b className="text-slate-900 tabular-nums">{fmtId(n.rata)}</b></p>
+                <Bilah persen={(n.rata / 5) * 100} warna={AKSEN_UTAMA} label={n.label} />
+              </div>
+            ))}
+          </div>
           <div className="bb-statistik-mini mt-auto pt-3">
             <span><b>{r.jumlah}</b> review Demo & BAST terbaru</span>
             <span title={r.terendahNama} className="truncate">Terendah <b>{fmtId(r.terendahNilai)}</b> · {r.terendahNama}</span>

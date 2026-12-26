@@ -52,7 +52,7 @@ async function jalankan() {
   const setLibur = await muatHariLibur(supabase);
   const kemarin = hariKerjaTerakhir(setLibur);
   await catatDailyReport(supabase, catatan, daftarUser, kemarin, saklar.pengingatDailyReport);
-  await catatPiket(supabase, catatan, hariIni);
+  await catatPiket(supabase, catatan, hariIni, setLibur);
   await catatTiketAktif(supabase, catatan, hariIni);
   await catatTahapTertahan(supabase, catatan, daftarUser);
   if (hariDari(hariIni) === 1) {

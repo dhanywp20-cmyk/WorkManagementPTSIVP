@@ -1,3 +1,5 @@
+import { msStempel } from './tenggat';
+
 export const SLA_JAM: Record<string, number> = {
   Critical: 4,
   High: 12,
@@ -25,8 +27,8 @@ export function hitungSla(
 ): HasilSla | null {
   if (!t.status || !STATUS_DIPANTAU_SLA.includes(t.status)) return null;
   const batasJam = SLA_JAM[t.priority ?? 'Medium'] ?? SLA_JAM_BAWAAN;
-  const waktu = (t.activity_logs ?? []).map(l => new Date(l.created_at).getTime()).filter(Number.isFinite);
-  const dasar = waktu.length ? Math.max(...waktu) : new Date(t.created_at ?? '').getTime();
+  const waktu = (t.activity_logs ?? []).map(l => msStempel(l.created_at)).filter(Number.isFinite);
+  const dasar = waktu.length ? Math.max(...waktu) : msStempel(t.created_at ?? '');
   if (!Number.isFinite(dasar)) return null;
   const sisaJam = batasJam - (kini - dasar) / 3_600_000;
   if (sisaJam <= 0) return { tingkat: 'lewat', batasJam, sisaJam, label: `Lewat SLA ${teksJam(-sisaJam)}` };

@@ -1,15 +1,16 @@
 'use client';
 import type { RingkasAgenda } from '../workcenter/PanelAgenda';
-import type { Urgency } from '../workcenter/useWorkQueue';
+import type { Urgency } from '../workcenter/tipe-agenda';
 import { bukaAkunMobile, type MenuNav } from '../mobile/nav-bawah';
 import { bukaCari, bukaNotif, useJumlahNotif } from '../mobile/sinyal-hp';
 import { NAVY, EMAS } from '../mobile/tema-hp';
 import { LogoMerek } from '@/components';
 import { useMerek } from '@/lib/merek/inti';
 
-const TEKS_REDUP = '#4a5872';
-const GARIS = '#dde3ec';
-const WARNA_TITIK: Record<Urgency, string> = { urgent: '#b42318', pending: '#b45309', upcoming: NAVY };
+const TEKS_REDUP = 'var(--hp-redup, #4a5872)';
+const TAUTAN = 'var(--hp-tautan, #0b1f4a)';
+const GARIS = 'var(--hp-garis, #dde3ec)';
+const WARNA_TITIK: Record<Urgency, string> = { urgent: 'var(--hp-bahaya, #b42318)', pending: 'var(--hp-waspada, #b45309)', upcoming: TAUTAN };
 
 const tanggalHariIni = () => new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
 const lihatAgenda = () => document.querySelector('.bb-samping')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -18,20 +19,21 @@ function Judul({ children }: { children: string }) {
   return <h2 className="m-0 text-[11px] font-bold tracking-[0.08em]" style={{ color: TEKS_REDUP }}>{children}</h2>;
 }
 
-export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openMenu }: {
+export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openMenu, openUrl }: {
   judul: string;
   inisial: string;
   menu: MenuNav[];
   adaAgenda: boolean;
   ringkas: RingkasAgenda | null;
   openMenu: (key: string) => void;
+  openUrl: (url: string, title: string) => void;
 }) {
   const merek = useMerek();
   const notif = useJumlahNotif();
   const cariMenu = (key: string) => menu.find(m => m.key === key);
 
   return (
-    <section className="kepala-superapp md:hidden" aria-label="Beranda" style={{ background: '#eef1f6' }}>
+    <section className="kepala-superapp md:hidden" aria-label="Beranda" style={{ background: 'var(--hp-latar, #eef1f6)' }}>
       <div className="px-[20px] pt-[18px] pb-[20px] flex flex-col gap-[16px] text-white" style={{ background: NAVY }}>
         <div className="flex items-center gap-[10px]">
           <LogoMerek ukuran="sm" />
@@ -74,14 +76,14 @@ export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openM
           <div className="flex flex-col gap-[8px]">
             <div className="flex items-center justify-between">
               <Judul>AGENDA HARI INI</Judul>
-              <button type="button" onClick={lihatAgenda} className="min-h-[40px] px-[2px] text-[13px] font-semibold" style={{ color: NAVY }}>Lihat semua</button>
+              <button type="button" onClick={lihatAgenda} className="min-h-[40px] px-[2px] text-[13px] font-semibold" style={{ color: TAUTAN }}>Lihat semua</button>
             </div>
             <div className="rounded-[12px] bg-white flex flex-col overflow-hidden" style={{ border: `1px solid ${GARIS}` }}>
               {ringkas && ringkas.daftar.length === 0 && <p className="m-0 px-[14px] py-[14px] text-[13px]" style={{ color: TEKS_REDUP }}>Tidak ada agenda mendesak hari ini.</p>}
               {ringkas?.daftar.map((t, i) => {
                 const mod = cariMenu(t.menuKey);
                 return (
-                  <button key={t.id} type="button" onClick={() => openMenu(t.menuKey)}
+                  <button key={t.id} type="button" onClick={() => (t.url ? openUrl(t.url, t.title) : openMenu(t.menuKey))}
                     className="flex items-center gap-[12px] px-[14px] py-[12px] text-left active:bg-slate-50"
                     style={i > 0 ? { borderTop: '1px solid #e6eaf1' } : undefined}>
                     <span aria-hidden="true" className="w-[8px] h-[8px] rounded-full shrink-0" style={{ background: WARNA_TITIK[t.urgency] }} />
@@ -89,7 +91,7 @@ export function KepalaSuperApp({ judul, inisial, menu, adaAgenda, ringkas, openM
                       <span className="text-[14px] font-semibold text-slate-900 truncate">{t.title}</span>
                       <span className="text-[12px] truncate" style={{ color: TEKS_REDUP }}>{[mod?.pendek ?? mod?.label, t.subtitle].filter(Boolean).join(' · ')}</span>
                     </span>
-                    {t.urgency === 'urgent' && <span className="text-[12px] font-semibold shrink-0" style={{ color: '#b42318' }}>Mendesak</span>}
+                    {t.urgency === 'urgent' && <span className="text-[12px] font-semibold shrink-0" style={{ color: WARNA_TITIK.urgent }}>Mendesak</span>}
                   </button>
                 );
               })}

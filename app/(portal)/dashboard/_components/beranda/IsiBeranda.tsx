@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from 'react';
 import { useDaftarTim } from '../widgets/daftar-tim';
-import { AKSEN_UTAMA, BAYANG_UBIN, LABEL_UBIN, UBIN } from '../widgets/Primitives';
 import type { KPIData, Scope } from '@/lib/kpi/dasbor';
 import type { User } from '../shared';
 import {
@@ -11,7 +10,13 @@ import {
 } from './RincianBento';
 import { useSorotanModul } from './useSorotanModul';
 import { BarisTindak, susunTindak } from './BarisTindak';
-import { Angka, Bilah, GrafikKolom, IkonPanah, fmtId } from './Grafik';
+import { fmtId } from './Grafik';
+import { KartuAngka } from './Kartu';
+import { BedaPeriode, KartuAlurKerja } from './KartuAlurKerja';
+import { KartuPiket } from './KartuPiket';
+import { KartuTerlambat } from './KartuTerlambat';
+import { KartuWaktuTiket } from './KartuWaktuTiket';
+import { RingkasanSaya } from './RingkasanSaya';
 import { KartuJadwalTim } from './KartuJadwalTim';
 import { IsiKartuDesain } from './IsiKartuDesain';
 import { hitungDesain } from './desain';
@@ -19,17 +24,18 @@ import { KartuKinerjaTim } from './KartuKinerjaTim';
 import { hasMenu } from '../widgets/permissions';
 import { hasFullAccess } from '@/lib/pengguna/wewenang';
 import { modulBoleh } from '@/lib/lisensi/klien';
-import { DAFTAR_PERIODE, hitungJadwal, hitungTiket, rentangPeriode, tanggalLokal, type KunciPeriode } from './periode';
+import { pekerjaanTerlambat } from '@/lib/kpi/terlambat';
+import { hitungWaktuTiket } from '@/lib/kpi/waktu-tiket';
+import { PesanGagal } from '@/components/ui/PesanGagal';
+import { DAFTAR_PERIODE, hitungJadwal, hitungTiket, periodeSebelumnya, rentangPeriode, tanggalLokal, type KunciPeriode } from './periode';
 import { susunBaris, tampil, type KunciWidget } from '@/lib/pengaturan/dasbor-widget';
 import { useDasborWidget } from './useDasborWidget';
 import { useTungguData } from './kesiapan';
 
-const MERAH = '#dc2626';
-const KARTU = `${UBIN} bb-naik`;
-
 export interface OpsiBeranda {
   user: User;
   openMenu: (key: string) => void;
+  openUrl: (url: string, title: string) => void;
   panelSamping?: React.ReactNode;
   rincianAtas?: React.ReactNode;
 }
@@ -51,45 +57,11 @@ function Baris({ item }: { item: { kunci: string; lebar: number; lebarMd?: numbe
   );
 }
 
-const urutan = (d: number, kol?: number) => ({ boxShadow: BAYANG_UBIN, ['--d' as string]: d, ...(kol ? { ['--kol' as string]: kol } : {}) }) as React.CSSProperties;
-
-function KepalaKartu({ judul, sisi, onBuka }: { judul: string; sisi?: React.ReactNode; onBuka?: () => void }) {
-  return (
-    <header className="flex items-center gap-2 min-h-[22px] mb-2">
-      <h3 className={`${LABEL_UBIN} flex-1 truncate`}>{judul}</h3>
-      {sisi}
-      {onBuka && (
-        <button type="button" onClick={onBuka} aria-label={`Buka ${judul}`} title={`Buka ${judul}`}
-          className="w-6 h-6 -mr-1 rounded-md grid place-items-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-          <IkonPanah />
-        </button>
-      )}
-    </header>
-  );
-}
-
-function KartuAngka({ d, kol, aksen, judul, nilai, satuan, kanan, warnaNilai, onBuka, children }: {
-  d: number; kol?: number; aksen?: string; judul: string; nilai: number; satuan?: string; kanan?: React.ReactNode; warnaNilai?: string; onBuka: () => void; children: React.ReactNode;
+export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, opsi }: {
+  kpi: KPIData | null; loading: boolean; scope: Scope; gagal: string[]; muatUlang: () => void; opsi: OpsiBeranda;
 }) {
-  return (
-    <article className={`${KARTU} bb-sel-angka`} data-aksen={aksen} style={urutan(d, kol)}>
-      <KepalaKartu judul={judul} onBuka={onBuka} />
-      <div className="flex items-baseline gap-1.5 min-w-0">
-        <span className="text-[30px] font-black leading-none tabular-nums" style={{ letterSpacing: '-0.03em', color: warnaNilai ?? '#0f172a' }}><Angka nilai={nilai} /></span>
-        {satuan && <span className="text-[12px] font-semibold text-slate-500 truncate">{satuan}</span>}
-        {kanan && <span className="ml-auto text-[13px] font-bold text-slate-700 tabular-nums shrink-0">{kanan}</span>}
-      </div>
-      <div className="mt-3">{children}</div>
-    </article>
-  );
-}
-
-export function IsiBeranda({ kpi, loading: sedangMuat, scope, opsi }: {
-  kpi: KPIData | null; loading: boolean; scope: Scope; opsi: OpsiBeranda;
-}) {
-  const { user, openMenu, panelSamping, rincianAtas } = opsi;
+  const { user, openMenu, openUrl, panelSamping, rincianAtas } = opsi;
   const [periode, setPeriode] = useState<KunciPeriode>('30');
-  const [seri, setSeri] = useState<'tiket' | 'jadwal'>(modulBoleh('ticket-troubleshooting') ? 'tiket' : 'jadwal');
   const tim = useDaftarTim();
   const w = useDasborWidget();
   const s = useSorotanModul(user);
@@ -106,36 +78,51 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, opsi }: {
   const { mulai, akhir } = useMemo(() => rentangPeriode(periode, kpi?.deret), [periode, kpi]);
   const tiket = useMemo(() => hitungTiket(kpi?.deret, mulai, akhir), [kpi, mulai, akhir]);
   const jadwal = useMemo(() => hitungJadwal(kpi?.deret, mulai, akhir, hariIni), [kpi, mulai, akhir, hariIni]);
-
+  const waktu = useMemo(() => hitungWaktuTiket(kpi?.deret, mulai, akhir, hariIni), [kpi, mulai, akhir, hariIni]);
   const desain = useMemo(() => hitungDesain(s.desain, periode === 'semua' ? '' : mulai, akhir), [s.desain, periode, mulai, akhir]);
+  const lalu = useMemo(() => {
+    const p = periodeSebelumnya(periode, kpi?.deret);
+    return p && {
+      tiket: hitungTiket(kpi?.deret, p.mulai, p.akhir), jadwal: hitungJadwal(kpi?.deret, p.mulai, p.akhir, hariIni),
+      waktu: hitungWaktuTiket(kpi?.deret, p.mulai, p.akhir, hariIni), desain: hitungDesain(s.desain, p.mulai, p.akhir),
+    };
+  }, [periode, kpi, s.desain, hariIni]);
+  const telat = useMemo(() => pekerjaanTerlambat(kpi?.deret, hariIni), [kpi, hariIni]);
 
-  const belumLapor = tim.rows.filter(r => r.status === 'kosong').length;
-  const terlambat = tiket.terlambat + jadwal.terlambat;
-  const aktif = tiket.belum + jadwal.berjalan + jadwal.terlambat;
+  const anggota = scope.kind !== 'admin' && (user.role ?? '').toLowerCase() === 'team';
+  const adaSaya = anggota && ada('ringkasan-saya');
+  const belumLapor = tim.hariKerja ? tim.rows.filter(r => r.status === 'kosong').length : 0;
+  const antreanTim = adaSaya ? s.antrean.filter(a => a.kunci !== 'tiket') : s.antrean;
+  const bagianGagal = [...new Set([...gagal, ...s.gagal, ...(tim.gagal ? ['Daily Report'] : [])])];
+  const muatSemua = () => { muatUlang(); s.muatUlang(); tim.muatUlang(); };
   const fmtRentang = (s: string, tahun = false) => new Date(`${s}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', ...(tahun ? { year: 'numeric' } : {}) });
   const kataPeriode = DAFTAR_PERIODE.find(p => p.kunci === periode)?.label.toLowerCase() ?? '';
 
-  const tindak = loading || s.loading ? null : susunTindak(s.antrean, {
-    terlambat: ada('terlambat') ? 0 : terlambat,
+  const tindak = loading || s.loading ? null : susunTindak(antreanTim, {
+    terlambat: ada('terlambat') || adaSaya ? 0 : telat.total,
     jatuhTempo: kpi?.reminders.dueSoon ?? 0,
-    belumLapor: adaDailyReport || tim.loading ? 0 : belumLapor,
+    belumLapor: adaDailyReport || adaSaya || tim.loading ? 0 : belumLapor,
   });
 
-  const antrean = daftarAntrean(s);
-  const dataSeri = seri === 'tiket' ? tiket : jadwal;
-  const akhirPekan = [0, 6].includes(new Date().getDay());
-  const piket = [{ tim: 'IVP', nama: kpi?.piket.todayIVP }, { tim: 'UMP', nama: kpi?.piket.todayUMP }, { tim: 'MVI', nama: kpi?.piket.todayMvi }];
-  const piketLibur = akhirPekan && !loading && piket.every(p => !p.nama);
+  const antrean = daftarAntrean(antreanTim);
   const kol = susunBaris(([
     { kunci: 'request-design', lebar: 2 }, { kunci: 'jadwal-tim', lebar: 2 }, { kunci: 'terlambat', lebar: 2 },
     { kunci: 'alur-kerja', lebar: 4 }, { kunci: 'piket', lebar: 2 },
   ] as { kunci: KunciWidget; lebar: number }[]).filter(x => ada(x.kunci)), 6);
   const adaKiri = Object.keys(kol).length > 0;
 
+  if (!kpi && !loading) return (
+    <div className="bb-beranda">
+      <PesanGagal bagian={gagal.length ? gagal : ['Dashboard']} adaData={false} onMuatUlang={muatSemua} />
+      {panelSamping && <aside className="min-h-[460px] grid">{panelSamping}</aside>}
+    </div>
+  );
+
   return (
     <div className="bb-beranda">
+      <PesanGagal bagian={bagianGagal} onMuatUlang={muatSemua} />
       <div className="bb-baris-judul bb-naik">
-        {ada('ringkasan') ? <BarisTindak item={tindak} openMenu={openMenu} />
+        {ada('ringkasan') ? <BarisTindak item={tindak} openMenu={openMenu} openUrl={openUrl} />
           : <span />}
         <div className="bb-periode">
           <span className="text-[12px] font-medium text-slate-500 tabular-nums whitespace-nowrap">{fmtRentang(mulai)} – {fmtRentang(akhir, true)}</span>
@@ -147,57 +134,23 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, opsi }: {
         </div>
       </div>
 
+      {adaSaya && <RingkasanSaya user={user} kpi={kpi} tim={tim} mulai={mulai} akhir={akhir} hariIni={hariIni} kataPeriode={kataPeriode} openMenu={openMenu} openUrl={openUrl} />}
+
       <div className="bb-utama">
         {adaKiri && <div className="bb-kiri">
           {ada('request-design') && <KartuAngka d={0} kol={kol['request-design']} aksen="utama" judul="Request Design Project" nilai={desain.selesai} satuan={`dari ${desain.total} selesai`} kanan={desain.total ? `${fmtId(desain.persen)}%` : '—'}
             onBuka={() => openMenu('request-design-project')}>
-            <IsiKartuDesain desain={desain} loading={s.loading} gagal={!s.desain} onBuka={() => openMenu('request-design-project')} />
+            <IsiKartuDesain desain={desain} loading={s.loading} gagal={!s.desain} onBuka={() => openMenu('request-design-project')} openUrl={openUrl}
+              banding={lalu && <BedaPeriode kini={desain.total} lalu={lalu.desain.total} satuan="request" />} />
           </KartuAngka>}
 
-          {ada('jadwal-tim') && <KartuJadwalTim kpi={kpi} d={1} kol={kol['jadwal-tim']} onBuka={() => openMenu('reminder-schedule')} />}
+          {ada('jadwal-tim') && <KartuJadwalTim kpi={kpi} d={1} kol={kol['jadwal-tim']} onBuka={() => openMenu('reminder-schedule')} openUrl={openUrl} />}
 
-          {ada('terlambat') && <KartuAngka d={2} kol={kol.terlambat} aksen="merah" judul="Terlambat" nilai={terlambat} satuan={`dari ${aktif} aktif`} warnaNilai={terlambat > 0 ? MERAH : undefined}
-            kanan={aktif ? `${fmtId((terlambat / aktif) * 100)}%` : '—'} onBuka={() => openMenu('reminder-schedule')}>
-            <Bilah persen={aktif ? (terlambat / aktif) * 100 : 0} warna={MERAH} tik label="Pekerjaan terlambat" />
-            <p className="bb-catatan">{tiket.terlambat} tiket · {jadwal.terlambat} jadwal</p>
-          </KartuAngka>}
+          {ada('terlambat') && <KartuTerlambat d={2} kol={kol.terlambat} judul={adaSaya ? 'Keterlambatan tim' : 'Terlambat'} data={telat} openMenu={openMenu} openUrl={openUrl} />}
 
-          {ada('alur-kerja') && <article className={`${KARTU} bb-sel-grafik`} data-aksen="ungu" style={urutan(3, kol['alur-kerja'])}>
-            <KepalaKartu judul="Alur kerja" onBuka={() => openMenu(seri === 'tiket' ? 'ticket-troubleshooting' : 'reminder-schedule')}
-              sisi={
-                <div className="bb-segmen bb-segmen-kecil" role="tablist" aria-label="Data grafik">
-                  {modulBoleh('ticket-troubleshooting') && <button type="button" role="tab" aria-selected={seri === 'tiket'} onClick={() => setSeri('tiket')}>Tiket</button>}
-                  {modulBoleh('reminder-schedule') && <button type="button" role="tab" aria-selected={seri === 'jadwal'} onClick={() => setSeri('jadwal')}>Jadwal</button>}
-                </div>
-              } />
-            <div className="flex items-end justify-between gap-3 flex-wrap mb-4">
-              <div className="flex items-baseline gap-2">
-                <span className="text-[26px] font-black leading-none tabular-nums text-slate-900" style={{ letterSpacing: '-0.03em' }}><Angka nilai={Math.round(dataSeri.persen * 10) / 10} desimal={1} />%</span>
-                <span className="text-[12px] font-semibold text-slate-500">selesai dari {dataSeri.total} {seri === 'tiket' ? 'tiket masuk' : 'jadwal'}</span>
-              </div>
-              <span className="flex items-center gap-3 text-[11px] font-medium text-slate-500">
-                <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm" style={{ background: AKSEN_UTAMA }} />Selesai</span>
-                <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm bg-slate-300" />Belum</span>
-              </span>
-            </div>
-            <GrafikKolom titik={dataSeri.titik} warna={AKSEN_UTAMA} kataTotal={seri === 'tiket' ? 'tiket masuk' : 'jadwal'}
-              ringkasan={`${dataSeri.total} ${seri} dalam ${kataPeriode}, ${dataSeri.selesai} selesai`} />
-          </article>}
+          {ada('alur-kerja') && <KartuAlurKerja d={3} kol={kol['alur-kerja']} tiket={tiket} jadwal={jadwal} lalu={lalu} kataPeriode={kataPeriode} openMenu={openMenu} />}
 
-          {ada('piket') && <article className={`${KARTU} bb-sel-piket`} data-aksen="kuning" style={urutan(4, kol.piket)}>
-            <KepalaKartu judul="Piket Showroom" onBuka={() => openMenu('picket-showroom')} />
-            <p className="text-[12px] font-semibold text-slate-500 -mt-1 mb-2.5">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-            {piketLibur ? <p className="flex-1 grid place-items-center text-[12.5px] text-slate-500 py-3">Akhir pekan. Tidak ada piket.</p> : <div className="flex flex-col gap-1.5 flex-1">
-              {piket.map(p => (
-                <div key={p.tim} className="bb-piket-baris">
-                  <span>{p.tim}</span>
-                  {loading ? <i className="bb-kerangka w-20" aria-hidden="true" />
-                    : p.nama ? <b title={p.nama}>{p.nama}</b> : <em>{akhirPekan ? 'Akhir pekan' : 'Belum diisi'}</em>}
-                </div>
-              ))}
-            </div>}
-            <p className="bb-catatan mt-3">{kpi?.piket.weekFilled ?? 0} dari {kpi?.piket.weekTotal ?? 0} hari terisi · {kpi?.piket.kegiatanToday ?? 0} tamu hari ini</p>
-          </article>}
+          {ada('piket') && <KartuPiket d={4} kol={kol.piket} piket={kpi?.piket ?? null} gagal={gagal.includes('Piket')} onBuka={() => openMenu('picket-showroom')} />}
         </div>}
 
         {panelSamping && ada('agenda') && <aside className="bb-samping bb-naik" data-aksen="utama" style={{ ['--d' as string]: 2 } as React.CSSProperties}>{panelSamping}</aside>}
@@ -213,15 +166,19 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, opsi }: {
           },
         ]} />
         <Baris item={[
-          { kunci: 'tren-tiket', lebar: 8, aksen: 'utama', ada: ada('tren-tiket'), render: () => <KartuTren d={5} kpi={kpi} /> },
-          { kunci: 'tiket-terlama', lebar: 4, aksen: 'merah', ada: ada('tiket-terlama'), render: () => <KartuTiketTerlama d={6} kpi={kpi} openMenu={openMenu} /> },
+          { kunci: 'tren-tiket', lebar: 5, lebarMd: 12, aksen: 'utama', ada: ada('tren-tiket'), render: () => <KartuTren d={5} kpi={kpi} /> },
+          {
+            kunci: 'waktu-tiket', lebar: 4, lebarMd: 6, aksen: 'hijau', ada: ada('waktu-tiket'),
+            render: () => <KartuWaktuTiket d={6} waktu={waktu} lalu={lalu?.waktu ?? null} kataPeriode={kataPeriode} onBuka={() => openMenu('ticket-troubleshooting')} />,
+          },
+          { kunci: 'tiket-terlama', lebar: 3, lebarMd: 6, aksen: 'merah', ada: ada('tiket-terlama'), render: () => <KartuTiketTerlama d={7} kpi={kpi} openMenu={openMenu} openUrl={openUrl} /> },
         ]} />
         <Baris item={[
           { kunci: 'sumber-tiket', lebar: 8, aksen: 'ungu', ada: ada('sumber-tiket'), render: () => <KartuSumber d={7} kpi={kpi} openMenu={openMenu} /> },
           { kunci: 'unit-di-luar', lebar: 4, aksen: 'kuning', ada: !!s.unit && ada('unit-di-luar'), render: () => <KartuUnit d={8} kpi={kpi} s={s} openMenu={openMenu} /> },
         ]} />
         <Baris item={[
-          { kunci: 'menunggu-keputusan', lebar: 3, aksen: 'kuning', ada: antrean.length > 0 && ada('menunggu-keputusan'), render: () => <UbinMenunggu d={9} antrean={antrean} openMenu={openMenu} /> },
+          { kunci: 'menunggu-keputusan', lebar: 3, aksen: 'kuning', ada: antrean.length > 0 && ada('menunggu-keputusan'), render: () => <UbinMenunggu d={9} antrean={antrean} menunggu={s.menunggu} openMenu={openMenu} openUrl={openUrl} /> },
           { kunci: 'project-progress', lebar: 3, aksen: 'hijau', ada: ada('project-progress'), render: () => <KartuProyek d={10} s={s} openMenu={openMenu} /> },
           { kunci: 'nilai-sales', lebar: 3, aksen: 'utama', ada: !!s.review && ada('nilai-sales'), render: () => <KartuNilaiSales d={11} s={s} openMenu={openMenu} /> },
           { kunci: 'pembelajaran', lebar: 3, aksen: 'hijau', ada: scope.kind === 'admin' && ada('pembelajaran'), render: () => <KartuPembelajaran d={12} kpi={kpi} s={s} openMenu={openMenu} /> },

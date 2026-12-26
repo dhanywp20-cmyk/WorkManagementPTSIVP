@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { AKSEN_UTAMA, BAYANG_UBIN, LABEL_UBIN, UBIN } from '../widgets/Primitives';
+import { AKSEN_UTAMA } from '../widgets/Primitives';
 import type { KPIData } from '@/lib/kpi/dasbor';
-import { Angka, IkonPanah } from './Grafik';
+import { Angka } from './Grafik';
+import { Kartu } from './Kartu';
 
 const BARIS_MAKS = 2;
 
@@ -28,23 +29,18 @@ function BebanMini({ beban }: { beban: NonNullable<KPIData['bebanHari']> }) {
   );
 }
 
-export function KartuJadwalTim({ kpi, d, kol, onBuka }: { kpi: KPIData | null; d: number; kol?: number; onBuka: () => void }) {
+export function KartuJadwalTim({ kpi, d, kol, onBuka, openUrl }: {
+  kpi: KPIData | null; d: number; kol?: number; onBuka: () => void; openUrl: (url: string, title: string) => void;
+}) {
   const jadwal = kpi?.jadwalDekat;
   const judul = jadwal && !jadwal.hariIni ? 'Jadwal tim berikutnya' : 'Jadwal tim hari ini';
   const keterangan = !jadwal ? 'mendatang' : jadwal.hariIni ? `${jadwal.selesai} selesai` : jadwal.label;
   const tampil = jadwal?.daftar.slice(0, BARIS_MAKS) ?? [];
   const sisa = (jadwal?.total ?? 0) - tampil.length;
   return (
-    <article className={`${UBIN} bb-naik bb-sel-angka`} style={{ boxShadow: BAYANG_UBIN, ['--d' as string]: d, ...(kol ? { ['--kol' as string]: kol } : {}) } as React.CSSProperties}>
-      <header className="flex items-center gap-2 min-h-[22px] mb-2">
-        <h3 className={`${LABEL_UBIN} flex-1 truncate`}>{judul}</h3>
-        <button type="button" onClick={onBuka} aria-label={`Buka ${judul}`} title={`Buka ${judul}`}
-          className="w-6 h-6 -mr-1 rounded-md grid place-items-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors">
-          <IkonPanah />
-        </button>
-      </header>
+    <Kartu judul={judul} d={d} kol={kol} kelas="bb-sel-angka" onBuka={onBuka}>
       <div className="flex items-end gap-1.5 min-w-0">
-        <span className="text-[30px] font-black leading-none tabular-nums text-slate-900" style={{ letterSpacing: '-0.03em' }}><Angka nilai={jadwal?.total ?? 0} /></span>
+        <span className="bb-angka-besar"><Angka nilai={jadwal?.total ?? 0} /></span>
         <span className="flex-1 min-w-0 text-[11.5px] font-semibold leading-[14px] text-slate-500"><span className="block">jadwal</span><span className="block truncate" title={keterangan}>{keterangan}</span></span>
         {(kpi?.bebanHari?.length ?? 0) > 0 && <BebanMini beban={kpi?.bebanHari ?? []} />}
       </div>
@@ -52,7 +48,7 @@ export function KartuJadwalTim({ kpi, d, kol, onBuka }: { kpi: KPIData | null; d
         {tampil.map(j => (
           <li key={j.id} className={`bb-jadwal ${j.selesai ? 'bb-jadwal-selesai' : ''}`}>
             <time>{j.jam || '—'}</time>
-            <b className="min-w-0 flex-1" title={`${j.proyek} · ${j.kategori}`}>{j.proyek}</b>
+            <button type="button" className="bb-jadwal-buka min-w-0 flex-1" title={`${j.proyek} · ${j.kategori}`} onClick={() => openUrl(`/reminder-schedule?open=${j.id}`, j.proyek)}><b>{j.proyek}</b></button>
             <span className="bb-orang" title={j.pic} style={warnaOrang(j.pic)} aria-label={j.pic}>{inisial(j.pic) || '?'}</span>
           </li>
         ))}
@@ -61,6 +57,6 @@ export function KartuJadwalTim({ kpi, d, kol, onBuka }: { kpi: KPIData | null; d
           <li><button type="button" onClick={onBuka} className="text-[11.5px] font-semibold hover:underline mt-1" style={{ color: AKSEN_UTAMA }}>+{sisa} jadwal lainnya</button></li>
         )}
       </ul>
-    </article>
+    </Kartu>
   );
 }

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { hariDariSenin, hitungKinerja, inisial, labelHari, labelMinggu, type AnggotaRingkas, type DataMinggu } from '../lib/kpi/kinerja-tim';
+import { hariDariSenin, hitungKinerja, inisial, labelHari, labelMinggu, laporPerHari, seringKosong, type AnggotaRingkas, type DataMinggu } from '../lib/kpi/kinerja-tim';
 import { bacaGaya } from './bantu/gaya';
 
 let lulus = 0, gagal = 0;
@@ -39,10 +39,11 @@ cek('Senin–Minggu dari tanggal Senin', hari.join() === '2026-12-07,2026-12-08,
 cek('label minggu', labelMinggu(0) === 'minggu ini' && labelMinggu(-1) === 'minggu lalu' && labelMinggu(1) === 'minggu depan' && labelMinggu(-3) === '3 minggu lalu' && labelMinggu(2) === '2 minggu lagi');
 cek('label hari Indonesia', labelHari('2026-12-11') === 'Jum 11');
 
-console.log('\nTiket & terlambat (ikut periode)');
+console.log('\nTiket ikut periode, terbuka & terlambat = keadaan sekarang');
 cek('tiket per nama (tanpa beda huruf/spasi), Cancelled & di luar periode dibuang', a.tiket === 2 && a.tiketSelesai === 1);
-cek('terlambat = tiket Overdue + jadwal lewat tanggal belum selesai (hari ini belum terlambat)', a.terlambatTiket === 1 && a.terlambatJadwal === 1 && a.terlambat === 2);
-cek('jadwal terlambat dicocokkan lewat username', b.terlambatJadwal === 1 && b.tiket === 0);
+cek('terlambat = tiket & jadwal lewat tenggat walau lebih tua dari periode (hari ini belum terlambat)', a.terlambatTiket === 2 && a.terlambatJadwal === 1 && a.terlambat === 3);
+cek('tiket terbuka tidak bergantung periode, tanpa Solved & Cancelled', a.tiketTerbuka === 2 && c.tiketTerbuka === 1 && r.total.tiketTerbuka === 3);
+cek('jadwal terlambat dicocokkan lewat username', b.terlambatJadwal === 2 && b.tiket === 0);
 cek('tiket tanpa penanggung jawab / di luar tim tidak masuk', r.total.tiket === 3);
 
 console.log('\nJadwal & Daily Report ikut minggu terpilih');
@@ -55,6 +56,17 @@ cek('terisi & hari wajib per orang', ambil(lalu, 'u1').terisi === 6 && ambil(lal
 cek('total isi hari ini (minggu ini)', r.total.laporHariIni === 2);
 const depan = hitungKinerja({ ...dasar, mingguIni: false, hariIni: '2026-12-01' });
 cek('minggu depan: semua belum berjalan, tanpa hari wajib', depan.baris.every(x => x.lapor.every(h => h.status === 'nanti')) && depan.total.hariWajib === 0);
+
+console.log('\nHari libur & kelengkapan per hari');
+const denganLibur = { ...minggu, libur: ['2026-12-08'] };
+const li = hitungKinerja({ ...dasar, minggu: denganLibur, mingguIni: true });
+cek('hari libur nasional tidak dihitung kosong', ambil(li, 'u3').lapor[1].status === 'libur' && ambil(li, 'u3').hariWajib === 4 && c.hariWajib === 5);
+cek('hari libur tetapi ada pekerjaan tetap tercatat', ambil(li, 'u1').lapor[1].status === 'otomatis');
+const per = laporPerHari(li.baris, denganLibur, '2026-12-10');
+cek('Senin–Jumat: berjalan, libur, dan belum berjalan dibedakan', per.map(h => h.keadaan).join() === 'berjalan,libur,berjalan,berjalan,nanti');
+cek('jumlah manual / otomatis / kosong per hari', per[0].manual === 1 && per[0].kosong === 2 && per[1].kosong === 0 && per[4].kosong === 0);
+const sering = seringKosong(li.baris, 2);
+cek('paling sering kosong: terbanyak lebih dulu, dibatasi, tanpa hari libur', sering.length === 2 && sering[0].id === 'u3' && sering[0].hari === 4 && sering.every(x => x.hari > 0));
 
 console.log('\nUrutan & kolom terakhir');
 cek('urut jadwal minggu terbanyak, lalu tiket', r.baris.map(x => x.id).join() === 'u1,u3,u2');

@@ -3,10 +3,12 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/klien';
 import { ingat, UMUR_RUJUKAN } from '@/lib/umum/cache-singkat';
+import { useSegarBerkala } from '@/lib/umum/useSegarBerkala';
 import { hariDariSenin, type DataMinggu } from '@/lib/kpi/kinerja-tim';
 import { UMUR_HARIAN, ambilJadwalMinggu, rentangMinggu, tanggalWIB } from './daftar-tim';
+import { ambilLibur } from './hari-libur';
 
-export interface MingguTim extends DataMinggu { loading: boolean; mulai: string; akhir: string }
+export interface MingguTim extends DataMinggu { loading: boolean; gagal: boolean; mulai: string; akhir: string }
 
 type Log = { ticket_id: string | null; handler_username: string | null; created_at: string | null };
 
@@ -15,12 +17,13 @@ const tanggalLog = (iso: string | null) => {
   return Number.isFinite(t) ? new Date(t + 7 * 3600_000).toISOString().slice(0, 10) : '';
 };
 
-const kosong = <T,>() => Promise.resolve({ data: [] as T[] });
-const tanpaData = (mulai: string, akhir: string): MingguTim => ({ loading: true, mulai, akhir, hari: hariDariSenin(mulai), jadwalPer: {}, lapor: [], aktif: [] });
+const kosong = <T,>() => Promise.resolve({ data: [] as T[] | null, error: null });
+const tanpaData = (mulai: string, akhir: string): MingguTim => ({ loading: true, gagal: false, mulai, akhir, hari: hariDariSenin(mulai), jadwalPer: {}, lapor: [], aktif: [], libur: [] });
 
 export function useMingguTim(geser: number): MingguTim {
   const { mulai, akhir } = rentangMinggu(geser);
   const [hasil, setHasil] = useState<MingguTim | null>(null);
+  const { putaran } = useSegarBerkala();
 
   useEffect(() => {
     let alive = true;
@@ -33,7 +36,8 @@ export function useMingguTim(geser: number): MingguTim {
       const dariIso = new Date(`${mulai}T00:00:00+07:00`).toISOString();
       const sampaiIso = new Date(`${sampai}T23:59:59+07:00`).toISOString();
       try {
-        const [{ data: rems }, { data: lap }, { data: logs }, { data: isu }] = await Promise.all([
+        const hasilKueri = await Promise.all([
+          ambilLibur(mulai, akhir),
           ambilJadwalMinggu(mulai, akhir, umur),
           adaData ? ingat(`kinerja:lapor:${mulai}:${sampai}`, () => supabase.from('daily_reports').select('user_id, report_date').gte('report_date', mulai).lte('report_date', sampai), umur)
             : kosong<{ user_id: string | null; report_date: string }>(),
@@ -42,6 +46,9 @@ export function useMingguTim(geser: number): MingguTim {
           adaData ? ingat(`kinerja:isu:${mulai}:${sampai}`, () => supabase.from('ticket_issue_logs').select('ticket_id, handler_username, created_at').gte('created_at', dariIso).lte('created_at', sampaiIso), umur)
             : kosong<Log>(),
         ]);
+        const galat = hasilKueri.find(h => h.error)?.error;
+        if (galat) throw galat;
+        const [{ data: libur }, { data: rems }, { data: lap }, { data: logs }, { data: isu }] = hasilKueri;
         const jadwalPer: Record<string, string[]> = {};
         const aktif = new Set<string>();
         const batchTercatat = new Set<string>();
@@ -56,13 +63,13 @@ export function useMingguTim(geser: number): MingguTim {
           if (l.ticket_id && l.handler_username) aktif.add(`${l.handler_username}|${tanggalLog(l.created_at)}`);
         });
         const lapor = (lap ?? []).map((r) => `${r.user_id}|${r.report_date}`);
-        if (alive) setHasil({ loading: false, mulai, akhir, hari: hariDariSenin(mulai), jadwalPer, lapor, aktif: Array.from(aktif) });
+        if (alive) setHasil({ loading: false, gagal: false, mulai, akhir, hari: hariDariSenin(mulai), jadwalPer, lapor, aktif: Array.from(aktif), libur: libur ?? [] });
       } catch {
-        if (alive) setHasil({ ...tanpaData(mulai, akhir), loading: false });
+        if (alive) setHasil(h => ({ ...(h?.mulai === mulai ? h : tanpaData(mulai, akhir)), loading: false, gagal: true }));
       }
     })();
     return () => { alive = false; };
-  }, [mulai, akhir]);
+  }, [mulai, akhir, putaran]);
 
   return hasil && hasil.mulai === mulai ? hasil : tanpaData(mulai, akhir);
 }

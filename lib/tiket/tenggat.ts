@@ -17,6 +17,10 @@ export interface TiketTenggat {
 const JAM_MS = 3_600_000;
 const TIDAK_DINILAI = ['Cancelled', 'Rejected'];
 
+export const tiketDihitung = (status: string | null | undefined) => !TIDAK_DINILAI.includes(status ?? '');
+
+export const tiketTerbuka = (status: string | null | undefined) => tiketDihitung(status) && status !== 'Solved';
+
 export function msStempel(nilai: string): number {
   return Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(nilai) ? `${nilai}T00:00:00Z` : /[zZ]|[+-]\d{2}:?\d{2}$/.test(nilai) ? nilai : `${nilai}Z`);
 }
@@ -30,16 +34,21 @@ export function tenggatTiket(tiket: TiketTenggat, setelan: SetelanTenggat[]): Da
   return new Date(dibuat + (punya?.due_hours || JAM_TENGGAT_BAWAAN) * JAM_MS);
 }
 
+export function msSelesai(tiket: TiketTenggat): number | null {
+  const waktu = (tiket.activity_logs ?? []).filter(l => l.new_status === 'Solved' && l.created_at).map(l => msStempel(l.created_at!)).filter(Number.isFinite);
+  return waktu.length ? Math.max(...waktu) : null;
+}
+
 export function tiketLewatTenggat(tiket: TiketTenggat, setelan: SetelanTenggat[], kini = Date.now()): boolean {
   const tenggat = tenggatTiket(tiket, setelan)?.getTime();
   if (tenggat === undefined) return false;
   if (tiket.status !== 'Solved') return kini > tenggat;
-  const selesai = (tiket.activity_logs ?? []).filter(l => l.new_status === 'Solved' && l.created_at).map(l => msStempel(l.created_at!));
-  return selesai.length > 0 && Math.max(...selesai) > tenggat;
+  const selesai = msSelesai(tiket);
+  return selesai !== null && selesai > tenggat;
 }
 
 export function hitungTelatKPI(tiket: TiketTenggat[], setelan: SetelanTenggat[], kini = Date.now()) {
-  const telat = tiket.filter(t => !TIDAK_DINILAI.includes(t.status ?? '') && tiketLewatTenggat(t, setelan, kini));
+  const telat = tiket.filter(t => tiketDihitung(t.status) && tiketLewatTenggat(t, setelan, kini));
   const selesaiTelat = telat.filter(t => t.status === 'Solved').length;
   return { total: telat.length, selesaiTelat, masihTelat: telat.length - selesaiTelat };
 }

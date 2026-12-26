@@ -1,4 +1,6 @@
 import type { DeretKPI, QuizAnggota } from './dasbor';
+import { jadwalTerlambat, kelompokJadwal, tiketTerlambat } from './terlambat';
+import { tiketDihitung, tiketTerbuka } from '../tiket/tenggat';
 
 export type StatusHarian = 'manual' | 'otomatis' | 'kosong';
 
@@ -7,6 +9,7 @@ export interface DataMinggu {
   jadwalPer: Record<string, string[]>;
   lapor: string[];
   aktif: string[];
+  libur?: string[];
 }
 
 export interface AnggotaRingkas {
@@ -19,6 +22,11 @@ export interface AnggotaRingkas {
 
 export interface HariLapor { tanggal: string; label: string; status: StatusHarian | 'libur' | 'nanti' }
 
+export interface LaporHarian {
+  tanggal: string; label: string; keadaan: 'berjalan' | 'libur' | 'nanti';
+  manual: number; otomatis: number; kosong: number;
+}
+
 export interface BarisKinerja {
   id: string;
   nama: string;
@@ -26,6 +34,7 @@ export interface BarisKinerja {
   jadwalMinggu: number;
   tiket: number;
   tiketSelesai: number;
+  tiketTerbuka: number;
   terlambatTiket: number;
   terlambatJadwal: number;
   terlambat: number;
@@ -39,7 +48,7 @@ export interface BarisKinerja {
 export interface RingkasKinerja {
   baris: BarisKinerja[];
   total: {
-    anggota: number; jadwalMinggu: number; tiket: number; terlambat: number;
+    anggota: number; jadwalMinggu: number; tiket: number; tiketTerbuka: number; terlambat: number;
     laporHariIni: number; terisi: number; hariWajib: number; bertugas: number; quizRata: number | null;
   };
 }
@@ -69,6 +78,9 @@ export function inisial(nama: string): string {
   return (kata.length === 1 ? kata[0].slice(0, 2) : kata[0][0] + kata[1][0]).toUpperCase();
 }
 
+interface HitungTiket { n: number; selesai: number; terbuka: number; telat: number }
+const TANPA_TIKET: HitungTiket = { n: 0, selesai: 0, terbuka: 0, telat: 0 };
+
 const ringkasDaftar = (d: string[]) => d[0] + (d.length > 1 ? ` +${d.length - 1}` : '');
 
 function tugasDari(a: AnggotaRingkas, proyekMinggu: string[], mingguIni: boolean): BarisKinerja['tugas'] {
@@ -93,55 +105,45 @@ export function hitungKinerja(o: {
   quiz?: Record<string, QuizAnggota>;
   saring?: string[];
 }): RingkasKinerja {
-  const tiketPer = new Map<string, { n: number; selesai: number; telat: number }>();
+  const tiketPer = new Map<string, HitungTiket>();
   for (const r of o.deret?.tiket ?? []) {
-    if (!r.h || !r.t || r.t < o.mulai || r.t > o.akhir || r.s === 'Cancelled') continue;
+    if (!r.h || !r.t || !tiketDihitung(r.s)) continue;
     const k = kunci(r.h);
-    const v = tiketPer.get(k) ?? { n: 0, selesai: 0, telat: 0 };
-    v.n += 1;
-    if (r.s === 'Solved') v.selesai += 1;
-    if (r.s === 'Overdue') v.telat += 1;
+    const v = tiketPer.get(k) ?? { ...TANPA_TIKET };
+    if (r.t >= o.mulai && r.t <= o.akhir) {
+      v.n += 1;
+      if (r.s === 'Solved') v.selesai += 1;
+    }
+    if (tiketTerbuka(r.s)) v.terbuka += 1;
+    if (tiketTerlambat(r)) v.telat += 1;
     tiketPer.set(k, v);
   }
-  const akhirBatch = new Map<string, string>();
-  for (const r of o.deret?.jadwal ?? []) {
-    if (!r.h || !r.b || !r.t) continue;
-    const kb = `${kunci(r.h)}|${r.b}`;
-    if ((akhirBatch.get(kb) ?? '') < r.t) akhirBatch.set(kb, r.t);
-  }
   const jadwalTelat = new Map<string, number>();
-  const sudahDihitung = new Set<string>();
-  for (const r of o.deret?.jadwal ?? []) {
-    if (!r.h || !r.t || r.s === 'cancelled' || r.s === 'done') continue;
-    const kb = r.b ? `${kunci(r.h)}|${r.b}` : '';
-    const t = (kb && akhirBatch.get(kb)) || r.t;
-    if (t < o.mulai || t > o.akhir || t >= o.hariIni) continue;
-    if (kb) {
-      if (sudahDihitung.has(kb)) continue;
-      sudahDihitung.add(kb);
-    }
-    jadwalTelat.set(kunci(r.h), (jadwalTelat.get(kunci(r.h)) ?? 0) + 1);
+  for (const j of kelompokJadwal(o.deret)) {
+    if (!j.awal.h || !jadwalTerlambat(j, o.hariIni)) continue;
+    jadwalTelat.set(kunci(j.awal.h), (jadwalTelat.get(kunci(j.awal.h)) ?? 0) + 1);
   }
   const lapor = new Set(o.minggu.lapor);
   const aktif = new Set(o.minggu.aktif);
+  const libur = new Set(o.minggu.libur);
   const saring = o.saring?.length ? new Set(o.saring.map(kunci)) : null;
 
   const baris = o.anggota
     .filter(a => !saring || saring.has(kunci(a.name)))
     .map((a): BarisKinerja => {
-      const t = tiketPer.get(kunci(a.name)) ?? { n: 0, selesai: 0, telat: 0 };
+      const t = tiketPer.get(kunci(a.name)) ?? TANPA_TIKET;
       const telatJadwal = jadwalTelat.get(kunci(a.username)) ?? 0;
       const proyek = o.minggu.jadwalPer[a.username] ?? [];
       const hari = o.minggu.hari.map((tgl): HariLapor => {
         const status: HariLapor['status'] = tgl > o.hariIni ? 'nanti'
           : lapor.has(`${a.id}|${tgl}`) ? 'manual'
             : aktif.has(`${a.username}|${tgl}`) ? 'otomatis'
-              : akhirPekan(tgl) ? 'libur' : 'kosong';
+              : akhirPekan(tgl) || libur.has(tgl) ? 'libur' : 'kosong';
         return { tanggal: tgl, label: labelHari(tgl), status };
       });
       return {
         id: a.id, nama: a.name, inisial: inisial(a.name), jadwalMinggu: proyek.length,
-        tiket: t.n, tiketSelesai: t.selesai, terlambatTiket: t.telat, terlambatJadwal: telatJadwal, terlambat: t.telat + telatJadwal,
+        tiket: t.n, tiketSelesai: t.selesai, tiketTerbuka: t.terbuka, terlambatTiket: t.telat, terlambatJadwal: telatJadwal, terlambat: t.telat + telatJadwal,
         lapor: hari, terisi: hari.filter(h => h.status === 'manual' || h.status === 'otomatis').length,
         hariWajib: hari.filter(h => h.status !== 'nanti' && h.status !== 'libur').length,
         quiz: o.quiz?.[a.id] ?? null, tugas: tugasDari(a, proyek, o.mingguIni),
@@ -157,6 +159,7 @@ export function hitungKinerja(o: {
       anggota: baris.length,
       jadwalMinggu: jumlah(b => b.jadwalMinggu),
       tiket: jumlah(b => b.tiket),
+      tiketTerbuka: jumlah(b => b.tiketTerbuka),
       terlambat: jumlah(b => b.terlambat),
       laporHariIni: baris.filter(b => b.lapor.some(h => h.tanggal === o.hariIni && (h.status === 'manual' || h.status === 'otomatis'))).length,
       terisi: jumlah(b => b.terisi),
@@ -165,4 +168,19 @@ export function hitungKinerja(o: {
       quizRata: skor.length ? Math.round(skor.reduce((x, y) => x + y, 0) / skor.length) : null,
     },
   };
+}
+
+export const seringKosong = (baris: BarisKinerja[], banyak: number) => baris
+  .map(b => ({ id: b.id, nama: b.nama, hari: b.lapor.filter(h => h.status === 'kosong').length }))
+  .filter(b => b.hari > 0)
+  .sort((a, b) => b.hari - a.hari || a.nama.localeCompare(b.nama, 'id'))
+  .slice(0, banyak);
+
+export function laporPerHari(baris: BarisKinerja[], minggu: Pick<DataMinggu, 'hari' | 'libur'>, hariIni: string): LaporHarian[] {
+  const libur = new Set(minggu.libur);
+  return minggu.hari.filter(tgl => !akhirPekan(tgl)).map(tanggal => {
+    const keadaan = libur.has(tanggal) ? 'libur' : tanggal > hariIni ? 'nanti' : 'berjalan';
+    const hitung = (status: HariLapor['status']) => (keadaan === 'berjalan' ? baris.filter(b => b.lapor.some(h => h.tanggal === tanggal && h.status === status)).length : 0);
+    return { tanggal, label: labelHari(tanggal), keadaan, manual: hitung('manual'), otomatis: hitung('otomatis'), kosong: hitung('kosong') };
+  });
 }

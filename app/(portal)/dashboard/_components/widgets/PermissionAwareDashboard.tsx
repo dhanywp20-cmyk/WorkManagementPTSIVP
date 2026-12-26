@@ -3,6 +3,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { User } from '../shared';
 import { WIDGETS } from './Widgets';
+import { isTeamMember } from './permissions';
 import { supabase } from '@/lib/supabase/klien';
 import { bacaPengaturan } from '@/lib/notifikasi/pengaturan';
 import { useKelompok } from '@/lib/kelompok/inti';
@@ -31,8 +32,10 @@ const MUAT_BERANDA: OpsiSkalaMuat = {
   sasaran: w => w.querySelector('.bb-beranda .bb-kinerja')?.closest<HTMLElement>('.bb-baris') ?? w.querySelector<HTMLElement>('.bb-beranda .bb-utama'),
 };
 
+const MUAT_BERANDA_TIM: OpsiSkalaMuat = { ...MUAT_BERANDA, min: 0.7 };
+
 function TabHalaman({ tab, aktif, onPilih }: {
-  tab: { kunci: AnalyticsTab; label: string; ikon: string; badge?: number }[];
+  tab: { kunci: AnalyticsTab; label: string; ikon: string }[];
   aktif: AnalyticsTab;
   onPilih: (t: AnalyticsTab) => void;
 }) {
@@ -57,7 +60,6 @@ function TabHalaman({ tab, aktif, onPilih }: {
         <button key={t.kunci} type="button" aria-current={t.kunci === aktif ? 'page' : undefined} onClick={() => onPilih(t.kunci)}>
           <Ikon nama={t.ikon} ukuran={14} />
           <span className="hidden sm:inline">{t.label}</span>
-          {!!t.badge && <span className="bb-tab-lencana">{t.badge > 99 ? '99+' : t.badge}</span>}
         </button>
       ))}
     </nav>
@@ -74,14 +76,14 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
   const [ajakTelegram, setAjakTelegram] = useState(false);
   const [tutupAjakan, setTutupAjakan] = useState(false);
   const [tab, setTab] = useState<AnalyticsTab>('kpi');
-  const [hitung, setHitung] = useState({ totalAlerts: 0, auditCount: 0 });
   const [ringkasAgenda, setRingkasAgenda] = useState<RingkasAgenda | null>(null);
 
   const akarRef = useRef<HTMLDivElement>(null);
   const kepalaRef = useRef<HTMLElement>(null);
   const wadahRef = useRef<HTMLDivElement>(null);
   const adaAnalytics = WIDGETS.some(w => w.id === 'analytics' && w.permission(currentUser));
-  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? MUAT_BERANDA : undefined);
+  const muat = isTeamMember(currentUser) ? MUAT_BERANDA_TIM : MUAT_BERANDA;
+  const skala = useSkalaMuat(true, akarRef, kepalaRef, wadahRef, adaAnalytics ? muat : undefined);
   const { gerbang, pertama, tutup, buka } = useGerbangData(adaAnalytics ? ['kpi', 'ajakan', 'susunan'] : ['ajakan', 'susunan'], skala);
   const { siap, catat } = gerbang;
   const pilihTab = (t: AnalyticsTab) => {
@@ -140,7 +142,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
       style={widgetDasbor.latarRedup ? { background: 'rgba(241,245,249,0.9)' } : undefined}>
       {menuCepat && (
         <KepalaSuperApp judul={judulSapaan} inisial={(firstName.charAt(0) || 'U').toUpperCase()} menu={menuCepat}
-          adaAgenda={!!panel} ringkas={ringkasAgenda} openMenu={openMenu} />
+          adaAgenda={!!panel} ringkas={ringkasAgenda} openMenu={openMenu} openUrl={openUrl} />
       )}
       <header ref={kepalaRef} className={`dasbor-kepala sticky top-0 z-40 ${superApp && !adaAnalytics ? 'hidden md:block' : ''}`}
         style={{ background: 'rgba(255,255,255,0.96)', borderBottom: '1px solid #e2e8f0', backdropFilter: 'blur(16px)' }}>
@@ -152,7 +154,7 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
           {adaAnalytics && (
             <TabHalaman aktif={tab} onPilih={pilihTab} tab={[
               { kunci: 'kpi', label: 'Analytics', ikon: '📊' },
-              { kunci: 'audit', label: 'Audit Log', ikon: '📋', badge: hitung.auditCount },
+              { kunci: 'audit', label: 'Audit Log', ikon: '📋' },
               ...(hasFullAccess(currentUser) ? [{ kunci: 'pemakaian' as const, label: 'Pemakaian', ikon: '👥' }] : []),
             ]} />
           )}
@@ -188,10 +190,11 @@ export default function PermissionAwareDashboard({ currentUser, openMenu, openUr
 
         {adaAnalytics ? (
           <AnalyticsPlatform embedded injectedUser={currentUser}
-            controlledTab={tab} onTabChange={pilihTab} onCounts={setHitung}
+            controlledTab={tab} onTabChange={pilihTab}
             renderIsiKpi={p => <IsiBeranda {...p} opsi={{
               user: currentUser,
               openMenu,
+              openUrl,
               panelSamping: panel,
               rincianAtas: monitor ? <monitor.Component user={currentUser} openMenu={openMenu} openUrl={openUrl} /> : undefined,
             }} />} />

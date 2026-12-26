@@ -6,7 +6,7 @@ import { Angka, IkonPanah } from './Grafik';
 
 export const MERAH = '#dc2626';
 
-export const gayaSel = (d: number) => ({ boxShadow: BAYANG_UBIN, ['--d' as string]: d }) as React.CSSProperties;
+export const gayaSel = (d: number, kol?: number) => ({ boxShadow: BAYANG_UBIN, ['--d' as string]: d, ...(kol ? { ['--kol' as string]: kol } : {}) }) as React.CSSProperties;
 
 export function KepalaKartu({ judul, sisi, onBuka }: { judul: string; sisi?: React.ReactNode; onBuka?: () => void }) {
   return (
@@ -22,11 +22,11 @@ export function KepalaKartu({ judul, sisi, onBuka }: { judul: string; sisi?: Rea
   );
 }
 
-export function Kartu({ judul, d = 0, onBuka, sisi, kalimat, kelas = '', children }: {
-  judul: string; d?: number; kelas?: string; onBuka?: () => void; sisi?: React.ReactNode; kalimat?: React.ReactNode; children?: React.ReactNode;
+export function Kartu({ judul, d = 0, kol, aksen, onBuka, sisi, kalimat, kelas = '', children }: {
+  judul: string; d?: number; kol?: number; aksen?: string; kelas?: string; onBuka?: () => void; sisi?: React.ReactNode; kalimat?: React.ReactNode; children?: React.ReactNode;
 }) {
   return (
-    <article className={`${UBIN} bb-naik ${kelas}`} style={gayaSel(d)}>
+    <article className={`${UBIN} bb-naik ${kelas}`} data-aksen={aksen} style={gayaSel(d, kol)}>
       <KepalaKartu judul={judul} sisi={sisi} onBuka={onBuka} />
       {kalimat && <p className="bb-kalimat">{kalimat}</p>}
       {children}
@@ -34,18 +34,18 @@ export function Kartu({ judul, d = 0, onBuka, sisi, kalimat, kelas = '', childre
   );
 }
 
-export function KartuAngka({ d, judul, nilai, satuan, kanan, warnaNilai, onBuka, children }: {
-  d: number; judul: string; nilai: number; satuan?: string; kanan?: React.ReactNode; warnaNilai?: string; onBuka?: () => void; children?: React.ReactNode;
+export function KartuAngka({ d, kol, aksen, judul, nilai, satuan, kanan, warnaNilai, onBuka, children }: {
+  d: number; kol?: number; aksen?: string; judul: string; nilai: number; satuan?: string; kanan?: React.ReactNode; warnaNilai?: string; onBuka?: () => void; children?: React.ReactNode;
 }) {
   return (
-    <article className={`${UBIN} bb-naik bb-sel-angka bb-ubin-angka`} style={gayaSel(d)}>
+    <article className={`${UBIN} bb-naik bb-sel-angka bb-ubin-angka`} data-aksen={aksen} style={gayaSel(d, kol)}>
       <KepalaKartu judul={judul} onBuka={onBuka} />
       <div className="flex items-baseline gap-1.5 min-w-0">
         <span className="bb-angka-besar" style={{ color: warnaNilai ?? 'var(--gt-0f172a, #0f172a)' }}><Angka nilai={nilai} /></span>
         {satuan && <span className="text-[12.5px] font-semibold text-slate-500 truncate">{satuan}</span>}
         {kanan && <span className="ml-auto text-[13px] font-bold text-slate-700 tabular-nums shrink-0">{kanan}</span>}
       </div>
-      {children && <div className="mt-auto pt-3">{children}</div>}
+      {children && <div className="bb-isi-angka">{children}</div>}
     </article>
   );
 }

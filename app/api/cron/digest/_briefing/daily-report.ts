@@ -33,7 +33,8 @@ export async function catatDailyReport(
   }
 }
 
-export async function catatPiket(db: SupabaseClient, catatan: CatatanBriefing, hariIni: string) {
+export async function catatPiket(db: SupabaseClient, catatan: CatatanBriefing, hariIni: string, setLibur: Set<string>) {
+  if (setLibur.has(hariIni)) return;
   const { data: piketHariIni } = await db.from('piket_schedules').select('pic, tamu_instansi').eq('day_date', hariIni);
   for (const p of (piketHariIni ?? []) as { pic: { name?: string } | null; tamu_instansi: string | null }[]) {
     catatan.catat(p.pic?.name, { label: `🏪 Piket Showroom${p.tamu_instansi ? ` · tamu ${p.tamu_instansi}` : ''}`, tanggal: hariIni, terlambat: false, ringan: true });
