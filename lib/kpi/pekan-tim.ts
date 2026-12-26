@@ -95,3 +95,9 @@ export function susunPekanTim(deret: DeretKPI | undefined, anggota: AnggotaPekan
     kategori: [...new Set(baris.flatMap(b => b.blok.map(x => x.kategori)))].sort((a, b) => a.localeCompare(b, 'id')),
   };
 }
+
+export function barisRingkas(baris: BarisPekan[], maks: number): BarisPekan[] {
+  let lajur = 0;
+  const batas = baris.findIndex((b, i) => { lajur += b.lajur; return i > 0 && lajur > maks; });
+  return batas < 0 ? baris : baris.slice(0, batas);
+}

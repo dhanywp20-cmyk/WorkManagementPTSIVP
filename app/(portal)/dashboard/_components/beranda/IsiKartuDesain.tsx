@@ -6,7 +6,7 @@ import { sisaHari, teksSisa } from '@/lib/tampilan/papan';
 import { LABEL_STATUS_DESAIN, tahapDesain, type HasilDesain } from './desain';
 import { inisial, warnaOrang } from './orang';
 
-const BARIS_MAKS = 4;
+const BARIS_MAKS = 6;
 
 function PitaTahap({ desain }: { desain: HasilDesain }) {
   const tahap = tahapDesain(desain.berjalan);
@@ -31,7 +31,7 @@ export function IsiKartuDesain({ desain, loading, gagal, banding, onBuka, openUr
       <PitaTahap desain={desain} />
       {banding && <p className="bb-catatan">{desain.selesai} dari {desain.total} request pada periode ini selesai, {banding}</p>}
       {tampil.length === 0 ? <p className="bb-catatan">Tidak ada request yang sedang berjalan</p> : (
-        <ul className="mt-2 flex flex-col">
+        <ul className="bd-desain flex flex-col">
           {tampil.map(r => {
             const hari = sisaHari(r.tenggat);
             const status = LABEL_STATUS_DESAIN[r.status] ?? r.status;

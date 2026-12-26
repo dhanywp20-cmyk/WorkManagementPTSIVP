@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { anggotaLingkup, hariPekan, susunPekanTim } from '../lib/kpi/pekan-tim';
+import { anggotaLingkup, hariPekan, barisRingkas, susunPekanTim } from '../lib/kpi/pekan-tim';
 import { judulHari, susunButir, type BahanAngka } from '../lib/kpi/ringkasan-atas';
 import type { DeretKPI } from '../lib/kpi/dasbor';
 import { bacaGaya } from './bantu/gaya';
@@ -34,6 +34,9 @@ const campur = susunPekanTim(deret([
 cek('urutan: belum di-assign, anggota yang bertugas hari ini, anggota lain, orang di luar tim', campur.baris.map(b => b.nama).join('|') === 'Belum di-assign|Bima Contoh|Nita Contoh|Tamu Contoh');
 cek('jadwal batal dan minggu lain tidak ikut', campur.total === 4 && campur.tanpaPic === 1 && campur.tanpaJadwal.map(a => a.nama).join() === 'Sari Contoh');
 cek('tanpa data tidak gagal', susunPekanTim(undefined, [], HARI_INI).total === 0);
+const lajurnya = (maks: number) => barisRingkas([2, 2, 1].map((lajur, i) => ({ kunci: String(i), nama: '', jenis: 'anggota' as const, lajur, blok: [] })), maks).length;
+cek('papan ringkas memotong per orang, bukan di tengah jadwal seseorang', lajurnya(5) === 3 && lajurnya(4) === 2 && lajurnya(3) === 1);
+cek('papan ringkas selalu menampilkan sedikitnya satu orang', lajurnya(1) === 1 && barisRingkas([], 4).length === 0);
 cek('supervisor hanya melihat anggotanya; tanpa daftar = semua', anggotaLingkup(TIM, ['sari  contoh']).length === 1 && anggotaLingkup(TIM, undefined).length === 3);
 
 console.log('\nKalimat dan angka utama');
@@ -43,6 +46,7 @@ const dasar = { memuat: false, adaJadwal: true, telat, anggota: 8, bertugas: 5 }
 cek('ada jadwal hari ini', judulHari({ ...dasar, jadwal: { hariIni: true, label: 'Rabu, 11 Mar', total: 5 } }).atas === '5 jadwal hari ini,');
 cek('tidak ada hari ini: menyebut jadwal berikutnya', judulHari({ ...dasar, jadwal: { hariIni: false, label: 'Senin, 16 Mar', total: 2 } }).bawah === 'berikutnya Senin, 16 Mar');
 cek('keterangan menyebut yang paling lama', judulHari({ ...dasar, jadwal: null }).keterangan === '2 pekerjaan lewat tenggat. Terlama Gedung Contoh, 12 hari.');
+cek('keterangan tidak diulang bila kartu Lewat tenggat tampil', judulHari({ ...dasar, jadwal: null, adaKartuTelat: true }).keterangan === '');
 cek('tanpa modul jadwal tidak menyebut jadwal', !/jadwal/i.test(Object.values(judulHari({ ...dasar, adaJadwal: false, jadwal: null })).join(' ')));
 cek('semua dalam tenggat', judulHari({ ...dasar, telat: aman, jadwal: null }).keterangan === 'Semua pekerjaan masih dalam tenggat.');
 const kosong: BahanAngka = { tiket: null, desain: null, jadwal: null, review: null, lapor: null };
@@ -58,6 +62,8 @@ cek('setiap aturan bingkai dibatasi .dasbor-gedung', (tema.match(/\.kerangka-bin
 cek('tidak menyentuh sidebar dan kepala aplikasi', !/\.sidebar-3d\s*[{,]|\.kepala-3d/.test(tema + readFileSync('app/gaya/beranda/gedung.css', 'utf8')));
 cek('jumlah review belum dinilai hanya dihitung bila menunya boleh dibuka', /boleh\('form-bast'\) \? bagian\('Form BAST & Demo', muatReviewBelum\(\)\)/.test(sorotan));
 cek('paket jual tidak memakai foto gedung', /html:not\(\.tema-studio\) \.bd-kepala::before/.test(bacaGaya()) && (tema.match(/html\.gaya-matte/g) ?? []).length === (tema.match(/:not\(\.tema-studio\)/g) ?? []).length);
+const kartuTelat = readFileSync('app/(portal)/dashboard/_components/beranda/KartuTerlambat.tsx', 'utf8');
+cek('sisa pekerjaan di HP dihitung dari baris yang tampil di HP', /const sisaHp = data\.total - BARIS_HP;/.test(kartuTelat) && /data-luar-hp=\{i >= BARIS_HP \|\| undefined\}/.test(kartuTelat) && /<li data-khusus-hp>.*\+\{sisaHp\} pekerjaan lainnya/.test(kartuTelat));
 cek('kepala dashboard memakai satu judul', (kepala.match(/<h2/g) ?? []).length === 1);
 
 console.log(`\n${gagal ? 'GAGAL: ' : ''}${lulus} lulus, ${gagal} gagal`);

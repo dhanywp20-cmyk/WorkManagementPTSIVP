@@ -117,7 +117,7 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
   const adaTiket = modulBoleh('ticket-troubleshooting'), adaJadwal = modulBoleh('reminder-schedule');
   const judul = judulHari({
     memuat: loading, adaJadwal, jadwal: kpi?.jadwalDekat, telat, anggota: anggotaTim.length,
-    bertugas: anggotaTim.filter(a => a.jadwal.length + a.tiket.length > 0).length,
+    bertugas: anggotaTim.filter(a => a.jadwal.length + a.tiket.length > 0).length, adaKartuTelat: ada('terlambat'),
   });
   const status = jumlahStatus(tim, lapor.minggu?.hari);
   const sudahLapor = status.manual + status.otomatis;
@@ -155,7 +155,7 @@ export function IsiBeranda({ kpi, loading: sedangMuat, scope, gagal, muatUlang, 
         <Baris item={[
           {
             kunci: 'jadwal-tim', lebar: 8, lebarMd: 12, aksen: 'hijau', ada: ada('jadwal-tim'),
-            render: () => <KartuPekanTim d={2} kpi={kpi} anggota={anggotaTim} hariIni={hariIni} onBuka={() => openMenu('reminder-schedule')} openUrl={openUrl} />,
+            render: () => <KartuPekanTim d={2} hemat={adaSaya} kpi={kpi} anggota={anggotaTim} hariIni={hariIni} onBuka={() => openMenu('reminder-schedule')} openUrl={openUrl} />,
           },
           {
             kunci: 'terlambat', lebar: 4, lebarMd: 12, aksen: 'merah', ada: ada('terlambat'),

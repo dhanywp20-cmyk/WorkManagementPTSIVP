@@ -5,11 +5,11 @@ export interface JudulHari { atas: string; bawah: string; keterangan: string }
 
 export function judulHari(o: {
   memuat: boolean; adaJadwal: boolean; jadwal: JadwalDekat | null | undefined; telat: RingkasTerlambat;
-  anggota: number; bertugas: number;
+  anggota: number; bertugas: number; adaKartuTelat?: boolean;
 }): JudulHari {
   if (o.memuat) return { atas: 'Memuat ringkasan hari ini', bawah: '', keterangan: '' };
   const paling = o.telat.daftar[0];
-  const keterangan = !o.telat.total ? 'Semua pekerjaan masih dalam tenggat.'
+  const keterangan = o.adaKartuTelat ? '' : !o.telat.total ? 'Semua pekerjaan masih dalam tenggat.'
     : `${o.telat.total} pekerjaan lewat tenggat. Terlama ${paling.proyek}, ${paling.hari < 1 ? 'mulai hari ini' : `${paling.hari} hari`}.`;
   if (!o.adaJadwal) {
     return { atas: o.telat.total ? `${o.telat.total} pekerjaan lewat tenggat` : 'Semua pekerjaan', bawah: o.telat.total ? `dari ${o.telat.aktif} yang aktif` : 'masih dalam tenggat', keterangan: '' };
